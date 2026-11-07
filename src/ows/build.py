@@ -174,7 +174,7 @@ def bsb_verses():
             eng = p[18].strip()
             if eng in ('-', 'vvv', '. . .'):
                 eng = ''
-            piece = (p[17].strip() + eng.replace('[', '').replace(']', '') + p[19].strip() + p[20].strip()).strip()
+            piece = (p[17].strip() + eng.replace('[', '').replace(']', '').replace('{', '').replace('}', '') + p[19].strip() + p[20].strip()).strip()
             if piece:
                 verses.setdefault((book, ch, vs), []).append((int(p[2]), piece))
     out = []
@@ -228,6 +228,9 @@ def main():
     if os.path.exists(os.path.join(RAW, 'tipnr', 'tipnr.txt')):
         from . import factbook
         print('TIPNR entities', factbook.load(con))
+    if os.path.exists(os.path.join(RAW, 'xref', 'cross_references.txt')):
+        from . import passage
+        print('cross references and translation notes', passage.load(con))
     con.executescript('CREATE INDEX w_skey ON word(skey); CREATE INDEX w_ref ON word(book, ch, vs);'
                       'CREATE INDEX r_word ON rendering(word_id, version);')
     con.commit()

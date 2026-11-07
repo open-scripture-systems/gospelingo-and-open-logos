@@ -1,0 +1,104 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passage Companion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: reading with the margin open. Each verse in the main column; tap it and the margin shows where else Scripture speaks to it, notes on hard phrases, and who is named. */
+:root {
+  --paper: #f3f5f7; --sheet: #ffffff; --ink: #1c2430; --ink-2: #4a5566; --rule: #d9dee5; --focus: #2f5fb3;
+  --ot: #8a5a2b; --nt: #2f62ad; --note: #23897a; --name: #a63f6f;
+  --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff;
+  --ot: #d9a066; --nt: #6f9be0; --note: #4fc0ad; --name: #dc77a6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff;
+  --ot: #d9a066; --nt: #6f9be0; --note: #4fc0ad; --name: #dc77a6; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.6 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 700 28px/1.1 var(--greek); margin: 0; }
+h2 { font: 700 17px var(--greek); margin: 0 0 6px; }
+.lede { margin: 6px 0 0; color: var(--ink-2); max-width: 66ch; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-2); }
+.num { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; }
+select:focus-visible, button:focus-visible, .v:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 18px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; margin-top: 18px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .margin { position: static !important; max-height: none !important; } }
+.text { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; min-width: 0; }
+.passage-title { font: 700 22px var(--greek); margin: 0 0 10px; }
+.v { display: block; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; cursor: pointer; font: 18px/1.65 var(--greek); }
+.v sup { font: 600 11px var(--mono); color: var(--ink-2); margin-right: 4px; }
+.v:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.v.on { background: color-mix(in srgb, var(--nt) 12%, transparent); }
+.v .dots { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
+.v .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--k); display: inline-block; }
+.margin { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); display: grid; gap: 14px; max-height: calc(100vh - 40px); overflow: auto; min-width: 0; }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; min-width: 0; }
+.box h2 { display: flex; align-items: center; gap: 8px; }
+.box h2::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--k); }
+.xr { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.xr li { border-left: 3px solid var(--k); padding-left: 10px; }
+.xr .r { font: 600 13px var(--body); }
+.xr .t { font: 15px/1.5 var(--greek); color: var(--ink); }
+.notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 14px; }
+.notes .q { font: 16px var(--greek); }
+.notes .topic { font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--note); margin-left: 6px; }
+.names { display: flex; flex-wrap: wrap; gap: 6px; }
+.names span { border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; font-size: 14px; }
+.names small { color: var(--ink-2); }
+.empty { color: var(--ink-2); font-size: 14px; }
+.note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <h1>Passage Companion</h1>
+  <p class="lede">Read a passage with the margin open. Tap a verse to see where else Scripture speaks to it, notes on phrases that are hard to translate, and the people and places it names.</p>
+  <div class="row"><label class="label" for="psg">Passage</label><select id="psg"></select>
+    <span class="num"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ot)"></i> Old Testament echo &nbsp; <i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--note)"></i> translation note</span></div>
+  <div class="grid">
+    <section class="text" aria-label="Passage text"><h2 class="passage-title" id="title"></h2><div id="text"></div></section>
+    <aside class="margin" id="margin" aria-live="polite"></aside>
+  </div>
+  <p class="note">A free study aid from open material only, and a work in progress. Text: Berean Standard Bible (public domain). Cross references: OpenBible.info (CC BY 4.0), ranked by readers' votes, so they are suggestions to weigh, not a commentary. Notes: unfoldingWord Translation Notes (CC BY-SA 4.0), written to help translators, lightly cleaned of formatting. People and places: STEPBible TIPNR (CC BY 4.0). It does not include commentary, and it is not affiliated with any Bible software company.</p>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let cur = 0, sel = 0;
+try { const s = +localStorage.getItem('pc-psg'); if (DATA[s]) cur = s; } catch (e) {}
+$('psg').innerHTML = DATA.map((g, i) => `<option value="${i}">${esc(g.title)}</option>`).join('');
+$('psg').value = cur;
+$('psg').onchange = e => { cur = +e.target.value; sel = 0; try { localStorage.setItem('pc-psg', cur); } catch (err) {} render(); };
+function render() {
+  const g = DATA[cur];
+  $('title').textContent = g.title;
+  $('text').innerHTML = g.verses.map((v, i) => {
+    const ot = v.xrefs.some(x => x.testament === 'OT'), nt = v.notes.length;
+    return `<span class="v${i === sel ? ' on' : ''}" tabindex="0" role="button" data-i="${i}"><sup>${esc(v.ref.split(':').pop())}</sup>${esc(v.text)}<span class="dots">${ot ? '<i style="--k:var(--ot)" title="Old Testament echo"></i>' : ''}${nt ? '<i style="--k:var(--note)" title="translation note"></i>' : ''}</span></span>`;
+  }).join('');
+  $('text').querySelectorAll('.v').forEach(el => {
+    const go = () => { sel = +el.dataset.i; render(); if (innerWidth < 860) $('margin').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+    el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  });
+  const v = g.verses[sel];
+  const xr = v.xrefs.length ? `<ul class="xr">${v.xrefs.map(x => `<li style="--k:var(--${x.testament === 'OT' ? 'ot' : 'nt'})"><div class="r">${esc(x.ref)} <span class="num">${x.votes} votes</span></div><div class="t">${esc(x.text)}</div></li>`).join('')}</ul>` : '<p class="empty">No cross references with reader votes for this verse.</p>';
+  const nts = v.notes.length ? `<ul class="notes">${v.notes.map(n => `<li>${n.quote ? `<span class="q">${esc(n.quote)}</span>` : ''}${n.topic ? `<span class="topic">${esc(n.topic)}</span>` : ''}<div>${esc(n.note)}</div></li>`).join('')}</ul>` : '<p class="empty">No translation notes for this verse.</p>';
+  const nm = v.named.length ? `<div class="names">${v.named.map(e => `<span>${esc(e.name)} <small>${esc(e.kind)}</small></span>`).join('')}</div>` : '<p class="empty">No people or places named in this verse.</p>';
+  $('margin').innerHTML = `<div class="label">${esc(v.ref)}</div>
+    <section class="box" style="--k:var(--nt)"><h2>Read alongside</h2>${xr}</section>
+    <section class="box" style="--k:var(--note)"><h2>Notes on hard phrases</h2>${nts}</section>
+    <section class="box" style="--k:var(--name)"><h2>Named here</h2>${nm}</section>`;
+}
+render();
+</script>

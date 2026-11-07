@@ -16,3 +16,10 @@ mkdir -p data/raw/tipnr
 curl -sfL -o data/raw/tipnr/tipnr.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"
 python3 -I scripts/bsb_xlsx_to_tsv.py data/raw/bsb_tables.xlsx data/raw/bsb.tsv
 PYTHONPATH=src python3 -m ows.build
+mkdir -p data/raw/xref data/raw/tn
+curl -sfL -o data/raw/xref/cross-references.zip https://a.openbible.info/data/cross-references.zip
+(cd data/raw/xref && unzip -oq cross-references.zip)
+for b in MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV; do
+  curl -sfL -o "data/raw/tn/tn_$b.tsv" "https://git.door43.org/unfoldingWord/en_tn/raw/branch/master/tn_$b.tsv"
+done
+PYTHONPATH=src python3 -m ows.build
