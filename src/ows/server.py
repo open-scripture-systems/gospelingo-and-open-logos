@@ -6,12 +6,16 @@ GET /api/wheel/G4637?book=&versions=BSB,ULT,UST,TAGNT
 GET /api/verse/Jhn/1/14
 GET /api/sources
 GET /api/guide/Jhn.1.1-18
+GET /api/browse?q=[{"entity":"G4074G"},{"lemma":"G25","mood":"imperative"}]
+GET /api/entity/G4074G
+GET /api/study/G4637
 GET /api/passage/Mat.5.1-7.29?mood=imperative  (any morph field as a filter)
 """
 import json, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
-from . import api, filters, guide
+import json as _json
+from . import api, filters, guide, browse, factbook, study
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -51,6 +55,14 @@ class Handler(BaseHTTPRequestHandler):
                                                             'number', 'gender', 'strongs')}
                 rules = [{'name': 'match', 'where': where}] if where else []
                 return self._send(200, filters.passage(con, parts[2], rules))
+            if kind == 'browse':
+                return self._send(200, browse.search(con, _json.loads(q.get('q', '[]')), limit=200))
+            if kind == 'entity' and len(parts) == 3:
+                r = factbook.entry(con, parts[2])
+                return self._send(200 if r else 404, r or {'error': 'no such entity'})
+            if kind == 'study' and len(parts) == 3:
+                r = study.study(con, parts[2])
+                return self._send(200 if r else 404, r or {'error': 'no such lemma'})
             if kind == 'sources':
                 return self._send(200, api.sources(con))
             return self._send(404, {'error': 'not found'})

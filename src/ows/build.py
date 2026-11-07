@@ -153,6 +153,39 @@ def bsb_items():
             yield book, ch, vs, strong_key('G' + p[11].strip()), eng
 
 
+def bsb_verses():
+    """Assemble BSB verse text (public domain) from the Berean tables, in BSB word order."""
+    path = os.path.join(RAW, 'bsb.tsv')
+    if not os.path.exists(path):
+        return []
+    verses, book, ch, vs = {}, None, 0, 0
+    with open(path, encoding='utf8') as f:
+        f.readline()
+        for line in f:
+            p = line.rstrip('\n').split('\t')
+            p += [''] * (23 - len(p))
+            if p[12]:
+                m = re.match(r'(.+) (\d+):(\d+)$', p[12].strip())
+                if m:
+                    book = BSB_TO_BOOK.get(m.group(1))
+                    ch, vs = int(m.group(2)), int(m.group(3))
+            if not book or not p[2].strip().isdigit():
+                continue
+            eng = p[18].strip()
+            if eng in ('-', 'vvv', '. . .'):
+                eng = ''
+            piece = (p[17].strip() + eng.replace('[', '').replace(']', '') + p[19].strip() + p[20].strip()).strip()
+            if piece:
+                verses.setdefault((book, ch, vs), []).append((int(p[2]), piece))
+    out = []
+    for (b, c, v), parts in verses.items():
+        text = ' '.join(x for _, x in sorted(parts))
+        text = re.sub(r'\s+([,.;:!?\u2019\u201d)])', r'\1', text)
+        text = re.sub(r'([\u2018\u201c(])\s+', r'\1', text)
+        out.append((b, BOOKS.index(b), c, v, re.sub(r'\s+', ' ', text).strip()))
+    return out
+
+
 SCHEMA = '''
 CREATE TABLE word (id INTEGER PRIMARY KEY, book TEXT, bookno INT, ch INT, vs INT, wn INT, greek TEXT,
   translit TEXT, gloss_en TEXT, skey TEXT, strongs TEXT, morph TEXT, lemma TEXT, lex_gloss TEXT,
@@ -160,6 +193,7 @@ CREATE TABLE word (id INTEGER PRIMARY KEY, book TEXT, bookno INT, ch INT, vs INT
 CREATE TABLE variant_word (book TEXT, bookno INT, ch INT, vs INT, wn INT, greek TEXT, translit TEXT, gloss_en TEXT,
   skey TEXT, strongs TEXT, morph TEXT, lemma TEXT, lex_gloss TEXT, editions TEXT, meaning_var TEXT, spelling_var TEXT);
 CREATE TABLE rendering (word_id INT, version TEXT, english TEXT, norm TEXT);
+CREATE TABLE verse_text (book TEXT, bookno INT, ch INT, vs INT, text TEXT);
 CREATE TABLE source (version TEXT PRIMARY KEY, name TEXT, licence TEXT, url TEXT);
 '''
 SOURCES = [
@@ -188,6 +222,9 @@ def main():
             continue
         got, miss = attach(con, ver, items)
         print(ver, 'aligned', got, 'unmatched', miss)
+    vt = bsb_verses()
+    con.executemany('INSERT INTO verse_text VALUES (?,?,?,?,?)', vt)
+    print('BSB verses', len(vt))
     if os.path.exists(os.path.join(RAW, 'tipnr', 'tipnr.txt')):
         from . import factbook
         print('TIPNR entities', factbook.load(con))
