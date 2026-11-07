@@ -1,0 +1,8 @@
+Hi Dr. <name>,
+
+I'm Kentaro, a software engineer looking at seminary for next year. I've learned a lot from your Greek resources. I built a free tool from open data that shows how a Greek word is translated in every place it appears, here's dikaiosyne in Matthew: <link>
+
+Would it be useful for your students at all? I'd really value 10 minutes of honest feedback, even if it's "this misses the point".
+
+Thanks!
+Kentaro

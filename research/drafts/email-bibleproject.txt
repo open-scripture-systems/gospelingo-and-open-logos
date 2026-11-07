@@ -1,0 +1,8 @@
+Hi BibleProject team,
+
+I'm Kentaro, a software engineer who serves at a church in Berkeley. Your word study videos got me thinking, so I built a free tool from open data that shows how one Greek word is translated in every place it appears. For example skenoo in John 1:14: <link>
+
+It's rough and nowhere near Logos, but I think it could help people who watch the word studies go one step further into the text. Would anyone on your team be up for giving feedback?
+
+Thanks!
+Kentaro

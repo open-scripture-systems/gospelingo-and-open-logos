@@ -1,0 +1,8 @@
+Hi YouVersion team,
+
+I'm Kentaro, a software engineer in the Bay Area. I built a small free word study tool from open data (STEPBible, unfoldingWord, BSB). You tap a Greek word and see how each translation renders it in every verse: <link>
+
+I made a version that looks like it could sit inside a reading app, just as a design study. I'd love feedback, and I'd love to know if the Platform team ever works with people building tools like this.
+
+Thanks!
+Kentaro

@@ -1,0 +1,9 @@
+Title: I made a free tool that shows how one Greek word is translated across the NT, would love feedback
+
+I'm a software engineer at a church in Berkeley. I wanted a free way to see how a Greek word like skenoo ("to dwell, to tent") is translated in every verse, so I built one from open data (STEPBible, BSB, unfoldingWord). Nothing paid or copyrighted.
+
+John 1:14 says the Word "dwelt" among us, and the same word shows up in Revelation 21:3 when God dwells with his people. Seeing those together helped me a lot.
+
+It's here: <link>
+
+It's not Logos and doesn't try to be. What would make it actually useful for your Bible reading?

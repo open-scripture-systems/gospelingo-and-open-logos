@@ -1,0 +1,8 @@
+Hi FaithTech Silicon Valley team,
+
+I'm Kentaro, a software engineer in the East Bay. I've been building a free Bible word study tool from open data. It shows how one Greek word gets translated in every verse it shows up in: <link>
+
+I'd love to build stuff like this with other people. Is there a Create team or build night where it could fit? Either way I'm hoping to come Dec 6.
+
+Thanks!
+Kentaro
