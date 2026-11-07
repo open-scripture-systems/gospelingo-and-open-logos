@@ -188,6 +188,9 @@ def main():
             continue
         got, miss = attach(con, ver, items)
         print(ver, 'aligned', got, 'unmatched', miss)
+    if os.path.exists(os.path.join(RAW, 'tipnr', 'tipnr.txt')):
+        from . import factbook
+        print('TIPNR entities', factbook.load(con))
     con.executescript('CREATE INDEX w_skey ON word(skey); CREATE INDEX w_ref ON word(book, ch, vs);'
                       'CREATE INDEX r_word ON rendering(word_id, version);')
     con.commit()
