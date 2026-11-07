@@ -1,0 +1,16 @@
+# Published pages (private artifacts, K5 M1 Air Sonoma account)
+
+| Variant | Source | Link |
+|---|---|---|
+| base | dist/index.html | https://claude.ai/artifact/XR9MCnaRK3GbQa27DxU6c5 |
+| illustrated (story-first ministry, e.g. BibleProject) | dist/illustrated.html | https://claude.ai/artifact/HKVoGwFFbnwxdipg1UEGVD |
+| reading-app (e.g. YouVersion) | dist/reading-app.html | https://claude.ai/artifact/LAAviF1tMSqijDwKbycRzV |
+| acts2 | dist/acts2.html | https://claude.ai/artifact/Tco3NJeQwkJykN9NgQQGzS |
+| gateway | dist/gateway.html | https://claude.ai/artifact/9Pt8VX7sYyZvyfohdbd8KG |
+| biola | dist/biola.html | https://claude.ai/artifact/ASmPqMv3YkUitfUafbzjZH |
+| southern | dist/southern.html | https://claude.ai/artifact/Snouedu7vSFW89VqL9LaXY |
+| southeastern | dist/southeastern.html | https://claude.ai/artifact/DoeEECozqEQ9KEqZPUiQrB |
+| midwestern | dist/midwestern.html | https://claude.ai/artifact/M44kUHT8ej18vep8ZwsYH9 |
+
+Rebuild: `python3 scripts/export_demo.py && python3 scripts/build_variants.py && mv frontends/wheel/dist/base.html frontends/wheel/dist/index.html`.
+Every variant is a design study; none uses another organisation's logo, art or wording, and each says so on the page.
