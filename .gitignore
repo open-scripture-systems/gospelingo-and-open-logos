@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .DS_Store
 data/ows.sqlite
+frontends/lexicon.json
+frontends/study/dist/

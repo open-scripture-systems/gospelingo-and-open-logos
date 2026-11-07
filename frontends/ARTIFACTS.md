@@ -16,3 +16,4 @@ Rebuild: `python3 scripts/export_demo.py && python3 scripts/build_variants.py &&
 Every variant is a design study; none uses another organisation's logo, art or wording, and each says so on the page.
 | grammar lens (visual filters) | highlight/dist/index.html | https://claude.ai/artifact/SUmSbQ8Egvny9JbwyHwNck |
 | passage workbench (exegetical guide) | guide/dist/index.html | https://claude.ai/artifact/Sa7v75WN1EfVS7wZkeCEVp |
+| greek word study (any lemma) | study/dist/index.html (built, gitignored: python3 scripts/export_lexicon.py && python3 scripts/build_pages.py) | https://claude.ai/artifact/XTrBBYGzKywuQwd5xshDU4 |
