@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Word Wheel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +46,7 @@ svg#wheel { width: 100%; height: auto; display: block; max-width: 520px; margin:
 .legend li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center;
   padding: 5px 8px; border-radius: 6px; cursor: pointer; }
 .legend li:hover, .legend li.on { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+@media (max-width: 560px) { .legend li { grid-template-columns: 14px minmax(0, 1fr); } .legend .counts { grid-column: 2; white-space: normal; } }
 .chip { width: 14px; height: 14px; border-radius: 3px; }
 .counts { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .detail { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 3.2em; color: var(--ink-2); font-size: 14px; }
