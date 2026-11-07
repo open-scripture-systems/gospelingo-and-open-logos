@@ -5,11 +5,13 @@ GET /api/concordance/G1343?book=Mat
 GET /api/wheel/G4637?book=&versions=BSB,ULT,UST,TAGNT
 GET /api/verse/Jhn/1/14
 GET /api/sources
+GET /api/guide/Jhn.1.1-18
+GET /api/passage/Mat.5.1-7.29?mood=imperative  (any morph field as a filter)
 """
 import json, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
-from . import api
+from . import api, filters, guide
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -42,6 +44,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, api.wheel(con, parts[2], book, *( [versions] if versions else [])))
             if kind == 'verse' and len(parts) == 5:
                 return self._send(200, api.verse(con, parts[2], int(parts[3]), int(parts[4])))
+            if kind == 'guide' and len(parts) == 3:
+                return self._send(200, guide.guide(con, parts[2]))
+            if kind == 'passage' and len(parts) == 3:
+                where = {k: v for k, v in q.items() if k in ('pos', 'tense', 'voice', 'mood', 'person', 'case',
+                                                            'number', 'gender', 'strongs')}
+                rules = [{'name': 'match', 'where': where}] if where else []
+                return self._send(200, filters.passage(con, parts[2], rules))
             if kind == 'sources':
                 return self._send(200, api.sources(con))
             return self._send(404, {'error': 'not found'})

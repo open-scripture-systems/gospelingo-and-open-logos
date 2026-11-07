@@ -12,7 +12,7 @@ not a replacement for paid tools such as Logos, and it does not try to copy them
     python3 -m unittest discover -s tests       # demo cases, counts checked against STEPBible
     PYTHONPATH=src python3 -m ows.server 8765   # JSON API on 127.0.0.1
 
-Endpoints: `/api/lemma/G4637`, `/api/concordance/G1343?book=Mat`, `/api/wheel/G4637?versions=BSB,ULT,UST,TAGNT`,
+Endpoints: `/api/guide/Jhn.1.1-18`, `/api/passage/Mat.5.1-7.29?mood=imperative`, `/api/lemma/G4637`, `/api/concordance/G1343?book=Mat`, `/api/wheel/G4637?versions=BSB,ULT,UST,TAGNT`,
 `/api/verse/Jhn/1/14`, `/api/sources`.
 
 ## Demo cases

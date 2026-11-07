@@ -45,7 +45,7 @@ def norm_render(text):
 
 
 def load_tagnt(con):
-    rows = []
+    rows, others = [], []
     for path in sorted(glob.glob(os.path.join(RAW, 'tagnt-*.txt'))):
         with open(path, encoding='utf8') as f:
             for line in f:
@@ -53,18 +53,22 @@ def load_tagnt(con):
                 if not m:
                     continue
                 p = line.rstrip('\n').split('\t')
-                if len(p) < 6 or 'NA28' not in p[5]:
+                if len(p) < 6:
                     continue
+                p += [''] * (8 - len(p))
                 book, ch, vs, wn = m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))
                 strongs, _, morph = p[3].partition('=')
                 lemma, _, gloss = p[4].partition('=')
                 gm = re.match(r'(.*?)\s*\((.*)\)\s*$', p[1])
                 greek, translit = (gm.group(1), gm.group(2)) if gm else (p[1], '')
                 nfc = lambda x: unicodedata.normalize('NFC', x)
-                rows.append((book, BOOKS.index(book), ch, vs, wn, nfc(greek), translit, p[2].strip(),
-                             strong_key(strongs), strongs, morph, nfc(lemma), gloss))
+                row = (book, BOOKS.index(book), ch, vs, wn, nfc(greek), translit, p[2].strip(),
+                       strong_key(strongs), strongs, morph, nfc(lemma), gloss, p[5], nfc(p[6].strip()), nfc(p[7].strip()))
+                (rows if 'NA28' in p[5] else others).append(row)
     rows.sort(key=lambda r: (r[1], r[2], r[3], r[4]))
-    con.executemany('INSERT INTO word VALUES (NULL,?,?,?,?,?,?,?,?,?,?,?,?,?)', rows)
+    others.sort(key=lambda r: (r[1], r[2], r[3], r[4]))
+    con.executemany('INSERT INTO word VALUES (NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', rows)
+    con.executemany('INSERT INTO variant_word VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', others)
     return len(rows)
 
 
@@ -151,7 +155,10 @@ def bsb_items():
 
 SCHEMA = '''
 CREATE TABLE word (id INTEGER PRIMARY KEY, book TEXT, bookno INT, ch INT, vs INT, wn INT, greek TEXT,
-  translit TEXT, gloss_en TEXT, skey TEXT, strongs TEXT, morph TEXT, lemma TEXT, lex_gloss TEXT);
+  translit TEXT, gloss_en TEXT, skey TEXT, strongs TEXT, morph TEXT, lemma TEXT, lex_gloss TEXT,
+  editions TEXT, meaning_var TEXT, spelling_var TEXT);
+CREATE TABLE variant_word (book TEXT, bookno INT, ch INT, vs INT, wn INT, greek TEXT, translit TEXT, gloss_en TEXT,
+  skey TEXT, strongs TEXT, morph TEXT, lemma TEXT, lex_gloss TEXT, editions TEXT, meaning_var TEXT, spelling_var TEXT);
 CREATE TABLE rendering (word_id INT, version TEXT, english TEXT, norm TEXT);
 CREATE TABLE source (version TEXT PRIMARY KEY, name TEXT, licence TEXT, url TEXT);
 '''
