@@ -1,0 +1,16 @@
+#!/bin/sh
+# Download the open sources into data/raw (about 120 MB), then build data/ows.sqlite.
+set -e
+cd "$(dirname "$0")/.."
+mkdir -p data/raw/ult data/raw/ust
+B="https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Translators%20Amalgamated%20OT%2BNT"
+curl -sfL -o data/raw/tagnt-mat-jhn.txt "$B/TAGNT%20Mat-Jhn%20-%20Translators%20Amalgamated%20Greek%20NT%20-%20STEPBible.org%20CC-BY.txt"
+curl -sfL -o data/raw/tagnt-act-rev.txt "$B/TAGNT%20Act-Rev%20-%20Translators%20Amalgamated%20Greek%20NT%20-%20STEPBible.org%20CC-BY.txt"
+for f in 41-MAT 42-MRK 43-LUK 44-JHN 45-ACT 46-ROM 47-1CO 48-2CO 49-GAL 50-EPH 51-PHP 52-COL 53-1TH 54-2TH \
+         55-1TI 56-2TI 57-TIT 58-PHM 59-HEB 60-JAS 61-1PE 62-2PE 63-1JN 64-2JN 65-3JN 66-JUD 67-REV; do
+  curl -sfL -o "data/raw/ult/$f.usfm" "https://git.door43.org/unfoldingWord/en_ult/raw/branch/master/$f.usfm"
+  curl -sfL -o "data/raw/ust/$f.usfm" "https://git.door43.org/unfoldingWord/en_ust/raw/branch/master/$f.usfm"
+done
+curl -sfL -o data/raw/bsb_tables.xlsx https://bereanbible.com/bsb_tables.xlsx
+python3 -I scripts/bsb_xlsx_to_tsv.py data/raw/bsb_tables.xlsx data/raw/bsb.tsv
+PYTHONPATH=src python3 -m ows.build
