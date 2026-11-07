@@ -62,6 +62,9 @@ svg { display: block; width: 100%; height: auto; }
 .plot .pt.on { opacity: 1; }
 .plot .lab { fill: var(--ink); font: 600 11px var(--body); }
 .refs { font: 13px var(--mono); color: var(--ink-2); max-height: 12em; overflow: auto; }
+.gnames { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.gnames a { color: var(--person); text-decoration-thickness: 1px; }
+.gk { font-family: var(--greek); font-size: 17px; }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
 </style>
 
@@ -83,6 +86,7 @@ svg { display: block; width: 100%; height: auto; }
 
 <script>
 const DATA = /*DATA*/null;
+const STUDY_URL = 'https://claude.ai/artifact/XTrBBYGzKywuQwd5xshDU4';
 const B = DATA.books, E = DATA.e;
 const NAMES = { Mat:'Matthew',Mrk:'Mark',Luk:'Luke',Jhn:'John',Act:'Acts',Rom:'Romans','1Co':'1 Corinthians','2Co':'2 Corinthians',Gal:'Galatians',Eph:'Ephesians',Php:'Philippians',Col:'Colossians','1Th':'1 Thessalonians','2Th':'2 Thessalonians','1Ti':'1 Timothy','2Ti':'2 Timothy',Tit:'Titus',Phm:'Philemon',Heb:'Hebrews',Jas:'James','1Pe':'1 Peter','2Pe':'2 Peter','1Jn':'1 John','2Jn':'2 John','3Jn':'3 John',Jud:'Jude',Rev:'Revelation' };
 const KIND = { person: 'People', place: 'Places', other: 'Things and groups' };
@@ -112,11 +116,13 @@ function link(name) {
 }
 function show(i) {
   cur = i;
-  const [name, k, desc, brief, short, lat, lon, rel, refs] = E[i];
+  const [name, k, desc, brief, short, lat, lon, rel, refs, greek] = E[i];
+  const gk = (greek || []).filter(g => DATA.lex && DATA.lex[g]);
   const by = new Array(B.length).fill(0); refs.forEach(r => by[Math.floor(r / 1e6)]++);
   const rels = [['Parents', rel[0]], ['Siblings', rel[1]], ['Married to', rel[2]], ['Children', rel[3]]].filter(r => r[1].length);
   $('card').innerHTML = `<div class="box"><div class="title"><span class="big">${esc(name)}</span><span class="kind" style="--k:var(--${k})">${esc(KIND[k])}</span><span class="num">${refs.length} mentions in the NT</span></div>
     ${brief ? `<p class="brief">${esc(brief)}</p>` : ''}<p class="short">${esc(short || desc)}</p>
+    ${gk.length ? `<p class="gnames"><span class="label">Greek name${gk.length > 1 ? 's' : ''}</span> ${gk.map(g => `<a href="${STUDY_URL}#${g}" target="_blank" rel="noopener"><span class="gk">${esc(DATA.lex[g])}</span> <span class="num">${g}</span></a>`).join(' · ')}</p>` : ''}
     ${rels.length ? `<dl class="rel">${rels.map(r => `<dt>${r[0]}</dt><dd>${r[1].map(link).join(', ')}</dd>`).join('')}</dl>` : ''}</div>
     <div class="two"><div class="box"><h2>Where the NT names ${esc(name)}</h2><svg id="bars" class="bars" role="img"></svg></div>
     ${k === 'place' && lat != null ? `<div class="box"><h2>Relative position</h2><div class="label">NT places named at least 3 times</div><svg id="plot" class="plot" role="img" aria-label="Plot of ${esc(name)} among other NT places"></svg></div>` : ''}</div>
