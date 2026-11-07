@@ -228,6 +228,9 @@ def main():
     if os.path.exists(os.path.join(RAW, 'tipnr', 'tipnr.txt')):
         from . import factbook
         print('TIPNR entities', factbook.load(con))
+    if glob.glob(os.path.join(RAW, 'tahot', 'tahot-*.txt')):
+        from . import hebrew
+        print('TAHOT words, BSB aligned, unmatched', hebrew.load(con))
     if os.path.exists(os.path.join(RAW, 'xref', 'cross_references.txt')):
         from . import passage
         print('cross references and translation notes', passage.load(con))

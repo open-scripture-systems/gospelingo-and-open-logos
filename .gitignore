@@ -8,3 +8,5 @@ frontends/lexicon.json
 frontends/study/dist/
 frontends/browser.json
 frontends/browser/dist/
+frontends/hlexicon.json
+frontends/hstudy/

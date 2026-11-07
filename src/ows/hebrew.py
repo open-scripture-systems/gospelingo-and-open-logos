@@ -1,0 +1,123 @@
+"""Hebrew Old Testament from STEPBible TAHOT (CC BY 4.0), with BSB renderings aligned word by word.
+
+TAHOT words can hold several morphemes ("in/ beginning"); the main lexeme is the root dStrong in column 9
+(for example H2617A, hesed "loyalty"; H2617B is a different word, "shame"). Keys keep STEPBible's letter so
+homographs stay apart. A second use of a word in one verse is marked _A, _B; that suffix is dropped.
+"""
+import glob, os, re, unicodedata
+from collections import Counter, OrderedDict
+
+from .build import RAW
+from .api import sense_key
+from .build import norm_render
+
+REF = re.compile(r'^([1-3]?[A-Z][a-z]+)\.(\d+)\.(\d+)(?:\([^)]*\))?#(\d+)=(\S+)')
+LEX = re.compile(r'\{(H\d+[A-Za-z]?)=([^=]+)=([^}]*)\}')
+OT = ['Gen', 'Exo', 'Lev', 'Num', 'Deu', 'Jos', 'Jdg', 'Rut', '1Sa', '2Sa', '1Ki', '2Ki', '1Ch', '2Ch', 'Ezr', 'Neh',
+      'Est', 'Job', 'Psa', 'Pro', 'Ecc', 'Sng', 'Isa', 'Jer', 'Lam', 'Ezk', 'Dan', 'Hos', 'Jol', 'Amo', 'Oba', 'Jon',
+      'Mic', 'Nam', 'Hab', 'Zep', 'Hag', 'Zec', 'Mal']
+BSB_OT = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua', 'Judges', 'Ruth', '1 Samuel', '2 Samuel',
+          '1 Kings', '2 Kings', '1 Chronicles', '2 Chronicles', 'Ezra', 'Nehemiah', 'Esther', 'Job', 'Psalm',
+          'Proverbs', 'Ecclesiastes', 'Song of Solomon', 'Isaiah', 'Jeremiah', 'Lamentations', 'Ezekiel', 'Daniel',
+          'Hosea', 'Joel', 'Amos', 'Obadiah', 'Jonah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai',
+          'Zechariah', 'Malachi']
+NAMES = dict(zip(OT, BSB_OT))
+
+
+def base(k):
+    m = re.match(r'H0*(\d+)', k or '')
+    return 'H%04d' % int(m.group(1)) if m else ''
+
+
+def load(con):
+    con.executescript('''
+    DROP TABLE IF EXISTS hword; DROP TABLE IF EXISTS hrendering;
+    CREATE TABLE hword (id INTEGER PRIMARY KEY, book TEXT, bookno INT, ch INT, vs INT, wn INT, kind TEXT, hebrew TEXT,
+      translit TEXT, gloss TEXT, key TEXT, base TEXT, morph TEXT, lemma TEXT, lex_gloss TEXT);
+    CREATE TABLE hrendering (word_id INT, version TEXT, english TEXT, norm TEXT);''')
+    rows = []
+    for path in sorted(glob.glob(os.path.join(RAW, 'tahot', 'tahot-*.txt'))):
+        with open(path, encoding='utf8') as f:
+            for line in f:
+                m = REF.match(line)
+                if not m:
+                    continue
+                p = line.rstrip('\n').split('\t')
+                p += [''] * (12 - len(p))
+                key = p[8].split('_')[0].strip()
+                if not key:
+                    continue
+                lem = next((x for x in LEX.findall(p[11]) if x[0] == key), None)
+                book = m.group(1)
+                rows.append((book, OT.index(book), int(m.group(2)), int(m.group(3)), int(m.group(4)), m.group(5),
+                             unicodedata.normalize('NFC', p[1]), p[2], p[3].strip(), key, base(key), p[5],
+                             unicodedata.normalize('NFC', lem[1]) if lem else '', lem[2].split('»')[0].strip(': ') if lem else ''))
+    rows.sort(key=lambda r: (r[1], r[2], r[3], r[4]))
+    con.executemany('INSERT INTO hword VALUES (NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', rows)
+    con.execute("INSERT INTO hrendering SELECT id, 'TAHOT', gloss, '' FROM hword")
+    con.executemany("UPDATE hrendering SET norm = ? WHERE rowid = ?",
+                    [(norm_render(re.sub(r'[<>]', '', e).replace('/', ' ')), i) for i, e in con.execute("SELECT rowid, english FROM hrendering")])
+    got, miss = _align_bsb(con)
+    con.executescript('CREATE INDEX hw_key ON hword(key); CREATE INDEX hw_base ON hword(base); CREATE INDEX hr_w ON hrendering(word_id, version);')
+    return len(rows), got, miss
+
+
+def _align_bsb(con):
+    by_name = dict(zip(BSB_OT, OT))
+    by_name['Psalms'] = 'Psa'
+    idx = {}
+    for wid, book, ch, vs, b in con.execute('SELECT id, book, ch, vs, base FROM hword ORDER BY id'):
+        idx.setdefault((book, ch, vs, b), []).append(wid)
+    seen, out, miss, book, ch, vs = {}, [], 0, None, 0, 0
+    with open(os.path.join(RAW, 'bsb.tsv'), encoding='utf8') as f:
+        f.readline()
+        for line in f:
+            p = line.rstrip('\n').split('\t')
+            p += [''] * (23 - len(p))
+            if p[12]:
+                m = re.match(r'(.+) (\d+):(\d+)$', p[12].strip())
+                if m:
+                    book = by_name.get(m.group(1))
+                    ch, vs = int(m.group(2)), int(m.group(3))
+            if not book or p[4] != 'Hebrew' or not p[10].strip().isdigit():
+                continue
+            eng = p[18].strip()
+            if eng in ('', '-', 'vvv', '. . .'):
+                continue
+            k = (book, ch, vs, 'H%04d' % int(p[10]))
+            n = seen.get(k, 0)
+            seen[k] = n + 1
+            ids = idx.get(k)
+            if ids and n < len(ids):
+                out.append((ids[n], 'BSB', eng, norm_render(eng)))
+            else:
+                miss += 1
+    con.executemany('INSERT INTO hrendering VALUES (?,?,?,?)', out)
+    return len(out), miss
+
+
+def study(con, key, versions=('BSB', 'TAHOT')):
+    rows = con.execute('SELECT * FROM hword WHERE key=? ORDER BY id', (key,)).fetchall()
+    if not rows:
+        return None
+    lemma = Counter((r['lemma'], r['lex_gloss']) for r in rows).most_common(1)[0][0]
+    by_book = OrderedDict((b, 0) for b in OT)
+    for r in rows:
+        by_book[r['book']] += 1
+    rings = []
+    for v in versions:
+        labs = Counter()
+        refs = {}
+        aligned = 0
+        for r in rows:
+            x = con.execute('SELECT norm, english FROM hrendering WHERE word_id=? AND version=?', (r['id'], v)).fetchone()
+            if not x:
+                continue
+            aligned += 1
+            lab = sense_key(x['norm'])
+            labs[lab] += 1
+            refs.setdefault(lab, []).append('%s %d:%d' % (r['book'], r['ch'], r['vs']))
+        rings.append({'version': v, 'aligned': aligned, 'unaligned': len(rows) - aligned,
+                      'slices': [{'label': l, 'count': n, 'refs': refs[l]} for l, n in labs.most_common()]})
+    return {'key': key, 'lemma': lemma[0], 'gloss': lemma[1], 'count': len(rows),
+            'by_book': [{'book': b, 'count': n} for b, n in by_book.items() if n], 'rings': rings}

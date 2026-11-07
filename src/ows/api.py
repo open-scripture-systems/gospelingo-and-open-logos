@@ -7,7 +7,7 @@ from .build import DB, BOOKS
 STOP = set('a an the of to for in on with by from at as into unto upon about this that these those it its '
            'he him his she her they them their we us our you your i me my is are was were be been being '
            'will shall would should may might can could do does did has have had and or but not no who whom '
-           'which what whose so then there here also even'.split())
+           'which what whose so then there here also even according'.split())
 IRREGULAR = {'dwelt': 'dwell', 'dwelled': 'dwell', 'dwelling': 'dwell', 'dwells': 'dwell', 'lived': 'live',
              'living': 'live', 'lives': 'live', 'righteously': 'righteous', 'justly': 'just'}
 
@@ -38,6 +38,11 @@ def sense_key(norm):
                 w = w[:-len(suf)]
                 break
         out.append(w)
+    last = out[-1]
+    if last.endswith('ies') and len(last) > 5:
+        out[-1] = last[:-3] + 'y'
+    elif last.endswith('s') and len(last) > 4 and not last.endswith(('ss', 'us', 'is')):
+        out[-1] = last[:-1]
     return ' '.join(out)
 
 

@@ -1,10 +1,35 @@
-"""Inline JSON data into the Grammar Lens and Passage Workbench templates (one self-contained page each)."""
+"""Inline JSON data into each page template (one self-contained page each). The Word Study template serves both
+the Greek and the Hebrew page; markers like /*H1*/ are filled per page."""
 import os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for name, data in (('highlight', 'passages.json'), ('guide', 'guides.json'), ('study', 'lexicon.json'), ('factbook', 'factbook.json'), ('browser', 'browser.json'), ('passage', 'passage-guides.json')):
-    tpl = open(os.path.join(root, 'frontends', name, 'template.html'), encoding='utf8').read()
+HE_SRC_GREEK = ('Greek words, lemmas, glosses and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge), NA28 words. '
+                'Renderings: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0), STEPBible glosses.')
+HE_SRC = ('Hebrew words, lemmas and glosses: STEPBible TAHOT (CC BY 4.0, Tyndale House Cambridge), Leningrad Codex based. '
+          'Renderings: Berean Standard Bible (public domain), STEPBible glosses. Forms are shown with their STEPBible gloss.')
+PAGES = [  # (template folder, data file, output folder, replacements)
+    ('highlight', 'passages.json', 'highlight', {}),
+    ('guide', 'guides.json', 'guide', {}),
+    ('study', 'lexicon.json', 'study', {}),
+    ('study', 'hlexicon.json', 'hstudy', {
+        '/*TITLE*/Greek Word Study': 'Hebrew Word Study', '/*H1*/Greek Word Study': 'Hebrew Word Study',
+        '/*LEDE*/Every word of the Greek New Testament: where it appears, the forms it takes, how open English translations carry it, and other Greek words they translate the same way.':
+            'Every word of the Hebrew Old Testament: where it appears, the forms it takes, how open English renderings carry it, and other Hebrew words they translate the same way.',
+        '/*PH*/σκηνόω, dwell, G4637': 'חֶסֶד, kindness, H2617',
+        '/*SRC*/' + HE_SRC_GREEK: HE_SRC, 'lists other Greek words': 'lists other Hebrew words',
+        'Find a word: Greek, English gloss': 'Find a word: Hebrew, English gloss'}),
+    ('factbook', 'factbook.json', 'factbook', {}),
+    ('browser', 'browser.json', 'browser', {}),
+    ('passage', 'passage-guides.json', 'passage', {}),
+]
+for tpl_dir, data, out_dir, rep in PAGES:
+    s = open(os.path.join(root, 'frontends', tpl_dir, 'template.html'), encoding='utf8').read()
+    for a, b in rep.items():
+        assert a in s, (out_dir, a[:50])
+        s = s.replace(a, b)
+    for m in ('/*TITLE*/', '/*H1*/', '/*LEDE*/', '/*PH*/', '/*SRC*/'):
+        s = s.replace(m, '')
     d = open(os.path.join(root, 'frontends', data), encoding='utf8').read().replace('</', '<\\/')
-    out = os.path.join(root, 'frontends', name, 'dist', 'index.html')
+    out = os.path.join(root, 'frontends', out_dir, 'dist', 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w', encoding='utf8').write(tpl.replace('/*DATA*/null', d))
+    open(out, 'w', encoding='utf8').write(s.replace('/*DATA*/null', d))
     print(out, os.path.getsize(out))
