@@ -1,0 +1,182 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammar Lens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a marked-up page of Greek. Lenses (rules) on top, the text below as word tiles, a parse card that follows the selection. */
+:root {
+  --paper: #f3f5f7; --sheet: #ffffff; --ink: #1c2430; --ink-2: #4a5566; --rule: #d9dee5; --focus: #2f5fb3;
+  --l1: #c27a1f; --l2: #2f62ad; --l3: #23897a; --l4: #a63f6f; --l5: #6d7d22; --l6: #7d52b8;
+  --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff;
+  --l1: #e0a24f; --l2: #6f9be0; --l3: #4fc0ad; --l4: #dc77a6; --l5: #a8bb4d; --l6: #ad8ae6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff;
+  --l1: #e0a24f; --l2: #6f9be0; --l3: #4fc0ad; --l4: #dc77a6; --l5: #a8bb4d; --l6: #ad8ae6; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 700 28px/1.1 var(--greek); margin: 0; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--ink-2); max-width: 64ch; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-2); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 18px; }
+select, button { font: inherit; color: var(--ink); }
+select { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; }
+.lens { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule); background: var(--sheet);
+  border-radius: 999px; padding: 5px 12px 5px 8px; cursor: pointer; }
+.lens .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.lens[aria-pressed="false"] { opacity: .55; }
+.lens[aria-pressed="false"] .dot { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+.lens .n { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lens .x { border: 0; background: none; color: var(--ink-2); padding: 0 0 0 4px; cursor: pointer; }
+button:focus-visible, select:focus-visible, .w:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.add { border: 1px dashed var(--rule); background: transparent; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.builder { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding: 10px 12px;
+  border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; margin-top: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .card { position: static !important; } }
+.text { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; min-width: 0; }
+.verse { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.verse:last-child { border-bottom: 0; }
+.vref { font: 12px var(--mono); color: var(--ink-2); width: 100%; }
+.w { display: inline-flex; flex-direction: column; align-items: center; padding: 2px 5px 3px; border-radius: 6px; cursor: pointer;
+  border-bottom: 3px solid transparent; transition: background-color .15s ease; }
+.w .g { font: 19px/1.3 var(--greek); }
+.w .e { font-size: 11.5px; color: var(--ink-2); line-height: 1.2; max-width: 9em; text-align: center; }
+.plain .w .e { display: none; }
+.w.hit { background: color-mix(in srgb, var(--c) 18%, transparent); border-bottom-color: var(--c); }
+.w.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+.card { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--sheet); border: 1px solid var(--rule);
+  border-radius: 12px; padding: 16px; min-width: 0; }
+.card .big { font: 700 26px var(--greek); }
+.card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 12px 0; font-size: 14px; }
+.card dt { color: var(--ink-2); }
+.card dd { margin: 0; }
+.card .btn { border: 1px solid var(--rule); background: transparent; border-radius: 8px; padding: 6px 10px; cursor: pointer; width: 100%; margin-top: 6px; }
+.note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+.note a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .w { transition: none; } }
+</style>
+
+<div class="wrap">
+  <h1>Grammar Lens</h1>
+  <p class="lede">Turn on a lens to color every word that fits it. Commands, aorist verbs, a single Greek word: see the shape of a passage at a glance. Tap any word for its parse.</p>
+
+  <div class="row">
+    <label class="label" for="psg">Passage</label>
+    <select id="psg"></select>
+    <label class="label" for="gl"><input type="checkbox" id="gl" checked> English under each word</label>
+  </div>
+  <div class="row" id="lenses" aria-label="Lenses"></div>
+  <div class="builder" id="builder" hidden>
+    <span class="label">New lens</span>
+    <select id="b-pos" aria-label="Part of speech"></select>
+    <select id="b-tense" aria-label="Tense"></select>
+    <select id="b-mood" aria-label="Mood"></select>
+    <select id="b-voice" aria-label="Voice"></select>
+    <select id="b-case" aria-label="Case"></select>
+    <button class="add" id="b-go">Add lens</button>
+  </div>
+
+  <div class="grid">
+    <section class="text" id="text" aria-label="Greek text"></section>
+    <aside class="card" id="card" aria-live="polite"><div class="label">Selected word</div><p>Tap a word to see its lemma, gloss and parse.</p></aside>
+  </div>
+
+  <p class="note">A free study aid from open data. Greek text, lemmas and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English under each word: Berean Standard Bible (public domain), shown where it aligns one to one. Not affiliated with any Bible software company.</p>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const F = { pos: 0, tense: 0, mood: 0, voice: 0, case: 0 };
+const OPTS = {
+  pos: ['verb', 'noun', 'adjective', 'pronoun', 'article', 'preposition', 'conjunction', 'adverb', 'particle'],
+  tense: ['present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect'],
+  mood: ['indicative', 'subjunctive', 'optative', 'imperative', 'infinitive', 'participle'],
+  voice: ['active', 'middle', 'passive', 'middle or passive', 'middle deponent', 'passive deponent', 'middle or passive deponent'],
+  case: ['nominative', 'genitive', 'dative', 'accusative', 'vocative'] };
+const COLORS = ['var(--l1)', 'var(--l2)', 'var(--l3)', 'var(--l4)', 'var(--l5)', 'var(--l6)'];
+let lenses = [
+  { name: 'Commands', where: { pos: 'verb', mood: 'imperative' }, on: true },
+  { name: 'Aorist indicative', where: { pos: 'verb', tense: 'aorist', mood: 'indicative' }, on: false },
+  { name: 'Participles', where: { mood: 'participle' }, on: false },
+  { name: 'Genitives', where: { case: 'genitive' }, on: false },
+];
+let state = { p: 0, sel: null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const match = (w, where) => Object.entries(where).every(([k, v]) => k === 'strongs' ? w[4] === v : w[6][k] === v);
+const colorOf = i => COLORS[i % COLORS.length];
+
+function renderPicker() {
+  $('psg').innerHTML = DATA.passages.map((p, i) => `<option value="${i}">${esc(p.name)}</option>`).join('');
+  $('psg').value = state.p;
+}
+function counts() {
+  const words = DATA.passages[state.p].verses.flatMap(v => v[1]);
+  return lenses.map(l => words.filter(w => match(w, l.where)).length);
+}
+function renderLenses() {
+  const n = counts();
+  $('lenses').innerHTML = lenses.map((l, i) => `<span class="lens" role="button" tabindex="0" aria-pressed="${l.on}" data-i="${i}" style="--c:${colorOf(i)}"><span class="dot"></span>${esc(l.name)} <span class="n">${n[i]}</span>${i >= 4 ? `<button class="x" data-x="${i}" aria-label="Remove ${esc(l.name)}">×</button>` : ''}</span>`).join('') +
+    `<button class="add" id="add">+ Lens</button>`;
+  $('lenses').querySelectorAll('.lens').forEach(el => {
+    const t = () => { const l = lenses[+el.dataset.i]; l.on = !l.on; renderLenses(); paint(); };
+    el.addEventListener('click', e => { if (e.target.dataset.x) return; t(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+  $('lenses').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { lenses.splice(+b.dataset.x, 1); renderLenses(); paint(); });
+  $('add').onclick = () => { $('builder').hidden = !$('builder').hidden; };
+}
+function renderText() {
+  const P = DATA.passages[state.p];
+  $('text').innerHTML = P.verses.map((v, vi) => `<div class="verse"><div class="vref">${esc(v[0])}</div>` +
+    v[1].map((w, wi) => `<span class="w" tabindex="0" role="button" data-v="${vi}" data-w="${wi}" aria-label="${esc(w[0])}, ${esc(w[2])}"><span class="g">${esc(w[0])}</span><span class="e">${esc(w[3] || w[2])}</span></span>`).join('') + '</div>').join('');
+  $('text').querySelectorAll('.w').forEach(el => {
+    const pick = () => select(+el.dataset.v, +el.dataset.w);
+    el.addEventListener('click', pick);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+  paint();
+}
+function paint() {
+  const P = DATA.passages[state.p];
+  $('text').querySelectorAll('.w').forEach(el => {
+    const w = P.verses[+el.dataset.v][1][+el.dataset.w];
+    const i = lenses.findIndex(l => l.on && match(w, l.where));
+    el.classList.toggle('hit', i >= 0);
+    el.style.setProperty('--c', i >= 0 ? colorOf(i) : 'transparent');
+    el.classList.toggle('sel', !!state.sel && state.sel[0] === +el.dataset.v && state.sel[1] === +el.dataset.w);
+  });
+}
+function select(vi, wi) {
+  state.sel = [vi, wi]; paint();
+  const w = DATA.passages[state.p].verses[vi][1][wi], m = w[6];
+  const rows = [['Lemma', `<span style="font-family:var(--greek);font-size:17px">${esc(w[5])}</span> <span class="label">${esc(w[4])}</span>`],
+    ['Gloss', esc(w[2])], ['BSB', esc(w[3] || 'not aligned')], ['Part', esc(m.pos)]]
+    .concat(['tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].filter(k => m[k]).map(k => [k[0].toUpperCase() + k.slice(1), esc(m[k])]))
+    .concat([['Code', `<span style="font-family:var(--mono)">${esc(m.code)}</span>`]]);
+  $('card').innerHTML = `<div class="label">${esc(DATA.passages[state.p].verses[vi][0])}</div><div class="big">${esc(w[0])}</div><div style="color:var(--ink-2)">${esc(w[1])}</div>` +
+    `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>` +
+    `<button class="btn" id="lw">Color every ${esc(w[5])}</button>` +
+    (m.pos === 'verb' && m.mood ? `<button class="btn" id="lf">Color every ${esc(m.tense)} ${esc(m.mood)}</button>` : '');
+  $('lw').onclick = () => { lenses.push({ name: w[5], where: { strongs: w[4] }, on: true }); renderLenses(); paint(); };
+  if ($('lf')) $('lf').onclick = () => { lenses.push({ name: `${m.tense} ${m.mood}`, where: { pos: 'verb', tense: m.tense, mood: m.mood }, on: true }); renderLenses(); paint(); };
+}
+for (const k in OPTS) $('b-' + k).innerHTML = `<option value="">any ${k === 'pos' ? 'part of speech' : k}</option>` + OPTS[k].map(o => `<option>${o}</option>`).join('');
+$('b-go').onclick = () => {
+  const where = {}; for (const k in OPTS) { const v = $('b-' + k).value; if (v) where[k] = v; }
+  if (!Object.keys(where).length) return;
+  lenses.push({ name: Object.values(where).join(' '), where, on: true }); $('builder').hidden = true; renderLenses(); paint();
+};
+$('psg').onchange = e => { state.p = +e.target.value; state.sel = null; renderLenses(); renderText(); };
+$('gl').onchange = e => $('text').classList.toggle('plain', !e.target.checked);
+renderPicker(); renderLenses(); renderText();
+</script>
