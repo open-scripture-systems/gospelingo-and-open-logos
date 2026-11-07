@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.lang = "en";</script>
 <title>New Testament Factbook</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -119,7 +120,7 @@ function show(i) {
     ${rels.length ? `<dl class="rel">${rels.map(r => `<dt>${r[0]}</dt><dd>${r[1].map(link).join(', ')}</dd>`).join('')}</dl>` : ''}</div>
     <div class="two"><div class="box"><h2>Where the NT names ${esc(name)}</h2><svg id="bars" class="bars" role="img"></svg></div>
     ${k === 'place' && lat != null ? `<div class="box"><h2>Relative position</h2><div class="label">NT places named at least 3 times</div><svg id="plot" class="plot" role="img" aria-label="Plot of ${esc(name)} among other NT places"></svg></div>` : ''}</div>
-    <div class="box"><h2>Every mention</h2><div class="refs">${refs.map(ref).join(', ')}</div></div>`;
+    <div class="box"><h2>Every mention</h2><div class="refs" tabindex="0" role="region" aria-label="Every mention, scrollable">${refs.map(ref).join(', ')}</div></div>`;
   $('card').querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
   const used = B.map((b, j) => [b, by[j]]).filter(x => x[1]), max = Math.max(1, ...used.map(x => x[1])), svg = $('bars'), W = 360, rh = 17;
   svg.setAttribute('viewBox', `0 0 ${W} ${used.length * rh + 4}`); svg.setAttribute('aria-label', used.map(x => `${NAMES[x[0]]} ${x[1]}`).join(', '));

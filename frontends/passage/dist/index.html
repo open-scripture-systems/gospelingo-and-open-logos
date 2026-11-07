@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.lang = "en";</script>
 <title>Passage Companion</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -7,7 +8,7 @@
 /* Layout: reading with the margin open. Each verse in the main column; tap it and the margin shows where else Scripture speaks to it, notes on hard phrases, and who is named. */
 :root {
   --paper: #f3f5f7; --sheet: #ffffff; --ink: #1c2430; --ink-2: #4a5566; --rule: #d9dee5; --focus: #2f5fb3;
-  --ot: #8a5a2b; --nt: #2f62ad; --note: #23897a; --name: #a63f6f;
+  --ot: #8a5a2b; --nt: #2f62ad; --note: #1b6f62; --name: #a63f6f;
   --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -66,7 +67,7 @@ select:focus-visible, button:focus-visible, .v:focus-visible { outline: 2px soli
     <span class="num"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ot)"></i> Old Testament echo &nbsp; <i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--note)"></i> translation note</span></div>
   <div class="grid">
     <section class="text" aria-label="Passage text"><h2 class="passage-title" id="title"></h2><div id="text"></div></section>
-    <aside class="margin" id="margin" aria-live="polite"></aside>
+    <aside class="margin" id="margin" aria-live="polite" tabindex="0" aria-label="Margin for the selected verse"></aside>
   </div>
   <p class="note">A free study aid from open material only, and a work in progress. Text: Berean Standard Bible (public domain). Cross references: OpenBible.info (CC BY 4.0), ranked by readers' votes, so they are suggestions to weigh, not a commentary. Notes: unfoldingWord Translation Notes (CC BY-SA 4.0), written to help translators, lightly cleaned of formatting. People and places: STEPBible TIPNR (CC BY 4.0). It does not include commentary, and it is not affiliated with any Bible software company.</p>
 </div>

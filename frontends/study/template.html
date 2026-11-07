@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.lang = "en";</script>
 <title>/*TITLE*/Greek Word Study</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -53,10 +54,10 @@ svg { display: block; width: 100%; height: auto; }
 .dim .slice { opacity: .2; } .dim .slice.on { opacity: 1; }
 .ringname { font: 500 10px var(--mono); fill: var(--ink-2); }
 .legend { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 3px; }
-.legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; cursor: pointer; }
-.legend li.on, .legend li:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.legend > div { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; cursor: pointer; }
+.legend > div.on, .legend > div:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .sw { width: 12px; height: 12px; border-radius: 3px; }
-@media (max-width: 560px) { .legend li { grid-template-columns: 12px minmax(0, 1fr); } .legend .num { grid-column: 2; white-space: normal; } }
+@media (max-width: 560px) { .legend > div { grid-template-columns: 12px minmax(0, 1fr); } .legend .num { grid-column: 2; white-space: normal; } }
 .refs { font: 13px var(--mono); color: var(--ink-2); margin-top: 10px; max-height: 9.5em; overflow: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 td, th { padding: 5px 6px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
@@ -84,8 +85,8 @@ td.gk { font-size: 17px; }
     <div class="stack">
       <section class="box" aria-labelledby="h-eng"><h2 id="h-eng">How it is translated</h2><div class="label">each ring is one translation; tap a slice</div>
         <svg id="rings" viewBox="0 0 440 440" role="group" aria-label="Rendering rings"></svg>
-        <ul class="legend" id="legend"></ul>
-        <div class="refs" id="refs" aria-live="polite"></div>
+        <div class="legend" id="legend" role="group" aria-label="Renderings"></div>
+        <div class="refs" id="refs" aria-live="polite" tabindex="0" role="region" aria-label="Verses for the selected rendering"></div>
       </section>
     </div>
     <div class="stack">
@@ -201,9 +202,9 @@ function drawRings() {
   svg.classList.toggle('dim', !!sel);
   $('legend').innerHTML = cm.order.slice(0, 9).map(l => {
     const per = LEG.map(v => { const [top, idx] = rings[v], j = top.indexOf(l); return `${v} ${j < 0 ? 0 : idx.filter(i => i === j).length}`; }).join(' · ');
-    return `<li tabindex="0" role="button" data-l="${esc(l)}" class="${l === sel ? 'on' : ''}"><span class="sw" style="background:${cm.m[l]}"></span><span>${esc(l)}</span><span class="num">${per}</span></li>`;
+    return `<div tabindex="0" role="button" data-l="${esc(l)}" class="${l === sel ? 'on' : ''}"><span class="sw" style="background:${cm.m[l]}"></span><span>${esc(l)}</span><span class="num">${per}</span></div>`;
   }).join('');
-  $('legend').querySelectorAll('li').forEach(li => { li.onclick = () => pick(li.dataset.l); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(li.dataset.l); } }; });
+  $('legend').querySelectorAll('div').forEach(li => { li.onclick = () => pick(li.dataset.l); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(li.dataset.l); } }; });
   if (!sel) { $('refs').textContent = N <= 40 ? 'All: ' + occ.map(ref).join(', ') : `Tap a slice to list where each translation says it. First: ${ref(occ[0])}.`; return; }
   $('refs').innerHTML = LEG.map(v => { const [top, idx] = rings[v], j = top.indexOf(sel); const rs = j < 0 ? [] : occ.filter((_, i) => idx[i] === j);
     return `<b>${v}</b> ${rs.length}${rs.length ? ': ' + rs.slice(0, 60).map(ref).join(', ') + (rs.length > 60 ? ' …' : '') : ''}`; }).join('<br>');

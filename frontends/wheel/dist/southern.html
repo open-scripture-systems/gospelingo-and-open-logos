@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.lang = "en";</script>
 <title>Word Wheel, Southern</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,10 +46,10 @@ svg#wheel { width: 100%; height: auto; display: block; max-width: 520px; margin:
 .ring { animation: grow .5s cubic-bezier(.2,.7,.2,1) both; transform-box: view-box; transform-origin: 50% 50%; }
 @media (prefers-reduced-motion: reduce) { .ring { animation: none; } .slice { transition: none; } }
 .legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
-.legend li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+.legend > div { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: center;
   padding: 5px 8px; border-radius: 6px; cursor: pointer; }
-.legend li:hover, .legend li.on { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-@media (max-width: 560px) { .legend li { grid-template-columns: 14px minmax(0, 1fr); } .legend .counts { grid-column: 2; white-space: normal; } }
+.legend > div:hover, .legend > div.on { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+@media (max-width: 560px) { .legend > div { grid-template-columns: 14px minmax(0, 1fr); } .legend .counts { grid-column: 2; white-space: normal; } }
 .chip { width: 14px; height: 14px; border-radius: 3px; }
 .counts { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .detail { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 3.2em; color: var(--ink-2); font-size: 14px; }
@@ -91,13 +92,13 @@ h1 { font-size: 40px; font-weight: 700; } h2 { font-size: 22px; }
   <div class="grid">
     <section class="panel" aria-label="Translation wheel">
       <svg id="wheel" viewBox="0 0 520 520" role="group" aria-label="Translation wheel"></svg>
-      <ul class="legend" id="legend" aria-label="Renderings"></ul>
+      <div class="legend" id="legend" role="group" aria-label="Renderings"></div>
       <div class="detail" id="detail" aria-live="polite">Tap a slice or a row in the list.</div>
     </section>
     <section class="panel" aria-labelledby="h-occ">
       <h2 id="h-occ">Every occurrence</h2>
       <div class="label" id="occ-sub"></div>
-      <div class="tbl"><table id="occ"><thead></thead><tbody></tbody></table></div>
+      <div class="tbl" tabindex="0" role="region" aria-label="Every occurrence, scrollable"><table id="occ"><thead></thead><tbody></tbody></table></div>
     </section>
   </div>
 
@@ -197,7 +198,7 @@ function renderWheel(view, cm) {
 function renderLegend(view, cm) {
   const ul = $('legend'); ul.innerHTML = '';
   cm.order.slice(0, 10).forEach(l => {
-    const li = document.createElement('li'); li.tabIndex = 0; li.setAttribute('role', 'button');
+    const li = document.createElement('div'); li.tabIndex = 0; li.setAttribute('role', 'button');
     if (state.sel === l) li.classList.add('on');
     const per = RING_ORDER.slice().reverse().map(v => { const r = view.wheel.rings.find(x => x.version === v); const s = r && r.slices.find(x => x.label === l); return `${v} ${s ? s.count : 0}`; }).join(' · ');
     li.innerHTML = `<span class="chip" style="background:${cm.map[l]}"></span><span>${l}</span><span class="counts">${per}</span>`;
@@ -205,7 +206,7 @@ function renderLegend(view, cm) {
     li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(l); } };
     ul.appendChild(li);
   });
-  if (cm.order.length > 10) { const li = document.createElement('li'); li.innerHTML = `<span class="chip" style="background:var(--s0)"></span><span>${cm.order.length - 10} more, each rare</span><span></span>`; li.style.cursor = 'default'; ul.appendChild(li); }
+  if (cm.order.length > 10) { const li = document.createElement('div'); li.innerHTML = `<span class="chip" style="background:var(--s0)"></span><span>${cm.order.length - 10} more, each rare</span><span></span>`; li.style.cursor = 'default'; ul.appendChild(li); }
 }
 
 function renderDetail(view, label) {

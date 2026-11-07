@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.lang = "en";</script>
 <title>Passage Workbench</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -53,7 +54,7 @@ td.g { font: 18px var(--greek); white-space: nowrap; }
 td.g small { display: block; font: italic 12.5px var(--greek); color: var(--ink-2); }
 td.l .gk { font-size: 15px; }
 .tag { display: inline-block; font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px;
-  border-radius: 4px; margin: 2px 4px 0 0; color: var(--sheet); background: var(--k); }
+  border-radius: 4px; margin: 2px 4px 0 0; color: var(--ink); background: color-mix(in srgb, var(--k) 18%, var(--sheet)); border: 1px solid var(--k); }
 td.p { font-size: 13px; color: var(--ink-2); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
 </style>
@@ -74,7 +75,7 @@ td.p { font-size: 13px; color: var(--ink-2); }
 
   <section class="words" aria-labelledby="h-words">
     <h2 id="h-words">Every word</h2>
-    <div class="tbl"><table id="tbl"><thead><tr><th>Greek</th><th>Lemma</th><th>Parse</th><th>BSB</th><th>ULT</th><th>UST</th></tr></thead><tbody></tbody></table></div>
+    <div class="tbl" tabindex="0" role="region" aria-label="Every word, scrollable"><table id="tbl"><thead><tr><th>Greek</th><th>Lemma</th><th>Parse</th><th>BSB</th><th>ULT</th><th>UST</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <p class="note">A free study aid from open data and a work in progress. Greek text, lemmas, morphology and edition data: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0). Counts are NA28 words as tagged by STEPBible. Edition abbreviations: NA28 and NA27 Nestle-Aland, Tyn Tyndale House GNT, SBL SBL GNT, WH Westcott and Hort, Treg Tregelles, TR Textus Receptus, Byz Byzantine. It does not include commentary, and it is not affiliated with any Bible software company.</p>
