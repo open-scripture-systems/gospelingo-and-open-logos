@@ -1,6 +1,6 @@
 # open-word-study
 
-A free, open Bible word study tool: Greek interlinear, concordance by lemma, and a translation wheel
+Free, open tools for the Greek New Testament: word study, translation wheel, grammar highlighting, passage guide, verse finder and factbook. It started as a word study with a translation wheel
 that shows how each occurrence of a word is rendered across several open English translations.
 
 It is built only from open data and an original design. It is a study aid and a work in progress; it is

@@ -1,0 +1,49 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Word Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a short shelf of tools. A plain statement of what this is, then one row per tool with what it helps you see. */
+:root {
+  --paper: #f3f5f7; --sheet: #ffffff; --ink: #1c2430; --ink-2: #4a5566; --rule: #d9dee5; --focus: #2f5fb3; --accent: #2f62ad;
+  --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff; --accent: #8fb3ff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff; --accent: #8fb3ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 700 34px/1.1 var(--greek); margin: 0; }
+.verse { font: italic 19px/1.5 var(--greek); color: var(--ink-2); margin: 14px 0 0; }
+.verse span { font-style: normal; font-size: 14px; font-family: var(--body); }
+p.lede { margin: 18px 0 0; max-width: 62ch; }
+ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; }
+a.tool { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 16px; text-decoration: none; color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+a.tool:hover { border-color: var(--accent); }
+a.tool:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a.tool b { font: 700 18px var(--greek); color: var(--accent); }
+a.tool span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 560px) { a.tool { grid-template-columns: minmax(0, 1fr); } }
+.note { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+</style>
+
+<div class="wrap">
+  <h1>Open Word Study</h1>
+  <p class="verse">“The Word became flesh and made His dwelling among us.” <span>John 1:14, BSB</span></p>
+  <p class="lede">Free tools for reading the Greek New Testament more closely, built only from open data. They are a side project and a work in progress, made to help people slow down with the words of Scripture. They are not a replacement for a full Bible software library, and feedback is very welcome.</p>
+  <ul>
+    <li><a class="tool" href="https://claude.ai/artifact/XTrBBYGzKywuQwd5xshDU4" target="_blank" rel="noopener"><b>Word Study</b><span>Any Greek word: where it appears, its forms, how open translations render it, and words translated the same way.</span></a></li>
+    <li><a class="tool" href="https://claude.ai/artifact/XR9MCnaRK3GbQa27DxU6c5" target="_blank" rel="noopener"><b>Word Wheel</b><span>One word, every occurrence, a ring per translation. Start with σκηνόω, "to dwell".</span></a></li>
+    <li><a class="tool" href="https://claude.ai/artifact/Sa7v75WN1EfVS7wZkeCEVp" target="_blank" rel="noopener"><b>Passage Workbench</b><span>A passage word by word: rare words, repeated words, and where Greek editions differ.</span></a></li>
+    <li><a class="tool" href="https://claude.ai/artifact/SUmSbQ8Egvny9JbwyHwNck" target="_blank" rel="noopener"><b>Grammar Lens</b><span>Color the commands, the aorists, or one word through a passage to see its shape.</span></a></li>
+    <li><a class="tool" href="https://claude.ai/artifact/XeddsR4NtNhiVW4j2Xvbww" target="_blank" rel="noopener"><b>Verse Finder</b><span>Verses that meet several conditions at once: words, people, places and grammar.</span></a></li>
+    <li><a class="tool" href="https://claude.ai/artifact/B9YXty85PkdBk2zwY6mVeT" target="_blank" rel="noopener"><b>Factbook</b><span>People, places and things the New Testament names, with every mention.</span></a></li>
+  </ul>
+  <p class="note">Data: STEPBible TAGNT and TIPNR (CC BY 4.0, Tyndale House Cambridge), Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0). Not affiliated with any Bible software company. Compiled by Kentaro Vadney.</p>
+</div>

@@ -6,3 +6,5 @@ __pycache__/
 data/ows.sqlite
 frontends/lexicon.json
 frontends/study/dist/
+frontends/browser.json
+frontends/browser/dist/

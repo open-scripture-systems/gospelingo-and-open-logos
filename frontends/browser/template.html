@@ -1,0 +1,199 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verse Finder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a query bench. Conditions stack on top like index cards; results below as a book chart, the matched forms, then the verses. */
+:root {
+  --paper: #f3f5f7; --sheet: #ffffff; --ink: #1c2430; --ink-2: #4a5566; --rule: #d9dee5; --focus: #2f5fb3; --bar: #2f62ad;
+  --c1: #2f62ad; --c2: #c27a1f; --c3: #23897a; --c4: #a63f6f;
+  --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff; --bar: #6f9be0;
+  --c1: #6f9be0; --c2: #e0a24f; --c3: #4fc0ad; --c4: #dc77a6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff; --bar: #6f9be0;
+  --c1: #6f9be0; --c2: #e0a24f; --c3: #4fc0ad; --c4: #dc77a6; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 700 28px/1.1 var(--greek); margin: 0; }
+h2 { font: 700 18px var(--greek); margin: 0 0 8px; }
+.lede { margin: 6px 0 0; color: var(--ink-2); max-width: 66ch; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-2); }
+.num { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gk { font-family: var(--greek); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.presets button, .add { font: inherit; font-size: 13px; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.add { border-style: dashed; background: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.conds { display: grid; gap: 10px; margin-top: 16px; }
+.cond { position: relative; display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 12px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px 10px 0; overflow: visible; }
+.cond .stripe { background: var(--k); border-radius: 10px 0 0 10px; margin: -10px 0 -10px 0; }
+.cond .body { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.cond .what { position: relative; flex: 1 1 220px; min-width: 0; }
+.cond input { width: 100%; font: 15px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 9px; }
+.cond select { font: 13px var(--body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 5px 6px; }
+.cond .x { border: 0; background: none; color: var(--ink-2); font-size: 18px; cursor: pointer; align-self: start; }
+.pick { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--k) 15%, transparent); }
+.pick button { border: 0; background: none; color: var(--ink-2); cursor: pointer; padding: 0; }
+.drop { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); list-style: none; margin: 0; padding: 4px; background: var(--sheet);
+  border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 280px; overflow: auto; }
+.drop li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 5px 7px; border-radius: 6px; cursor: pointer; }
+.drop li:hover, .drop li[aria-selected="true"] { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 22px; }
+.summary .big { font: 700 30px var(--greek); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+@media (max-width: 800px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px; min-width: 0; }
+svg { display: block; width: 100%; height: auto; }
+.bars text { font: 10px var(--mono); fill: var(--ink-2); }
+.bars .v { fill: var(--ink); }
+.forms { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 14px; }
+.forms li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.sw { width: 10px; height: 10px; border-radius: 2px; background: var(--k); }
+.verses { list-style: none; padding: 0; margin: 0; }
+.verses li { padding: 9px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; }
+@media (max-width: 560px) { .verses li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.verses .r { font: 13px var(--mono); color: var(--ink-2); }
+.verses .m { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.more { margin-top: 10px; }
+.note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <h1>Verse Finder</h1>
+  <p class="lede">Ask the New Testament a question with more than one part. Each condition matches a Greek word: a word, a person or place, a grammatical form, or a mix. A verse shows up when it meets every condition.</p>
+  <div class="presets" id="presets" aria-label="Examples"></div>
+  <div class="conds" id="conds"></div>
+  <div style="margin-top:10px"><button class="add" id="add">+ Add a condition</button></div>
+
+  <div class="summary" id="summary"></div>
+  <div class="grid" id="charts">
+    <section class="box" aria-labelledby="h-b"><h2 id="h-b">By book</h2><svg id="bars" class="bars" role="img"></svg></section>
+    <section class="box" aria-labelledby="h-f"><h2 id="h-f">Matched forms</h2><ul class="forms" id="forms"></ul></section>
+  </div>
+  <section class="box" style="margin-top:16px" aria-labelledby="h-v"><h2 id="h-v">Verses</h2><ul class="verses" id="verses"></ul>
+    <button class="add more" id="more" hidden>Show more</button></section>
+
+  <p class="note">A free study aid from open data. Greek words, lemmas and grammar: STEPBible TAGNT (CC BY 4.0), NA28 words. People and places: STEPBible TIPNR (CC BY 4.0), so a pronoun like "he" is not counted as the person. English text: Berean Standard Bible (public domain). Not affiliated with any Bible software company.</p>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const NAMES = { Mat:'Matthew',Mrk:'Mark',Luk:'Luke',Jhn:'John',Act:'Acts',Rom:'Romans','1Co':'1 Corinthians','2Co':'2 Corinthians',Gal:'Galatians',Eph:'Ephesians',Php:'Philippians',Col:'Colossians','1Th':'1 Thessalonians','2Th':'2 Thessalonians','1Ti':'1 Timothy','2Ti':'2 Timothy',Tit:'Titus',Phm:'Philemon',Heb:'Hebrews',Jas:'James','1Pe':'1 Peter','2Pe':'2 Peter','1Jn':'1 John','2Jn':'2 John','3Jn':'3 John',Jud:'Jude',Rev:'Revelation' };
+const G = { pos: ['verb', 'noun', 'adjective', 'pronoun', 'article', 'preposition', 'conjunction', 'adverb', 'particle'], tense: ['present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect'],
+  voice: ['active', 'middle', 'passive', 'middle or passive'], mood: ['indicative', 'subjunctive', 'optative', 'imperative', 'infinitive', 'participle'], case: ['nominative', 'genitive', 'dative', 'accusative', 'vocative'] };
+const COL = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const ref = n => `${NAMES[D.books[Math.floor(n / 1e6)]]} ${Math.floor(n / 1e3) % 1e3}:${n % 1e3}`;
+const LCOUNT = new Array(D.lemmas.length).fill(0), ECOUNT = new Array(D.ents.length).fill(0);
+D.verses.forEach(v => { for (let i = 0; i < v[2].length; i += 3) { LCOUNT[v[2][i]]++; if (v[2][i + 2] >= 0) ECOUNT[v[2][i + 2]]++; } });
+const LIDX = Object.fromEntries(D.lemmas.map((l, i) => [l[0], i])), EIDX = Object.fromEntries(D.ents.map((e, i) => [e[0], i]));
+const SEARCH = D.lemmas.map((l, i) => ({ t: 'l', i, g: strip(l[1]), e: (l[2] || '').toLowerCase(), n: LCOUNT[i] }))
+  .concat(D.ents.map((e, i) => ({ t: 'e', i, g: e[1].toLowerCase(), e: (e[3] || '').toLowerCase(), n: ECOUNT[i] })));
+let conds = [], shown = 60;
+
+const PRESETS = [
+  ['Peter and Jesus together', [{ e: 'G4074G' }, { e: 'G2424G' }]],
+  ['"Love" as a command', [{ l: 'G0025', mood: 'imperative' }]],
+  ['Faith and righteousness', [{ l: 'G4102' }, { l: 'G1343' }]],
+  ['Jerusalem', [{ e: 'H3389' }]],
+  ['Future passive verbs in Revelation-style lists', [{ pos: 'verb', tense: 'future', voice: 'passive' }]],
+];
+function load(p) {
+  conds = p.map(c => ({ l: c.l != null ? LIDX[c.l] : null, e: c.e != null ? EIDX[c.e] : null, pos: c.pos || '', tense: c.tense || '', voice: c.voice || '', mood: c.mood || '', case: c.case || '' }));
+  shown = 60; renderConds(); run();
+}
+$('presets').innerHTML = PRESETS.slice(0, 4).map((p, i) => `<button data-i="${i}">${esc(p[0])}</button>`).join('');
+$('presets').querySelectorAll('button').forEach(b => b.onclick = () => load(PRESETS[+b.dataset.i][1]));
+$('add').onclick = () => { conds.push({ l: null, e: null, pos: '', tense: '', voice: '', mood: '', case: '' }); renderConds(); const ins = document.querySelectorAll('.cond input'); if (ins.length) ins[ins.length - 1].focus(); };
+
+function renderConds() {
+  $('conds').innerHTML = conds.map((c, i) => {
+    const picks = (c.l != null ? `<span class="pick" style="--k:${COL[i % 4]}"><span class="gk">${esc(D.lemmas[c.l][1])}</span> ${esc(D.lemmas[c.l][2])}<button data-clr="l" aria-label="Clear word">×</button></span>` : '') +
+      (c.e != null ? `<span class="pick" style="--k:${COL[i % 4]}">${esc(D.ents[c.e][1])}<button data-clr="e" aria-label="Clear person or place">×</button></span>` : '');
+    const sel = Object.keys(G).map(k => `<select data-g="${k}" aria-label="${k}"><option value="">any ${k === 'pos' ? 'part of speech' : k}</option>${G[k].map(o => `<option${c[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>`).join('');
+    return `<div class="cond" data-i="${i}" style="--k:${COL[i % 4]}"><span class="stripe"></span><div class="body"><span class="label">Condition ${i + 1}</span>${picks}
+      <span class="what"><input placeholder="word, person or place: ἀγάπη, love, Peter" aria-label="Search for a word, person or place" autocomplete="off"><ul class="drop" hidden></ul></span>${sel}</div>
+      <button class="x" aria-label="Remove condition ${i + 1}">×</button></div>`;
+  }).join('');
+  document.querySelectorAll('.cond').forEach(div => {
+    const i = +div.dataset.i, c = conds[i], inp = div.querySelector('input'), drop = div.querySelector('.drop');
+    div.querySelector('.x').onclick = () => { conds.splice(i, 1); renderConds(); run(); };
+    div.querySelectorAll('[data-clr]').forEach(b => b.onclick = () => { c[b.dataset.clr] = null; renderConds(); run(); });
+    div.querySelectorAll('select').forEach(s => s.onchange = () => { c[s.dataset.g] = s.value; run(); });
+    let hits = [];
+    inp.oninput = () => {
+      const q = inp.value.trim(); if (!q) { drop.hidden = true; return; }
+      const s = strip(q), gk = /[Ͱ-Ͽἀ-῿]/.test(q);
+      hits = SEARCH.filter(x => x.n && (gk ? x.t === 'l' && x.g.startsWith(s) : (x.t === 'e' ? x.g.startsWith(s.toLowerCase()) : x.e.split(/[^a-z]+/).some(w => w.startsWith(s))))).sort((a, b) => b.n - a.n).slice(0, 10);
+      drop.innerHTML = hits.map((h, j) => h.t === 'l' ? `<li data-j="${j}"><span><span class="gk">${esc(D.lemmas[h.i][1])}</span> ${esc(D.lemmas[h.i][2])}</span><span class="num">word · ${h.n}×</span></li>`
+        : `<li data-j="${j}"><span>${esc(D.ents[h.i][1])} <span class="num">${esc(D.ents[h.i][3] || '')}</span></span><span class="num">${D.ents[h.i][2]} · ${h.n}×</span></li>`).join('');
+      drop.hidden = !hits.length;
+      drop.querySelectorAll('li').forEach(li => li.onmousedown = e => { e.preventDefault(); const h = hits[+li.dataset.j]; if (h.t === 'l') c.l = h.i; else c.e = h.i; renderConds(); run(); });
+    };
+    inp.onkeydown = e => { if (e.key === 'Enter' && hits[0]) { e.preventDefault(); const h = hits[0]; if (h.t === 'l') c.l = h.i; else c.e = h.i; renderConds(); run(); } if (e.key === 'Escape') drop.hidden = true; };
+    inp.onblur = () => setTimeout(() => { drop.hidden = true; }, 120);
+  });
+}
+
+function wordOk(c, v, k) {
+  const w = v[2];
+  if (c.l != null && w[k] !== c.l) return false;
+  if (c.e != null && w[k + 2] !== c.e) return false;
+  const p = D.codes[w[k + 1]];
+  for (const g of ['pos', 'tense', 'voice', 'mood', 'case']) if (c[g] && p[g] !== c[g] && !(g === 'voice' && c[g] === 'middle or passive' && /middle|passive/.test(p[g] || ''))) return false;
+  return true;
+}
+function active() { return conds.filter(c => c.l != null || c.e != null || c.pos || c.tense || c.voice || c.mood || c.case); }
+
+function run() {
+  const cs = active();
+  if (!cs.length) { $('summary').innerHTML = '<span class="num">Add a condition or pick an example above.</span>'; $('charts').hidden = true; $('verses').innerHTML = ''; $('more').hidden = true; return; }
+  const res = [], forms = new Map();
+  for (const v of D.verses) {
+    const found = [];
+    let ok = true;
+    for (const c of cs) {
+      let hit = -1;
+      for (let k = 0; k < v[2].length; k += 3) if (wordOk(c, v, k)) { hit = k; break; }
+      if (hit < 0) { ok = false; break; }
+      found.push(hit);
+    }
+    if (!ok) continue;
+    res.push(v);
+    cs.forEach((c, ci) => { for (let k = 0; k < v[2].length; k += 3) if (wordOk(c, v, k)) { const key = ci + '|' + v[2][k] + '|' + v[2][k + 1]; forms.set(key, (forms.get(key) || 0) + 1); } });
+  }
+  const by = new Array(D.books.length).fill(0); res.forEach(v => by[Math.floor(v[0] / 1e6)]++);
+  $('summary').innerHTML = `<span class="big">${res.length}</span><span class="num">verses meet ${cs.length === 1 ? 'the condition' : 'all ' + cs.length + ' conditions'}</span>`;
+  $('charts').hidden = !res.length;
+  const used = D.books.map((b, i) => [b, by[i]]).filter(x => x[1]), max = Math.max(1, ...used.map(x => x[1])), svg = $('bars'), W = 400, rh = 17;
+  svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${used.length * rh + 4}`); svg.setAttribute('aria-label', used.map(x => `${NAMES[x[0]]} ${x[1]}`).join(', '));
+  used.forEach(([b, n], j) => { const y = j * rh + 2, w = Math.max(2, (W - 80) * n / max);
+    el('text', { x: 0, y: y + 12 }, svg).textContent = b; el('rect', { x: 40, y: y + 3, width: w, height: rh - 7, rx: 2, fill: 'var(--bar)' }, svg);
+    el('text', { x: 46 + w, y: y + 12, class: 'v' }, svg).textContent = n; });
+  const top = [...forms.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  $('forms').innerHTML = top.map(([k, n]) => { const [ci, li, co] = k.split('|').map(Number), p = D.codes[co];
+    const parse = ['tense', 'voice', 'mood', 'case', 'number'].filter(x => p[x]).map(x => p[x]).join(' ') || p.pos;
+    return `<li><span class="sw" style="--k:${COL[conds.indexOf(cs[ci]) % 4]}"></span><span><span class="gk">${esc(D.lemmas[li][1])}</span> <span class="num">${esc(parse)}</span></span><span class="num">${n}</span></li>`; }).join('');
+  window.__res = res; shown = Math.min(shown, Math.max(60, shown)); renderVerses();
+}
+function renderVerses() {
+  const res = window.__res || [];
+  $('verses').innerHTML = res.slice(0, shown).map(v => `<li><span class="r">${esc(ref(v[0]))}</span><span>${esc(v[1]) || '<span class="num">no BSB text</span>'}</span></li>`).join('');
+  $('more').hidden = res.length <= shown; $('more').textContent = `Show more (${res.length - shown} left)`;
+}
+$('more').onclick = () => { shown += 100; renderVerses(); };
+load(PRESETS[0][1]);
+</script>

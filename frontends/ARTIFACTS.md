@@ -18,3 +18,5 @@ Every variant is a design study; none uses another organisation's logo, art or w
 | passage workbench (exegetical guide) | guide/dist/index.html | https://claude.ai/artifact/Sa7v75WN1EfVS7wZkeCEVp |
 | greek word study (any lemma) | study/dist/index.html (built, gitignored: python3 scripts/export_lexicon.py && python3 scripts/build_pages.py) | https://claude.ai/artifact/XTrBBYGzKywuQwd5xshDU4 |
 | new testament factbook | factbook/dist/index.html | https://claude.ai/artifact/B9YXty85PkdBk2zwY6mVeT |
+| verse finder (bible browser, morph search charts) | browser/dist/index.html (built, gitignored) | https://claude.ai/artifact/XeddsR4NtNhiVW4j2Xvbww |
+| home | home/index.html | https://claude.ai/artifact/DZQMQSyLy6Uje84AqijuJT |
