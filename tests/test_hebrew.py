@@ -28,6 +28,17 @@ class Hebrew(unittest.TestCase):
         labels = [x['label'] for x in bsb['slices'][:3]]
         self.assertIn('loving devotion', labels)
 
+    def test_hesed_wheel_and_concordance_shape(self):
+        w = hebrew.wheel(self.con, 'H2617A')
+        self.assertEqual(w['occurrences'], 245)
+        bsb = [r for r in w['rings'] if r['version'] == 'BSB'][0]
+        self.assertEqual(bsb['slices'][0]['label'], 'loving devotion')
+        self.assertTrue(bsb['slices'][0]['forms'])
+        occ = hebrew.concordance(self.con, 'H2617A')
+        self.assertEqual(len(occ), 245)
+        self.assertIn('Exo 34:6', [o['ref'] for o in occ])
+        self.assertNotIn('/', occ[0]['greek'])
+
     def test_genesis_1_1(self):
         w = self.con.execute("SELECT hebrew, key FROM hword WHERE book='Gen' AND ch=1 AND vs=1 ORDER BY wn").fetchall()
         self.assertEqual(len(w), 7)

@@ -108,6 +108,7 @@ def study(con, key, versions=('BSB', 'TAHOT')):
     for v in versions:
         labs = Counter()
         refs = {}
+        forms = {}
         aligned = 0
         for r in rows:
             x = con.execute('SELECT norm, english FROM hrendering WHERE word_id=? AND version=?', (r['id'], v)).fetchone()
@@ -117,7 +118,35 @@ def study(con, key, versions=('BSB', 'TAHOT')):
             lab = sense_key(x['norm'])
             labs[lab] += 1
             refs.setdefault(lab, []).append('%s %d:%d' % (r['book'], r['ch'], r['vs']))
+            forms.setdefault(lab, Counter())[x['english']] += 1
         rings.append({'version': v, 'aligned': aligned, 'unaligned': len(rows) - aligned,
-                      'slices': [{'label': l, 'count': n, 'refs': refs[l]} for l, n in labs.most_common()]})
+                      'slices': [{'label': l, 'count': n, 'refs': refs[l],
+                                  'forms': [f for f, _ in forms[l].most_common()]} for l, n in labs.most_common()]})
     return {'key': key, 'lemma': lemma[0], 'gloss': lemma[1], 'count': len(rows),
             'by_book': [{'book': b, 'count': n} for b, n in by_book.items() if n], 'rings': rings}
+
+
+def _tidy(e):
+    if not e:
+        return e
+    return re.sub(r'\s+', ' ', re.sub(r'[<>]', '', e).replace('/', ' ')).strip()
+
+
+def concordance(con, key, versions=('BSB', 'TAHOT')):
+    out = []
+    for r in con.execute('SELECT * FROM hword WHERE key=? ORDER BY id', (key,)):
+        rend = {x['version']: x['english'] for x in con.execute(
+            'SELECT version, english FROM hrendering WHERE word_id=?', (r['id'],))}
+        out.append({'ref': '%s %d:%d' % (r['book'], r['ch'], r['vs']), 'book': r['book'], 'ch': r['ch'], 'vs': r['vs'],
+                    'greek': r['hebrew'].replace('/', '').replace('\\', ''), 'translit': r['translit'].replace('/', ''),
+                    'morph': r['morph'], 'gloss': r['gloss'], 'renderings': {v: _tidy(rend.get(v)) for v in versions}})
+    return out
+
+
+def wheel(con, key):
+    """Same shape as api.wheel, for the static wheel pages."""
+    s = study(con, key)
+    if not s:
+        return None
+    return {'lemma': {'strongs': key, 'lemma': s['lemma'], 'gloss': s['gloss'], 'count': s['count']},
+            'scope': 'OT', 'occurrences': s['count'], 'rings': s['rings']}

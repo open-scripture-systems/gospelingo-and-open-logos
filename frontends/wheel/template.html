@@ -34,6 +34,8 @@ h1 { font: 700 28px/1.1 var(--greek); margin: 0; letter-spacing: .01em; text-wra
 .lede { margin: 6px 0 0; color: var(--ink-2); max-width: 62ch; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 22px 0 18px; align-items: center; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--sheet); }
+.seg#words { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 560px) { .seg#words { border-radius: 12px !important; } .seg#words button { flex: 1 1 40%; } }
 .seg button { font: inherit; color: var(--ink); background: transparent; border: 0; padding: 7px 14px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--rule); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
@@ -86,7 +88,7 @@ tr.hide { display: none; }
     <div>
       <div class="eyebrow">/*EYEBROW*/</div>
       <h1>/*H1*/Word Wheel</h1>
-      <p class="lede">How a Greek word is carried into English. Each ring is one open translation; each slice groups the places it uses the same English word. Pick a slice to see where.</p>
+      <p class="lede">How a Greek or Hebrew word is carried into English. Each ring is one open translation; each slice groups the places it uses the same English word. Pick a slice to see where.</p>
     </div>
   </header>
 
@@ -115,13 +117,15 @@ tr.hide { display: none; }
 
 <script>
 const DATA = /*DATA*/null;
-const RING_ORDER = ['TAGNT', 'UST', 'ULT', 'BSB']; // inner to outer
-const NAMES = { BSB: 'Berean Standard', ULT: 'unfoldingWord Literal', UST: 'unfoldingWord Simplified', TAGNT: 'STEPBible gloss' };
-const SCOPE_NAMES = { NT: 'New Testament', Mat: 'Matthew' };
+const RING_ALL = ['TAHOT', 'TAGNT', 'UST', 'ULT', 'BSB']; // inner to outer
+let RING_ORDER = RING_ALL;
+const NAMES = { BSB: 'Berean Standard', ULT: 'unfoldingWord Literal', UST: 'unfoldingWord Simplified', TAGNT: 'STEPBible gloss', TAHOT: 'STEPBible Hebrew gloss' };
+const SCOPE_NAMES = { NT: 'New Testament', Mat: 'Matthew', OT: 'Old Testament' };
 const BOOKS = { Mat:'Matthew',Mrk:'Mark',Luk:'Luke',Jhn:'John',Act:'Acts',Rom:'Romans','1Co':'1 Corinthians','2Co':'2 Corinthians',Gal:'Galatians',Eph:'Ephesians',Php:'Philippians',Col:'Colossians','1Th':'1 Thessalonians','2Th':'2 Thessalonians','1Ti':'1 Timothy','2Ti':'2 Timothy',Tit:'Titus',Phm:'Philemon',Heb:'Hebrews',Jas:'James','1Pe':'1 Peter','2Pe':'2 Peter','1Jn':'1 John','2Jn':'2 John','3Jn':'3 John',Jud:'Jude',Rev:'Revelation' };
+if (DATA.names) Object.assign(BOOKS, DATA.names);
 const nice = r => { const [b, cv] = r.split(' '); return (BOOKS[b] || b) + ' ' + cv; };
 let state = { sk: Object.keys(DATA.lemmas)[0], scope: 'NT', sel: null };
-try { const s = JSON.parse(localStorage.getItem('ww-state') || 'null'); if (s && DATA.lemmas[s.sk]) state = { ...state, sk: s.sk, scope: DATA.lemmas[s.sk].scopes[s.scope] ? s.scope : 'NT' }; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem('ww-state') || 'null'); if (s && DATA.lemmas[s.sk]) state = { ...state, sk: s.sk, scope: DATA.lemmas[s.sk].scopes[s.scope] ? s.scope : Object.keys(DATA.lemmas[s.sk].scopes)[0] }; } catch (e) {}
 const save = () => { try { localStorage.setItem('ww-state', JSON.stringify({ sk: state.sk, scope: state.scope })); } catch (e) {} };
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -149,11 +153,11 @@ function renderControls() {
     const L = DATA.lemmas[sk].lemma, b = document.createElement('button');
     b.innerHTML = `<span class="gk">${L.lemma}</span> <span class="tag">${sk}</span>`;
     b.setAttribute('aria-pressed', sk === state.sk);
-    b.onclick = () => { state.sk = sk; if (!DATA.lemmas[sk].scopes[state.scope]) state.scope = 'NT'; state.sel = null; save(); render(); };
+    b.onclick = () => { state.sk = sk; if (!DATA.lemmas[sk].scopes[state.scope]) state.scope = Object.keys(DATA.lemmas[sk].scopes)[0]; state.sel = null; save(); render(); };
     w.appendChild(b);
   }
   const s = $('scopes'); s.innerHTML = '';
-  for (const sc of ['NT', 'Mat']) {
+  for (const sc of Object.keys(DATA.lemmas[state.sk].scopes)) {
     const b = document.createElement('button'); b.textContent = SCOPE_NAMES[sc];
     const ok = !!DATA.lemmas[state.sk].scopes[sc];
     b.disabled = !ok; b.title = ok ? '' : 'This word does not occur in ' + SCOPE_NAMES[sc];
@@ -227,7 +231,7 @@ function renderDetail(view, label) {
 
 function renderTable(view, cm) {
   const t = $('occ'), vs = RING_ORDER.slice().reverse();
-  t.tHead.innerHTML = `<tr><th>Reference</th><th>Greek</th>${vs.map(v => `<th title="${NAMES[v]}">${v}</th>`).join('')}</tr>`;
+  t.tHead.innerHTML = `<tr><th>Reference</th><th>${state.scope === 'OT' ? 'Hebrew' : 'Greek'}</th>${vs.map(v => `<th title="${NAMES[v]}">${v}</th>`).join('')}</tr>`;
   const keyOf = {};
   view.wheel.rings.forEach(r => r.slices.forEach(s => s.refs.forEach(ref => { (keyOf[r.version + '|' + ref] ||= []).push(s.label); })));
   const seen = {};
@@ -240,7 +244,7 @@ function renderTable(view, cm) {
         return `<td>${lab && lab === state.sel ? `<span class="hl" style="--hl:${cm.map[lab]}">${txt}</span>` : txt}</td>`; }).join('') + '</tr>';
   }).join('');
   const shown = state.sel ? t.tBodies[0].querySelectorAll('tr:not(.hide)').length : view.occ.length;
-  $('occ-sub').textContent = state.sel ? `${shown} of ${view.occ.length} where any translation says “${state.sel}”` : `${view.occ.length} in ${SCOPE_NAMES[state.scope]}, NA28 text`;
+  $('occ-sub').textContent = state.sel ? `${shown} of ${view.occ.length} where any translation says “${state.sel}”` : `${view.occ.length} in ${SCOPE_NAMES[state.scope]}, ${state.scope === 'OT' ? 'Hebrew text' : 'NA28 text'}`;
 }
 
 function preview(label) {
@@ -253,6 +257,7 @@ function select(label) { state.sel = state.sel === label ? null : label; render(
 
 function render(keepWheel) {
   const view = DATA.lemmas[state.sk].scopes[state.scope], cm = colorMap(view);
+  RING_ORDER = RING_ALL.filter(v => view.wheel.rings.some(r => r.version === v));
   renderControls();
   if (!keepWheel) renderWheel(view, cm); else preview(null);
   renderLegend(view, cm); renderDetail(view, state.sel); renderTable(view, cm);
