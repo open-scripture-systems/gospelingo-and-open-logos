@@ -5,6 +5,7 @@ translation renders it here, and textual notes from TAGNT (editions that differ,
 instead). Also a passage summary: rare words (NT count at or under RARE), lemmas repeated in the passage, and the
 places where the Greek editions differ.
 """
+import re
 from collections import Counter
 
 from .filters import parse_morph, parse_range
@@ -14,6 +15,22 @@ RARE = 10
 ALL_EDITIONS = 'NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz'
 EDITION_NAMES = {'NA28': 'Nestle-Aland 28', 'NA27': 'Nestle-Aland 27', 'Tyn': 'Tyndale House GNT', 'SBL': 'SBL GNT',
                  'WH': 'Westcott and Hort', 'Treg': 'Tregelles', 'TR': 'Textus Receptus', 'Byz': 'Byzantine'}
+
+
+VAR_RE = re.compile(r'^\s*(\S+)\s*\(\w=([^)]*)\)\s*<?([^>-]*?)>?\s*-\s*G\d+\S*\s*in:\s*(\S+)')
+
+
+def clean_variant(text):
+    """'υἱός (T=huios) son - G5207=N-NSM in: Tyn+TR+Byz' -> 'υἱός (son) in Tyn, TR, Byz'."""
+    out = []
+    for part in re.split(r';\s*', text or ''):
+        m = VAR_RE.match(part)
+        if m:
+            g, _, gloss, eds = m.groups()
+            out.append('%s (%s) in %s' % (g, gloss.strip() or m.group(2), ', '.join(eds.split('+'))))
+        elif part.strip():
+            out.append(part.strip())
+    return '; '.join(out)
 
 
 def _missing(editions):
@@ -45,9 +62,16 @@ def guide(con, spec, versions=('BSB', 'ULT', 'UST')):
         ref = '%s %d:%d' % (r['book'], r['ch'], r['vs'])
         if not verses or verses[-1]['ref'] != ref:
             verses.append({'ref': ref, 'words': [], 'added_in_other_editions': added.get((r['ch'], r['vs']), [])})
+            runs = []
             for a in verses[-1]['added_in_other_editions']:
-                notes.append({'ref': ref, 'kind': 'added', 'text': '%s (%s) is in %s, not in NA28'
-                              % (a['greek'], a['gloss'], ', '.join(a['in']))})
+                if runs and runs[-1][0] == a['in']:
+                    runs[-1][1].append(a)
+                else:
+                    runs.append((a['in'], [a]))
+            for eds, ws in runs:
+                notes.append({'ref': ref, 'kind': 'added', 'text': '%s adds %s (%s)' % (
+                    ', '.join(eds), ' '.join(x['greek'] for x in ws),
+                    ' '.join(re.sub(r'[\[\]<>]', '', x['gloss']) for x in ws))})
         rend = {x['version']: x['english'] for x in con.execute(
             'SELECT version, english FROM rendering WHERE word_id=?', (r['id'],))}
         missing = _missing(r['editions'])
@@ -57,10 +81,11 @@ def guide(con, spec, versions=('BSB', 'ULT', 'UST')):
              'passage_count': inpassage[r['skey']], 'rare': nt.get(r['skey'], 0) <= RARE,
              'renderings': {v: rend.get(v) for v in versions},
              'not_in': missing, 'instead': r['meaning_var'] or None, 'spelling': r['spelling_var'] or None}
-        if missing:
-            notes.append({'ref': ref, 'kind': 'omitted', 'text': '%s is not in %s' % (r['greek'], ', '.join(missing))})
+        if missing and not r['meaning_var']:
+            notes.append({'ref': ref, 'kind': 'omitted', 'text': '%s (%s) is left out in %s' % (
+                r['greek'], re.sub(r'[\[\]<>]', '', r['gloss_en']), ', '.join(missing))})
         if r['meaning_var']:
-            notes.append({'ref': ref, 'kind': 'different', 'text': '%s: other editions read %s' % (r['greek'], r['meaning_var'])})
+            notes.append({'ref': ref, 'kind': 'different', 'text': 'NA28 %s, but %s' % (r['greek'], clean_variant(r['meaning_var']))})
         verses[-1]['words'].append(w)
     seen, rare, repeated = set(), [], []
     for r in rows:

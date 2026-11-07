@@ -1,0 +1,118 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passage Workbench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a study worksheet. What to notice first (rare words, repeated words, where editions differ), then every word in order. */
+:root {
+  --paper: #f3f5f7; --sheet: #ffffff; --ink: #1c2430; --ink-2: #4a5566; --rule: #d9dee5; --focus: #2f5fb3;
+  --rare: #a63f6f; --rep: #23897a; --var: #c27a1f;
+  --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff;
+  --rare: #dc77a6; --rep: #4fc0ad; --var: #e0a24f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff;
+  --rare: #dc77a6; --rep: #4fc0ad; --var: #e0a24f; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font: 700 28px/1.1 var(--greek); margin: 0; text-wrap: balance; }
+h2 { font: 700 18px var(--greek); margin: 0 0 8px; }
+.lede { margin: 6px 0 0; color: var(--ink-2); max-width: 64ch; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-2); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 18px; }
+select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; }
+select:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.notice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+@media (max-width: 900px) { .notice { grid-template-columns: minmax(0, 1fr); } }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; min-width: 0; }
+.box h2 { display: flex; align-items: center; gap: 8px; }
+.box h2::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--k); }
+.box ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.box li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
+.gk { font-family: var(--greek); font-size: 17px; }
+.num { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.empty { color: var(--ink-2); font-size: 14px; }
+.vnote { font-size: 14px; display: block !important; }
+.vnote .num { display: block; }
+.words { margin-top: 24px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th { text-align: left; font: 500 11px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2);
+  padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+td { padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr.vrow td { font: 600 12px var(--mono); color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+td.g { font: 18px var(--greek); white-space: nowrap; }
+td.g small { display: block; font: italic 12.5px var(--greek); color: var(--ink-2); }
+td.l .gk { font-size: 15px; }
+.tag { display: inline-block; font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px;
+  border-radius: 4px; margin: 2px 4px 0 0; color: var(--sheet); background: var(--k); }
+td.p { font-size: 13px; color: var(--ink-2); }
+.note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
+</style>
+
+<div class="wrap">
+  <h1>Passage Workbench</h1>
+  <p class="lede">Start a passage with what is worth slowing down for: rare words, words the author repeats, and places where Greek editions read differently. Then every word, in order, with its parse and three open translations.</p>
+  <div class="row">
+    <label class="label" for="psg">Passage</label>
+    <select id="psg"></select>
+  </div>
+
+  <div class="notice">
+    <section class="box" style="--k:var(--rare)" aria-labelledby="h-rare"><h2 id="h-rare">Rare words</h2><div class="label">10 or fewer times in the NT</div><ul id="rare"></ul></section>
+    <section class="box" style="--k:var(--rep)" aria-labelledby="h-rep"><h2 id="h-rep">Repeated here</h2><div class="label">nouns, verbs, adjectives, 3 or more times</div><ul id="rep"></ul></section>
+    <section class="box" style="--k:var(--var)" aria-labelledby="h-var"><h2 id="h-var">Editions differ</h2><div class="label">from STEPBible's edition data</div><ul id="var"></ul></section>
+  </div>
+
+  <section class="words" aria-labelledby="h-words">
+    <h2 id="h-words">Every word</h2>
+    <div class="tbl"><table id="tbl"><thead><tr><th>Greek</th><th>Lemma</th><th>Parse</th><th>BSB</th><th>ULT</th><th>UST</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <p class="note">A free study aid from open data and a work in progress. Greek text, lemmas, morphology and edition data: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0). Counts are NA28 words as tagged by STEPBible. Edition abbreviations: NA28 and NA27 Nestle-Aland, Tyn Tyndale House GNT, SBL SBL GNT, WH Westcott and Hort, Treg Tregelles, TR Textus Receptus, Byz Byzantine. It does not include commentary, and it is not affiliated with any Bible software company.</p>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BOOKS = { Mat:'Matthew',Jhn:'John',Rom:'Romans',Php:'Philippians' };
+const nice = r => { const [b, cv] = r.split(' '); return (BOOKS[b] || b) + ' ' + cv; };
+let cur = 0;
+try { const s = +localStorage.getItem('pw-psg'); if (DATA[s]) cur = s; } catch (e) {}
+function parse(m) {
+  return ['tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].filter(k => m[k]).map(k => m[k]).join(' ') || m.pos;
+}
+function render() {
+  const g = DATA[cur];
+  $('rare').innerHTML = g.rare.length ? g.rare.map(x => `<li><span><span class="gk">${esc(x.lemma)}</span> ${esc(x.gloss)}</span><span class="num">${x.nt_count}× NT</span></li>`).join('') : '<li class="empty">None in this passage.</li>';
+  $('rep').innerHTML = g.repeated.length ? g.repeated.map(x => `<li><span><span class="gk">${esc(x.lemma)}</span> ${esc(x.gloss)}</span><span class="num">${x.passage_count}× here</span></li>`).join('') : '<li class="empty">No content word appears 3 times.</li>';
+  $('var').innerHTML = g.textual_notes.length ? g.textual_notes.map(n => `<li class="vnote"><span class="num">${esc(nice(n.ref))}</span>${esc(n.text)}</li>`).join('') : '<li class="empty">All eight editions agree here.</li>';
+  const rows = [];
+  g.verses.forEach(v => {
+    rows.push(`<tr class="vrow"><td colspan="6">${esc(nice(v.ref))}</td></tr>`);
+    v.words.forEach(w => {
+      const tags = (w.rare ? '<span class="tag" style="--k:var(--rare)">rare</span>' : '') +
+        (w.passage_count >= 3 && ['noun', 'verb', 'adjective'].includes(w.morph.pos) ? `<span class="tag" style="--k:var(--rep)">${w.passage_count}× here</span>` : '') +
+        (w.not_in.length || w.instead ? '<span class="tag" style="--k:var(--var)">editions</span>' : '');
+      rows.push(`<tr><td class="g">${esc(w.greek)}<small>${esc(w.translit)}</small></td>` +
+        `<td class="l"><span class="gk">${esc(w.lemma)}</span> <span class="num">${esc(w.strongs)} · ${w.nt_count}× NT</span><br>${esc(w.lex_gloss)} ${tags}</td>` +
+        `<td class="p">${esc(parse(w.morph))}</td>` +
+        ['BSB', 'ULT', 'UST'].map(k => `<td>${w.renderings[k] ? esc(w.renderings[k]) : '<span class="label">not aligned</span>'}</td>`).join('') + '</tr>');
+    });
+  });
+  $('tbl').tBodies[0].innerHTML = rows.join('');
+}
+$('psg').innerHTML = DATA.map((g, i) => `<option value="${i}">${esc(g.name)}</option>`).join('');
+$('psg').value = cur;
+$('psg').onchange = e => { cur = +e.target.value; try { localStorage.setItem('pw-psg', cur); } catch (err) {} render(); };
+render();
+</script>
