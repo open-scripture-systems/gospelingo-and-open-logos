@@ -12,7 +12,8 @@ Sources for every org, school, job and event below: research/outreach-landscape.
    only after the tool is tested repeatedly.
 2. Kentaro picks which page to share and opens its sharing (the pages are private today; only he can change that).
    The `<link>` in each draft is filled with that page. Suggested: the home page, which links every tool,
-   https://claude.ai/artifact/DZQMQSyLy6Uje84AqijuJT (each linked tool page needs its sharing opened too).
+   now the public site https://vadneyk.github.io/open-word-study-site/ (Acts 2 styled, member-built note). The
+   custom-branded design studies stay private and are shared one to one.
    For BibleProject the illustrated wheel study and the Hebrew Word Study (hesed) fit best; for YouVersion the
    reading-app study; for the Greek professors the Passage Workbench and Word Study.
 3. Kentaro's rule on mail: one open thread per person, one message per recipient. Check Sent first.

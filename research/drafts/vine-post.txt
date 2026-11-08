@@ -1,0 +1,7 @@
+Hey everyone! I've been building free Bible study tools on the side and wanted to share.
+
+Pick a Greek or Hebrew word and you can see every place it shows up and how translations put it into English. Try hesed, God's loving devotion. Or skenoo in John 1:14, where the Word "dwelt" among us. There's a passage view too, with cross references and notes on hard phrases.
+
+All free, built from open data, no login. Still rough, so if something looks off or you have ideas let me know.
+
+https://vadneyk.github.io/open-word-study-site/

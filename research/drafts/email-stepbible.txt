@@ -1,6 +1,6 @@
 Hi STEPBible team,
 
-Thank you for TAGNT. I built a free word study tool on top of it (with credit, CC BY) that shows how BSB, ULT and UST render each occurrence of a Greek word: <link>
+Thank you for TAGNT. I built a free word study tool on top of it (with credit, CC BY) that shows how BSB, ULT and UST render each occurrence of a Greek word: https://vadneyk.github.io/open-word-study-site/
 
 While testing I checked my counts against your data, skenoo 5, dikaiosyne 92, dikaios 79. If you spot anything off in how I'm using it, I'd really like to know.
 

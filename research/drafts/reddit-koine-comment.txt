@@ -1,3 +1,3 @@
-I built a free tool for exactly this, from open data (STEPBible TAGNT, BSB, unfoldingWord). It shows every place a word appears and how a few open translations render each one. for skenoo it's here: <link>
+I built a free tool for exactly this, from open data (STEPBible TAGNT, BSB, unfoldingWord). It shows every place a word appears and how a few open translations render each one. for skenoo it's here: https://vadneyk.github.io/open-word-study-site/
 
 It's a side project and still rough, so if the counts or glosses look off please tell me.
