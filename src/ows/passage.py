@@ -54,6 +54,7 @@ def _bsb_all():
                 verses.setdefault((book, ch, vs), []).append((int(p[2]), piece))
     for (b, c, v), parts in verses.items():
         t = ' '.join(x for _, x in sorted(parts))
+        t = re.sub(r'<span class=\|reftext\|>.*?</span>|<[^>]*>', '', t)  # the tables carry display markup
         t = re.sub(r'\s+([,.;:!?’”)])', r'\1', t)
         t = re.sub(r'([‘“(])\s+', r'\1', t)
         yield b, c, v, re.sub(r'\s+', ' ', t).strip()

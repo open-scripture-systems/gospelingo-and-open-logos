@@ -180,6 +180,7 @@ def bsb_verses():
     out = []
     for (b, c, v), parts in verses.items():
         text = ' '.join(x for _, x in sorted(parts))
+        text = re.sub(r'<span class=\|reftext\|>.*?</span>|<[^>]*>', '', text)  # the tables carry display markup
         text = re.sub(r'\s+([,.;:!?\u2019\u201d)])', r'\1', text)
         text = re.sub(r'([\u2018\u201c(])\s+', r'\1', text)
         out.append((b, BOOKS.index(b), c, v, re.sub(r'\s+', ' ', text).strip()))

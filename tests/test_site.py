@@ -3,7 +3,7 @@ import json, os, re, shutil, subprocess, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
-TOOLS = ['word-study', 'hebrew', 'wheel', 'companion', 'workbench', 'lens', 'finder', 'factbook']
+TOOLS = ['reader', 'word-study', 'hebrew', 'wheel', 'companion', 'workbench', 'lens', 'finder', 'factbook']
 
 
 def page(folder=''):
@@ -58,6 +58,10 @@ class SiteTests(unittest.TestCase):
         for t in TOOLS:
             self.assertIn('href="../sources/"', page(t), t)
             self.assertNotIn('NOTICE.md', page(t)[-2000:], t)
+
+    def test_no_table_markup_leaks_into_text(self):
+        for t in ['companion', 'finder']:
+            self.assertNotIn('reftext', page(t), t)
 
     def test_no_private_links_or_parity_claims(self):
         for t in [''] + TOOLS + ['sources']:

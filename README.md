@@ -37,6 +37,7 @@ See NOTICE.md. The downloaded data and the built database are not committed.
 | Greek Word Study | Any NT word: where, forms, renderings, words translated the same way | https://claude.ai/artifact/XTrBBYGzKywuQwd5xshDU4 |
 | Hebrew Word Study | The same for every OT word (TAHOT, BSB) | https://claude.ai/artifact/N7yjH4Rbx35e9ZV1sufgv2 |
 | Word Wheel | One word, every occurrence, a ring per translation (plus 8 design studies) | https://claude.ai/artifact/XR9MCnaRK3GbQa27DxU6c5 |
+| Interlinear Reader | English first, the Greek or Hebrew word under each word, all 66 books (site only) | https://vadneyk.github.io/open-word-study-site/reader/ |
 | Passage Companion | Cross references, translation notes, people and places for a passage | https://claude.ai/artifact/3FA5TqMvivFDkB7iEaAiFD |
 | Passage Workbench | Word by word: rare and repeated words, where Greek editions differ | https://claude.ai/artifact/Sa7v75WN1EfVS7wZkeCEVp |
 | Grammar Lens | Color commands, aorists or one word through a passage | https://claude.ai/artifact/SUmSbQ8Egvny9JbwyHwNck |
@@ -48,7 +49,7 @@ All design-study variants of the wheel are listed in frontends/ARTIFACTS.md.
 ## Rebuilding the pages
 
     PYTHONPATH=src python3 -m ows.build
-    for s in export_demo export_passages export_guides export_lexicon export_hlexicon export_factbook export_browser export_passage_guides; do python3 scripts/$s.py; done
+    for s in export_demo export_passages export_guides export_lexicon export_hlexicon export_factbook export_browser export_passage_guides export_reader; do python3 scripts/$s.py; done
     python3 scripts/build_pages.py
     python3 scripts/build_variants.py && mv frontends/wheel/dist/base.html frontends/wheel/dist/index.html
 
@@ -57,5 +58,5 @@ time out); the Hebrew lexicon uses a compact encoding for that reason.
 
 ## Checks
 
-- `python3 -m unittest discover -s tests`: 53 tests, counts checked against STEPBible TAGNT and TAHOT.
+- `python3 -m unittest discover -s tests`: 60 tests, counts checked against STEPBible TAGNT and TAHOT.
 - Every page was checked at 375 px and in dark mode, and with axe (WCAG 2 A and AA): 0 violations on 2026-11-07.
