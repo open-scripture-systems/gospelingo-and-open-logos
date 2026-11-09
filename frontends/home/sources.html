@@ -1,0 +1,65 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sources and licences</title>
+<style>
+/* Layout: one card per dataset, so it reads on a phone without a sideways table. */
+:root { --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0; }
+h2 { font-size: 22px; margin: 32px 0 10px; }
+h3 { font-size: 17px; margin: 0; }
+p { max-width: 66ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.src { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.src li { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.src p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); }
+.src .lic { color: var(--ink); }
+</style>
+
+<div class="wrap">
+  <h1>Sources and licences</h1>
+  <p>Everything on this site comes from openly licensed or public domain data. Thank you to the people and organizations who made it free to use. None of them made or endorse this site.</p>
+
+  <h2>Openly licensed data</h2>
+  <ul class="src">
+    <li><h3>TAGNT, Translators Amalgamated Greek New Testament</h3>
+      <p class="lic">STEPBible.org, based on work at Tyndale House Cambridge. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/STEPBible/STEPBible-Data">Source</a>.</p>
+      <p>Greek words, lemmas, Strong's numbers, morphology, glosses. Used in Word Study, Word Wheel, Passage Workbench, Grammar Lens, Verse Finder and Factbook.</p></li>
+    <li><h3>TAHOT, Translators Amalgamated Hebrew Old Testament</h3>
+      <p class="lic">STEPBible.org, based on work at Tyndale House Cambridge. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/STEPBible/STEPBible-Data">Source</a>.</p>
+      <p>Hebrew words, lemmas, glosses, morphology. Used in Hebrew Word Study and Word Wheel.</p></li>
+    <li><h3>TIPNR, Translators Individualised Proper Names with all References</h3>
+      <p class="lic">STEPBible.org, based on work at Tyndale House Cambridge. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/STEPBible/STEPBible-Data">Source</a>.</p>
+      <p>People, places and things, with their names and references. Used in Factbook, Verse Finder and Passage Companion.</p></li>
+    <li><h3>Cross references</h3>
+      <p class="lic">OpenBible.info. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>. <a href="https://www.openbible.info/labs/cross-references/">Source</a>.</p>
+      <p>Cross references ranked by reader votes. Used in Passage Companion.</p></li>
+    <li><h3>unfoldingWord Literal Text and Simplified Text</h3>
+      <p class="lic">unfoldingWord. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://git.door43.org/unfoldingWord/en_ult">ULT source</a>, <a href="https://git.door43.org/unfoldingWord/en_ust">UST source</a>.</p>
+      <p>English renderings aligned to the Greek. Used in Word Study, Word Wheel and Passage Workbench.</p></li>
+    <li><h3>unfoldingWord Translation Notes</h3>
+      <p class="lic">unfoldingWord. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://git.door43.org/unfoldingWord/en_tn">Source</a>.</p>
+      <p>Notes on hard phrases, written to help translators. Used in Passage Companion.</p></li>
+  </ul>
+
+  <h2>Public domain</h2>
+  <ul class="src">
+    <li><h3>Berean Standard Bible and Berean interlinear tables</h3>
+      <p class="lic">Public domain. <a href="https://berean.bible">Source</a>.</p>
+      <p>English text and renderings aligned to the Greek and Hebrew. Used in every tool that shows English Scripture.</p></li>
+  </ul>
+
+  <h2>What was changed</h2>
+  <p>The data was reshaped to build these tools. Renderings are grouped by their main English word, translation notes were lightly cleaned of formatting, and counts were computed from the tagged words. The parts of this site derived from the unfoldingWord texts and notes are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  <p>Greek counts use the words STEPBible's TAGNT marks as NA28 readings. The Nestle-Aland edition's publisher did not provide or review this data. Mistakes in how the data is combined here are this site's own.</p>
+
+  <h2>What is not used</h2>
+  <p>Copyrighted translations such as the ESV and NIV are not used. No data, text or interface from any commercial Bible software is used. These tools are a study aid, not a replacement for a full Bible software library.</p>
+
+  <h2>Privacy</h2>
+  <p>No accounts and no analytics. Your browser remembers the last word you opened, on your device only. Fonts load from Google Fonts, so Google can see that request; if they are blocked, the pages still work with your device's fonts.</p>
+</div>

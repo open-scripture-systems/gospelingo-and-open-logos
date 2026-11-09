@@ -14,7 +14,7 @@ PAGES = [  # (template folder, data file, output folder, replacements)
         '/*TITLE*/Greek Word Study': 'Hebrew Word Study', '/*H1*/Greek Word Study': 'Hebrew Word Study',
         '/*LEDE*/Every word of the Greek New Testament: where it appears, the forms it takes, how open English translations carry it, and other Greek words they translate the same way.':
             'Every word of the Hebrew Old Testament: where it appears, the forms it takes, how open English renderings carry it, and other Hebrew words they translate the same way.',
-        '/*PH*/σκηνόω, dwell, G4637': 'חֶסֶד, kindness, H2617',
+        '/*PH*/σκηνόω, skenoo, dwell, G4637': 'חֶסֶד, hesed, kindness, H2617',
         '/*SRC*/' + HE_SRC_GREEK: HE_SRC, 'lists other Greek words': 'lists other Hebrew words',
         'Find a word: Greek, English gloss': 'Find a word: Hebrew, English gloss'}),
     ('factbook', 'factbook.json', 'factbook', {}),

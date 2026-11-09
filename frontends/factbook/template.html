@@ -106,7 +106,7 @@ function renderKinds() {
 function renderList() {
   const q = $('q').value.trim().toLowerCase();
   const ids = IDS.filter(i => (kind === 'all' || E[i][1] === kind) && (!q || E[i][0].toLowerCase().includes(q) || (E[i][3] || '').toLowerCase().includes(q)));
-  $('count').textContent = `${ids.length} shown, most mentioned first`;
+  $('count').textContent = ids.length ? `${ids.length} shown, most mentioned first` : 'No matches. Try a shorter name or "All".';
   $('list').innerHTML = ids.slice(0, 300).map(i => `<li><button data-i="${i}" aria-current="${i === cur}"><span class="dot" style="--k:var(--${E[i][1]})"></span><span>${esc(E[i][0])}<span class="d">${esc(E[i][3] || E[i][2])}</span></span><span class="num">${E[i][8].length}</span></button></li>`).join('');
   $('list').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.i));
 }

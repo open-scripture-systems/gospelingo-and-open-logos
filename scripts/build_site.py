@@ -4,7 +4,7 @@ Each tool gets its own folder with an index.html, and links between pages become
 ministry design studies of the wheel stay out of the public site (they are for private conversations only).
 Run after build_pages.py and build_variants.py.
 """
-import os, re, shutil
+import gzip, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
@@ -26,8 +26,13 @@ HEAD = ('<!doctype html>\n<html lang="en">\n<head>\n'
 
 # Acts2 Network design system tokens (member-built reference in the hub, docs/research/acts2-network-2026-10-21).
 # Personal and small-group tools may use the tokens and type, without the wordmark unless the network approves.
+FONTS = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?'
+         'family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&'
+         'family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">\n')
+ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+        "%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%230069a8' stroke-width='6'/%3E%3C/svg%3E\">\n")
 ACTS2 = """
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root {
   --paper: #f3f1f1; --sheet: #ffffff; --ink: #1c1917; --ink-2: #473c39; --rule: rgba(71, 60, 57, 0.18); --focus: #0069a8;
@@ -58,11 +63,44 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2bar span { color: var(--ink-2); }
 .a2foot { max-width: 1180px; margin: 0 auto 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   font: 13px/1.5 var(--a2-ui); color: var(--ink-2); }
+.owsload { max-width: 1180px; margin: 8px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 14px/1.5 var(--a2-ui); color: var(--ink-2); }
+.owsload a { color: inherit; }
 </style>
 """
 BAR = '<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a><span>Free Bible study tools from open data</span></nav>\n'
 FOOT = ('<p class="a2foot">Made by a member of Acts 2 Network Berkeley. It is not an official Acts2 Network resource. '
-        'Built from open data; see <a href="{home}NOTICE.md">sources and licences</a>.</p>\n')
+        'Built from open data; see <a href="{home}sources/">sources and licences</a>.</p>\n')
+SITE_URL = 'https://vadneyk.github.io/open-word-study-site/'
+DESCRIBE = {  # folder -> what the page says when the link is shared
+    '': 'Free Bible word study tools for Greek and Hebrew, built only from open data. No account, no cost.',
+    'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
+    'hebrew': 'Any Hebrew Old Testament word: where it appears, its forms, and how open English renderings carry it.',
+    'wheel': 'One Greek or Hebrew word, every occurrence, one ring per open English translation.',
+    'companion': 'Read a passage with cross references, notes on hard phrases, and the people and places it names.',
+    'workbench': 'A Greek passage word by word: rare words, repeated words, and where Greek editions differ.',
+    'lens': 'Color the commands, the aorists, or one word through a Greek passage to see its shape.',
+    'finder': 'Find New Testament verses that meet several conditions: words, people, places and grammar.',
+    'factbook': 'The people, places and things the New Testament names, with every mention.',
+    'sources': 'Every dataset behind Open Word Study, with its licence and how it was changed.',
+}
+ERROR = """<script>
+addEventListener('error', function (e) {
+  if (!e.filename || e.filename.split('#')[0] !== location.href.split('#')[0]) return;
+  window.owsFailed = true;
+  var s = document.getElementById('ows-load');
+  if (s) s.innerHTML = 'Something went wrong starting this tool. <a href="">Reload the page</a>, or try a newer browser.';
+});
+</script>
+"""
+FAILSAFE = "<script>if(!window.owsFailed){var l=document.getElementById('ows-load');if(l)l.hidden=true}</script>\n"
+
+
+def meta(folder, title):
+    d = DESCRIBE[folder]
+    url = SITE_URL + (folder + '/' if folder else '')
+    return (f'<meta name="description" content="{d}">\n<meta property="og:title" content="{title}">\n'
+            f'<meta property="og:description" content="{d}">\n<meta property="og:type" content="website">\n'
+            f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary">\n')
 
 
 def rel(from_dir, to_dir):
@@ -82,12 +120,28 @@ def main():
         assert 'claude.ai/artifact' not in s, (src, re.findall(r'claude\.ai/artifact/\w+', s)[:3])
         home = rel(folder, '')
         s = s.replace('<script>document.documentElement.lang = "en";</script>\n', '')
-        i = s.index('<div class="wrap">') if '<div class="wrap">' in s else 0
-        s = HEAD + s[:i] + (BAR.format(home=home) if folder else '') + s[i:] + FOOT.format(home=home) + ACTS2 + '\n</html>\n'
+        i = s.index('<div class="wrap">')
+        head = re.sub(r'<link\b[^>]*fonts\.googleapis\.com[^>]*>\n?', '', s[:i])
+        head = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', '', head)
+        title = re.search(r'<title>(.*?)</title>', head).group(1)
+        size = len(gzip.compress(s.encode()))
+        weight = f' About {size / 1e6:.1f} MB to download the first time.' if size > 300000 else ''
+        loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
+                   '<noscript><p class="owsload">This tool needs JavaScript turned on.</p></noscript>\n')
+        # Styles go before any content so the page never flashes the wrong colors while the data downloads
+        s = (HEAD + meta(folder, title) + ICON + FONTS + head + ACTS2 + (ERROR + BAR.format(home=home) + loading if folder else '') +
+             s[i:] + FOOT.format(home=home) + (FAILSAFE if folder else '') + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+    # The sources page is plain HTML with no data, built with the same head and footer
+    s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
+    i = s.index('<div class="wrap">')
+    title = re.search(r'<title>(.*?)</title>', s).group(1)
+    s = (HEAD + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + BAR.format(home='../') + s[i:] + FOOT.format(home='../') + '\n</html>\n')
+    os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
+    open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 

@@ -1,0 +1,95 @@
+"""Checks on the built public site in site/: what a first-time visitor depends on."""
+import json, os, re, shutil, subprocess, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, 'site')
+TOOLS = ['word-study', 'hebrew', 'wheel', 'companion', 'workbench', 'lens', 'finder', 'factbook']
+
+
+def page(folder=''):
+    with open(os.path.join(SITE, folder, 'index.html'), encoding='utf8') as f:
+        return f.read()
+
+
+class SiteTests(unittest.TestCase):
+    def test_home_says_free_and_open_before_the_tools(self):
+        s = page()
+        self.assertLess(s.index('open data'), s.index('class="tool"'))
+        self.assertLess(s.index('Free tools'), s.index('class="tool"'))
+
+    def test_theme_comes_before_the_data(self):
+        for t in TOOLS:
+            s = page(t)
+            self.assertLess(s.index('.a2bar {'), s.index('<script>\nconst DATA') if '<script>\nconst DATA' in s else len(s), t)
+            self.assertLess(s.index('.a2bar {'), s.index('class="wrap"'), t)
+
+    def test_one_non_blocking_font_request(self):
+        for t in [''] + TOOLS + ['sources']:
+            links = re.findall(r'<link\b[^>]*fonts\.googleapis\.com[^>]*>', page(t)[:20000])
+            self.assertEqual(len(links), 1, t)
+            self.assertIn('media="print"', links[0], t)
+
+    def test_every_page_can_be_shared(self):
+        for t in [''] + TOOLS + ['sources']:
+            head = page(t)[:20000]
+            self.assertIn('name="description"', head, t)
+            self.assertIn('property="og:title"', head, t)
+            self.assertIn('rel="icon"', head, t)
+
+    def test_tools_have_loading_and_error_states(self):
+        for t in TOOLS:
+            s = page(t)
+            self.assertIn('id="ows-load"', s, t)
+            self.assertIn('owsFailed', s, t)
+
+    def test_sources_page_names_every_dataset_and_licence(self):
+        s = page('sources')
+        for name in ['TAGNT', 'TAHOT', 'TIPNR', 'OpenBible.info', 'Literal Text', 'Translation Notes', 'Berean Standard Bible']:
+            self.assertIn(name, s)
+        self.assertIn('creativecommons.org/licenses/by/4.0/', s)
+        self.assertIn('creativecommons.org/licenses/by-sa/4.0/', s)
+        self.assertIn('What was changed', s)
+
+    def test_footer_links_to_the_html_sources_page(self):
+        for t in TOOLS:
+            self.assertIn('href="../sources/"', page(t), t)
+            self.assertNotIn('NOTICE.md', page(t)[-2000:], t)
+
+    def test_no_private_links_or_parity_claims(self):
+        for t in [''] + TOOLS + ['sources']:
+            s = page(t)
+            self.assertNotIn('claude.ai/artifact', s, t)
+            self.assertNotRegex(s[:30000], r'(?i)(better than|as good as|replaces?|same as) Logos', t)
+
+
+@unittest.skipUnless(shutil.which('node'), 'node not installed')
+class LatinSearchTests(unittest.TestCase):
+    def run_search(self, folder, query):
+        """Run the page's real spelling code against its real word list."""
+        s = page(folder)
+        code = s[s.index('// LATIN-SEARCH-START'):s.index('// LATIN-SEARCH-END')]
+        data = s[s.index('const DATA = ') + 13:]
+        data = data[:data.index(';\nconst B = DATA.books')]
+        script = ('const DATA=%s;const L=DATA.lemmas;const HE=DATA.lang==="he";%s\n'
+                  'const strip=s=>s.normalize("NFD").replace(/[\\u0300-\\u036f\\u0591-\\u05c7]/g,"").toLowerCase();\n'
+                  'const q=%s,out=[];for(const k in L){const g=strip(L[k][0]);const t=HE?heKeys(g):[gkKey(g)];'
+                  'const r=spellTier(t,q);if(r>=0)out.push([r,k]);}console.log(JSON.stringify(out));') % (data, code, json.dumps(query))
+        p = subprocess.run(['node', '-'], input=script, capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stderr[:400])
+        return json.loads(p.stdout)
+
+    def assertExact(self, folder, query, key):
+        hits = self.run_search(folder, query)
+        self.assertIn([0, key], hits, (query, hits[:8]))
+
+    def test_greek_spellings(self):
+        for q, k in [('skenoo', 'G4637'), ('dikaiosyne', 'G1343'), ('dikaiosune', 'G1343'), ('dikaios', 'G1342'), ('agape', 'G0026'), ('charis', 'G5485'), ('logos', 'G3056')]:
+            self.assertExact('word-study', q, k)
+
+    def test_hebrew_spellings(self):
+        for q, k in [('hesed', 'H2617A'), ('chesed', 'H2617A')]:
+            self.assertExact('hebrew', q, k)
+
+
+if __name__ == '__main__':
+    unittest.main()

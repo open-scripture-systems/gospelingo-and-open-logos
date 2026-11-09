@@ -141,8 +141,9 @@ function renderConds() {
       hits = SEARCH.filter(x => x.n && (gk ? x.t === 'l' && x.g.startsWith(s) : (x.t === 'e' ? x.g.startsWith(s.toLowerCase()) : x.e.split(/[^a-z]+/).some(w => w.startsWith(s))))).sort((a, b) => b.n - a.n).slice(0, 10);
       drop.innerHTML = hits.map((h, j) => h.t === 'l' ? `<li data-j="${j}"><span><span class="gk">${esc(D.lemmas[h.i][1])}</span> ${esc(D.lemmas[h.i][2])}</span><span class="num">word · ${h.n}×</span></li>`
         : `<li data-j="${j}"><span>${esc(D.ents[h.i][1])} <span class="num">${esc(D.ents[h.i][3] || '')}</span></span><span class="num">${D.ents[h.i][2]} · ${h.n}×</span></li>`).join('');
-      drop.hidden = !hits.length;
-      drop.querySelectorAll('li').forEach(li => li.onmousedown = e => { e.preventDefault(); const h = hits[+li.dataset.j]; if (h.t === 'l') c.l = h.i; else c.e = h.i; renderConds(); run(); });
+      if (!hits.length) drop.innerHTML = '<li class="num" style="cursor:default">No word, person or place found. Try Greek letters, an English word, or a name.</li>';
+      drop.hidden = false;
+      drop.querySelectorAll('li[data-j]').forEach(li => li.onmousedown = e => { e.preventDefault(); const h = hits[+li.dataset.j]; if (h.t === 'l') c.l = h.i; else c.e = h.i; renderConds(); run(); });
     };
     inp.onkeydown = e => { if (e.key === 'Enter' && hits[0]) { e.preventDefault(); const h = hits[0]; if (h.t === 'l') c.l = h.i; else c.e = h.i; renderConds(); run(); } if (e.key === 'Escape') drop.hidden = true; };
     inp.onblur = () => setTimeout(() => { drop.hidden = true; }, 120);
