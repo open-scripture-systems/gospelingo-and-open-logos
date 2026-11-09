@@ -11,6 +11,10 @@ def page(folder=''):
         return f.read()
 
 
+BUILT = os.path.exists(os.path.join(SITE, 'index.html'))  # site/ is a gitignored build output
+
+
+@unittest.skipUnless(BUILT, 'site/ not built; run scripts/build_site.py')
 class SiteTests(unittest.TestCase):
     def test_home_says_free_and_open_before_the_tools(self):
         s = page()
@@ -62,7 +66,7 @@ class SiteTests(unittest.TestCase):
             self.assertNotRegex(s[:30000], r'(?i)(better than|as good as|replaces?|same as) Logos', t)
 
 
-@unittest.skipUnless(shutil.which('node'), 'node not installed')
+@unittest.skipUnless(BUILT and shutil.which('node'), 'needs site/ and node')
 class LatinSearchTests(unittest.TestCase):
     def run_search(self, folder, query):
         """Run the page's real spelling code against its real word list."""
