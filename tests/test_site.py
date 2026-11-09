@@ -59,6 +59,10 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="../sources/"', page(t), t)
             self.assertNotIn('NOTICE.md', page(t)[-2000:], t)
 
+    def test_verse_references_open_the_reader(self):
+        for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder']:
+            self.assertIn('../reader/#', page(t), t)
+
     def test_no_table_markup_leaks_into_text(self):
         for t in ['companion', 'finder']:
             self.assertNotIn('reftext', page(t), t)
