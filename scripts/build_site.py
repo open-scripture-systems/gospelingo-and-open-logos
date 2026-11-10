@@ -4,7 +4,7 @@ Each tool gets its own folder with an index.html, and links between pages become
 ministry design studies of the wheel stay out of the public site (they are for private conversations only).
 Run after build_pages.py and build_variants.py.
 """
-import gzip, os, re, shutil
+import gzip, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
@@ -107,6 +107,29 @@ def meta(folder, title):
             f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary">\n')
 
 
+SPLIT = ('word-study', 'hebrew')
+
+
+def split_lexicon(s, folder):
+    """Keep a small search index in the page and move each word's details to data/<first three characters>.json."""
+    head, rest = s.split('const DATA = ', 1)
+    raw, tail = rest.split(';\nconst B = DATA.books', 1)
+    data = json.loads(raw)
+    lemmas = data.pop('lemmas')
+    count = lambda e: len(e[2].split('.')) if isinstance(e[2], str) else len(e[2])
+    data['idx'] = {k: [e[0], e[1], count(e)] for k, e in lemmas.items()}
+    buckets = {}
+    for k, e in lemmas.items():
+        buckets.setdefault(k[:3], {})[k] = e
+    out = os.path.join(SITE, folder, 'data')
+    os.makedirs(out, exist_ok=True)
+    for b, entries in buckets.items():
+        with open(os.path.join(out, b + '.json'), 'w', encoding='utf8') as f:
+            json.dump(entries, f, ensure_ascii=False, separators=(',', ':'))
+    index = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return head + 'const DATA = ' + index + ';\nconst B = DATA.books' + tail
+
+
 def rel(from_dir, to_dir):
     up = '../' if from_dir else './'
     return up + (to_dir + '/' if to_dir else '')
@@ -122,6 +145,8 @@ def main():
             s = s.replace('https://claude.ai/artifact/' + other, rel(folder, ofolder))
         s = s.replace(' target="_blank" rel="noopener"', '') if folder == '' else s
         assert 'claude.ai/artifact' not in s, (src, re.findall(r'claude\.ai/artifact/\w+', s)[:3])
+        if folder in SPLIT:
+            s = split_lexicon(s, folder)
         home = rel(folder, '')
         s = s.replace('<script>document.documentElement.lang = "en";</script>\n', '')
         i = s.index('<div class="wrap">')

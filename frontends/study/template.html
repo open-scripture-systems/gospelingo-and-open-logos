@@ -35,6 +35,8 @@ h2 { font: 700 18px var(--greek); margin: 0 0 8px; }
   border-radius: 10px; list-style: none; margin: 0; padding: 4px; max-height: 320px; overflow: auto; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
 .results li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
 .results li[aria-selected="true"], .results li:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.wstatus { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+.wstatus button { font: inherit; color: var(--bar); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .nores { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .chip { border: 1px solid var(--rule); background: var(--sheet); border-radius: 999px; padding: 3px 10px; cursor: pointer; font: inherit; color: var(--ink); }
@@ -83,6 +85,7 @@ td.gk { font-size: 17px; }
     <p class="nores" id="nores" role="status" hidden></p>
   </div>
   <div class="chips" id="chips" aria-label="Examples"></div>
+  <p class="wstatus" id="wstatus" role="status"></p>
 
   <div class="head" id="head"></div>
   <div class="grid">
@@ -105,13 +108,26 @@ td.gk { font-size: 17px; }
 
 <script>
 const DATA = /*DATA*/null;
-const B = DATA.books, V = DATA.versions, L = DATA.lemmas;
+const B = DATA.books, V = DATA.versions;
+// Two builds share this page. The single-file build has every word in DATA.lemmas. The website build has only
+// DATA.idx ([lemma, gloss, count] per word) and loads each word's details from data/<first three characters>.json.
+const L = DATA.lemmas || {};
 // compact form (Hebrew page): refs as base36 deltas joined by '.', ring indexes as one character each
-for (const k in L) {
-  const e = L[k];
+function decode(e) {
   if (typeof e[2] === 'string') { let acc = 0; e[2] = e[2].split('.').map(x => (acc += parseInt(x, 36))); }
   if (!Array.isArray(e[3])) { const by = new Array(B.length).fill(0); e[2].forEach(r => by[Math.floor(r / 1e6)]++); e[3] = by; }
   for (const v in e[5]) if (typeof e[5][v][1] === 'string') e[5][v][1] = Array.from(e[5][v][1], c => c === '-' ? -1 : +c);
+  return e;
+}
+for (const k in L) decode(L[k]);
+const IDX = DATA.idx || Object.fromEntries(Object.keys(L).map(k => [k, [L[k][0], L[k][1], L[k][2].length]]));
+const BUCKETS = {};
+function entry(k) {
+  if (L[k]) return Promise.resolve(L[k]);
+  const b = k.slice(0, 3);
+  if (!BUCKETS[b]) BUCKETS[b] = fetch(`data/${b}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { for (const x in d) L[x] = decode(d[x]); }).catch(e => { delete BUCKETS[b]; throw e; });
+  return BUCKETS[b].then(() => { if (!L[k]) throw new Error('missing ' + k); return L[k]; });
 }
 let NAMES = { Mat:'Matthew',Mrk:'Mark',Luk:'Luke',Jhn:'John',Act:'Acts',Rom:'Romans','1Co':'1 Corinthians','2Co':'2 Corinthians',Gal:'Galatians',Eph:'Ephesians',Php:'Philippians',Col:'Colossians','1Th':'1 Thessalonians','2Th':'2 Thessalonians','1Ti':'1 Timothy','2Ti':'2 Timothy',Tit:'Titus',Phm:'Philemon',Heb:'Hebrews',Jas:'James','1Pe':'1 Peter','2Pe':'2 Peter','1Jn':'1 John','2Jn':'2 John','3Jn':'3 John',Jud:'Jude',Rev:'Revelation' };
 const RING = DATA.ring || ['TAGNT', 'UST', 'ULT', 'BSB'];
@@ -142,11 +158,11 @@ const spellTier = (keys, q) => { // 0 exact spelling, 1 starts with it, -1 no ma
       if (keys[0] === v || keys[1] === thin) return 0; if (thin.length >= 3 && (keys[0].startsWith(v) || keys[1].startsWith(thin))) best = 1; } return best; }
   const v = gkQuery(q); if (v.length < 3) return -1; return keys[0] === v ? 0 : keys[0].startsWith(v) ? 1 : -1; };
 // LATIN-SEARCH-END
-const KEYS = Object.keys(L).map(k => ({ k, g: strip(L[k][0]), e: L[k][1].toLowerCase(), n: L[k][2].length, t: HE ? heKeys(strip(L[k][0])) : [gkKey(strip(L[k][0]))] }));
+const KEYS = Object.keys(IDX).map(k => ({ k, g: strip(IDX[k][0]), e: IDX[k][1].toLowerCase(), n: IDX[k][2], t: HE ? heKeys(strip(IDX[k][0])) : [gkKey(strip(IDX[k][0]))] }));
 let cur = DATA.start || 'G4637', sel = null;
 const STORE = DATA.lang === 'he' ? 'hws-cur' : 'gws-cur';
-try { const s = localStorage.getItem(STORE); if (s && L[s]) cur = s; } catch (e) {}
-if (location.hash && L[location.hash.slice(1)]) cur = location.hash.slice(1);
+try { const s = localStorage.getItem(STORE); if (s && IDX[s]) cur = s; } catch (e) {}
+if (location.hash && IDX[location.hash.slice(1)]) cur = location.hash.slice(1);
 
 function parseCode(c) {
   const m = c.match(/^V-2?([PIFARL])([AMPEDONQX])([ISOMNP])(?:-(?:([123])([SP])|([NGDAV])([SP])([MFN])))?/);
@@ -165,7 +181,18 @@ function arc(cx, cy, r0, r1, a0, a1) {
   return `M${x0} ${y0}A${r1} ${r1} 0 ${lg} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${lg} 0 ${x3} ${y3}Z`;
 }
 
-function show(k) {
+let showRun = 0;
+async function show(k) {
+  const mine = ++showRun, st = $('wstatus');
+  if (!L[k]) st.textContent = `Loading ${IDX[k][0]}…`;
+  try { await entry(k); } catch (err) {
+    if (mine !== showRun) return;
+    st.innerHTML = `Could not load ${esc(IDX[k][0])}. Check your connection and <button type="button" id="wretry">try again</button>.`;
+    $('wretry').onclick = () => show(k);
+    return;
+  }
+  if (mine !== showRun) return;
+  st.textContent = '';
   cur = k; sel = null;
   try { localStorage.setItem(STORE, k); } catch (e) {}
   const [lem, gloss, occ, by, forms, rings, same] = L[k];
@@ -187,7 +214,7 @@ function show(k) {
   // same
   const main = rings.BSB[0][0];
   $('same-sub').textContent = main ? `other words the BSB renders “${main}”` : 'no BSB rendering to compare';
-  $('same').innerHTML = same.length ? same.map(([o, n]) => `<li><button data-k="${o}"><span><span class="gk" style="font-size:17px">${esc(L[o][0])}</span> ${esc(L[o][1])}</span><span class="num">${n} of ${L[o][2].length}</span></button></li>`).join('') : '<li class="num">none found</li>';
+  $('same').innerHTML = same.length ? same.filter(([o]) => IDX[o]).map(([o, n]) => `<li><button data-k="${o}"><span><span class="gk" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])}</span><span class="num">${n} of ${IDX[o][2]}</span></button></li>`).join('') : '<li class="num">none found</li>';
   $('same').querySelectorAll('button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
   drawRings();
   if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
@@ -237,7 +264,7 @@ function pick(l) { sel = sel === l ? null : l; drawRings(); }
 let hits = [], hi = 0;
 function search(q) {
   q = q.trim(); if (!q) return [];
-  if (/^[gGhH]\d+/.test(q)) { const pre = q[0].toUpperCase() + String(parseInt(q.slice(1), 10)).padStart(4, '0'); return Object.keys(L).filter(k => k.startsWith(pre)).slice(0, 12); }
+  if (/^[gGhH]\d+/.test(q)) { const pre = q[0].toUpperCase() + String(parseInt(q.slice(1), 10)).padStart(4, '0'); return Object.keys(IDX).filter(k => k.startsWith(pre)).slice(0, 12); }
   const s = strip(q), greek = /[\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]/.test(q);
   if (greek) return KEYS.filter(x => x.g.startsWith(s)).sort((a, b) => b.n - a.n).slice(0, 12).map(x => x.k);
   // Order: an exact Greek spelling, then English glosses, then partial spellings. Hebrew consonants are looser, so glosses come first there.
@@ -254,7 +281,7 @@ function noResult(v) {
 function renderRes() {
   const ul = $('res');
   ul.hidden = !hits.length; $('q').setAttribute('aria-expanded', String(!!hits.length));
-  ul.innerHTML = hits.map((k, i) => `<li role="option" id="o${i}" aria-selected="${i === hi}" data-k="${k}"><span><span class="gk" style="font-size:17px">${esc(L[k][0])}</span> ${esc(L[k][1])}</span><span class="num">${k} · ${L[k][2].length}×</span></li>`).join('');
+  ul.innerHTML = hits.map((k, i) => `<li role="option" id="o${i}" aria-selected="${i === hi}" data-k="${k}"><span><span class="gk" style="font-size:17px">${esc(IDX[k][0])}</span> ${esc(IDX[k][1])}</span><span class="num">${k} · ${IDX[k][2]}×</span></li>`).join('');
   ul.querySelectorAll('li').forEach(li => li.onmousedown = e => { e.preventDefault(); choose(li.dataset.k); });
 }
 function choose(k) { hits = []; renderRes(); $('q').value = ''; noResult(''); show(k); }
@@ -268,8 +295,8 @@ $('q').addEventListener('keydown', e => {
 $('q').addEventListener('blur', () => setTimeout(() => { hits = []; renderRes(); }, 100));
 const RING_NAMES = { BSB: 'Berean Standard Bible', ULT: 'unfoldingWord Literal', UST: 'unfoldingWord Simplified', TAGNT: 'STEPBible gloss', TAHOT: 'STEPBible gloss' };
 $('key').textContent = 'Rings, outside to inside: ' + LEG.map(v => `${v} (${RING_NAMES[v] || v})`).join(', ') + '.';
-$('chips').innerHTML = (DATA.chips || ['G4637', 'G1343', 'G0026', 'G5485', 'G4102', 'G3056', 'G2222', 'G1680']).filter(k => L[k]).map(k => `<button class="chip" data-k="${k}"><span class="gk">${esc(L[k][0])}</span> <span class="num">${esc(L[k][1])}</span></button>`).join('');
+$('chips').innerHTML = (DATA.chips || ['G4637', 'G1343', 'G0026', 'G5485', 'G4102', 'G3056', 'G2222', 'G1680']).filter(k => IDX[k]).map(k => `<button class="chip" data-k="${k}"><span class="gk">${esc(IDX[k][0])}</span> <span class="num">${esc(IDX[k][1])}</span></button>`).join('');
 $('chips').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.k));
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (L[k] && k !== cur) show(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (IDX[k] && k !== cur) show(k); });
 show(cur);
 </script>

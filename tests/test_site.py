@@ -59,6 +59,16 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="../sources/"', page(t), t)
             self.assertNotIn('NOTICE.md', page(t)[-2000:], t)
 
+    def test_word_pages_are_small_and_load_words_on_demand(self):
+        for t, n in (('word-study', 50), ('hebrew', 80)):
+            self.assertLess(len(page(t).encode()), 1500000, t)
+            files = os.listdir(os.path.join(SITE, t, 'data'))
+            self.assertGreater(len(files), n, t)
+            self.assertIn('DATA.idx', page(t), t)  # the page code must read the split data
+            self.assertIn('id="wstatus"', page(t), t)
+        with open(os.path.join(SITE, 'word-study', 'data', 'G46.json'), encoding='utf8') as f:
+            self.assertEqual(len(json.load(f)['G4637'][2]), 5)
+
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder']:
             self.assertIn('../reader/#', page(t), t)
@@ -82,7 +92,7 @@ class LatinSearchTests(unittest.TestCase):
         code = s[s.index('// LATIN-SEARCH-START'):s.index('// LATIN-SEARCH-END')]
         data = s[s.index('const DATA = ') + 13:]
         data = data[:data.index(';\nconst B = DATA.books')]
-        script = ('const DATA=%s;const L=DATA.lemmas;const HE=DATA.lang==="he";%s\n'
+        script = ('const DATA=%s;const L=DATA.idx;const HE=DATA.lang==="he";%s\n'
                   'const strip=s=>s.normalize("NFD").replace(/[\\u0300-\\u036f\\u0591-\\u05c7]/g,"").toLowerCase();\n'
                   'const q=%s,out=[];for(const k in L){const g=strip(L[k][0]);const t=HE?heKeys(g):[gkKey(g)];'
                   'const r=spellTier(t,q);if(r>=0)out.push([r,k]);}console.log(JSON.stringify(out));') % (data, code, json.dumps(query))
