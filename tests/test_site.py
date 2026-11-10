@@ -85,7 +85,7 @@ class SiteTests(unittest.TestCase):
 
     def test_lens_can_open_any_chapter(self):
         d = os.path.join(SITE, 'lens', 'data')
-        self.assertEqual(len(os.listdir(d)), 261)
+        self.assertEqual(len(os.listdir(d)), 1190)
         self.assertIn('id="anyrow"', page('lens'))
         with open(os.path.join(d, 'Jhn.3.json'), encoding='utf8') as f:
             ch = json.load(f)

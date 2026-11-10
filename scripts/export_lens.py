@@ -6,6 +6,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 from ows import api, filters  # noqa: E402
 from ows.build import BOOKS, BSB_NAMES  # noqa: E402
+from ows.hebmorph import decode  # noqa: E402
+from ows.hebrew import BSB_OT, OT  # noqa: E402
 
 OUT = os.path.join(ROOT, 'frontends', 'highlight', 'data')
 KEYS = ('pos', 'tense', 'voice', 'mood', 'person', 'case', 'number', 'gender', 'code')
@@ -15,6 +17,32 @@ def main():
     con = api.connect()
     os.makedirs(OUT, exist_ok=True)
     index, count, total = [], 0, 0
+    # Old Testament from TAHOT: same word shape, parsing decoded by ows.hebmorph
+    for book, name in zip(OT, BSB_OT):
+        rows = con.execute('SELECT w.ch, w.vs, w.hebrew, w.translit, w.gloss, w.key, w.lemma, w.morph, '
+                           '(SELECT english FROM hrendering r WHERE r.word_id = w.id AND r.version = "BSB" LIMIT 1) '
+                           'FROM hword w WHERE w.book = ? ORDER BY w.ch, w.vs, w.wn, w.id', (book,)).fetchall()
+        chapters = {}
+        for ch, vs, heb, tr, gloss, key, lemma, morph, bsb in rows:
+            chapters.setdefault(ch, {}).setdefault(vs, []).append((heb, tr, gloss, key, lemma, morph, bsb))
+        for c in sorted(chapters):
+            morphs, seen, verses = [], {}, []
+            for v in sorted(chapters[c]):
+                words = []
+                for heb, tr, gloss, key, lemma, morph, bsb in chapters[c][v]:
+                    if morph not in seen:
+                        seen[morph] = len(morphs)
+                        morphs.append(decode(morph or ''))
+                    words.append([(heb or '').replace('/', '').replace('\\', ''), (tr or '').replace('/', ''),
+                                  ' '.join((gloss or '').replace('/', ' ').split()), bsb or '', key or '', lemma or '', seen[morph]])
+                verses.append(['%s %d:%d' % (book, c, v), words])
+            path = os.path.join(OUT, '%s.%d.json' % (book, c))
+            with open(path, 'w', encoding='utf8') as f:
+                json.dump({'he': 1, 'm': morphs, 'v': verses}, f, ensure_ascii=False, separators=(',', ':'))
+            count += 1
+            total += os.path.getsize(path)
+        index.append({'c': book, 'n': 'Psalms' if name == 'Psalm' else name, 'ch': max(chapters), 'he': 1})
+        print(book, end=' ', flush=True)
     for book, name in zip(BOOKS, BSB_NAMES):
         chapters = [r[0] for r in con.execute('SELECT DISTINCT ch FROM word WHERE book = ? ORDER BY ch', (book,))]
         for c in chapters:

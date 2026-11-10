@@ -70,7 +70,7 @@ button:focus-visible, select:focus-visible, .w:focus-visible { outline: 2px soli
 
 <div class="wrap">
   <h1>Grammar Lens</h1>
-  <p class="lede">Turn on a lens to color every word that fits it. Commands, aorist verbs, a single Greek word: see the shape of a passage at a glance. Tap any word for its parse.</p>
+  <p class="lede">Turn on a lens to color every word that fits it. Commands, aorist verbs, a single word: see the shape of a passage at a glance. Tap any word for its parse. Works for Greek and, on any Old Testament chapter, Hebrew.</p>
 
   <div class="row">
     <label class="label" for="psg">Passage</label>
@@ -86,38 +86,52 @@ button:focus-visible, select:focus-visible, .w:focus-visible { outline: 2px soli
   <div class="row" id="lenses" aria-label="Lenses"></div>
   <div class="builder" id="builder" hidden>
     <span class="label">New lens</span>
-    <select id="b-pos" aria-label="Part of speech"></select>
-    <select id="b-tense" aria-label="Tense"></select>
-    <select id="b-mood" aria-label="Mood"></select>
-    <select id="b-voice" aria-label="Voice"></select>
-    <select id="b-case" aria-label="Case"></select>
+    <span id="bsel"></span>
     <button class="add" id="b-go">Add lens</button>
   </div>
 
   <div class="grid">
-    <section class="text" id="text" aria-label="Greek text"></section>
+    <section class="text" id="text" aria-label="Passage text"></section>
     <aside class="card" id="card" aria-live="polite"><div class="label">Selected word</div><p>Tap a word to see its lemma, gloss and parse.</p></aside>
   </div>
 
-  <p class="note">A free study aid from open data. Greek text, lemmas and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English under each word: Berean Standard Bible (public domain), shown where it aligns one to one. Not affiliated with any Bible software company.</p>
+  <p class="note">A free study aid from open data. Greek text, lemmas and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge). English under each word: Berean Standard Bible (public domain), shown where it aligns one to one. Hebrew and Aramaic text and parsing: STEPBible TAHOT (CC BY 4.0), with ETCBC morphology read by the OpenScriptures Hebrew morphology code table; a few STEPBible codes that table does not define are shown as "other" with the raw code, not guessed. Not affiliated with any Bible software company.</p>
 </div>
 
 <script>
 const DATA = /*DATA*/null;
-const F = { pos: 0, tense: 0, mood: 0, voice: 0, case: 0 };
-const OPTS = {
+const GK_OPTS = {
   pos: ['verb', 'noun', 'adjective', 'pronoun', 'article', 'preposition', 'conjunction', 'adverb', 'particle'],
   tense: ['present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect'],
   mood: ['indicative', 'subjunctive', 'optative', 'imperative', 'infinitive', 'participle'],
   voice: ['active', 'middle', 'passive', 'middle or passive', 'middle deponent', 'passive deponent', 'middle or passive deponent'],
   case: ['nominative', 'genitive', 'dative', 'accusative', 'vocative'] };
+const HE_OPTS = {
+  pos: ['verb', 'noun', 'adjective', 'pronoun', 'preposition', 'conjunction', 'adverb', 'particle'],
+  stem: ['qal', 'niphal', 'piel', 'pual', 'hiphil', 'hophal', 'hithpael'],
+  form: ['perfect', 'sequential perfect', 'imperfect', 'sequential imperfect', 'cohortative', 'jussive', 'imperative', 'participle active', 'participle passive', 'infinitive absolute', 'infinitive construct'],
+  state: ['absolute', 'construct', 'determined'] };
+const LABEL = { pos: 'part of speech' };
 const COLORS = ['var(--l1)', 'var(--l2)', 'var(--l3)', 'var(--l4)', 'var(--l5)', 'var(--l6)'];
-let lenses = [
+const GK_LENSES = () => [
   { name: 'Commands', where: { pos: 'verb', mood: 'imperative' }, on: true },
   { name: 'Aorist indicative', where: { pos: 'verb', tense: 'aorist', mood: 'indicative' }, on: false },
   { name: 'Participles', where: { mood: 'participle' }, on: false },
   { name: 'Genitives', where: { case: 'genitive' }, on: false },
 ];
+const HE_LENSES = () => [
+  { name: 'Commands', where: { pos: 'verb', form: 'imperative' }, on: true },
+  { name: 'Story verbs (sequential imperfect)', where: { pos: 'verb', form: 'sequential imperfect' }, on: false },
+  { name: 'Participles', where: { kind: 'participle' }, on: false },
+  { name: 'Construct nouns ("of")', where: { pos: 'noun', state: 'construct' }, on: false },
+];
+let lenses = GK_LENSES(), HE = false, OPTS = GK_OPTS;
+// Greek and Hebrew chapters have different grammar, so the lenses and the builder switch with the passage.
+function setLanguage() {
+  const he = !!DATA.passages[state.p].he;
+  if (he !== HE) { HE = he; lenses = he ? HE_LENSES() : GK_LENSES(); OPTS = he ? HE_OPTS : GK_OPTS; }
+  $('bsel').innerHTML = Object.keys(OPTS).map(k => `<select id="b-${k}" aria-label="${LABEL[k] || k}"><option value="">any ${LABEL[k] || k}</option>${OPTS[k].map(o => `<option>${o}</option>`).join('')}</select>`).join(' ');
+}
 let state = { p: 0, sel: null };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -145,9 +159,9 @@ function renderLenses() {
   $('add').onclick = () => { $('builder').hidden = !$('builder').hidden; };
 }
 function renderText() {
-  const P = DATA.passages[state.p];
-  $('text').innerHTML = P.verses.map((v, vi) => `<div class="verse"><div class="vref"><a href="../reader/#${v[0].replace(/[ :]/g, '.')}">${esc(v[0])}</a></div>` +
-    v[1].map((w, wi) => `<span class="w" tabindex="0" role="button" data-v="${vi}" data-w="${wi}"><span class="g">${esc(w[0])}</span> <span class="e">${esc(w[3] || w[2])}</span></span>`).join('') + '</div>').join('');
+  const P = DATA.passages[state.p], rtl = P.he ? ' dir="rtl"' : '', gl = P.he ? ' lang="he"' : ' lang="grc"';
+  $('text').innerHTML = P.verses.map((v, vi) => `<div class="verse"${rtl}><div class="vref" dir="ltr"><a href="../reader/#${v[0].replace(/[ :]/g, '.')}">${esc(v[0])}</a></div>` +
+    v[1].map((w, wi) => `<span class="w" tabindex="0" role="button" data-v="${vi}" data-w="${wi}"><span class="g"${gl}>${esc(w[0])}</span> <span class="e" dir="ltr">${esc(w[3] || w[2])}</span></span>`).join('') + '</div>').join('');
   $('text').querySelectorAll('.w').forEach(el => {
     const pick = () => select(+el.dataset.v, +el.dataset.w);
     el.addEventListener('click', pick);
@@ -170,22 +184,23 @@ function select(vi, wi) {
   const w = DATA.passages[state.p].verses[vi][1][wi], m = w[6];
   const rows = [['Lemma', `<span style="font-family:var(--greek);font-size:17px">${esc(w[5])}</span> <span class="label">${esc(w[4])}</span>`],
     ['Gloss', esc(w[2])], ['BSB', esc(w[3] || 'not aligned')], ['Part', esc(m.pos)]]
-    .concat(['tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].filter(k => m[k]).map(k => [k[0].toUpperCase() + k.slice(1), esc(m[k])]))
+    .concat(['language', 'type', 'stem', 'form', 'tense', 'voice', 'mood', 'person', 'case', 'number', 'gender', 'state', 'prefix'].filter(k => m[k]).map(k => [k[0].toUpperCase() + k.slice(1), esc(m[k])]))
     .concat([['Code', `<span style="font-family:var(--mono)">${esc(m.code)}</span>`]]);
   $('card').innerHTML = `<div class="label">${esc(DATA.passages[state.p].verses[vi][0])}</div><div class="big">${esc(w[0])}</div><div style="color:var(--ink-2)">${esc(w[1])}</div>` +
     `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>` +
     `<button class="btn" id="lw">Color every ${esc(w[5])}</button>` +
-    (m.pos === 'verb' && m.mood ? `<button class="btn" id="lf">Color every ${esc(m.tense)} ${esc(m.mood)}</button>` : '');
+    (m.pos === 'verb' && m.mood ? `<button class="btn" id="lf">Color every ${esc(m.tense)} ${esc(m.mood)}</button>` : '') +
+    (m.pos === 'verb' && m.stem ? `<button class="btn" id="lh">Color every ${esc(m.stem)} ${esc(m.form)}</button>` : '');
   $('lw').onclick = () => { lenses.push({ name: w[5], where: { strongs: w[4] }, on: true }); renderLenses(); paint(); };
+  if ($('lh')) $('lh').onclick = () => { lenses.push({ name: `${m.stem} ${m.form}`, where: { pos: 'verb', stem: m.stem, form: m.form }, on: true }); renderLenses(); paint(); };
   if ($('lf')) $('lf').onclick = () => { lenses.push({ name: `${m.tense} ${m.mood}`, where: { pos: 'verb', tense: m.tense, mood: m.mood }, on: true }); renderLenses(); paint(); };
 }
-for (const k in OPTS) $('b-' + k).innerHTML = `<option value="">any ${k === 'pos' ? 'part of speech' : k}</option>` + OPTS[k].map(o => `<option>${o}</option>`).join('');
 $('b-go').onclick = () => {
   const where = {}; for (const k in OPTS) { const v = $('b-' + k).value; if (v) where[k] = v; }
   if (!Object.keys(where).length) return;
   lenses.push({ name: Object.values(where).join(' '), where, on: true }); $('builder').hidden = true; renderLenses(); paint();
 };
-$('psg').onchange = e => { state.p = +e.target.value; state.sel = null; renderLenses(); renderText(); const s = DATA.passages[state.p].spec; if (/^\w+\.\d+$/.test(s)) history.replaceState(null, '', '#' + s); else history.replaceState(null, '', location.pathname + location.search); };
+$('psg').onchange = e => { state.p = +e.target.value; state.sel = null; setLanguage(); renderLenses(); renderText(); const s = DATA.passages[state.p].spec; if (/^\w+\.\d+$/.test(s)) history.replaceState(null, '', '#' + s); else history.replaceState(null, '', location.pathname + location.search); };
 // Any New Testament chapter (website build): one small file per chapter, added to the passage list when opened.
 let ABOOKS = [], arun = 0;
 function chapOptions() { const b = ABOOKS.find(x => x.c === $('abook').value); $('achap').innerHTML = '<option value="">Chapter</option>' + Array.from({ length: b.ch }, (_, i) => `<option>${i + 1}</option>`).join(''); }
@@ -200,7 +215,7 @@ async function openChapter(code, ch) {
       const d = await r.json();
       d.v.forEach(v => v[1].forEach(w => { w[6] = d.m[w[6]]; }));
       i = DATA.passages.findIndex(p => p.spec === spec);
-      if (i < 0) i = DATA.passages.push({ spec, name: `${b.n} ${ch}`, verses: d.v }) - 1;
+      if (i < 0) i = DATA.passages.push({ spec, name: `${b.n} ${ch}`, verses: d.v, he: !!d.he }) - 1;
     } catch (e) {
       if (mine !== arun) return true;
       st.innerHTML = `Could not load ${esc(b.n)} ${ch}. Check your connection and <button type="button" id="aretry">try again</button>.`;
@@ -209,7 +224,7 @@ async function openChapter(code, ch) {
     }
   }
   if (mine !== arun) return true;
-  st.textContent = ''; state.p = i; state.sel = null; renderPicker(); renderLenses(); renderText();
+  st.textContent = ''; state.p = i; state.sel = null; setLanguage(); renderPicker(); renderLenses(); renderText();
   $('abook').value = code; chapOptions(); $('achap').value = String(ch);
   history.replaceState(null, '', '#' + spec);
   return true;
@@ -222,5 +237,5 @@ fetch('data/index.json').then(r => r.ok ? r.json() : Promise.reject()).then(list
   $('anyrow').hidden = false; fromHash(); addEventListener('hashchange', fromHash);
 }).catch(() => {});
 $('gl').onchange = e => $('text').classList.toggle('plain', !e.target.checked);
-renderPicker(); renderLenses(); renderText();
+setLanguage(); renderPicker(); renderLenses(); renderText();
 </script>

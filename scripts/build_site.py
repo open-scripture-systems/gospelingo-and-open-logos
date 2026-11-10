@@ -80,7 +80,7 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'wheel': 'One Greek or Hebrew word, every occurrence, one ring per open English translation.',
     'companion': 'Read any chapter of the Bible with cross references and, in the New Testament, notes on hard phrases, people and places.',
     'workbench': 'Any New Testament chapter word by word: rare words, repeated words, and where Greek editions differ.',
-    'lens': 'Color the commands, the aorists, or one word through any New Testament chapter to see its shape.',
+    'lens': 'Color the commands, the participles, or one word through any chapter of the Bible to see its shape, in Greek or Hebrew.',
     'finder': 'Find New Testament verses that meet several conditions: words, people, places and grammar.',
     'reader': 'Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed.',
     'compare': 'See how three open English translations say the same New Testament verse, and trace differences back to the Greek.',
