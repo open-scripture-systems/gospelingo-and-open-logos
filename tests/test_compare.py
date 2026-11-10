@@ -64,7 +64,8 @@ class Score(unittest.TestCase):
         with open(TEMPLATE, encoding='utf8') as f:
             s = f.read()
         code = s[s.index('// DIFF-START'):s.index('// DIFF-END')]
-        p = subprocess.run(['node', '-e', code + '\nconsole.log(JSON.stringify(' + expr + '))'], capture_output=True, text=True, timeout=30)
+        lib = os.path.join(ROOT, 'frontends', 'vendor', 'jsdiff', 'diff.min.js')
+        p = subprocess.run(['node', '-e', 'const Diff = require(' + json.dumps(lib) + ');\n' + code + '\nconsole.log(JSON.stringify(' + expr + '))'], capture_output=True, text=True, timeout=30)
         self.assertEqual(p.returncode, 0, p.stderr[:300])
         return json.loads(p.stdout)
 
