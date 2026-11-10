@@ -98,6 +98,26 @@ class SiteTests(unittest.TestCase):
             rom = json.load(f)
         self.assertEqual([[r, [w[:6] + [rom['m'][w[6]]] for w in ws]] for r, ws in rom['v']], preset)
 
+    @unittest.skipUnless(shutil.which('node'), 'node not installed')
+    def test_workbench_any_chapter_unpacks_to_the_preset_shape(self):
+        d = os.path.join(SITE, 'workbench', 'data')
+        self.assertEqual(len(os.listdir(d)), 261)
+        s = page('workbench')
+        self.assertIn('id="anyrow"', s)
+        code = s[s.index('// UNPACK-START'):s.index('// UNPACK-END')]
+        script = code + '\nconst d=JSON.parse(require("fs").readFileSync(%s,"utf8"));console.log(JSON.stringify(unpack(d,"Jhn.1","John 1")))' % json.dumps(os.path.join(d, 'Jhn.1.json'))
+        p = subprocess.run(['node', '-e', script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(p.returncode, 0, p.stderr[:300])
+        got = json.loads(p.stdout)
+        with open(os.path.join(ROOT, 'frontends', 'guides.json'), encoding='utf8') as f:
+            preset = json.load(f)[0]  # John 1:1 to 18
+        self.assertEqual(got['words'], 829)
+        for mine, theirs in zip(got['verses'][:18], preset['verses']):
+            self.assertEqual(mine['ref'], theirs['ref'])
+            for a, b in zip(mine['words'], theirs['words']):
+                for k in ('greek', 'lemma', 'strongs', 'morph', 'renderings', 'nt_count', 'not_in', 'instead'):
+                    self.assertEqual(a[k], b[k], (mine['ref'], k))
+
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder', 'companion', 'workbench', 'lens']:
             self.assertIn('../reader/#', page(t), t)
