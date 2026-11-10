@@ -120,7 +120,15 @@ class SiteTests(unittest.TestCase):
 
     def test_companion_can_open_any_chapter(self):
         d = os.path.join(SITE, 'companion', 'data')
-        self.assertEqual(len(os.listdir(d)), 261)
+        self.assertEqual(len(os.listdir(d)), 1190)
+        with open(os.path.join(d, 'Psa.23.json'), encoding='utf8') as f:
+            ps = json.load(f)
+        self.assertEqual((ps['ot'], ps['range'], len(ps['verses'])), (True, 'Psa.23', 6))
+        self.assertNotIn('reftext', ps['verses'][0]['text'])
+        self.assertIn('John 10:11', [x['ref'] for x in ps['verses'][0]['xrefs']])
+        self.assertTrue(all(len(v['xrefs']) <= 5 and not v['notes'] for v in ps['verses']))
+        with open(os.path.join(d, 'index.json'), encoding='utf8') as f:
+            self.assertEqual(len(json.load(f)), 66)
         self.assertIn('id="anyrow"', page('companion'))
         with open(os.path.join(d, 'Jhn.1.json'), encoding='utf8') as f:
             ch = json.load(f)

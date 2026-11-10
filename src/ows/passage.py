@@ -122,6 +122,26 @@ def nice_ref(target):
     return s
 
 
+def _xrefs(con, ob, ch, vs, limit):
+    out = []
+    for x in con.execute('SELECT target, votes FROM xref WHERE book=? AND ch=? AND vs=? AND votes > 0 '
+                         'ORDER BY votes DESC LIMIT ?', (ob, ch, vs, limit)).fetchall():
+        m = REF.match(x['target'].split('-')[0])
+        t = con.execute('SELECT text FROM bsb WHERE book=? AND ch=? AND vs=?',
+                        (m.group(1), int(m.group(2)), int(m.group(3)))).fetchone() if m else None
+        out.append({'ref': nice_ref(x['target']), 'osis': x['target'], 'votes': x['votes'],
+                    'testament': 'OT' if m and OSIS.index(m.group(1)) < 39 else 'NT', 'text': t[0] if t else ''})
+    return out
+
+
+def ot_chapter(con, osis_book, ch, xref_limit=5):
+    """An Old Testament chapter: BSB text and cross references only (the notes and name tags are New Testament)."""
+    rows = con.execute('SELECT vs, text FROM bsb WHERE book=? AND ch=? ORDER BY vs', (osis_book, ch)).fetchall()
+    verses = [{'ref': '%s %d:%d' % (NICE[osis_book], ch, r['vs']), 'text': r['text'],
+               'xrefs': _xrefs(con, osis_book, ch, r['vs'], xref_limit), 'notes': [], 'named': []} for r in rows]
+    return {'ot': True, 'title': '%s %d' % (NICE[osis_book], ch), 'verses': verses}
+
+
 def guide(con, spec, xref_limit=12):
     book, (c1, v1), (c2, v2) = parse_range(spec)
     if book not in BOOKS:

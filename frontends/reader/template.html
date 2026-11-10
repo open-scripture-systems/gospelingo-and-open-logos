@@ -142,7 +142,7 @@ function showWord(btn) {
   d.innerHTML = `<button class="close" type="button" id="close">Close</button><p class="eng">${esc(w[0])}</p>` +
     `<p class="big" lang="${he ? 'he' : 'grc'}"${he ? ' dir="rtl"' : ''}>${esc(w[1])}</p><p class="tr">${esc(w[2])}</p><p class="parse">${esc(data.p[w[3]])}${w[4] ? ` · Strong's ${esc(w[4])}` : ''}</p>` +
     (w[4] ? `<a href="../${page}/#${esc(w[4])}">Study this word: every place it appears</a>` : `<p class="parse">No word study entry for this word yet.</p>`) +
-    (he ? '' : `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references and notes</a> · <a href="../compare/#${cur.b}.${cur.c}.${btn.dataset.v}">compare translations</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a> · <a href="../workbench/#${cur.b}.${cur.c}">every word in a table</a></p>`);
+    (he ? `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references</a></p>` : `<p class="more"><span class="lab">${esc(b.n)} ${cur.c}:${btn.dataset.v}</span> <a href="../companion/#${cur.b}.${cur.c}.${btn.dataset.v}">cross references and notes</a> · <a href="../compare/#${cur.b}.${cur.c}.${btn.dataset.v}">compare translations</a><br><span class="lab">${esc(b.n)} ${cur.c}</span> <a href="../lens/#${cur.b}.${cur.c}">color the grammar</a> · <a href="../workbench/#${cur.b}.${cur.c}">every word in a table</a></p>`);
   $('close').onclick = closeDetail;
 }
 
