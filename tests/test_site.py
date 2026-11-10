@@ -132,6 +132,12 @@ class SiteTests(unittest.TestCase):
             with open(os.path.join(d, name), encoding='utf8') as f:
                 self.assertNotRegex(f.read(), r'reftext|<span|\\[a-z]+\d* ', name)
 
+    def test_wheel_and_word_study_point_to_each_other(self):
+        self.assertIn('href="../word-study/"', page('wheel'))
+        self.assertIn('../wheel/#', page('word-study'))
+        self.assertIn('Three ways to start', page())
+        self.assertRegex(page(), r'"hesed", use <a href="\./hebrew/"')
+
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder', 'companion', 'workbench', 'lens']:
             self.assertIn('../reader/#', page(t), t)
