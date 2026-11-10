@@ -30,9 +30,15 @@ class Decode(unittest.TestCase):
         self.assertEqual(decode('HNpt'), {'code': 'HNpt', 'pos': 'noun', 'type': 'proper name'})
         self.assertEqual(decode('HC/To')['pos'], 'particle')
 
+    def test_stepbible_additions_follow_its_published_list(self):
+        d = decode('HC/VNu3fs')  # Gen 1:9 "and let it appear"
+        self.assertEqual((d['form'], d['prefix'], d['person']), ('imperfect after and', 'conjunction', 'third'))
+        self.assertEqual(decode('Hc/Vqw3ms')['prefix'], 'conjunction')
+        self.assertEqual(decode('HTc')['pos'], 'particle')
+
     def test_undefined_letters_are_not_guessed(self):
-        self.assertEqual(decode('HVNu3fs')['form'], 'other (u)')
-        self.assertEqual(decode('HVNu3fs')['stem'], 'niphal')
+        self.assertEqual(decode('HVNx3fs')['form'], 'other (x)')
+        self.assertEqual(decode('HVNx3fs')['stem'], 'niphal')
         self.assertEqual(decode('')['pos'], 'unknown')
 
     def test_aramaic_uses_the_aramaic_stems(self):

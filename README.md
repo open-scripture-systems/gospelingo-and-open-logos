@@ -61,5 +61,5 @@ time out); the Hebrew lexicon uses a compact encoding for that reason.
 
 ## Checks
 
-- `python3 -m unittest discover -s tests`: 88 tests, counts checked against STEPBible TAGNT and TAHOT.
+- `python3 -m unittest discover -s tests`: 89 tests, counts checked against STEPBible TAGNT and TAHOT.
 - Every page was checked at 375 px and in dark mode, and with axe (WCAG 2 A and AA): 0 violations on 2026-11-07.

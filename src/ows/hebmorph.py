@@ -2,8 +2,11 @@
 
 The letters follow the OpenScriptures Hebrew Morphology Codes table
 (https://hb.openscriptures.org/parsing/HebrewMorphologyCodes.html), which the TAHOT header cites. STEPBible adds a
-few letters that table does not define (a lower-case "c" prefix, verb type "u", particle type "c", extra proper-name
-letters). Those are never guessed: an undefined verb type is reported as "other (u)" and the raw code is always kept.
+few letters, defined in its own list (TEHMC, Translators Expansion of Hebrew Morphology Codes, CC BY, in the
+STEPBible-Data "Morphology codes" folder): verb form "u" is "Conjunction+Imperfective" (all 999 uses in TAHOT follow a
+plain "and"), the lower-case "c" prefix is the "Consecutive Conjunction" before sequential verbs, and particle type "c"
+is "Conditional" (if, for). A letter neither list defines is never guessed: it is reported as "other (x)" and the raw
+code is always kept.
 """
 POS = {'A': 'adjective', 'C': 'conjunction', 'D': 'adverb', 'N': 'noun', 'P': 'pronoun', 'R': 'preposition',
        'S': 'suffix', 'T': 'particle', 'V': 'verb'}
@@ -17,7 +20,7 @@ STEM_A = {'q': 'peal', 'Q': 'peil', 'u': 'hithpeel', 'p': 'pael', 'P': 'ithpaal'
           'l': 'palpel', 'L': 'ithpalpel', 'O': 'ithpolel', 'G': 'ittaphal'}
 FORM = {'p': 'perfect', 'q': 'sequential perfect', 'i': 'imperfect', 'w': 'sequential imperfect', 'h': 'cohortative',
         'j': 'jussive', 'v': 'imperative', 'r': 'participle active', 's': 'participle passive', 'a': 'infinitive absolute',
-        'c': 'infinitive construct'}
+        'c': 'infinitive construct', 'u': 'imperfect after and'}
 PERSON = {'1': 'first', '2': 'second', '3': 'third'}
 GENDER = {'b': 'both', 'c': 'common', 'f': 'feminine', 'm': 'masculine'}
 NUMBER = {'d': 'dual', 'p': 'plural', 's': 'singular'}
