@@ -194,6 +194,7 @@ def main():
     shutil.copytree(os.path.join(F, 'compare', 'data'), os.path.join(SITE, 'compare', 'data'))
     shutil.copytree(os.path.join(F, 'highlight', 'data'), os.path.join(SITE, 'lens', 'data'))
     shutil.copytree(os.path.join(F, 'guide', 'data'), os.path.join(SITE, 'workbench', 'data'))
+    shutil.copytree(os.path.join(F, 'passage', 'data'), os.path.join(SITE, 'companion', 'data'))
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
     # The sources page is plain HTML with no data, built with the same head and footer
     s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()

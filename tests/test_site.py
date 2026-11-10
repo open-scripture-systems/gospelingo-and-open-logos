@@ -118,6 +118,20 @@ class SiteTests(unittest.TestCase):
                 for k in ('greek', 'lemma', 'strongs', 'morph', 'renderings', 'nt_count', 'not_in', 'instead'):
                     self.assertEqual(a[k], b[k], (mine['ref'], k))
 
+    def test_companion_can_open_any_chapter(self):
+        d = os.path.join(SITE, 'companion', 'data')
+        self.assertEqual(len(os.listdir(d)), 261)
+        self.assertIn('id="anyrow"', page('companion'))
+        with open(os.path.join(d, 'Jhn.1.json'), encoding='utf8') as f:
+            ch = json.load(f)
+        with open(os.path.join(ROOT, 'frontends', 'passage-guides.json'), encoding='utf8') as f:
+            preset = json.load(f)[0]
+        self.assertEqual(ch['verses'][:18], preset['verses'])
+        self.assertEqual((ch['range'], ch['title'], len(ch['verses'])), ('Jhn.1', 'John 1', 51))
+        for name in ('1Co.15.json', 'Heb.1.json', 'Rev.22.json'):
+            with open(os.path.join(d, name), encoding='utf8') as f:
+                self.assertNotRegex(f.read(), r'reftext|<span|\\[a-z]+\d* ', name)
+
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder', 'companion', 'workbench', 'lens']:
             self.assertIn('../reader/#', page(t), t)

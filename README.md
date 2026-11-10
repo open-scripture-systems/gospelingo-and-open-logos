@@ -50,7 +50,7 @@ All design-study variants of the wheel are listed in frontends/ARTIFACTS.md.
 ## Rebuilding the pages
 
     PYTHONPATH=src python3 -m ows.build
-    for s in export_demo export_passages export_guides export_lexicon export_hlexicon export_factbook export_browser export_passage_guides export_reader export_compare export_lens export_workbench; do python3 scripts/$s.py; done
+    for s in export_demo export_passages export_guides export_lexicon export_hlexicon export_factbook export_browser export_passage_guides export_reader export_compare export_lens export_workbench export_companion; do python3 scripts/$s.py; done
     python3 scripts/build_pages.py
     python3 scripts/build_variants.py && mv frontends/wheel/dist/base.html frontends/wheel/dist/index.html
 
@@ -59,5 +59,5 @@ time out); the Hebrew lexicon uses a compact encoding for that reason.
 
 ## Checks
 
-- `python3 -m unittest discover -s tests`: 76 tests, counts checked against STEPBible TAGNT and TAHOT.
+- `python3 -m unittest discover -s tests`: 77 tests, counts checked against STEPBible TAGNT and TAHOT.
 - Every page was checked at 375 px and in dark mode, and with axe (WCAG 2 A and AA): 0 violations on 2026-11-07.
