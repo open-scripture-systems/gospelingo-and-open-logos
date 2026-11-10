@@ -135,8 +135,10 @@ class SiteTests(unittest.TestCase):
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder', 'companion', 'workbench', 'lens']:
             self.assertIn('../reader/#', page(t), t)
-        for t in ['companion', 'workbench']:
+        for t in ['companion', 'workbench', 'reader']:
             self.assertIn('../compare/#', page(t), t)
+        for link in ('../companion/#', '../lens/#', '../workbench/#'):
+            self.assertIn(link, page('reader'), link)
 
     def test_no_table_markup_leaks_into_text(self):
         for t in ['companion', 'finder']:
