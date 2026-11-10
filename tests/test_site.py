@@ -161,6 +161,42 @@ class SiteTests(unittest.TestCase):
             with open(os.path.join(SITE, 'finder', 'data', name), encoding='utf8') as f:
                 self.assertNotIn('reftext', f.read(), name)
 
+    def test_every_static_link_and_asset_resolves(self):
+        from html.parser import HTMLParser
+        from urllib.parse import urlparse, unquote
+
+        class Links(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.found = []
+
+            def handle_starttag(self, tag, attrs):
+                self.found += [v for k, v in attrs if k in ('href', 'src') and v is not None]
+
+        for folder in [''] + TOOLS + ['sources']:
+            h = Links()
+            h.feed(page(folder))
+            for u in h.found:
+                if re.match(r'(https?|mailto|data):', u) or u.startswith('#'):
+                    continue
+                target = os.path.normpath(os.path.join(SITE, folder, unquote(urlparse(u).path)))
+                if os.path.isdir(target):
+                    target = os.path.join(target, 'index.html')
+                self.assertTrue(os.path.exists(target), '%s links to %s' % (folder or 'home', u))
+
+    def test_every_reader_word_opens_a_word_study_entry(self):
+        known = set()
+        for t in ('word-study', 'hebrew'):
+            s = page(t)
+            known.update(json.JSONDecoder().raw_decode(s[re.search(r'"idx"\s*:\s*', s).end():])[0])
+        d = os.path.join(SITE, 'reader', 'data')
+        for name in ('Gen.1.json', 'Psa.23.json', 'Dan.3.json', 'Mat.5.json', 'Jhn.1.json', 'Rev.22.json'):
+            with open(os.path.join(d, name), encoding='utf8') as f:
+                for v in json.load(f)['v']:
+                    for w in v[1]:
+                        if w[4]:
+                            self.assertIn(w[4], known, '%s verse %s' % (name, v[0]))
+
     def test_no_private_links_or_parity_claims(self):
         for t in [''] + TOOLS + ['sources']:
             s = page(t)
