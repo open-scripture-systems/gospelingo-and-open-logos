@@ -70,8 +70,15 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 </style>
 """
 BAR = '<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a><span>Free Bible study tools from open data</span></nav>\n'
-FOOT = ('<p class="a2foot">Made by a member of Acts 2 Network Berkeley. It is not an official Acts2 Network resource. '
-        'Built from open data; see <a href="{home}sources/">sources and licences</a>.</p>\n')
+FOOT = ('<footer><p class="a2foot">Made by a member of Acts 2 Network Berkeley. It is not an official Acts2 Network resource. '
+        'Built from open data; see <a href="{home}sources/">sources and licences</a>.</p></footer>\n')
+
+
+def landmark(body):
+    """Mark each page's content as the main landmark so screen-reader users can jump straight to it."""
+    return body.replace('<div class="wrap">', '<div class="wrap" role="main">', 1)
+
+
 SITE_URL = 'https://vadneyk.github.io/open-word-study-site/'
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Free Bible word study tools for Greek and Hebrew, built only from open data. No account, no cost.',
@@ -185,7 +192,7 @@ def main():
                    '<noscript><p class="owsload">This tool needs JavaScript turned on.</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
         s = (HEAD + meta(folder, title) + ICON + FONTS + head + ACTS2 + (ERROR + BAR.format(home=home) + loading if folder else '') +
-             s[i:] + FOOT.format(home=home) + (FAILSAFE if folder else '') + '\n</html>\n')
+             landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
@@ -200,7 +207,7 @@ def main():
     s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
     i = s.index('<div class="wrap">')
     title = re.search(r'<title>(.*?)</title>', s).group(1)
-    s = (HEAD + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + BAR.format(home='../') + s[i:] + FOOT.format(home='../') + '\n</html>\n')
+    s = (HEAD + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + BAR.format(home='../') + landmark(s[i:]) + FOOT.format(home='../') + '\n</html>\n')
     os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
     open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
     open(os.path.join(SITE, '.nojekyll'), 'w').close()

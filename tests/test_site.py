@@ -161,6 +161,13 @@ class SiteTests(unittest.TestCase):
             with open(os.path.join(SITE, 'finder', 'data', name), encoding='utf8') as f:
                 self.assertNotIn('reftext', f.read(), name)
 
+    def test_every_page_has_one_main_landmark_and_a_footer(self):
+        for folder in [''] + TOOLS + ['sources']:
+            s = page(folder)
+            self.assertEqual(s.count('role="main"'), 1, folder)
+            self.assertEqual(s.count('<footer>'), 1, folder)
+            self.assertNotIn('<header', s, folder)  # a header inside the main region reads as a second banner
+
     def test_every_static_link_and_asset_resolves(self):
         from html.parser import HTMLParser
         from urllib.parse import urlparse, unquote
