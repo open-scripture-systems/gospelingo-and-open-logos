@@ -3,7 +3,7 @@ import json, os, re, shutil, subprocess, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
-TOOLS = ['reader', 'word-study', 'hebrew', 'wheel', 'companion', 'workbench', 'lens', 'finder', 'factbook']
+TOOLS = ['compare', 'reader', 'word-study', 'hebrew', 'wheel', 'companion', 'workbench', 'lens', 'finder', 'factbook']
 
 
 def page(folder=''):

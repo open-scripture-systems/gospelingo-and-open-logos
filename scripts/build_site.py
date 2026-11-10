@@ -19,6 +19,7 @@ PAGES = {  # artifact id -> (source file, site folder)
     'SUmSbQ8Egvny9JbwyHwNck': ('highlight/dist/index.html', 'lens'),
     'XeddsR4NtNhiVW4j2Xvbww': ('browser/dist/index.html', 'finder'),
     'B9YXty85PkdBk2zwY6mVeT': ('factbook/dist/index.html', 'factbook'),
+    'compare': ('compare/template.html', 'compare'),  # site only; one data file per chapter
     'reader': ('reader/template.html', 'reader'),  # site only; loads a small data file per chapter
 }
 HEAD = ('<!doctype html>\n<html lang="en">\n<head>\n'
@@ -82,6 +83,7 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'lens': 'Color the commands, the aorists, or one word through a Greek passage to see its shape.',
     'finder': 'Find New Testament verses that meet several conditions: words, people, places and grammar.',
     'reader': 'Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed.',
+    'compare': 'See how three open English translations say the same New Testament verse, and trace differences back to the Greek.',
     'factbook': 'The people, places and things the New Testament names, with every mention.',
     'sources': 'Every dataset behind Open Word Study, with its licence and how it was changed.',
 }
@@ -138,6 +140,7 @@ def main():
         open(out, 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
     shutil.copytree(os.path.join(F, 'reader', 'data'), os.path.join(SITE, 'reader', 'data'))
+    shutil.copytree(os.path.join(F, 'compare', 'data'), os.path.join(SITE, 'compare', 'data'))
     # The sources page is plain HTML with no data, built with the same head and footer
     s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
     i = s.index('<div class="wrap">')
