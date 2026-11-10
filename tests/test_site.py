@@ -83,6 +83,21 @@ class SiteTests(unittest.TestCase):
         with open(os.path.join(ROOT, 'frontends', 'browser.json'), encoding='utf8') as f:
             self.assertEqual(total, len(json.load(f)['verses']))
 
+    def test_lens_can_open_any_chapter(self):
+        d = os.path.join(SITE, 'lens', 'data')
+        self.assertEqual(len(os.listdir(d)), 261)
+        self.assertIn('id="anyrow"', page('lens'))
+        with open(os.path.join(d, 'Jhn.3.json'), encoding='utf8') as f:
+            ch = json.load(f)
+        v16 = [v for v in ch['v'] if v[0] == 'Jhn 3:16'][0]
+        loved = [w for w in v16[1] if w[4].startswith('G0025')][0]
+        self.assertEqual(ch['m'][loved[6]]['tense'], 'aorist')
+        with open(os.path.join(ROOT, 'frontends', 'passages.json'), encoding='utf8') as f:
+            preset = json.load(f)['passages'][2]['verses']  # Romans 12
+        with open(os.path.join(d, 'Rom.12.json'), encoding='utf8') as f:
+            rom = json.load(f)
+        self.assertEqual([[r, [w[:6] + [rom['m'][w[6]]] for w in ws]] for r, ws in rom['v']], preset)
+
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder', 'companion', 'workbench', 'lens']:
             self.assertIn('../reader/#', page(t), t)

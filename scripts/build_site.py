@@ -192,6 +192,7 @@ def main():
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
     shutil.copytree(os.path.join(F, 'reader', 'data'), os.path.join(SITE, 'reader', 'data'))
     shutil.copytree(os.path.join(F, 'compare', 'data'), os.path.join(SITE, 'compare', 'data'))
+    shutil.copytree(os.path.join(F, 'highlight', 'data'), os.path.join(SITE, 'lens', 'data'))
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
     # The sources page is plain HTML with no data, built with the same head and footer
     s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
