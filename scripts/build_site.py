@@ -130,6 +130,30 @@ def split_lexicon(s, folder):
     return head + 'const DATA = ' + index + ';\nconst B = DATA.books' + tail
 
 
+def split_finder(s):
+    """Keep words, names and their counts in the page; move the verses to one file per book, loaded in the background."""
+    head, rest = s.split('const D = ', 1)
+    raw, tail = rest.split(';\nconst NAMES', 1)
+    data = json.loads(raw)
+    verses = data.pop('verses')
+    lc, ec = [0] * len(data['lemmas']), [0] * len(data['ents'])
+    by_book = {}
+    for v in verses:
+        for i in range(0, len(v[2]), 3):
+            lc[v[2][i]] += 1
+            if v[2][i + 2] >= 0:
+                ec[v[2][i + 2]] += 1
+        by_book.setdefault(v[0] // 1000000, []).append(v)
+    data['lc'], data['ec'] = lc, ec
+    out = os.path.join(SITE, 'finder', 'data')
+    os.makedirs(out, exist_ok=True)
+    for i, book in enumerate(data['books']):
+        with open(os.path.join(out, book + '.json'), 'w', encoding='utf8') as f:
+            json.dump(by_book.get(i, []), f, ensure_ascii=False, separators=(',', ':'))
+    core = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return head + 'const D = ' + core + ';\nconst NAMES' + tail
+
+
 def rel(from_dir, to_dir):
     up = '../' if from_dir else './'
     return up + (to_dir + '/' if to_dir else '')
@@ -147,6 +171,8 @@ def main():
         assert 'claude.ai/artifact' not in s, (src, re.findall(r'claude\.ai/artifact/\w+', s)[:3])
         if folder in SPLIT:
             s = split_lexicon(s, folder)
+        if folder == 'finder':
+            s = split_finder(s)
         home = rel(folder, '')
         s = s.replace('<script>document.documentElement.lang = "en";</script>\n', '')
         i = s.index('<div class="wrap">')

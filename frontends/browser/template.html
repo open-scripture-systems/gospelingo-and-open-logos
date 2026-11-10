@@ -62,6 +62,7 @@ svg { display: block; width: 100%; height: auto; }
 .verses { list-style: none; padding: 0; margin: 0; }
 .verses li { padding: 9px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; }
 @media (max-width: 560px) { .verses li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+#lstatus button { font: inherit; color: var(--accent, inherit); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .verses .r { font: 13px var(--mono); color: var(--accent, var(--ink-2)); }
 .verses .m { display: block; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 .more { margin-top: 10px; }
@@ -75,6 +76,7 @@ svg { display: block; width: 100%; height: auto; }
   <div class="conds" id="conds"></div>
   <div style="margin-top:10px"><button class="add" id="add">+ Add a condition</button></div>
 
+  <p class="num" id="lstatus" role="status" style="margin:12px 0 0; white-space:normal"></p>
   <div class="summary" id="summary"></div>
   <div class="grid" id="charts">
     <section class="box" aria-labelledby="h-b"><h2 id="h-b">By book</h2><svg id="bars" class="bars" role="img"></svg></section>
@@ -98,8 +100,26 @@ const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (c
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const ref = n => `${NAMES[D.books[Math.floor(n / 1e6)]]} ${Math.floor(n / 1e3) % 1e3}:${n % 1e3}`;
-const LCOUNT = new Array(D.lemmas.length).fill(0), ECOUNT = new Array(D.ents.length).fill(0);
-D.verses.forEach(v => { for (let i = 0; i < v[2].length; i += 3) { LCOUNT[v[2][i]]++; if (v[2][i + 2] >= 0) ECOUNT[v[2][i + 2]]++; } });
+// Two builds share this page. The single-file build has every verse in D.verses. The website build has the word and
+// name counts (D.lc, D.ec) and loads the verses one book at a time from data/<book>.json, searching what has arrived.
+const LCOUNT = D.lc || new Array(D.lemmas.length).fill(0), ECOUNT = D.ec || new Array(D.ents.length).fill(0);
+if (D.verses) D.verses.forEach(v => { for (let i = 0; i < v[2].length; i += 3) { LCOUNT[v[2][i]]++; if (v[2][i + 2] >= 0) ECOUNT[v[2][i + 2]]++; } });
+let LOADED = D.verses ? D.books.length : 0;
+if (!D.verses) D.verses = [];
+function progress(failed) {
+  const st = $('lstatus'), n = D.books.length;
+  if (failed) { st.innerHTML = `Could not load every book. Results cover ${LOADED} of ${n} books. Check your connection and <button type="button" id="lretry">try again</button>.`; $('lretry').onclick = loadBooks; }
+  else st.textContent = LOADED < n ? `Loading the New Testament: ${LOADED} of ${n} books searched so far.` : '';
+}
+function loadBooks() {
+  const got = new Array(D.books.length), start = LOADED;
+  progress(false);
+  return Promise.all(D.books.map((b, i) => i < start ? null : fetch(`data/${b}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(vs => {
+    got[i] = vs; let grew = false;
+    while (LOADED < D.books.length && got[LOADED]) { for (const v of got[LOADED]) D.verses.push(v); LOADED++; grew = true; }
+    if (grew) { progress(false); run(); }
+  }))).catch(() => { progress(true); run(); });
+}
 const LIDX = Object.fromEntries(D.lemmas.map((l, i) => [l[0], i])), EIDX = Object.fromEntries(D.ents.map((e, i) => [e[0], i]));
 const SEARCH = D.lemmas.map((l, i) => ({ t: 'l', i, g: strip(l[1]), e: (l[2] || '').toLowerCase(), n: LCOUNT[i] }))
   .concat(D.ents.map((e, i) => ({ t: 'e', i, g: e[1].toLowerCase(), e: (e[3] || '').toLowerCase(), n: ECOUNT[i] })));
@@ -178,7 +198,7 @@ function run() {
     cs.forEach((c, ci) => { for (let k = 0; k < v[2].length; k += 3) if (wordOk(c, v, k)) { const key = ci + '|' + v[2][k] + '|' + v[2][k + 1]; forms.set(key, (forms.get(key) || 0) + 1); } });
   }
   const by = new Array(D.books.length).fill(0); res.forEach(v => by[Math.floor(v[0] / 1e6)]++);
-  $('summary').innerHTML = `<span class="big">${res.length}</span><span class="num">verses meet ${cs.length === 1 ? 'the condition' : 'all ' + cs.length + ' conditions'}</span>`;
+  $('summary').innerHTML = `<span class="big">${res.length}</span><span class="num">verses meet ${cs.length === 1 ? 'the condition' : 'all ' + cs.length + ' conditions'}${LOADED < D.books.length ? ' so far' : ''}</span>`;
   $('charts').hidden = !res.length;
   const used = D.books.map((b, i) => [b, by[i]]).filter(x => x[1]), max = Math.max(1, ...used.map(x => x[1])), svg = $('bars'), W = 400, rh = 17;
   svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${used.length * rh + 4}`); svg.setAttribute('aria-label', used.map(x => `${NAMES[x[0]]} ${x[1]}`).join(', '));
@@ -198,4 +218,5 @@ function renderVerses() {
 }
 $('more').onclick = () => { shown += 100; renderVerses(); };
 load(PRESETS[0][1]);
+if (LOADED < D.books.length) loadBooks();
 </script>

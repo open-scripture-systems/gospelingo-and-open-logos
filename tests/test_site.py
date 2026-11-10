@@ -69,6 +69,20 @@ class SiteTests(unittest.TestCase):
         with open(os.path.join(SITE, 'word-study', 'data', 'G46.json'), encoding='utf8') as f:
             self.assertEqual(len(json.load(f)['G4637'][2]), 5)
 
+    def test_finder_draws_first_and_loads_verses_by_book(self):
+        s = page('finder')
+        self.assertLess(len(s.encode()), 600000)
+        self.assertIn('D.lc', s)
+        self.assertIn('id="lstatus"', s)
+        d = os.path.join(SITE, 'finder', 'data')
+        self.assertEqual(len(os.listdir(d)), 27)
+        total = 0
+        for name in os.listdir(d):
+            with open(os.path.join(d, name), encoding='utf8') as f:
+                total += len(json.load(f))
+        with open(os.path.join(ROOT, 'frontends', 'browser.json'), encoding='utf8') as f:
+            self.assertEqual(total, len(json.load(f)['verses']))
+
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder']:
             self.assertIn('../reader/#', page(t), t)
@@ -76,6 +90,9 @@ class SiteTests(unittest.TestCase):
     def test_no_table_markup_leaks_into_text(self):
         for t in ['companion', 'finder']:
             self.assertNotIn('reftext', page(t), t)
+        for name in os.listdir(os.path.join(SITE, 'finder', 'data')):
+            with open(os.path.join(SITE, 'finder', 'data', name), encoding='utf8') as f:
+                self.assertNotIn('reftext', f.read(), name)
 
     def test_no_private_links_or_parity_claims(self):
         for t in [''] + TOOLS + ['sources']:
