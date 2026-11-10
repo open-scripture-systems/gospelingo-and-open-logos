@@ -29,7 +29,9 @@ those as "unaligned" instead of hiding them.
 
 See NOTICE.md. The downloaded data and the built database are not committed.
 
-## The tools (private pages until Kentaro opens sharing)
+## The tools
+
+Public site since 2026-11-07: https://vadneyk.github.io/open-word-study-site/ (built by scripts/build_site.py into site/, published from the VadneyK/open-word-study-site repo). On the site, Grammar Lens and Passage Workbench open any New Testament chapter, Passage Companion any chapter of the Bible, and every verse reference opens the Interlinear Reader. The claude.ai pages below are the earlier private single-file builds.
 
 | Tool | What it helps you see | Page |
 |---|---|---|
