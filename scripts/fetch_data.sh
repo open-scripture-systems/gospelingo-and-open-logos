@@ -28,3 +28,9 @@ for f in Gen-Deu Jos-Est Job-Sng Isa-Mal; do
   curl -sfL -o "data/raw/tahot/tahot-$f.txt" "$B/TAHOT%20$f%20-%20Translators%20Amalgamated%20Hebrew%20OT%20-%20STEPBible.org%20CC%20BY.txt"
 done
 PYTHONPATH=src python3 -m ows.build
+
+# Japanese Freedom Bible review (scripts/jpnm_review_table.py). Each source in its own directory.
+mkdir -p data/raw/jpnm data/raw/byz-rp data/raw/jpn-kougo
+curl -sSL -o data/raw/jpnm/jpnm_usfm.zip https://ebible.org/Scriptures/jpnm_usfm.zip && unzip -o -q data/raw/jpnm/jpnm_usfm.zip -d data/raw/jpnm/usfm
+for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/csv-unicode/strongs/with-parsing/$b.csv; done
+curl -sSL -o data/raw/jpn-kougo/jpn-kougo.osis.xml https://raw.githubusercontent.com/seven1m/open-bibles/master/jpn-kougo.osis.xml
