@@ -52,12 +52,20 @@ All design-study variants of the wheel are listed in frontends/ARTIFACTS.md.
 ## Rebuilding the pages
 
     PYTHONPATH=src python3 -m ows.build
-    for s in export_demo export_passages export_guides export_lexicon export_hlexicon export_factbook export_browser export_passage_guides export_reader export_compare export_lens export_workbench export_companion; do python3 scripts/$s.py; done
+    for s in export_demo export_passages export_guides export_lexicon export_hlexicon export_factbook export_browser export_passage_guides export_reader export_compare export_lens export_workbench export_companion export_japanese; do python3 scripts/$s.py; done
     python3 scripts/build_pages.py
     python3 scripts/build_variants.py && mv frontends/wheel/dist/base.html frontends/wheel/dist/index.html
 
 Pages are single self-contained HTML files with the data inlined. Keep each under about 4.5 MB (larger uploads
 time out); the Hebrew lexicon uses a compact encoding for that reason.
+
+## Japanese word study (Mark and John)
+
+The Greek Word Study shows, below the English rings, how the Freedom Bible, 口語訳 and 文語訳 render the word in Mark and John,
+with every verse (`#G2112/ja` opens it). Renderings come from a small seed glossary (`data/ja-seed-glossary.tsv`) matched letter
+for letter in each verse, so they are automatic and unchecked. `scripts/export_japanese.py` builds `frontends/ja-lexicon.json`;
+`scripts/jpnm_rendering_flags.py` lists Freedom Bible verses where a key term departs from its usual rendering, as candidate
+review rows. Research: `research/japanese-word-study-research.md`.
 
 ## Checks
 

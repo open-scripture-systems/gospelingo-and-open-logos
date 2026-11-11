@@ -74,6 +74,24 @@ td.gk { font-size: 17px; }
 .same button:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
 @media (prefers-reduced-motion: reduce) { .slice { transition: none; } }
+/* Japanese word study (Greek page only; Mark and John so far) */
+.ja { margin-top: 20px; }
+.ja .jgrid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 10px; }
+@media (max-width: 900px) { .ja .jgrid { grid-template-columns: minmax(0, 1fr); } }
+.jp { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", var(--body); }
+.javerses { display: grid; gap: 10px; }
+.jav { border-top: 1px solid var(--rule); padding-top: 8px; }
+.jav .r { font: 13px var(--mono); color: var(--ink-2); }
+.jav .r a { color: var(--bar); }
+.jav .t { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 2px 8px; margin-top: 4px; font-size: 15px; line-height: 1.7; }
+.jav .t .vn { font: 12px var(--body); color: var(--ink-2); padding-top: 4px; }
+.jav mark { background: color-mix(in srgb, var(--s3) 28%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.jav .nf { font: 12px var(--body); color: var(--ink-2); margin-left: 6px; }
+.tag { display: inline-block; font: 11px var(--body); border: 1px solid var(--rule); border-radius: 999px; padding: 0 7px; margin-left: 6px; color: var(--ink-2); }
+.jafilter { margin: 8px 0 0; font-size: 14px; }
+.jafilter button { font: inherit; color: var(--bar); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.jahow { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+.jahow summary { cursor: pointer; color: var(--ink); }
 </style>
 
 <div class="wrap">
@@ -105,6 +123,20 @@ td.gk { font-size: 17px; }
       <section class="box" aria-labelledby="h-same"><h2 id="h-same">Translated the same way</h2><div class="label" id="same-sub"></div><ul class="same" id="same"></ul></section>
     </div>
   </div>
+  <section class="box ja" id="ja" aria-labelledby="h-ja" hidden><h2 id="h-ja">How Japanese Bibles render it <span class="jp" lang="ja">日本語訳</span></h2>
+    <div class="label" id="ja-sub"></div>
+    <p class="wstatus" id="ja-status" role="status"></p>
+    <div class="jgrid" id="ja-body">
+      <div><svg id="ja-rings" viewBox="0 0 440 440" role="group" aria-label="Japanese rendering rings"></svg>
+        <p class="key" id="ja-key"></p>
+        <div class="legend" id="ja-legend" role="group" aria-label="Japanese renderings"></div></div>
+      <div><p class="jafilter" id="ja-filter" aria-live="polite"></p><div class="javerses" id="ja-verses"></div></div>
+    </div>
+    <details class="jahow"><summary>How to read the Japanese wheel</summary>
+      <p>Each ring is one Japanese Bible. Each slice is one rendering, sized by the number of verses where the Greek word occurs and that rendering appears in the Japanese verse. The renderings and their spellings come from a small seed glossary; a rendering counts only when one of its spellings is found, letter for letter, in that verse. A dashed slice means none was found: the translator may have used another word, left it untranslated, or the verse follows a different Greek text. A grey slice means more than one candidate was found in the verse. Counts are verses, not words.</p>
+      <p>This is automatic and unchecked. A word found in the verse may be translating a different Greek word, and a good rendering outside the glossary is missed. Read the verses before drawing a conclusion. Verses marked "Byzantine only" have the Greek word only in the Byzantine text (the Freedom Bible follows it); "NA28 only" means only in the Nestle-Aland text.</p>
+    </details>
+  </section>
   <p class="note">A free study aid from open data and a work in progress. /*SRC*/Greek words, lemmas, glosses and morphology: STEPBible TAGNT (CC BY 4.0, Tyndale House Cambridge), NA28 words. Renderings: Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts (CC BY-SA 4.0), STEPBible glosses. Renderings are grouped by their main English word. "Translated the same way" lists other Greek words the BSB renders with the same main word; it is a starting point for comparison, not a claim that the words mean the same. Not affiliated with any Bible software company.</p>
 </div>
 
@@ -164,7 +196,8 @@ const KEYS = Object.keys(IDX).map(k => ({ k, g: strip(IDX[k][0]), e: IDX[k][1].t
 let cur = DATA.start || 'G4637', sel = null;
 const STORE = DATA.lang === 'he' ? 'hws-cur' : 'gws-cur';
 try { const s = localStorage.getItem(STORE); if (s && IDX[s]) cur = s; } catch (e) {}
-if (location.hash && IDX[location.hash.slice(1)]) cur = location.hash.slice(1);
+const hashKey = () => decodeURIComponent(location.hash.slice(1)).split('/')[0];
+if (location.hash && IDX[hashKey()]) cur = hashKey();
 
 function parseCode(c) {
   const m = c.match(/^V-2?([PIFARL])([AMPEDONQX])([ISOMNP])(?:-(?:([123])([SP])|([NGDAV])([SP])([MFN])))?/);
@@ -222,7 +255,8 @@ async function show(k) {
   $('same').innerHTML = same.length ? same.filter(([o]) => IDX[o]).map(([o, n]) => `<li><button data-k="${o}"><span><span class="gk" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])}</span><span class="num">${n} of ${IDX[o][2]}</span></button></li>`).join('') : '<li class="num">none found</li>';
   $('same').querySelectorAll('button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
   drawRings();
-  if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
+  if (hashKey() !== k) history.replaceState(null, '', '#' + k);
+  showJa(k);
 }
 
 function colorFor(labels) {
@@ -302,6 +336,111 @@ const RING_NAMES = { BSB: 'Berean Standard Bible', ULT: 'unfoldingWord Literal',
 $('key').textContent = 'Rings, outside to inside: ' + LEG.map(v => `${v} (${RING_NAMES[v] || v})`).join(', ') + '.';
 $('chips').innerHTML = (DATA.chips || ['G4637', 'G1343', 'G0026', 'G5485', 'G4102', 'G3056', 'G2222', 'G1680']).filter(k => IDX[k]).map(k => `<button class="chip" data-k="${k}"><span class="gk">${esc(IDX[k][0])}</span> <span class="num">${esc(IDX[k][1])}</span></button>`).join('');
 $('chips').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.k));
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (IDX[k] && k !== cur) show(k); });
+addEventListener('hashchange', () => { const k = hashKey(); if (IDX[k] && k !== cur) show(k); else if (k === cur && /\/ja$/.test(location.hash)) $('ja').scrollIntoView(); });
+// JAPANESE-START: how Japanese Bibles render the word (Mark and John), from frontends/ja-lexicon.json
+// The website loads data/ja.json the first time a word is shown. The single-file build has no Japanese data
+// (it would pass the upload size limit) and points to the website instead.
+let JA = null, jaLoad = null, jaSel = null, jaAll = false;
+const JA_ON = !HE;
+function jaData() {
+  if (JA) return Promise.resolve(JA);
+  if (!jaLoad) jaLoad = fetch('data/ja.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (JA = d)).catch(e => { jaLoad = null; throw e; });
+  return jaLoad;
+}
+// The same literal match the export uses (src/ows/japanese.py find): longest strings first, blockers hold their place.
+function jaFind(text, entry) {
+  text = text.normalize('NFKC');
+  const c = []; entry.forEach(([lab, strs]) => strs.forEach(s => c.push([s.normalize('NFKC'), lab])));
+  c.sort((a, b) => b[0].length - a[0].length);
+  const taken = new Array(text.length).fill(false), spans = [];
+  for (const [s, lab] of c) { let i = text.indexOf(s);
+    while (i >= 0) { let free = true; for (let j = i; j < i + s.length; j++) if (taken[j]) { free = false; break; }
+      if (free) { for (let j = i; j < i + s.length; j++) taken[j] = true; if (lab !== null) spans.push([i, i + s.length, lab]); }
+      i = text.indexOf(s, i + 1); } }
+  return { text, spans: spans.sort((a, b) => a[0] - b[0]) };
+}
+function jaMarked(text, entry, only) {
+  if (!entry) return esc(text);
+  const { text: t, spans } = jaFind(text, entry); let out = '', at = 0;
+  spans.forEach(([a, b, lab]) => { if (only && lab !== only) return; out += esc(t.slice(at, a)) + `<mark title="${esc(lab)}">${esc(t.slice(a, b))}</mark>`; at = b; });
+  return out + esc(t.slice(at));
+}
+const jaLab = (labs, i) => i === -1 ? null : Array.isArray(i) ? 'several' : labs[i];
+const JA_FLAG = { b: 'Byzantine only', n: 'NA28 only' };
+async function showJa(k) {
+  const box = $('ja'); if (!JA_ON) return;
+  box.hidden = false; jaSel = null; jaAll = false;
+  if (DATA.lemmas) { $('ja-body').hidden = true; $('ja-sub').textContent = 'Mark and John so far';
+    $('ja-status').innerHTML = `The Japanese renderings are on the website version: <a href="https://vadneyk.github.io/open-word-study-site/word-study/#${k}/ja">open ${esc(IDX[k][0])} there</a>.`; return; }
+  if (!JA) $('ja-status').textContent = 'Loading the Japanese texts…';
+  let d; try { d = await jaData(); } catch (e) {
+    $('ja-status').innerHTML = 'Could not load the Japanese texts. <button type="button" id="ja-retry">Try again</button>.';
+    $('ja-retry').onclick = () => showJa(k); return; }
+  if (k !== cur) return;
+  $('ja-status').textContent = '';
+  const w = d.words[k];
+  $('ja-sub').textContent = 'Mark and John so far · ' + d.versions.map(v => d.vnames[v][0]).join(', ') + ' · automatic, unchecked';
+  $('ja-body').hidden = !w;
+  if (!w) { $('ja-status').textContent = `${IDX[k][0]} does not occur in Mark or John, the books done so far.`; return; }
+  drawJa();
+  if (/\/ja$/.test(location.hash)) box.scrollIntoView();
+}
+function jaColors(w, d) {
+  const tot = {}; if (w[4]) d.versions.forEach(v => { const [labs, idx] = w[4][v]; idx.forEach(i => { if (i >= 0) tot[labs[i]] = (tot[labs[i]] || 0) + 1; }); });
+  const order = Object.keys(tot).sort((a, b) => tot[b] - tot[a]), m = {};
+  order.forEach((l, i) => m[l] = i < 9 ? `var(--s${i + 1})` : 'var(--s0)'); return { m, order };
+}
+function drawJa() {
+  const d = JA, w = d.words[cur], [, , refs, flags, rings, entry] = w, svg = $('ja-rings'), V2 = d.versions, N = refs.length;
+  svg.innerHTML = ''; const cm = jaColors(w, d);
+  if (rings) {
+    const cx = 220, cy = 220, inner = 70, band = 30, gap = 6;
+    V2.slice().reverse().forEach((v, ri) => {
+      const [labs, idx] = rings[v], counts = {}; idx.forEach(i => { const l = jaLab(labs, i) || '-'; counts[l] = (counts[l] || 0) + 1; });
+      const keys = cm.order.filter(l => counts[l]).concat(['several', '-'].filter(l => counts[l]));
+      const r0 = inner + ri * (band + gap), r1 = r0 + band; let a = 0;
+      keys.forEach(l => { const n = counts[l], a1 = a + n / N * Math.PI * 2, pad = Math.min(0.01, (a1 - a) / 4), real = l !== '-' && l !== 'several';
+        const name = l === '-' ? 'not found' : l === 'several' ? 'several found' : l;
+        const p = el('path', { d: arc(cx, cy, r0, r1, a + pad, a1 - pad), class: 'slice' + (l === jaSel ? ' on' : ''), fill: l === '-' ? 'none' : real ? cm.m[l] : 'var(--s0)',
+          stroke: l === '-' ? 'var(--rule)' : 'none', 'stroke-dasharray': l === '-' ? '3 3' : '', tabindex: 0, role: 'button', 'aria-label': `${d.vnames[v][0]}: ${name}, ${n} of ${N} verses` }, svg);
+        el('title', {}, p).textContent = `${d.vnames[v][0]}: ${name} (${n})`;
+        p.onclick = () => jaPick(l); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jaPick(l); } };
+        a = a1; });
+      el('text', { x: cx, y: cy - r1 + band / 2 + 4, 'text-anchor': 'middle', class: 'ringname jp', 'pointer-events': 'none' }, svg).textContent = d.vnames[v][3] || d.vnames[v][0];
+    });
+    el('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', style: 'font: 700 22px var(--greek); fill: var(--ink)' }, svg).textContent = w[0];
+    svg.classList.toggle('dim', !!jaSel); svg.hidden = false;
+    $('ja-key').textContent = 'Rings, outside to inside: ' + V2.map(v => `${d.vnames[v][0]} (${d.vnames[v][1]}; ${d.vnames[v][2]})`).join(', ') + '. Counts are verses.';
+    const rows = cm.order.slice(0, 12).concat(['several', '-']);
+    $('ja-legend').innerHTML = rows.map(l => {
+      const per = V2.map(v => { const [labs, idx] = rings[v]; return `${d.vnames[v][0]} ${idx.filter(i => (jaLab(labs, i) || '-') === l).length}`; });
+      if (per.every(x => / 0$/.test(x))) return '';
+      const name = l === '-' ? 'not found' : l === 'several' ? 'several found' : l;
+      const sw = l === '-' ? 'border:1px dashed var(--ink-2)' : `background:${l === 'several' ? 'var(--s0)' : cm.m[l]}`;
+      return `<div tabindex="0" role="button" data-l="${esc(l)}" class="${l === jaSel ? 'on' : ''}"><span class="sw" style="${sw}"></span><span class="jp" lang="ja">${esc(name)}</span><span class="num jp">${per.join(' · ')}</span></div>`;
+    }).join('');
+    $('ja-legend').querySelectorAll('div').forEach(li => { li.onclick = () => jaPick(li.dataset.l); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jaPick(li.dataset.l); } }; });
+  } else {
+    svg.hidden = true; $('ja-legend').innerHTML = '';
+    $('ja-key').textContent = 'No seed glossary entry for this word yet, so there is no wheel. The verses and their Japanese are listed.';
+  }
+  // verse list, filtered by the picked rendering in any ring
+  let list = refs.map((r, i) => i);
+  if (jaSel && rings) list = list.filter(i => V2.some(v => { const [labs, idx] = rings[v]; return (jaLab(labs, idx[i]) || '-') === jaSel; }));
+  const LIM = 30, shown = jaAll ? list : list.slice(0, LIM);
+  const selName = jaSel === '-' ? 'not found' : jaSel === 'several' ? 'several found' : jaSel;
+  $('ja-filter').innerHTML = (jaSel ? `${list.length} of ${N} verses where some Bible has <span class="jp" lang="ja">${esc(selName)}</span>. <button type="button" id="ja-clear">Show all</button>` : `${N} verse${N === 1 ? '' : 's'} in Mark and John.`) +
+    (list.length > shown.length ? ` Showing ${shown.length}. <button type="button" id="ja-more">Show all ${list.length}</button>` : '');
+  if ($('ja-clear')) $('ja-clear').onclick = () => jaPick(jaSel);
+  if ($('ja-more')) $('ja-more').onclick = () => { jaAll = true; drawJa(); };
+  $('ja-verses').innerHTML = shown.map(i => {
+    const r = refs[i], texts = d.verses[String(r)] || [], fl = flags[i];
+    return `<div class="jav"><div class="r">${refLink(r)}${JA_FLAG[fl] ? `<span class="tag">${JA_FLAG[fl]}</span>` : ''}</div><div class="t">` +
+      V2.map((v, vi) => { const lab = rings ? jaLab(rings[v][0], rings[v][1][i]) : ''; const real = lab && lab !== 'several' ? lab : null;
+        return `<span class="vn jp" lang="ja">${esc(d.vnames[v][0])}</span><span class="jp" lang="ja">${texts[vi] ? jaMarked(texts[vi], entry) : '<span class="nf">no verse</span>'}${rings && lab === null && texts[vi] ? '<span class="nf">not found</span>' : ''}</span>`; }).join('') +
+      '</div></div>'; }).join('');
+}
+function jaPick(l) { jaSel = jaSel === l ? null : l; jaAll = false; drawJa(); }
+// JAPANESE-END
 show(cur);
 </script>

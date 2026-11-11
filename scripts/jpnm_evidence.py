@@ -7,6 +7,9 @@ For every row in data/jpnm-review/findings/<BOOK>-*.jsonl:
   editions) give the words only the Byzantine text has and the words only NA28 has in that verse;
 - a row that says it "follows the critical text" is confirmed only if that verse has an edition
   difference touching a cited word.
+Also merged: key-term candidates from the Japanese word study (data/jpnm-review/keyterm-flags/<BOOK>.jsonl,
+scripts/jpnm_rendering_flags.py), marked auto, and per Greek word the Freedom Bible renderings counted in this
+book (frontends/ja-lexicon.json, scripts/export_japanese.py), automatic and unchecked.
 Run: python3 -I scripts/jpnm_evidence.py MRK
 Writes frontends/jpnm-review/data-<book>.json and prints a summary.
 """
@@ -15,6 +18,41 @@ import json, re, sqlite3, sys, pathlib, hashlib, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REV = ROOT / "data" / "jpnm-review"
 TAG = {"MRK": "Mrk", "JHN": "Jhn"}
+BOOKNO = {"MRK": 1, "JHN": 3}  # TAGNT book index, Mat = 0
+
+
+def ja_counts(book):
+    """{strongs number without zeros: {"r": [[rendering, verses]], "nf": verses not found, "n": verses}} for jpnm in this book."""
+    p = ROOT / "frontends" / "ja-lexicon.json"
+    if not p.exists():
+        return {}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    out = {}
+    for sk, w in d["words"].items():
+        mine = [i for r, i in zip(w[2], (w[4] or {}).get("jpnm", [[], [None] * len(w[2])])[1]) if r // 1000000 == BOOKNO[book]]
+        if not mine:
+            continue
+        c = {}
+        for i in mine:
+            if isinstance(i, int) and i >= 0:
+                lab = w[4]["jpnm"][0][i]
+                c[lab] = c.get(lab, 0) + 1
+        out[str(int(sk[1:5]))] = {"r": sorted(c.items(), key=lambda x: -x[1]) if w[4] else None,
+                                  "nf": sum(1 for i in mine if i == -1), "n": len(mine)}
+    return out
+
+
+def finding_rows(book):
+    """Draft review rows, then the word-study key-term flags (auto) for verses without a row on the same word."""
+    for p in sorted((REV / "findings").glob(book + "-*.jsonl")):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                yield json.loads(line)
+    f = REV / "keyterm-flags" / (book + ".jsonl")
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                yield json.loads(line)
 
 
 def num(s):
@@ -64,10 +102,9 @@ def main(book):
     lex, count, form = gloss_tables(db, TAG[book])
     vs = verses(book)
     rows, stats = [], {"rows": 0, "critical_claims": 0, "critical_confirmed": 0, "cited_missing": 0}
-    for p in sorted((REV / "findings").glob(book + "-*.jsonl")):
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if not line.strip(): continue
-            r = json.loads(line)
+    ja = ja_counts(book)
+    for r in finding_rows(book):
+        if True:
             if r.get("drop"): continue
             ch, v = r["chapter"], r["verse"]
             V = vs[(ch, v)]
@@ -107,12 +144,15 @@ def main(book):
             sg = {k: {"en": lex.get(k, ""), "n": count.get(k, 0)} for k in cited}
             for w in words:
                 w["n"] = count.get(w["s"], 0)
-            rid = hashlib.sha1(("%s|%d|%d|%s" % (book, ch, v, r["current"])).encode()).hexdigest()[:12]
+                if w["s"] in ja: w["ja"] = ja[w["s"]]
+            key = "%s|%d|%d|%s" % (book, ch, v, r["current"]) + ("|auto|" + r["strongs"] if r.get("auto") else "")
+            rid = hashlib.sha1(key.encode()).hexdigest()[:12]
             rows.append({"id": rid, "book": book, "ch": ch, "v": v, "cat": r["category"], "conf": r["confidence"],
                          "current": r["current"], "better": r["better"], "alt": r.get("alt", ""), "alt_when": r.get("alt_when", ""), "reason": r["reason"],
                          "jpnm": V["jpnm"], "rp": V["rp"], "notes": V["notes"], "kougo": V.get("kougo", ""), "web": V.get("web", ""),
                          "words": words, "gloss": gl, "sg": sg, "byz_only": [w["wn"] for w in byz_only], "na_only": [w["wn"] for w in na_only],
-                         "checks": checks})
+                         "checks": checks, "auto": bool(r.get("auto")), "usual": r.get("usual", ""), "here": r.get("here", ""),
+                         "counts": r.get("counts", {}), "strongs": r.get("strongs", "")})
     rows.sort(key=lambda r: (r["ch"], r["v"]))
     out = ROOT / "frontends" / "jpnm-review"; out.mkdir(parents=True, exist_ok=True)
     (out / ("data-%s.json" % book.lower())).write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")

@@ -35,3 +35,5 @@ curl -sSL -o data/raw/jpnm/jpnm_usfm.zip https://ebible.org/Scriptures/jpnm_usfm
 for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/csv-unicode/strongs/with-parsing/$b.csv; done
 curl -sSL -o data/raw/jpn-kougo/jpn-kougo.osis.xml https://raw.githubusercontent.com/seven1m/open-bibles/master/jpn-kougo.osis.xml
 mkdir -p data/raw/engwebp && curl -sSL -o data/raw/engwebp/engwebp_vpl.zip https://ebible.org/Scriptures/engwebp_vpl.zip && unzip -o -q data/raw/engwebp/engwebp_vpl.zip -d data/raw/engwebp/vpl
+# 文語訳 (大正改訳 NT 1917, 1950 printing) for the Japanese word study: CrossWire SWORD module JapBungo, public domain
+mkdir -p data/raw/jpn-bungo/sword && curl -sSL -o data/raw/jpn-bungo/JapBungo.zip https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/JapBungo.zip && unzip -o -q data/raw/jpn-bungo/JapBungo.zip -d data/raw/jpn-bungo/sword

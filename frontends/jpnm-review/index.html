@@ -257,6 +257,15 @@ function markIn(text,part,cls){var i=text.indexOf(part);if(i<0)return [text];ret
 function status(id){return (DEC[id]&&DEC[id].status)||"open"}
 function pad4(s){return ("000"+s).slice(-4)}
 function wsLink(s){return "https://vadneyk.github.io/open-word-study-site/word-study/#G"+pad4(s)}
+/* the Japanese section of the same Word Study entry: every Mark and John verse with the word, how each Japanese Bible renders it */
+function jaLink(s){return wsLink(s)+"/ja"}
+function jaSummary(j){
+  if(!j) return null;
+  var parts=(j.r||[]).map(function(x){return x[0]+" "+x[1]});
+  if(j.r&&j.nf) parts.push("not found "+j.nf);
+  return j.r?"In Mark the Freedom Bible has: "+parts.join(" · ")+" (verses; automatic, unchecked)."
+    :"No seed glossary entry for this word yet; the list shows its "+j.n+" Mark verses in Japanese.";
+}
 function enOf(w){return (w.gl||w.lg||"").replace(/[<>.,;:¶]/g,"").trim()}
 /* Greek in a reason, each word followed by its English meaning */
 function glossed(text,map){
@@ -334,6 +343,8 @@ function interlinear(r){
         .concat(w.var?[["Other reading",w.var]]:[]).forEach(function(p){if(p[1])t.appendChild(el("tr",null,[el("td",{text:p[0]}),el("td",{text:p[1]})]))});
       detail.appendChild(el("div",{cls:"big",text:w.g.replace(/¶/g,"")}));
       detail.appendChild(t);
+      if(w.ja) detail.appendChild(el("p",{cls:"jp"},[jaSummary(w.ja)+" ",
+        el("a",{href:jaLink(w.s),target:"_blank",rel:"noopener",text:"Japanese rendering list for G"+w.s})]));
       detail.appendChild(el("p",null,[el("a",{href:wsLink(w.s),target:"_blank",rel:"noopener",text:"Open the full Word Study entry for G"+w.s}),
         el("span",{cls:"muted",text:" (every verse, how English Bibles render it). "}),
         el("a",{href:"https://biblehub.com/greek/"+w.s+".htm",target:"_blank",rel:"noopener",text:"Bible Hub lexicon"})]));
@@ -391,8 +402,19 @@ function card(r){
   var st=status(r.id);
   c.appendChild(el("div",{cls:"head"},[el("span",{cls:"ref",text:"Mark "+r.ch+":"+r.v}),
     el("span",{cls:"chip",text:catLabel(r.cat)}),el("span",{cls:"chip "+confCls(r.conf),text:confLabel(r.conf)}),
+    r.auto?el("span",{cls:"chip",text:"word study flag"}):null,
     st!=="open"?el("span",{cls:"chip st-"+st,text:st}):null]));
-  var dl=el("dl",{cls:"pair"},[
+  if(r.auto){
+    var cnt=Object.keys(r.counts||{}).map(function(k){return k+" "+r.counts[k]}).join(" · ");
+    c.appendChild(el("p",{cls:"muted",text:"An automatic flag from the Japanese word study, not an AI suggestion: in Mark the Freedom Bible usually renders this Greek word one way, and here it does not. There is no drafted better reading. Decide with a native reader whether the difference is right for this verse."}));
+    c.appendChild(el("dl",{cls:"pair"},[
+      el("dt",{text:"Verse now"}),el("dd",{cls:"jp"},r.current?markIn(r.jpnm.split("\n")[0],r.current,"cur"):[r.jpnm.split("\n")[0]]),
+      el("dt",{text:"Usual"}),el("dd",{cls:"jp"},[el("mark",{cls:"new",text:r.usual}),el("span",{cls:"muted",text:"  in Mark: "+cnt+" verses"})]),
+      el("dt",{text:"Here"}),el("dd",{cls:"jp"},[r.here?el("mark",{cls:"cur",text:r.current||r.here}):el("span",{cls:"muted",text:"none of the glossary renderings is found"})]),
+      el("dt",{text:"Every verse"}),el("dd",null,[el("a",{href:jaLink(parseInt(r.strongs.slice(1),10)),target:"_blank",rel:"noopener",text:"Japanese rendering list for "+r.strongs})]),
+      el("dt",{text:"Reason"}),el("dd",null,glossed(r.reason,r.gloss))]));
+  }
+  var dl=r.auto?el("span"):el("dl",{cls:"pair"},[
     el("dt",{text:"Verse now"}),el("dd",{cls:"jp"},markIn(r.jpnm.split("\n")[0],r.current,"cur")),
     el("dt",{text:"Current"}),el("dd",{cls:"jp"},[el("mark",{cls:"cur",text:r.current})]),
     el("dt",{text:"Better"}),el("dd",{cls:"jp"},[el("mark",{cls:"new",text:r.better})]),

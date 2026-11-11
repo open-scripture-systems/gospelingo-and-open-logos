@@ -197,6 +197,8 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+    # Japanese word study (Mark and John), loaded by the Greek Word Study the first time a word is shown
+    shutil.copy(os.path.join(F, 'ja-lexicon.json'), os.path.join(SITE, 'word-study', 'data', 'ja.json'))
     shutil.copytree(os.path.join(F, 'reader', 'data'), os.path.join(SITE, 'reader', 'data'))
     shutil.copytree(os.path.join(F, 'compare', 'data'), os.path.join(SITE, 'compare', 'data'))
     shutil.copytree(os.path.join(F, 'highlight', 'data'), os.path.join(SITE, 'lens', 'data'))
