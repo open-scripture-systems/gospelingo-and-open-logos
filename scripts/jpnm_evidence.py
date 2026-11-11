@@ -10,7 +10,7 @@ For every row in data/jpnm-review/findings/<BOOK>-*.jsonl:
 Run: python3 -I scripts/jpnm_evidence.py MRK
 Writes frontends/jpnm-review/data-<book>.json and prints a summary.
 """
-import json, re, sqlite3, sys, pathlib, hashlib
+import json, re, sqlite3, sys, pathlib, hashlib, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REV = ROOT / "data" / "jpnm-review"
@@ -35,8 +35,33 @@ def verses(book):
     return out
 
 
+GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+")
+
+
+def plain(g):
+    g = unicodedata.normalize("NFD", g.lower())
+    g = "".join(c for c in g if not unicodedata.combining(c))
+    return g.replace("ς", "σ")
+
+
+def gloss_tables(db, tag):
+    """Most common lexicon gloss and NT count per Strong's; contextual gloss per plain word form in this book."""
+    lex, count, form = {}, {}, {}
+    for st, lg, n in db.execute("select strongs, lex_gloss, count(*) from word where editions like '%Byz%' "
+                                "group by strongs, lex_gloss order by count(*) desc"):
+        k = num(st)
+        if not k: continue
+        count[k] = count.get(k, 0) + n
+        lex.setdefault(k, lg)
+    for t in ("word", "variant_word"):
+        for g, gl, st in db.execute("select greek, gloss_en, strongs from %s where book=?" % t, (tag,)):
+            form.setdefault(plain(re.sub(r"[^\w]", "", g)), (re.sub(r"[<>]", "", gl or "").strip(), num(st)))
+    return lex, count, form
+
+
 def main(book):
     db = sqlite3.connect(ROOT / "data" / "ows.sqlite")
+    lex, count, form = gloss_tables(db, TAG[book])
     vs = verses(book)
     rows, stats = [], {"rows": 0, "critical_claims": 0, "critical_confirmed": 0, "cited_missing": 0}
     for p in sorted((REV / "findings").glob(book + "-*.jsonl")):
@@ -70,11 +95,23 @@ def main(book):
             stats["critical_claims"] += claim
             stats["critical_confirmed"] += strong
             stats["cited_missing"] += any(not c["in_rp"] for c in checks["cited"])
+            gl = {}
+            here = {plain(re.sub(r"[^\w]", "", w["g"])): w for w in words}
+            for tok in GREEK.findall(r["reason"]):
+                w = here.get(plain(tok))
+                if w:
+                    gl[tok] = {"en": re.sub(r"[<>.,;:]", "", w["gl"] or "").strip() or w["lg"], "s": w["s"]}
+                    continue
+                f = form.get(plain(tok))
+                if f: gl[tok] = {"en": lex.get(f[1], "") or f[0].strip(".,;: "), "s": f[1]}
+            sg = {k: {"en": lex.get(k, ""), "n": count.get(k, 0)} for k in cited}
+            for w in words:
+                w["n"] = count.get(w["s"], 0)
             rid = hashlib.sha1(("%s|%d|%d|%s" % (book, ch, v, r["current"])).encode()).hexdigest()[:12]
             rows.append({"id": rid, "book": book, "ch": ch, "v": v, "cat": r["category"], "conf": r["confidence"],
                          "current": r["current"], "better": r["better"], "reason": r["reason"],
                          "jpnm": V["jpnm"], "rp": V["rp"], "notes": V["notes"], "kougo": V.get("kougo", ""), "web": V.get("web", ""),
-                         "words": words, "byz_only": [w["wn"] for w in byz_only], "na_only": [w["wn"] for w in na_only],
+                         "words": words, "gloss": gl, "sg": sg, "byz_only": [w["wn"] for w in byz_only], "na_only": [w["wn"] for w in na_only],
                          "checks": checks})
     rows.sort(key=lambda r: (r["ch"], r["v"]))
     out = ROOT / "frontends" / "jpnm-review"; out.mkdir(parents=True, exist_ok=True)
