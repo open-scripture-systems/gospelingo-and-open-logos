@@ -396,6 +396,8 @@ function card(r){
     el("dt",{text:"Verse now"}),el("dd",{cls:"jp"},markIn(r.jpnm.split("\n")[0],r.current,"cur")),
     el("dt",{text:"Current"}),el("dd",{cls:"jp"},[el("mark",{cls:"cur",text:r.current})]),
     el("dt",{text:"Better"}),el("dd",{cls:"jp"},[el("mark",{cls:"new",text:r.better})]),
+    r.alt?el("dt",{text:"Or"}):null,
+    r.alt?el("dd",null,[el("mark",{cls:"new jp",text:r.alt}),el("span",{cls:"muted"},[" ("].concat(glossed(r.alt_when,r.gloss)).concat([")"]))]):null,
     el("dt",{text:"Reason"}),el("dd",null,glossed(r.reason,r.gloss))]);
   c.appendChild(dl);
   if(r.notes&&r.notes.length) c.appendChild(el("details",null,[el("summary",{text:"Footnotes in the Freedom Bible for this verse"})].concat(r.notes.map(function(n){return el("p",{cls:"jp",text:n})}))));

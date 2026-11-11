@@ -109,7 +109,7 @@ def main(book):
                 w["n"] = count.get(w["s"], 0)
             rid = hashlib.sha1(("%s|%d|%d|%s" % (book, ch, v, r["current"])).encode()).hexdigest()[:12]
             rows.append({"id": rid, "book": book, "ch": ch, "v": v, "cat": r["category"], "conf": r["confidence"],
-                         "current": r["current"], "better": r["better"], "reason": r["reason"],
+                         "current": r["current"], "better": r["better"], "alt": r.get("alt", ""), "alt_when": r.get("alt_when", ""), "reason": r["reason"],
                          "jpnm": V["jpnm"], "rp": V["rp"], "notes": V["notes"], "kougo": V.get("kougo", ""), "web": V.get("web", ""),
                          "words": words, "gloss": gl, "sg": sg, "byz_only": [w["wn"] for w in byz_only], "na_only": [w["wn"] for w in na_only],
                          "checks": checks})

@@ -61,7 +61,7 @@ def main(book):
         for r in rows:
             if r["chapter"] == ch:
                 out.append("| jpnm | %s | %d | %d | %s | %s | %s | %s |" % (
-                    name, ch, r["verse"], esc(r["current"]), esc(r["better"]), esc(r["reason"]), r["confidence"]))
+                    name, ch, r["verse"], esc(r["current"]), esc(r["better"] + ("; or, %s: %s" % (r["alt_when"], r["alt"]) if r.get("alt") else "")), esc(r["reason"]), r["confidence"]))
         out.append("")
     s = "\n".join(out)
     assert "\u2014" not in s and "\u2013" not in s, "dash found"
