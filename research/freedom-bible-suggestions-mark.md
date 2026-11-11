@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 106 (high 30, medium 68, check-with-a-native-reader 8). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16.
+Rows: 109 (high 31, medium 70, check-with-a-native-reader 8). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16.
 
 ## Mark 1
 
@@ -169,6 +169,14 @@ Rows: 106 (high 30, medium 68, check-with-a-native-reader 8). Chapters covered: 
 | jpnm | Mark | 13 | 20 | だれも救われない。 | だれも救われなかったであろう。 | ουκ αν εσωθη (G302, G4982 aorist passive indicative with αν) is a past contrary-to-fact apodosis, 'would not have been saved', not a plain present. | medium |
 | jpnm | Mark | 13 | 23 | だから、あなたがたは気をつけなさい | しかし、あなたがたは気をつけなさい | υμεις δε (G4771, G1161) is contrastive 'but you'; the Greek has no inferential word such as ουν (G3767) for 'therefore'. | medium |
 | jpnm | Mark | 13 | 28 | 枝が柔らかくなって | 枝がすでに柔らかくなって | ηδη (G2235) 'already' is untranslated. | medium |
+
+## Mark 14
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Mark | 14 | 7 | 貧しい人々はいつもあなたがたと一緒にいて、望むときはいつでも良いことをしてあげられる。 | 貧しい人々はいつもあなたがたと一緒にいるので、あなたがたは望むときはいつでも彼らに良いことをしてあげられる。 | The subject of θελητε (G2309) and δυνασθε (G1410) is 'you' (2nd plural) and αυτους (G846) 'them' is the object, but the Japanese reads as if the poor are the ones doing good. | medium |
+| jpnm | Mark | 14 | 25 | 私はぶどうの実から造ったものを決して飲まない。 | 私はもはや決してぶどうの実から造ったものを飲まない。 | ουκετι (G3765) 'no longer' is untranslated; only the ου μη (G3756 G3361) 'never' is rendered. | high |
+| jpnm | Mark | 14 | 60 | この者たちがあなたに不利な証言をしているではないか。 | この者たちがあなたに不利な証言をしているのは、どういうことか。 | τι (G5101) ... καταμαρτυρουσιν (G2649) is a question 'what do these testify against you?', rendered as a rhetorical statement 'are they not testifying against you'. | medium |
 
 ## Mark 15
 

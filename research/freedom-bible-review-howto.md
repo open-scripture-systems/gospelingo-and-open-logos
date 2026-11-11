@@ -1,5 +1,7 @@
 # How to review a Freedom Bible suggestion (for Kentaro)
 
+The easiest way: the review page (private claude.ai artifact, built from `frontends/jpnm-review/`) shows each row with the Greek word by word, the five checks below, and Keep, Fix or Drop buttons. Start with Mark 1.
+
 AI drafted every row. A row is ready to send only after a person has done the steps below. Mark 1 takes about 10 minutes.
 
 ## What was done, in plain words
@@ -40,5 +42,8 @@ There are two main families of Greek New Testament text. The Byzantine text is w
 - `medium`: probably right, but a translator could defend the current wording.
 - `check-with-a-native-reader`: the Greek point is fine but the Japanese needs a native ear.
 
+## Edition check (added 2026-11-11)
+`scripts/jpnm_evidence.py` checks each row's "follows the critical text" claim against STEPBible TAGNT, which marks each Greek word's editions. Mark: 45 rows make that claim; 34 are confirmed at a cited word; 11 are not, mostly word-order claims (10:19, 10:34) and verb-number claims (3:19) that TAGNT does not track. The page labels each row.
+
 ## Rebuilding
-`bash scripts/fetch_data.sh` (downloads), `python3 -I scripts/jpnm_review_table.py MRK JHN` (verse tables), `python3 -I scripts/jpnm_suggestions.py MRK JHN` (suggestion files).
+`bash scripts/fetch_data.sh` (downloads), `python3 -I scripts/jpnm_review_table.py MRK JHN` (verse tables), `python3 -I scripts/jpnm_suggestions.py MRK JHN` (suggestion files), `python3 -I scripts/jpnm_evidence.py MRK` (edition check and page data).

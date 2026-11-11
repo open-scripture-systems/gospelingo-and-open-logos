@@ -1,0 +1,2 @@
+{"book":"JHN","chapter":3,"verse":25,"category":"mistranslation","current":"あるユダヤ人たち","better":"あるユダヤ人","reason":"The Byzantine text reads μετα ιουδαιου (G2453, genitive singular), a Jew, but JPNM marks a plural with たち; WEB differs here.","confidence":"high"}
+{"book":"JHN","chapter":3,"verse":34,"category":"addition","current":"神は限りなく聖霊をお与えになるからである。","better":"神は限りなく霊をお与えになるからである。","reason":"The Greek has only το πνευμα (G4151), the Spirit, with no αγιον (G40), and the chapter renders πνευμα as 霊 in 3:5, 3:6 and 3:8.","confidence":"medium"}
