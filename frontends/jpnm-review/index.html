@@ -81,6 +81,7 @@ ul.cites a{color:var(--accent);font-weight:500}
 .legend .lc::before{background:var(--cite);border:1px solid var(--warn)}
 .legend .lb::before{border:1px dashed var(--byz)}
 .legend .ln::before{border:1px dashed var(--na)}
+.legend s{text-decoration-color:var(--na)}
 .detail{background:var(--sunk);border-radius:8px;padding:12px 14px;display:grid;gap:6px;font-size:.92rem}
 .detail .big{font-family:var(--f-gr);font-size:1.5rem}
 .detail table{border-collapse:collapse}
@@ -321,7 +322,7 @@ function interlinear(r){
   r.words.forEach(function(w){
     if(!w.byz&&!w.na) return;
     var cls="w"+(cited.indexOf(w.s)>=0?" cite":"")+(w.byz&&!w.na?" byz":"")+(w.na&&!w.byz?" na":"");
-    var b=el("button",{cls:cls,type:"button","aria-pressed":"false","aria-label":w.g+", "+(w.gl||"")},[
+    var b=el("button",{cls:cls,type:"button","aria-pressed":"false",title:w.na&&!w.byz?"Only in the critical text, not in the Byzantine":w.byz&&!w.na?"Only in the Byzantine":"","aria-label":w.g+", "+(w.gl||"")+(w.na&&!w.byz?", only in the critical text":w.byz&&!w.na?", only in the Byzantine":"")},[
       el("span",{cls:"g",text:w.g.replace(/¶/g,"")}),el("span",{cls:"t",text:w.tr||""}),el("span",{cls:"e",text:(w.gl||"").replace(/[<>]/g,"")})]);
     b.addEventListener("click",function(){
       if(current) current.setAttribute("aria-pressed","false");
@@ -343,7 +344,8 @@ function interlinear(r){
   });
   return el("div",{cls:"wrap",style:"gap:10px"},[
     el("h3",{text:"The Greek, word by word"}),
-    el("div",{cls:"legend"},[el("span",{cls:"lc",text:"named in the reason"}),el("span",{cls:"lb",text:"Byzantine only"}),el("span",{cls:"ln",text:"critical text only"})]),
+    el("div",{cls:"legend"},[el("span",{cls:"lc",text:"named in the reason"}),el("span",{cls:"lb",text:"only in the Byzantine (the Freedom Bible's master text)"}),el("span",{cls:"ln"},[el("s",{text:"crossed out"}),": only in the critical text (NA28)"])]),
+    (r.words.some(function(w){return w.na&&!w.byz})?el("p",{cls:"muted",text:"A crossed-out word is not in the Byzantine Greek the Freedom Bible follows. It appears only in the critical text that 口語訳 and most modern Bibles use. It is shown so you can see the difference, and the Japanese should not include it."}):null),
     box,detail,
     el("details",null,[el("summary",{text:"Robinson-Pierpont line (the master text, with Strong's and codes)"}),el("p",{cls:"gr",text:r.rp||""})])]);
 }
