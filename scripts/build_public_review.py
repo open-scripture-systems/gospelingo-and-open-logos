@@ -40,7 +40,7 @@ LEDE_NEW = """  <header class="lede">
       <li>A script lines up each verse of jpnm with the Robinson-Pierpont Greek, the World English Bible (WEB) and 口語訳 (1955).</li>
       <li>An AI model reads each verse and drafts a suggestion, with a reason that cites Strong's numbers.</li>
       <li>A script checks each claim against STEPBible's tagged Greek (TAGNT): are the cited words in the Byzantine verse, and do the two Greek texts differ there?</li>
-      <li>A native Japanese reader goes through each row and keeps, changes or drops it. Only rows that have been through that review are shown, with the reviewer's note at the bottom of each card.</li>
+      <li>Japanese is my native language, so I go through each row myself and keep, change or drop it. Only rows I've reviewed are shown, with my note at the bottom of each card.</li>
     </ol>
     <p class="warnbox">The first drafts were written by AI. Treat each row as a suggestion for the editor, not a final reading. Greek data: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAGNT</a> (CC BY 4.0).</p>
   </header>"""
@@ -80,7 +80,9 @@ def main():
     s = swap(s, "</div>\n\n<script>", "</main>\n" + FOOT + "\n<script>")
     s = swap(s, '<div class="bar">', '<div class="bar" hidden>')
     s = swap(s, "c.appendChild(decisionBox(r,c));",
-             'if(r.review_note) c.appendChild(el("div",{cls:"rnote"},[el("h3",{text:"Reviewer\'s note (native Japanese reader)"}),el("p",{text:r.review_note})]));')
+             'if(r.review_note) c.appendChild(el("div",{cls:"rnote"},[el("h3",{text:"My note"}),el("p",{text:r.review_note})]));')
+    s = swap(s, '<option value="check-with-a-native-reader">Native reader</option>', '<option value="check-with-a-native-reader">Needs my check</option>')
+    s = swap(s, 'return c==="check-with-a-native-reader"?"native reader":c', 'return c==="check-with-a-native-reader"?"needs my check":c')
     s = swap(s, '<p class="empty">Loading the Mark rows…</p>', '<p class="empty">Loading the Mark 1 rows…</p>')
     s = s.rstrip() + "\n</body>\n</html>\n"
     for bad in ("—", "–"):
@@ -89,7 +91,7 @@ def main():
     rows = []
     for r in json.loads((SRC / "data-mrk.json").read_text()):
         if r["id"] in REVIEWED:
-            r = dict(r, review_note=REVIEWED[r["id"]])
+            r = dict(r, review_note=REVIEWED[r["id"]], reason=r["reason"].replace(" (Kentaro, native reader, 11-11)", ""))
             rows.append(r)
     assert len(rows) == len(REVIEWED), "a reviewed row id is missing"
     for r in rows:
