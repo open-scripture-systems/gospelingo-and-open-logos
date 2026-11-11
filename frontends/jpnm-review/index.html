@@ -73,7 +73,8 @@ ul.cites a{color:var(--accent);font-weight:500}
 .w.cite{background:var(--cite);color:var(--cite-fg);border-color:var(--warn)}
 .w.cite .t{color:inherit}
 .w.byz{border:1px dashed var(--byz)}
-.w.na{opacity:.75;border:1px dashed var(--na)}
+.w.na{border:1px dashed var(--na)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .w.na .g{text-decoration:line-through;text-decoration-color:var(--na)}
 .w[aria-pressed="true"]{outline:2px solid var(--accent)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted)}
@@ -143,7 +144,7 @@ textarea.jp{font-size:1rem}
     <section>
       <h2>How to read one Greek word here</h2>
       <p>Every Greek word on a card has four parts. Take ἀποστέλλω in Mark 1:2.</p>
-      <div class="tbl"><table>
+      <div class="tbl" tabindex="0"><table>
         <tr><th>Part</th><th>Example</th><th>What it tells you</th></tr>
         <tr><td>The word</td><td class="gr">ἀποστέλλω</td><td>As written in the Greek text.</td></tr>
         <tr><td>Sound</td><td><i>apostellō</i></td><td>How to say it. ō is a long o.</td></tr>
@@ -154,7 +155,7 @@ textarea.jp{font-size:1rem}
     <section>
       <h2>Cases work like Japanese particles</h2>
       <p>Greek marks a noun's role with its ending, the way Japanese adds a particle after it. Word order is free, so the ending is what matters.</p>
-      <div class="tbl"><table>
+      <div class="tbl" tabindex="0"><table>
         <tr><th>Code</th><th>Case</th><th>Close Japanese</th><th>Example</th></tr>
         <tr><td>N</td><td>Nominative (subject)</td><td>が・は</td><td><span class="gr">ὁ Ἰησοῦς</span> イエス<b>が</b></td></tr>
         <tr><td>A</td><td>Accusative (object)</td><td>を</td><td><span class="gr">τὴν ὁδόν</span> 道<b>を</b></td></tr>
@@ -166,7 +167,7 @@ textarea.jp{font-size:1rem}
     <section>
       <h2>Verb tense is about the kind of action</h2>
       <p>Greek tense says how the action is seen (one act, ongoing, finished with a result) as much as when it happens.</p>
-      <div class="tbl"><table>
+      <div class="tbl" tabindex="0"><table>
         <tr><th>Code</th><th>Tense</th><th>Close Japanese</th></tr>
         <tr><td>P</td><td>Present: ongoing or now</td><td>する・している</td></tr>
         <tr><td>I</td><td>Imperfect: was going on in the past</td><td>していた</td></tr>
@@ -175,14 +176,14 @@ textarea.jp{font-size:1rem}
         <tr><td>R</td><td>Perfect: done, and the result stays</td><td>してある・してしまった</td></tr>
         <tr><td>L</td><td>Pluperfect: had been done</td><td>していたのだった</td></tr>
       </table></div>
-      <div class="tbl"><table>
+      <div class="tbl" tabindex="0"><table>
         <tr><th>Code</th><th>Voice</th><th>Close Japanese</th></tr>
         <tr><td>A</td><td>Active</td><td>する</td></tr>
         <tr><td>P</td><td>Passive</td><td>される</td></tr>
         <tr><td>M</td><td>Middle: for oneself, by oneself</td><td>自分で〜する</td></tr>
         <tr><td>D, N, O</td><td>Middle or passive form with an active meaning</td><td>する (form only)</td></tr>
       </table></div>
-      <div class="tbl"><table>
+      <div class="tbl" tabindex="0"><table>
         <tr><th>Code</th><th>Mood</th><th>Close Japanese</th></tr>
         <tr><td>I</td><td>Indicative: a statement or question</td><td>〜する。〜するか。</td></tr>
         <tr><td>S</td><td>Subjunctive: may, so that, if</td><td>〜するように・〜するなら</td></tr>
@@ -322,8 +323,8 @@ function interlinear(r){
   r.words.forEach(function(w){
     if(!w.byz&&!w.na) return;
     var cls="w"+(cited.indexOf(w.s)>=0?" cite":"")+(w.byz&&!w.na?" byz":"")+(w.na&&!w.byz?" na":"");
-    var b=el("button",{cls:cls,type:"button","aria-pressed":"false",title:w.na&&!w.byz?"Only in the critical text, not in the Byzantine":w.byz&&!w.na?"Only in the Byzantine":"","aria-label":w.g+", "+(w.gl||"")+(w.na&&!w.byz?", only in the critical text":w.byz&&!w.na?", only in the Byzantine":"")},[
-      el("span",{cls:"g",text:w.g.replace(/¶/g,"")}),el("span",{cls:"t",text:w.tr||""}),el("span",{cls:"e",text:(w.gl||"").replace(/[<>]/g,"")})]);
+    var b=el("button",{cls:cls,type:"button","aria-pressed":"false",title:w.na&&!w.byz?"Only in the critical text, not in the Byzantine":w.byz&&!w.na?"Only in the Byzantine":""},[
+      el("span",{cls:"g",text:w.g.replace(/¶/g,"")}),el("span",{cls:"t",text:w.tr||""}),el("span",{cls:"e",text:(w.gl||"").replace(/[<>]/g,"")}),(w.na&&!w.byz)?el("span",{cls:"sr",text:", only in the critical text"}):(w.byz&&!w.na)?el("span",{cls:"sr",text:", only in the Byzantine"}):null]);
     b.addEventListener("click",function(){
       if(current) current.setAttribute("aria-pressed","false");
       if(current===b){current=null;detail.hidden=true;return}
