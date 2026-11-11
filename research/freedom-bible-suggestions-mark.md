@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 97 (high 27, medium 63, check-with-a-native-reader 7). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16.
+Rows: 106 (high 30, medium 68, check-with-a-native-reader 8). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16.
 
 ## Mark 1
 
@@ -159,6 +159,7 @@ Rows: 97 (high 27, medium 63, check-with-a-native-reader 7). Chapters covered: 1
 | jpnm | Mark | 12 | 28 | 最も重要なものはどれですか。 | 第一のものはどれですか。 | πρωτη (G4413) is 'first', rendered 第一 in verse 30 and answered by 第二 (δευτερα, G1208) in verse 31, so 最も重要 breaks the first and second sequence. | check-with-a-native-reader |
 | jpnm | Mark | 12 | 29 | 最も重要な戒めはこれである。 | すべての戒めの中で第一のものはこれである。 | πρωτη (G4413) παντων (G3956) των εντολων (G1785) is 'first of all the commandments'; παντων is dropped and πρωτη is rendered 最も重要 here but 第一 in verse 30, where verse 31 continues with 第二. | medium |
 | jpnm | Mark | 12 | 31 | 第二の戒めはこれである。 | 第一に似た第二の戒めはこれである。 | The Byzantine text reads δευτερα ομοια αυτη, and ομοια (G3664, 'like it') is untranslated; the current wording matches the critical text, which lacks it. | check-with-a-native-reader |
+| jpnm | Mark | 12 | 42 | 一枚は一クァドランスの半分、すなわち銅貨一アサリオンの四分の一に相当する。 | 一枚は一クァドランスの半分、すなわち銅貨一アサリオンの八分の一に相当する。 | Footnote on λεπτα (G3016): two lepta make one κοδραντης (G2835), and a quadrans is a quarter of an assarion, so one lepton is one eighth of an assarion, not one quarter (the second note's 1/64 denarius figure agrees with this). | medium |
 
 ## Mark 13
 
@@ -168,6 +169,19 @@ Rows: 97 (high 27, medium 63, check-with-a-native-reader 7). Chapters covered: 1
 | jpnm | Mark | 13 | 20 | だれも救われない。 | だれも救われなかったであろう。 | ουκ αν εσωθη (G302, G4982 aorist passive indicative with αν) is a past contrary-to-fact apodosis, 'would not have been saved', not a plain present. | medium |
 | jpnm | Mark | 13 | 23 | だから、あなたがたは気をつけなさい | しかし、あなたがたは気をつけなさい | υμεις δε (G4771, G1161) is contrastive 'but you'; the Greek has no inferential word such as ουν (G3767) for 'therefore'. | medium |
 | jpnm | Mark | 13 | 28 | 枝が柔らかくなって | 枝がすでに柔らかくなって | ηδη (G2235) 'already' is untranslated. | medium |
+
+## Mark 15
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Mark | 15 | 1 | 朝早く、祭司長たちは | 朝になるとすぐ、祭司長たちは | ευθεως (G2112) 'immediately' before επι το πρωι (G4404) is untranslated. | high |
+| jpnm | Mark | 15 | 4 | 彼らがどれほど多くのことであなたを訴えていることか。 | 彼らがどれほど多くのことであなたに不利な証言をしていることか。 | καταμαρτυρουσιν (G2649) means 'testify against', a different verb from κατηγορουν (G2723) 'accuse' in verse 3, but both are rendered 訴える. | medium |
+| jpnm | Mark | 15 | 8 | 群衆は大声を上げながら近づき、 | 群衆は大声を上げ、 | The Byzantine text reads αναβοησας (G310) 'crying aloud' only; 近づき 'came up' reflects the critical reading αναβας (G305) and has no basis in GRK. | high |
+| jpnm | Mark | 15 | 12 | 私はどうすればよいのか。 | 私にどうしてほしいのか。 | θελετε (G2309) 'do you want' in τι ουν θελετε ποιησω (G4160) is untranslated; the Byzantine text asks 'what then do you want me to do'. WEB differs here. | medium |
+| jpnm | Mark | 15 | 26 | イエスの頭上に掲げられた罪状書きには、 | イエスの罪状書きには、 | GRK has only η επιγραφη της αιτιας αυτου επιγεγραμμενη (G1923, G156, G1924); 'put up over his head' is not in Mark and comes from Matthew 27:37. | medium |
+| jpnm | Mark | 15 | 31 | 律法学者たちと一緒になって互いにあざけり、言った。 | 律法学者たちと一緒になって、あざけりながら互いに言った。 | εμπαιζοντες προς αλληλους (G1702, G240) means they mocked Jesus while speaking among themselves; 互いにあざけり reads as mocking each other. | check-with-a-native-reader |
+| jpnm | Mark | 15 | 32 | われわれは見て信じよう。 | われわれは見て彼を信じよう。 | αυτω (G846) after πιστευσωμεν (G4100) is in the Byzantine text but untranslated, while the footnote says only the TR omits 彼を, so the text follows the TR reading. | high |
+| jpnm | Mark | 15 | 32 | キリスト、イスラエルの王よ、今、十字架から降りて来い。 | キリスト、イスラエルの王は、今、十字架から降りて来るがよい。 | ο χριστος ο βασιλευς (G5547, G935) is the subject of the third person imperative καταβατω (G2597) 'let him come down', not a vocative with a second person command. | medium |
 
 ## Mark 16
 

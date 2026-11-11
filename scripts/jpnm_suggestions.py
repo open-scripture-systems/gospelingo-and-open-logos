@@ -20,6 +20,7 @@ def verses(book):
             m = re.match(r"## \w+ (\d+):(\d+)", line)
             if m: key = (int(m.group(1)), int(m.group(2)))
             elif line.startswith("JPNM: ") and key: out[key] = line[6:]
+            elif line.startswith("JPNM-NOTE: ") and key: out[key] += "\n" + line[11:]
     return out
 
 
