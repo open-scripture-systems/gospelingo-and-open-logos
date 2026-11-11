@@ -2,7 +2,8 @@
 """Build per-chapter review tables for the Japanese Freedom Bible (jpnm).
 
 Each verse: Robinson-Pierpont Byzantine Greek (word, Strong's, parsing),
-the jpnm text with its footnotes, and the 1955 Kougo-yaku as a cross-check.
+the jpnm text with its footnotes, the 1955 Kougo-yaku as a cross-check, and the
+World English Bible (eBible's own English, which follows the Byzantine Majority Text).
 Run with: python3 -I scripts/jpnm_review_table.py MRK   (or JHN)
 Inputs live in data/raw (see scripts/fetch_data.sh); output goes to data/jpnm-review/.
 """
@@ -46,6 +47,14 @@ def kougo(path, name):
     return out
 
 
+def web(path, code):
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"%s (\d+):(\d+) (.*)" % code, line)
+        if m: out[(int(m.group(1)), int(m.group(2)))] = m.group(3).strip()
+    return out
+
+
 def greek(path):
     out = {}
     with path.open(encoding="utf-8") as f:
@@ -59,6 +68,7 @@ def main(book):
     j, notes = jpnm(RAW / "jpnm" / "usfm" / usfm)
     k = kougo(RAW / "jpn-kougo" / "jpn-kougo.osis.xml", osis)
     g = greek(RAW / "byz-rp" / rp)
+    w = web(RAW / "engwebp" / "vpl" / "engwebp_vpl.txt", rp[:3])
     dest = ROOT / "data" / "jpnm-review"; dest.mkdir(exist_ok=True)
     keys = sorted(set(j) | set(g))
     for ch in sorted({c for c, _ in keys}):
@@ -68,7 +78,7 @@ def main(book):
             lines += ["## %s %d:%d" % (book, c, v), "GRK: " + g.get((c, v), "(not in RP at this number)"),
                       "JPNM: " + j.get((c, v), "(MISSING in jpnm)")]
             for n in notes.get((c, v), []): lines.append("JPNM-NOTE: " + n)
-            lines += ["KOUGO: " + k.get((c, v), "(none)"), ""]
+            lines += ["KOUGO: " + k.get((c, v), "(none)"), "WEB: " + w.get((c, v), "(none)"), ""]
         (dest / ("%s-%02d.md" % (book, ch))).write_text("\n".join(lines), encoding="utf-8")
     print(book, "verses jpnm", len(j), "rp", len(g), "kougo", len(k),
           "only-jpnm", sorted(set(j) - set(g))[:10], "only-rp", sorted(set(g) - set(j))[:10])

@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 64 (high 22, medium 39, check-with-a-native-reader 3). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 10.
+Rows: 97 (high 27, medium 63, check-with-a-native-reader 7). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16.
 
 ## Mark 1
 
@@ -18,10 +18,10 @@ Rows: 64 (high 22, medium 39, check-with-a-native-reader 3). Chapters covered: 1
 |---|---|---|---|---|---|---|---|
 | jpnm | Mark | 1 | 2 | 彼はあなたの道を整える。 | 彼はあなたの前に、あなたの道を整える。 | εμπροσθεν σου (G1715 G4771) at the end of the verse in the Byzantine text is untranslated. | high |
 | jpnm | Mark | 1 | 5 | エルサレムの人々がみな、ヨハネのもとに出て来た。そして自分たちの罪を告白し | エルサレムの人々が、ヨハネのもとに出て来た。そしてみな、自分たちの罪を告白し | In the Byzantine text παντες (G3956) follows εβαπτιζοντο (G907) and modifies those baptized, not those who came out; jpnm follows the critical word order. | medium |
-| jpnm | Mark | 1 | 11 | あなたはわたしの愛する子。わたしはあなたを喜びとする。 | あなたはわたしの愛する子、わたしの喜びとする者である。 | Byzantine reads εν ω ευδοκησα (G1722 G3739 G2106, 'in whom'), a relative clause; jpnm's 'あなたを' follows the critical reading εν σοι. | medium |
-| jpnm | Mark | 1 | 23 | ちょうどその時、会堂に | 彼らの会堂に | The Byzantine text has no ευθυς (G2112) here, so 'ちょうどその時' follows the critical text; also αυτων (G846) with συναγωγη (G4864) is untranslated. | high |
-| jpnm | Mark | 1 | 27 | 権威を伴う新しい教えではないか。この方が命じると、汚れた霊たちさえ従う。 | この新しい教えは何なのか。この方が権威をもって汚れた霊たちにさえ命じると、彼らは従う。 | Byzantine reads τις η διδαχη η καινη αυτη οτι κατ εξουσιαν (G5101 G1322 G2537 G3754 G1849): a question, with 'with authority' modifying επιτασσει (G2004); jpnm follows the critical text. | medium |
-| jpnm | Mark | 1 | 38 | ほかの近くの町々へ行こう。 | 近くの町々へ行こう。 | The Byzantine text has no αλλαχου ('elsewhere'); 'ほかの' follows the critical text, GRK has only εις τας εχομενας κωμοπολεις (G2192 G2969). | high |
+| jpnm | Mark | 1 | 11 | あなたはわたしの愛する子。わたしはあなたを喜びとする。 | あなたはわたしの愛する子、わたしの喜びとする者である。 | Byzantine reads εν ω ευδοκησα (G1722 G3739 G2106), in whom I am well pleased, a relative clause. jpnm follows the critical reading εν σοι. WEB agrees with the Byzantine reading here. | medium |
+| jpnm | Mark | 1 | 23 | ちょうどその時、会堂に | 彼らの会堂に | The Byzantine text (RP) has no ευθυς (G2112) here and has αυτων (G846), their synagogue. Note: WEB has Immediately here, so ask the editor which he wants. | medium |
+| jpnm | Mark | 1 | 27 | 権威を伴う新しい教えではないか。この方が命じると、汚れた霊たちさえ従う。 | この新しい教えは何だ。この方は権威をもって汚れた霊たちにさえ命じ、彼らは従う。 | Byzantine reads τις η διδαχη η καινη αυτη οτι κατ εξουσιαν (G5101 G1322 G2537 G3754 G1849): a question, then with authority modifying επιτασσει (G2004). jpnm follows the critical text. WEB agrees with the Byzantine reading here. | medium |
+| jpnm | Mark | 1 | 38 | ほかの近くの町々へ行こう。 | 近くの町々へ行こう。 | The Byzantine text (RP) has no αλλαχου, only εις τας εχομενας κωμοπολεις (G2192 G2969). Note: WEB has elsewhere here, so ask the editor which he wants. | medium |
 | jpnm | Mark | 1 | 41 | 清くなりなさい。」と言われた。 | 清くなりなさい」と言われた。 | Punctuation: a full stop before the closing quote followed by と is inconsistent with 1:25 and 1:37 in the same chapter; the Greek θελω καθαρισθητι (G2309 G2511) is unaffected. | check-with-a-native-reader |
 
 ## Mark 2
@@ -102,6 +102,21 @@ Rows: 64 (high 22, medium 39, check-with-a-native-reader 3). Chapters covered: 1
 | jpnm | Mark | 8 | 25 | すべてのものがはっきり見えるようになった | すべての人がはっきり見えるようになった | απαντας (G537) is masculine plural in the Byzantine text, 'all people' (compare ανθρωπους G444 in verse 24); 'all things' follows the critical text neuter απαντα. | medium |
 | jpnm | Mark | 8 | 38 | 罪深いこの時代にあって | 罪深いこの世代にあって | γενεα (G1074) is rendered 世代 twice in 8:12, with a footnote on that word, but 時代 here in the same phrase τη γενεα ταυτη. | medium |
 
+## Mark 9
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Mark | 9 | 6 | 弟子たちは非常に恐れていた。 | 弟子たちは非常に恐れていたからである。 | The second γαρ (G1063) in ησαν γαρ εκφοβοι gives the reason Peter did not know what to say, and the causal link is not expressed. | medium |
+| jpnm | Mark | 9 | 14 | 彼らがほかの弟子たちのところへ来ると | イエスがほかの弟子たちのところへ来られると | Byzantine ελθων (G2064, singular participle) with ειδεν (G3708, 3rd singular) has Jesus as the one who came; the plural 'they came' follows the critical text ελθοντες. | high |
+| jpnm | Mark | 9 | 24 | 「信じます。信仰のない私をお助けください。」 | 「信じます。主よ、信仰のない私をお助けください。」 | κυριε (G2962), present in the Byzantine text, is untranslated. | high |
+| jpnm | Mark | 9 | 29 | どうしても追い出すことはできない。 | どうしても出て行くことはできない。 | εξελθειν (G1831) is intransitive 'to come out' with the spirit kind as subject of δυναται (G1410), not 'to cast out' (εκβαλειν, G1544). | medium |
+| jpnm | Mark | 9 | 31 | イエスは弟子たちを教えて、こう言っておられた。 | それは、イエスが弟子たちを教えて、こう言っておられたからである。 | γαρ (G1063) after εδιδασκεν (G1321) gives the reason he wanted no one to know (v.30), and the causal link is not expressed. | medium |
+| jpnm | Mark | 9 | 33 | 一行はカペナウムに来た。 | イエスはカペナウムに来られた。 | Byzantine ηλθεν (G2064) is 3rd person singular, 'he came'; the plural 'they came' follows the critical text ηλθον. | high |
+| jpnm | Mark | 9 | 40 | 私たちに反対しない者は、私たちの味方である。 | あなたがたに反対しない者は、あなたがたの味方である。 | Byzantine reads καθ υμων υπερ υμων (G4771, second person plural, 'against you, for you'); 'us' follows the critical text ημων. | high |
+| jpnm | Mark | 9 | 41 | 私の名によって一杯の水を飲ませる者は | 私の名によってあなたがたに一杯の水を飲ませる者は | υμας (G4771), the object of ποτιση (G4222), is not expressed, so who is given the drink is left unstated. | medium |
+| jpnm | Mark | 9 | 42 | 私を信じるこれらの小さい者の一人 | 私を信じる小さい者の一人 | The GRK line reads ενα των μικρων (G3398) των πιστευοντων (G4100) with no τουτων (G3778), so 'these' has no basis in the master text given. | medium |
+| jpnm | Mark | 9 | 45 | すなわち決して消えることのない火に | すなわち消えることのない火に | το πυρ το ασβεστον (G762) is the identical phrase as in v.43, rendered there without 決して; no emphatic negative is in the Greek. | medium |
+
 ## Mark 10
 
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
@@ -120,3 +135,46 @@ Rows: 64 (high 22, medium 39, check-with-a-native-reader 3). Chapters covered: 1
 | jpnm | Mark | 10 | 49 | 「あの人を呼びなさい」と言われた | 彼を呼ぶように言われた | Byzantine has indirect speech ειπεν αυτον φωνηθηναι (G5455, aorist passive infinitive); the direct command follows the critical text φωνησατε αυτον. | medium |
 | jpnm | Mark | 10 | 50 | 跳び上がって | 立ち上がって | Byzantine reads αναστας (G450), 'rising'; 'leaping up' follows the critical text αναπηδησας. | high |
 | jpnm | Mark | 10 | 52 | あなたの信仰があなたを癒した | あなたの信仰があなたを救った | σεσωκεν (G4982) is the verb 'save', rendered 救われる in verse 26. | medium |
+
+## Mark 11
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Mark | 11 | 3 | 『主がお入り用なのです。すぐにまたここへ返されます』と言いなさい。」 | 『主がお入り用なのです』と言いなさい。そうすれば、その人はすぐにそれをここへ送ってくれる。」 | Byzantine has no παλιν (G3825): και ευθεως αυτον αποστελλει ωδε (G2112 G649 G5602) is 'and at once he sends it here'; 'again' and 'return' follow the critical text. | high |
+| jpnm | Mark | 11 | 6 | イエスに言われたとおりに答えると | イエスに命じられたとおりに答えると | Byzantine reads ενετειλατο (G1781), 'commanded'; 'said' follows the critical text ειπεν. | medium |
+| jpnm | Mark | 11 | 9 | 主の名によって来られる方は、幸いである。 | 主の名によって来られる方に、祝福があるように。 | ευλογημενος (G2127) is 'blessed' in the sense of 祝福, the word jpnm renders 祝福 in Mark 6:41, 10:16 and 14:22; 幸い is the usual rendering of μακαριος (G3107). | medium |
+| jpnm | Mark | 11 | 10 | われらの父ダビデの国は、幸いである。 | われらの父ダビデの国に、祝福があるように。 | ευλογημενη (G2127) is 'blessed' in the sense of 祝福, not 幸い (μακαριος, G3107). | medium |
+| jpnm | Mark | 11 | 14 | だれもおまえの実を食べない」 | だれもおまえの実を食べることがないように」 | φαγοι (G5315) is aorist optative, a wish ('may no one eat'), not a plain statement. | medium |
+| jpnm | Mark | 11 | 18 | 祭司長たちと律法学者たちはこれを聞き | 律法学者たちと祭司長たちはこれを聞き | Byzantine order is οι γραμματεις και οι αρχιερεις (G1122, G749), scribes first; the jpnm order follows the critical text. | medium |
+| jpnm | Mark | 11 | 21 | 呪われたいちじくの木が枯れています | あなたが呪われたいちじくの木が枯れています | κατηρασω (G2672) is second person singular middle, 'which you cursed'; without あなたが the Japanese can be read as a passive, 'the cursed fig tree'. | check-with-a-native-reader |
+| jpnm | Mark | 11 | 24 | すでに受けたと信じなさい | 受けると信じなさい | Byzantine reads λαμβανετε (G2983), present 'you receive'; 'already received' follows the critical text aorist ελαβετε. | high |
+| jpnm | Mark | 11 | 28 | 言い始めた。 | 言った。 | Byzantine reads λεγουσιν (G3004), present 'they say'; nothing in the Greek means 'began', and the inceptive sense follows the critical text imperfect ελεγον. | medium |
+| jpnm | Mark | 11 | 32 | 彼らは群衆を恐れていた | 彼らは民を恐れていた | Byzantine reads τον λαον (G2992), 'the people'; 群衆 renders οχλος (G3793) as in verse 18 and follows the critical text τον οχλον. | medium |
+
+## Mark 12
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Mark | 12 | 17 | 彼らはイエスに非常に驚いた。 | 彼らはイエスに驚いた。 | The Byzantine text has the simple εθαυμασαν (G2296); 非常に reflects the intensive εξεθαυμαζον of the critical text and has no basis here. | medium |
+| jpnm | Mark | 12 | 28 | 最も重要なものはどれですか。 | 第一のものはどれですか。 | πρωτη (G4413) is 'first', rendered 第一 in verse 30 and answered by 第二 (δευτερα, G1208) in verse 31, so 最も重要 breaks the first and second sequence. | check-with-a-native-reader |
+| jpnm | Mark | 12 | 29 | 最も重要な戒めはこれである。 | すべての戒めの中で第一のものはこれである。 | πρωτη (G4413) παντων (G3956) των εντολων (G1785) is 'first of all the commandments'; παντων is dropped and πρωτη is rendered 最も重要 here but 第一 in verse 30, where verse 31 continues with 第二. | medium |
+| jpnm | Mark | 12 | 31 | 第二の戒めはこれである。 | 第一に似た第二の戒めはこれである。 | The Byzantine text reads δευτερα ομοια αυτη, and ομοια (G3664, 'like it') is untranslated; the current wording matches the critical text, which lacks it. | check-with-a-native-reader |
+
+## Mark 13
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Mark | 13 | 2 | ここでは、石が一つもほかの石の上に残らず | 石が一つもほかの石の上に残らず | The Byzantine text reads ου μη αφεθη λιθος επι λιθω (G863, G3037) with no ωδε (G5602); 'here' follows the critical text. | high |
+| jpnm | Mark | 13 | 20 | だれも救われない。 | だれも救われなかったであろう。 | ουκ αν εσωθη (G302, G4982 aorist passive indicative with αν) is a past contrary-to-fact apodosis, 'would not have been saved', not a plain present. | medium |
+| jpnm | Mark | 13 | 23 | だから、あなたがたは気をつけなさい | しかし、あなたがたは気をつけなさい | υμεις δε (G4771, G1161) is contrastive 'but you'; the Greek has no inferential word such as ουν (G3767) for 'therefore'. | medium |
+| jpnm | Mark | 13 | 28 | 枝が柔らかくなって | 枝がすでに柔らかくなって | ηδη (G2235) 'already' is untranslated. | medium |
+
+## Mark 16
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Mark | 16 | 1 | イエスの体に塗るために香料を買った | 行ってイエスの体に塗るために香料を買った | ελθουσαι (G2064, aorist participle, 'coming/going') is untranslated. | medium |
+| jpnm | Mark | 16 | 2 | 週の初めの日の朝早く | 週の初めの日の朝ごく早く | λιαν (G3029, 'very') modifying πρωι (G4404) is untranslated. | medium |
+| jpnm | Mark | 16 | 13 | 二人は戻って | 二人は行って | απελθοντες (G565) means 'having gone away', not 'having returned'. | medium |
+| jpnm | Mark | 16 | 14 | 十一人が食卓に着いているところに、イエスご自身が現れた | 当の十一人が食卓に着いているところに、イエスが現れた | αυτοις (G846, dative plural) intensifies τοις ενδεκα (G1733), 'the eleven themselves', but JPNM attaches 'himself' to Jesus. | check-with-a-native-reader |
+| jpnm | Mark | 16 | 20 | 至る所で福音を宣べ伝えた | 至る所で宣べ伝えた | εκηρυξαν (G2784) has no object in the Greek; ευαγγελιον (G2098) is not in this verse. | medium |

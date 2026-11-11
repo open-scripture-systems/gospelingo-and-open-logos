@@ -1,0 +1,5 @@
+{"book":"MRK","chapter":16,"verse":1,"category":"omission","current":"イエスの体に塗るために香料を買った","better":"行ってイエスの体に塗るために香料を買った","reason":"ελθουσαι (G2064, aorist participle, 'coming/going') is untranslated.","confidence":"medium"}
+{"book":"MRK","chapter":16,"verse":2,"category":"omission","current":"週の初めの日の朝早く","better":"週の初めの日の朝ごく早く","reason":"λιαν (G3029, 'very') modifying πρωι (G4404) is untranslated.","confidence":"medium"}
+{"book":"MRK","chapter":16,"verse":13,"category":"mistranslation","current":"二人は戻って","better":"二人は行って","reason":"απελθοντες (G565) means 'having gone away', not 'having returned'.","confidence":"medium"}
+{"book":"MRK","chapter":16,"verse":14,"category":"mistranslation","current":"十一人が食卓に着いているところに、イエスご自身が現れた","better":"当の十一人が食卓に着いているところに、イエスが現れた","reason":"αυτοις (G846, dative plural) intensifies τοις ενδεκα (G1733), 'the eleven themselves', but JPNM attaches 'himself' to Jesus.","confidence":"check-with-a-native-reader"}
+{"book":"MRK","chapter":16,"verse":20,"category":"addition","current":"至る所で福音を宣べ伝えた","better":"至る所で宣べ伝えた","reason":"εκηρυξαν (G2784) has no object in the Greek; ευαγγελιον (G2098) is not in this verse.","confidence":"medium"}
