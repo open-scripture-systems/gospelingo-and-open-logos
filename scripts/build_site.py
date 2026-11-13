@@ -70,8 +70,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 </style>
 """
 BAR = '<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a><span>Free Bible study tools from open data</span></nav>\n'
-FOOT = ('<footer><p class="a2foot">Made by a member of Acts 2 Network Berkeley. It is not an official Acts2 Network resource. '
-        'Built from open data; see <a href="{home}sources/">sources and licences</a>.</p></footer>\n')
+FOOT = '<footer><p class="a2foot">Built from open data; see <a href="{home}sources/">sources and licences</a>.</p></footer>\n'
 
 
 def landmark(body):

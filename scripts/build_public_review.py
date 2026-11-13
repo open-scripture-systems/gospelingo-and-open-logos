@@ -57,8 +57,8 @@ NOTE_CSS = """[hidden]{display:none!important}
 </style>"""
 
 NAV = '<nav class="a2bar" aria-label="Site"><a href="../">Open Word Study</a><span>Free Bible study tools from open data</span></nav>\n'
-FOOT = ('<footer><p class="a2foot">Made by a member of Acts 2 Network Berkeley. It is not an official Acts2 Network '
-        'resource, and not an eBible.org page. Built from open data; see <a href="../sources/">sources and licences</a>.</p></footer>\n')
+FOOT = ('<footer><p class="a2foot">This is not an eBible.org page. '
+        'Built from open data; see <a href="../sources/">sources and licences</a>.</p></footer>\n')
 
 
 def swap(s, old, new):
