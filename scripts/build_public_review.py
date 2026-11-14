@@ -56,7 +56,11 @@ NOTE_CSS = """[hidden]{display:none!important}
 .rnote{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
 </style>"""
 
-NAV = '<nav class="a2bar" aria-label="Site"><a href="../">Open Word Study</a><span>Free Bible study tools from open data</span></nav>\n'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build_site import TEXT_BUTTON, TEXT_CSS, TEXT_EARLY, TEXT_JS  # noqa: E402  the same Larger text button as every page
+
+NAV = ('<nav class="a2bar" aria-label="Site"><a href="../">Open Word Study</a><span>Free Bible study tools from open data</span>'
+       + TEXT_BUTTON + '</nav>\n')
 FOOT = ('<footer><p class="a2foot">This is not an eBible.org page. '
         'Built from open data; see <a href="../sources/">sources and licences</a>.</p></footer>\n')
 
@@ -72,11 +76,11 @@ def main():
     s = (SRC / "index.html").read_text()
 
     s = swap(s, '<meta name="claude:viewport-fit-sides" content="cover">\n', "")
-    s = HEAD + s
+    s = HEAD + TEXT_EARLY + s
     i, j = s.index(LEDE_OLD_START), s.index(LEDE_OLD_END) + len(LEDE_OLD_END)
     s = s[:i] + LEDE_NEW + s[j:]
     s = swap(s, "</style>", NOTE_CSS)
-    s = swap(s, '<div class="wrap">\n  <header', "</head>\n<body>\n" + NAV + '<main class="wrap">\n  <header')
+    s = swap(s, '<div class="wrap">\n  <header', TEXT_CSS + "</head>\n<body>\n" + NAV + '<main class="wrap">\n  <header')
     s = swap(s, "</div>\n\n<script>", "</main>\n" + FOOT + "\n<script>")
     s = swap(s, '<div class="bar">', '<div class="bar" hidden>')
     s = swap(s, "c.appendChild(decisionBox(r,c));",
@@ -84,7 +88,7 @@ def main():
     s = swap(s, '<option value="check-with-a-native-reader">Native reader</option>', '<option value="check-with-a-native-reader">Needs my check</option>')
     s = swap(s, 'return c==="check-with-a-native-reader"?"native reader":c', 'return c==="check-with-a-native-reader"?"needs my check":c')
     s = swap(s, '<p class="empty">Loading the Mark rows…</p>', '<p class="empty">Loading the Mark 1 rows…</p>')
-    s = s.rstrip() + "\n</body>\n</html>\n"
+    s = s.rstrip() + "\n" + TEXT_JS + "</body>\n</html>\n"
     for bad in ("—", "–"):
         assert bad not in s, "dash in page"
 

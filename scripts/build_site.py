@@ -69,7 +69,86 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .owsload a { color: inherit; }
 </style>
 """
-BAR = '<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a><span>Free Bible study tools from open data</span></nav>\n'
+TEXT_BUTTON = '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button>'
+BAR = ('<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a><span>Free Bible study tools from open data</span>'
+       + TEXT_BUTTON + '</nav>\n')
+HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
+
+# Larger text: one button at the top right of every page, for readers who find small print hard. The choice is kept
+# in localStorage on this device only; ?text=large opens a page in the mode without storing it (a link to share).
+# Text under 14px is raised to 14px in both modes (SVG chart labels included), so the mode is a boost, not a repair.
+TEXT_EARLY = ("<script>try{if(/[?&]text=large\\b/.test(location.search)||localStorage.getItem('ows-text')==='large')"
+              "document.documentElement.classList.add('owsbig')}catch(e){}</script>\n")
+TEXT_CSS = """<style>
+.owsbig-btn { margin-left: auto; font: 600 15px var(--a2-ui, system-ui, sans-serif); color: var(--ink, #1c1917); background: var(--sheet, #fff);
+  border: 2px solid currentColor; border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+.owsbig-btn:hover { background: var(--paper, #f3f1f1); }
+.owsbig-btn:focus-visible { outline: 3px solid var(--focus, #0069a8); outline-offset: 2px; }
+.owsbig-btn[aria-pressed="true"] { background: var(--ink, #1c1917); color: var(--sheet, #fff); }
+.a2bar-home { justify-content: flex-end; }
+html.owsbig body { zoom: 1.25; }
+html.owsbig { --ink-2: var(--ink); --muted: var(--fg, var(--ink)); }
+html.owsbig .owsbig-btn { zoom: 0.8; font-size: 19px; min-height: 55px; }
+html.owsbig :is(p, li, td, dd, blockquote) { line-height: 1.7; }
+html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html.owsbig :is(button, select, input, [role="button"], [role="tab"], [role="option"]) { min-height: 44px; }
+html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk, .greek, .heb, .hebrew, .orig) { font-size: 112%; }
+</style>
+"""
+TEXT_JS = """<script>
+(function () {
+  var root = document.documentElement, KEY = 'ows-text', MIN = 14;
+  function floor(el) {
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) {
+      var z = parseFloat(getComputedStyle(el).fontSize);
+      if (z && z < MIN) el.style.fontSize = MIN + 'px';
+      return;
+    }
+  }
+  function sweep(top) {
+    if (top.nodeType === 3) top = top.parentNode;
+    if (!top || top.nodeType !== 1) return;
+    if (top.closest('details:not([open])') && top.tagName !== 'DETAILS') return;
+    floor(top);
+    var all = top.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.tagName === 'DETAILS' && !el.open) {  // closed: only its summary is drawn; the rest is swept when it opens
+        var sum = el.querySelector('summary');
+        if (sum) { floor(sum); [].forEach.call(sum.getElementsByTagName('*'), floor); }
+        i += el.getElementsByTagName('*').length;
+        continue;
+      }
+      floor(el);
+    }
+  }
+  var pending = [];
+  function later(nodes) {
+    if (!pending.length) requestAnimationFrame(function () { var p = pending; pending = []; p.forEach(sweep); });
+    pending.push.apply(pending, nodes);
+  }
+  sweep(document.body);
+  document.addEventListener('toggle', function (e) { if (e.target.open) later([e.target]); }, true);
+  new MutationObserver(function (ms) { ms.forEach(function (m) { later([].slice.call(m.addedNodes)); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  function show() {
+    var on = root.classList.contains('owsbig');
+    document.querySelectorAll('.owsbig-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? 'Normal text' : 'Larger text';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.owsbig-btn');
+    if (!b) return;
+    var on = root.classList.toggle('owsbig');
+    try { localStorage.setItem(KEY, on ? 'large' : 'normal'); } catch (err) {}
+    show();
+  });
+  show();
+})();
+</script>
+"""
 FOOT = '<footer><p class="a2foot">Built from open data; see <a href="{home}sources/">sources and licences</a>.</p></footer>\n'
 
 
@@ -190,8 +269,9 @@ def main():
         loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
                    '<noscript><p class="owsload">This tool needs JavaScript turned on.</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
-        s = (HEAD + meta(folder, title) + ICON + FONTS + head + ACTS2 + (ERROR + BAR.format(home=home) + loading if folder else '') +
-             landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + '\n</html>\n')
+        s = (HEAD + TEXT_EARLY + meta(folder, title) + ICON + FONTS + head + ACTS2 + TEXT_CSS +
+             (ERROR + BAR.format(home=home) + loading if folder else HOME_BAR) +
+             landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + TEXT_JS + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
@@ -206,7 +286,8 @@ def main():
     s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
     i = s.index('<div class="wrap">')
     title = re.search(r'<title>(.*?)</title>', s).group(1)
-    s = (HEAD + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + BAR.format(home='../') + landmark(s[i:]) + FOOT.format(home='../') + '\n</html>\n')
+    s = (HEAD + TEXT_EARLY + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + BAR.format(home='../') + landmark(s[i:]) +
+         FOOT.format(home='../') + TEXT_JS + '\n</html>\n')
     os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
     open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
     open(os.path.join(SITE, '.nojekyll'), 'w').close()

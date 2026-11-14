@@ -168,6 +168,15 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(s.count('<footer>'), 1, folder)
             self.assertNotIn('<header', s, folder)  # a header inside the main region reads as a second banner
 
+    def test_every_page_has_the_larger_text_button_and_no_maker_credit(self):
+        for folder in [''] + TOOLS + ['sources']:
+            s = page(folder)
+            self.assertEqual(s.count('<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button>'), 1, folder)
+            self.assertIn("localStorage.getItem('ows-text')", s, folder)
+            for credit in ('Made by', 'Acts 2 Network', 'Acts2 Network', 'Compiled by', 'Kentaro'):
+                self.assertNotIn(credit, s, (folder, credit))
+        self.assertIn('whether you turned on Larger text, on your device only', page('sources'))
+
     def test_every_static_link_and_asset_resolves(self):
         from html.parser import HTMLParser
         from urllib.parse import urlparse, unquote
