@@ -42,7 +42,7 @@ LEDE_NEW = """  <header class="lede">
       <li>A script checks each claim against STEPBible's tagged Greek (TAGNT): are the cited words in the Byzantine verse, and do the two Greek texts differ there?</li>
       <li>Japanese is my native language, so I go through each row myself and keep, change or drop it. Only rows I've reviewed are shown, with my note at the bottom of each card.</li>
     </ol>
-    <p class="warnbox">The first drafts were written by AI. Treat each row as a suggestion for the editor, not a final reading. Greek data: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAGNT</a> (CC BY 4.0).</p>
+    <p class="warnbox">Each row started as an AI draft (step 2). I reviewed, edited and finalized every row shown here, and I take responsibility for it. They are offered as suggestions for the editor to weigh. Greek data: <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAGNT</a> (CC BY 4.0).</p>
   </header>"""
 
 NOTE_CSS = """[hidden]{display:none!important}
