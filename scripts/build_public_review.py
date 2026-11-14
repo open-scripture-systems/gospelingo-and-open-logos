@@ -57,7 +57,7 @@ NOTE_CSS = """[hidden]{display:none!important}
 </style>"""
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_site import TEXT_BUTTON, TEXT_CSS, TEXT_EARLY, TEXT_JS  # noqa: E402  the same Larger text button as every page
+from build_site import LANG_EARLY, LANG_JS, TEXT_BUTTON, TEXT_CSS, TEXT_EARLY, TEXT_JS  # noqa: E402  the same Larger text button as every page
 
 NAV = ('<nav class="a2bar" aria-label="Site"><a href="../">Open Word Study</a><span>Free Bible study tools from open data</span>'
        + TEXT_BUTTON + '</nav>\n')
@@ -80,7 +80,7 @@ def main():
     i, j = s.index(LEDE_OLD_START), s.index(LEDE_OLD_END) + len(LEDE_OLD_END)
     s = s[:i] + LEDE_NEW + s[j:]
     s = swap(s, "</style>", NOTE_CSS)
-    s = swap(s, '<div class="wrap">\n  <header', TEXT_CSS + "</head>\n<body>\n" + NAV + '<main class="wrap">\n  <header')
+    s = swap(s, '<div class="wrap">\n  <header', TEXT_CSS + LANG_EARLY + "</head>\n<body>\n" + NAV + '<main class="wrap">\n  <header')
     s = swap(s, "</div>\n\n<script>", "</main>\n" + FOOT + "\n<script>")
     s = swap(s, '<div class="bar">', '<div class="bar" hidden>')
     s = swap(s, "c.appendChild(decisionBox(r,c));",
@@ -88,7 +88,7 @@ def main():
     s = swap(s, '<option value="check-with-a-native-reader">Native reader</option>', '<option value="check-with-a-native-reader">Needs my check</option>')
     s = swap(s, 'return c==="check-with-a-native-reader"?"native reader":c', 'return c==="check-with-a-native-reader"?"needs my check":c')
     s = swap(s, '<p class="empty">Loading the Mark rows…</p>', '<p class="empty">Loading the Mark 1 rows…</p>')
-    s = s.rstrip() + "\n" + TEXT_JS + "</body>\n</html>\n"
+    s = s.rstrip() + "\n" + TEXT_JS + LANG_JS.replace('__HOME__', '../') + "</body>\n</html>\n"
     for bad in ("—", "–"):
         assert bad not in s, "dash in page"
 

@@ -177,6 +177,29 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn(credit, s, (folder, credit))
         self.assertIn('whether you turned on Larger text, on your device only', page('sources'))
 
+    def test_japanese_strings_match_the_pages(self):
+        import html
+        ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
+        raw = ' '.join(page(f) for f in [''] + TOOLS + ['sources'])
+        flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
+        raw = html.unescape(raw)
+        for key in ja['blocks']:
+            self.assertIn(key, flat, key[:60])
+        for key in ja['text']:
+            if len(key) >= 60 and not key.startswith("("):  # short and assembled strings are built in the page scripts
+                self.assertTrue(key in flat or key in raw, key[:60])
+        for pat, _ in ja['patterns']:
+            re.compile(pat)
+        self.assertEqual(len(ja['books']), 66)
+        self.assertEqual(len(ja['bookAbbr']), 66)
+        text = json.dumps(ja, ensure_ascii=False)
+        self.assertNotIn('\u2014', text)
+        self.assertNotIn('\u2013', text)
+        for folder in [''] + TOOLS + ['sources']:
+            s = page(folder)
+            self.assertEqual(s.count('class="owslang-btn" lang="ja">日本語</button>'), 1, folder)
+            self.assertTrue(os.path.exists(os.path.join(SITE, 'ja', folder, 'index.html')), folder)
+
     def test_every_static_link_and_asset_resolves(self):
         from html.parser import HTMLParser
         from urllib.parse import urlparse, unquote
