@@ -1,0 +1,1199 @@
+[
+ {
+  "batch": "Mat-01",
+  "verses": 47,
+  "words": 888,
+  "first": "Mat.1.1",
+  "last": "Mat.2.22"
+ },
+ {
+  "batch": "Mat-02",
+  "verses": 53,
+  "words": 888,
+  "first": "Mat.2.23",
+  "last": "Mat.5.10"
+ },
+ {
+  "batch": "Mat-03",
+  "verses": 43,
+  "words": 878,
+  "first": "Mat.5.11",
+  "last": "Mat.6.5"
+ },
+ {
+  "batch": "Mat-04",
+  "verses": 49,
+  "words": 885,
+  "first": "Mat.6.6",
+  "last": "Mat.7.20"
+ },
+ {
+  "batch": "Mat-05",
+  "verses": 48,
+  "words": 873,
+  "first": "Mat.7.21",
+  "last": "Mat.9.5"
+ },
+ {
+  "batch": "Mat-06",
+  "verses": 51,
+  "words": 884,
+  "first": "Mat.9.6",
+  "last": "Mat.10.18"
+ },
+ {
+  "batch": "Mat-07",
+  "verses": 52,
+  "words": 892,
+  "first": "Mat.10.19",
+  "last": "Mat.11.28"
+ },
+ {
+  "batch": "Mat-08",
+  "verses": 48,
+  "words": 886,
+  "first": "Mat.11.29",
+  "last": "Mat.12.46"
+ },
+ {
+  "batch": "Mat-09",
+  "verses": 47,
+  "words": 899,
+  "first": "Mat.12.47",
+  "last": "Mat.13.43"
+ },
+ {
+  "batch": "Mat-10",
+  "verses": 54,
+  "words": 897,
+  "first": "Mat.13.44",
+  "last": "Mat.15.3"
+ },
+ {
+  "batch": "Mat-11",
+  "verses": 54,
+  "words": 882,
+  "first": "Mat.15.4",
+  "last": "Mat.16.18"
+ },
+ {
+  "batch": "Mat-12",
+  "verses": 44,
+  "words": 887,
+  "first": "Mat.16.19",
+  "last": "Mat.18.7"
+ },
+ {
+  "batch": "Mat-13",
+  "verses": 46,
+  "words": 897,
+  "first": "Mat.18.8",
+  "last": "Mat.19.18"
+ },
+ {
+  "batch": "Mat-14",
+  "verses": 50,
+  "words": 881,
+  "first": "Mat.19.19",
+  "last": "Mat.21.4"
+ },
+ {
+  "batch": "Mat-15",
+  "verses": 48,
+  "words": 897,
+  "first": "Mat.21.5",
+  "last": "Mat.22.6"
+ },
+ {
+  "batch": "Mat-16",
+  "verses": 58,
+  "words": 891,
+  "first": "Mat.22.7",
+  "last": "Mat.23.18"
+ },
+ {
+  "batch": "Mat-17",
+  "verses": 52,
+  "words": 893,
+  "first": "Mat.23.19",
+  "last": "Mat.24.31"
+ },
+ {
+  "batch": "Mat-18",
+  "verses": 53,
+  "words": 889,
+  "first": "Mat.24.32",
+  "last": "Mat.25.33"
+ },
+ {
+  "batch": "Mat-19",
+  "verses": 53,
+  "words": 888,
+  "first": "Mat.25.34",
+  "last": "Mat.26.40"
+ },
+ {
+  "batch": "Mat-20",
+  "verses": 53,
+  "words": 878,
+  "first": "Mat.26.41",
+  "last": "Mat.27.18"
+ },
+ {
+  "batch": "Mat-21",
+  "verses": 53,
+  "words": 886,
+  "first": "Mat.27.19",
+  "last": "Mat.28.5"
+ },
+ {
+  "batch": "Mat-22",
+  "verses": 15,
+  "words": 259,
+  "first": "Mat.28.6",
+  "last": "Mat.28.20"
+ },
+ {
+  "batch": "Mrk-01",
+  "verses": 54,
+  "words": 888,
+  "first": "Mrk.1.1",
+  "last": "Mrk.2.9"
+ },
+ {
+  "batch": "Mrk-02",
+  "verses": 49,
+  "words": 890,
+  "first": "Mrk.2.10",
+  "last": "Mrk.3.30"
+ },
+ {
+  "batch": "Mrk-03",
+  "verses": 52,
+  "words": 892,
+  "first": "Mrk.3.31",
+  "last": "Mrk.5.6"
+ },
+ {
+  "batch": "Mrk-04",
+  "verses": 50,
+  "words": 875,
+  "first": "Mrk.5.7",
+  "last": "Mrk.6.13"
+ },
+ {
+  "batch": "Mrk-05",
+  "verses": 48,
+  "words": 886,
+  "first": "Mrk.6.14",
+  "last": "Mrk.7.5"
+ },
+ {
+  "batch": "Mrk-06",
+  "verses": 55,
+  "words": 899,
+  "first": "Mrk.7.6",
+  "last": "Mrk.8.23"
+ },
+ {
+  "batch": "Mrk-07",
+  "verses": 48,
+  "words": 896,
+  "first": "Mrk.8.24",
+  "last": "Mrk.9.33"
+ },
+ {
+  "batch": "Mrk-08",
+  "verses": 49,
+  "words": 891,
+  "first": "Mrk.9.34",
+  "last": "Mrk.10.32"
+ },
+ {
+  "batch": "Mrk-09",
+  "verses": 48,
+  "words": 886,
+  "first": "Mrk.10.33",
+  "last": "Mrk.11.28"
+ },
+ {
+  "batch": "Mrk-10",
+  "verses": 47,
+  "words": 887,
+  "first": "Mrk.11.29",
+  "last": "Mrk.12.42"
+ },
+ {
+  "batch": "Mrk-11",
+  "verses": 50,
+  "words": 881,
+  "first": "Mrk.12.43",
+  "last": "Mrk.14.11"
+ },
+ {
+  "batch": "Mrk-12",
+  "verses": 53,
+  "words": 898,
+  "first": "Mrk.14.12",
+  "last": "Mrk.14.64"
+ },
+ {
+  "batch": "Mrk-13",
+  "verses": 57,
+  "words": 889,
+  "first": "Mrk.14.65",
+  "last": "Mrk.16.2"
+ },
+ {
+  "batch": "Mrk-14",
+  "verses": 18,
+  "words": 311,
+  "first": "Mrk.16.3",
+  "last": "Mrk.16.20"
+ },
+ {
+  "batch": "Luk-01",
+  "verses": 57,
+  "words": 884,
+  "first": "Luk.1.1",
+  "last": "Luk.1.57"
+ },
+ {
+  "batch": "Luk-02",
+  "verses": 58,
+  "words": 897,
+  "first": "Luk.1.58",
+  "last": "Luk.2.35"
+ },
+ {
+  "batch": "Luk-03",
+  "verses": 55,
+  "words": 896,
+  "first": "Luk.2.36",
+  "last": "Luk.3.38"
+ },
+ {
+  "batch": "Luk-04",
+  "verses": 48,
+  "words": 885,
+  "first": "Luk.4.1",
+  "last": "Luk.5.4"
+ },
+ {
+  "batch": "Luk-05",
+  "verses": 45,
+  "words": 900,
+  "first": "Luk.5.5",
+  "last": "Luk.6.10"
+ },
+ {
+  "batch": "Luk-06",
+  "verses": 46,
+  "words": 887,
+  "first": "Luk.6.11",
+  "last": "Luk.7.7"
+ },
+ {
+  "batch": "Luk-07",
+  "verses": 48,
+  "words": 900,
+  "first": "Luk.7.8",
+  "last": "Luk.8.5"
+ },
+ {
+  "batch": "Luk-08",
+  "verses": 43,
+  "words": 898,
+  "first": "Luk.8.6",
+  "last": "Luk.8.48"
+ },
+ {
+  "batch": "Luk-09",
+  "verses": 48,
+  "words": 885,
+  "first": "Luk.8.49",
+  "last": "Luk.9.40"
+ },
+ {
+  "batch": "Luk-10",
+  "verses": 45,
+  "words": 900,
+  "first": "Luk.9.41",
+  "last": "Luk.10.23"
+ },
+ {
+  "batch": "Luk-11",
+  "verses": 47,
+  "words": 889,
+  "first": "Luk.10.24",
+  "last": "Luk.11.28"
+ },
+ {
+  "batch": "Luk-12",
+  "verses": 47,
+  "words": 888,
+  "first": "Luk.11.29",
+  "last": "Luk.12.21"
+ },
+ {
+  "batch": "Luk-13",
+  "verses": 50,
+  "words": 900,
+  "first": "Luk.12.22",
+  "last": "Luk.13.12"
+ },
+ {
+  "batch": "Luk-14",
+  "verses": 48,
+  "words": 900,
+  "first": "Luk.13.13",
+  "last": "Luk.14.25"
+ },
+ {
+  "batch": "Luk-15",
+  "verses": 48,
+  "words": 882,
+  "first": "Luk.14.26",
+  "last": "Luk.16.6"
+ },
+ {
+  "batch": "Luk-16",
+  "verses": 49,
+  "words": 891,
+  "first": "Luk.16.7",
+  "last": "Luk.17.24"
+ },
+ {
+  "batch": "Luk-17",
+  "verses": 57,
+  "words": 898,
+  "first": "Luk.17.25",
+  "last": "Luk.19.1"
+ },
+ {
+  "batch": "Luk-18",
+  "verses": 55,
+  "words": 893,
+  "first": "Luk.19.2",
+  "last": "Luk.20.8"
+ },
+ {
+  "batch": "Luk-19",
+  "verses": 59,
+  "words": 899,
+  "first": "Luk.20.9",
+  "last": "Luk.21.20"
+ },
+ {
+  "batch": "Luk-20",
+  "verses": 56,
+  "words": 899,
+  "first": "Luk.21.21",
+  "last": "Luk.22.38"
+ },
+ {
+  "batch": "Luk-21",
+  "verses": 57,
+  "words": 897,
+  "first": "Luk.22.39",
+  "last": "Luk.23.24"
+ },
+ {
+  "batch": "Luk-22",
+  "verses": 54,
+  "words": 891,
+  "first": "Luk.23.25",
+  "last": "Luk.24.22"
+ },
+ {
+  "batch": "Luk-23",
+  "verses": 31,
+  "words": 482,
+  "first": "Luk.24.23",
+  "last": "Luk.24.53"
+ },
+ {
+  "batch": "Jhn-01",
+  "verses": 54,
+  "words": 895,
+  "first": "Jhn.1.1",
+  "last": "Jhn.2.3"
+ },
+ {
+  "batch": "Jhn-02",
+  "verses": 48,
+  "words": 890,
+  "first": "Jhn.2.4",
+  "last": "Jhn.3.26"
+ },
+ {
+  "batch": "Jhn-03",
+  "verses": 51,
+  "words": 877,
+  "first": "Jhn.3.27",
+  "last": "Jhn.4.41"
+ },
+ {
+  "batch": "Jhn-04",
+  "verses": 47,
+  "words": 887,
+  "first": "Jhn.4.42",
+  "last": "Jhn.5.34"
+ },
+ {
+  "batch": "Jhn-05",
+  "verses": 51,
+  "words": 897,
+  "first": "Jhn.5.35",
+  "last": "Jhn.6.38"
+ },
+ {
+  "batch": "Jhn-06",
+  "verses": 50,
+  "words": 883,
+  "first": "Jhn.6.39",
+  "last": "Jhn.7.17"
+ },
+ {
+  "batch": "Jhn-07",
+  "verses": 52,
+  "words": 900,
+  "first": "Jhn.7.18",
+  "last": "Jhn.8.16"
+ },
+ {
+  "batch": "Jhn-08",
+  "verses": 48,
+  "words": 899,
+  "first": "Jhn.8.17",
+  "last": "Jhn.9.5"
+ },
+ {
+  "batch": "Jhn-09",
+  "verses": 50,
+  "words": 898,
+  "first": "Jhn.9.6",
+  "last": "Jhn.10.14"
+ },
+ {
+  "batch": "Jhn-10",
+  "verses": 56,
+  "words": 897,
+  "first": "Jhn.10.15",
+  "last": "Jhn.11.28"
+ },
+ {
+  "batch": "Jhn-11",
+  "verses": 50,
+  "words": 898,
+  "first": "Jhn.11.29",
+  "last": "Jhn.12.21"
+ },
+ {
+  "batch": "Jhn-12",
+  "verses": 49,
+  "words": 899,
+  "first": "Jhn.12.22",
+  "last": "Jhn.13.20"
+ },
+ {
+  "batch": "Jhn-13",
+  "verses": 48,
+  "words": 893,
+  "first": "Jhn.13.21",
+  "last": "Jhn.14.30"
+ },
+ {
+  "batch": "Jhn-14",
+  "verses": 49,
+  "words": 893,
+  "first": "Jhn.14.31",
+  "last": "Jhn.16.21"
+ },
+ {
+  "batch": "Jhn-15",
+  "verses": 47,
+  "words": 895,
+  "first": "Jhn.16.22",
+  "last": "Jhn.18.9"
+ },
+ {
+  "batch": "Jhn-16",
+  "verses": 43,
+  "words": 888,
+  "first": "Jhn.18.10",
+  "last": "Jhn.19.12"
+ },
+ {
+  "batch": "Jhn-17",
+  "verses": 46,
+  "words": 889,
+  "first": "Jhn.19.13",
+  "last": "Jhn.20.16"
+ },
+ {
+  "batch": "Jhn-18",
+  "verses": 40,
+  "words": 898,
+  "first": "Jhn.20.17",
+  "last": "Jhn.21.25"
+ },
+ {
+  "batch": "Act-01",
+  "verses": 47,
+  "words": 872,
+  "first": "Act.1.1",
+  "last": "Act.2.21"
+ },
+ {
+  "batch": "Act-02",
+  "verses": 47,
+  "words": 898,
+  "first": "Act.2.22",
+  "last": "Act.3.21"
+ },
+ {
+  "batch": "Act-03",
+  "verses": 46,
+  "words": 896,
+  "first": "Act.3.22",
+  "last": "Act.5.4"
+ },
+ {
+  "batch": "Act-04",
+  "verses": 48,
+  "words": 896,
+  "first": "Act.5.5",
+  "last": "Act.6.10"
+ },
+ {
+  "batch": "Act-05",
+  "verses": 45,
+  "words": 886,
+  "first": "Act.6.11",
+  "last": "Act.7.40"
+ },
+ {
+  "batch": "Act-06",
+  "verses": 51,
+  "words": 888,
+  "first": "Act.7.41",
+  "last": "Act.8.31"
+ },
+ {
+  "batch": "Act-07",
+  "verses": 46,
+  "words": 887,
+  "first": "Act.8.32",
+  "last": "Act.9.37"
+ },
+ {
+  "batch": "Act-08",
+  "verses": 47,
+  "words": 883,
+  "first": "Act.9.38",
+  "last": "Act.10.41"
+ },
+ {
+  "batch": "Act-09",
+  "verses": 47,
+  "words": 888,
+  "first": "Act.10.42",
+  "last": "Act.12.10"
+ },
+ {
+  "batch": "Act-10",
+  "verses": 47,
+  "words": 875,
+  "first": "Act.12.11",
+  "last": "Act.13.32"
+ },
+ {
+  "batch": "Act-11",
+  "verses": 49,
+  "words": 870,
+  "first": "Act.13.33",
+  "last": "Act.15.1"
+ },
+ {
+  "batch": "Act-12",
+  "verses": 51,
+  "words": 898,
+  "first": "Act.15.2",
+  "last": "Act.16.11"
+ },
+ {
+  "batch": "Act-13",
+  "verses": 46,
+  "words": 887,
+  "first": "Act.16.12",
+  "last": "Act.17.17"
+ },
+ {
+  "batch": "Act-14",
+  "verses": 46,
+  "words": 890,
+  "first": "Act.17.18",
+  "last": "Act.19.1"
+ },
+ {
+  "batch": "Act-15",
+  "verses": 48,
+  "words": 896,
+  "first": "Act.19.2",
+  "last": "Act.20.8"
+ },
+ {
+  "batch": "Act-16",
+  "verses": 48,
+  "words": 892,
+  "first": "Act.20.9",
+  "last": "Act.21.18"
+ },
+ {
+  "batch": "Act-17",
+  "verses": 43,
+  "words": 879,
+  "first": "Act.21.19",
+  "last": "Act.22.21"
+ },
+ {
+  "batch": "Act-18",
+  "verses": 45,
+  "words": 892,
+  "first": "Act.22.22",
+  "last": "Act.24.1"
+ },
+ {
+  "batch": "Act-19",
+  "verses": 48,
+  "words": 896,
+  "first": "Act.24.2",
+  "last": "Act.25.22"
+ },
+ {
+  "batch": "Act-20",
+  "verses": 46,
+  "words": 897,
+  "first": "Act.25.23",
+  "last": "Act.27.9"
+ },
+ {
+  "batch": "Act-21",
+  "verses": 51,
+  "words": 898,
+  "first": "Act.27.10",
+  "last": "Act.28.16"
+ },
+ {
+  "batch": "Act-22",
+  "verses": 15,
+  "words": 322,
+  "first": "Act.28.17",
+  "last": "Act.28.31"
+ },
+ {
+  "batch": "Rom-01",
+  "verses": 53,
+  "words": 900,
+  "first": "Rom.1.1",
+  "last": "Rom.2.23"
+ },
+ {
+  "batch": "Rom-02",
+  "verses": 58,
+  "words": 900,
+  "first": "Rom.2.24",
+  "last": "Rom.4.21"
+ },
+ {
+  "batch": "Rom-03",
+  "verses": 50,
+  "words": 886,
+  "first": "Rom.4.22",
+  "last": "Rom.7.2"
+ },
+ {
+  "batch": "Rom-04",
+  "verses": 50,
+  "words": 897,
+  "first": "Rom.7.3",
+  "last": "Rom.8.27"
+ },
+ {
+  "batch": "Rom-05",
+  "verses": 54,
+  "words": 900,
+  "first": "Rom.8.28",
+  "last": "Rom.10.9"
+ },
+ {
+  "batch": "Rom-06",
+  "verses": 52,
+  "words": 889,
+  "first": "Rom.10.10",
+  "last": "Rom.12.4"
+ },
+ {
+  "batch": "Rom-07",
+  "verses": 55,
+  "words": 895,
+  "first": "Rom.12.5",
+  "last": "Rom.15.1"
+ },
+ {
+  "batch": "Rom-08",
+  "verses": 54,
+  "words": 896,
+  "first": "Rom.15.2",
+  "last": "Rom.16.22"
+ },
+ {
+  "batch": "Rom-09",
+  "verses": 4,
+  "words": 98,
+  "first": "Rom.16.23",
+  "last": "Rom.16.27"
+ },
+ {
+  "batch": "1Co-01",
+  "verses": 54,
+  "words": 900,
+  "first": "1Co.1.1",
+  "last": "1Co.3.7"
+ },
+ {
+  "batch": "1Co-02",
+  "verses": 55,
+  "words": 899,
+  "first": "1Co.3.8",
+  "last": "1Co.6.5"
+ },
+ {
+  "batch": "1Co-03",
+  "verses": 51,
+  "words": 884,
+  "first": "1Co.6.6",
+  "last": "1Co.7.36"
+ },
+ {
+  "batch": "1Co-04",
+  "verses": 52,
+  "words": 900,
+  "first": "1Co.7.37",
+  "last": "1Co.10.8"
+ },
+ {
+  "batch": "1Co-05",
+  "verses": 58,
+  "words": 891,
+  "first": "1Co.10.9",
+  "last": "1Co.11.33"
+ },
+ {
+  "batch": "1Co-06",
+  "verses": 57,
+  "words": 895,
+  "first": "1Co.11.34",
+  "last": "1Co.14.12"
+ },
+ {
+  "batch": "1Co-07",
+  "verses": 61,
+  "words": 895,
+  "first": "1Co.14.13",
+  "last": "1Co.15.33"
+ },
+ {
+  "batch": "1Co-08",
+  "verses": 49,
+  "words": 722,
+  "first": "1Co.15.34",
+  "last": "1Co.16.24"
+ },
+ {
+  "batch": "2Co-01",
+  "verses": 47,
+  "words": 885,
+  "first": "2Co.1.1",
+  "last": "2Co.3.6"
+ },
+ {
+  "batch": "2Co-02",
+  "verses": 53,
+  "words": 900,
+  "first": "2Co.3.7",
+  "last": "2Co.6.2"
+ },
+ {
+  "batch": "2Co-03",
+  "verses": 51,
+  "words": 899,
+  "first": "2Co.6.3",
+  "last": "2Co.8.19"
+ },
+ {
+  "batch": "2Co-04",
+  "verses": 51,
+  "words": 899,
+  "first": "2Co.8.20",
+  "last": "2Co.11.13"
+ },
+ {
+  "batch": "2Co-05",
+  "verses": 50,
+  "words": 878,
+  "first": "2Co.11.14",
+  "last": "2Co.13.9"
+ },
+ {
+  "batch": "2Co-06",
+  "verses": 4,
+  "words": 86,
+  "first": "2Co.13.10",
+  "last": "2Co.13.13"
+ },
+ {
+  "batch": "Gal-01",
+  "verses": 54,
+  "words": 873,
+  "first": "Gal.1.1",
+  "last": "Gal.3.9"
+ },
+ {
+  "batch": "Gal-02",
+  "verses": 60,
+  "words": 895,
+  "first": "Gal.3.10",
+  "last": "Gal.5.9"
+ },
+ {
+  "batch": "Gal-03",
+  "verses": 35,
+  "words": 502,
+  "first": "Gal.5.10",
+  "last": "Gal.6.18"
+ },
+ {
+  "batch": "Eph-01",
+  "verses": 52,
+  "words": 882,
+  "first": "Eph.1.1",
+  "last": "Eph.3.7"
+ },
+ {
+  "batch": "Eph-02",
+  "verses": 59,
+  "words": 884,
+  "first": "Eph.3.8",
+  "last": "Eph.5.13"
+ },
+ {
+  "batch": "Eph-03",
+  "verses": 44,
+  "words": 718,
+  "first": "Eph.5.14",
+  "last": "Eph.6.24"
+ },
+ {
+  "batch": "Php-01",
+  "verses": 57,
+  "words": 896,
+  "first": "Php.1.1",
+  "last": "Php.2.27"
+ },
+ {
+  "batch": "Php-02",
+  "verses": 47,
+  "words": 763,
+  "first": "Php.2.28",
+  "last": "Php.4.23"
+ },
+ {
+  "batch": "Col-01",
+  "verses": 47,
+  "words": 880,
+  "first": "Col.1.1",
+  "last": "Col.2.18"
+ },
+ {
+  "batch": "Col-02",
+  "verses": 48,
+  "words": 756,
+  "first": "Col.2.19",
+  "last": "Col.4.18"
+ },
+ {
+  "batch": "1Th-01",
+  "verses": 43,
+  "words": 875,
+  "first": "1Th.1.1",
+  "last": "1Th.3.13"
+ },
+ {
+  "batch": "1Th-02",
+  "verses": 46,
+  "words": 641,
+  "first": "1Th.4.1",
+  "last": "1Th.5.28"
+ },
+ {
+  "batch": "2Th-01",
+  "verses": 47,
+  "words": 842,
+  "first": "2Th.1.1",
+  "last": "2Th.3.18"
+ },
+ {
+  "batch": "1Ti-01",
+  "verses": 64,
+  "words": 889,
+  "first": "1Ti.1.1",
+  "last": "1Ti.4.13"
+ },
+ {
+  "batch": "1Ti-02",
+  "verses": 49,
+  "words": 751,
+  "first": "1Ti.4.14",
+  "last": "1Ti.6.21"
+ },
+ {
+  "batch": "2Ti-01",
+  "verses": 59,
+  "words": 888,
+  "first": "2Ti.1.1",
+  "last": "2Ti.3.15"
+ },
+ {
+  "batch": "2Ti-02",
+  "verses": 24,
+  "words": 385,
+  "first": "2Ti.3.16",
+  "last": "2Ti.4.22"
+ },
+ {
+  "batch": "Tit-01",
+  "verses": 46,
+  "words": 680,
+  "first": "Tit.1.1",
+  "last": "Tit.3.15"
+ },
+ {
+  "batch": "Phm-01",
+  "verses": 25,
+  "words": 349,
+  "first": "Phm.1.1",
+  "last": "Phm.1.25"
+ },
+ {
+  "batch": "Heb-01",
+  "verses": 52,
+  "words": 886,
+  "first": "Heb.1.1",
+  "last": "Heb.4.1"
+ },
+ {
+  "batch": "Heb-02",
+  "verses": 53,
+  "words": 894,
+  "first": "Heb.4.2",
+  "last": "Heb.7.4"
+ },
+ {
+  "batch": "Heb-03",
+  "verses": 49,
+  "words": 890,
+  "first": "Heb.7.5",
+  "last": "Heb.9.12"
+ },
+ {
+  "batch": "Heb-04",
+  "verses": 58,
+  "words": 883,
+  "first": "Heb.9.13",
+  "last": "Heb.11.3"
+ },
+ {
+  "batch": "Heb-05",
+  "verses": 53,
+  "words": 895,
+  "first": "Heb.11.4",
+  "last": "Heb.12.16"
+ },
+ {
+  "batch": "Heb-06",
+  "verses": 38,
+  "words": 589,
+  "first": "Heb.12.17",
+  "last": "Heb.13.25"
+ },
+ {
+  "batch": "Jas-01",
+  "verses": 56,
+  "words": 892,
+  "first": "Jas.1.1",
+  "last": "Jas.3.3"
+ },
+ {
+  "batch": "Jas-02",
+  "verses": 52,
+  "words": 887,
+  "first": "Jas.3.4",
+  "last": "Jas.5.20"
+ },
+ {
+  "batch": "1Pe-01",
+  "verses": 55,
+  "words": 894,
+  "first": "1Pe.1.1",
+  "last": "1Pe.3.5"
+ },
+ {
+  "batch": "1Pe-02",
+  "verses": 50,
+  "words": 840,
+  "first": "1Pe.3.6",
+  "last": "1Pe.5.14"
+ },
+ {
+  "batch": "2Pe-01",
+  "verses": 50,
+  "words": 889,
+  "first": "2Pe.1.1",
+  "last": "2Pe.3.7"
+ },
+ {
+  "batch": "2Pe-02",
+  "verses": 11,
+  "words": 223,
+  "first": "2Pe.3.8",
+  "last": "2Pe.3.18"
+ },
+ {
+  "batch": "1Jn-01",
+  "verses": 44,
+  "words": 892,
+  "first": "1Jn.1.1",
+  "last": "1Jn.3.5"
+ },
+ {
+  "batch": "1Jn-02",
+  "verses": 43,
+  "words": 899,
+  "first": "1Jn.3.6",
+  "last": "1Jn.5.3"
+ },
+ {
+  "batch": "1Jn-03",
+  "verses": 18,
+  "words": 407,
+  "first": "1Jn.5.4",
+  "last": "1Jn.5.21"
+ },
+ {
+  "batch": "2Jn-01",
+  "verses": 13,
+  "words": 249,
+  "first": "2Jn.1.1",
+  "last": "2Jn.1.13"
+ },
+ {
+  "batch": "3Jn-01",
+  "verses": 15,
+  "words": 221,
+  "first": "3Jn.1.1",
+  "last": "3Jn.1.15"
+ },
+ {
+  "batch": "Jud-01",
+  "verses": 25,
+  "words": 468,
+  "first": "Jud.1.1",
+  "last": "Jud.1.25"
+ },
+ {
+  "batch": "Rev-01",
+  "verses": 36,
+  "words": 881,
+  "first": "Rev.1.1",
+  "last": "Rev.2.16"
+ },
+ {
+  "batch": "Rev-02",
+  "verses": 38,
+  "words": 880,
+  "first": "Rev.2.17",
+  "last": "Rev.4.3"
+ },
+ {
+  "batch": "Rev-03",
+  "verses": 33,
+  "words": 897,
+  "first": "Rev.4.4",
+  "last": "Rev.6.11"
+ },
+ {
+  "batch": "Rev-04",
+  "verses": 37,
+  "words": 894,
+  "first": "Rev.6.12",
+  "last": "Rev.9.1"
+ },
+ {
+  "batch": "Rev-05",
+  "verses": 36,
+  "words": 887,
+  "first": "Rev.9.2",
+  "last": "Rev.11.5"
+ },
+ {
+  "batch": "Rev-06",
+  "verses": 33,
+  "words": 866,
+  "first": "Rev.11.6",
+  "last": "Rev.13.1"
+ },
+ {
+  "batch": "Rev-07",
+  "verses": 33,
+  "words": 892,
+  "first": "Rev.13.2",
+  "last": "Rev.14.16"
+ },
+ {
+  "batch": "Rev-08",
+  "verses": 35,
+  "words": 878,
+  "first": "Rev.14.17",
+  "last": "Rev.17.2"
+ },
+ {
+  "batch": "Rev-09",
+  "verses": 35,
+  "words": 897,
+  "first": "Rev.17.3",
+  "last": "Rev.18.19"
+ },
+ {
+  "batch": "Rev-10",
+  "verses": 33,
+  "words": 883,
+  "first": "Rev.18.20",
+  "last": "Rev.20.7"
+ },
+ {
+  "batch": "Rev-11",
+  "verses": 36,
+  "words": 878,
+  "first": "Rev.20.8",
+  "last": "Rev.22.1"
+ },
+ {
+  "batch": "Rev-12",
+  "verses": 20,
+  "words": 451,
+  "first": "Rev.22.2",
+  "last": "Rev.22.21"
+ }
+]

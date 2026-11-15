@@ -16,3 +16,5 @@ frontends/compare/data/
 frontends/highlight/data/
 frontends/guide/data/
 frontends/passage/data/
+data/kougo-align/input/
+data/kougo-align/batches/
