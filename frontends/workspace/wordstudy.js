@@ -40,7 +40,7 @@
 
   function formText(code) {
     var f = WS.morph[code] || {};
-    return ['pos', 'tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].map(function (k) { return f[k]; }).filter(Boolean).join(', ');
+    return WS.gram(['pos', 'tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].map(function (k) { return f[k]; }).filter(Boolean));
   }
   function svgEl(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);

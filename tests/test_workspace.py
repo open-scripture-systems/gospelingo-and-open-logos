@@ -411,6 +411,53 @@ class Page(unittest.TestCase):
             self.assertEqual(self.errors, [])
             page.close()
 
+    def test_japanese_comes_first(self):
+        """A first visit is in Japanese: labels, book names, grammar terms. Short book names as Japanese Bibles print
+        them reach the right place, furigana can be turned off, and a Japanese word (or its reading) searches the text."""
+        page = self.open()
+        self.assertEqual(page.evaluate("document.documentElement.lang"), "ja")
+        self.assertEqual(page.get_attribute('#langSeg [data-lang="ja"]', "aria-pressed"), "true")
+        self.assertEqual(page.inner_text("#chLabel"), "ヨハネによる福音書 1:1")
+        self.assertEqual(page.get_attribute("#cmdBox", "aria-label"), "聖書箇所へ移動、ストロング番号、または語を検索")
+        for typed, want in (("ロマ8章28節", ["Rom", 8, 28]), ("Ⅰコリ 13:4", ["1Co", 13, 4]), ("マタ5:3", ["Mat", 5, 3]),
+                            ("コリント後書 5:17", ["2Co", 5, 17]), ("ヨハ 3:16", ["Jhn", 3, 16])):
+            page.fill("#cmdBox", typed)
+            page.press("#cmdBox", "Enter")
+            page.wait_for_function("w => { const s = WS.state; return s.book === w[0] && s.ch === w[1] && s.v === w[2]; }", arg=want)
+        page.wait_for_selector('.t-ja[data-verse="16"] rt')
+        # grammar terms in Japanese
+        page.click('.iw[data-g="3:16"]')
+        page.wait_for_selector(".ws .rend, .ws .draft, .ws h2")
+        self.assertRegex(page.inner_text(".ws"), "動詞|名詞|接続詞|副詞|冠詞|代名詞|前置詞|小辞|形容詞")
+        # furigana off and on
+        self.assertTrue(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display !== 'none'"))
+        page.click("#rail [data-ruby]")
+        self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display"), "none")
+        self.assertEqual(page.get_attribute("#rail [data-ruby]", "aria-pressed"), "false")
+        page.click("#rail [data-ruby]")
+        # a Japanese word is looked for in the 口語訳 of the book in view, as written or as read
+        page.fill("#cmdBox", "栄光")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector(".srch .sres mark")
+        refs = page.locator(".srch .sres .ref").all_inner_texts()
+        self.assertIn("ヨハネ 1:14", refs)
+        written = len(refs)
+        page.fill(".srch input", "えいこう")
+        page.press(".srch input", "Enter")
+        page.wait_for_function("n => document.querySelectorAll('.srch .sres').length >= n && !document.querySelector('.srch .count').textContent.includes('検索中')", arg=written)
+        self.assertIn("ヨハネ 1:14", page.locator(".srch .sres .ref").all_inner_texts())
+        self.assertEqual(page.locator(".srch .sres mark").first.inner_text(), "栄光")   # found by its reading, marked in the text
+        page.fill(".srch input", "めぐみとまこと")                                       # the 口語訳 writes this one in kana
+        page.press(".srch input", "Enter")
+        page.wait_for_selector('.srch .sres mark:text-is("めぐみとまこと")')
+        page.fill(".srch input", "えいこう")
+        page.press(".srch input", "Enter")
+        page.select_option('.srch select[data-k="scope"]', "nt")
+        page.wait_for_function("document.querySelectorAll('.srch .sres').length > 50 && !document.querySelector('.srch .count').textContent.includes('検索中')")
+        page.click('.srch .sres >> nth=0')
+        self.assertEqual(self.errors, [])
+        page.close()
+
     def test_dark_mode_and_keyboard(self):
         page = self.open(color_scheme="dark")
         dark = page.evaluate("getComputedStyle(document.querySelector('.pane')).backgroundColor")
@@ -451,6 +498,7 @@ class Page(unittest.TestCase):
 
     def test_parallel_marks_differences(self):
         page = self.open()
+        page.click('#langSeg [data-lang="both"]')               # Japanese alone compares the Japanese versions and the Greek
         page.evaluate("WS.go('Jhn', 3, 16)")
         page.click('#rail [data-open="parallel"]')
         page.wait_for_selector('.par .t-en[data-verse="16"] mark.df')
@@ -485,6 +533,7 @@ class Page(unittest.TestCase):
 
     def test_lexicon_and_commentary_follow_the_study(self):
         page = self.open()
+        page.click('#langSeg [data-lang="both"]')
         page.select_option("#layoutPick", "word")                # Word study: Bible, Word Study, lexicon
         page.wait_for_selector(".lexi")
         page.click('.iw[data-g="1:5"]')

@@ -23,7 +23,11 @@ window.WS = (function () {
 
   /* ---------- words on the page, in both languages ---------- */
   var T = {
-    cmd: { en: 'John 3:16, ローマ 8:28, G3056, or a word', ja: 'ヨハネ 3:16、Rom 8:28、G3056、または語' },
+    cmd: { en: 'John 3:16, ロマ 8:28, G3056, or a word to search', ja: 'ヨハネ 3:16、ロマ8章28節、G3056、恵み（本文検索）' },
+    a_rail: { en: 'Menu', ja: 'メニュー' }, a_cmd: { en: 'Go to a reference, a Strong\'s number, or search a word', ja: '聖書箇所へ移動、ストロング番号、または語を検索' },
+    a_prev: { en: 'Previous chapter', ja: '前の章' }, a_next: { en: 'Next chapter', ja: '次の章' }, a_lang: { en: 'Language', ja: '表示言語' },
+    a_notices: { en: 'Notices', ja: 'お知らせ' }, a_nav: { en: 'Library and layouts', ja: 'ライブラリとレイアウト' },
+    display: { en: 'Display', ja: '表示' }, ruby: { en: 'Furigana', ja: 'ふりがな' }, rubyOn: { en: 'shown', ja: '表示' }, rubyOff: { en: 'hidden', ja: '非表示' },
     layout: { en: 'Layout', ja: 'レイアウト' },
     flag: { en: 'Unverified alignment', ja: '未検証アラインメント' },
     big: { en: 'Larger text', ja: '文字を大きく' }, bigOff: { en: 'Normal text', ja: '標準の文字' },
@@ -58,6 +62,22 @@ window.WS = (function () {
     lg_ok: { en: 'checked', ja: '確認済み' }, lg_un: { en: 'unsure', ja: '保留' },
     lg_u: { en: 'draft links withheld (articles, particles)', ja: '下書きを保留（冠詞・助詞）' }
   };
+  var GRAM = {
+    noun: '名詞', verb: '動詞', adjective: '形容詞', adverb: '副詞', article: '冠詞', conjunction: '接続詞', interjection: '間投詞',
+    particle: '小辞', preposition: '前置詞', pronoun: '代名詞',
+    nominative: '主格', genitive: '属格', dative: '与格', accusative: '対格', vocative: '呼格',
+    singular: '単数', plural: '複数', masculine: '男性', feminine: '女性', neuter: '中性',
+    present: '現在', imperfect: '未完了過去', future: '未来', aorist: 'アオリスト', perfect: '現在完了', pluperfect: '過去完了',
+    active: '能動態', middle: '中動態', passive: '受動態', 'middle or passive': '中動態または受動態',
+    'middle deponent': '中動態（異態）', 'passive deponent': '受動態（異態）', 'middle or passive deponent': '中動態または受動態（異態）',
+    indicative: '直説法', subjunctive: '接続法', optative: '希求法', imperative: '命令法', infinitive: '不定詞', participle: '分詞',
+    first: '一人称', second: '二人称', third: '三人称'
+  };
+  /* A list of grammar terms (English, from the data) in the language in view. */
+  function gram(terms) {
+    var en = terms.join(', '), ja = terms.map(function (x) { return GRAM[x] || x; }).join('・');
+    return state.lang === 'en' ? en : state.lang === 'ja' ? ja : ja + ' · ' + en;
+  }
   function t(key) {
     var e = T[key];
     if (!e) return key;
@@ -67,7 +87,7 @@ window.WS = (function () {
   }
 
   /* ---------- shared state (link set A) ---------- */
-  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: store.get('ws.lang', window.WS_LANG || 'both'), align: false };
+  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: store.get('ws.lang', window.WS_LANG || 'ja'), align: false };
   var subs = [];
   function on(fn) { subs.push(fn); return function () { subs.splice(subs.indexOf(fn), 1); }; }
   function emit(kind, origin) { subs.slice().forEach(function (fn) { fn(kind, origin); }); }
@@ -461,6 +481,9 @@ window.WS = (function () {
   function syncChrome() {
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'ja';
     $('cmdBox').placeholder = t('cmd');
+    [['railToggle', 'a_rail'], ['cmdBox', 'a_cmd'], ['prevCh', 'a_prev'], ['nextCh', 'a_next'], ['langSeg', 'a_lang'], ['layoutPick', 'layout'],
+      ['notices', 'a_notices'], ['rail', 'a_nav']].forEach(function (x) { $(x[0]).setAttribute('aria-label', t(x[1])); });
+    document.documentElement.classList.toggle('noruby', !store.get('ws.ruby', true));
     $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v;
     $('layLabel').textContent = t('layout');
     $('flagLabel').textContent = t('flag');
@@ -484,6 +507,8 @@ window.WS = (function () {
       '<h2>' + esc(t('book')) + '</h2><select id="bookPick" aria-label="' + esc(t('book')) + '">' + manifest.order.map(function (code) {
         return '<option value="' + code + '"' + (code === state.book ? ' selected' : '') + '>' + esc(bookName(code)) + '</option>';
       }).join('') + '</select><div class="chgrid" role="group" aria-label="' + esc(t('chapters')) + '">' + grid + '</div>' +
+      '<h2>' + esc(t('display')) + '</h2><button class="item" data-ruby="1" aria-pressed="' + !!store.get('ws.ruby', true) + '">' +
+        esc(t('ruby') + '：' + t(store.get('ws.ruby', true) ? 'rubyOn' : 'rubyOff')) + '</button>' +
       '<h2>' + esc(t('guides')) + '</h2><div class="small">' + esc(t('guidesSoon')) + '</div>' +
       '<h2>' + esc(t('notes')) + '</h2><button class="item" data-open="notes">' + esc(t('notes')) + '</button>' +
       '<h2>' + esc(t('layouts')) + '</h2>' + ['nichiei', 'passage', 'word'].map(function (n) { return '<button class="item" data-layout="' + n + '">' + esc(t('L_' + n)) + '</button>'; }).join('') +
@@ -540,7 +565,11 @@ window.WS = (function () {
       return bare(e.l) === nq || e.g.toLowerCase().split(/[\/,; ]+/).indexOf(nq) >= 0 ||
         (state.align && lexAlign && lexAlign[k] && lexAlign[k].r.some(function (x) { return x.ja === q; }));
     }).sort(function (a, b) { return lex[b].n - lex[a].n; });
-    if (!hits.length) return say(t('notFound') + ' ' + q);
+    if (!hits.length) {
+      /* not a place, a number or a Greek word: look for it in the text, Japanese in the 口語訳, anything else in the BSB */
+      if (api.search) return api.search(q, /[\u3040-\u30ff\u3400-\u9fff]/.test(q) ? 'kougo' : 'bsb');
+      return say(t('notFound') + ' ' + q);
+    }
     selectWord(state.v, null, hits[0]);
     if (hits.length > 1) say(hits.length + ' ' + t('found') + ' ' + lex[hits[0]].l + ' (' + hits.slice(0, 8).join(', ') + ')');
   }
@@ -602,6 +631,7 @@ window.WS = (function () {
       else if (b.dataset.ch) go(state.book, +b.dataset.ch, 1);
       else if (b.dataset.layout) { applyLayout(b.dataset.layout); syncChrome(); }
       else if (b.dataset.reset) applyLayout(currentLayout, true);
+      else if (b.dataset.ruby) { store.set('ws.ruby', !store.get('ws.ruby', true)); syncChrome(); return; }
       if (narrow() && !b.dataset.ch) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); }
     });
     on(function (kind) { if (kind === 'chapter' || kind === 'lang') load([]).then(legend).catch(fail); });
@@ -624,7 +654,7 @@ window.WS = (function () {
     links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
     go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
-    panel: panel, ensurePanel: ensurePanel, say: say, start: start
+    panel: panel, ensurePanel: ensurePanel, say: say, start: start, gram: gram
   };
   window.workspace = api;  /* for tests and the console */
   return api;

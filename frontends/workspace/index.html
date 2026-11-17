@@ -10,32 +10,32 @@
 </head>
 <body>
 <header class="top">
-  <button id="railToggle" class="icon" aria-label="Toggle left rail" aria-expanded="true">☰</button>
+  <button id="railToggle" class="icon" aria-label="メニュー" aria-expanded="true">☰</button>
   <h1 class="brand">Open Word Study <span>workspace</span></h1>
   <form id="cmd" role="search">
-    <input id="cmdBox" type="search" autocomplete="off" spellcheck="false" aria-label="Go to a reference, Strong's number or word">
+    <input id="cmdBox" type="search" autocomplete="off" spellcheck="false" aria-label="聖書箇所へ移動、ストロング番号、または語を検索">
   </form>
   <div class="chap">
-    <button id="prevCh" class="icon" aria-label="Previous chapter">‹</button>
+    <button id="prevCh" class="icon" aria-label="前の章">‹</button>
     <span id="chLabel" aria-live="polite"></span>
-    <button id="nextCh" class="icon" aria-label="Next chapter">›</button>
+    <button id="nextCh" class="icon" aria-label="次の章">›</button>
   </div>
-  <div class="seg" role="group" aria-label="Language" id="langSeg">
-    <button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="both">both</button>
+  <div class="seg" role="group" aria-label="表示言語" id="langSeg">
+    <button data-lang="ja">日本語</button><button data-lang="en">EN</button><button data-lang="both">日英</button>
   </div>
   <label class="lay"><span id="layLabel"></span>
-    <select id="layoutPick" aria-label="Layout"></select>
+    <select id="layoutPick" aria-label="レイアウト"></select>
   </label>
   <button id="bigText" class="bigbtn" type="button" aria-pressed="false"><span class="glyph" aria-hidden="true">Aa</span><span class="lbl"></span></button>
   <label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"> <span id="flagLabel"></span></label>
 </header>
-<div role="region" aria-label="Notices">
+<div role="region" id="notices" aria-label="お知らせ">
   <div id="draftBanner" class="banner" hidden></div>
   <div id="alignLegend" class="legend" hidden></div>
   <div id="status" class="status" role="status" aria-live="polite"></div>
 </div>
 <div class="body">
-  <nav id="rail" class="rail" aria-label="Library and layouts"></nav>
+  <nav id="rail" class="rail" aria-label="ライブラリとレイアウト"></nav>
   <main id="dock" class="dock"></main>
 </div>
 <script src="vendor/dockview/dockview-core.min.js"></script>
@@ -43,6 +43,7 @@
 <script src="panels.js"></script>
 <script src="wordstudy.js"></script>
 <script src="resources.js"></script>
+<script src="search.js"></script>
 <script>WS.start();</script>
 </body>
 </html>

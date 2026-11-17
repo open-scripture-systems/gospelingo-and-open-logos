@@ -210,3 +210,20 @@ html.owsbig :is(.top, .rail, .pane) :is(button, select, input[type="search"]) { 
 html.owsbig .rail { width: 250px; }
 html.owsbig .dv-tab .tab { font-size: 15px; }
 @media (min-width: 901px) { html.owsbig .top > * { zoom: 1.25; } }
+
+/* Furigana can be turned off (rail, Display): the reading goes, the text stays where it is. */
+html.noruby rt { display: none; }
+html.noruby .t-ja { line-height: 1.9; }
+.rail button.item[data-ruby] { border: 1px solid var(--line); }
+/* Text search */
+.srch form { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.srch input[type="search"] { flex: 1 1 160px; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.srch select, .srch form button { height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 0 8px; }
+.srch form button { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.srch .count { color: var(--mute); font-size: 13px; margin: 0 0 6px; }
+.srch ol { list-style: none; margin: 0; padding: 0; }
+.srch li { border-top: 1px solid var(--line); }
+.srch .sres { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 7px 4px; }
+.srch .sres:hover, .srch .sres:focus-visible { background: var(--accent-soft); }
+.srch .sres .ref { display: block; font: 600 12px var(--sans); color: var(--accent); }
+.srch .sres mark { background: var(--hit); color: inherit; border-radius: 2px; }

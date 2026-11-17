@@ -12,6 +12,8 @@
     parCols: { en: 'Versions shown', ja: '表示する訳' }, parDiff: { en: 'Mark differences', ja: '違いに印を付ける' },
     parBase: { en: 'Marked against:', ja: '基準：' },
     sources: { en: 'Sources and licences', ja: '出典とライセンス' },
+    srcName: { en: 'Source', ja: '出典' }, srcUsed: { en: 'Used for', ja: '用途' }, srcLicence: { en: 'Licence', ja: 'ライセンス' },
+    srcCredit: { en: 'Credit', ja: 'クレジット' }, srcChanges: { en: 'Changes', ja: '変更点' },
     pickWord: { en: 'Click a Greek word to study it.', ja: 'ギリシア語の語をクリックしてください。' },
     inNT: { en: 'in the New Testament', ja: '新約全体' },
     naCount: { en: 'NA28 as tagged by TAGNT', ja: 'TAGNT による NA28 の数' },
@@ -212,11 +214,11 @@
   function sources(el) {
     return {
       render: function () {
-        el.innerHTML = '<h2>' + esc(t('sources')) + '</h2><table class="src"><thead><tr><th>Source</th><th>Used for</th><th>Licence</th><th>Credit</th></tr></thead><tbody>' +
+        el.innerHTML = '<h2>' + esc(t('sources')) + '</h2><table class="src"><thead><tr><th>' + esc(t('srcName')) + '</th><th>' + esc(t('srcUsed')) + '</th><th>' + esc(t('srcLicence')) + '</th><th>' + esc(t('srcCredit')) + '</th></tr></thead><tbody>' +
           WS.manifest.sources.map(function (s) {
             return '<tr class="' + (s.unverified ? 'unv' : '') + '"><td>' + (s.url ? '<a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.name) + '</a>' : esc(s.name)) +
               '</td><td>' + esc(s.used) + '</td><td>' + (s.license_url ? '<a href="' + esc(s.license_url) + '" rel="noopener" target="_blank">' + esc(s.license) + '</a>' : esc(s.license)) +
-              '</td><td>' + esc(s.credit) + (s.changes ? '<br>Changes: ' + esc(s.changes) : '') + '</td></tr>';
+              '</td><td>' + esc(s.credit) + (s.changes ? '<br>' + esc(t('srcChanges')) + ': ' + esc(s.changes) : '') + '</td></tr>';
           }).join('') + '</tbody></table>';
       }
     };
