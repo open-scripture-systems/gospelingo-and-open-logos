@@ -34,6 +34,9 @@ morphology under each word, the 1954 Kougo-yaku with furigana, the BSB). Click a
     scripts/workspace.sh        # builds frontends/workspace/data, serves http://127.0.0.1:8777/
     python3 -m unittest tests.test_workspace
 
+The page is checked at phone widths (tabs in two stacked tiles, the rail as a drawer), in dark mode and with axe-core.
+The older tests in tests/ need `scripts/fetch_data.sh` first (it builds data/ows.sqlite); without it they fail, not skip.
+
 The Kougo-yaku alignment and Japanese concordance are a machine draft that no person has checked. They load only
 behind the "Unverified alignment" switch, which is off on every page load. Do not publish or deploy this folder
 with frontends/workspace/data in it. Sources and licences: SOURCES.md.

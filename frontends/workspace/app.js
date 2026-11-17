@@ -14,6 +14,9 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window */ } }
   };
 
+  var narrowQ = window.matchMedia('(max-width: 900px)');
+  function narrow() { return narrowQ.matches; }
+
   /* ---------- text ---------- */
   var T = {
     cmd: { en: 'John 1:14, ヨハネ 1:14, G3056, or a word', ja: 'ヨハネ 1:14、John 1:14、G3056、または語' },
@@ -162,6 +165,7 @@
     return function () {
       var el = document.createElement('div');
       el.className = 'pane';
+      el.tabIndex = 0;  /* a scrolling region must be reachable by keyboard */
       var self = {}, off = null;
       return {
         element: el,
@@ -186,7 +190,7 @@
       return {
         render: function () {
           var ch = chapter(); if (!ch) return;
-          el.innerHTML = '<h3>' + esc(bookName() + ' ' + state.ch) + '</h3>' + ch.verses.map(function (v) {
+          el.innerHTML = '<h2>' + esc(bookName() + ' ' + state.ch) + '</h2>' + ch.verses.map(function (v) {
             return '<p class="vs ' + CLS[params.text] + '" lang="' + LANG[params.text] + '" data-verse="' + v.v + '"><span class="vn">' + v.v + '</span>' + textHTML(v, params.text) + '</p>';
           }).join('');
           paint(el);
@@ -197,7 +201,7 @@
       return {
         render: function () {
           var ch = chapter(); if (!ch) return;
-          el.innerHTML = '<h3>SBLGNT · ' + esc(bookName() + ' ' + state.ch) + '</h3>' + ch.verses.map(function (v) {
+          el.innerHTML = '<h2>SBLGNT · ' + esc(bookName() + ' ' + state.ch) + '</h2>' + ch.verses.map(function (v) {
             return '<div class="il" data-verse="' + v.v + '"><span class="vn">' + v.v + '</span>' + v.gr.map(function (w) {
               if (!w.i) return '<span class="iw"><span class="s" lang="grc">' + esc(w.t) + '</span></span>';
               var j = state.align ? jaFor(v, w.i) : '';
@@ -250,8 +254,8 @@
           }
           var formOf = function (code) { var f = e.forms.filter(function (x) { return x.code === code; })[0] || {}; return ['pos', 'tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].map(function (k) { return f[k]; }).filter(Boolean).join(', '); };
           var html = '<h2 lang="grc">' + esc(e.l) + '</h2><div class="meta">' + esc(s) + ' · ' + esc(e.g) + ' · ' + e.nt + ' ' + esc(t('inNT')) + ' · ' + refs.length + ' ' + esc(t('inBook')) + '</div>';
-          if (cur) html += '<section><h4>' + esc(t('thisForm')) + '</h4><span class="t-gr" lang="grc">' + esc(cur.t) + '</span> · ' + esc(cur.g) + ' · <code>' + esc(cur.m) + '</code> ' + esc(formOf(cur.m)) + '</section>';
-          html += '<section><h4>' + esc(t('rend')) + '</h4>';
+          if (cur) html += '<section><h3>' + esc(t('thisForm')) + '</h3><span class="t-gr" lang="grc">' + esc(cur.t) + '</span> · ' + esc(cur.g) + ' · <code>' + esc(cur.m) + '</code> ' + esc(formOf(cur.m)) + '</section>';
+          html += '<section><h3>' + esc(t('rend')) + '</h3>';
           var la = state.align && lexAlign && lexAlign[s];
           if (!state.align) html += '<p>' + esc(t('rendOff')) + '</p><button class="btn" data-flag-on="1">' + esc(t('flag')) + '</button>';
           else if (!la) html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> 0</div>';
@@ -262,10 +266,10 @@
                 return '<span class="ja" lang="ja">' + esc(r.ja) + '</span><span class="n">' + r.n + '</span><span class="bar" style="width:' + Math.max(2, Math.round(100 * r.n / max)) + '%" title="' + esc(r.refs.join(', ')) + '"></span>';
               }).join('') + '</div></div>';
           }
-          html += '</section><section><h4>' + esc(t('occ')) + ' (' + refs.length + ')</h4><div class="chips">' + order.map(function (r) {
+          html += '</section><section><h3>' + esc(t('occ')) + ' (' + refs.length + ')</h3><div class="chips">' + order.map(function (r) {
             return '<button data-go="' + r + '">' + r + (seen[r] > 1 ? ' ×' + seen[r] : '') + '</button>';
           }).join('') + '</div></section>';
-          html += '<section><h4>' + esc(t('forms')) + '</h4><div class="chips">' + e.forms.map(function (f) { return '<span class="chip" title="' + esc(formOf(f.code)) + '">' + esc(f.code) + '</span>'; }).join('') + '</div></section>';
+          html += '<section><h3>' + esc(t('forms')) + '</h3><div class="chips">' + e.forms.map(function (f) { return '<span class="chip" title="' + esc(formOf(f.code)) + '">' + esc(f.code) + '</span>'; }).join('') + '</div></section>';
           el.innerHTML = html;
         }
       };
@@ -287,7 +291,7 @@
       });
       return {
         render: function () {
-          el.innerHTML = '<h3>' + esc(t('notes') + ' · ' + bookName() + ' ' + state.ch) + '</h3><textarea aria-label="' + esc(t('notes')) + '"></textarea>' +
+          el.innerHTML = '<h2>' + esc(t('notes') + ' · ' + bookName() + ' ' + state.ch) + '</h2><textarea aria-label="' + esc(t('notes')) + '"></textarea>' +
             '<p class="small">' + esc(t('notesHint')) + '</p><button class="btn" data-export="1">' + esc(t('export')) + '</button>';
           el.querySelector('textarea').value = store.get(key(), '');
         }
@@ -296,7 +300,7 @@
     sources: makePanel(function (el) {
       return {
         render: function () {
-          el.innerHTML = '<h3>' + esc(t('sources')) + '</h3><table class="src"><thead><tr><th>Source</th><th>Used for</th><th>Licence</th><th>Credit</th></tr></thead><tbody>' +
+          el.innerHTML = '<h2>' + esc(t('sources')) + '</h2><table class="src"><thead><tr><th>Source</th><th>Used for</th><th>Licence</th><th>Credit</th></tr></thead><tbody>' +
             manifest.sources.map(function (s) {
               return '<tr class="' + (s.unverified ? 'unv' : '') + '"><td>' + (s.url ? '<a href="' + esc(s.url) + '" rel="noopener" target="_blank">' + esc(s.name) + '</a>' : esc(s.name)) +
                 '</td><td>' + esc(s.used) + '</td><td>' + (s.license_url ? '<a href="' + esc(s.license_url) + '" rel="noopener" target="_blank">' + esc(s.license) + '</a>' : esc(s.license)) +
@@ -319,7 +323,31 @@
     { id: 'sources', component: 'sources', params: {}, title: 'sources' }
   ];
   var ITEM = {}; ITEMS.forEach(function (i) { ITEM[i.id] = i; });
-  function title(id) { return t(ITEM[id].title) + ' · A'; }  /* A: every panel follows link set A in this increment */
+  function title(id) {
+    var e = T[ITEM[id].title];  /* a phone tab has room for one language */
+    return (narrow() && state.lang === 'both' ? e.ja : t(ITEM[id].title)) + ' · A';
+  }  /* A: every panel follows link set A in this increment */
+
+  /* The tab: a title and a mouse-only x. Dockview's own tab nests a focusable button inside role=tab, which
+   * screen readers cannot reach reliably, so the close control here is not focusable and Delete does the same. */
+  function makeTab() {
+    var el = document.createElement('div'), off = null;
+    el.className = 'tab';
+    return {
+      element: el,
+      init: function (p) {
+        el.dataset.panel = p.api.id;
+        var name = document.createElement('span'), x = document.createElement('span');
+        name.textContent = p.title || p.api.title || '';
+        x.className = 'tabx'; x.textContent = '×'; x.setAttribute('aria-hidden', 'true');
+        x.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
+        x.addEventListener('click', function (ev) { ev.stopPropagation(); p.api.close(); });
+        el.appendChild(name); el.appendChild(x);
+        off = p.api.onDidTitleChange(function (e) { name.textContent = e.title; });
+      },
+      dispose: function () { if (off) off.dispose(); }
+    };
+  }
 
   var dock = null, applying = false, currentLayout = store.get('ws.layoutName', 'nichiei');
   function add(id, position) {
@@ -348,17 +376,33 @@
       add('kougo', { referencePanel: 'greek', direction: 'below' }); add('notes', { referencePanel: 'word', direction: 'below' });
     }
   };
+  /* Phone: the same panels as tabs in two stacked tiles (texts above, study below), as Logos and AndBible do.
+   * A phone layout is saved under its own key so it never overwrites the desktop arrangement. */
+  var PHONE = {
+    nichiei: [['kougo', 'greek', 'bsb'], ['word', 'notes']],
+    passage: [['bsb', 'kougo', 'parallel'], ['word', 'notes']],
+    word: [['greek', 'kougo'], ['word', 'notes']]
+  };
+  function layoutKey(name) { return 'ws.layout.' + name + (narrow() ? '.phone' : ''); }
+  function phoneLayout(name) {
+    PHONE[name].forEach(function (ids, row) {
+      ids.forEach(function (id, n) {
+        add(id, n ? { referencePanel: ids[0], direction: 'within' } : (row ? { referencePanel: PHONE[name][0][0], direction: 'below' } : undefined));
+      });
+      dock.getPanel(ids[0]).api.setActive();
+    });
+  }
   function applyLayout(name, fresh) {
     applying = true;
     currentLayout = name; store.set('ws.layoutName', name);
-    var saved = fresh ? null : store.get('ws.layout.' + name, null);
+    var saved = fresh ? null : store.get(layoutKey(name), null);
     dock.clear();
     var ok = false;
     if (saved) { try { dock.fromJSON(saved); ok = dock.panels.length > 0; } catch (e) { dock.clear(); } }
-    if (!ok) DEFAULTS[name]();
+    if (!ok) (narrow() ? phoneLayout : DEFAULTS[name])(name);
     applying = false;
     retitle();
-    if (!saved) store.set('ws.layout.' + name, dock.toJSON());
+    if (!saved) store.set(layoutKey(name), dock.toJSON());
   }
   function retitle() { dock.panels.forEach(function (p) { if (ITEM[p.id]) p.api.setTitle(title(p.id)); }); }
 
@@ -427,9 +471,21 @@
     var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     dock = DV.createDockview($('dock'), {
       theme: dark ? DV.themeDark : DV.themeLight,
-      createComponent: function (o) { return COMPONENTS[o.name](); }
+      createComponent: function (o) { return COMPONENTS[o.name](); },
+      defaultTabComponent: 'tab',
+      createTabComponent: function () { return makeTab(); }
     });
-    dock.onDidLayoutChange(function () { if (!applying) store.set('ws.layout.' + currentLayout, dock.toJSON()); });
+    /* Delete on a focused tab closes it (the x in the tab is for the mouse; the rail reopens anything). */
+    $('dock').addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Delete') return;
+      var tab = ev.target.closest && ev.target.closest('.dv-tab'), mine = tab && tab.querySelector('[data-panel]');
+      var p = mine && dock.getPanel(mine.dataset.panel);
+      if (p) p.api.close();
+    });
+    var setRail = function () { $('rail').hidden = narrow(); $('railToggle').setAttribute('aria-expanded', String(!narrow())); };
+    setRail();
+    narrowQ.addEventListener('change', function () { setRail(); applyLayout(currentLayout); });
+    dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); });
     syncChrome();
     applyLayout(currentLayout);
 
@@ -451,6 +507,7 @@
       else if (b.dataset.ch) go(+b.dataset.ch, 1);
       else if (b.dataset.layout) { applyLayout(b.dataset.layout); syncChrome(); }
       else if (b.dataset.reset) applyLayout(currentLayout, true);
+      if (narrow() && !b.dataset.ch) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); }
     });
     on(function (kind) { if (kind === 'verse' || kind === 'word') $('chLabel').textContent = bookName() + ' ' + state.ch + ':' + state.v; });
     window.workspace = { state: state, go: go, command: command, dock: dock };  /* for tests and the console */

@@ -99,16 +99,81 @@ class Page(unittest.TestCase):
         cls.pw.stop()
         cls.httpd.shutdown()
 
-    def open(self):
-        page = self.browser.new_page(viewport={"width": 1440, "height": 900})
+    def open(self, width=1440, wait=".il .iw", **ctx):
+        page = self.browser.new_page(viewport={"width": width, "height": 900 if width > 900 else 740}, **ctx)
         self.errors = []
         self.requests = []
         page.on("pageerror", lambda e: self.errors.append(str(e)))
         page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
         page.on("request", lambda r: self.requests.append(r.url))
         page.goto(self.url)
-        page.wait_for_selector(".il .iw")
+        page.wait_for_selector(wait, state="attached")
         return page
+
+    def test_phone_width_is_tabs_in_two_tiles(self):
+        for width in (320, 414):
+            page = self.open(width, wait=".vs")
+            box = page.evaluate("""() => ({
+                wide: document.documentElement.scrollWidth, dock: document.getElementById('dock').getBoundingClientRect().width,
+                rail: document.getElementById('rail').hidden, top: document.querySelector('.top').getBoundingClientRect().height,
+                cmd: document.getElementById('cmdBox').getBoundingClientRect().width,
+                tiles: [...document.querySelectorAll('.dv-groupview')].map(g => Math.round(g.getBoundingClientRect().width))})""")
+            self.assertEqual(box["wide"], width)        # no sideways scroll
+            self.assertEqual(box["dock"], width)        # the workspace has the whole width
+            self.assertTrue(box["rail"])                # the rail is a closed drawer
+            self.assertLess(box["top"], 160)
+            self.assertGreater(box["cmd"], 200)
+            self.assertEqual(box["tiles"], [width, width])
+            page.click("#railToggle")
+            page.click('#rail [data-open="greek"]')     # opens the panel and closes the drawer
+            page.wait_for_selector(".il .iw")
+            self.assertTrue(page.evaluate("document.getElementById('rail').hidden"))
+            self.assertEqual(self.errors, [])
+            page.close()
+
+    def test_dark_mode_and_keyboard(self):
+        page = self.open(color_scheme="dark")
+        dark = page.evaluate("getComputedStyle(document.querySelector('.pane')).backgroundColor")
+        self.assertEqual(dark, "rgb(28, 31, 35)")
+        # a tab holds no nested control; Delete closes it; the rail brings it back
+        self.assertEqual(page.locator(".dv-tab [role=button], .dv-tab button").count(), 0)
+        page.focus('.dv-tab[data-tab-panel-id="bsb"]')
+        page.keyboard.press("Delete")
+        self.assertEqual(page.locator('.dv-tab[data-tab-panel-id="bsb"]').count(), 0)
+        page.click('#rail [data-open="bsb"]')
+        page.wait_for_selector('.dv-tab[data-tab-panel-id="bsb"]')
+        self.assertEqual(page.locator("h1").count(), 1)
+        self.assertEqual(self.errors, [])
+
+    def test_axe_finds_nothing(self):
+        """WCAG A and AA plus best practice, light and dark, flag on. Needs axe-core (AXE_JS or the layout-check skill)."""
+        axe = Path(os.environ.get("AXE_JS") or Path.home() / ".claude/skills/layout-check/node_modules/axe-core/axe.min.js")
+        if not axe.exists():
+            self.skipTest("axe-core not found; set AXE_JS to axe.min.js")
+        for scheme, width in (("light", 1440), ("dark", 1440), ("light", 375)):
+            page = self.open(width, wait=".vs", color_scheme=scheme)
+            page.check("#alignFlag")
+            page.wait_for_selector(".jl")
+            if width > 900:
+                page.click(".iw[data-i]")
+                page.wait_for_selector(".ws .rend, .ws .draft")
+            page.add_script_tag(path=str(axe))
+            found = page.evaluate("axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']})")
+            self.assertEqual([(v["id"], len(v["nodes"])) for v in found["violations"]], [], f"{scheme} {width}")
+            page.close()
+
+    def test_notes_export(self):
+        page = self.open()
+        page.evaluate("window.workspace.go(2, 1)")
+        page.click('#rail [data-open="notes"]')
+        page.wait_for_selector(".notes textarea")
+        page.fill(".notes textarea", "カナの婚礼 note")
+        with page.expect_download() as got:
+            page.click("[data-export]")
+        text = Path(got.value.path()).read_text(encoding="utf-8")
+        self.assertEqual(got.value.suggested_filename, "study-notes.txt")
+        self.assertIn("# John 2", text)
+        self.assertIn("カナの婚礼 note", text)
 
     def test_slice_end_to_end(self):
         page = self.open()

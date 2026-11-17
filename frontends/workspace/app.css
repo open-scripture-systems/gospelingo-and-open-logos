@@ -19,7 +19,7 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); dis
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 .top { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
-.brand { white-space: nowrap; } .brand span { font-weight: 400; color: var(--mute); }
+.brand { white-space: nowrap; font-size: 14px; margin: 0; } .brand span { font-weight: 400; color: var(--mute); }
 .icon { border: 1px solid var(--line); background: transparent; border-radius: 6px; min-width: 32px; height: 32px; }
 #cmd { flex: 1 1 220px; min-width: 160px; }
 #cmdBox { width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
@@ -45,7 +45,7 @@ button { cursor: pointer; }
 .chgrid button[aria-current="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 .dock { flex: 1; min-width: 0; position: relative; }
 .pane { height: 100%; overflow: auto; padding: 10px 14px 40px; background: var(--panel); color: var(--ink); }
-.pane h3 { margin: 0 0 8px; font-size: 13px; color: var(--mute); font-weight: 600; }
+.pane > h2 { margin: 0 0 8px; font-size: 13px; color: var(--mute); font-weight: 600; }
 .vs { padding: 3px 6px; border-radius: 5px; margin: 0; cursor: pointer; }
 .vs.cur { background: var(--verse); }
 .vn { font: 600 11px var(--sans); color: var(--accent); margin-right: 6px; vertical-align: super; }
@@ -70,10 +70,10 @@ rt { font-size: 9px; color: var(--mute); }
 .par > div { padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .par .hd { font: 600 12px var(--sans); color: var(--mute); position: sticky; top: -10px; background: var(--panel); }
 .par .cur { background: var(--verse); }
-.ws h2 { font: 30px var(--greek); margin: 0; }
+.pane.ws > h2 { font: 30px var(--greek); margin: 0; color: var(--ink); }
 .ws .meta { color: var(--mute); margin: 2px 0 10px; }
 .ws section { border-top: 1px solid var(--line); padding: 8px 0; }
-.ws h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.ws h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips button, .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 1px 8px; font-size: 12px; }
 .chips button:hover { background: var(--accent-soft); }
@@ -89,3 +89,23 @@ table.src th, table.src td { border-bottom: 1px solid var(--line); padding: 6px 
 table.src tr.unv td { background: var(--warn-bg); }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tab { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 8px; white-space: nowrap; }
+.tabx { padding: 0 4px; border-radius: 4px; color: var(--mute); cursor: pointer; }
+.tabx:hover { background: var(--accent-soft); color: var(--ink); }
+/* Phone: the rail is a drawer over the workspace, the top bar is two short rows. */
+@media (max-width: 900px) {
+  .top { gap: 6px; padding: 6px 8px; }
+  #layLabel { display: none; }
+  .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #cmd { order: 1; flex: 1 1 calc(100% - 50px); min-width: 0; }
+  #railToggle { order: 0; }
+  .chap { order: 2; flex: 1 1 auto; }
+  .chap #chLabel { overflow: hidden; text-overflow: ellipsis; max-width: 46vw; font-size: 13px; }
+  .seg { order: 3; } .lay { order: 4; } .flag { order: 5; font-size: 12px; }
+  .seg button { padding: 5px 7px; }
+  .lay select { max-width: 34vw; margin-left: 0; }
+  .body { position: relative; }
+  .rail { position: absolute; z-index: 20; top: 0; bottom: 0; left: 0; width: min(280px, 86vw); box-shadow: 4px 0 18px rgba(0,0,0,.25); }
+  .pane { padding: 8px 10px 32px; }
+  .par { gap: 0 8px; }
+}

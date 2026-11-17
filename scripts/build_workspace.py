@@ -181,17 +181,16 @@ def match_sblgnt(tokens, rows):
     return hit
 
 
-def load_alignment(data):
-    path = data / "kougo-align" / "kougo-nt-alignment.jsonl"
-    if not path.exists():
+def load_alignment(path):
+    if not path or not path.exists():
         return {}
     return {json.loads(l)["ref"]: json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l}
 
 
-def review_sheet(data, tagnt, align, bsb_text):
+def review_sheet(align_dir, tagnt, align, bsb_text):
     """50 links for a person to check: 35 drawn from all links, 15 from the article and particle queue."""
     rng = random.Random(20261117)
-    flags = json.loads((data / "kougo-align" / "flags.json").read_text(encoding="utf-8"))
+    flags = json.loads((align_dir / "flags.json").read_text(encoding="utf-8"))
     queue = {(r, j) for rows in flags.values() if isinstance(rows, list) for r, j in
              (x[:2] for x in rows if isinstance(x, list) and len(x) >= 2)}
     pool, queued = [], []
@@ -236,9 +235,12 @@ def main():
     bsb_path = Path(os.environ.get("OWS_BSB", "")) if os.environ.get("OWS_BSB") else HOME_BSB
     tagnt = read_tagnt_full(data)
     kougo = read_kougo_ruby(data)
-    align = load_alignment(data)
-    conc_path = data / "kougo-align" / "concordance" / "by-strongs.json"
-    conc = json.loads(conc_path.read_text(encoding="utf-8")) if conc_path.exists() else {}
+    # The draft alignment is looked for on its own: it lives only where the alignment lane left it.
+    align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
+    align_dir = align_path.parent if align_path else None
+    align = load_alignment(align_path)
+    conc_path = align_dir / "concordance" / "by-strongs.json" if align_dir else None
+    conc = json.loads(conc_path.read_text(encoding="utf-8")) if conc_path and conc_path.exists() else {}
 
     nt_count = Counter(r["s"] for rows in tagnt.values() for r in rows if "N" in r["t"] or "n" in r["t"])
     lex, lex_align = {}, {}
@@ -318,7 +320,7 @@ def main():
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(stats))
     if "--review-sheet" in sys.argv and align:
-        print("review sheet:", review_sheet(data, tagnt, align, bsb_text))
+        print("review sheet:", review_sheet(align_dir, tagnt, align, bsb_text))
 
 
 if __name__ == "__main__":
