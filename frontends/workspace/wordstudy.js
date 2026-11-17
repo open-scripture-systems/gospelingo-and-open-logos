@@ -212,7 +212,7 @@
           return o ? '<button data-strong="' + x[0] + '"><span lang="grc">' + esc(o.l) + '</span> ' + x[1] + '</button>' : '';
         }).join('') + '</div></section>';
       }
-      html += '<section><h3>' + esc(t('rend')) + '</h3>';
+      html += '<section' + (WS.manifest.alignment.present ? '' : ' hidden') + '><h3>' + esc(t('rend')) + '</h3>';
       var all = WS.lexAlign(), la = state.align && all && all[s];
       if (!state.align) html += '<p>' + esc(t('rendOff')) + '</p><button class="btn" data-flag-on="1">' + esc(t('flag')) + '</button>';
       else if (!la || !la.r.length) html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> · ' + esc(t('noRend')) + (la && la.held ? ' ' + esc(t('heldN')) + ' ' + la.held : '') + '</div>';

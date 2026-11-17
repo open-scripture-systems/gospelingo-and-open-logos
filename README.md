@@ -37,6 +37,8 @@ The parallel panel sets 口語訳, 文語訳, BSB, WEB and KJV side by side with
 Abbott-Smith (1922) for the word in view, and the commentary panel Jamieson-Fausset-Brown (1871) or Adam Clarke for
 the verse in view. All of it needs scripts/fetch_data.sh once.
 
+    python3 scripts/pack_preview.py   # a private preview: John only, four data packs, no alignment data at all (preview/)
+
     scripts/workspace.sh        # builds frontends/workspace/data, serves http://127.0.0.1:8777/
     python3 -m unittest tests.test_workspace
 

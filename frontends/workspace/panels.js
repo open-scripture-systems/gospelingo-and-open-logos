@@ -202,7 +202,7 @@
     return {
       render: function () {
         el.innerHTML = heading(t('notes')) + '<textarea aria-label="' + esc(t('notes')) + '"></textarea>' +
-          '<p class="small">' + esc(t('notesHint')) + '</p><button class="btn" data-export="1">' + esc(t('export')) + '</button>';
+          '<p class="small">' + esc(t('notesHint')) + '</p>' + (window.WS_PACK ? '' : '<button class="btn" data-export="1">' + esc(t('export')) + '</button>');
         el.querySelector('textarea').value = WS.store.get(key(), '');
       }
     };

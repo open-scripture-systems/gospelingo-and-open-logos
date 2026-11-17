@@ -37,6 +37,7 @@ window.WS = (function () {
     L_passage: { en: 'Passage study', ja: '聖書箇所の研究' }, L_word: { en: 'Word study', ja: '語の研究' },
     L_nichiei: { en: 'Japanese and English', ja: '日英対照' }, reset: { en: 'Reset this layout', ja: 'このレイアウトを初期化' },
     notFound: { en: 'Nothing found for', ja: '見つかりません：' },
+    notBuilt: { en: 'This build does not hold', ja: 'このビルドに含まれていない書です：' },
     found: { en: 'matches; showing', ja: '件。表示中：' },
     noVerse: { en: 'not in this text', ja: 'この本文にはありません' },
     seeVerse: { en: 'in', ja: '→' },
@@ -64,7 +65,7 @@ window.WS = (function () {
   }
 
   /* ---------- shared state (link set A) ---------- */
-  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: store.get('ws.lang', 'both'), align: false };
+  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: store.get('ws.lang', window.WS_LANG || 'both'), align: false };
   var subs = [];
   function on(fn) { subs.push(fn); return function () { subs.splice(subs.indexOf(fn), 1); }; }
   function emit(kind, origin) { subs.slice().forEach(function (fn) { fn(kind, origin); }); }
@@ -72,8 +73,20 @@ window.WS = (function () {
 
   /* ---------- data layer ---------- */
   var manifest = null, lex = {}, morph = {}, lexAlign = null, cache = {}, pending = {};
+  /* A host that limits the number of files can be given the data as a few packs: window.WS_PACK maps a path
+   * prefix to one JSON file holding { path: content }. A path that is not in its pack fails like a missing file. */
+  var packs = {};
+  function fromPack(path) {
+    var map = window.WS_PACK || {}, prefix = Object.keys(map).filter(function (k) { return path.indexOf(k) === 0; }).sort(function (a, b) { return b.length - a.length; })[0];
+    if (prefix === undefined) return null;
+    var file = map[prefix];
+    if (!packs[file]) packs[file] = fetch(file).then(function (r) { if (!r.ok) throw new Error(file + ' ' + r.status); return r.json(); });
+    return packs[file].then(function (d) { if (!(path in d)) throw new Error(path + ' 404'); return d[path]; });
+  }
   function getJSON(path) {
     if (cache[path]) return Promise.resolve(cache[path]);
+    var packed = !pending[path] && fromPack(path);
+    if (packed) pending[path] = packed.then(function (d) { cache[path] = d; delete pending[path]; return d; }, function (e) { delete pending[path]; throw e; });
     if (!pending[path]) {
       pending[path] = fetch('data/' + path).then(function (r) {
         if (!r.ok) throw new Error(path + ' ' + r.status);
@@ -149,6 +162,7 @@ window.WS = (function () {
   function fail(e) { say(t('loadFail') + ' ' + (e && e.message || e)); }
 
   function go(book, ch, v, origin) {
+    if (!manifest.books[book]) return say(t('notBuilt') + ' ' + book);
     var changed = book !== state.book || ch !== state.ch;
     state.book = book; state.ch = ch; state.v = v || 1;
     if (changed) state.word = null;
@@ -164,6 +178,7 @@ window.WS = (function () {
   }
   /* Go to one occurrence of a word, in any book, and select it there. */
   function goWord(book, ch, v, i, strong, origin) {
+    if (!manifest.books[book]) return say(t('notBuilt') + ' ' + book);
     var changed = book !== state.book || ch !== state.ch;
     state.book = book; state.ch = ch; state.v = v; state.word = v + ':' + i; state.strong = strong;
     store.set('ws.at', [book, ch, v]);
@@ -443,7 +458,7 @@ window.WS = (function () {
 
   /* ---------- command box ---------- */
   function nameKey(s) { return s.normalize('NFKC').toLowerCase().replace(/[\s.。・の]/g, ''); }
-  function bare(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ς/g, 'σ'); }
+  function bare(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ς/g, 'σ'); }
   /* "John 3:16", "ヨハネ 3:16", "1コリント13章4節", "第一コリント 13:4", "3:16", "16" (a chapter), "Jude 5" (a verse) */
   function parseRef(q) {
     var m = q.normalize('NFKC').match(/^(.*?)(\d+)(?:\s*[:.章,、]\s*(\d+))?\s*節?$/);
@@ -488,7 +503,9 @@ window.WS = (function () {
     }
     var at = store.get('ws.at', null);
     if (at && manifest.books[at[0]] && at[1] <= manifest.books[at[0]].chapters) { state.book = at[0]; state.ch = at[1]; state.v = at[2] || 1; }
-    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    $('flagWrap').hidden = !manifest.alignment.present;   /* a build without the draft has no switch for it */
+    var theme = document.documentElement.getAttribute('data-theme');   /* a host may set the theme itself */
+    var dark = theme ? theme === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     dock = DV.createDockview($('dock'), {
       theme: dark ? DV.themeDark : DV.themeLight,
       createComponent: function (o) { return COMPONENTS[o.name](); },
