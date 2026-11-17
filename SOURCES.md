@@ -10,8 +10,8 @@ workspace under "Sources and licences", so the page and this file cannot drift f
 
 | Source | Used for | Licence | Where it comes from | Credit and changes |
 |---|---|---|---|---|
-| SBL Greek New Testament (SBLGNT) v1.2, John | The Greek text as read | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ | https://github.com/Faithlife/SBLGNT (data/sblgnt/text/John.txt), kept in data/sources/sblgnt/ | Copyright 2010 by the Society of Biblical Literature and Logos Bible Software. Changes: split into words, each word matched to its TAGNT row. The file itself is unaltered. |
-| STEPBible TAGNT | Lemma, Strong's number, morphology and gloss per Greek word | CC BY 4.0 | https://github.com/STEPBible/STEPBible-Data (fetched by scripts/fetch_data.sh into data/raw, not committed) | STEP Bible, Tyndale House Cambridge, STEPBible.org. Changes: reduced to the fields shown; words counted per Strong's number. |
+| SBL Greek New Testament (SBLGNT) v1.2, all 27 books | The Greek text as read | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (read in the repository's README and LICENSE on 2026-11-17) | https://github.com/Faithlife/SBLGNT, data/sblgnt/text/*.txt at commit d7f35adca9ec410e1d1499c63b4dd989d76c8d4d (2026-10-25), fetched by scripts/fetch_sblgnt.sh and kept in data/sources/sblgnt/ with the LICENSE file | Copyright 2010 by the Society of Biblical Literature and Logos Bible Software. Changes: split into words, each word matched to its TAGNT row; the apparatus marks (⸀ ⸁ ⸂ ⸃ ⸄ ⸅) are not shown because the apparatus is not carried. The files themselves are unaltered. |
+| STEPBible TAGNT | Lemma, Strong's number, morphology and gloss per Greek word; the Greek of the 18 verses the SBLGNT does not print (Rom 16:25-27, Matt 17:21 and the like), shown marked "not in SBLGNT" with the editions that carry them | CC BY 4.0 | https://github.com/STEPBible/STEPBible-Data (fetched by scripts/fetch_data.sh into data/raw, not committed) | STEP Bible, Tyndale House Cambridge, STEPBible.org. Changes: reduced to the fields shown; words counted per Strong's number. |
 | 口語訳聖書 (Kougo-yaku), New Testament 1954 | Japanese text with furigana | Public domain in Japan since 2006-01-01 (corporate work, 50 years). US status not checked. No statement from the Japan Bible Society found either way. | https://github.com/seven1m/open-bibles (jpn-kougo.osis.xml, fetched by scripts/fetch_data.sh, not committed) | 日本聖書協会 1954/1955 text. Changes: none to the wording; furigana kept as ruby. |
 | Berean Standard Bible (BSB) | English text | Public domain since 2023-04-30, https://berean.bible/terms.htm | BSB.json from https://github.com/scrollmapper/bible_databases, read from the chapter-and-verse project's sources folder (not committed here) | The Holy Bible, Berean Standard Bible, BSB. Changes: none. |
 | dockview-core 8.9.0 | Tiles, tabs, saved layouts (code) | MIT | https://github.com/mathuo/dockview, vendored in frontends/workspace/vendor/dockview with its licence file | Copyright (c) 2021 mathuo. Changes: none. |
@@ -32,6 +32,14 @@ workspace under "Sources and licences", so the page and this file cannot drift f
 | ESV | Crossway API terms; in verse-memory (data/passages.js, data/translations.js) for one church's use | Yes, in verse-memory. Not read, not copied. |
 | scripture-mastery question bank | Upstream has no licence (all rights reserved) | Yes. Not read, not copied. |
 | unfoldingWord ULT, UST, Translation Notes | CC BY-SA 4.0, fine to ship with share-alike, but not needed for this slice and not on this Mac | Used by the older tools only (NOTICE.md) |
+
+## Verse numbers
+
+Every text keeps its own verse numbers. Where they differ the page says so instead of shifting words silently:
+a verse a text does not have shows a pointer to the verse that holds its words (Acts 19:41 is inside 19:40 in the
+SBLGNT; the Kougo-yaku prints Rom 1:9-10 together; the BSB has 3 John 15 inside 14 and Rev 12:18 inside 13:1),
+and in 2 Corinthians 13 the English 13:13 and 13:14 are filed under the Greek 13:12 and 13:13 with their own
+numbers kept as labels. The list is written into manifest.json as "notes" at build time.
 
 Rule for adding a text: one row here and one row in SOURCES in scripts/build_workspace.py, with the
 licence read at its own source. The build stops if a source row names a text on the left-out list.

@@ -8,12 +8,18 @@ One build merges, per chapter:
 and, in separate files that the page loads only when the reader switches the flag on:
   the draft Kougo-yaku alignment and Strong's concordance (data/kougo-align), machine made, not reviewed.
 
-Writes  frontends/workspace/data/manifest.json          sources, licences, books, counts
-        frontends/workspace/data/<Book>/<n>.json        one chapter, every text
-        frontends/workspace/data/<Book>/<n>.align.json  UNVERIFIED alignment links for that chapter
-        frontends/workspace/data/lex.json               every Strong's number in the built books
-        frontends/workspace/data/lex.align.json         UNVERIFIED Kougo-yaku renderings per Strong's number
-        data/kougo-align/review/alignment-review-sample-50.csv   review sheet for a person (--review-sheet)
+Writes, under frontends/workspace/data/:
+        manifest.json                sources, licences, the 27 books and their names, counts, verse notes
+        t/<text>/<Book>/<n>.json     one chapter of one text (grc, kougo, bsb); a panel loads only what it shows
+        lex.json                     every Strong's number: lemma, gloss, counts per book, forms
+        morph.json                   every morphology code, parsed
+        refs/<Book>.json             where each Strong's number occurs in that book
+        align/<Book>/<n>.json        UNVERIFIED alignment links for that chapter
+        lex.align.json               UNVERIFIED Kougo-yaku renderings per Strong's number
+and     data/kougo-align/review/alignment-review-sample-50.csv   review sheet for a person (--review-sheet)
+
+Verse numbers are each text's own. Where one text has no verse that another has, the page says where the
+words are (manifest "notes") instead of shifting anything silently.
 
 Nothing is downloaded. Raw data is looked for in this checkout first, then in the paths named by
 OWS_DATA (a data/ folder) and OWS_BSB (BSB.json). The output folder is not committed.
@@ -33,26 +39,45 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 import kougo_align_prep as prep  # noqa: E402  (reuse the TAGNT reader and the book table)
+import workspace_books  # noqa: E402
 from ows.filters import parse_morph  # noqa: E402
 
 OUT = ROOT / "frontends" / "workspace" / "data"
 HOME_DATA = Path.home() / "coding" / "open-word-study" / "data"
 HOME_BSB = Path.home() / "coding" / "chapter-and-verse" / "sources" / "BSB.json"
 
-# TAGNT code, SBLGNT file stem, BSB book name, English name, Japanese name (Kougo-yaku title)
-BUILD_BOOKS = [("Jhn", "John", "John", "John", "ヨハネによる福音書")]
+# Marks of the SBLGNT apparatus (variation units). They point at an apparatus this build does not carry,
+# so they are left out of the words shown. The double brackets around doubtful passages are kept.
+SIGLA = dict.fromkeys(map(ord, "⸀⸁⸂⸃⸄⸅"))
+
+# Where a translation numbers verses differently from the Greek, its verses are filed under the Greek number
+# and keep their own number as a label. (text id, own ref) -> (Greek ref, label)
+RENUMBER = {
+    "kjv-family": {"2Co.13.13": ("2Co.13.12", "13:12-13"), "2Co.13.14": ("2Co.13.13", "13:14")},
+}
+# Where a text has no verse of its own for a number that other texts have: which verse holds the words.
+POINTERS = {
+    "kjv-family": {"3Jn.1.15": "1:14", "Rev.12.18": "13:1"},
+}
+
+# The texts a panel can show. kind: greek (words with data), ruby (segments with readings), plain (a string).
+TEXTS = {
+    "grc": {"en": "SBLGNT (Greek)", "ja": "SBLGNT（ギリシア語）", "lang": "grc", "kind": "greek", "source": "sblgnt"},
+    "kougo": {"en": "Kougo-yaku (1954)", "ja": "口語訳（1954）", "lang": "ja", "kind": "ruby", "source": "kougo"},
+    "bsb": {"en": "BSB (English)", "ja": "BSB（英語）", "lang": "en", "kind": "plain", "source": "bsb"},
+}
 
 # Texts that must never enter this build. The check runs over every source row in the manifest.
 NOT_FREE = ("NET", "新改訳", "Shinkaiyaku", "Rahlfs", "ESV", "NIV")
 
 SOURCES = [
-    {"id": "sblgnt", "name": "SBL Greek New Testament (SBLGNT) v1.2", "used": "Greek text as read",
+    {"id": "sblgnt", "name": "SBL Greek New Testament (SBLGNT) v1.2", "used": "Greek text as read, all 27 books",
      "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
      "url": "https://github.com/Faithlife/SBLGNT",
      "credit": "Copyright 2010 by the Society of Biblical Literature and Logos Bible Software",
-     "changes": "Split into words; each word matched to its STEPBible TAGNT row."},
+     "changes": "Split into words; each word matched to its STEPBible TAGNT row. The apparatus marks are not shown."},
     {"id": "tagnt", "name": "STEPBible TAGNT (Translators Amalgamated Greek NT)",
-     "used": "Lemma, Strong's number, morphology and gloss for each Greek word",
+     "used": "Lemma, Strong's number, morphology and gloss for each Greek word; the Greek of verses the SBLGNT leaves out",
      "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
      "url": "https://github.com/STEPBible/STEPBible-Data",
      "credit": "STEP Bible, Tyndale House Cambridge, STEPBible.org",
@@ -109,7 +134,7 @@ def read_tagnt_full(data):
             rows = verses.setdefault(ref, [])
             rows.append({"i": len(rows) + 1, "w": word, "s": strong.strip(), "m": morph.strip(),
                          "l": lemma.strip(), "lg": lgloss.strip(), "g": cols[2].strip(),
-                         "sbl": "SBL" in cols[5].split("+"), "t": typ})
+                         "sbl": "SBL" in cols[5].split("+"), "t": typ, "ed": cols[5].strip()})
     return verses
 
 
@@ -117,9 +142,13 @@ RUBY = re.compile(r'<w\b[^>]*\bgloss="([^"]*)"[^>]*>(.*?)</w>', re.S)
 
 
 def read_kougo_ruby(data):
-    """OSIS id -> [[text, reading or ""], ...]. Same verse walk as kougo_align_prep.read_kougo, ruby kept."""
+    """(OSIS id -> [[text, reading or ""], ...], OSIS id -> the id whose verse holds its words).
+
+    Same verse walk as kougo_align_prep.read_kougo, ruby kept. The 1954 text prints a few verses together
+    (Rom 1:9-10); the words are filed under the first number and the second number points at it.
+    """
     xml = (data / "raw" / "jpn-kougo" / "jpn-kougo.osis.xml").read_text(encoding="utf-8")
-    out = {}
+    out, merged = {}, {}
     pos = 0
     while True:
         m = prep.VERSE_OPEN.search(xml, pos)
@@ -153,9 +182,11 @@ def read_kougo_ruby(data):
             text = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", text))
             if text:
                 clean.append([text, reading])
-        key = vid.split()[0]
-        out[key] = out.get(key, []) + clean
-    return out
+        ids = vid.split()
+        out[ids[0]] = out.get(ids[0], []) + clean
+        for other in ids[1:]:
+            merged[other] = ids[0]
+    return out, merged
 
 
 def read_sblgnt(stem):
@@ -164,20 +195,45 @@ def read_sblgnt(stem):
     for line in path.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^\S.*? (\d+):(\d+)\t(.*)$", line)
         if m:
-            verses[(int(m.group(1)), int(m.group(2)))] = m.group(3).strip()
+            verses[(int(m.group(1)), int(m.group(2)))] = m.group(3).translate(SIGLA).strip()
     return verses
 
 
-def match_sblgnt(tokens, rows):
-    """For each SBLGNT token, the TAGNT word number it corresponds to, or None."""
+def close(a, b):
+    """Two spellings of one word (movable nu, elision, an accent), not two different words."""
+    return a == b or (len(a) > 1 and len(b) > 1 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.6)
+
+
+def match_sblgnt(tokens, rows, near=()):
+    """For each SBLGNT token: (TAGNT row, ref of another verse or None), or None when nothing matches.
+
+    Three passes, each only over what the last left: the rows TAGNT marks as SBL readings, then the other
+    rows of the verse (the long ending of Mark carries no SBL mark), then the verses on either side, for the
+    few places where the editions divide verses differently (Acts 13:38-39, 19:40-41). `near` is a list of
+    (ref, rows). A word of another verse is taken only on an exact match.
+    """
     a = [norm(t) for t in tokens]
-    cand = [r for r in rows if r["sbl"]] or rows
-    b = [norm(r["w"]) for r in cand]
     hit = [None] * len(tokens)
-    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
-            for k in range(i2 - i1):
-                hit[i1 + k] = cand[j1 + k]["i"]
+    used = set()
+
+    def run(cands, ref, loose):
+        left = [k for k in range(len(tokens)) if hit[k] is None and a[k]]
+        cands = [r for r in cands if (ref, r["i"]) not in used]
+        if not left or not cands:
+            return
+        b = [norm(r["w"]) for r in cands]
+        ops = difflib.SequenceMatcher(None, [a[k] for k in left], b, autojunk=False).get_opcodes()
+        for tag, i1, i2, j1, j2 in ops:
+            if tag == "equal" or (loose and tag == "replace" and i2 - i1 == j2 - j1):
+                for k in range(i2 - i1):
+                    if tag == "equal" or close(a[left[i1 + k]], b[j1 + k]):
+                        hit[left[i1 + k]] = (cands[j1 + k], ref)
+                        used.add((ref, cands[j1 + k]["i"]))
+
+    run([r for r in rows if r["sbl"]], None, True)
+    run(rows, None, True)
+    for ref, other in near:
+        run(other, ref, False)
     return hit
 
 
@@ -204,6 +260,8 @@ def review_sheet(align_dir, tagnt, align, bsb_text):
     data_out = ROOT / "data" / "kougo-align" / "review"
     data_out.mkdir(parents=True, exist_ok=True)
     path = data_out / "alignment-review-sample-50.csv"
+    if path.exists():  # a person may be part way through it: never write over the sheet
+        return f"{path} (kept as it is; delete it to draw a new one)"
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["no", "ref", "sample", "greek_words", "lemma", "strongs", "english_gloss",
@@ -227,6 +285,16 @@ def review_sheet(align_dir, tagnt, align, bsb_text):
     return path
 
 
+def write(path, obj, indent=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")),
+                    encoding="utf-8")
+
+
+def vkey(ref):
+    return tuple(int(x) for x in ref.split(".")[1:])
+
+
 def main():
     tag_dir = find("raw/tagnt-mat-jhn.txt", "OWS_DATA", HOME_DATA)
     if not tag_dir:
@@ -234,7 +302,7 @@ def main():
     data = tag_dir.parent.parent
     bsb_path = Path(os.environ.get("OWS_BSB", "")) if os.environ.get("OWS_BSB") else HOME_BSB
     tagnt = read_tagnt_full(data)
-    kougo = read_kougo_ruby(data)
+    kougo, kougo_merged = read_kougo_ruby(data)
     # The draft alignment is looked for on its own: it lives only where the alignment lane left it.
     align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
     align_dir = align_path.parent if align_path else None
@@ -242,83 +310,156 @@ def main():
     conc_path = align_dir / "concordance" / "by-strongs.json" if align_dir else None
     conc = json.loads(conc_path.read_text(encoding="utf-8")) if conc_path and conc_path.exists() else {}
 
-    nt_count = Counter(r["s"] for rows in tagnt.values() for r in rows if "N" in r["t"] or "n" in r["t"])
-    lex, lex_align = {}, {}
-    books_meta = {}
-    stats = {"sblgnt_tokens": 0, "sblgnt_matched": 0, "ja_mismatch": 0, "links": 0, "verses": 0}
+    books, alias = workspace_books.table()
+    na_count = Counter(r["s"] for rows in tagnt.values() for r in rows if "N" in r["t"] or "n" in r["t"])
     bsb_text = {}
     bsb_books = json.loads(bsb_path.read_text(encoding="utf-8"))["books"]
-    for n, (code, _osis) in enumerate(prep.BOOKS):  # the 27 NT books follow the 39 OT books, same order
+    for n, code in enumerate(books):  # the 27 NT books follow the 39 OT books, same order
         for ch in bsb_books[39 + n]["chapters"]:
             for v in ch["verses"]:
-                bsb_text[f"{code}.{ch['chapter']}.{v['verse']}"] = v["text"]
+                if v["text"].strip():
+                    bsb_text[f"{code}.{ch['chapter']}.{v['verse']}"] = v["text"].strip()
 
-    for code, stem, bsb_name, en_name, ja_name in BUILD_BOOKS:
-        sbl = read_sblgnt(stem)
-        osis = prep.OSIS_OF[code]
-        chapters = sorted({c for c, _ in sbl})
-        books_meta[code] = {"en": en_name, "ja": ja_name, "chapters": len(chapters), "verses": {}}
-        book_refs = defaultdict(list)
-        (OUT / code).mkdir(parents=True, exist_ok=True)
+    if OUT.exists():  # a clean build: no file of an older layout is left behind
+        import shutil
+        shutil.rmtree(OUT)
+    lex, lex_align, morph, notes = {}, {}, {}, {}
+    stats = {"sblgnt_tokens": 0, "sblgnt_matched": 0, "from_next_verse": 0, "tagnt_only_verses": 0,
+             "ja_mismatch": 0, "links": 0, "verses": 0, "books": {}}
+
+    def note(text, ref, where):
+        notes.setdefault(ref, {})[text] = where
+
+    def word(tok, r, code, c, v, refs, other=None):
+        s = r["s"]
+        e = lex.setdefault(s, {"l": r["l"], "g": r["lg"], "na": na_count[s], "n": 0, "bk": {}, "f": set()})
+        e["n"] += 1
+        e["bk"][code] = e["bk"].get(code, 0) + 1
+        e["f"].add(r["m"])
+        morph.setdefault(r["m"], {k: x for k, x in parse_morph(r["m"]).items() if k != "code"})
+        refs[s].append(f"{c}:{v}")
+        w = {"t": tok, "i": r["i"], "s": s, "m": r["m"], "g": r["g"]}
+        if other:  # a word TAGNT numbers in the next or the last verse: no alignment link can point at it
+            w["i"] = 1000 + r["i"]
+            w["x"] = other
+        return w
+
+    for code, b in books.items():
+        osis = b["osis"]
+        sbl = read_sblgnt(osis)
+        order = sorted((r for r in tagnt if r.startswith(code + ".")), key=vkey)
+        at = {r: n for n, r in enumerate(order)}
+        refs = defaultdict(list)
+        grc, taken = {}, Counter()
+        bstat = {"tokens": 0, "matched": 0}
+        for (c, v) in sorted(sbl):
+            ref = f"{code}.{c}.{v}"
+            tokens = sbl[(c, v)].split()
+            n = at.get(ref)
+            near = [] if n is None else [(order[k], tagnt[order[k]]) for k in (n + 1, n - 1) if 0 <= k < len(order)]
+            hit = match_sblgnt(tokens, tagnt.get(ref, []), near)
+            words = []
+            for tok, h in zip(tokens, hit):
+                if not h:
+                    words.append({"t": tok})
+                    continue
+                r, other = h
+                if other:
+                    taken[other] += 1
+                    stats["from_next_verse"] += 1
+                words.append(word(tok, r, code, c, v, refs, other and ":".join(other.split(".")[1:])))
+            bstat["tokens"] += len(tokens)
+            bstat["matched"] += sum(1 for h in hit if h)
+            grc[(c, v)] = {"v": v, "w": words}
+        # verses the SBLGNT does not print: point at the verse that holds the words, or give TAGNT's Greek
+        for ref in order:
+            c, v = vkey(ref)
+            if (c, v) in grc:
+                continue
+            rows = tagnt[ref]
+            if taken[ref] * 2 >= len(rows):
+                holder = next((k for k in (at[ref] - 1, at[ref] + 1) if 0 <= k < len(order)
+                               and any(w.get("x") == f"{c}:{v}" for w in grc.get(vkey(order[k]), {"w": []})["w"])), None)
+                if holder is not None:
+                    note("grc", ref, ":".join(order[holder].split(".")[1:]))
+                continue
+            eds = Counter(r["ed"] for r in rows).most_common(1)[0][0]
+            grc[(c, v)] = {"v": v, "w": [word(r["w"].replace("¶", ""), r, code, c, v, refs) for r in rows],
+                           "src": "tagnt", "ed": eds}
+            stats["tagnt_only_verses"] += 1
+
+        ja, en, lab_en = {}, {}, {}
+        for vid, segs in kougo.items():
+            if vid.startswith(osis + "."):
+                ja[vkey(vid)] = segs
+        for vid, first in kougo_merged.items():
+            if vid.startswith(osis + "."):
+                note("kougo", code + "." + vid.split(".", 1)[1], ":".join(first.split(".")[1:]))
+        for ref, text in bsb_text.items():
+            if not ref.startswith(code + "."):
+                continue
+            to, label = RENUMBER["kjv-family"].get(ref, (ref, None))
+            k = vkey(to)
+            en[k] = (en[k] + " " + text) if k in en else text
+            if label:
+                lab_en[k] = label
+        for ref, where in POINTERS["kjv-family"].items():
+            if ref.startswith(code + "."):
+                note("bsb", ref, where)
+
+        chapters = sorted({c for c, _ in list(grc) + list(ja) + list(en)})
+        meta = {"en": b["en"], "ja": b["ja"], "short": b["short"], "chapters": len(chapters), "verses": {}}
+        assert chapters == list(range(1, len(chapters) + 1)), code
         for ch in chapters:
-            verses, links_out = [], {}
-            for (c, v) in sorted(k for k in sbl if k[0] == ch):
-                ref = f"{code}.{c}.{v}"
-                rows = tagnt.get(ref, [])
-                tokens = sbl[(c, v)].split()
-                hit = match_sblgnt(tokens, rows)
-                stats["sblgnt_tokens"] += len(tokens)
-                stats["sblgnt_matched"] += sum(1 for h in hit if h)
-                by_i = {r["i"]: r for r in rows}
-                words = []
-                for tok, h in zip(tokens, hit):
-                    r = by_i.get(h)
-                    if not r:
-                        words.append({"t": tok})
-                        continue
-                    words.append({"t": tok, "i": r["i"], "s": r["s"], "m": r["m"], "g": r["g"]})
-                    book_refs[r["s"]].append(f"{c}:{v}")
-                    if r["s"] not in lex:
-                        lex[r["s"]] = {"l": r["l"], "g": r["lg"], "nt": nt_count[r["s"]], "forms": {}}
-                    lex[r["s"]]["forms"].setdefault(r["m"], parse_morph(r["m"]))
-                ja = kougo.get(f"{osis}.{c}.{v}", [])
-                en = bsb_text.get(ref, "")
-                verses.append({"v": v, "gr": words, "ja": ja, "en": en})
-                a = align.get(ref)
-                if a:
-                    if a["ja"] != "".join(s[0] for s in ja):
-                        stats["ja_mismatch"] += 1
-                    else:
-                        links_out[str(v)] = [{"g": l["g"], "s": l["s"], "sp": l["spans"]} for l in a["links"]]
-                        stats["links"] += len(a["links"])
-                stats["verses"] += 1
-            books_meta[code]["verses"][str(ch)] = len(verses)
-            (OUT / code / f"{ch}.json").write_text(
-                json.dumps({"book": code, "chapter": ch, "verses": verses}, ensure_ascii=False), encoding="utf-8")
-            (OUT / code / f"{ch}.align.json").write_text(json.dumps(
-                {"status": "unverified", "note": "Machine draft. No person has checked these links.",
-                 "verses": links_out}, ensure_ascii=False), encoding="utf-8")
-        for s, refs in book_refs.items():
-            lex[s].setdefault("refs", {})[code] = refs
-    for s in lex:
-        lex[s]["forms"] = sorted(
-            ({"code": k, **{x: y for x, y in v.items() if x != "code"}} for k, v in lex[s]["forms"].items()),
-            key=lambda f: f["code"])
+            last = max(v for c, v in list(grc) + list(ja) + list(en) if c == ch)
+            meta["verses"][str(ch)] = last
+            write(OUT / "t" / "grc" / code / f"{ch}.json",
+                  {"text": "grc", "book": code, "chapter": ch, "verses": [grc[k] for k in sorted(grc) if k[0] == ch]})
+            write(OUT / "t" / "kougo" / code / f"{ch}.json",
+                  {"text": "kougo", "book": code, "chapter": ch,
+                   "v": {str(v): ja[(c, v)] for c, v in sorted(ja) if c == ch}})
+            write(OUT / "t" / "bsb" / code / f"{ch}.json",
+                  {"text": "bsb", "book": code, "chapter": ch, "v": {str(v): en[(c, v)] for c, v in sorted(en) if c == ch},
+                   "lab": {str(v): lab_en[(c, v)] for c, v in sorted(lab_en) if c == ch}})
+            links_out = {}
+            for v in range(1, last + 1):
+                a = align.get(f"{code}.{ch}.{v}")
+                if not a:
+                    continue
+                if a["ja"] != "".join(s[0] for s in ja.get((ch, v), [])):
+                    stats["ja_mismatch"] += 1
+                    continue
+                links_out[str(v)] = [{"g": l["g"], "s": l["s"], "sp": l["spans"]} for l in a["links"]]
+                stats["links"] += len(a["links"])
+            write(OUT / "align" / code / f"{ch}.json",
+                  {"status": "unverified", "note": "Machine draft. No person has checked these links.", "verses": links_out})
+            stats["verses"] += last
+        write(OUT / "refs" / f"{code}.json", refs)
+        books[code] = meta
+        stats["books"][code] = bstat
+        stats["sblgnt_tokens"] += bstat["tokens"]
+        stats["sblgnt_matched"] += bstat["matched"]
+
+    for s, e in lex.items():
+        e["f"] = sorted(e["f"])
         c = conc.get(s)
         if c:
             lex_align[s] = {"total": c["total"], "linked": c["linked"],
                             "r": [{"ja": r["ja"], "n": r["n"], "refs": r["refs"][:8]} for r in c["renderings"][:25]]}
-    (OUT / "lex.json").write_text(json.dumps(lex, ensure_ascii=False), encoding="utf-8")
-    (OUT / "lex.align.json").write_text(json.dumps(
-        {"status": "unverified", "note": "Machine draft. No person has checked these renderings.",
-         "strongs": lex_align}, ensure_ascii=False), encoding="utf-8")
+    write(OUT / "lex.json", lex)
+    write(OUT / "morph.json", morph)
+    write(OUT / "lex.align.json", {"status": "unverified", "note": "Machine draft. No person has checked these renderings.",
+                                   "strongs": lex_align})
     for src in SOURCES:
         blob = json.dumps(src, ensure_ascii=False)
         assert not any(bad in blob for bad in NOT_FREE), f"not-free text named in sources: {src['id']}"
-    manifest = {"books": books_meta, "sources": SOURCES, "stats": stats,
+    manifest = {"order": list(books), "books": books, "texts": TEXTS, "alias": alias, "notes": notes, "sources": SOURCES, "stats": stats,
                 "alignment": {"status": "unverified", "present": bool(align), "default": "off"}}
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps(stats))
+    write(OUT / "manifest.json", manifest, indent=1)
+    print(json.dumps({k: v for k, v in stats.items() if k != "books"}))
+    low = {c: f"{b['matched']}/{b['tokens']}" for c, b in stats["books"].items() if b["matched"] < 0.995 * b["tokens"]}
+    print("books under 99.5% matched:", low or "none")
+    print("verse notes:", json.dumps(notes, ensure_ascii=False))
     if "--review-sheet" in sys.argv and align:
         print("review sheet:", review_sheet(align_dir, tagnt, align, bsb_text))
 

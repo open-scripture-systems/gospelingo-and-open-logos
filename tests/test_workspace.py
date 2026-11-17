@@ -26,39 +26,102 @@ def nfc(s):
     return unicodedata.normalize("NFC", s)
 
 
+def load(rel):
+    return json.loads((DATA / rel).read_text(encoding="utf-8"))
+
+
 @unittest.skipUnless((DATA / "manifest.json").exists(), "run scripts/build_workspace.py first")
 class DataLayer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
-        cls.ch1 = json.loads((DATA / "Jhn" / "1.json").read_text(encoding="utf-8"))
+        cls.manifest = load("manifest.json")
+        cls.lex = load("lex.json")
+
+    def greek(self, book, ch, v):
+        return [x for x in load(f"t/grc/{book}/{ch}.json")["verses"] if x["v"] == v][0]
 
     def test_john_1_has_every_text(self):
-        verses = self.ch1["verses"]
-        self.assertEqual(len(verses), 51)
-        v1 = verses[0]
-        self.assertEqual(" ".join(w["t"] for w in v1["gr"]),
+        v1 = self.greek("Jhn", 1, 1)
+        self.assertEqual(len(load("t/grc/Jhn/1.json")["verses"]), 51)
+        self.assertEqual(" ".join(w["t"] for w in v1["w"]),
                          "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.")
-        self.assertEqual("".join(s[0] for s in v1["ja"]), "初めに言があった。言は神と共にあった。言は神であった。")
-        self.assertIn(["言", "ことば"], v1["ja"])  # furigana kept
-        self.assertTrue(v1["en"].startswith("In the beginning was the Word"))
-        self.assertEqual((v1["gr"][4]["s"], v1["gr"][4]["m"]), ("G3056", "N-NSM"))
+        ja = load("t/kougo/Jhn/1.json")["v"]["1"]
+        self.assertEqual("".join(s[0] for s in ja), "初めに言があった。言は神と共にあった。言は神であった。")
+        self.assertIn(["言", "ことば"], ja)  # furigana kept
+        self.assertTrue(load("t/bsb/Jhn/1.json")["v"]["1"].startswith("In the beginning was the Word"))
+        self.assertEqual((v1["w"][4]["s"], v1["w"][4]["m"]), ("G3056", "N-NSM"))
+
+    def test_all_27_books_are_built(self):
+        m = self.manifest
+        self.assertEqual(len(m["order"]), 27)
+        self.assertEqual((m["order"][0], m["order"][-1]), ("Mat", "Rev"))
+        self.assertEqual(sum(b["chapters"] for b in m["books"].values()), 260)
+        self.assertEqual(m["books"]["Rev"]["chapters"], 22)
+        for code, b in m["books"].items():
+            for text in m["texts"]:
+                for ch in (1, b["chapters"]):
+                    self.assertTrue((DATA / "t" / text / code / f"{ch}.json").exists(), f"{text} {code} {ch}")
+            self.assertTrue((DATA / "refs" / f"{code}.json").exists())
+        rom = self.greek("Rom", 8, 28)
+        self.assertIn("G0025", [w.get("s") for w in rom["w"]])  # ἀγαπάω
+        self.assertIn("万事を益", "".join(s[0] for s in load("t/kougo/Rom/8.json")["v"]["28"]))
+        self.assertTrue(load("t/bsb/Rev/22.json")["v"]["21"].startswith("The grace of the Lord Jesus"))
 
     def test_sblgnt_words_carry_tagnt_data(self):
         s = self.manifest["stats"]
-        self.assertGreater(s["sblgnt_matched"] / s["sblgnt_tokens"], 0.99)
+        self.assertGreater(s["sblgnt_matched"] / s["sblgnt_tokens"], 0.999)
         self.assertEqual(s["ja_mismatch"], 0)
+        for code, b in s["books"].items():
+            self.assertGreater(b["matched"] / b["tokens"], 0.99, code)
+        # the long ending of Mark carries no SBL mark in TAGNT and is still matched
+        self.assertTrue(all("s" in w for w in self.greek("Mrk", 16, 17)["w"]))
+        # no apparatus mark is left in a word
+        for code in ("Mat", "Rom"):
+            blob = (DATA / "t" / "grc" / code / "1.json").read_text(encoding="utf-8")
+            self.assertFalse(any(c in blob for c in "⸀⸁⸂⸃⸄⸅"))
 
-    def test_chapter_files_hold_no_alignment(self):
-        for path in (DATA / "Jhn").glob("*.json"):
-            if path.name.endswith(".align.json"):
-                self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["status"], "unverified")
-            else:
-                self.assertNotIn('"sp"', path.read_text(encoding="utf-8"))
-        lex = json.loads((DATA / "lex.json").read_text(encoding="utf-8"))
-        self.assertEqual(nfc(lex["G3056"]["l"]), nfc("λόγος"))
-        self.assertEqual(lex["G3056"]["nt"], 329)  # NA words in TAGNT; 330 with Byz-only words
-        self.assertNotIn("r", lex["G3056"])
+    def test_verse_numbers_that_differ_are_said_not_hidden(self):
+        notes = self.manifest["notes"]
+        # Acts 19:41 of the translations is inside 19:40 in the SBLGNT; its words come from TAGNT's next verse
+        self.assertEqual(notes["Act.19.41"], {"grc": "19:40"})
+        tail = self.greek("Act", 19, 40)["w"][-6:]
+        self.assertTrue(all(w.get("x") == "19:41" and w["i"] > 1000 for w in tail))
+        # Romans 16:25-27 and Matthew 17:21 are not printed by the SBLGNT: the Greek is TAGNT's, and marked
+        dox = self.greek("Rom", 16, 25)
+        self.assertEqual(dox["src"], "tagnt")
+        self.assertIn("NA28", dox["ed"])
+        self.assertEqual(self.greek("Mat", 17, 21)["src"], "tagnt")
+        self.assertNotIn("NA28", self.greek("Mat", 17, 21)["ed"])
+        self.assertNotIn("21", load("t/bsb/Mat/17.json")["v"])   # the BSB leaves it out too
+        self.assertIn("21", load("t/kougo/Mat/17.json")["v"])
+        # the Kougo-yaku prints Romans 1:9-10 together
+        self.assertEqual(notes["Rom.1.10"], {"kougo": "1:9"})
+        # 2 Corinthians 13: the English 13:14 is the Greek 13:13 and keeps its own number as a label
+        co = load("t/bsb/2Co/13.json")
+        self.assertEqual(co["lab"], {"12": "13:12-13", "13": "13:14"})
+        self.assertTrue(co["v"]["13"].startswith("The grace of the Lord Jesus Christ"))
+        self.assertEqual(self.manifest["books"]["2Co"]["verses"]["13"], 13)
+        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14"})
+
+    def test_book_names_a_reader_types(self):
+        alias = self.manifest["alias"]
+        for name, code in (("john", "Jhn"), ("ヨハネ", "Jhn"), ("1cor", "1Co"), ("icorinthians", "1Co"), ("第一コリント", "1Co"),
+                           ("コリント人へ第一手紙", "1Co"), ("1ヨハネ", "1Jn"), ("ヨハネ手紙一", "1Jn"), ("ヨハネ第一", "1Jn"),
+                           ("使徒", "Act"), ("使徒行伝", "Act"), ("黙示録", "Rev"), ("ローマ", "Rom"), ("phlm", "Phm"), ("mt", "Mat")):
+            self.assertEqual(alias.get(name), code, name)
+
+    def test_alignment_stays_in_its_own_files(self):
+        for path in (DATA / "t").rglob("*.json"):
+            self.assertNotIn('"sp"', path.read_text(encoding="utf-8"), path)
+        self.assertEqual(load("align/Jhn/1.json")["status"], "unverified")
+        self.assertEqual(load("lex.align.json")["status"], "unverified")
+        e = self.lex["G3056"]
+        self.assertEqual(nfc(e["l"]), nfc("λόγος"))
+        self.assertEqual((e["n"], e["na"]), (329, 329))  # words shown here; NA words in TAGNT (330 with Byz-only words)
+        self.assertEqual(sum(e["bk"].values()), e["n"])
+        self.assertEqual(e["bk"]["Jhn"], 40)
+        self.assertEqual(len(load("refs/Jhn.json")["G3056"]), 40)
+        self.assertNotIn("r", e)
         self.assertEqual(self.manifest["alignment"], {"status": "unverified", "present": True, "default": "off"})
 
     def test_no_restricted_text_is_listed(self):
@@ -67,6 +130,8 @@ class DataLayer(unittest.TestCase):
             self.assertNotIn(bad, blob)
         for src in self.manifest["sources"]:
             self.assertTrue(src["license"], src["id"])
+        for text in self.manifest["texts"].values():
+            self.assertIn(text["source"], [s["id"] for s in self.manifest["sources"]])
 
 
 @unittest.skipUnless(sync_playwright and (DATA / "manifest.json").exists(), "needs Playwright and built data")
@@ -164,7 +229,7 @@ class Page(unittest.TestCase):
 
     def test_notes_export(self):
         page = self.open()
-        page.evaluate("window.workspace.go(2, 1)")
+        page.evaluate("window.workspace.go('Jhn', 2, 1)")
         page.click('#rail [data-open="notes"]')
         page.wait_for_selector(".notes textarea")
         page.fill(".notes textarea", "カナの婚礼 note")
@@ -210,14 +275,36 @@ class Page(unittest.TestCase):
         page.fill("#cmdBox", "G26")
         page.press("#cmdBox", "Enter")
         self.assertEqual(nfc(page.inner_text(".ws h2")), nfc("ἀγάπη"))
+        # another book: by its Japanese name, by an English abbreviation, and across a book boundary
+        page.fill("#cmdBox", "第一コリント 13:4")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.t-ja[data-verse="4"]:has-text("寛容")')
+        self.assertIn("Love is patient", page.inner_text('.t-en[data-verse="4"]'))
+        self.assertIn("13:4", page.inner_text("#chLabel"))
+        page.fill("#cmdBox", "Rev 22:21")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.il[data-verse="21"] .iw[data-s="G5485"]')   # χάρις
+        page.click("#nextCh")                                               # the last chapter: nothing after it
+        self.assertIn("22", page.inner_text("#chLabel"))
+        page.fill("#cmdBox", "Jude 5")                                      # a one chapter book: 5 is the verse
+        page.press("#cmdBox", "Enter")
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('1:5')")
+        page.click("#prevCh")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("The elder")')  # 3 John
+        page.select_option("#bookPick", "Rom")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("Paul, a servant")')
+        page.fill("#cmdBox", "Nahum 1:1")
+        page.press("#cmdBox", "Enter")
+        self.assertIn("Nahum", page.inner_text("#status"))
         # layouts and language
         page.select_option("#layoutPick", "word")
         page.wait_for_selector(".notes textarea")
         page.click('#langSeg [data-lang="en"]')
         self.assertIn("Word Study", page.inner_text("#rail"))
-        # reload: flag is off again, layout is remembered
+        # reload: flag is off again, layout and place are remembered
         page.reload()
         page.wait_for_selector(".il .iw")
+        self.assertIn("Romans 1", page.inner_text("#chLabel"))
         self.assertFalse(page.is_checked("#alignFlag"))
         self.assertEqual(page.locator(".jl").count(), 0)
         self.assertEqual(page.input_value("#layoutPick"), "word")
