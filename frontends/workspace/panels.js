@@ -43,7 +43,7 @@
         el.innerHTML = heading(WS.textName(id)) + verseNumbers().map(function (v) {
           var html = WS.verseHTML(id, v);
           if (!html) return '';
-          return '<p class="vs ' + WS.textClass(id) + '" lang="' + info.lang + '" data-verse="' + v + '"><span class="vn">' + v + '</span>' + html + '</p>';
+          return '<p class="vs ' + WS.textClass(id) + '" lang="' + info.lang + '" data-text="' + id + '" data-verse="' + v + '"><span class="vn">' + v + '</span>' + html + '</p>';
         }).join('');
       }
     };
@@ -172,7 +172,7 @@
             var b = marked.indexOf(id) >= 0 ? WS.verse(base[info.lang], v) : null;
             if (x != null && b != null) body = (WS.label(id, v) ? '<span class="vl">' + esc(WS.label(id, v)) + '</span> ' : '') + (info.kind === 'ruby' ? jaMarked(b, x) : enMarked(b, x));
             else body = WS.verseHTML(id, v) || '<span class="vp">' + esc(t('noVerse')) + '</span>';
-            html += '<div class="' + WS.textClass(id) + (k ? '' : ' first') + '" lang="' + info.lang + '" data-verse="' + v + '"><span class="vn">' + v + '</span><span class="tl">' + esc(info.short || info.en) + '</span>' + body + '</div>';
+            html += '<div class="' + WS.textClass(id) + (k ? '' : ' first') + '" data-text="' + id + '" lang="' + info.lang + '" data-verse="' + v + '"><span class="vn">' + v + '</span><span class="tl">' + esc(info.short || info.en) + '</span>' + body + '</div>';
           }
         }
         el.innerHTML = heading() + html + '</div>';

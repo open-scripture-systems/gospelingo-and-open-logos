@@ -11,7 +11,10 @@ the page is a verdict on that row (scripts/import_review_results.py turns result
 import csv
 import html
 import json
+import re
+import sqlite3
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +52,53 @@ def marked_ruby(segs, spans):
     return out.replace("</mark><mark>", "")
 
 
+def find_all(phrase, text):
+    """Start offsets of a phrase in a verse, whole words only, case ignored."""
+    if not phrase:
+        return []
+    return [m.start() for m in re.finditer(r"(?<![A-Za-z])" + re.escape(phrase) + r"(?![A-Za-z])", text, flags=re.I)]
+
+
+def english_marks(verse, words, renderings):
+    """Where the Greek words under review are said in the BSB verse.
+
+    exact   the Berean translation tables give the BSB words for this Greek word, and they stand once in the verse
+    approx  the tables' words stand more than once (every place is marked), or the tables have nothing for the
+            word and the STEPBible gloss was found once in the verse instead
+    none    nothing could be placed; no mark is better than a wrong one
+    Returns (HTML of the verse, "exact" | "approx" | "none").
+    """
+    spans, kinds = [], []
+    for r in words:
+        berean = renderings.get(r["n"])
+        phrase = re.sub(r"[\[\]{}]", "", berean or "").strip(" .,;:!?")
+        at = find_all(phrase, verse)
+        if len(at) == 1:
+            spans.append((at[0], at[0] + len(phrase), "exact"))
+            kinds.append("exact")
+            continue
+        if len(at) > 1:
+            spans += [(a, a + len(phrase), "approx") for a in at]
+            kinds.append("approx")
+            continue
+        gloss = re.sub(r"[\[\]<>{}]", "", r["g"]).strip(" .,;:!?")
+        at = find_all(gloss, verse) if not berean else []
+        if len(at) == 1:
+            spans.append((at[0], at[0] + len(gloss), "approx"))
+            kinds.append("approx")
+        else:
+            kinds.append("none")
+    out, pos = "", 0
+    for a, b, kind in sorted(spans):
+        if a < pos:
+            continue
+        out += html.escape(verse[pos:a]) + ('<mark>' if kind == "exact" else '<mark class="approx">') + html.escape(verse[a:b]) + "</mark>"
+        pos = b
+    out += html.escape(verse[pos:])
+    kind = "none" if not spans else "approx" if any(k == "approx" for _, _, k in spans) else "exact"
+    return out, kind
+
+
 def main():
     data = bw.find("raw/tagnt-mat-jhn.txt", "OWS_DATA", bw.HOME_DATA).parent.parent
     align_path = bw.find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", bw.HOME_DATA)
@@ -57,7 +107,9 @@ def main():
     kougo, _ = bw.read_kougo_ruby(data)
     osis = dict(bw.prep.BOOKS)
     names = {code: b for code, b in bw.workspace_books.table()[0].items()}
-    items = []
+    items, tally = [], Counter()
+    db = data / "ows.sqlite"   # the Berean translation tables, through scripts/fetch_data.sh; without it, glosses only
+    con = sqlite3.connect(str(db)) if db.exists() else None
     with open(SHEET, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             ref = row["ref"]
@@ -70,6 +122,11 @@ def main():
             rows = tagnt[ref]
             words = [r for r in rows if r["i"] in link["g"]]
             b, c, v = ref.split(".")
+            renderings = dict(con.execute(
+                "SELECT w.wn, r.english FROM rendering r JOIN word w ON w.id = r.word_id "
+                "WHERE w.book = ? AND w.ch = ? AND w.vs = ? AND r.version = 'BSB'", (b, int(c), int(v)))) if con else {}
+            en_html, en_kind = english_marks(row["bsb_verse"], words, renderings)
+            tally[en_kind] += 1
             items.append({
                 "no": int(row["no"]), "ref": f"{names[b]['ja']} {c}:{v}", "ref_en": f"{names[b]['en']} {c}:{v}",
                 "ja_ref": "" if where == ref else f"{names[code]['ja']} {ch}:{vs}",
@@ -77,14 +134,14 @@ def main():
                 "words": [{"w": r["w"].strip(".,;·"), "lemma": r["l"], "strong": r["s"], "morph": r["m"],
                            "parse": ", ".join(x for k, x in parse_morph(r["m"]).items() if k != "code" and x),
                            "gloss": r["g"], "lex": r["lg"]} for r in words],
-                "ja": "…".join(link["ja"]), "ja_html": marked_ruby(segs, link["spans"]), "en": row["bsb_verse"],
+                "ja": "…".join(link["ja"]), "ja_html": marked_ruby(segs, link["spans"]), "en_html": en_html, "en_kind": en_kind,
             })
     assert len(items) == 50 and len({x["no"] for x in items}) == 50
     blob = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/null", blob)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
-    print("review page:", OUT, len(page), "bytes,", len(items), "links")
+    print("review page:", OUT, len(page), "bytes,", len(items), "links; English marks:", dict(tally))
 
 
 if __name__ == "__main__":

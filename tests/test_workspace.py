@@ -484,6 +484,23 @@ class Page(unittest.TestCase):
         page.wait_for_selector('.comm:has-text("has nothing on this chapter")')
         self.assertEqual(self.errors, [])
 
+    def test_the_bsb_words_of_the_greek_word_are_marked(self):
+        page = self.open()
+        page.evaluate("WS.go('Jhn', 1, 14)")
+        page.wait_for_selector('.iw[data-g="14:7"]')
+        page.click('.iw[data-g="14:7"]')                         # ἐσκήνωσεν: the Berean tables say "made His dwelling"
+        page.wait_for_selector('.t-en[data-verse="14"] mark.enhit')
+        self.assertEqual(page.inner_text('.t-en[data-verse="14"] mark.enhit'), "made His dwelling")
+        page.click('.iw[data-g="14:3"]')                         # λόγος: "Word" is there once
+        page.wait_for_function("/^(the )?Word$/i.test((document.querySelector('.t-en mark.enhit') || {}).textContent || '')")
+        page.evaluate("WS.go('Jhn', 1, 1)")
+        page.wait_for_selector('.iw[data-g="1:5"]')
+        page.click('.iw[data-g="1:5"]')                          # in 1:1 "the Word" stands three times: no mark at all
+        page.wait_for_selector(".ws svg.rings path")
+        page.wait_for_timeout(300)
+        self.assertEqual(page.locator("mark.enhit").count(), 0)
+        self.assertEqual(self.errors, [])
+
     def test_notes_export(self):
         page = self.open()
         page.evaluate("window.workspace.go('Jhn', 2, 1)")

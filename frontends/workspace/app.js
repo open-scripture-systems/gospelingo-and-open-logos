@@ -167,7 +167,7 @@ window.WS = (function () {
     if (!manifest.books[book]) return say(t('notBuilt') + ' ' + book);
     var changed = book !== state.book || ch !== state.ch;
     state.book = book; state.ch = ch; state.v = v || 1;
-    if (changed) state.word = null;
+    if (changed) { state.word = null; en = null; }
     store.set('ws.at', [state.book, state.ch, state.v]);
     emit(changed ? 'chapter' : 'verse', origin);
     syncChrome();
@@ -186,12 +186,14 @@ window.WS = (function () {
     store.set('ws.at', [book, ch, v]);
     emit(changed ? 'chapter' : 'word', origin);
     syncChrome();
+    findEnglish();
   }
   function selectVerse(v, origin) { if (state.v !== v) { state.v = v; store.set('ws.at', [state.book, state.ch, v]); emit('verse', origin); } }
   function selectWord(v, i, strong, origin) {
     state.v = v; state.word = i ? v + ':' + i : null; state.strong = strong;
     ensurePanel('word');
     emit('word', origin);
+    findEnglish();
   }
 
   /* ---------- verse rendering shared by panels ---------- */
@@ -248,12 +250,54 @@ window.WS = (function () {
   }
   function textClass(id) { var i = textInfo(id); return i.lang === 'ja' ? 't-ja' : i.lang === 'grc' ? 't-gr' : 't-en'; }
 
+  /* The BSB words that render the Greek word in view, from the Berean translation tables (the Word Study data).
+   * Marked in the BSB verse only when the phrase stands there exactly once and inside one run of text; otherwise
+   * nothing is marked, since a wrong mark is worse than none. */
+  var en = null;
+  function findEnglish() {
+    en = null;
+    var s = state.strong, e = s && lex[s], w = state.word;
+    if (!w || !e || !e.w) return;
+    var want = here() + '|' + w;
+    getJSON('ws/' + e.w + '.json').then(function (d) {
+      if (want !== here() + '|' + state.word || !d[s]) return;
+      var p = w.split(':'), b = manifest.order.indexOf(state.book), o = d[s].o, r = d[s].r.BSB;
+      for (var k = 0; k < o.length; k++) {
+        if (o[k][0] === b && o[k][1] === state.ch && o[k][2] === +p[0] && o[k][3] === +p[1]) {
+          if (r.x[k] >= 0) { en = { v: +p[0], text: r.t[r.x[k]].replace(/[\[\]{}]/g, '').replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g, '') }; emit('en'); }
+          return;
+        }
+      }
+    }).catch(function () { /* no Word Study data in this build: no mark */ });
+  }
+  function markEnglish(root) {
+    root.querySelectorAll('mark.enhit').forEach(function (m) { var par = m.parentNode; par.replaceChild(document.createTextNode(m.textContent), m); par.normalize(); });
+    if (!en || !en.text) return;
+    var rx = new RegExp('(^|[^A-Za-z])(' + en.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i');
+    root.querySelectorAll('[data-text="bsb"][data-verse="' + en.v + '"]').forEach(function (el) {
+      var all = el.textContent, first = rx.exec(all);
+      if (!first || rx.test(all.slice(first.index + first[0].length))) return;   /* absent, or there twice */
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node;
+      while ((node = walker.nextNode())) {
+        var m = rx.exec(node.nodeValue);
+        if (!m || (node.parentNode.closest && node.parentNode.closest('.vn,.tl,.vl'))) continue;
+        var hit = node.splitText(m.index + m[1].length);
+        hit.splitText(m[2].length);
+        var mark = document.createElement('mark');
+        mark.className = 'enhit';
+        hit.parentNode.replaceChild(mark, hit);
+        mark.appendChild(hit);
+        return;
+      }
+    });
+  }
   function paint(root) {
     root.querySelectorAll('.hit,.same').forEach(function (n) { n.classList.remove('hit', 'same'); });
     if (state.strong) root.querySelectorAll('.gw[data-s="' + state.strong + '"],.iw[data-s="' + state.strong + '"]').forEach(function (n) { n.classList.add('same'); });
     if (state.word) root.querySelectorAll('[data-g~="' + state.word + '"]').forEach(function (n) { n.classList.add('hit'); });
     root.querySelectorAll('.cur').forEach(function (n) { n.classList.remove('cur'); });
     root.querySelectorAll('[data-verse="' + state.v + '"]').forEach(function (n) { n.classList.add('cur'); });
+    markEnglish(root);
   }
   function reveal(root) {
     var n = root.querySelector('[data-verse="' + state.v + '"]') || root.querySelector('.cur');
