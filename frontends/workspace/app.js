@@ -3,7 +3,8 @@
  * one link set: the shared `state` below. A panel names the texts it shows and the core loads only those.
  *
  * The Kougo-yaku alignment is a machine draft that no person has checked, so its files are fetched only after
- * the reader switches the "unverified alignment" flag on. The flag is off on every page load and is never saved.
+ * the reader switches the "unverified alignment" flag on. The flag is off on every page load and is never saved
+ * (a build whose manifest says alignment.default "on" starts with it on: scripts/pack_preview.py --draft).
  *
  * Panels live in panels.js and the files after it; they register themselves with WS.panel(). boot.js starts it.
  */
@@ -583,6 +584,9 @@ window.WS = (function () {
     var at = store.get('ws.at', null);
     if (at && manifest.books[at[0]] && at[1] <= manifest.books[at[0]].chapters) { state.book = at[0]; state.ch = at[1]; state.v = at[2] || 1; }
     $('flagWrap').hidden = !manifest.alignment.present;   /* a build without the draft has no switch for it */
+    /* A build may ask for the draft to be showing from the start (a private preview for its reviewers). The banner,
+     * the legend and the review state of every link still show; the choice is never saved. */
+    if (manifest.alignment.present && manifest.alignment.default === 'on') { state.align = true; $('alignFlag').checked = true; }
     var theme = document.documentElement.getAttribute('data-theme');   /* a host may set the theme itself */
     var dark = theme ? theme === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     dock = DV.createDockview($('dock'), {
@@ -636,6 +640,7 @@ window.WS = (function () {
     });
     on(function (kind) { if (kind === 'chapter' || kind === 'lang') load([]).then(legend).catch(fail); });
     on(function (kind) { if (kind === 'verse' || kind === 'word') $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v; });
+    if (state.align) load([]).then(legend).catch(fail);
   }
   function start() {
     $('alignFlag').checked = false;

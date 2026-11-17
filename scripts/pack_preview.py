@@ -26,19 +26,21 @@ def load(rel):
 
 
 def main():
-    books = sys.argv[1:] or ["Jhn"]
+    draft = "--draft" in sys.argv[1:]     # put the unverified alignment of these books in, showing from the start
+    books = [a for a in sys.argv[1:] if not a.startswith("--")] or ["Jhn"]
     m = load("manifest.json")
     lex = load("lex.json")
     lemmas = {s for b in books for s in load(f"refs/{b}.json")}
     manifest = {
         "order": [b for b in m["order"] if b in books], "books": {b: m["books"][b] for b in books}, "texts": m["texts"],
-        "rings": {"free": m["rings"]["free"], "sa": m["rings"]["sa"], "draft": ""},
+        "rings": {"free": m["rings"]["free"], "sa": m["rings"]["sa"], "draft": m["rings"]["draft"] if draft else ""},
         "alias": {k: v for k, v in m["alias"].items() if v in books},
         "notes": {k: v for k, v in m["notes"].items() if k.split(".")[0] in books},
-        "sources": [s for s in m["sources"] if not s.get("unverified")],
+        "sources": [s for s in m["sources"] if draft or not s.get("unverified")],
         "stats": {"preview": "books " + ", ".join(books)},
         "lexicons": m["lexicons"], "commentaries": m["commentaries"],
-        "alignment": {"status": "left out of this preview", "present": False, "default": "off"},
+        "alignment": ({"status": m["alignment"]["status"], "present": True, "default": "on"} if draft else
+                      {"status": "left out of this preview", "present": False, "default": "off"}),
     }
     core = {"manifest.json": manifest, "lex.json": {s: lex[s] for s in sorted(lemmas)}, "morph.json": load("morph.json")}
     for b in books:
@@ -65,9 +67,25 @@ def main():
     (OUT / "pack").mkdir(parents=True)
     (OUT / "vendor" / "dockview").mkdir(parents=True)
     packs = {"core": core, "ws": ws, "lx": lx, "c": com}
+    held = {}
+    if draft:
+        assert m["alignment"]["present"], "this data build has no draft alignment (build with --draft-alignment)"
+        la = load("lex.align.json")
+        la["strongs"] = {s: e for s, e in la["strongs"].items() if s in lemmas}
+        held["lex.align.json"] = la
+        for b in books:
+            for ch in range(1, m["books"][b]["chapters"] + 1):
+                held[f"align/{b}/{ch}.json"] = load(f"align/{b}/{ch}.json")
+        for name in sorted({lex[s]["w"] for s in lemmas}):
+            f = DATA / "ws-align" / f"{name}.json"
+            if f.exists():
+                d = load(f"ws-align/{name}.json")
+                d["words"] = {s: e for s, e in d["words"].items() if s in lemmas}
+                held[f"ws-align/{name}.json"] = d
+        (OUT / "pack" / "draft.json").write_text(json.dumps(held, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for name, files in packs.items():
         blob = json.dumps(files, ensure_ascii=False, separators=(",", ":"))
-        for bad in ('"sp":', "ws-align", "lex.align", '"unverified"', "kougo-align"):
+        for bad in () if draft else ('"sp":', "ws-align", "lex.align", '"unverified"', "kougo-align"):
             assert bad not in blob, f"alignment data ({bad}) in pack {name}"
         (OUT / "pack" / f"{name}.json").write_text(blob, encoding="utf-8")
     for f in CODE:
@@ -78,7 +96,9 @@ def main():
     body = page[page.index("<body>") + 6:page.index("</body>")]
     body = body.replace('<script src="app.js"></script>',
                         '<script>window.WS_LANG = "ja"; window.WS_PACK = {"": "pack/core.json", "ws": "pack/ws.json", '
-                        '"lx/": "pack/lx.json", "c/": "pack/c.json"};</script>\n<script src="app.js"></script>')
+                        '"lx/": "pack/lx.json", "c/": "pack/c.json"' +
+                        (', "align/": "pack/draft.json", "lex.align": "pack/draft.json", "ws-align/": "pack/draft.json"' if draft else '') +
+                        '};</script>\n<script src="app.js"></script>')
     body = body.replace("Open Word Study <span>workspace</span>", "聖書スタディ <span>試作</span>")
     head = ('<meta charset="utf-8">\n<title>聖書スタディ（試作）</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             '<link rel="stylesheet" href="app.css">\n'
