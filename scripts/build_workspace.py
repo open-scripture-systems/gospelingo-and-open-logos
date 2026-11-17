@@ -131,6 +131,10 @@ def shown_links(ref, a, queue, verdicts):
         keep = [(i, s) for i, s in zip(l["g"], l["s"]) if s != ARTICLE]
         un.update({i: "a" for i, s in zip(l["g"], l["s"]) if s == ARTICLE})
         out = {"g": [i for i, _ in keep], "s": [s for _, s in keep], "sp": l["spans"], "ja": l["ja"]}
+        if l.get("in"):  # the Japanese stands in a neighbouring verse: say which, mark nothing in this one
+            out["in"] = ":".join(l["in"].split(".")[1:])
+            out["t"] = "…".join(l["ja"])
+            out["sp"] = []
         if verdict:
             out["st"] = "ok" if verdict == "ok" else "un"
             out["by"] = by
@@ -166,7 +170,8 @@ SOURCES = [
      "credit": "STEP Bible, Tyndale House Cambridge, STEPBible.org",
      "changes": "Rows reduced to the fields shown; words counted per Strong's number."},
     {"id": "kougo", "name": "口語訳聖書 (Kougo-yaku), New Testament 1954", "used": "Japanese text with furigana",
-     "license": "Public domain in Japan since 2006-01-01 (US status not checked)", "license_url": "",
+     "license": "Public domain in Japan: the Japan Bible Society states that the protection period of the 1955 edition has ended (US status not checked). Moral rights remain, so the wording is shown unaltered.",
+     "license_url": "https://www.bible.or.jp/read/bible_copyright.html",
      "url": "https://github.com/seven1m/open-bibles",
      "credit": "日本聖書協会 1954/1955 text, digitized in seven1m/open-bibles (jpn-kougo.osis.xml)",
      "changes": "None to the wording. Furigana kept as ruby."},
@@ -223,7 +228,7 @@ def find(rel, env, fallback):
 def norm(word):
     """Greek word reduced to bare lower-case letters so editions can be compared."""
     s = unicodedata.normalize("NFD", word)
-    s = "".join(c for c in s if unicodedata.category(c).startswith("L")).lower()
+    s = "".join(c for c in s if unicodedata.category(c).startswith("L") and unicodedata.category(c) != "Lm").lower()
     return s.replace("ς", "σ")
 
 
@@ -303,7 +308,7 @@ def read_osis(path, ruby=True):
         segs.append([body[at:], ""])
         clean = []
         for text, reading in segs:
-            text = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", text))
+            text = re.sub(r"[ \t\r\n]+", "", re.sub(r"<[^>]+>", "", text))   # the text's own full-width spaces stay
             if text:
                 clean.append([text, reading])
         out[ids[0]] = out.get(ids[0], []) + clean
@@ -337,8 +342,10 @@ def read_sblgnt(stem):
 
 
 def close(a, b):
-    """Two spellings of one word (movable nu, elision, an accent), not two different words."""
-    return a == b or (len(a) > 1 and len(b) > 1 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.6)
+    """Two spellings of one form (movable nu, an elided final vowel: πᾶσι and πᾶσιν, ἀλλά and ἀλλ'), not two
+    forms. Anything further apart is left unmatched, so the page never shows one word's parsing under another."""
+    short, long = sorted((a, b), key=len)
+    return a == b or (len(short) > 1 and len(long) - len(short) == 1 and long.startswith(short))
 
 
 def match_sblgnt(tokens, rows, near=()):
@@ -391,9 +398,12 @@ def review_sheet(align_dir, tagnt, align, bsb_text):
         for link in align[ref]["links"]:
             item = (ref, link)
             (queued if (ref, "…".join(link["ja"])) in queue else pool).append(item)
-    pick = rng.sample(pool, 35) + rng.sample(queued, min(15, len(queued)))
-    if len(pick) < 50:
-        pick += rng.sample(pool, 50 - len(pick))
+    first = rng.sample(pool, min(35, len(pool)))
+    second = rng.sample(queued, min(15, len(queued)))
+    rest = [x for x in pool if x not in first]
+    more = rng.sample(rest, min(50 - len(first) - len(second), len(rest)))   # top up without repeating a link
+    pick = [(r, l, "random") for r, l in first] + [(r, l, "queue (article or particle)") for r, l in second] + \
+           [(r, l, "random") for r, l in more]
     data_out = ROOT / "data" / "kougo-align" / "review"
     data_out.mkdir(parents=True, exist_ok=True)
     path = data_out / "alignment-review-sample-50.csv"
@@ -405,16 +415,16 @@ def review_sheet(align_dir, tagnt, align, bsb_text):
                     "japanese_linked", "kougo_verse_with_link_marked", "greek_verse", "bsb_verse",
                     "verdict (ok / wrong / unsure)", "correct_japanese_if_wrong", "reviewer_note",
                     "reviewer_name", "date"])
-        for n, (ref, link) in enumerate(pick, 1):
+        for n, (ref, link, kind) in enumerate(pick, 1):
             rows = {r["i"]: r for r in tagnt.get(ref, [])}
             words = [rows[i] for i in link["g"] if i in rows]
-            ja = align[ref]["ja"]
+            ja = align[link.get("in", ref)]["ja"]   # the spans of a link into a neighbouring verse are in that verse
             marked, at = "", 0
             for a, b in sorted(link["spans"]):
                 marked += ja[at:a] + "【" + ja[a:b] + "】"
                 at = b
             marked += ja[at:]
-            w.writerow([n, ref, "queue (article or particle)" if n > 35 else "random",
+            w.writerow([n, ref, kind,
                         " ".join(x["w"] for x in words), " ".join(x["l"] for x in words),
                         " ".join(link["s"]), " / ".join(x["g"] for x in words), " … ".join(link["ja"]),
                         marked, " ".join(r["w"].replace("¶", "") for r in tagnt.get(ref, [])), bsb_text.get(ref, ""),
@@ -501,7 +511,7 @@ def write_word_study(occ, rend, ja_of, lex):
                 "credit": "Derived from the unfoldingWord Literal Text and Simplified Text, https://git.door43.org/unfoldingWord. "
                           "Changes: reduced to the English words aligned to each Greek word. Not an unfoldingWord product.",
                 "words": entries})
-    for name, entries in drafts.items():
+    for name, entries in drafts.items() if ja_of else ():
         write(OUT / "ws-align" / f"{name}.json", {
             "status": "unverified", "note": "Machine draft. -2 marks a word shown as unlinked (article, particle, marked wrong).",
             "words": entries})
@@ -536,6 +546,9 @@ def main():
     align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
     align_dir = align_path.parent if align_path else None
     align = load_alignment(align_path)
+    # The draft is written into the page's data only when asked for by name, so a plain build can be served
+    # anywhere and holds no alignment file at all. scripts/workspace.sh asks for it, for this machine only.
+    with_draft = "--draft-alignment" in sys.argv and bool(align)
     queue = set()
     if align_dir and (align_dir / "flags.json").exists():
         flags = json.loads((align_dir / "flags.json").read_text(encoding="utf-8"))
@@ -551,6 +564,9 @@ def main():
     bsb_text = {}
     bsb_books = json.loads(bsb_path.read_text(encoding="utf-8"))["books"]
     for n, code in enumerate(books):  # the 27 NT books follow the 39 OT books, same order
+        name = bsb_books[39 + n]["name"]
+        want = books[code]["en"].replace("1 ", "I ").replace("2 ", "II ").replace("3 ", "III ")
+        assert name == want or (code == "Rev" and name.startswith("Revelation")), f"BSB.json book {39 + n} is {name}, not {want}"
         for ch in bsb_books[39 + n]["chapters"]:
             for v in ch["verses"]:
                 if v["text"].strip():
@@ -692,15 +708,20 @@ def main():
                       {"text": tid, "book": code, "chapter": ch, "v": verses,
                        "lab": {str(v): labels[tid][(c, v)] for c, v in sorted(labels[tid]) if c == ch}})
             links_out, un_out, count = {}, {}, Counter()
-            for v in range(1, last + 1):
+            for v in range(1, last + 1) if with_draft else ():
                 ref = f"{code}.{ch}.{v}"
                 a = align.get(ref)
                 if not a:
                     continue
-                if a["ja"] != "".join(s[0] for s in ja.get((ch, v), [])):
+                shown_text = "".join(s[0] for s in ja.get((ch, v), []))
+                if a["ja"] != shown_text.replace("\u3000", ""):
                     stats["ja_mismatch"] += 1
                     continue
                 shown, un = shown_links(ref, a, queue, verdicts)
+                if "\u3000" in shown_text:  # spans were measured without the full-width spaces the page keeps
+                    at = [k for k, c in enumerate(shown_text) if c != "\u3000"] + [len(shown_text)]
+                    for l in shown:
+                        l["sp"] = [[at[a0], at[b0 - 1] + 1] for a0, b0 in l["sp"]]
                 by_i = {r["i"]: r["s"] for r in tagnt.get(ref, [])}
                 for l in shown:
                     count[l.get("st", "m")] += 1
@@ -722,9 +743,10 @@ def main():
                 stats["links"] += len(shown)
             for k, n in count.items():
                 stats["review"][k] += n
-            write(OUT / "align" / code / f"{ch}.json",
-                  {"status": "unverified", "note": "Machine draft. No person has checked these links unless a link says so.",
-                   "verses": links_out, "u": un_out, "count": dict(count)})
+            if with_draft:
+                write(OUT / "align" / code / f"{ch}.json",
+                      {"status": "unverified", "note": "Machine draft. No person has checked these links unless a link says so.",
+                       "verses": links_out, "u": un_out, "count": dict(count)})
             stats["verses"] += last
         write(OUT / "refs" / f"{code}.json", refs)
         books[code] = meta
@@ -742,7 +764,7 @@ def main():
                         "r": [{"ja": ja, "n": n, "refs": rend_refs[s][ja]} for ja, n in top]}
     rend = read_renderings(data / "ows.sqlite")
     write_word_study(occ, rend, ja_of, lex)
-    sources = list(SOURCES)
+    sources = [x for x in SOURCES if with_draft or not x.get("unverified")]
     order = list(books)
     lexicons, commentaries = {}, {}
     as_path = find("raw/lexicon/abbott-smith.tei.xml", "OWS_DATA", HOME_DATA)
@@ -773,15 +795,16 @@ def main():
     sources += [x for x in resources.SOURCES if x["id"] in used]
     write(OUT / "lex.json", lex)
     write(OUT / "morph.json", morph)
-    write(OUT / "lex.align.json", {"status": "unverified", "note": "Machine draft. No person has checked these renderings.",
-                                   "particles": sorted(PARTICLE_ONLY), "strongs": lex_align})
+    if with_draft:
+        write(OUT / "lex.align.json", {"status": "unverified", "note": "Machine draft. No person has checked these renderings.",
+                                       "particles": sorted(PARTICLE_ONLY), "strongs": lex_align})
     for src in sources:
         blob = json.dumps(src, ensure_ascii=False)
         assert not any(bad in blob for bad in NOT_FREE), f"not-free text named in sources: {src['id']}"
     manifest = {"order": list(books), "books": books, "texts": TEXTS,
                 "rings": {"free": list(RING_FREE), "sa": list(RING_SA) if rend else [], "draft": "口語訳" if ja_of else ""}, "alias": alias, "notes": notes, "sources": sources, "stats": stats,
                 "lexicons": lexicons, "commentaries": commentaries,
-                "alignment": {"status": "unverified", "present": bool(align), "default": "off"}}
+                "alignment": {"status": "unverified", "present": with_draft, "default": "off"}}
     write(OUT / "manifest.json", manifest, indent=1)
     print(json.dumps({k: v for k, v in stats.items() if k != "books"}))
     low = {c: f"{b['matched']}/{b['tokens']}" for c, b in stats["books"].items() if b["matched"] < 0.995 * b["tokens"]}
@@ -789,6 +812,7 @@ def main():
     print("verse notes:", json.dumps(notes, ensure_ascii=False))
     if "--review-sheet" in sys.argv and align:
         print("review sheet:", review_sheet(align_dir, tagnt, align, bsb_text))
+    print("draft alignment in this build:", "YES, do not serve this folder anywhere but here" if with_draft else "no")
 
 
 if __name__ == "__main__":

@@ -68,7 +68,7 @@
               '<span class="m">' + esc(w.s) + ' ' + esc(w.m) + '</span>' +
               (!state.align ? '' : !l ? '<span class="j">&nbsp;</span>' :
                 l.u ? '<span class="j un" title="' + esc(WS.stateText(l)) + '">' + (state.lang === 'en' ? 'unlinked' : '未リンク') + '</span>' :
-                  '<span class="j st-' + l.st + '" lang="ja" title="' + esc(WS.stateText(l)) + '">' + esc(l.ja) + '</span>') + '</button>';
+                  '<span class="j st-' + l.st + '" lang="ja" title="' + esc(WS.stateText(l)) + '">' + esc(l.ja) + (l.where ? ' <small>→' + esc(l.where) + '</small>' : '') + '</span>') + '</button>';
           }).join('') + '</div>';
         }).join('');
       }

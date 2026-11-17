@@ -30,6 +30,14 @@ def load(rel):
     return json.loads((DATA / rel).read_text(encoding="utf-8"))
 
 
+def draft_built():
+    """True when the data was built with --draft-alignment (scripts/workspace.sh does that)."""
+    return (DATA / "manifest.json").exists() and load("manifest.json")["alignment"]["present"]
+
+
+needs_draft = unittest.skipUnless(draft_built(), "built without --draft-alignment: no draft to test")
+
+
 @unittest.skipUnless((DATA / "manifest.json").exists(), "run scripts/build_workspace.py first")
 class DataLayer(unittest.TestCase):
     @classmethod
@@ -69,7 +77,7 @@ class DataLayer(unittest.TestCase):
 
     def test_sblgnt_words_carry_tagnt_data(self):
         s = self.manifest["stats"]
-        self.assertGreater(s["sblgnt_matched"] / s["sblgnt_tokens"], 0.999)
+        self.assertGreater(s["sblgnt_matched"] / s["sblgnt_tokens"], 0.998)
         self.assertEqual(s["ja_mismatch"], 0)
         for code, b in s["books"].items():
             self.assertGreater(b["matched"] / b["tokens"], 0.99, code)
@@ -131,6 +139,7 @@ class DataLayer(unittest.TestCase):
                            ("使徒", "Act"), ("使徒行伝", "Act"), ("黙示録", "Rev"), ("ローマ", "Rom"), ("phlm", "Phm"), ("mt", "Mat")):
             self.assertEqual(alias.get(name), code, name)
 
+    @needs_draft
     def test_alignment_stays_in_its_own_files(self):
         for path in (DATA / "t").rglob("*.json"):
             self.assertNotIn('"sp"', path.read_text(encoding="utf-8"), path)
@@ -144,7 +153,11 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(len(load("refs/Jhn.json")["G3056"]), 40)
         self.assertNotIn("r", e)
         self.assertEqual(self.manifest["alignment"], {"status": "unverified", "present": True, "default": "off"})
+        # a link whose Japanese is in the next verse carries its text and marks nothing in this verse
+        far = [l for l in load("align/Jhn/5.json")["verses"]["28"] if l.get("in")]
+        self.assertEqual((far[0]["in"], far[0]["t"], far[0]["sp"]), ("5:29", "来るであろう", []))
 
+    @needs_draft
     def test_articles_and_particles_are_shown_unlinked(self):
         a = load("align/Jhn/1.json")
         # John 1:1: ἐν (word 1) was drafted as に, a particle alone; ὁ (word 4) has no link. Neither is shown.
@@ -205,6 +218,9 @@ class DataLayer(unittest.TestCase):
         sa = load(f"ws-sa/{e['w']}.json")
         self.assertEqual(sa["license"], "CC BY-SA 4.0")
         self.assertEqual(sorted(sa["words"]["G4637"]), ["ULT", "UST"])
+        if not self.manifest["alignment"]["present"]:
+            self.assertFalse((DATA / "ws-align").exists())
+            return
         draft = load(f"ws-align/{e['w']}.json")
         self.assertEqual(draft["status"], "unverified")
         self.assertEqual(draft["words"]["G4637"]["t"][draft["words"]["G4637"]["x"][0]], "宿った")
@@ -244,6 +260,24 @@ class DataLayer(unittest.TestCase):
             if x["id"] in ("abbott-smith", "jfb", "clarke"):
                 self.assertIn("Public domain", x["license"])
                 self.assertTrue(x["url"].startswith("https://"))
+
+    def test_a_plain_build_holds_no_alignment(self):
+        """Without --draft-alignment nothing of the draft is written, so the folder can be served anywhere."""
+        if self.manifest["alignment"]["present"]:
+            self.skipTest("this build was made with --draft-alignment")
+        for name in ("align", "ws-align", "lex.align.json"):
+            self.assertFalse((DATA / name).exists(), name)
+        self.assertEqual(self.manifest["rings"]["draft"], "")
+        self.assertNotIn("kougo-align", [x["id"] for x in self.manifest["sources"]])
+
+    def test_only_spellings_of_one_form_are_paired(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_workspace as bw
+        self.assertTrue(bw.close(bw.norm("πᾶσι"), bw.norm("πᾶσιν")))      # movable nu
+        self.assertTrue(bw.close(bw.norm("ἀλλʼ"), bw.norm("ἀλλά")))       # elision
+        self.assertFalse(bw.close(bw.norm("εἶπον"), bw.norm("εἶπε")))     # another form: left unmatched
+        self.assertFalse(bw.close(bw.norm("ἑαυτῶν"), bw.norm("αὐτῶν")))
 
     def test_no_restricted_text_is_listed(self):
         blob = json.dumps(self.manifest["sources"], ensure_ascii=False)
@@ -336,6 +370,7 @@ class Page(unittest.TestCase):
         self.assertEqual(page.locator("h1").count(), 1)
         self.assertEqual(self.errors, [])
 
+    @needs_draft
     def test_axe_finds_nothing(self):
         """WCAG A and AA plus best practice, light and dark, flag on. Needs axe-core (AXE_JS or the layout-check skill)."""
         axe = Path(os.environ.get("AXE_JS") or Path.home() / ".claude/skills/layout-check/node_modules/axe-core/axe.min.js")
@@ -435,6 +470,7 @@ class Page(unittest.TestCase):
         self.assertIn("# John 2", text)
         self.assertIn("カナの婚礼 note", text)
 
+    @needs_draft
     def test_slice_end_to_end(self):
         page = self.open()
         # three texts side by side, alignment off and not even fetched

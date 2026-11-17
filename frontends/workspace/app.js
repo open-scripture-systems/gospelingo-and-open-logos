@@ -51,6 +51,7 @@ window.WS = (function () {
     u_p: { en: 'unlinked: a particle alone is not guessed at', ja: '未リンク：助詞だけの対応は推測しません' },
     u_w: { en: 'unlinked: a reviewer marked the draft link wrong', ja: '未リンク：確認者が下書きを誤りと判定' },
     unlinked: { en: 'unlinked', ja: '未リンク' },
+    inVerse: { en: 'the Japanese is in verse', ja: '訳語のある節：' },
     legend: { en: 'This chapter', ja: 'この章' },
     lg_m: { en: 'machine draft', ja: '機械の下書き' }, lg_q: { en: 'to check', ja: '要確認' },
     lg_ok: { en: 'checked', ja: '確認済み' }, lg_un: { en: 'unsure', ja: '保留' },
@@ -134,7 +135,8 @@ window.WS = (function () {
   function linkFor(v, i) {
     var ls = links(v), str = plainJa(v);
     for (var k = 0; k < ls.length; k++) {
-      if (ls[k].g.indexOf(i) >= 0) return { ja: ls[k].sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…'), st: ls[k].st || 'm', by: ls[k].by || '' };
+      /* a link whose Japanese stands in a neighbouring verse carries its text and says where it is */
+      if (ls[k].g.indexOf(i) >= 0) return { ja: ls[k]['in'] ? ls[k].t : ls[k].sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…'), where: ls[k]['in'] || '', st: ls[k].st || 'm', by: ls[k].by || '' };
     }
     var u = unlinked(v)[i];
     if (u) return { u: u };
@@ -142,7 +144,7 @@ window.WS = (function () {
     var gv = verse('grc', v), w = gv && gv.w.filter(function (x) { return x.i === i; })[0];
     return w && w.s === 'G3588' ? { u: 'a' } : null;
   }
-  function stateText(l) { return l.u ? t('u_' + l.u) : t('st_' + l.st) + (l.by ? ' · ' + l.by : ''); }
+  function stateText(l) { return l.u ? t('u_' + l.u) : t('st_' + l.st) + (l.by ? ' · ' + l.by : '') + (l.where ? ' · ' + t('inVerse') + ' ' + l.where : ''); }
   function plainJa(v) { var ja = verse('kougo', v) || []; return ja.map(function (s) { return s[0]; }).join(''); }
   function jaFor(v, i) {
     var ls = links(v), str = plainJa(v);
