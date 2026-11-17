@@ -216,6 +216,35 @@ class DataLayer(unittest.TestCase):
         for path in (DATA / "ws").glob("*.json"):
             self.assertNotIn("宿った", path.read_text(encoding="utf-8"))
 
+    def test_lexicon_and_commentary_data(self):
+        m = self.manifest
+        self.assertEqual(list(m["lexicons"]), ["as", "tb"])
+        self.assertEqual(m["stats"]["lexicon"]["none"], 0)       # every word of the New Testament has an entry
+        self.assertGreater(m["stats"]["lexicon"]["as"], 5000)
+        entry = load("lx/G30.json")["G3056"]["as"]               # λόγος in Abbott-Smith
+        self.assertIn('<b lang="grc">λόγος</b>', entry)
+        self.assertIn("<b>a word</b>", entry)
+        self.assertIn('<button class="lx-ref" data-ref="Jhn.1.1">', entry)
+        self.assertNotIn("occurrencesNT", entry)
+        self.assertNotIn("<script", entry)
+        self.assertNotIn('data-ref="Gen.', json.dumps(load("lx/G00.json")))   # only books that are built are linked
+        self.assertIn("as", load("lx/G24.json")["G2424G"])       # an extended number finds its base entry
+        self.assertEqual(sorted(m["commentaries"]), ["adam-clarke", "jamieson-fausset-brown"])
+        jfb = load("c/jamieson-fausset-brown/Jhn/3.json")
+        verses = dict((n, " ".join(p)) for n, p in jfb["v"])
+        self.assertIn("God so loved", verses[16])
+        clarke = load("c/adam-clarke/Rom/8.json")
+        self.assertIn(28, [n for n, _ in clarke["v"]])
+        self.assertEqual(m["stats"]["commentary"], {"jamieson-fausset-brown": 259, "adam-clarke": 260})
+        self.assertEqual(load("c/jamieson-fausset-brown/Mrk/15.json"), {"intro": [], "v": []})   # the one chapter the source lacks
+        ids = [x["id"] for x in m["sources"]]
+        for needed in ("abbott-smith", "tbesg", "jfb", "clarke"):
+            self.assertIn(needed, ids)
+        for x in m["sources"]:
+            if x["id"] in ("abbott-smith", "jfb", "clarke"):
+                self.assertIn("Public domain", x["license"])
+                self.assertTrue(x["url"].startswith("https://"))
+
     def test_no_restricted_text_is_listed(self):
         blob = json.dumps(self.manifest["sources"], ensure_ascii=False)
         for bad in ("NET", "新改訳", "Rahlfs", "ESV"):
@@ -321,6 +350,10 @@ class Page(unittest.TestCase):
                 page.wait_for_selector(".ws .rend, .ws .draft")
                 page.click('#rail [data-open="parallel"]')
                 page.wait_for_selector(".par mark.df")
+                page.click('#rail [data-open="lexicon"]')
+                page.wait_for_selector(".lexi .lx")
+                page.click('#rail [data-open="commentary"]')
+                page.wait_for_selector(".comm .cm")
             page.add_script_tag(path=str(axe))
             found = page.evaluate("axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']})")
             self.assertEqual([(v["id"], len(v["nodes"])) for v in found["violations"]], [], f"{scheme} {width}")
@@ -358,6 +391,35 @@ class Page(unittest.TestCase):
         self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.par')).display"), "block")
         self.assertTrue(page.is_visible('.par [data-verse="1"] .tl'))
         self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 420)
+        self.assertEqual(self.errors, [])
+
+    def test_lexicon_and_commentary_follow_the_study(self):
+        page = self.open()
+        page.select_option("#layoutPick", "word")                # Word study: Bible, Word Study, lexicon
+        page.wait_for_selector(".lexi")
+        page.click('.iw[data-g="1:5"]')
+        page.wait_for_selector(".lexi .lx .lx-sense")
+        self.assertEqual(nfc(page.inner_text(".lexi .lemma")), nfc("λόγος"))
+        self.assertIn("Abbott-Smith", page.inner_text(".lexi .srcline"))
+        self.assertIn("Public domain", page.inner_text(".lexi .srcline"))
+        page.click('.lexi .lx-ref[data-ref="Rev.19.13"]')        # a reference in the entry is followed
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('19:13')")
+        self.assertEqual(page.evaluate("WS.state.book"), "Rev")
+        page.select_option("#layoutPick", "passage")             # Passage study: Bible, commentary, details
+        page.wait_for_selector(".comm .cm")
+        page.fill("#cmdBox", "John 3:16")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.comm .cm.cur[data-verse="16"]')
+        self.assertIn("God so loved", page.inner_text(".comm .cm.cur"))
+        self.assertIn("1871", page.inner_text(".comm .small"))
+        page.click('.comm [data-work="adam-clarke"]')
+        page.wait_for_selector('.comm .cm.cur:has-text("Such a love")')
+        page.click('.comm .cm[data-verse="14"]')                 # a note selects its verse everywhere
+        page.wait_for_selector('.t-en.cur[data-verse="14"]')
+        page.click('.comm [data-work="jamieson-fausset-brown"]')
+        page.fill("#cmdBox", "Mark 15:1")                       # the one chapter this source lacks: it says so
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.comm:has-text("has nothing on this chapter")')
         self.assertEqual(self.errors, [])
 
     def test_notes_export(self):
@@ -466,7 +528,7 @@ class Page(unittest.TestCase):
         self.assertIn("Nahum", page.inner_text("#status"))
         # layouts and language
         page.select_option("#layoutPick", "word")
-        page.wait_for_selector(".notes textarea")
+        page.wait_for_selector(".lexi")
         page.click('#langSeg [data-lang="en"]')
         self.assertIn("Word Study", page.inner_text("#rail"))
         # reload: flag is off again, layout and place are remembered

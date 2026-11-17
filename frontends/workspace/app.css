@@ -169,3 +169,20 @@ table.occ tr.here td { background: var(--verse); }
 .reflink { border: 0; background: transparent; color: var(--accent); padding: 0; text-align: left; white-space: nowrap; text-decoration: underline; }
 .hl { background: color-mix(in srgb, var(--hl) 28%, transparent); border-radius: 3px; padding: 0 2px; }
 @media (prefers-reduced-motion: reduce) { .slice { transition: none; } }
+/* Lexicon and commentary */
+.srcline { font-size: 11px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 6px; margin-top: 12px; }
+.pane.lexi > h2 { color: var(--ink); } .lexi .lemma { font: 26px var(--greek); } .lexi .meta { font-weight: 400; color: var(--mute); }
+.lexi .small, .comm .small { font-size: 12px; color: var(--mute); margin: 4px 0 8px; }
+.lx { font: 15px/1.6 Georgia, serif; }
+.lx [lang="grc"] { font-family: var(--greek); font-size: 1.08em; } .lx [lang="he"] { font-size: 1.1em; }
+.lx-sense { margin: 4px 0 4px 14px; } .lx > .lx-sense { margin-left: 0; }
+.lx-n { font: 600 12px var(--sans); color: var(--accent); }
+.lx-etym { color: var(--mute); } .lx-re { margin-top: 6px; }
+.lx-ref { border: 0; background: transparent; color: var(--accent); padding: 0; font: inherit; text-decoration: underline; text-decoration-style: dotted; }
+.lx hr.lx-more { border: 0; border-top: 1px dashed var(--line); margin: 10px 0; }
+.comm .chips { margin-bottom: 2px; } .comm .chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.cm { padding: 4px 8px; border-radius: 5px; cursor: pointer; }
+.cm.cur { background: var(--verse); }
+.cm h3 { font: 600 12px var(--sans); color: var(--accent); margin: 4px 0 2px; }
+.cm p, .cintro p { font: 15px/1.6 Georgia, serif; margin: 0 0 8px; }
+.cintro { margin: 4px 0 8px; } .cintro summary { font-size: 12px; color: var(--mute); cursor: pointer; }

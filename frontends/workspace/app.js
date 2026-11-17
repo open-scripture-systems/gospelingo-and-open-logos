@@ -239,7 +239,7 @@ window.WS = (function () {
     root.querySelectorAll('[data-verse="' + state.v + '"]').forEach(function (n) { n.classList.add('cur'); });
   }
   function reveal(root) {
-    var n = root.querySelector('[data-verse="' + state.v + '"]');
+    var n = root.querySelector('[data-verse="' + state.v + '"]') || root.querySelector('.cur');
     if (n && n.scrollIntoView) n.scrollIntoView({ block: 'nearest' });
   }
   function wireClicks(root, self) {
@@ -253,7 +253,7 @@ window.WS = (function () {
 
   /* ---------- panels ----------
    * build(el, params, self) returns { texts(): ids to load, render(), onWord: redraw on a word pick,
-   * ready(): an extra promise to wait for }. The core loads, then calls render, and drops a load that
+   * ready(): an extra promise to wait for, paint(): extra marking after the verse in view changes }. The core loads, then calls render, and drops a load that
    * finishes after the reader has already moved on. */
   var COMPONENTS = {}, ITEMS = [], ITEM = {};
   function makePanel(build) {
@@ -270,6 +270,7 @@ window.WS = (function () {
           if (want !== here() + '|' + state.align) return;
           api.render();
           paint(el);
+          if (api.paint) api.paint();
           if (!quiet && origin !== self) reveal(el);
         }).catch(fail);
       }
@@ -282,7 +283,7 @@ window.WS = (function () {
           off = on(function (kind, origin) {
             if (kind === 'chapter' || kind === 'align' || (api.onWord && kind === 'word')) refresh(origin);
             else if (kind === 'lang') refresh(origin, true);
-            else { paint(el); if (origin !== self) reveal(el); }
+            else { paint(el); if (api.paint) api.paint(); if (origin !== self) reveal(el); }
           });
         },
         dispose: function () { if (off) off(); }
@@ -328,7 +329,7 @@ window.WS = (function () {
   }
 
   /* ---------- layouts ---------- */
-  var LAYOUT_VERSION = 2;  /* raise when panel ids or components change, so an old saved layout is not loaded */
+  var LAYOUT_VERSION = 3;  /* raise when panel ids or components change, so an old saved layout is not loaded */
   var dock = null, applying = false, currentLayout = store.get('ws.layoutName', 'nichiei');
   function add(id, position) {
     var it = ITEM[id];
@@ -345,23 +346,29 @@ window.WS = (function () {
       add('kougo'); add('greek', { referencePanel: 'kougo', direction: 'right' });
       add('bsb', { referencePanel: 'greek', direction: 'right' }); add('word', { referencePanel: 'bsb', direction: 'below' });
     },
+    /* Passage study: Bible, commentary, details */
     passage: function () {
       add('bsb'); add('kougo', { referencePanel: 'bsb', direction: 'within' });
-      add('parallel', { referencePanel: 'bsb', direction: 'right' }); add('word', { referencePanel: 'parallel', direction: 'right' });
+      add('parallel', { referencePanel: 'bsb', direction: 'within' });
+      add('commentary', { referencePanel: 'bsb', direction: 'right' });
+      add('word', { referencePanel: 'commentary', direction: 'right' });
       add('notes', { referencePanel: 'word', direction: 'below' });
       dock.getPanel('bsb').api.setActive();
     },
+    /* Word study: Bible, Word Study, lexicon */
     word: function () {
       add('greek'); add('word', { referencePanel: 'greek', direction: 'right' });
-      add('kougo', { referencePanel: 'greek', direction: 'below' }); add('notes', { referencePanel: 'word', direction: 'below' });
+      add('lexicon', { referencePanel: 'word', direction: 'right' });
+      add('kougo', { referencePanel: 'greek', direction: 'below' }); add('notes', { referencePanel: 'kougo', direction: 'within' });
+      dock.getPanel('kougo').api.setActive();
     }
   };
   /* Phone: the same panels as tabs in two stacked tiles (texts above, study below), as Logos and AndBible do.
    * A phone layout is saved under its own key so it never overwrites the desktop arrangement. */
   var PHONE = {
     nichiei: [['kougo', 'greek', 'bsb'], ['word', 'notes']],
-    passage: [['bsb', 'kougo', 'parallel'], ['word', 'notes']],
-    word: [['greek', 'kougo'], ['word', 'notes']]
+    passage: [['bsb', 'kougo', 'parallel'], ['commentary', 'word', 'notes']],
+    word: [['greek', 'kougo'], ['word', 'lexicon', 'notes']]
   };
   function layoutKey(name) { return 'ws.layout.' + name + (narrow() ? '.phone' : ''); }
   function phoneLayout(name) {

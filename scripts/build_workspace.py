@@ -19,6 +19,8 @@ Writes, under frontends/workspace/data/:
         ws/<shard>.json              Word Study: every occurrence of a word with its BSB and TAGNT rendering
         ws-sa/<shard>.json           the same occurrences in the ULT and UST (CC BY-SA 4.0, kept apart)
         ws-align/<shard>.json        UNVERIFIED: the Kougo-yaku rendering of each occurrence
+        lx/<shard>.json              Lexicon: the Abbott-Smith (1922) entry of each word
+        c/<work>/<Book>/<n>.json     Commentary on one chapter (Jamieson-Fausset-Brown 1871, Adam Clarke 1826)
 The alignment files carry a review state per link, and the articles and particles the page shows as unlinked.
 and     data/kougo-align/review/alignment-review-sample-50.csv   review sheet for a person (--review-sheet)
 
@@ -45,6 +47,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 import kougo_align_prep as prep  # noqa: E402  (reuse the TAGNT reader and the book table)
 import workspace_books  # noqa: E402
+import workspace_resources as resources  # noqa: E402
 from ows.filters import parse_morph  # noqa: E402
 
 OUT = ROOT / "frontends" / "workspace" / "data"
@@ -739,15 +742,45 @@ def main():
                         "r": [{"ja": ja, "n": n, "refs": rend_refs[s][ja]} for ja, n in top]}
     rend = read_renderings(data / "ows.sqlite")
     write_word_study(occ, rend, ja_of, lex)
+    sources = list(SOURCES)
+    order = list(books)
+    lexicons, commentaries = {}, {}
+    as_path = find("raw/lexicon/abbott-smith.tei.xml", "OWS_DATA", HOME_DATA)
+    if as_path:
+        osis_codes, _ = workspace_books.table()
+        abbott = resources.AbbottSmith(as_path, {b["osis"]: code for code, b in osis_codes.items()})
+        tb_path = as_path.parent / "tbesg.txt"
+        tbesg = resources.read_tbesg(tb_path) if tb_path.exists() else {}
+        shards, stats["lexicon"] = resources.lexicon_shards(lex, abbott, tbesg, set(order))
+        for name, entries in shards.items():
+            write(OUT / "lx" / f"{name}.json", entries)
+        lexicons = {k: v for k, v in resources.LEXICONS.items() if stats["lexicon"][k]}
+    com_dir = find("raw/commentary", "OWS_DATA", HOME_DATA)
+    stats["commentary"] = {}
+    for work, info in resources.COMMENTARIES.items():
+        if not com_dir or not (com_dir / work).exists():
+            continue
+        have = 0
+        for n, code in enumerate(order):
+            for ch in range(1, books[code]["chapters"] + 1):
+                got = resources.commentary_chapter(com_dir, work, n, ch) or {"intro": [], "v": []}
+                have += bool(got["v"] or got["intro"])
+                write(OUT / "c" / work / code / f"{ch}.json", got)
+        if have:
+            commentaries[work] = info
+            stats["commentary"][work] = have
+    used = {x["source"] for x in list(lexicons.values()) + list(commentaries.values())}
+    sources += [x for x in resources.SOURCES if x["id"] in used]
     write(OUT / "lex.json", lex)
     write(OUT / "morph.json", morph)
     write(OUT / "lex.align.json", {"status": "unverified", "note": "Machine draft. No person has checked these renderings.",
                                    "particles": sorted(PARTICLE_ONLY), "strongs": lex_align})
-    for src in SOURCES:
+    for src in sources:
         blob = json.dumps(src, ensure_ascii=False)
         assert not any(bad in blob for bad in NOT_FREE), f"not-free text named in sources: {src['id']}"
     manifest = {"order": list(books), "books": books, "texts": TEXTS,
-                "rings": {"free": list(RING_FREE), "sa": list(RING_SA) if rend else [], "draft": "口語訳" if ja_of else ""}, "alias": alias, "notes": notes, "sources": SOURCES, "stats": stats,
+                "rings": {"free": list(RING_FREE), "sa": list(RING_SA) if rend else [], "draft": "口語訳" if ja_of else ""}, "alias": alias, "notes": notes, "sources": sources, "stats": stats,
+                "lexicons": lexicons, "commentaries": commentaries,
                 "alignment": {"status": "unverified", "present": bool(align), "default": "off"}}
     write(OUT / "manifest.json", manifest, indent=1)
     print(json.dumps({k: v for k, v in stats.items() if k != "books"}))
