@@ -1,11 +1,11 @@
-"""Build the volunteer review page for the 50-link sample of the draft Kougo-yaku alignment.
+"""Build the volunteer review page for the 35 random links of the 50-link sample of the draft Kougo-yaku alignment.
 
     python3 scripts/build_review_page.py        # writes review-page/index.html (not committed)
 
 The page shows one link a screen and asks: right, wrong or not sure. It holds ONLY the links of the sample
 sheet (data/kougo-align/review/alignment-review-sample-50.csv), never the whole alignment, and it says at
 the top that the links are machine-made and unchecked. Sharing it with a reviewer is the review; it is not a
-release of the alignment. The same 50 rows as the sheet are used, in the same order, so a verdict given in
+release of the alignment. The 35 random rows of the sheet are used, in the same order and with the same numbers, so a verdict given in
 the page is a verdict on that row (scripts/import_review_results.py turns results back into sheet rows).
 """
 import csv
@@ -24,6 +24,11 @@ import build_workspace as bw  # noqa: E402
 from ows.filters import parse_morph  # noqa: E402
 
 SHEET = ROOT / "data" / "kougo-align" / "review" / "alignment-review-sample-50.csv"
+# QUEUE_LEFT_OUT: the sheet is 35 links drawn at random plus 15 drawn from the queue of articles and particle-only
+# Japanese. The page asks a person for the 35 random ones only (Kentaro, 2026-11-17: 50 is a lot to ask). They are
+# what gives the error rate of the links a reader would see; the queued kind is withheld from readers whatever the
+# answer. Each link keeps its sheet number, so answers already given stay where they are and the sheet still takes
+# all 50 from anyone who wants to do them there.
 TEMPLATE = ROOT / "frontends" / "kougo-volunteer" / "template.html"
 OUT = ROOT / "review-page" / "index.html"
 
@@ -112,6 +117,8 @@ def main():
     con = sqlite3.connect(str(db)) if db.exists() else None
     with open(SHEET, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
+            if row["sample"] != "random":
+                continue        # see QUEUE_LEFT_OUT
             ref = row["ref"]
             link = next(l for l in align[ref]["links"]
                         if " ".join(l["s"]) == row["strongs"] and " … ".join(l["ja"]) == row["japanese_linked"])
@@ -136,7 +143,7 @@ def main():
                            "gloss": r["g"], "lex": r["lg"]} for r in words],
                 "ja": "…".join(link["ja"]), "ja_html": marked_ruby(segs, link["spans"]), "en_html": en_html, "en_kind": en_kind,
             })
-    assert len(items) == 50 and len({x["no"] for x in items}) == 50
+    assert len(items) == 35 and len({x["no"] for x in items}) == 35 and max(x["no"] for x in items) == 35
     blob = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/null", blob)
     OUT.parent.mkdir(exist_ok=True)
