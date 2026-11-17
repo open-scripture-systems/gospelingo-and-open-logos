@@ -43,5 +43,7 @@ for f in jpn-bungo.osis.xml eng-kjv.osis.xml; do curl -sSL -o data/raw/open-bibl
 mkdir -p data/raw/lexicon
 curl -sSL -o data/raw/lexicon/abbott-smith.tei.xml https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/master/abbott-smith.tei.xml
 curl -sSL -o data/raw/lexicon/tbesg.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt"
+# Hebrew side of the same brief lexicon (CC BY 4.0). Fetched for root families and related words; no page reads it yet.
+curl -sSL -o data/raw/lexicon/tbesh.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt"
 # Commentary panel: Jamieson-Fausset-Brown and Adam Clarke, New Testament (about 500 small files).
 python3 scripts/fetch_commentary.py
