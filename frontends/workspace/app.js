@@ -162,6 +162,14 @@ window.WS = (function () {
     else if (ch > manifest.books[state.book].chapters) { if (n === order.length - 1) return; n++; ch = 1; }
     go(order[n], ch, 1);
   }
+  /* Go to one occurrence of a word, in any book, and select it there. */
+  function goWord(book, ch, v, i, strong, origin) {
+    var changed = book !== state.book || ch !== state.ch;
+    state.book = book; state.ch = ch; state.v = v; state.word = v + ':' + i; state.strong = strong;
+    store.set('ws.at', [book, ch, v]);
+    emit(changed ? 'chapter' : 'word', origin);
+    syncChrome();
+  }
   function selectVerse(v, origin) { if (state.v !== v) { state.v = v; store.set('ws.at', [state.book, state.ch, v]); emit('verse', origin); } }
   function selectWord(v, i, strong, origin) {
     state.v = v; state.word = i ? v + ':' + i : null; state.strong = strong;
@@ -535,7 +543,7 @@ window.WS = (function () {
     getJSON: getJSON, load: load, text: text, verse: verse, label: label, pointer: pointer, lastVerse: lastVerse,
     links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
-    go: go, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
+    go: go, goWord: goWord, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
     panel: panel, ensurePanel: ensurePanel, say: say, start: start
   };
   window.workspace = api;  /* for tests and the console */

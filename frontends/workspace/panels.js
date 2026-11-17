@@ -93,73 +93,6 @@
     };
   }
 
-  /* ---------- Word Study ---------- */
-  function formText(code) {
-    var f = WS.morph[code] || {};
-    return ['pos', 'tense', 'voice', 'mood', 'person', 'case', 'number', 'gender'].map(function (k) { return f[k]; }).filter(Boolean).join(', ');
-  }
-  function word(el) {
-    el.classList.add('ws');
-    var shownBook = null, bookRefs = null;
-    function occBook() { return shownBook || state.book; }
-    el.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-go]');
-      if (b) { var p = b.dataset.go.split(':'); WS.go(occBook(), +p[0], +p[1]); return; }
-      var k = ev.target.closest('[data-book]');
-      if (k) { shownBook = k.dataset.book; WS.emit('word', null); return; }
-      if (ev.target.closest('[data-flag-on]')) WS.setAlign(true);
-    });
-    WS.on(function (kind) { if (kind === 'chapter') shownBook = null; });
-    return {
-      onWord: true,
-      texts: function () { return state.word ? ['grc'] : []; },
-      ready: function () {
-        var e = state.strong && WS.lex[state.strong];
-        if (!e) { bookRefs = null; return Promise.resolve(); }
-        if (!e.bk[occBook()]) shownBook = Object.keys(e.bk).sort(function (a, b) { return WS.manifest.order.indexOf(a) - WS.manifest.order.indexOf(b); })[0];
-        var book = occBook();
-        return WS.refs(book).then(function (r) { bookRefs = { book: book, list: r[state.strong] || [] }; });
-      },
-      render: function () {
-        var s = state.strong, e = s && WS.lex[s];
-        if (!e) { el.innerHTML = '<p>' + esc(t('pickWord')) + '</p>'; return; }
-        var list = bookRefs && bookRefs.book === occBook() ? bookRefs.list : [], seen = {}, order = [];
-        list.forEach(function (r) { if (!seen[r]) { seen[r] = 0; order.push(r); } seen[r]++; });
-        var cur = null;
-        if (state.word) {
-          var p = state.word.split(':'), gv = WS.verse('grc', +p[0]);
-          cur = gv && gv.w.filter(function (w) { return w.i === +p[1]; })[0];
-        }
-        var html = '<h2 lang="grc">' + esc(e.l) + '</h2><div class="meta">' + esc(s) + ' · ' + esc(e.g) + ' · ' + e.n + ' ' + esc(t('inNT')) +
-          (e.na !== e.n ? ' (' + esc(t('naCount')) + ': ' + e.na + ')' : '') + '</div>';
-        if (cur) {
-          var l = state.align && !cur.x ? WS.linkFor(+state.word.split(':')[0], cur.i) : null;
-          html += '<section><h3>' + esc(t('thisForm')) + '</h3><span class="t-gr" lang="grc">' + esc(cur.t) + '</span> · ' + esc(cur.g) + ' · <code>' + esc(cur.m) + '</code> ' + esc(formText(cur.m)) +
-            (l ? '<div class="here">' + (l.u ? '' : '<span class="t-ja jl st-' + l.st + '" lang="ja">' + esc(l.ja) + '</span> ') + '<span class="state">' + esc(WS.stateText(l)) + '</span></div>' : '') + '</section>';
-        }
-        html += '<section><h3>' + esc(t('rend')) + '</h3>';
-        var all = WS.lexAlign(), la = state.align && all && all[s];
-        if (!state.align) html += '<p>' + esc(t('rendOff')) + '</p><button class="btn" data-flag-on="1">' + esc(t('flag')) + '</button>';
-        else if (!la || !la.r.length) html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> · ' + esc(t('noRend')) + (la && la.held ? ' ' + esc(t('heldN')) + ' ' + la.held : '') + '</div>';
-        else {
-          var max = la.r.length ? la.r[0].n : 1;
-          html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> · ' + esc(t('linkedN')) + ' ' + la.linked + (la.held ? ' · ' + esc(t('heldN')) + ' ' + la.held : '') +
-            '<div class="rend">' + la.r.map(function (r) {
-              return '<span class="ja" lang="ja">' + esc(r.ja) + '</span><span class="n">' + r.n + '</span><span class="bar" style="width:' + Math.max(2, Math.round(100 * r.n / max)) + '%" title="' + esc(r.refs.join(', ')) + '"></span>';
-            }).join('') + '</div></div>';
-        }
-        html += '</section><section><h3>' + esc(t('byBook')) + '</h3><div class="chips books">' + WS.manifest.order.filter(function (b) { return e.bk[b]; }).map(function (b) {
-          return '<button data-book="' + b + '"' + (b === occBook() ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(WS.bookName(b, true)) + ' <b>' + e.bk[b] + '</b></button>';
-        }).join('') + '</div></section>';
-        html += '<section><h3>' + esc(t('occ') + ' ' + WS.bookName(occBook(), true)) + ' (' + list.length + ')</h3><div class="chips">' + order.map(function (r) {
-          return '<button data-go="' + r + '">' + r + (seen[r] > 1 ? ' ×' + seen[r] : '') + '</button>';
-        }).join('') + '</div></section>';
-        html += '<section><h3>' + esc(t('forms')) + ' (' + e.f.length + ')</h3><div class="chips">' + e.f.map(function (code) { return '<span class="chip" title="' + esc(formText(code)) + '">' + esc(code) + '</span>'; }).join('') + '</div></section>';
-        el.innerHTML = html;
-      }
-    };
-  }
-
   /* ---------- Notes: plain text in this browser, one note a chapter, exportable ---------- */
   function notes(el) {
     el.classList.add('notes');
@@ -207,7 +140,6 @@
   WS.panel({ id: 'sblgnt', component: 'bible', params: { text: 'grc' }, text: 'grc', group: 'original' });
   WS.panel({ id: 'greek', component: 'greek', title: 'greek', group: 'original', build: greek });
   WS.panel({ id: 'parallel', component: 'parallel', title: 'parallel', group: 'study', build: parallel });
-  WS.panel({ id: 'word', component: 'word', title: 'word', group: 'study', build: word });
   WS.panel({ id: 'notes', component: 'notes', title: 'notes', build: notes });
   WS.panel({ id: 'sources', component: 'sources', title: 'sources', group: 'about', build: sources });
 })();

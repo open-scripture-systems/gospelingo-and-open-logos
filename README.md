@@ -31,6 +31,8 @@ A Logos-style workspace over one shared data layer: tiles of tabs, a left rail, 
 English side by side. It covers all 27 New Testament books: the SBLGNT with STEPBible lemma, Strong's number and
 morphology under each word, the 1954 Kougo-yaku with furigana, and the BSB. Click a Greek word to open Word Study.
 The command box takes "John 3:16", "ヨハネ 3:16", "第一コリント 13:4", a Strong's number or a word.
+Word Study docks the rings (one ring a translation: TAGNT gloss, UST, ULT, BSB) and the Word Wheel's ledger of every
+occurrence, for the whole New Testament or one book; it needs data/ows.sqlite (scripts/fetch_data.sh) for the rings.
 
     scripts/workspace.sh        # builds frontends/workspace/data, serves http://127.0.0.1:8777/
     python3 -m unittest tests.test_workspace

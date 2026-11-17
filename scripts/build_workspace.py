@@ -16,6 +16,9 @@ Writes, under frontends/workspace/data/:
         refs/<Book>.json             where each Strong's number occurs in that book
         align/<Book>/<n>.json        UNVERIFIED alignment links for that chapter
         lex.align.json               UNVERIFIED Kougo-yaku renderings per Strong's number
+        ws/<shard>.json              Word Study: every occurrence of a word with its BSB and TAGNT rendering
+        ws-sa/<shard>.json           the same occurrences in the ULT and UST (CC BY-SA 4.0, kept apart)
+        ws-align/<shard>.json        UNVERIFIED: the Kougo-yaku rendering of each occurrence
 The alignment files carry a review state per link, and the articles and particles the page shows as unlinked.
 and     data/kougo-align/review/alignment-review-sample-50.csv   review sheet for a person (--review-sheet)
 
@@ -162,6 +165,18 @@ SOURCES = [
      "url": "https://github.com/scrollmapper/bible_databases",
      "credit": "The Holy Bible, Berean Standard Bible, BSB. Dedicated to the public domain.",
      "changes": "None."},
+    {"id": "bsb-tables", "name": "Berean translation tables (bsb_tables.xlsx)",
+     "used": "Word Study rings and ledger: the BSB words that render each Greek word",
+     "license": "Public domain since 2023-04-30", "license_url": "https://berean.bible/terms.htm",
+     "url": "https://bereanbible.com/bsb_tables.xlsx",
+     "credit": "Berean Bible, dedicated to the public domain. Read through data/ows.sqlite (scripts/fetch_data.sh).",
+     "changes": "Reduced to the English words aligned to each Greek word; renderings grouped by their main word."},
+    {"id": "ult-ust", "name": "unfoldingWord Literal Text and Simplified Text (ULT, UST)",
+     "used": "Word Study rings and ledger only. Kept in their own files (data/ws-sa), apart from everything else",
+     "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "url": "https://git.door43.org/unfoldingWord",
+     "credit": "unfoldingWord. Anything derived from the ULT or UST here is shared under CC BY-SA 4.0. Not an unfoldingWord product.",
+     "changes": "Reduced to the English words aligned to each Greek word; renderings grouped by their main word."},
     {"id": "kougo-align", "name": "Kougo-yaku to Greek word alignment and Strong's concordance (DRAFT)",
      "used": "Off by default. Japanese rendering of each Greek word, shown only behind the unverified flag",
      "license": "Not released. Machine draft that no person has checked. Do not publish.", "license_url": "",
@@ -196,13 +211,13 @@ def read_tagnt_full(data):
             m = prep.LINE.match(cols[0]) if cols else None
             if not m or len(cols) < 6:
                 continue
-            book, ch, vs, _num, typ = m.groups()
+            book, ch, vs, num, typ = m.groups()
             ref = f"{book}.{int(ch)}.{int(vs)}"
             word = re.sub(r"\s*\(.*$", "", cols[1]).strip().strip("[]")
             strong, _, morph = cols[3].partition("=")
             lemma, _, lgloss = cols[4].partition("=")
             rows = verses.setdefault(ref, [])
-            rows.append({"i": len(rows) + 1, "w": word, "s": strong.strip(), "m": morph.strip(),
+            rows.append({"i": len(rows) + 1, "n": int(num), "w": word, "s": strong.strip(), "m": morph.strip(),
                          "l": lemma.strip(), "lg": lgloss.strip(), "g": cols[2].strip(),
                          "sbl": "SBL" in cols[5].split("+"), "t": typ, "ed": cols[5].strip()})
     return verses
@@ -355,6 +370,91 @@ def review_sheet(align_dir, tagnt, align, bsb_text):
     return path
 
 
+RING_FREE = ("BSB", "TAGNT")   # public domain and CC BY 4.0
+RING_SA = ("ULT", "UST")       # CC BY-SA 4.0: their own files, their own notice
+BIG = 400                      # a word with more occurrences than this gets a file to itself
+
+
+def shard(strong, n):
+    return strong if n > BIG else strong[:3]
+
+
+def read_renderings(db):
+    """(book, ch, vs, TAGNT word number) -> {version: (english, sense label)} from data/ows.sqlite, or {}."""
+    if not db.exists():
+        return {}
+    import sqlite3
+    from ows.api import sense_key
+    con = sqlite3.connect(str(db))
+    out = {}
+    for book, ch, vs, wn, version, english, norm in con.execute(
+            "SELECT w.book, w.ch, w.vs, w.wn, r.version, r.english, r.norm FROM rendering r JOIN word w ON w.id = r.word_id"):
+        out.setdefault((book, ch, vs, wn), {})[version] = (english.strip(), sense_key(norm))
+    return out
+
+
+def ring(values):
+    """One translation over a word's occurrences: distinct renderings, their sense labels, an index per occurrence."""
+    texts, at, x = [], {}, []
+    for v in values:
+        if v is None:
+            x.append(-1)
+            continue
+        if v not in at:
+            at[v] = len(texts)
+            texts.append(v)
+        x.append(at[v])
+    labels = sorted({k for _, k in texts})
+    return {"t": [t for t, _ in texts], "k": [labels.index(k) for _, k in texts], "l": labels, "x": x}
+
+
+def write_word_study(occ, rend, ja_of, lex):
+    """occ: Strong's -> [(book index, ch, verse, word id on the page, form, morph, TAGNT key)] in canon order."""
+    free, sa, drafts = defaultdict(dict), defaultdict(dict), defaultdict(dict)
+    by_label = defaultdict(Counter)
+    for s, rows in occ.items():
+        for row in rows:
+            got = rend.get(row[6], {}).get("BSB")
+            if got:
+                by_label[got[1]][s] += 1
+    for s, rows in occ.items():
+        name = shard(s, len(rows))
+        forms, fat, fx = [], {}, []
+        for row in rows:
+            f = (row[4], row[5])
+            if f not in fat:
+                fat[f] = len(forms)
+                forms.append(list(f))
+            fx.append(fat[f])
+        entry = {"o": [[r[0], r[1], r[2], r[3]] for r in rows], "f": forms, "fx": fx,
+                 "r": {v: ring([rend.get(r[6], {}).get(v) for r in rows]) for v in RING_FREE}}
+        main = Counter(rend.get(r[6], {}).get("BSB", (None, None))[1] for r in rows)
+        main.pop(None, None)
+        if main:
+            top = main.most_common(1)[0][0]
+            entry["same"] = [top, [[o, n] for o, n in by_label[top].most_common(12) if o != s and n >= 2][:6]]
+        free[name][s] = entry
+        sa[name][s] = {v: ring([rend.get(r[6], {}).get(v) for r in rows]) for v in RING_SA}
+        ja = [ja_of.get((r[6][0], r[6][1], r[6][2], r[7])) for r in rows]
+        if any(ja):
+            texts = sorted({j for j in ja if j and not j.startswith("\0")})
+            drafts[name][s] = {"t": texts, "x": [texts.index(j) if j in texts else (-2 if j else -1) for j in ja]}
+        lex[s]["w"] = name
+    for name, entries in free.items():
+        write(OUT / "ws" / f"{name}.json", entries)
+    if rend:
+        for name, entries in sa.items():
+            write(OUT / "ws-sa" / f"{name}.json", {
+                "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "credit": "Derived from the unfoldingWord Literal Text and Simplified Text, https://git.door43.org/unfoldingWord. "
+                          "Changes: reduced to the English words aligned to each Greek word. Not an unfoldingWord product.",
+                "words": entries})
+    for name, entries in drafts.items():
+        write(OUT / "ws-align" / f"{name}.json", {
+            "status": "unverified", "note": "Machine draft. -2 marks a word shown as unlinked (article, particle, marked wrong).",
+            "words": entries})
+
+
 def write(path, obj, indent=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")),
@@ -401,6 +501,8 @@ def main():
         import shutil
         shutil.rmtree(OUT)
     lex, lex_align, morph, notes = {}, {}, {}, {}
+    occ = defaultdict(list)
+    ja_of = {}                        # (book, ch, verse, word number) -> Japanese of the link shown, or "\0" + why unlinked
     stats = {"sblgnt_tokens": 0, "sblgnt_matched": 0, "from_next_verse": 0, "tagnt_only_verses": 0,
              "ja_mismatch": 0, "links": 0, "verses": 0, "books": {},
              "review": {"m": 0, "q": 0, "ok": 0, "un": 0, "a": 0, "p": 0, "w": 0}}
@@ -417,9 +519,12 @@ def main():
         morph.setdefault(r["m"], {k: x for k, x in parse_morph(r["m"]).items() if k != "code"})
         refs[s].append(f"{c}:{v}")
         w = {"t": tok, "i": r["i"], "s": s, "m": r["m"], "g": r["g"]}
+        tc, tv = (int(x) for x in other.split(":")) if other else (c, v)
         if other:  # a word TAGNT numbers in the next or the last verse: no alignment link can point at it
             w["i"] = 1000 + r["i"]
             w["x"] = other
+        occ[s].append((books[code]["order"], c, v, w["i"], tok.strip(".,;·:()⟦⟧¶\u2014").strip(), r["m"],
+                       (code, tc, tv, r["n"]), None if other else r["i"]))
         return w
 
     for code, b in books.items():
@@ -513,11 +618,14 @@ def main():
                 for l in shown:
                     count[l.get("st", "m")] += 1
                     text = "…".join(l.pop("ja"))
+                    for i in l["g"]:
+                        ja_of[(code, ch, v, i)] = text
                     for strong in l["s"]:
                         rend[strong][text] += 1
                         if len(rend_refs[strong][text]) < 8:
                             rend_refs[strong][text].append(f"{b['en']} {ch}:{v}")
                 for i, why in un.items():
+                    ja_of[(code, ch, v, i)] = "\0" + why
                     count[why] += 1
                     held[by_i.get(i, "")] += 1
                 if shown:
@@ -545,6 +653,8 @@ def main():
         top = rend[s].most_common(25)
         lex_align[s] = {"linked": sum(rend[s].values()), "held": held[s],
                         "r": [{"ja": ja, "n": n, "refs": rend_refs[s][ja]} for ja, n in top]}
+    rend = read_renderings(data / "ows.sqlite")
+    write_word_study(occ, rend, ja_of, lex)
     write(OUT / "lex.json", lex)
     write(OUT / "morph.json", morph)
     write(OUT / "lex.align.json", {"status": "unverified", "note": "Machine draft. No person has checked these renderings.",
@@ -552,7 +662,8 @@ def main():
     for src in SOURCES:
         blob = json.dumps(src, ensure_ascii=False)
         assert not any(bad in blob for bad in NOT_FREE), f"not-free text named in sources: {src['id']}"
-    manifest = {"order": list(books), "books": books, "texts": TEXTS, "alias": alias, "notes": notes, "sources": SOURCES, "stats": stats,
+    manifest = {"order": list(books), "books": books, "texts": TEXTS,
+                "rings": {"free": list(RING_FREE), "sa": list(RING_SA) if rend else [], "draft": "口語訳" if ja_of else ""}, "alias": alias, "notes": notes, "sources": SOURCES, "stats": stats,
                 "alignment": {"status": "unverified", "present": bool(align), "default": "off"}}
     write(OUT / "manifest.json", manifest, indent=1)
     print(json.dumps({k: v for k, v in stats.items() if k != "books"}))

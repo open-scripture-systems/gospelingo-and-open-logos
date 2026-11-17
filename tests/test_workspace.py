@@ -170,6 +170,31 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(by_word[5]["g"], [5])
         self.assertNotIn("st", by_word[5])                       # a verdict with no name on it does not count
 
+    def test_word_study_rings_data(self):
+        e = self.lex["G4637"]                                    # σκηνόω, the README's demo word
+        w = load(f"ws/{e['w']}.json")["G4637"]
+        self.assertEqual(len(w["o"]), 5)
+        self.assertEqual(w["o"][0], [3, 1, 14, 7])               # John 1:14, word 7
+        bsb = w["r"]["BSB"]
+        labels = [bsb["l"][bsb["k"][x]] for x in bsb["x"]]
+        self.assertEqual(labels.count("dwell"), 3)               # "dwell" is how the BSB mostly says it
+        self.assertEqual(bsb["t"][bsb["x"][0]], "made His dwelling")
+        self.assertEqual(w["same"][0], "dwell")
+        self.assertNotIn("ULT", w["r"])                          # share-alike renderings stay in their own file
+        sa = load(f"ws-sa/{e['w']}.json")
+        self.assertEqual(sa["license"], "CC BY-SA 4.0")
+        self.assertEqual(sorted(sa["words"]["G4637"]), ["ULT", "UST"])
+        draft = load(f"ws-align/{e['w']}.json")
+        self.assertEqual(draft["status"], "unverified")
+        self.assertEqual(draft["words"]["G4637"]["t"][draft["words"]["G4637"]["x"][0]], "宿った")
+        big = self.lex["G3588"]                                  # the article: a file of its own, every word unlinked
+        self.assertEqual(big["w"], "G3588")
+        art = load("ws-align/G3588.json")["words"]["G3588"]
+        self.assertEqual(art["t"], [])
+        self.assertTrue(set(art["x"]) <= {-1, -2})
+        for path in (DATA / "ws").glob("*.json"):
+            self.assertNotIn("宿った", path.read_text(encoding="utf-8"))
+
     def test_no_restricted_text_is_listed(self):
         blob = json.dumps(self.manifest["sources"], ensure_ascii=False)
         for bad in ("NET", "新改訳", "Rahlfs", "ESV"):
@@ -220,6 +245,11 @@ class Page(unittest.TestCase):
         page.goto(self.url)
         page.wait_for_selector(wait, state="attached")
         return page
+
+    def lemma(self, page, want):
+        """Wait for Word Study to show this lemma (its data loads on demand)."""
+        page.wait_for_function("w => { const h = document.querySelector('.ws h2'); return h && h.textContent.normalize('NFC') === w; }",
+                               arg=nfc(want))
 
     def test_phone_width_is_tabs_in_two_tiles(self):
         for width in (320, 414):
@@ -301,6 +331,10 @@ class Page(unittest.TestCase):
         self.assertIn("G3056", page.inner_text(".ws .meta"))
         self.assertIn("329", page.inner_text(".ws .meta"))
         self.assertEqual(page.locator(".ws .rend").count(), 0)  # renderings hidden while the flag is off
+        page.wait_for_selector("svg.rings path.slice")
+        self.assertNotIn("口語訳", page.text_content("svg.rings"))  # and no Kougo-yaku ring or column
+        self.assertNotIn("口語訳", page.inner_text("table.occ thead"))
+        self.assertFalse(any("ws-align" in u for u in self.requests))
         self.assertGreaterEqual(page.locator('.iw.same[data-s="G3056"]').count(), 4)
         # flag on: draft banner, Japanese links, concordance renderings
         page.check("#alignFlag")
@@ -320,9 +354,30 @@ class Page(unittest.TestCase):
         self.assertIn("未確認", page.inner_text(".ws .here"))
         if os.environ.get("WORKSPACE_SHOT"):
             page.screenshot(path=os.environ["WORKSPACE_SHOT"])
+        # the rings: four translations, and the Kougo-yaku ring only while the flag is on
+        page.wait_for_selector("svg.rings path.slice")
+        self.assertEqual(page.eval_on_selector_all("svg.rings .ringname", "ns => ns.map(n => n.textContent)"),
+                         ["TAGNT", "UST", "ULT", "BSB", "口語訳"])
+        self.assertIn("329", page.text_content("svg.rings .center-n"))
+        page.click('.wlg button[data-label="message"]')         # pick a rendering: the ledger narrows to it
+        page.wait_for_selector("svg.rings.dim")
+        self.assertIn("message", page.inner_text("table.occ tbody tr >> nth=0"))
+        page.click('.ws [data-scope="Jhn"]')                     # the Word Wheel's scope: one book
+        self.assertIn("40", page.text_content("svg.rings .center-n"))
+        page.click("[data-clear]")
+        self.assertEqual(page.locator("table.occ tbody tr").count(), 40)
+        self.assertIn("言", page.inner_text("table.occ tbody tr >> nth=0"))   # the Kougo-yaku column
+        page.click('.ws [data-scope="Rev"]')
+        page.click("table.occ tbody tr >> nth=0 >> .reflink")    # jump to the occurrence, in another book
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('1:2')")
+        self.assertEqual(page.evaluate("WS.state.book"), "Rev")
+        page.wait_for_selector('.iw.hit[data-s="G3056"]')
+        page.fill("#cmdBox", "John 1:14")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.t-ja[data-verse="14"] .jl[data-s="G4637"]')
         # a Japanese word selects its Greek word
         page.click('.t-ja[data-verse="14"] .jl[data-s="G4637"]')
-        self.assertEqual(nfc(page.inner_text(".ws h2")), nfc("σκηνόω"))
+        self.lemma(page, "σκηνόω")
         # command box: Japanese reference, then a Strong's number
         page.fill("#cmdBox", "ヨハネ 3:16")
         page.press("#cmdBox", "Enter")
@@ -330,7 +385,7 @@ class Page(unittest.TestCase):
         self.assertIn("はそのひとり", page.inner_text('.t-ja[data-verse="16"]').replace("\n", ""))
         page.fill("#cmdBox", "G26")
         page.press("#cmdBox", "Enter")
-        self.assertEqual(nfc(page.inner_text(".ws h2")), nfc("ἀγάπη"))
+        self.lemma(page, "ἀγάπη")
         # another book: by its Japanese name, by an English abbreviation, and across a book boundary
         page.fill("#cmdBox", "第一コリント 13:4")
         page.press("#cmdBox", "Enter")
