@@ -25,6 +25,19 @@ Counts are NA28 words as tagged in STEPBible TAGNT. Some words are not aligned i
 (the ULT and UST follow the UGNT text, and Strong's numbering differs in places); the wheel reports
 those as "unaligned" instead of hiding them.
 
+## Study workspace (local draft, not published)
+
+A Logos-style workspace over one shared data layer: tiles of tabs, a left rail, a command box, and Japanese and
+English side by side. First increment: the Gospel of John (SBLGNT with STEPBible lemma, Strong's number and
+morphology under each word, the 1954 Kougo-yaku with furigana, the BSB). Click a Greek word to open Word Study.
+
+    scripts/workspace.sh        # builds frontends/workspace/data, serves http://127.0.0.1:8777/
+    python3 -m unittest tests.test_workspace
+
+The Kougo-yaku alignment and Japanese concordance are a machine draft that no person has checked. They load only
+behind the "Unverified alignment" switch, which is off on every page load. Do not publish or deploy this folder
+with frontends/workspace/data in it. Sources and licences: SOURCES.md.
+
 ## Data and licences
 
 See NOTICE.md. The downloaded data and the built database are not committed.

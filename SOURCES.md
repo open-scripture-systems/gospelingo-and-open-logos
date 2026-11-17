@@ -1,0 +1,37 @@
+# Study workspace: sources and licences
+
+This file covers the study workspace (frontends/workspace, built by scripts/build_workspace.py).
+The other tools in this repository are covered by NOTICE.md. Checked 2026-11-17. This is not legal advice.
+
+The same rows are written into frontends/workspace/data/manifest.json at build time and shown in the
+workspace under "Sources and licences", so the page and this file cannot drift far apart.
+
+## In the build
+
+| Source | Used for | Licence | Where it comes from | Credit and changes |
+|---|---|---|---|---|
+| SBL Greek New Testament (SBLGNT) v1.2, John | The Greek text as read | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ | https://github.com/Faithlife/SBLGNT (data/sblgnt/text/John.txt), kept in data/sources/sblgnt/ | Copyright 2010 by the Society of Biblical Literature and Logos Bible Software. Changes: split into words, each word matched to its TAGNT row. The file itself is unaltered. |
+| STEPBible TAGNT | Lemma, Strong's number, morphology and gloss per Greek word | CC BY 4.0 | https://github.com/STEPBible/STEPBible-Data (fetched by scripts/fetch_data.sh into data/raw, not committed) | STEP Bible, Tyndale House Cambridge, STEPBible.org. Changes: reduced to the fields shown; words counted per Strong's number. |
+| 口語訳聖書 (Kougo-yaku), New Testament 1954 | Japanese text with furigana | Public domain in Japan since 2006-01-01 (corporate work, 50 years). US status not checked. No statement from the Japan Bible Society found either way. | https://github.com/seven1m/open-bibles (jpn-kougo.osis.xml, fetched by scripts/fetch_data.sh, not committed) | 日本聖書協会 1954/1955 text. Changes: none to the wording; furigana kept as ruby. |
+| Berean Standard Bible (BSB) | English text | Public domain since 2023-04-30, https://berean.bible/terms.htm | BSB.json from https://github.com/scrollmapper/bible_databases, read from the chapter-and-verse project's sources folder (not committed here) | The Holy Bible, Berean Standard Bible, BSB. Changes: none. |
+| dockview-core 8.9.0 | Tiles, tabs, saved layouts (code) | MIT | https://github.com/mathuo/dockview, vendored in frontends/workspace/vendor/dockview with its licence file | Copyright (c) 2021 mathuo. Changes: none. |
+
+## In the build only behind the "unverified alignment" flag
+
+| Source | Status |
+|---|---|
+| Kougo-yaku to Greek word alignment and the Japanese Strong's concordance (data/kougo-align) | A machine draft: an AI first pass and a second AI read. No person has checked it. It is not released under any licence, is not committed, and must not be published, deployed or shared until a person has worked through the review sheet (data/kougo-align/review/alignment-review-sample-50.csv) and Kentaro says so. In the page it loads only after the reader ticks "Unverified alignment"; the flag is off on every page load and is never saved. |
+
+## Left out on purpose
+
+| Text | Why | Found in his projects? |
+|---|---|---|
+| NET Bible | Custom terms, not open | No copy found |
+| 新改訳 1965 | Public-domain claim rests on one site; the publisher may contest it | No copy found |
+| Rahlfs LXX, CATSS morphology | Copyrighted edition, non-commercial terms | No copy found |
+| ESV | Crossway API terms; in verse-memory (data/passages.js, data/translations.js) for one church's use | Yes, in verse-memory. Not read, not copied. |
+| scripture-mastery question bank | Upstream has no licence (all rights reserved) | Yes. Not read, not copied. |
+| unfoldingWord ULT, UST, Translation Notes | CC BY-SA 4.0, fine to ship with share-alike, but not needed for this slice and not on this Mac | Used by the older tools only (NOTICE.md) |
+
+Rule for adding a text: one row here and one row in SOURCES in scripts/build_workspace.py, with the
+licence read at its own source. The build stops if a source row names a text on the left-out list.

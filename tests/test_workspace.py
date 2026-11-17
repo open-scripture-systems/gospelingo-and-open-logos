@@ -1,0 +1,163 @@
+"""Study workspace: the shared data layer and the page itself.
+
+Needs the built data (python3 scripts/build_workspace.py). The browser test needs Python Playwright with
+Chromium; it is skipped when either is missing. Set WORKSPACE_SHOT to a path to save a screenshot.
+"""
+import functools
+import http.server
+import json
+import os
+import threading
+import unicodedata
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "frontends" / "workspace"
+DATA = SITE / "data"
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # pragma: no cover
+    sync_playwright = None
+
+
+def nfc(s):
+    return unicodedata.normalize("NFC", s)
+
+
+@unittest.skipUnless((DATA / "manifest.json").exists(), "run scripts/build_workspace.py first")
+class DataLayer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
+        cls.ch1 = json.loads((DATA / "Jhn" / "1.json").read_text(encoding="utf-8"))
+
+    def test_john_1_has_every_text(self):
+        verses = self.ch1["verses"]
+        self.assertEqual(len(verses), 51)
+        v1 = verses[0]
+        self.assertEqual(" ".join(w["t"] for w in v1["gr"]),
+                         "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.")
+        self.assertEqual("".join(s[0] for s in v1["ja"]), "初めに言があった。言は神と共にあった。言は神であった。")
+        self.assertIn(["言", "ことば"], v1["ja"])  # furigana kept
+        self.assertTrue(v1["en"].startswith("In the beginning was the Word"))
+        self.assertEqual((v1["gr"][4]["s"], v1["gr"][4]["m"]), ("G3056", "N-NSM"))
+
+    def test_sblgnt_words_carry_tagnt_data(self):
+        s = self.manifest["stats"]
+        self.assertGreater(s["sblgnt_matched"] / s["sblgnt_tokens"], 0.99)
+        self.assertEqual(s["ja_mismatch"], 0)
+
+    def test_chapter_files_hold_no_alignment(self):
+        for path in (DATA / "Jhn").glob("*.json"):
+            if path.name.endswith(".align.json"):
+                self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["status"], "unverified")
+            else:
+                self.assertNotIn('"sp"', path.read_text(encoding="utf-8"))
+        lex = json.loads((DATA / "lex.json").read_text(encoding="utf-8"))
+        self.assertEqual(nfc(lex["G3056"]["l"]), nfc("λόγος"))
+        self.assertEqual(lex["G3056"]["nt"], 329)  # NA words in TAGNT; 330 with Byz-only words
+        self.assertNotIn("r", lex["G3056"])
+        self.assertEqual(self.manifest["alignment"], {"status": "unverified", "present": True, "default": "off"})
+
+    def test_no_restricted_text_is_listed(self):
+        blob = json.dumps(self.manifest["sources"], ensure_ascii=False)
+        for bad in ("NET", "新改訳", "Rahlfs", "ESV"):
+            self.assertNotIn(bad, blob)
+        for src in self.manifest["sources"]:
+            self.assertTrue(src["license"], src["id"])
+
+
+@unittest.skipUnless(sync_playwright and (DATA / "manifest.json").exists(), "needs Playwright and built data")
+class Page(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+        handler = functools.partial(Quiet, directory=str(SITE))
+        cls.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
+        cls.url = f"http://127.0.0.1:{cls.httpd.server_address[1]}/index.html"
+        cls.pw = sync_playwright().start()
+        try:
+            cls.browser = cls.pw.chromium.launch()
+        except Exception:  # no Chromium for this Playwright version: use any cached headless shell
+            cache = Path.home() / "Library" / "Caches" / "ms-playwright"
+            shells = sorted(cache.glob("chromium_headless_shell-*/*/chrome-headless-shell"))
+            if not shells:
+                cls.pw.stop()
+                cls.httpd.shutdown()
+                raise unittest.SkipTest("no Chromium found; run: playwright install chromium")
+            cls.browser = cls.pw.chromium.launch(executable_path=str(shells[-1]))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+        cls.httpd.shutdown()
+
+    def open(self):
+        page = self.browser.new_page(viewport={"width": 1440, "height": 900})
+        self.errors = []
+        self.requests = []
+        page.on("pageerror", lambda e: self.errors.append(str(e)))
+        page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+        page.on("request", lambda r: self.requests.append(r.url))
+        page.goto(self.url)
+        page.wait_for_selector(".il .iw")
+        return page
+
+    def test_slice_end_to_end(self):
+        page = self.open()
+        # three texts side by side, alignment off and not even fetched
+        self.assertIn("初", page.inner_text('.t-ja[data-verse="1"]'))
+        self.assertIn("In the beginning was the Word", page.inner_text('.t-en[data-verse="1"]'))
+        self.assertEqual(page.locator(".jl").count(), 0)
+        self.assertFalse(page.is_checked("#alignFlag"))
+        self.assertFalse(any("align" in u for u in self.requests))
+        # click λόγος in John 1:1: the word study tile fills, same lemma is marked
+        page.click('.iw[data-g="1:5"]')
+        page.wait_for_selector(".ws h2")
+        self.assertEqual(nfc(page.inner_text(".ws h2")), nfc("λόγος"))
+        self.assertIn("G3056", page.inner_text(".ws .meta"))
+        self.assertIn("329", page.inner_text(".ws .meta"))
+        self.assertEqual(page.locator(".ws .rend").count(), 0)  # renderings hidden while the flag is off
+        self.assertGreaterEqual(page.locator('.iw.same[data-s="G3056"]').count(), 4)
+        # flag on: draft banner, Japanese links, concordance renderings
+        page.check("#alignFlag")
+        page.wait_for_selector(".ws .rend")
+        self.assertTrue(page.is_visible("#draftBanner"))
+        self.assertIn("言", page.inner_text(".ws .rend"))
+        self.assertEqual(page.inner_text('.jl.hit'), "言")
+        if os.environ.get("WORKSPACE_SHOT"):
+            page.screenshot(path=os.environ["WORKSPACE_SHOT"])
+        # a Japanese word selects its Greek word
+        page.click('.t-ja[data-verse="14"] .jl[data-s="G4637"]')
+        self.assertEqual(nfc(page.inner_text(".ws h2")), nfc("σκηνόω"))
+        # command box: Japanese reference, then a Strong's number
+        page.fill("#cmdBox", "ヨハネ 3:16")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('3:16')")
+        self.assertIn("はそのひとり", page.inner_text('.t-ja[data-verse="16"]').replace("\n", ""))
+        page.fill("#cmdBox", "G26")
+        page.press("#cmdBox", "Enter")
+        self.assertEqual(nfc(page.inner_text(".ws h2")), nfc("ἀγάπη"))
+        # layouts and language
+        page.select_option("#layoutPick", "word")
+        page.wait_for_selector(".notes textarea")
+        page.click('#langSeg [data-lang="en"]')
+        self.assertIn("Word Study", page.inner_text("#rail"))
+        # reload: flag is off again, layout is remembered
+        page.reload()
+        page.wait_for_selector(".il .iw")
+        self.assertFalse(page.is_checked("#alignFlag"))
+        self.assertEqual(page.locator(".jl").count(), 0)
+        self.assertEqual(page.input_value("#layoutPick"), "word")
+        self.assertEqual(self.errors, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

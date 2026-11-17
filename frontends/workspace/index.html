@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Workspace (local draft)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <button id="railToggle" class="icon" aria-label="Toggle left rail" aria-expanded="true">☰</button>
+  <strong class="brand">Open Word Study <span>workspace</span></strong>
+  <form id="cmd" role="search">
+    <input id="cmdBox" type="search" autocomplete="off" spellcheck="false" aria-label="Go to a reference, Strong's number or word">
+  </form>
+  <div class="chap">
+    <button id="prevCh" class="icon" aria-label="Previous chapter">‹</button>
+    <span id="chLabel" aria-live="polite"></span>
+    <button id="nextCh" class="icon" aria-label="Next chapter">›</button>
+  </div>
+  <div class="seg" role="group" aria-label="Language" id="langSeg">
+    <button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="both">both</button>
+  </div>
+  <label class="lay"><span id="layLabel"></span>
+    <select id="layoutPick" aria-label="Layout"></select>
+  </label>
+  <label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"> <span id="flagLabel"></span></label>
+</header>
+<div id="draftBanner" class="banner" hidden></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="body">
+  <nav id="rail" class="rail" aria-label="Library and layouts"></nav>
+  <main id="dock" class="dock"></main>
+</div>
+<script src="vendor/dockview/dockview-core.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
