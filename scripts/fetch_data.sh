@@ -35,3 +35,7 @@ curl -sSL -o data/raw/jpnm/jpnm_usfm.zip https://ebible.org/Scriptures/jpnm_usfm
 for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/csv-unicode/strongs/with-parsing/$b.csv; done
 curl -sSL -o data/raw/jpn-kougo/jpn-kougo.osis.xml https://raw.githubusercontent.com/seven1m/open-bibles/master/jpn-kougo.osis.xml
 mkdir -p data/raw/engwebp && curl -sSL -o data/raw/engwebp/engwebp_vpl.zip https://ebible.org/Scriptures/engwebp_vpl.zip && unzip -o -q data/raw/engwebp/engwebp_vpl.zip -d data/raw/engwebp/vpl
+
+# Study workspace (scripts/build_workspace.py): the Bungo-yaku and the KJV, both listed as public domain upstream.
+mkdir -p data/raw/open-bibles
+for f in jpn-bungo.osis.xml eng-kjv.osis.xml; do curl -sSL -o data/raw/open-bibles/$f https://raw.githubusercontent.com/seven1m/open-bibles/master/$f; done

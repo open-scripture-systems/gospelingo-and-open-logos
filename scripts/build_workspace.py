@@ -30,6 +30,7 @@ OWS_DATA (a data/ folder) and OWS_BSB (BSB.json). The output folder is not commi
 """
 import csv
 import difflib
+import html
 import json
 import os
 import random
@@ -56,12 +57,15 @@ SIGLA = dict.fromkeys(map(ord, "⸀⸁⸂⸃⸄⸅"))
 
 # Where a translation numbers verses differently from the Greek, its verses are filed under the Greek number
 # and keep their own number as a label. (text id, own ref) -> (Greek ref, label)
-RENUMBER = {
-    "kjv-family": {"2Co.13.13": ("2Co.13.12", "13:12-13"), "2Co.13.14": ("2Co.13.13", "13:14")},
-}
+KJV_NUMBERS = {"2Co.13.13": ("2Co.13.12", "13:12-13"), "2Co.13.14": ("2Co.13.13", "13:14")}
+RENUMBER = {"bsb": KJV_NUMBERS, "web": KJV_NUMBERS, "kjv": KJV_NUMBERS, "bungo": KJV_NUMBERS}
 # Where a text has no verse of its own for a number that other texts have: which verse holds the words.
+KJV_POINTERS = {"3Jn.1.15": "1:14", "Rev.12.18": "13:1"}
+DOXOLOGY = {"Rom.14.24": "16:25", "Rom.14.25": "16:26", "Rom.14.26": "16:27"}   # the WEB prints it after 14:23
 POINTERS = {
-    "kjv-family": {"3Jn.1.15": "1:14", "Rev.12.18": "13:1"},
+    "bsb": dict(KJV_POINTERS, **DOXOLOGY), "kjv": dict(KJV_POINTERS, **DOXOLOGY), "bungo": dict(KJV_POINTERS, **DOXOLOGY),
+    "web": dict(KJV_POINTERS, **{"Rom.16.25": "14:24", "Rom.16.26": "14:25", "Rom.16.27": "14:26"}),
+    "kougo": DOXOLOGY, "grc": DOXOLOGY,
 }
 
 # The draft alignment as the page shows it. Articles and particles are where a reader is most likely to read too
@@ -135,9 +139,12 @@ def shown_links(ref, a, queue, verdicts):
 
 # The texts a panel can show. kind: greek (words with data), ruby (segments with readings), plain (a string).
 TEXTS = {
-    "grc": {"en": "SBLGNT (Greek)", "ja": "SBLGNT（ギリシア語）", "lang": "grc", "kind": "greek", "source": "sblgnt"},
-    "kougo": {"en": "Kougo-yaku (1954)", "ja": "口語訳（1954）", "lang": "ja", "kind": "ruby", "source": "kougo"},
-    "bsb": {"en": "BSB (English)", "ja": "BSB（英語）", "lang": "en", "kind": "plain", "source": "bsb"},
+    "grc": {"short": "SBLGNT", "en": "SBLGNT (Greek)", "ja": "SBLGNT（ギリシア語）", "lang": "grc", "kind": "greek", "source": "sblgnt"},
+    "kougo": {"short": "口語訳", "en": "Kougo-yaku (1954)", "ja": "口語訳（1954）", "lang": "ja", "kind": "ruby", "source": "kougo"},
+    "bungo": {"short": "文語訳", "en": "Bungo-yaku (1917)", "ja": "文語訳（大正改訳 1917）", "lang": "ja", "kind": "ruby", "source": "bungo"},
+    "bsb": {"short": "BSB", "en": "BSB (English)", "ja": "BSB（英語）", "lang": "en", "kind": "plain", "source": "bsb"},
+    "web": {"short": "WEB", "en": "WEB (English)", "ja": "WEB（英語）", "lang": "en", "kind": "plain", "source": "web"},
+    "kjv": {"short": "KJV", "en": "KJV (English)", "ja": "KJV（英語）", "lang": "en", "kind": "plain", "source": "kjv"},
 }
 
 # Texts that must never enter this build. The check runs over every source row in the manifest.
@@ -165,6 +172,21 @@ SOURCES = [
      "url": "https://github.com/scrollmapper/bible_databases",
      "credit": "The Holy Bible, Berean Standard Bible, BSB. Dedicated to the public domain.",
      "changes": "None."},
+    {"id": "bungo", "name": "文語訳聖書 (Bungo-yaku), New Testament: 大正改訳 1917", "used": "Japanese text with furigana, in the parallel panel and on its own",
+     "license": "Public domain (published 1917; the term in Japan has run out)", "license_url": "",
+     "url": "https://github.com/seven1m/open-bibles",
+     "credit": "大正改訳 新約聖書 (1917), digitized in seven1m/open-bibles (jpn-bungo.osis.xml, listed there as public domain)",
+     "changes": "None to the wording. Furigana kept as ruby; old character forms kept."},
+    {"id": "web", "name": "World English Bible (WEB)", "used": "English text, in the parallel panel and on its own",
+     "license": "Public domain", "license_url": "https://ebible.org/find/details.php?id=engwebp",
+     "url": "https://ebible.org/Scriptures/engwebp_vpl.zip",
+     "credit": "World English Bible, eBible.org. 'World English Bible' is a trademark of eBible.org; the text here is unchanged.",
+     "changes": "None."},
+    {"id": "kjv", "name": "King James Version (KJV)", "used": "English text, in the parallel panel and on its own",
+     "license": "Public domain (outside the United Kingdom, where Crown letters patent cover printing)", "license_url": "",
+     "url": "https://github.com/seven1m/open-bibles",
+     "credit": "King James Version, digitized by eBible.org and seven1m/open-bibles (eng-kjv.osis.xml, listed there as public domain)",
+     "changes": "None to the wording. Notes and added-word markup are not shown."},
     {"id": "bsb-tables", "name": "Berean translation tables (bsb_tables.xlsx)",
      "used": "Word Study rings and ledger: the BSB words that render each Greek word",
      "license": "Public domain since 2023-04-30", "license_url": "https://berean.bible/terms.htm",
@@ -227,12 +249,18 @@ RUBY = re.compile(r'<w\b[^>]*\bgloss="([^"]*)"[^>]*>(.*?)</w>', re.S)
 
 
 def read_kougo_ruby(data):
-    """(OSIS id -> [[text, reading or ""], ...], OSIS id -> the id whose verse holds its words).
+    return read_osis(data / "raw" / "jpn-kougo" / "jpn-kougo.osis.xml")
 
-    Same verse walk as kougo_align_prep.read_kougo, ruby kept. The 1954 text prints a few verses together
-    (Rom 1:9-10); the words are filed under the first number and the second number points at it.
+
+def read_osis(path, ruby=True):
+    """(OSIS id -> content, OSIS id -> the id whose verse holds its words).
+
+    ruby=True (Japanese): content is [[text, reading or ""], ...], white space dropped, furigana kept.
+    ruby=False (English): content is the verse as one string. Notes and titles are left out either way.
+    Same verse walk as kougo_align_prep.read_kougo. A text may print a few verses together (Rom 1:9-10 in
+    the 1954 Kougo-yaku); the words are filed under the first number and the second number points at it.
     """
-    xml = (data / "raw" / "jpn-kougo" / "jpn-kougo.osis.xml").read_text(encoding="utf-8")
+    xml = path.read_text(encoding="utf-8")
     out, merged = {}, {}
     pos = 0
     while True:
@@ -255,6 +283,14 @@ def read_kougo_ruby(data):
         pos = end.end()
         body = re.sub(r"<title\b.*?</title>", "", body, flags=re.S)
         body = re.sub(r"<note\b.*?</note>", "", body, flags=re.S)
+        ids = vid.split()
+        if not ruby:
+            text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", body))).strip()
+            if text:
+                out[ids[0]] = (out[ids[0]] + " " + text) if ids[0] in out else text
+            for other in ids[1:]:
+                merged[other] = ids[0]
+            continue
         segs = []
         at = 0
         for r in RUBY.finditer(body):
@@ -267,11 +303,24 @@ def read_kougo_ruby(data):
             text = re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", text))
             if text:
                 clean.append([text, reading])
-        ids = vid.split()
         out[ids[0]] = out.get(ids[0], []) + clean
         for other in ids[1:]:
             merged[other] = ids[0]
     return out, merged
+
+
+def read_vpl(path):
+    """eBible 'verse per line' text: 'JOH 3:16 For God so loved ...' -> {(USFM book, ch, verse): text}."""
+    out = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        m = re.match(r"^([A-Z0-9]{3}) (\d+):(\d+) ?(.*)$", line)
+        if m and m.group(4).strip():
+            out[(m.group(1), int(m.group(2)), int(m.group(3)))] = m.group(4).strip()
+    return out
+
+
+# the book codes of the eBible VPL files, in canon order
+USFM = "MAT MAR LUK JOH ACT ROM 1CO 2CO GAL EPH PHI COL 1TH 2TH 1TI 2TI TIT PHM HEB JAM 1PE 2PE 1JO 2JO 3JO JUD REV".split()
 
 
 def read_sblgnt(stem):
@@ -473,6 +522,13 @@ def main():
     bsb_path = Path(os.environ.get("OWS_BSB", "")) if os.environ.get("OWS_BSB") else HOME_BSB
     tagnt = read_tagnt_full(data)
     kougo, kougo_merged = read_kougo_ruby(data)
+    extra = find("raw/open-bibles/jpn-bungo.osis.xml", "OWS_DATA", HOME_DATA)
+    web_path = find("raw/engwebp/vpl/engwebp_vpl.txt", "OWS_DATA", HOME_DATA)
+    if not extra or not web_path:
+        sys.exit("WEB, KJV or Bungo-yaku not found. Run scripts/fetch_data.sh (it fetches them into data/raw).")
+    bungo, bungo_merged = read_osis(extra)
+    kjv_osis, kjv_merged = read_osis(extra.parent / "eng-kjv.osis.xml", ruby=False)
+    web_vpl = read_vpl(web_path)
     # The draft alignment is looked for on its own: it lives only where the alignment lane left it.
     align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
     align_dir = align_path.parent if align_path else None
@@ -497,9 +553,6 @@ def main():
                 if v["text"].strip():
                     bsb_text[f"{code}.{ch['chapter']}.{v['verse']}"] = v["text"].strip()
 
-    if OUT.exists():  # a clean build: no file of an older layout is left behind
-        import shutil
-        shutil.rmtree(OUT)
     lex, lex_align, morph, notes = {}, {}, {}, {}
     occ = defaultdict(list)
     ja_of = {}                        # (book, ch, verse, word number) -> Japanese of the link shown, or "\0" + why unlinked
@@ -507,6 +560,22 @@ def main():
              "ja_mismatch": 0, "links": 0, "verses": 0, "books": {},
              "review": {"m": 0, "q": 0, "ok": 0, "un": 0, "a": 0, "p": 0, "w": 0}}
 
+    plain = {"bsb": bsb_text, "web": {}, "kjv": {}}     # text id -> {TAGNT-style ref: verse}
+    for n, code in enumerate(books):
+        osis = books[code]["osis"]
+        for (b, c, v), text in web_vpl.items():
+            if b == USFM[n]:
+                plain["web"][f"{code}.{c}.{v}"] = text
+        for vid, text in kjv_osis.items():
+            if vid.startswith(osis + "."):
+                plain["kjv"][code + "." + vid.split(".", 1)[1]] = text
+    rubied = {"kougo": (kougo, kougo_merged), "bungo": (bungo, bungo_merged)}
+    for tid in TEXTS:
+        stats.setdefault("texts", {})[tid] = 0
+
+    if OUT.exists():  # a clean build: no file of an older layout is left behind
+        import shutil
+        shutil.rmtree(OUT)
     def note(text, ref, where):
         notes.setdefault(ref, {})[text] = where
 
@@ -571,39 +640,54 @@ def main():
                            "src": "tagnt", "ed": eds}
             stats["tagnt_only_verses"] += 1
 
-        ja, en, lab_en = {}, {}, {}
-        for vid, segs in kougo.items():
-            if vid.startswith(osis + "."):
-                ja[vkey(vid)] = segs
-        for vid, first in kougo_merged.items():
-            if vid.startswith(osis + "."):
-                note("kougo", code + "." + vid.split(".", 1)[1], ":".join(first.split(".")[1:]))
-        for ref, text in bsb_text.items():
-            if not ref.startswith(code + "."):
-                continue
-            to, label = RENUMBER["kjv-family"].get(ref, (ref, None))
-            k = vkey(to)
-            en[k] = (en[k] + " " + text) if k in en else text
-            if label:
-                lab_en[k] = label
-        for ref, where in POINTERS["kjv-family"].items():
-            if ref.startswith(code + "."):
-                note("bsb", ref, where)
+        content, labels = {"grc": grc}, {}             # text id -> {(ch, verse): content}
+        for tid, (verses, merged) in rubied.items():
+            content[tid], labels[tid] = {}, {}
+            for vid, segs in verses.items():
+                if not vid.startswith(osis + "."):
+                    continue
+                ref = code + "." + vid.split(".", 1)[1]
+                to, label = RENUMBER.get(tid, {}).get(ref, (ref, None))
+                k = vkey(to)
+                content[tid][k] = content[tid].get(k, []) + segs
+                if label:
+                    labels[tid][k] = label
+            for vid, first in merged.items():
+                if vid.startswith(osis + "."):
+                    note(tid, code + "." + vid.split(".", 1)[1], ":".join(first.split(".")[1:]))
+        for tid, verses in plain.items():
+            content[tid], labels[tid] = {}, {}
+            for ref, text in verses.items():
+                if not ref.startswith(code + "."):
+                    continue
+                to, label = RENUMBER.get(tid, {}).get(ref, (ref, None))
+                k = vkey(to)
+                content[tid][k] = (content[tid][k] + " " + text) if k in content[tid] else text
+                if label:
+                    labels[tid][k] = label
+        for tid, where in POINTERS.items():
+            for ref, target in where.items():
+                if ref.startswith(code + ".") and vkey(ref) not in content[tid]:
+                    note(tid, ref, target)
+        ja = content["kougo"]
+        every = [k for verses in content.values() for k in verses]
 
-        chapters = sorted({c for c, _ in list(grc) + list(ja) + list(en)})
+        chapters = sorted({c for c, _ in every})
         meta = {"en": b["en"], "ja": b["ja"], "short": b["short"], "chapters": len(chapters), "verses": {}}
         assert chapters == list(range(1, len(chapters) + 1)), code
         for ch in chapters:
-            last = max(v for c, v in list(grc) + list(ja) + list(en) if c == ch)
+            last = max(v for c, v in every if c == ch)
             meta["verses"][str(ch)] = last
             write(OUT / "t" / "grc" / code / f"{ch}.json",
                   {"text": "grc", "book": code, "chapter": ch, "verses": [grc[k] for k in sorted(grc) if k[0] == ch]})
-            write(OUT / "t" / "kougo" / code / f"{ch}.json",
-                  {"text": "kougo", "book": code, "chapter": ch,
-                   "v": {str(v): ja[(c, v)] for c, v in sorted(ja) if c == ch}})
-            write(OUT / "t" / "bsb" / code / f"{ch}.json",
-                  {"text": "bsb", "book": code, "chapter": ch, "v": {str(v): en[(c, v)] for c, v in sorted(en) if c == ch},
-                   "lab": {str(v): lab_en[(c, v)] for c, v in sorted(lab_en) if c == ch}})
+            for tid in TEXTS:
+                if tid == "grc":
+                    continue
+                verses = {str(v): content[tid][(c, v)] for c, v in sorted(content[tid]) if c == ch}
+                stats["texts"][tid] += len(verses)
+                write(OUT / "t" / tid / code / f"{ch}.json",
+                      {"text": tid, "book": code, "chapter": ch, "v": verses,
+                       "lab": {str(v): labels[tid][(c, v)] for c, v in sorted(labels[tid]) if c == ch}})
             links_out, un_out, count = {}, {}, Counter()
             for v in range(1, last + 1):
                 ref = f"{code}.{ch}.{v}"

@@ -101,7 +101,28 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(co["lab"], {"12": "13:12-13", "13": "13:14"})
         self.assertTrue(co["v"]["13"].startswith("The grace of the Lord Jesus Christ"))
         self.assertEqual(self.manifest["books"]["2Co"]["verses"]["13"], 13)
-        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14"})
+        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14", "kjv": "1:14", "web": "1:14"})
+        # the WEB prints the doxology of Romans after 14:23; every text points at where the other has it
+        self.assertEqual(notes["Rom.16.25"], {"web": "14:24"})
+        self.assertEqual(notes["Rom.14.24"]["kjv"], "16:25")
+        self.assertTrue(load("t/web/Rom/14.json")["v"]["24"].startswith("Now to him who is able"))
+        self.assertEqual(self.manifest["books"]["Rom"]["verses"]["14"], 26)
+
+    def test_five_versions_for_the_parallel_panel(self):
+        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv"])
+        bungo = load("t/bungo/Jhn/3.json")["v"]["16"]
+        self.assertTrue("".join(s[0] for s in bungo).startswith("それ神はその獨子を賜ふほどに世を愛し給へり"))  # old forms kept
+        self.assertIn(["獨子", "ひとりご"], bungo)
+        self.assertEqual(load("t/kjv/Jhn/3.json")["v"]["16"],
+                         "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him "
+                         "should not perish, but have everlasting life.")
+        self.assertIn("only born Son", load("t/web/Jhn/3.json")["v"]["16"])
+        self.assertIn("prayer and fasting", load("t/kjv/Mat/17.json")["v"]["21"])
+        for tid, n in self.manifest["stats"]["texts"].items():
+            if tid != "grc":
+                self.assertGreater(n, 7900, tid)                 # a whole New Testament each
+        for tid in ("bungo", "web", "kjv"):                      # 2 Corinthians 13 lines up with the Greek numbers
+            self.assertEqual(load(f"t/{tid}/2Co/13.json")["lab"], {"12": "13:12-13", "13": "13:14"}, tid)
 
     def test_book_names_a_reader_types(self):
         alias = self.manifest["alias"]
@@ -298,10 +319,46 @@ class Page(unittest.TestCase):
             if width > 900:
                 page.click(".iw[data-i]")
                 page.wait_for_selector(".ws .rend, .ws .draft")
+                page.click('#rail [data-open="parallel"]')
+                page.wait_for_selector(".par mark.df")
             page.add_script_tag(path=str(axe))
             found = page.evaluate("axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']})")
             self.assertEqual([(v["id"], len(v["nodes"])) for v in found["violations"]], [], f"{scheme} {width}")
             page.close()
+
+    def test_parallel_marks_differences(self):
+        page = self.open()
+        page.evaluate("WS.go('Jhn', 3, 16)")
+        page.click('#rail [data-open="parallel"]')
+        page.wait_for_selector('.par .t-en[data-verse="16"] mark.df')
+        heads = page.eval_on_selector_all(".par .hd", "ns => ns.map(n => n.textContent)")
+        self.assertEqual(len(heads), 5)                          # 口語訳, 文語訳, BSB, WEB, KJV
+        cell = lambda n: page.locator('.par [data-verse="16"]').nth(n)
+        self.assertEqual(cell(0).locator("mark.df").count(), 0)  # the base of each language is left clean
+        self.assertEqual(cell(2).locator("mark.df").count(), 0)
+        kjv = cell(4).locator("mark.df").all_inner_texts()
+        self.assertIn("begotten", kjv)
+        self.assertIn("whosoever believeth", kjv)
+        self.assertNotIn("For", " ".join(kjv).split())           # words the BSB also has are not marked
+        self.assertIn("獨子", "".join(cell(1).locator("mark.df").all_inner_texts()).replace("ひとりご", ""))
+        # switch the marks off, then drop a version and add the Greek
+        page.uncheck('input[name="pardiff"]')
+        page.wait_for_function("document.querySelectorAll('.par mark.df').length === 0")
+        page.click('.parbar [data-col="web"]')
+        page.click('.parbar [data-col="grc"]')
+        page.wait_for_selector('.par .gw[data-s="G0025"]')       # ἠγάπησεν
+        self.assertEqual(page.locator(".par .hd").count(), 5)
+        self.assertEqual(self.errors, [])
+        page.close()
+        # a narrow tile stacks the versions under each verse
+        page = self.open(420, wait=".vs")
+        page.click("#railToggle")
+        page.click('#rail [data-open="parallel"]')
+        page.wait_for_selector('.par [data-verse="1"] .tl')
+        self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.par')).display"), "block")
+        self.assertTrue(page.is_visible('.par [data-verse="1"] .tl'))
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 420)
+        self.assertEqual(self.errors, [])
 
     def test_notes_export(self):
         page = self.open()
@@ -382,7 +439,7 @@ class Page(unittest.TestCase):
         page.fill("#cmdBox", "ヨハネ 3:16")
         page.press("#cmdBox", "Enter")
         page.wait_for_function("document.querySelector('#chLabel').textContent.includes('3:16')")
-        self.assertIn("はそのひとり", page.inner_text('.t-ja[data-verse="16"]').replace("\n", ""))
+        page.wait_for_selector('.t-ja[data-verse="16"]:has-text("ひとり")')
         page.fill("#cmdBox", "G26")
         page.press("#cmdBox", "Enter")
         self.lemma(page, "ἀγάπη")
