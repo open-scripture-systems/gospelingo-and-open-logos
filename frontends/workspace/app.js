@@ -26,6 +26,7 @@ window.WS = (function () {
     cmd: { en: 'John 3:16, ローマ 8:28, G3056, or a word', ja: 'ヨハネ 3:16、Rom 8:28、G3056、または語' },
     layout: { en: 'Layout', ja: 'レイアウト' },
     flag: { en: 'Unverified alignment', ja: '未検証アラインメント' },
+    big: { en: 'Larger text', ja: '文字を大きく' }, bigOff: { en: 'Normal text', ja: '標準の文字' },
     banner: {
       en: 'Draft: an unverified machine alignment of the Kougo-yaku to the Greek is showing. No person has checked it. Do not quote or share it.',
       ja: '下書き：口語訳とギリシア語の機械アラインメント（未検証）を表示中です。人による確認はまだです。引用や共有はしないでください。'
@@ -463,6 +464,9 @@ window.WS = (function () {
     $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v;
     $('layLabel').textContent = t('layout');
     $('flagLabel').textContent = t('flag');
+    var big = document.documentElement.classList.contains('owsbig');
+    $('bigText').querySelector('.lbl').textContent = t(big ? 'bigOff' : 'big');
+    $('bigText').setAttribute('aria-label', t(big ? 'bigOff' : 'big')); $('bigText').setAttribute('aria-pressed', String(big));
     $('draftBanner').hidden = !state.align; $('draftBanner').textContent = t('banner');
     document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
     var pick = $('layoutPick');
@@ -582,6 +586,12 @@ window.WS = (function () {
     });
     $('layoutPick').addEventListener('change', function (ev) { applyLayout(ev.target.value); });
     $('alignFlag').addEventListener('change', function (ev) { setAlign(ev.target.checked); });
+    // the same key and class as the Larger text button on the other Open Word Study pages, so the choice carries over
+    $('bigText').addEventListener('click', function () {
+      var on = document.documentElement.classList.toggle('owsbig');
+      try { localStorage.setItem('ows-text', on ? 'large' : 'normal'); } catch (e) { /* private window */ }
+      syncChrome(); if (dock) dock.layout(dock.width, dock.height);
+    });
     $('railToggle').addEventListener('click', function () {
       var r = $('rail'); r.hidden = !r.hidden; $('railToggle').setAttribute('aria-expanded', String(!r.hidden));
     });

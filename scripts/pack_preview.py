@@ -82,6 +82,7 @@ def main():
     body = body.replace("Open Word Study <span>workspace</span>", "聖書スタディ <span>試作</span>")
     head = ('<meta charset="utf-8">\n<title>聖書スタディ（試作）</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             '<link rel="stylesheet" href="app.css">\n'
+            "<script>try{if(localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>\n"
             "<style>html, body { height: 100%; } body { padding-left: max(16px, env(safe-area-inset-left, 0px)); "
             "padding-right: max(16px, env(safe-area-inset-right, 0px)); }</style>\n")
     (OUT / "index.html").write_text(head + body.strip() + "\n", encoding="utf-8")

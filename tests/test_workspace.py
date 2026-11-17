@@ -383,6 +383,34 @@ class Page(unittest.TestCase):
             self.assertEqual(self.errors, [])
             page.close()
 
+    def test_larger_text_grows_the_reading_text_and_is_remembered(self):
+        """The same switch as the other pages (class owsbig, key ows-text): text in the panes grows by a quarter,
+        nothing scrolls sideways at desktop or phone width, and the choice is there after a reload."""
+        for width in (1440, 375):
+            page = self.open(width, wait=".vs")
+            line = ("() => { const w = document.createTreeWalker(document.querySelector('.pane .vs'), NodeFilter.SHOW_TEXT); let n;"
+                    " while ((n = w.nextNode())) if (n.textContent.trim().length > 3) break;"
+                    " const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1); return r.getBoundingClientRect().height; }")
+            before = page.evaluate(line)
+            self.assertEqual(page.get_attribute("#bigText", "aria-pressed"), "false")
+            if width < 900:
+                self.assertTrue(page.is_visible("#bigText"))
+            page.click("#bigText")
+            self.assertEqual(page.get_attribute("#bigText", "aria-pressed"), "true")
+            after = page.evaluate(line)
+            self.assertAlmostEqual(after / before, 1.25, delta=0.08)
+            self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+            self.assertEqual(page.evaluate("localStorage.getItem('ows-text')"), "large")
+            page.reload()
+            page.wait_for_selector(".vs")
+            self.assertEqual(page.get_attribute("#bigText", "aria-pressed"), "true")
+            self.assertAlmostEqual(page.evaluate(line) / before, 1.25, delta=0.08)
+            page.click("#bigText")
+            self.assertEqual(page.evaluate("localStorage.getItem('ows-text')"), "normal")
+            self.assertAlmostEqual(page.evaluate(line), before, delta=0.5)
+            self.assertEqual(self.errors, [])
+            page.close()
+
     def test_dark_mode_and_keyboard(self):
         page = self.open(color_scheme="dark")
         dark = page.evaluate("getComputedStyle(document.querySelector('.pane')).backgroundColor")

@@ -138,11 +138,12 @@ a { color: var(--accent); }
   .top { gap: 6px; padding: 6px 8px; }
   #layLabel { display: none; }
   .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #cmd { order: 1; flex: 1 1 calc(100% - 50px); min-width: 0; }
+  #cmd { order: 1; flex: 1 1 calc(100% - 100px); min-width: 0; }
   #railToggle { order: 0; }
   .chap { order: 2; flex: 1 1 auto; }
   .chap #chLabel { overflow: hidden; text-overflow: ellipsis; max-width: 46vw; font-size: 13px; }
   .seg { order: 3; } .lay { order: 4; } .flag { order: 5; font-size: 12px; }
+  .top .bigbtn { order: 1; min-width: 40px; padding: 0 6px; } .top .bigbtn .lbl { display: none; } .top .bigbtn .glyph { display: inline; }
   .seg button { padding: 5px 7px; }
   .lay select { max-width: 34vw; margin-left: 0; }
   .body { position: relative; }
@@ -196,3 +197,16 @@ table.occ tr.here td { background: var(--verse); }
 .cm p, .cintro p { font: 15px/1.6 Georgia, serif; margin: 0 0 8px; }
 .cintro { margin: 4px 0 8px; } .cintro summary { font-size: 12px; color: var(--mute); cursor: pointer; }
 mark.enhit { background: var(--hit); color: inherit; border-radius: 3px; }
+
+/* Larger text: the same switch as the other Open Word Study pages (class owsbig, key ows-text). The dock keeps its
+   own geometry, so what grows is what is inside each pane, the top bar and the rail, not the page as a whole. */
+.bigbtn .glyph { display: none; font-weight: 600; }
+.bigbtn { border: 1px solid var(--line); background: transparent; border-radius: 6px; min-height: 32px; padding: 0 10px; white-space: nowrap; }
+.bigbtn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+html.owsbig { --mute: var(--ink); }
+html.owsbig .pane > *, html.owsbig .rail > *, html.owsbig .banner, html.owsbig .legend, html.owsbig .status { zoom: 1.25; }
+html.owsbig .pane :is(p, li, dd) { line-height: 1.8; }
+html.owsbig :is(.top, .rail, .pane) :is(button, select, input[type="search"]) { min-height: 36px; }
+html.owsbig .rail { width: 250px; }
+html.owsbig .dv-tab .tab { font-size: 15px; }
+@media (min-width: 901px) { html.owsbig .top > * { zoom: 1.25; } }

@@ -6,6 +6,7 @@
 <title>Study Workspace (local draft)</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="app.css">
+<script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
 </head>
 <body>
 <header class="top">
@@ -25,6 +26,7 @@
   <label class="lay"><span id="layLabel"></span>
     <select id="layoutPick" aria-label="Layout"></select>
   </label>
+  <button id="bigText" class="bigbtn" type="button" aria-pressed="false"><span class="glyph" aria-hidden="true">Aa</span><span class="lbl"></span></button>
   <label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"> <span id="flagLabel"></span></label>
 </header>
 <div role="region" aria-label="Notices">
