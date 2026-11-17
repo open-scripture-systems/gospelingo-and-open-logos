@@ -279,6 +279,33 @@ class DataLayer(unittest.TestCase):
         self.assertFalse(bw.close(bw.norm("εἶπον"), bw.norm("εἶπε")))     # another form: left unmatched
         self.assertFalse(bw.close(bw.norm("ἑαυτῶν"), bw.norm("αὐτῶν")))
 
+    def test_review_page_results_come_back_as_sheet_rows(self):
+        import subprocess
+        import sys
+        import tempfile
+        sheet = ROOT / "data" / "kougo-align" / "review" / "alignment-review-sample-50.csv"
+        if not sheet.exists():
+            self.skipTest("no review sheet on this checkout")
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_workspace as bw
+        import import_review_results as imp
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.txt").write_text("hello\nOWS-REVIEW|1|Test Reader|greek|2026-11-20\n1|ok||\n2|wrong|兄弟|a note\n", encoding="utf-8")
+            (Path(d) / "b.txt").write_text("OWS-REVIEW|1|Lay Reader|gloss|2026-11-21\n1|wrong||\n", encoding="utf-8")
+            old = imp.REVIEW
+            imp.REVIEW = Path(d)
+            try:
+                sys.argv = ["x", str(Path(d) / "a.txt"), str(Path(d) / "b.txt")]
+                imp.main()
+            finally:
+                imp.REVIEW = old
+            verdicts = bw.read_verdicts(Path(d))
+        self.assertEqual(sorted(v for v, _ in verdicts.values()), ["ok", "wrong"])   # the gloss-mode answer does not count
+        self.assertTrue(all(by == "Test Reader 2026-11-20" for _, by in verdicts.values()))
+        template = (ROOT / "frontends" / "kougo-volunteer" / "template.html").read_text(encoding="utf-8")
+        self.assertIn("機械（AI）が作った下書き", template)
+        self.assertIn("/*DATA*/null", template)                 # the sample is not in the committed file
+
     def test_no_restricted_text_is_listed(self):
         blob = json.dumps(self.manifest["sources"], ensure_ascii=False)
         for bad in ("NET", "新改訳", "Rahlfs", "ESV"):

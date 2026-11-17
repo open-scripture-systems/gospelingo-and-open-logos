@@ -1,0 +1,251 @@
+<title>口語訳 対応づけの確認</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one question a screen, sized for a thumb. A notice band on top, the card, three answers at the bottom. */
+:root {
+  --bg: #f4f6f3; --card: #ffffff; --ink: #1d2420; --mute: #5b665f; --line: #d5dcd6;
+  --accent: #23614a; --on-accent: #ffffff; --mark: #ffe08a; --mark-ink: #1d2420;
+  --warn-bg: #fff3d6; --warn-ink: #6b4300; --warn-line: #e2b25a;
+  --ok: #23614a; --no: #a3352b; --unsure: #5b665f;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --greek: "Gentium Plus", "SBL Greek", "Times New Roman", serif;
+  --sans: -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141816; --card: #1c211e; --ink: #e9ece8; --mute: #a3ada6; --line: #333b36;
+    --accent: #7fcfae; --on-accent: #0f1512; --mark: #6b5514; --mark-ink: #fff6d8;
+    --warn-bg: #3a2c10; --warn-ink: #ffd58a; --warn-line: #7a5a20;
+    --ok: #7fcfae; --no: #f09a8f; --unsure: #a3ada6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141816; --card: #1c211e; --ink: #e9ece8; --mute: #a3ada6; --line: #333b36;
+  --accent: #7fcfae; --on-accent: #0f1512; --mark: #6b5514; --mark-ink: #fff6d8;
+  --warn-bg: #3a2c10; --warn-ink: #ffd58a; --warn-line: #7a5a20;
+  --ok: #7fcfae; --no: #f09a8f; --unsure: #a3ada6; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); padding-block: 0 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 640px; margin: 0 auto; display: grid; gap: 14px; }
+button, input, textarea { font: inherit; color: inherit; }
+.notice { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
+h1 { font-size: 20px; margin: 4px 0 0; text-wrap: balance; }
+h2 { font-size: 13px; color: var(--mute); margin: 0 0 4px; font-weight: 600; letter-spacing: .04em; }
+p { margin: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.steps { padding-left: 1.3em; margin: 0; display: grid; gap: 4px; }
+label { display: grid; gap: 4px; font-size: 14px; color: var(--mute); }
+input[type=text], textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 10px; color: var(--ink); font-size: 16px; }
+.modes { display: grid; gap: 8px; }
+.modes button { text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+.modes button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.modes small { display: block; color: var(--mute); }
+.primary { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; padding: 12px 16px; font-weight: 600; cursor: pointer; }
+.primary:disabled { opacity: .45; cursor: default; }
+.plain { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.gword { font: 30px/1.3 var(--greek); }
+.gmeta { font-size: 14px; color: var(--mute); }
+.gmeta [lang="grc"] { font: 17px var(--greek); color: var(--ink); }
+.gloss { font-size: 20px; font-weight: 600; }
+.verse-gr { font: 19px/1.8 var(--greek); }
+.verse-ja { font: 19px/2.2 var(--serif); }
+.verse-en { font: 16px/1.7 Georgia, serif; }
+rt { font-size: 10px; color: var(--mute); }
+mark { background: var(--mark); color: var(--mark-ink); border-radius: 3px; padding: 0 1px; }
+.q { font-weight: 600; }
+.answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.answers button { border: 2px solid var(--line); background: var(--card); border-radius: 12px; padding: 14px 4px; font-weight: 700; font-size: 17px; cursor: pointer; }
+.answers button[data-v="ok"][aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
+.answers button[data-v="wrong"][aria-pressed="true"] { border-color: var(--no); color: var(--no); }
+.answers button[data-v="unsure"][aria-pressed="true"] { border-color: var(--unsure); }
+.nav { display: flex; justify-content: space-between; gap: 8px; }
+.save { font-size: 13px; color: var(--mute); }
+pre { white-space: pre-wrap; word-break: break-all; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 12px/1.5 ui-monospace, Menlo, monospace; max-height: 240px; overflow: auto; margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+.tablewrap { overflow-x: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<main id="app"></main>
+<script>
+(function () {
+  'use strict';
+  var ITEMS = /*DATA*/null;
+  var KEY = 'kougo-review-v1';
+  var app = document.getElementById('app');
+  document.documentElement.lang = 'ja';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private window: the answers live until the page closes */ } }
+
+  /* state: who is reviewing, in which mode, where they are, and their answers by link number */
+  var state = read() || { name: '', mode: '', at: 0, screen: 'intro', v: {} };
+  var db = null, uid = null, shared = 'checking', writing = Promise.resolve(), owner = false, all = null;
+
+  /* ---------- saving ----------
+   * Every answer is kept in this browser at once. Where the page may write shared data (the owner and people
+   * given Contributor access in the owner's organization) it is also saved there, under the reviewer's own
+   * id, so the owner can read it back. Anyone else sends the result text at the end. */
+  function body() { return { name: state.name, mode: state.mode, updated: new Date().toISOString(), v: state.v }; }
+  function push() {
+    keep();
+    if (!db || !uid || shared === 'local') return;
+    writing = writing.then(function () { return db.doc('reviews/' + uid).set(body()); }).then(function () {
+      if (shared !== 'shared') { shared = 'shared'; saveLine(); }
+    }, function () { shared = 'local'; saveLine(); });
+  }
+  function saveLine() {
+    var n = document.getElementById('saveLine');
+    if (n) n.textContent = shared === 'shared' ? '回答は保存されています（このページの管理者が読めます）。'
+      : shared === 'local' ? '回答はこの端末に保存されています。最後に、結果を送る手順が出ます。' : '保存先を確認しています…';
+  }
+  function connect() {
+    if (!window.claude || !window.claude.use) { shared = 'local'; return; }
+    var timer = setTimeout(function () { if (shared === 'checking') { shared = 'local'; saveLine(); } }, 10000);
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+      db = r[0]; var user = r[1];
+      if (!db || !user) { shared = 'local'; return null; }
+      return Promise.all([user.id(), user.isOwner()]);
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r || !r[0]) { shared = 'local'; saveLine(); return; }
+      uid = r[0]; owner = !!r[1];
+      /* an earlier session on another device: take its answers if this browser has none yet */
+      return db.doc('reviews/' + uid).get().then(function (snap) {
+        var d = snap.exists && snap.data();
+        if (d && d.v && !Object.keys(state.v).length) { state.name = d.name || state.name; state.mode = d.mode || state.mode; state.v = d.v; keep(); render(); }
+        if (Object.keys(state.v).length) push(); else { shared = 'shared'; saveLine(); }
+        if (owner) render();
+      });
+    }).catch(function () { clearTimeout(timer); shared = 'local'; saveLine(); });
+  }
+
+  /* ---------- screens ---------- */
+  function done() { return ITEMS.filter(function (x) { return state.v[x.no] && state.v[x.no].v; }).length; }
+  function intro() {
+    var ready = state.name.trim() && state.mode;
+    return '<p class="notice" role="note"><b>ご注意：</b>このページの「ギリシア語と日本語の対応づけ」は、機械（AI）が作った下書きです。人による確認はまだされていません。聖書の解釈の根拠としては使わないでください。</p>' +
+      '<h1>口語訳とギリシア語の対応づけを確認する</h1>' +
+      '<div class="card"><p>口語訳聖書（1954年）の日本語が、ギリシア語本文のどの語を訳したものかを、機械で結びつけました。それが正しいかどうかを、人の目で確かめていただきたいのです。</p>' +
+      '<ol class="steps"><li>1画面に1つずつ、全部で' + ITEMS.length + '件あります。</li><li>「正しい」「違う」「わからない」のどれかを選びます。</li><li>途中でやめても、同じ端末で続きから再開できます。</li></ol>' +
+      '<p>わからないものは、遠慮なく「わからない」を選んでください。それも大切な結果です。</p></div>' +
+      '<div class="card"><label for="name">お名前（必須）<input type="text" id="name" autocomplete="name" value="' + esc(state.name) + '"></label>' +
+      '<p class="save">お名前は、確認してくださった方の記録として残します。このページの管理者だけが読みます。</p>' +
+      '<h2>どちらで確認しますか</h2><div class="modes">' +
+      '<button data-mode="greek" aria-pressed="' + (state.mode === 'greek') + '"><b>ギリシア語を読める方</b><small>ギリシア語の語と、口語訳の語が対応しているかを見ます。</small></button>' +
+      '<button data-mode="gloss" aria-pressed="' + (state.mode === 'gloss') + '"><b>ギリシア語は読まない方</b><small>英語で示した意味と、口語訳の語が合っているかを見ます。</small></button></div>' +
+      '<button class="primary" id="start"' + (ready ? '' : ' disabled') + '>' + (done() ? '続きから始める（' + done() + ' / ' + ITEMS.length + '）' : '始める') + '</button></div>' + ownerHTML();
+  }
+  function card() {
+    var x = ITEMS[state.at], a = state.v[x.no] || {}, greek = state.mode === 'greek', w = x.words;
+    var head = greek
+      ? '<div><h2>ギリシア語</h2><div class="gword" lang="grc">' + w.map(function (y) { return esc(y.w); }).join(' ') + '</div>' +
+        w.map(function (y) { return '<div class="gmeta"><span lang="grc">' + esc(y.lemma) + '</span> · ' + esc(y.lex) + ' · ' + esc(y.strong) + ' · ' + esc(y.morph) + '（' + esc(y.parse) + '）· この箇所の意味: ' + esc(y.gloss) + '</div>'; }).join('') + '</div>' +
+        '<div><h2>ギリシア語本文（' + esc(x.ref) + '）</h2><p class="verse-gr" lang="grc">' + x.greek.map(function (t) { return t[1] ? '<mark>' + esc(t[0]) + '</mark>' : esc(t[0]); }).join(' ') + '</p></div>'
+      : '<div><h2>もとの語の意味（英語）</h2><div class="gloss" lang="en">' + w.map(function (y) { return esc(y.gloss); }).join(' / ') + '</div>' +
+        '<div class="gmeta">辞書での意味: <span lang="en">' + w.map(function (y) { return esc(y.lex); }).join(' / ') + '</span></div></div>';
+    return '<div class="top"><span>' + (state.at + 1) + ' / ' + ITEMS.length + '</span><span>回答済み ' + done() + '</span></div>' +
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + ITEMS.length + '" aria-valuenow="' + done() + '" aria-label="進み具合"><div style="width:' + (100 * done() / ITEMS.length) + '%"></div></div>' +
+      '<div class="card">' + head +
+      '<div><h2>口語訳（' + esc(x.ja_ref || x.ref) + '）</h2><p class="verse-ja" lang="ja">' + x.ja_html + '</p>' +
+      (x.ja_ref ? '<p class="save">この語の訳は、となりの節（' + esc(x.ja_ref) + '）に置かれています。</p>' : '') + '</div>' +
+      '<div><h2>英訳 BSB（' + esc(x.ref_en) + '）</h2><p class="verse-en" lang="en">' + esc(x.en) + '</p></div></div>' +
+      '<p class="q">' + (greek ? '色のついた日本語「' + esc(x.ja) + '」は、色のついたギリシア語の訳として正しいですか。'
+        : '色のついた日本語「' + esc(x.ja) + '」は、上の英語の意味に合っていますか。') + '</p>' +
+      '<div class="answers" role="group" aria-label="回答">' + [['ok', '正しい'], ['wrong', '違う'], ['unsure', 'わからない']].map(function (b) {
+        return '<button data-v="' + b[0] + '" aria-pressed="' + (a.v === b[0]) + '">' + b[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="card"><label for="fix">正しいと思う日本語（任意。「違う」のとき）<input type="text" id="fix" value="' + esc(a.fix || '') + '"></label>' +
+      '<label for="note">メモ（任意）<textarea id="note" rows="2">' + esc(a.note || '') + '</textarea></label></div>' +
+      '<div class="nav"><button class="plain" id="back"' + (state.at ? '' : ' disabled') + '>前へ</button>' +
+      '<button class="primary" id="next">' + (state.at === ITEMS.length - 1 ? '終わりへ' : '次へ') + '</button></div>' +
+      '<p class="save" id="saveLine"></p>';
+  }
+  function resultText() {
+    var lines = ['OWS-REVIEW|1|' + state.name.replace(/[|\n]/g, ' ') + '|' + state.mode + '|' + new Date().toISOString().slice(0, 10)];
+    ITEMS.forEach(function (x) {
+      var a = state.v[x.no];
+      if (a && a.v) lines.push([x.no, a.v, (a.fix || '').replace(/[|\n]/g, ' '), (a.note || '').replace(/[|\n]/g, ' ')].join('|'));
+    });
+    return lines.join('\n');
+  }
+  function finish() {
+    var c = { ok: 0, wrong: 0, unsure: 0 };
+    ITEMS.forEach(function (x) { var a = state.v[x.no]; if (a && a.v) c[a.v]++; });
+    var left = ITEMS.length - done();
+    return '<h1>ありがとうございました</h1><div class="card"><p>' + esc(state.name) + ' さんの回答：正しい ' + c.ok + '、違う ' + c.wrong + '、わからない ' + c.unsure +
+      (left ? '、未回答 ' + left : '') + '</p>' +
+      (shared === 'shared' ? '<p>回答は保存されました。このまま閉じてかまいません。</p>'
+        : '<p><b>最後のお願い：</b>下の「結果をコピー」を押して、このページを紹介した人に、メールやメッセージで貼り付けて送ってください。回答はこの端末にしか保存されていないためです。</p>' +
+          '<button class="primary" id="copy">結果をコピー</button><p class="save" id="copied" role="status"></p><pre id="result" tabindex="0">' + esc(resultText()) + '</pre>') +
+      '</div><div class="nav"><button class="plain" id="review">回答を見直す</button>' + (left ? '<button class="primary" id="resume">未回答へ戻る</button>' : '') + '</div>' + ownerHTML();
+  }
+  /* the owner sees every reviewer's answers, read back from the shared store */
+  function ownerHTML() {
+    if (!owner) return '';
+    if (!all) return '<div class="card"><h2>管理者用</h2><button class="plain" id="loadAll">全員の回答を読み込む</button></div>';
+    var tally = {};
+    all.forEach(function (r) { Object.keys(r.v || {}).forEach(function (no) { var t = tally[no] = tally[no] || { ok: 0, wrong: 0, unsure: 0, fix: [] }; var a = r.v[no]; if (a.v) { t[a.v]++; if (a.fix || a.note) t.fix.push((r.name || '') + ': ' + [a.fix, a.note].filter(Boolean).join(' / ')); } }); });
+    return '<div class="card"><h2>管理者用：確認者（' + all.length + '）</h2><div class="tablewrap"><table><thead><tr><th>名前</th><th>方式</th><th>回答数</th><th>更新</th></tr></thead><tbody>' +
+      all.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + (r.mode === 'greek' ? 'ギリシア語' : '英語の意味') + '</td><td>' + Object.keys(r.v || {}).length + '</td><td>' + esc((r.updated || '').slice(0, 10)) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><h2>対応ごとの集計</h2><div class="tablewrap"><table><thead><tr><th>番号</th><th>日本語</th><th>正</th><th>違</th><th>不明</th><th>訂正とメモ</th></tr></thead><tbody>' +
+      ITEMS.map(function (x) { var t = tally[x.no] || { ok: 0, wrong: 0, unsure: 0, fix: [] }; return '<tr><td>' + x.no + '</td><td lang="ja">' + esc(x.ja) + '</td><td>' + t.ok + '</td><td>' + t.wrong + '</td><td>' + t.unsure + '</td><td>' + esc(t.fix.join('； ')) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+  }
+  function render() {
+    app.innerHTML = state.screen === 'card' ? card() : state.screen === 'finish' ? finish() : intro();
+    saveLine();
+  }
+  function fields() {
+    if (state.screen !== 'card') return;
+    var x = ITEMS[state.at], a = state.v[x.no] = state.v[x.no] || {};
+    var fix = document.getElementById('fix').value.trim(), note = document.getElementById('note').value.trim();
+    if ((a.fix || '') !== fix || (a.note || '') !== note) { a.fix = fix; a.note = note; if (a.v) push(); else keep(); }
+  }
+
+  app.addEventListener('input', function (ev) {
+    if (ev.target.id === 'name') { state.name = ev.target.value; keep(); document.getElementById('start').disabled = !(state.name.trim() && state.mode); }
+  });
+  app.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.mode) { state.mode = b.dataset.mode; keep(); render(); document.getElementById('name').focus(); return; }
+    if (b.id === 'start') {
+      state.name = state.name.trim(); state.screen = 'card';
+      var first = ITEMS.findIndex(function (x) { return !(state.v[x.no] && state.v[x.no].v); });
+      state.at = first < 0 ? 0 : first;
+      keep(); render(); window.scrollTo(0, 0); return;
+    }
+    if (b.dataset.v) {
+      fields();
+      var x = ITEMS[state.at], a = state.v[x.no] = state.v[x.no] || {};
+      a.v = b.dataset.v; a.t = new Date().toISOString();
+      push(); render();
+      if (a.v === 'wrong') document.getElementById('fix').focus();
+      return;
+    }
+    if (b.id === 'next') { fields(); if (state.at === ITEMS.length - 1) state.screen = 'finish'; else state.at++; keep(); render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'back') { fields(); state.at = Math.max(0, state.at - 1); keep(); render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'review') { state.screen = 'card'; state.at = 0; keep(); render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'resume') { state.screen = 'card'; state.at = Math.max(0, ITEMS.findIndex(function (x) { return !(state.v[x.no] && state.v[x.no].v); })); keep(); render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'copy') {
+      var text = resultText(), said = document.getElementById('copied');
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('result')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); said.textContent = '下の文字を選択しました。長押しでコピーしてください。'; };
+      try { navigator.clipboard.writeText(text).then(function () { said.textContent = 'コピーしました。メールやメッセージに貼り付けて送ってください。'; }, fallback); } catch (e) { fallback(); }
+      return;
+    }
+    if (b.id === 'loadAll' && db) {
+      b.disabled = true;
+      db.collection('reviews').get().then(function (q) { all = q.docs.map(function (d) { return d.data(); }); render(); }, function () { b.disabled = false; b.textContent = '読み込めませんでした。もう一度押してください'; });
+    }
+  });
+
+  render();
+  connect();
+})();
+</script>

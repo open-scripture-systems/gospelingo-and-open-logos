@@ -89,9 +89,10 @@ PARTICLE_ONLY = set("""
 
 
 def read_verdicts(folder):
-    """(ref, strongs, japanese) -> (verdict, 'name date') from every filled review sheet. A verdict counts only
-    with a reviewer's name on it."""
-    out, nameless = {}, 0
+    """(ref, strongs, japanese) -> (verdict, 'name date') from every filled review sheet, and from the files
+    scripts/import_review_results.py writes. A verdict counts only with a reviewer's name on it, and only from a
+    reader of the Greek. When two reviewers differ on a link, the later file read wins; that is not settled here."""
+    out, nameless, other = {}, 0, 0
     for path in sorted(folder.glob("*.csv")) if folder and folder.exists() else []:
         with open(path, encoding="utf-8-sig", newline="") as f:
             for row in csv.DictReader(f):
@@ -103,10 +104,15 @@ def read_verdicts(folder):
                 if not name:
                     nameless += 1
                     continue
+                if (row.get("mode") or "greek") != "greek":   # an answer about the English meaning only
+                    other += 1
+                    continue
                 out[(row["ref"], row["strongs"], row["japanese_linked"])] = (
                     verdict, (name + " " + (row.get("date") or "").strip()).strip())
     if nameless:
         print(f"review sheets: {nameless} verdicts have no reviewer_name and were not counted")
+    if other:
+        print(f"review sheets: {other} answers on the English meaning only are kept but do not mark a link as checked")
     return out
 
 
