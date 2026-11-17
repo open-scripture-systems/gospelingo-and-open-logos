@@ -22,6 +22,8 @@
       ja: '非表示です。訳語は人が確認していない機械アラインメントによるものです。「未検証アラインメント」をオンにすると下書きを表示します。'
     },
     draftTag: { en: 'DRAFT, unverified', ja: '下書き・未検証' },
+    linkedN: { en: 'links shown', ja: '表示リンク' }, heldN: { en: 'shown unlinked', ja: '未リンク表示' },
+    noRend: { en: 'No rendering is shown for this word.', ja: 'この語の訳語は表示しません。' },
     export: { en: 'Export notes', ja: 'ノートを書き出す' },
     notesHint: { en: 'Saved in this browser only. No account.', ja: 'このブラウザにのみ保存されます。アカウント不要。' }
   });
@@ -58,11 +60,13 @@
           }
           return '<div class="il" data-verse="' + v + '"><span class="vn">' + v + '</span>' + WS.notSbl(gv) + gv.w.map(function (w) {
             if (!w.i) return '<span class="iw"><span class="s" lang="grc">' + esc(w.t) + '</span></span>';
-            var j = state.align && !w.x ? WS.jaFor(v, w.i) : '';
+            var l = state.align && !w.x ? WS.linkFor(v, w.i) : null;
             return '<button class="iw" data-v="' + v + '" data-i="' + w.i + '" data-s="' + esc(w.s) + '" data-g="' + v + ':' + w.i + '">' +
               '<span class="s" lang="grc">' + esc(w.t) + '</span><span class="g">' + esc(w.g) + '</span>' +
               '<span class="m">' + esc(w.s) + ' ' + esc(w.m) + '</span>' +
-              (state.align ? '<span class="j" lang="ja">' + (j ? esc(j) : '&nbsp;') + '</span>' : '') + '</button>';
+              (!state.align ? '' : !l ? '<span class="j">&nbsp;</span>' :
+                l.u ? '<span class="j un" title="' + esc(WS.stateText(l)) + '">' + (state.lang === 'en' ? 'unlinked' : '未リンク') + '</span>' :
+                  '<span class="j st-' + l.st + '" lang="ja" title="' + esc(WS.stateText(l)) + '">' + esc(l.ja) + '</span>') + '</button>';
           }).join('') + '</div>';
         }).join('');
       }
@@ -128,14 +132,18 @@
         }
         var html = '<h2 lang="grc">' + esc(e.l) + '</h2><div class="meta">' + esc(s) + ' · ' + esc(e.g) + ' · ' + e.n + ' ' + esc(t('inNT')) +
           (e.na !== e.n ? ' (' + esc(t('naCount')) + ': ' + e.na + ')' : '') + '</div>';
-        if (cur) html += '<section><h3>' + esc(t('thisForm')) + '</h3><span class="t-gr" lang="grc">' + esc(cur.t) + '</span> · ' + esc(cur.g) + ' · <code>' + esc(cur.m) + '</code> ' + esc(formText(cur.m)) + '</section>';
+        if (cur) {
+          var l = state.align && !cur.x ? WS.linkFor(+state.word.split(':')[0], cur.i) : null;
+          html += '<section><h3>' + esc(t('thisForm')) + '</h3><span class="t-gr" lang="grc">' + esc(cur.t) + '</span> · ' + esc(cur.g) + ' · <code>' + esc(cur.m) + '</code> ' + esc(formText(cur.m)) +
+            (l ? '<div class="here">' + (l.u ? '' : '<span class="t-ja jl st-' + l.st + '" lang="ja">' + esc(l.ja) + '</span> ') + '<span class="state">' + esc(WS.stateText(l)) + '</span></div>' : '') + '</section>';
+        }
         html += '<section><h3>' + esc(t('rend')) + '</h3>';
         var all = WS.lexAlign(), la = state.align && all && all[s];
         if (!state.align) html += '<p>' + esc(t('rendOff')) + '</p><button class="btn" data-flag-on="1">' + esc(t('flag')) + '</button>';
-        else if (!la) html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> 0</div>';
+        else if (!la || !la.r.length) html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> · ' + esc(t('noRend')) + (la && la.held ? ' ' + esc(t('heldN')) + ' ' + la.held : '') + '</div>';
         else {
           var max = la.r.length ? la.r[0].n : 1;
-          html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> · ' + la.linked + ' / ' + la.total +
+          html += '<div class="draft"><span class="tag">' + esc(t('draftTag')) + '</span> · ' + esc(t('linkedN')) + ' ' + la.linked + (la.held ? ' · ' + esc(t('heldN')) + ' ' + la.held : '') +
             '<div class="rend">' + la.r.map(function (r) {
               return '<span class="ja" lang="ja">' + esc(r.ja) + '</span><span class="n">' + r.n + '</span><span class="bar" style="width:' + Math.max(2, Math.round(100 * r.n / max)) + '%" title="' + esc(r.refs.join(', ')) + '"></span>';
             }).join('') + '</div></div>';

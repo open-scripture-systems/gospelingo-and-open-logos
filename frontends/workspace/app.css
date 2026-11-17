@@ -1,7 +1,7 @@
 :root {
   --bg: #f6f4ee; --panel: #fffdf8; --ink: #1f2328; --mute: #5d6470; --line: #d9d4c7;
   --accent: #1d5fa8; --accent-soft: #dce9f8; --same: #fff1b8; --hit: #ffd24a; --verse: #eef3e6;
-  --warn: #8a4b00; --warn-bg: #fff0d6; --warn-line: #e0a84f;
+  --warn: #8a4b00; --warn-bg: #fff0d6; --warn-line: #e0a84f; --ok: #1f7a3a;
   --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
   --greek: "Gentium Plus", "SBL Greek", "New Athena Unicode", "Times New Roman", serif;
   --sans: -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
@@ -10,7 +10,7 @@
   :root {
     --bg: #15171a; --panel: #1c1f23; --ink: #e8e6e1; --mute: #a2a8b3; --line: #343941;
     --accent: #7db4f0; --accent-soft: #1f3550; --same: #4a4217; --hit: #8a6d00; --verse: #232b22;
-    --warn: #ffc56e; --warn-bg: #3a2a10; --warn-line: #7a5a20;
+    --warn: #ffc56e; --warn-bg: #3a2a10; --warn-line: #7a5a20; --ok: #6fd08c;
   }
 }
 * { box-sizing: border-box; }
@@ -54,7 +54,15 @@ button { cursor: pointer; }
 .t-en { font-family: Georgia, serif; font-size: 16px; line-height: 1.7; }
 .t-gr { font-family: var(--greek); font-size: 18px; line-height: 1.8; }
 rt { font-size: 9px; color: var(--mute); }
-.jl { border-bottom: 1px dotted var(--warn-line); cursor: pointer; }
+/* A link's review state is in its underline: dotted = machine draft, dashed = queued for a hand check,
+   solid green = a named person checked it, double = the reviewer was unsure. */
+.jl { border-bottom: 2px dotted var(--warn-line); cursor: pointer; }
+.jl.st-q, .j.st-q { border-bottom: 2px dashed var(--warn); }
+.jl.st-ok, .j.st-ok { border-bottom: 2px solid var(--ok); }
+.jl.st-un, .j.st-un { border-bottom: 3px double var(--warn); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 4px 12px; font-size: 12px; color: var(--mute); border-bottom: 1px solid var(--line); background: var(--panel); }
+.legend .jl { cursor: default; color: var(--ink); }
+.legend b { color: var(--ink); }
 .gw { cursor: pointer; border-radius: 3px; }
 .ns, .vl, .vp { font: 11px var(--sans); color: var(--mute); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
 .vp { border-style: dashed; }
@@ -70,7 +78,9 @@ rt { font-size: 9px; color: var(--mute); }
 .iw .s { font: 18px var(--greek); }
 .iw .g { font-size: 12px; }
 .iw .m { font: 11px ui-monospace, Menlo, monospace; color: var(--mute); }
-.iw .j { font: 13px var(--serif); color: var(--warn); }
+.iw .j { font: 13px var(--serif); color: var(--warn); align-self: flex-start; }
+.iw .j.un { font: 10px var(--sans); color: var(--mute); border: 1px dashed var(--line); border-radius: 3px; padding: 0 3px; }
+.ws .here { margin-top: 6px; } .ws .here .state { font-size: 12px; color: var(--mute); }
 .par { display: grid; gap: 0 16px; }
 .par > div { padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .par .hd { font: 600 12px var(--sans); color: var(--mute); position: sticky; top: -10px; background: var(--panel); }

@@ -40,7 +40,20 @@ window.WS = (function () {
     found: { en: 'matches; showing', ja: '件。表示中：' },
     noVerse: { en: 'not in this text', ja: 'この本文にはありません' },
     seeVerse: { en: 'in', ja: '→' },
-    loadFail: { en: 'Could not load', ja: '読み込めません：' }
+    loadFail: { en: 'Could not load', ja: '読み込めません：' },
+    /* review state of one alignment link, and why a word is shown as unlinked */
+    st_m: { en: 'machine draft, not checked', ja: '機械の下書き（未確認）' },
+    st_q: { en: 'in the hand-check queue', ja: '要確認の一覧にあり' },
+    st_ok: { en: 'checked by a person', ja: '人が確認済み' },
+    st_un: { en: 'a reviewer was unsure', ja: '確認者が保留' },
+    u_a: { en: 'unlinked: the article is not guessed at', ja: '未リンク：冠詞は推測しません' },
+    u_p: { en: 'unlinked: a particle alone is not guessed at', ja: '未リンク：助詞だけの対応は推測しません' },
+    u_w: { en: 'unlinked: a reviewer marked the draft link wrong', ja: '未リンク：確認者が下書きを誤りと判定' },
+    unlinked: { en: 'unlinked', ja: '未リンク' },
+    legend: { en: 'This chapter', ja: 'この章' },
+    lg_m: { en: 'machine draft', ja: '機械の下書き' }, lg_q: { en: 'to check', ja: '要確認' },
+    lg_ok: { en: 'checked', ja: '確認済み' }, lg_un: { en: 'unsure', ja: '保留' },
+    lg_u: { en: 'draft links withheld (articles, particles)', ja: '下書きを保留（冠詞・助詞）' }
   };
   function t(key) {
     var e = T[key];
@@ -99,6 +112,24 @@ window.WS = (function () {
     var a = cache['align/' + here() + '.json'];
     return (a && a.verses[v]) || [];
   }
+  function unlinked(v) {
+    var a = state.align && cache['align/' + here() + '.json'];
+    return (a && a.u && a.u[v]) || {};
+  }
+  /* What the draft says about Greek word i of verse v: { ja, st, by } for a link shown, { u: 'a' | 'p' | 'w' }
+   * for a word shown as unlinked on purpose, or null when the draft has nothing. */
+  function linkFor(v, i) {
+    var ls = links(v), str = plainJa(v);
+    for (var k = 0; k < ls.length; k++) {
+      if (ls[k].g.indexOf(i) >= 0) return { ja: ls[k].sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…'), st: ls[k].st || 'm', by: ls[k].by || '' };
+    }
+    var u = unlinked(v)[i];
+    if (u) return { u: u };
+    /* every article reads the same, whether or not the draft had guessed at it */
+    var gv = verse('grc', v), w = gv && gv.w.filter(function (x) { return x.i === i; })[0];
+    return w && w.s === 'G3588' ? { u: 'a' } : null;
+  }
+  function stateText(l) { return l.u ? t('u_' + l.u) : t('st_' + l.st) + (l.by ? ' · ' + l.by : ''); }
   function plainJa(v) { var ja = verse('kougo', v) || []; return ja.map(function (s) { return s[0]; }).join(''); }
   function jaFor(v, i) {
     var ls = links(v), str = plainJa(v);
@@ -154,7 +185,7 @@ window.WS = (function () {
           if (n === undefined) inner += piece;
           else {
             var l = ls[n];
-            inner += '<span class="jl" data-v="' + v + '" data-i="' + l.g[0] + '" data-s="' + esc(l.s[0]) + '" data-g="' +
+            inner += '<span class="jl st-' + (l.st || 'm') + '" title="' + esc(stateText({ st: l.st || 'm', by: l.by })) + '" data-v="' + v + '" data-i="' + l.g[0] + '" data-s="' + esc(l.s[0]) + '" data-g="' +
               l.g.map(function (i) { return v + ':' + i; }).join(' ') + '">' + piece + '</span>';
           }
           start = c;
@@ -378,10 +409,21 @@ window.WS = (function () {
       '<h2>' + esc(t('layouts')) + '</h2>' + ['nichiei', 'passage', 'word'].map(function (n) { return '<button class="item" data-layout="' + n + '">' + esc(t('L_' + n)) + '</button>'; }).join('') +
       '<button class="item" data-reset="1">' + esc(t('reset')) + '</button>';
   }
+  /* The review states of the chapter in view, counted, so the reader sees how much of it a person has checked. */
+  function legend() {
+    var box = $('alignLegend'), a = state.align && cache['align/' + here() + '.json'];
+    box.hidden = !a;
+    if (!a) return;
+    var c = a.count || {}, held = (c.a || 0) + (c.p || 0) + (c.w || 0);
+    var part = function (cls, key, n) { return '<span class="lg ' + cls + '"><span class="jl st-' + cls + '">' + esc(t(key)) + '</span> ' + n + '</span>'; };
+    box.innerHTML = '<b>' + esc(t('legend')) + '</b> ' + part('m', 'lg_m', c.m || 0) + part('q', 'lg_q', c.q || 0) +
+      part('ok', 'lg_ok', c.ok || 0) + (c.un ? part('un', 'lg_un', c.un) : '') + '<span class="lg">' + esc(t('lg_u')) + ' ' + held + '</span>';
+  }
   function setAlign(onNow) {
     state.align = onNow;
     $('alignFlag').checked = onNow;
     syncChrome(); emit('align');
+    load([]).then(legend).catch(fail);
   }
 
   /* ---------- command box ---------- */
@@ -474,6 +516,7 @@ window.WS = (function () {
       else if (b.dataset.reset) applyLayout(currentLayout, true);
       if (narrow() && !b.dataset.ch) { $('rail').hidden = true; $('railToggle').setAttribute('aria-expanded', 'false'); }
     });
+    on(function (kind) { if (kind === 'chapter' || kind === 'lang') load([]).then(legend).catch(fail); });
     on(function (kind) { if (kind === 'verse' || kind === 'word') $('chLabel').textContent = bookName(null, narrow()) + ' ' + state.ch + ':' + state.v; });
   }
   function start() {
@@ -490,7 +533,7 @@ window.WS = (function () {
   var api = {
     state: state, store: store, T: T, t: t, on: on, emit: emit, esc: esc, $: $, narrow: narrow,
     getJSON: getJSON, load: load, text: text, verse: verse, label: label, pointer: pointer, lastVerse: lastVerse,
-    links: links, plainJa: plainJa, jaFor: jaFor, refs: refs, lexAlign: function () { return lexAlign; },
+    links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,
     go: go, selectVerse: selectVerse, selectWord: selectWord, setAlign: setAlign, command: command, parseRef: parseRef,
     panel: panel, ensurePanel: ensurePanel, say: say, start: start

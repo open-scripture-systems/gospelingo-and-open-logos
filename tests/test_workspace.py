@@ -124,6 +124,52 @@ class DataLayer(unittest.TestCase):
         self.assertNotIn("r", e)
         self.assertEqual(self.manifest["alignment"], {"status": "unverified", "present": True, "default": "off"})
 
+    def test_articles_and_particles_are_shown_unlinked(self):
+        a = load("align/Jhn/1.json")
+        # John 1:1: ἐν (word 1) was drafted as に, a particle alone; ὁ (word 4) has no link. Neither is shown.
+        self.assertEqual(a["u"]["1"]["1"], "p")
+        linked = {i for l in a["verses"]["1"] for i in l["g"]}
+        self.assertNotIn(1, linked)
+        strongs = {s for ch in (DATA / "align").rglob("*.json") for ls in json.loads(ch.read_text(encoding="utf-8"))["verses"].values()
+                   for l in ls for s in l["s"]}
+        self.assertNotIn("G3588", strongs)                       # no article is linked anywhere
+        la = load("lex.align.json")
+        self.assertEqual(la["strongs"]["G3588"]["r"], [])
+        self.assertGreater(la["strongs"]["G3588"]["held"], 2000)
+        kai = [r["ja"] for r in la["strongs"]["G2532"]["r"]]     # καί: また, そして stay; と alone does not
+        self.assertIn("また", kai)
+        self.assertNotIn("と", kai)
+        for word in ("もの", "しかし", "もし", "として", "により"):  # words, not particles
+            self.assertNotIn(word, la["particles"])
+        review = self.manifest["stats"]["review"]
+        self.assertEqual(sum(a["count"].values()), sum(len(v) for v in a["verses"].values()) + sum(len(v) for v in a["u"].values()))
+        self.assertGreater(review["m"], 80000)
+        self.assertEqual(review["ok"], 0)                        # no person has signed anything off yet
+
+    def test_a_named_verdict_changes_a_links_state(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_workspace as bw
+        import tempfile
+        a = {"ja": "初めに言があった。", "links": [
+            {"g": [2], "s": ["G0746"], "ja": ["初め"], "spans": [[0, 2]]},
+            {"g": [4, 5], "s": ["G3588", "G3056"], "ja": ["言"], "spans": [[3, 4]]},
+            {"g": [3], "s": ["G1510"], "ja": ["あった"], "spans": [[5, 8]]},
+            {"g": [1], "s": ["G1722"], "ja": ["に"], "spans": [[2, 3]]}]}
+        with tempfile.TemporaryDirectory() as d:
+            sheet = Path(d) / "sheet.csv"
+            sheet.write_text("ref,strongs,japanese_linked,verdict (ok / wrong / unsure),reviewer_name,date\n"
+                             "Jhn.1.1,G0746,初め,ok,Test Reader,2026-11-20\n"
+                             "Jhn.1.1,G1510,あった,wrong,Test Reader,2026-11-20\n"
+                             "Jhn.1.1,G3588 G3056,言,ok,,\n", encoding="utf-8")
+            verdicts = bw.read_verdicts(Path(d))
+        links, un = bw.shown_links("Jhn.1.1", a, set(), verdicts)
+        self.assertEqual(un, {4: "a", 3: "w", 1: "p"})           # the article leaves its shared link; wrong is unlinked
+        by_word = {l["g"][0]: l for l in links}
+        self.assertEqual((by_word[2]["st"], by_word[2]["by"]), ("ok", "Test Reader 2026-11-20"))
+        self.assertEqual(by_word[5]["g"], [5])
+        self.assertNotIn("st", by_word[5])                       # a verdict with no name on it does not count
+
     def test_no_restricted_text_is_listed(self):
         blob = json.dumps(self.manifest["sources"], ensure_ascii=False)
         for bad in ("NET", "新改訳", "Rahlfs", "ESV"):
@@ -262,6 +308,16 @@ class Page(unittest.TestCase):
         self.assertTrue(page.is_visible("#draftBanner"))
         self.assertIn("言", page.inner_text(".ws .rend"))
         self.assertEqual(page.inner_text('.jl.hit'), "言")
+        # review state: every link here is a machine draft; the article and a lone particle show as unlinked
+        self.assertIn("st-m", page.get_attribute(".jl.hit", "class"))
+        self.assertIn("未確認", page.get_attribute(".jl.hit", "title"))
+        self.assertEqual(page.inner_text('.iw[data-g="1:4"] .j'), "未リンク")       # ὁ
+        self.assertIn("冠詞", page.get_attribute('.iw[data-g="1:4"] .j', "title"))
+        self.assertIn("助詞", page.get_attribute('.iw[data-g="1:1"] .j', "title"))  # ἐν, drafted as に
+        self.assertEqual(page.locator('.jl[data-s="G3588"]').count(), 0)
+        self.assertTrue(page.is_visible("#alignLegend"))
+        self.assertRegex(page.inner_text("#alignLegend"), r"機械の下書き.*576")
+        self.assertIn("未確認", page.inner_text(".ws .here"))
         if os.environ.get("WORKSPACE_SHOT"):
             page.screenshot(path=os.environ["WORKSPACE_SHOT"])
         # a Japanese word selects its Greek word

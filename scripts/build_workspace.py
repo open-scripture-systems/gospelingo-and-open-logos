@@ -16,6 +16,7 @@ Writes, under frontends/workspace/data/:
         refs/<Book>.json             where each Strong's number occurs in that book
         align/<Book>/<n>.json        UNVERIFIED alignment links for that chapter
         lex.align.json               UNVERIFIED Kougo-yaku renderings per Strong's number
+The alignment files carry a review state per link, and the articles and particles the page shows as unlinked.
 and     data/kougo-align/review/alignment-review-sample-50.csv   review sheet for a person (--review-sheet)
 
 Verse numbers are each text's own. Where one text has no verse that another has, the page says where the
@@ -59,6 +60,75 @@ RENUMBER = {
 POINTERS = {
     "kjv-family": {"3Jn.1.15": "1:14", "Rev.12.18": "13:1"},
 }
+
+# The draft alignment as the page shows it. Articles and particles are where a reader is most likely to read too
+# much into a link, so they are shown as unlinked instead of guessed at:
+#   a link whose Greek side is only the article (G3588) is withheld, and the article is taken out of a link it
+#   shares with other words; a link whose Japanese side is only one of the particles below is withheld.
+# The list is closed and was picked by hand from every hiragana-only rendering in the draft, so that words such
+# as もの, しかし, もし or として are not mistaken for particles.
+ARTICLE = "G3588"
+PARTICLE_ONLY = set("""
+に と から も で や まで へ ので が は を の には にも のに では だけ でも か よりも ほど までも よりは さえ ばかり
+をも にまで ばかりか でさえ からには とか ほどに までに までは とは よ とも けれども さえも より への との こそ からは
+からこそ でさえも での へと しか のは のも のを すらも ても にこそ だけでも のでも ばかりに ほどにも だけで など からの
+のか ながら
+""".split())
+# Review state of a link: "m" machine draft (the default, not written), "q" in the hand-check queue,
+# "ok" / "un" a named person's verdict (ok, unsure). A link a person marked wrong is shown as unlinked ("w").
+
+
+def read_verdicts(folder):
+    """(ref, strongs, japanese) -> (verdict, 'name date') from every filled review sheet. A verdict counts only
+    with a reviewer's name on it."""
+    out, nameless = {}, 0
+    for path in sorted(folder.glob("*.csv")) if folder and folder.exists() else []:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                verdict = next((v for k, v in row.items() if k and k.startswith("verdict")), "") or ""
+                verdict = verdict.strip().lower()
+                if verdict not in ("ok", "wrong", "unsure"):
+                    continue
+                name = (row.get("reviewer_name") or "").strip()
+                if not name:
+                    nameless += 1
+                    continue
+                out[(row["ref"], row["strongs"], row["japanese_linked"])] = (
+                    verdict, (name + " " + (row.get("date") or "").strip()).strip())
+    if nameless:
+        print(f"review sheets: {nameless} verdicts have no reviewer_name and were not counted")
+    return out
+
+
+def shown_links(ref, a, queue, verdicts):
+    """The links of one verse as the page shows them, and the Greek words shown as unlinked.
+
+    Returns ([{g, s, sp, ja, st?, by?}], {word number: "a" article | "p" particle | "w" marked wrong}).
+    """
+    links, un = [], {}
+    for l in a["links"]:
+        ja = "".join(l["ja"])
+        verdict, by = verdicts.get((ref, " ".join(l["s"]), " … ".join(l["ja"])), (None, None))
+        if all(s == ARTICLE for s in l["s"]):
+            un.update({i: "a" for i in l["g"]})
+            continue
+        if ja in PARTICLE_ONLY:
+            un.update({i: "p" for i in l["g"]})
+            continue
+        if verdict == "wrong":
+            un.update({i: "w" for i in l["g"]})
+            continue
+        keep = [(i, s) for i, s in zip(l["g"], l["s"]) if s != ARTICLE]
+        un.update({i: "a" for i, s in zip(l["g"], l["s"]) if s == ARTICLE})
+        out = {"g": [i for i, _ in keep], "s": [s for _, s in keep], "sp": l["spans"], "ja": l["ja"]}
+        if verdict:
+            out["st"] = "ok" if verdict == "ok" else "un"
+            out["by"] = by
+        elif (ref, "…".join(l["ja"])) in queue:
+            out["st"] = "q"
+        links.append(out)
+    return links, un
+
 
 # The texts a panel can show. kind: greek (words with data), ruby (segments with readings), plain (a string).
 TEXTS = {
@@ -307,8 +377,15 @@ def main():
     align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
     align_dir = align_path.parent if align_path else None
     align = load_alignment(align_path)
-    conc_path = align_dir / "concordance" / "by-strongs.json" if align_dir else None
-    conc = json.loads(conc_path.read_text(encoding="utf-8")) if conc_path and conc_path.exists() else {}
+    queue = set()
+    if align_dir and (align_dir / "flags.json").exists():
+        flags = json.loads((align_dir / "flags.json").read_text(encoding="utf-8"))
+        queue = {(x[0], x[1]) for rows in flags.values() if isinstance(rows, list) for x in rows
+                 if isinstance(x, list) and len(x) >= 2}
+    verdicts = read_verdicts(ROOT / "data" / "kougo-align" / "review")
+    rend = defaultdict(Counter)       # Strong's -> Japanese rendering -> count, over the links shown
+    rend_refs = defaultdict(lambda: defaultdict(list))
+    held = Counter()                  # Strong's -> words shown as unlinked
 
     books, alias = workspace_books.table()
     na_count = Counter(r["s"] for rows in tagnt.values() for r in rows if "N" in r["t"] or "n" in r["t"])
@@ -325,7 +402,8 @@ def main():
         shutil.rmtree(OUT)
     lex, lex_align, morph, notes = {}, {}, {}, {}
     stats = {"sblgnt_tokens": 0, "sblgnt_matched": 0, "from_next_verse": 0, "tagnt_only_verses": 0,
-             "ja_mismatch": 0, "links": 0, "verses": 0, "books": {}}
+             "ja_mismatch": 0, "links": 0, "verses": 0, "books": {},
+             "review": {"m": 0, "q": 0, "ok": 0, "un": 0, "a": 0, "p": 0, "w": 0}}
 
     def note(text, ref, where):
         notes.setdefault(ref, {})[text] = where
@@ -421,18 +499,37 @@ def main():
             write(OUT / "t" / "bsb" / code / f"{ch}.json",
                   {"text": "bsb", "book": code, "chapter": ch, "v": {str(v): en[(c, v)] for c, v in sorted(en) if c == ch},
                    "lab": {str(v): lab_en[(c, v)] for c, v in sorted(lab_en) if c == ch}})
-            links_out = {}
+            links_out, un_out, count = {}, {}, Counter()
             for v in range(1, last + 1):
-                a = align.get(f"{code}.{ch}.{v}")
+                ref = f"{code}.{ch}.{v}"
+                a = align.get(ref)
                 if not a:
                     continue
                 if a["ja"] != "".join(s[0] for s in ja.get((ch, v), [])):
                     stats["ja_mismatch"] += 1
                     continue
-                links_out[str(v)] = [{"g": l["g"], "s": l["s"], "sp": l["spans"]} for l in a["links"]]
-                stats["links"] += len(a["links"])
+                shown, un = shown_links(ref, a, queue, verdicts)
+                by_i = {r["i"]: r["s"] for r in tagnt.get(ref, [])}
+                for l in shown:
+                    count[l.get("st", "m")] += 1
+                    text = "…".join(l.pop("ja"))
+                    for strong in l["s"]:
+                        rend[strong][text] += 1
+                        if len(rend_refs[strong][text]) < 8:
+                            rend_refs[strong][text].append(f"{b['en']} {ch}:{v}")
+                for i, why in un.items():
+                    count[why] += 1
+                    held[by_i.get(i, "")] += 1
+                if shown:
+                    links_out[str(v)] = shown
+                if un:
+                    un_out[str(v)] = {str(i): why for i, why in sorted(un.items())}
+                stats["links"] += len(shown)
+            for k, n in count.items():
+                stats["review"][k] += n
             write(OUT / "align" / code / f"{ch}.json",
-                  {"status": "unverified", "note": "Machine draft. No person has checked these links.", "verses": links_out})
+                  {"status": "unverified", "note": "Machine draft. No person has checked these links unless a link says so.",
+                   "verses": links_out, "u": un_out, "count": dict(count)})
             stats["verses"] += last
         write(OUT / "refs" / f"{code}.json", refs)
         books[code] = meta
@@ -442,14 +539,16 @@ def main():
 
     for s, e in lex.items():
         e["f"] = sorted(e["f"])
-        c = conc.get(s)
-        if c:
-            lex_align[s] = {"total": c["total"], "linked": c["linked"],
-                            "r": [{"ja": r["ja"], "n": r["n"], "refs": r["refs"][:8]} for r in c["renderings"][:25]]}
+    for s in set(rend) | set(held):
+        if not s:
+            continue
+        top = rend[s].most_common(25)
+        lex_align[s] = {"linked": sum(rend[s].values()), "held": held[s],
+                        "r": [{"ja": ja, "n": n, "refs": rend_refs[s][ja]} for ja, n in top]}
     write(OUT / "lex.json", lex)
     write(OUT / "morph.json", morph)
     write(OUT / "lex.align.json", {"status": "unverified", "note": "Machine draft. No person has checked these renderings.",
-                                   "strongs": lex_align})
+                                   "particles": sorted(PARTICLE_ONLY), "strongs": lex_align})
     for src in SOURCES:
         blob = json.dumps(src, ensure_ascii=False)
         assert not any(bad in blob for bad in NOT_FREE), f"not-free text named in sources: {src['id']}"

@@ -22,6 +22,17 @@ workspace under "Sources and licences", so the page and this file cannot drift f
 |---|---|
 | Kougo-yaku to Greek word alignment and the Japanese Strong's concordance (data/kougo-align) | A machine draft: an AI first pass and a second AI read. No person has checked it. It is not released under any licence, is not committed, and must not be published, deployed or shared until a person has worked through the review sheet (data/kougo-align/review/alignment-review-sample-50.csv) and Kentaro says so. In the page it loads only after the reader ticks "Unverified alignment"; the flag is off on every page load and is never saved. |
 
+How the draft is shown when the flag is on (rule in scripts/build_workspace.py, checked by tests/test_workspace.py):
+
+- Every link carries a review state, visible in its underline and in a count for the chapter: machine draft (not
+  checked), in the hand-check queue, checked by a named person, reviewer unsure. A verdict is read from the review
+  sheets in data/kougo-align/review/ and counts only with a reviewer's name on it. Today every link is a machine draft.
+- Articles and particles are shown as unlinked instead of guessed at. A draft link whose Greek side is only the
+  article is withheld (2,370), the article is taken out of a link it shares with other words, and a draft link
+  whose Japanese side is only a particle from a closed, hand-picked list (に, と, から, も, で, は, が, の and their
+  compounds; 5,391) is withheld. A link a reviewer marks wrong is shown as unlinked too. 89,106 links remain shown.
+- The renderings in Word Study are counted from the links shown, so the article has none.
+
 ## Left out on purpose
 
 | Text | Why | Found in his projects? |
