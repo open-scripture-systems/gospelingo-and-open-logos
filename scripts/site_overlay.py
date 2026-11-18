@@ -50,6 +50,15 @@ def main():
         shutil.rmtree(os.path.join(live, 'workspace'))  # replaced whole, so a text left out of this build is gone from it
     shutil.copytree(SITE, live, dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, 'LICENSE'), os.path.join(live, 'LICENSE'))
+    # The review page is built apart and stays as it is, except for the translation layer, which it shares with the tools
+    import re
+    layer = re.compile(r'<script data-home="\.\./">.*?</script>\n', re.S)
+    new_layer = layer.search(read(os.path.join(SITE, 'reader', 'index.html'))).group(0)
+    rp = os.path.join(live, 'jpnm-review', 'index.html')
+    page = read(rp)
+    assert len(layer.findall(page)) == 1, 'review page: translation layer not as expected'
+    with open(rp, 'w', encoding='utf8') as f:
+        f.write(layer.sub(lambda m: new_layer, page))
     r = read(os.path.join(live, 'README.md'))
     if '## Permanent links' not in r:
         with open(os.path.join(live, 'README.md'), 'w', encoding='utf8') as f:
