@@ -310,5 +310,32 @@ class LatinSearchTests(unittest.TestCase):
         self.assertNotIn('cookie', site_parts.feedback('reader', True).split('<script>')[1].split('var S')[0].lower())
 
 
+    def test_every_page_can_be_found_in_both_languages_without_tracking(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        for folder in [''] + TOOLS + ['sources', 'workspace']:
+            s = page(folder)
+            url = site_parts.SITE_URL + (folder + '/' if folder else '')
+            self.assertEqual(s.count('<link rel="canonical" href="%s">' % url), 1, folder)
+            self.assertIn('hreflang="ja" href="%s?lang=ja"' % url, s, folder)
+            self.assertIn('application/ld+json', s, folder)
+            self.assertIn(' | Open Word Study' if folder else 'Open Word Study | ', re.search(r'<title>(.*?)</title>', s).group(1), folder)
+            self.assertIn(site_parts.DESCRIBE_JA[folder], s, folder)
+            self.assertNotIn('noindex', s, folder)
+            for tracker in ('googletagmanager', 'google-analytics', 'gtag(', 'plausible', 'goatcounter', 'document.cookie'):
+                self.assertNotIn(tracker, s, (folder, tracker))
+        for folder in [''] + TOOLS + ['sources']:
+            self.assertIn(site_parts.NO_DATA, page(folder), folder)
+        with open(os.path.join(SITE, 'sitemap.xml'), encoding='utf8') as f:
+            sm = f.read()
+        self.assertIn('<loc>%sworkspace/?lang=ja</loc>' % site_parts.SITE_URL, sm)
+        with open(os.path.join(SITE, 'llms.txt'), encoding='utf8') as f:
+            ll = f.read()
+        self.assertIn('machine draft', ll)
+        for church in ('Acts 2', 'Acts2', 'Gracepoint'):
+            self.assertNotIn(church, ll + page() + page('workspace'))
+
+
 if __name__ == '__main__':
     unittest.main()

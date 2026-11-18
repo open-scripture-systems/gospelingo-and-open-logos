@@ -284,7 +284,8 @@ TEXT_JS = """<script>
 })();
 </script>
 """
-FOOT = '<footer><p class="a2foot">Built from open data; see <a href="{home}sources/">sources and licences</a>.</p></footer>\n'
+FOOT = ('<footer><p class="a2foot">Built from open data; see <a href="{home}sources/">sources and licences</a>.</p>'
+        + site_parts.NO_DATA_P.strip() + '</footer>\n')
 
 
 def landmark(body):
@@ -322,7 +323,8 @@ FAILSAFE = "<script>if(!window.owsFailed){var l=document.getElementById('ows-loa
 def meta(folder, title):
     d = DESCRIBE[folder]
     url = SITE_URL + (folder + '/' if folder else '')
-    return (f'<meta name="description" content="{d}">\n<meta property="og:title" content="{title}">\n'
+    full = site_parts.titles(folder, title)[0]
+    return (site_parts.seo(folder, title, d) + f'<meta name="description" content="{d}">\n<meta property="og:title" content="{full}">\n'
             f'<meta property="og:description" content="{d}">\n<meta property="og:type" content="website">\n'
             f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary">\n')
 
@@ -400,6 +402,7 @@ def main():
         head = re.sub(r'<link\b[^>]*fonts\.googleapis\.com[^>]*>\n?', '', s[:i])
         head = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', '', head)
         title = re.search(r'<title>(.*?)</title>', head).group(1)
+        head = head.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
         size = len(gzip.compress(s.encode()))
         weight = f' About {size / 1e6:.1f} MB to download the first time.' if size > 300000 else ''
         loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
@@ -423,6 +426,8 @@ def main():
     s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
     i = s.index('<div class="wrap">')
     title = re.search(r'<title>(.*?)</title>', s).group(1)
+    s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles('sources', title)[0])
+    i = s.index('<div class="wrap">')
     s = (HEAD + TEXT_EARLY + LANG_EARLY + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + BAR.format(home='../') + landmark(s[i:]) +
          FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback('sources', preview) + '\n</html>\n')
     os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
@@ -438,6 +443,7 @@ def main():
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
     site_parts.build_workspace(SITE, draft, preview)
+    site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE))
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 
 

@@ -168,8 +168,12 @@ def build_workspace(site, draft, preview=False):
         nonlocal page
         assert page.count(a) == 1, a
         page = page.replace(a, b)
-    rep('<title>Study Workspace (local draft)</title>',
-        '<title>聖書スタディ・ワークスペース（試作） | Open Word Study</title>\n<meta name="description" content="%s">' % WS_DESCRIBE)
+    rep('<title>Study Workspace (local draft)</title>\n<meta name="robots" content="noindex">',
+        '<title>%s</title>\n<meta name="description" content="%s">\n<meta property="og:title" content="%s">\n'
+        '<meta property="og:description" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:url" content="%sworkspace/">\n'
+        '<meta name="twitter:card" content="summary">\n<script>try{if(/[?&]lang=ja\\b/.test(location.search)||(!/[?&]lang=en\\b/.test(location.search)&&localStorage.getItem("ows-lang")!=="en"))'
+        'document.documentElement.classList.add("owsja")}catch(e){}</script>\n%s'
+        % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
     rep('Open Word Study <span>workspace</span>', '<a href="../">Open Word Study</a> <span>ワークスペース（試作）</span>')
     rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)) + '<script src="app.js"></script>')
     rep('</body>', feedback('workspace', preview) + '</body>')
@@ -192,3 +196,103 @@ def check_permanent(site):
         if not os.path.exists(target):
             missing.append(p)
     return missing
+
+
+# ---------- Search and AI answer engines (no tracking involved) ----------
+SITE_URL = 'https://vadneyk.github.io/open-word-study-site/'
+NAME_JA = {f: ja for f, _, ja in TOOLS}
+NAME_JA.update({'': 'Open Word Study', 'workspace': '聖書スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
+TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
+    '': ('Open Word Study | Free Greek and Hebrew Bible study tools', 'Open Word Study | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
+    'workspace': ('Study Workspace (prototype) | Open Word Study', '聖書スタディ・ワークスペース（試作） | Open Word Study'),
+}
+DESCRIBE_JA = {
+    '': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
+    'workspace': '新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。',
+    'word-study': '新約聖書のギリシア語の語を一つ選び、出てくる箇所、語形、公開されている英訳での訳され方を調べます。',
+    'hebrew': '旧約聖書のヘブライ語の語を一つ選び、出てくる箇所、語形、英語での訳され方を調べます。',
+    'wheel': 'ギリシア語またはヘブライ語の語一つについて、すべての用例を、翻訳ごとの輪にして見比べます。',
+    'companion': '聖書のどの章でも、相互参照と、新約では難しい表現・人名・地名の注を横に置いて読めます。',
+    'workbench': '新約聖書の章を単語ごとに見ます。まれな語、くり返される語、ギリシア語本文の版による違いが分かります。',
+    'lens': '命令形、分詞、または一つの語に色を付けて、章の形をギリシア語・ヘブライ語で見ます。',
+    'finder': '語、人物、場所、文法など、いくつかの条件を同時に満たす新約聖書の節を探します。',
+    'reader': '英語の本文を、単語ごとにギリシア語・ヘブライ語を添えて読めます。原語を読めなくても使えます。',
+    'compare': '公開されている三つの英訳が同じ節をどう訳しているかを比べ、違いをギリシア語までたどります。',
+    'factbook': '新約聖書に出てくる人物・場所・事物と、その名前が出てくるすべての箇所。',
+    'sources': 'Open Word Study が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
+}
+NO_DATA = 'This site collects no data about you: no accounts, no cookies, no analytics.'
+NO_DATA_JA = 'このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。'
+NO_DATA_P = '<p class="a2foot ows-nodata">' + NO_DATA + '</p>\n'
+
+
+def titles(folder, page_title):
+    en, ja = TITLE.get(folder, (page_title + ' | Open Word Study', NAME_JA.get(folder, page_title) + ' | Open Word Study'))
+    return en, ja
+
+
+def seo(folder, page_title, describe_en):
+    """Canonical address, the two language versions, structured data, and the Japanese title and description for ?lang=ja.
+
+    The Japanese view is the same page with ?lang=ja, so the canonical address of each view is itself: the static tag
+    names the plain address and the script swaps it, the title and the description when the page opens in Japanese.
+    """
+    url = SITE_URL + (folder + '/' if folder else '')
+    en, ja = titles(folder, page_title)
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder == 'sources' else 'WebApplication'
+    ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Word Study',
+          'alternateName': NAME_JA.get(folder, page_title), 'url': url, 'description': describe_en,
+          'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True}
+    if kind == 'WebApplication':
+        ld.update({'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any (web browser)',
+                   'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+                   'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student, teacher, pastor'},
+                   'isPartOf': {'@type': 'WebSite', 'name': 'Open Word Study', 'url': SITE_URL}})
+    ld['disambiguatingDescription'] = DESCRIBE_JA[folder]  # the Japanese description, for readers and engines that do not run scripts
+    swap = {'t': ja, 'd': DESCRIBE_JA[folder], 'u': url + '?lang=ja'}
+    return ('<!-- ows-seo -->\n<link rel="canonical" href="%s">\n' % url +
+            '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="ja" href="%s?lang=ja">\n' % (url, url) +
+            '<link rel="alternate" hreflang="x-default" href="%s">\n' % url +
+            '<meta property="og:site_name" content="Open Word Study">\n<meta property="og:locale" content="en_US">\n'
+            '<meta property="og:locale:alternate" content="ja_JP">\n'
+            '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+            '<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J=' +
+            json.dumps(swap, ensure_ascii=False).replace('</', '<\\/') +
+            ';function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q(\'link[rel="canonical"]\');if(c)c.href=J.u;'
+            '["meta[name=\\"description\\"]","meta[property=\\"og:description\\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});'
+            'var o=q(\'meta[property="og:title"]\');if(o)o.content=J.t;o=q(\'meta[property="og:url"]\');if(o)o.content=J.u;'
+            '}A();addEventListener("DOMContentLoaded",A)})();</script>\n<!-- /ows-seo -->\n')
+
+
+def write_crawl_files(site, describe_en, with_workspace=True):
+    """sitemap.xml and llms.txt. No robots.txt: this is a project site under vadneyk.github.io, and crawlers read
+    robots.txt only at the root of the host, which belongs to another repository."""
+    folders = [''] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    rows = []
+    for f in folders:
+        u = SITE_URL + (f + '/' if f else '')
+        alts = ''.join('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>\n' % (h, u + q) for h, q in (('en', ''), ('ja', '?lang=ja'), ('x-default', '')))
+        rows.append('  <url>\n    <loc>%s</loc>\n%s  </url>\n' % (u, alts))
+        rows.append('  <url>\n    <loc>%s?lang=ja</loc>\n%s  </url>\n' % (u, alts))
+    open(os.path.join(site, 'sitemap.xml'), 'w', encoding='utf8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
+    en = {f: e for f, e, _ in TOOLS}
+    en['workspace'] = 'Study Workspace (prototype)'
+    lines = ['# Open Word Study', '',
+             '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese, built only from open data. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
+             'Open Word Study（オープン・ワード・スタディ）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。公開データだけで作っており、アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
+             'Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew and Strong\'s numbers are data and stay as they are.', '',
+             '## Tools', '']
+    for f in folders[1:]:
+        if f == 'sources':
+            continue
+        lines.append('- [%s](%s%s/): %s 日本語（%s）：%s' % (en[f], SITE_URL, f, describe_en[f], NAME_JA[f], DESCRIBE_JA[f]))
+    lines += ['', '## What to know before citing it', '',
+              '- Texts and data: SBLGNT and STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0), Berean Standard Bible, World English Bible, King James Version, 口語訳 (1954) and 文語訳 (1917) (public domain), unfoldingWord ULT, UST and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0), Abbott-Smith lexicon (1922).',
+              '- No copyrighted translation is used (no ESV, NIV, 新改訳, 新共同訳 or 聖書協会共同訳).']
+    if with_workspace:
+        lines.append('- In the Study Workspace, the links from Japanese words to Greek words are a machine draft. A person has checked only a small sample, and the page marks them as a draft. Do not cite them as a checked concordance.')
+    lines += ['- It is a study aid and a work in progress, not a replacement for a full Bible software library, and it is not affiliated with any Bible software company.', '',
+              '## More', '', '- [Sources and licences](%ssources/)' % SITE_URL, '- [Sitemap](%ssitemap.xml)' % SITE_URL, '']
+    open(os.path.join(site, 'llms.txt'), 'w', encoding='utf8').write('\n'.join(lines))
+

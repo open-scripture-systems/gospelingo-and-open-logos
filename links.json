@@ -32,11 +32,15 @@
   "i18n/ja.json",
   "jpnm-review/",
   "workspace/",
-  "ja/workspace/"
+  "ja/workspace/",
+  "sitemap.xml",
+  "llms.txt"
  ],
  "not_live_yet": [
   "workspace/",
-  "ja/workspace/"
+  "ja/workspace/",
+  "sitemap.xml",
+  "llms.txt"
  ],
  "artifacts": [
   {

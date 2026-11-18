@@ -11,11 +11,13 @@ import json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_parts
+import build_site
 
 ROOT = site_parts.ROOT
 SITE = os.path.join(ROOT, 'site')
 OLD = '<a href="../">Open Word Study</a><span>Free Bible study tools from open data</span>'
 FB = re.compile(r'<!-- ows-feedback -->.*?</script>\n', re.S)
+SEO = re.compile(r'<!-- ows-seo -->.*?<!-- /ows-seo -->\n', re.S)
 README = """
 ## Permanent links
 
@@ -46,7 +48,20 @@ def main():
     # 1. tool pages and sources: two insertions, nothing else
     for folder, _, _ in site_parts.TOOLS:
         p = os.path.join(live, folder, 'index.html')
-        s = FB.sub('', read(p))
+        if folder == 'sources':  # plain text, no data: taken whole from the build, like the home page
+            write(p, read(os.path.join(SITE, 'sources', 'index.html')))
+            continue
+        s = SEO.sub('', FB.sub('', read(p)))
+        # search and answer engines: full title, canonical address, language versions, structured data
+        title = re.search(r'<title>(.*?)</title>', s).group(1).split(' | ')[0]
+        full = site_parts.titles(folder, title)[0]
+        s = s.replace('<title>%s</title>' % re.search(r'<title>(.*?)</title>', s).group(1), '<title>%s</title>' % full, 1)
+        s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % full, s, count=1)
+        assert s.count('<meta name="description"') == 1, folder
+        s = s.replace('<meta name="description"', site_parts.seo(folder, title, build_site.DESCRIBE[folder]) + '<meta name="description"')
+        if 'ows-nodata' not in s:
+            assert s.count('</p></footer>') == 1, (folder, 'footer not as expected')
+            s = s.replace('</p></footer>', '</p>' + site_parts.NO_DATA_P.strip() + '</footer>')
         if 'class="a2ws"' not in s:
             assert s.count(OLD) == 1, (folder, 'top bar not as expected')
             s = s.replace(OLD, OLD.replace('</a><span>', '</a>' + site_parts.WS_LINK.format(home='../') + '<span>'))
@@ -56,8 +71,8 @@ def main():
     # 2. home: the built page, after checking that it is the live page plus the new entry and the button
     home_live = FB.sub('', read(os.path.join(live, 'index.html')))
     entry = re.search(r'    <li><a class="tool" href="./workspace/">.*?</li>\n', built).group(0)
-    same = FB.sub('', built).replace(entry, '').replace('\n\n</html>', '\n</html>') == home_live.replace(entry, '').replace('\n\n</html>', '\n</html>')
-    assert same, 'the live home page differs from this build in more than the new entry: someone changed it; rebuild from their source first'
+    body = lambda t: SEO.sub('', FB.sub('', t)).split('<div class="wrap"', 1)[1].split('<footer>')[0].replace(entry, '')
+    assert body(built) == body(home_live), 'the live home page content differs from this build in more than the new entry: someone changed it; rebuild from their source first'
     write(os.path.join(live, 'index.html'), built)
     # 3. Japanese strings: every string the live file has must keep its value
     old, new = json.loads(read(os.path.join(live, 'i18n', 'ja.json'))), json.loads(read(os.path.join(SITE, 'i18n', 'ja.json')))
@@ -71,6 +86,8 @@ def main():
     shutil.copytree(os.path.join(SITE, 'workspace'), os.path.join(live, 'workspace'))
     write(os.path.join(live, 'ja', 'workspace', 'index.html'), read(os.path.join(SITE, 'ja', 'workspace', 'index.html')))
     shutil.copy(os.path.join(SITE, 'NOTICE.md'), os.path.join(live, 'NOTICE.md'))
+    for f in ('sitemap.xml', 'llms.txt'):
+        shutil.copy(os.path.join(SITE, f), os.path.join(live, f))
     shutil.copy(os.path.join(ROOT, 'LICENSE'), os.path.join(live, 'LICENSE'))
     r = read(os.path.join(live, 'README.md'))
     if '## Permanent links' not in r:
