@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Guided study for classes: three more studies (word study in the original language, passage exegesis, a short reading and prayer), all marked as drafts until a pastor or teacher checks them. A teacher can now write a study in the browser, save it as a file or copy a link that carries it; a student who opens the link gets the study and the passage on their own device. Students can print their answers or save a hand-in file, which the teacher opens read only. Nothing is sent to this site.",
+  "ja": "学びの手引きを授業で使えるようにしました。新しく三つの学び（原語の語句研究、聖書箇所の釈義、短いみことばの黙想）を加えました。どれも牧師や先生が確認するまでは下書きと表示します。先生はブラウザで学びを作り、ファイルに保存したり、学びを含むリンクをコピーしたりできます。リンクを開いた学生の端末に、その学びと箇所が入ります。学生は答えを印刷したり、提出用ファイルに保存したりでき、先生はそれを読むだけの画面で開けます。このサイトには何も送られません。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "The volunteer review of the draft Kougo-yaku links now has a Send button at the end: the answers reach the site's private Google Form directly, so nobody has to copy and paste them into an email.",
   "ja": "口語訳の対応づけの確認ページの最後に「回答を送る」ボタンを付けました。回答はみことば工房の Google フォームに直接届くので、コピーしてメールで送る必要はなくなりました。"
  },

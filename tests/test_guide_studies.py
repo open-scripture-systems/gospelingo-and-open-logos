@@ -1,0 +1,142 @@
+"""Guided study in the workspace: several studies, a teacher's own study written in the browser, sharing a study
+as a file or a link, a hand-in file a teacher opens read only, and a print view. Uses the same page harness as
+test_workspace.py (Playwright, built data)."""
+import json
+import unittest
+from pathlib import Path
+
+import test_workspace as tw
+from test_workspace import sync_playwright, DATA
+
+
+@unittest.skipUnless(sync_playwright and (DATA / "manifest.json").exists(), "needs Playwright and built data")
+class GuideStudies(unittest.TestCase):
+    setUpClass = tw.Page.__dict__['setUpClass']      # the same local server and browser, without re-running Page's tests
+    tearDownClass = tw.Page.__dict__['tearDownClass']
+
+    def guided(self, width=1440, hash_=""):
+        page = self.browser.new_page(viewport={"width": width, "height": 900 if width > 900 else 740})
+        self.errors = []
+        page.on("pageerror", lambda e: self.errors.append(str(e)))
+        page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+        page.goto(self.url + hash_)
+        page.wait_for_selector(".vs", state="attached")
+        if not hash_:
+            page.evaluate("document.querySelector('#layoutPick').value = 'guided'; document.querySelector('#layoutPick').dispatchEvent(new Event('change'))")
+        page.wait_for_selector(".guide #gpick")
+        return page
+
+    def test_four_studies_come_with_the_workspace(self):
+        page = self.guided()
+        opts = page.eval_on_selector_all("#gpick option", "os => os.map(o => o.textContent)")
+        self.assertEqual(opts[:4], ["聖書箇所の基本的な学び", "原語の語句研究", "聖書箇所の釈義", "短いみことばの黙想"])
+        page.select_option("#gpick", "wordstudy")
+        self.assertIn("語を選ぶ", page.inner_text(".guide h3"))
+        self.assertIn("0/8", page.inner_text(".guide"))
+        self.assertEqual(self.errors, [])
+        page.close()
+
+    def test_teacher_writes_a_study_and_shares_it_by_link(self):
+        page = self.guided()
+        page.click(".gteach summary")
+        page.click('button[data-g="new"]')
+        page.fill('input[data-f="title"]', "ヨハネ1章の光")
+        page.fill('input[data-f="author"]', "テスト先生")
+        page.fill('input[data-f="h"][data-i="0"]', "光ということばを探す")
+        page.fill('textarea[data-f="q"][data-i="0"]', "光はどこに何回出てきますか。")
+        page.select_option('select[data-f="open"][data-i="0"]', "gsearch")
+        page.click('button[data-g="eadd"]')
+        page.fill('input[data-f="h"][data-i="1"]', "<b>まとめ</b>")
+        page.click('button[data-g="esave"]')
+        page.wait_for_selector(".guide #gpick")
+        self.assertIn("光ということばを探す", page.inner_text(".guide h3"))
+        self.assertIn("テスト先生", page.inner_text(".gdraft"))
+        self.assertIn("先生や学生が作った", page.inner_text(".gdraft"))   # not labelled as the site's own draft
+        self.assertEqual(page.locator(".guide b:text-is('まとめ')").count(), 0)   # markup is shown as text, never run
+        # the link carries the study; a new browser (a student) opening it gets the study and the passage
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        page.evaluate("window.workspace.go('Jhn', 3, 1)")
+        page.click(".gteach summary")
+        page.click('button[data-g="link"]')
+        page.wait_for_function("document.querySelector('#gsay').textContent.length > 0")
+        link = page.evaluate("navigator.clipboard.readText()")
+        self.assertIn("#study=", link)
+        self.assertIn("&at=Jhn.3", link)
+        page.close()
+        student = self.browser.new_context(viewport={"width": 414, "height": 740})
+        sp = student.new_page()
+        errs = []
+        sp.on("pageerror", lambda e: errs.append(str(e)))
+        sp.goto(self.url + link[link.index("#"):])
+        sp.wait_for_selector(".guide #gpick")
+        self.assertIn("ヨハネ1章の光", sp.inner_text(".guide"))
+        self.assertIn("学びを追加しました", sp.inner_text("#gsay"))
+        self.assertIn("3", sp.inner_text(".guide p.small"))           # John 3
+        self.assertNotIn("study=", sp.url)                            # the hash is cleared after import
+        self.assertEqual(sp.evaluate("document.documentElement.scrollWidth"), 414)
+        self.assertEqual(errs, [])
+        student.close()
+
+    def test_a_broken_link_is_refused_politely(self):
+        page = self.guided(hash_="#study=bm90LWpzb24")
+        self.assertIn("読める学びではありません", page.inner_text("#gsay"))
+        self.assertEqual(self.errors, [])
+        page.close()
+
+    def test_hand_in_file_opens_read_only(self):
+        page = self.guided()
+        page.fill("#gnote", "初めにことばがあった、を何度も読んだ。")
+        page.on("dialog", lambda d: d.accept("山田"))
+        with page.expect_download() as got:
+            page.click('button[data-g="handin"]')
+        path = got.value.path()
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        self.assertEqual(data["kind"], "ows-handin")
+        self.assertEqual(data["name"], "山田")
+        self.assertEqual(data["notes"]["0"], "初めにことばがあった、を何度も読んだ。")
+        # the teacher opens it in their own workspace
+        teacher = self.browser.new_context()
+        tp = teacher.new_page()
+        tp.goto(self.url)
+        tp.wait_for_selector(".vs", state="attached")
+        tp.evaluate("document.querySelector('#layoutPick').value = 'guided'; document.querySelector('#layoutPick').dispatchEvent(new Event('change'))")
+        tp.wait_for_selector(".guide #gpick")
+        tp.click(".gteach summary")
+        tp.set_input_files("#gfile", path)
+        tp.wait_for_selector(".ghand")
+        text = tp.inner_text(".guide")
+        self.assertIn("山田", text)
+        self.assertIn("初めにことばがあった", text)
+        self.assertEqual(tp.locator(".guide textarea").count(), 0)   # read only
+        tp.click('button[data-g="hclose"]')
+        tp.wait_for_selector("#gnote")
+        self.assertEqual(tp.input_value("#gnote"), "")             # the student's answers did not enter the teacher's own
+        teacher.close()
+        page.close()
+
+    def test_study_file_round_trip_and_print(self):
+        page = self.guided()
+        page.select_option("#gpick", "exegesis")
+        page.click(".gteach summary")
+        with page.expect_download() as got:
+            page.click('button[data-g="file"]')
+        data = json.loads(Path(got.value.path()).read_text(encoding="utf-8"))
+        self.assertEqual(data["kind"], "ows-study")
+        self.assertEqual(len(data["steps"]), 10)
+        page.set_input_files("#gfile", got.value.path())
+        page.wait_for_function("document.querySelector('#gsay') && document.querySelector('#gsay').textContent.includes('聖書箇所の釈義')")
+        with page.expect_popup() as pop:
+            page.evaluate("window.print = () => {}")
+            page.click('button[data-g="print"]')
+        pw = pop.value
+        pw.evaluate("window.print = () => {}")
+        pw.wait_for_load_state()
+        self.assertIn("書の背景", pw.inner_text("body"))
+        self.assertIn("先生や学生が作った", pw.inner_text(".foot"))   # the imported copy is the user's own
+        pw.close()
+        self.assertEqual(self.errors, [])
+        page.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
