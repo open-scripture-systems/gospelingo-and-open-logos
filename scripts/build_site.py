@@ -134,16 +134,25 @@ LANG_JS = """<script data-home="__HOME__">
     var esc = function (s) { return s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&'); };
     var refRe = new RegExp('^(' + Object.keys(D.books).sort(function (a, b) { return b.length - a.length; }).map(esc).join('|') + ') (\\\\d+)(?::(\\\\d+(?:[-,]\\\\d+)*))?$');
     var abbrRe = new RegExp('^(' + Object.keys(D.bookAbbr).join('|') + ') (\\\\d+):(\\\\d+)$');
+    var OT = Object.keys(D.bookAbbr).slice(0, 39), page = (location.pathname.replace(/\\/(index\\.html)?$/, '').split('/').pop() || '');
+    /* Hebrew or Greek? The Hebrew word study, a Hebrew word (#H...) or an Old Testament chapter (#Gen.1) is Hebrew. */
+    function hebrew() { var h = location.hash.slice(1); return page === 'hebrew' || /^H\\d/.test(h) || OT.indexOf(h.split(/[.\\/]/)[0]) >= 0; }
+    var phrases = (D.grammarPhrases || []).map(function (p) { return [new RegExp(p[0], 'gi'), p[1]]; });
+    var tidy = (D.grammarTidy || []).map(function (p) { return [new RegExp(p[0], 'g'), p[1]]; });
     function gram(s) {
-      var parts = s.split(/(\\s+|[·|,\\/-]+)/), hit = false, out = [];
+      phrases.forEach(function (p) { s = s.replace(p[0], p[1]); });
+      var parts = s.split(/(\\s+|[·|,\\/-]+)/), hit = false, out = [], heb = hebrew();
       for (var i = 0; i < parts.length; i++) {
         var w = parts[i];
         if (!/[A-Za-z0-9]/.test(w)) { out.push(w); continue; }
-        var g = D.grammar[w.toLowerCase()];
+        var g = (!heb && D.grammarGreek && D.grammarGreek[w.toLowerCase()]) || D.grammar[w.toLowerCase()];
         if (g === undefined) return null;
         hit = true; out.push(g);
       }
-      return hit ? out.join('').replace(/ +/g, ' ').trim() : null;
+      if (!hit) return null;
+      var r = out.join('').replace(/ +/g, ' ').trim();
+      tidy.forEach(function (p) { r = r.replace(p[0], p[1]); });
+      return r;
     }
     function tr(s) {
       if (D.text[s] !== undefined) return D.text[s];
@@ -154,6 +163,10 @@ LANG_JS = """<script data-home="__HOME__">
       for (var i = 0; i < pats.length; i++) {
         m = pats[i][0].exec(s);
         if (m) return pats[i][1].replace(/\\{g:\\$(\\d)\\}/g, function (_, n) { return gram(m[n]) || m[n]; })
+          .replace(/\\{l:\\$(\\d)\\}/g, function (_, n) {  // a list of names with notes in brackets, set in Japanese punctuation
+            var x = m[n].replace(/ \\(([^)]*)\\)/g, '（$1）').replace(/, /g, '、');
+            (D.listTerms || []).forEach(function (t) { x = x.split(t[0]).join(t[1]); });
+            return x; })
           .replace(/\\{\\$(\\d)\\}/g, function (_, n) { return tr(m[n]) || D.books[m[n]] || m[n]; })
           .replace(/\\$(\\d)/g, function (_, n) { return m[n]; });
       }
@@ -168,6 +181,7 @@ LANG_JS = """<script data-home="__HOME__">
       var r = null;
       if (k.indexOf(' ') < 0 && D.text[k] !== undefined && !p.matches(oneWordIn)) r = null;
       else r = tr(k);
+      if (p.tagName === 'OPTION' && D.grammarMenu && D.grammarMenu[k.toLowerCase()]) r = D.grammarMenu[k.toLowerCase()];
       if (r === null && p.matches(gramIn)) r = gram(k);
       if (r === null && p.closest(abbrIn) && D.bookAbbr[k]) r = D.bookAbbr[k];
       if (r === null && p.tagName === 'OPTION' && D.books[k]) r = D.books[k];
@@ -189,10 +203,20 @@ LANG_JS = """<script data-home="__HOME__">
       el.textContent = ''; el.appendChild(frag); el.setAttribute('data-ja', '1');
     }
     var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+    /* A label that is a list of books with a number ("John 1, Revelation 4"), as the charts give screen readers. */
+    function list(v) {
+      var parts = v.split(/, */), out = [];
+      for (var i = 0; i < parts.length; i++) {
+        var m = /^(.+?) (\\d+)$/.exec(parts[i]);
+        if (!m || !D.books[m[1]]) return null;
+        out.push(D.books[m[1]] + ' ' + m[2]);
+      }
+      return out.length > 1 ? out.join('、') : null;
+    }
     function attrs(el) {
       for (var i = 0; i < ATTRS.length; i++) {
         var v = el.getAttribute(ATTRS[i]);
-        if (v && /[A-Za-z]/.test(v)) { var r = tr(norm(v)); if (r !== null && r !== v) el.setAttribute(ATTRS[i], r); }
+        if (v && /[A-Za-z]/.test(v)) { var r = tr(norm(v)); if (r === null) r = list(norm(v)); if (r !== null && r !== v) el.setAttribute(ATTRS[i], r); }
       }
     }
     function sweep(top) {
@@ -209,7 +233,11 @@ LANG_JS = """<script data-home="__HOME__">
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note) { var note = document.createElement('p'); note.className = 'owsja-note'; note.textContent = D.note; bar.parentNode.insertBefore(note, bar.nextSibling); }
+    if (bar && D.note) {
+      var note = document.createElement('p'); note.className = 'owsja-note';
+      note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
+      bar.parentNode.insertBefore(note, bar.nextSibling);
+    }
     sweep(document.body);
     [].forEach.call(document.querySelectorAll('.owslang-btn'), function (b) { b.textContent = D.switch.toEn; b.lang = 'en'; });
     new MutationObserver(function (ms) {
@@ -385,6 +413,8 @@ def main():
     draft, preview = '--draft' in sys.argv, '--preview' in sys.argv
     ja = sys.argv[sys.argv.index('--ja') + 1] if '--ja' in sys.argv else 'kougo'  # the workspace's Japanese text
     ws_text = site_parts.variant(draft, ja)
+    with_ws = '--no-workspace' not in sys.argv  # a release of fixes only leaves the workspace, and every link to it, out
+    bar = BAR if with_ws else BAR.replace(site_parts.WS_LINK, '')
     if os.path.exists(SITE):
         shutil.rmtree(SITE)
     os.makedirs(SITE)
@@ -392,7 +422,8 @@ def main():
         s = open(os.path.join(F, src), encoding='utf8').read()
         if folder == '':  # the workspace comes first in the list of tools, described as this build holds it
             assert s.count('  <h2>All the tools</h2>\n  <ul>\n') == 1
-            s = s.replace('  <h2>All the tools</h2>\n  <ul>\n', '  <h2>All the tools</h2>\n  <ul>\n' + ws_text['li'])
+            if with_ws:
+                s = s.replace('  <h2>All the tools</h2>\n  <ul>\n', '  <h2>All the tools</h2>\n  <ul>\n' + ws_text['li'])
         for other, (_, ofolder) in PAGES.items():
             s = s.replace('https://claude.ai/artifact/' + other, rel(folder, ofolder))
         s = s.replace(' target="_blank" rel="noopener"', '') if folder == '' else s
@@ -411,10 +442,10 @@ def main():
         size = len(gzip.compress(s.encode()))
         weight = f' About {size / 1e6:.1f} MB to download the first time.' if size > 300000 else ''
         loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
-                   '<noscript><p class="owsload">This tool needs JavaScript turned on.</p></noscript>\n')
+                   '<noscript><p class="owsload">This tool needs JavaScript turned on. このツールには JavaScript が必要です。</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + ACTS2 + TEXT_CSS +
-             (ERROR + BAR.format(home=home) + loading if folder else HOME_BAR) +
+             (ERROR + bar.format(home=home) + loading if folder else HOME_BAR) +
              landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + TEXT_JS + LANG_JS.replace('__HOME__', home) +
              site_parts.feedback(folder or 'home', preview) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
@@ -433,7 +464,7 @@ def main():
     title = re.search(r'<title>(.*?)</title>', s).group(1)
     s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles('sources', title)[0])
     i = s.index('<div class="wrap">')
-    s = (HEAD + TEXT_EARLY + LANG_EARLY + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + BAR.format(home='../') + landmark(s[i:]) +
+    s = (HEAD + TEXT_EARLY + LANG_EARLY + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
          FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback('sources', preview) + '\n</html>\n')
     os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
     open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
@@ -441,20 +472,22 @@ def main():
     os.makedirs(os.path.join(SITE, 'i18n'), exist_ok=True)
     with open(os.path.join(F, 'i18n', 'ja.json'), encoding='utf8') as f:
         strings = json.load(f)
-    strings['text']['Study Workspace'] = 'スタディ・ワークスペース'
-    strings['text'][ws_text['en']] = ws_text['ja']
+    if with_ws:
+        strings['text']['Study Workspace'] = 'スタディ・ワークスペース'
+        strings['text'][ws_text['en']] = ws_text['ja']
     with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
         json.dump(strings, f, ensure_ascii=False, indent=1)
     # jpnm-review is built apart (build_public_review.py) and lives on the live site; its /ja/ path is made here
-    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'workspace', 'jpnm-review'}):
+    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'jpnm-review'} | ({'workspace'} if with_ws else set())):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../../' + folder + '/' if folder else '../'
         open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else '')))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
-    site_parts.build_workspace(SITE, draft, preview, ja)
-    site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE), True, draft, ja)
+    if with_ws:
+        site_parts.build_workspace(SITE, draft, preview, ja)
+    site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE), with_ws, draft, ja)
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 
 

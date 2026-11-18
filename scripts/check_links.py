@@ -34,12 +34,15 @@ def main():
         print('%s: %d permanent paths, %d missing %s' % (d, len(L['permanent']), len(missing), missing or ''))
         return 1 if missing else 0
     bad = 0
+    live_extra = [x for x in ('sitemap.xml', 'llms.txt', 'ja/jpnm-review/') if '--after' in sys.argv]  # new with the release just made
     for p in L['permanent']:
-        if p in L['not_live_yet'] and '--all' not in sys.argv:
+        if p in L['not_live_yet'] and '--all' not in sys.argv and p not in live_extra:
             print('wait  %s (not published yet)' % p)
             continue
         code, body = get(L['site'] + p)
         ok = code == 200 and (not p.endswith('/') and '?' not in p and p != '' or 'Open Word Study' in body or 'Freedom Bible' in body)
+        if ok and p == '' and '--after' in sys.argv:
+            ok = 'ows-seo' in body  # the page being served is the new build, not a cached older one
         if p.startswith('ja/') and ok:
             ok = '?lang=ja' in body  # the /ja/ paths are redirect pages into the Japanese view
         if p == '?lang=ja' and ok:

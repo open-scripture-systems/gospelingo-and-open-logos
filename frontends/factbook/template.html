@@ -98,6 +98,9 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const ref = n => `${NAMES[B[Math.floor(n / 1e6)]]} ${Math.floor(n / 1e3) % 1e3}:${n % 1e3}`;
 const refLink = n => `<a href="../reader/#${B[Math.floor(n / 1e6)]}.${Math.floor(n / 1e3) % 1e3}.${n % 1e3}">${ref(n)}</a>`;
 const IDS = Object.keys(E).sort((a, b) => E[b][8].length - E[a][8].length);
+// Entries whose one-line summary in the data passes a verdict on a whole group: the fuller sentence, which gives the
+// passages, is shown alone. The data itself is not rewritten.
+const NO_BRIEF = { G5330: 1 };  // Pharisee
 let kind = 'all', cur = 'G2424G';
 if (location.hash && E[location.hash.slice(1)]) cur = location.hash.slice(1);
 
@@ -123,7 +126,7 @@ function show(i) {
   const by = new Array(B.length).fill(0); refs.forEach(r => by[Math.floor(r / 1e6)]++);
   const rels = [['Parents', rel[0]], ['Siblings', rel[1]], ['Married to', rel[2]], ['Children', rel[3]]].filter(r => r[1].length);
   $('card').innerHTML = `<div class="box"><div class="title"><span class="big">${esc(name)}</span><span class="kind" style="--k:var(--${k})">${esc(KIND[k])}</span><span class="num">${refs.length} mentions in the NT</span></div>
-    ${brief ? `<p class="brief">${esc(brief)}</p>` : ''}<p class="short">${esc(short || desc)}</p>
+    ${brief && !NO_BRIEF[i] ? `<p class="brief">${esc(brief)}</p>` : ''}<p class="short">${esc(short || desc)}</p>
     ${gk.length ? `<p class="gnames"><span class="label">Greek name${gk.length > 1 ? 's' : ''}</span> ${gk.map(g => `<a href="${STUDY_URL}#${g}" target="_blank" rel="noopener"><span class="gk">${esc(DATA.lex[g])}</span> <span class="num">${g}</span></a>`).join(' · ')}</p>` : ''}
     ${rels.length ? `<dl class="rel">${rels.map(r => `<dt>${r[0]}</dt><dd>${r[1].map(link).join(', ')}</dd>`).join('')}</dl>` : ''}</div>
     <div class="two"><div class="box"><h2>Where the NT names ${esc(name)}</h2><svg id="bars" class="bars" role="img"></svg></div>

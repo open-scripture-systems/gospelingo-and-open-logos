@@ -3,6 +3,7 @@
     python3 scripts/ship_site.py --dry-run     everything except the push; prints what would change
     OWS_SHIP=yes python3 scripts/ship_site.py  the release (make ship). Only after Kentaro's tap for a new public page.
 
+OWS_WORKSPACE=no releases fixes to the pages that are already public and leaves the workspace out.
 OWS_DRAFT=1 puts the machine alignment into the workspace, labelled as a draft (the page starts with the banner on).
 Without it the alignment is left out. OWS_JA=bungo publishes the workspace with the Bungo-yaku (1917) as its Japanese
 text and no Kougo-yaku at all (and so no alignment either).
@@ -24,7 +25,9 @@ def main():
     if not dry and os.environ.get('OWS_SHIP') != 'yes':
         sys.exit('refusing: a release needs OWS_SHIP=yes (set it only after Kentaro approved what is new on the site)')
     draft = ['--draft'] if os.environ.get('OWS_DRAFT') == '1' else []
-    if os.environ.get('OWS_JA'):  # the workspace's Japanese text, for example OWS_JA=bungo to leave the Kougo-yaku out
+    if os.environ.get('OWS_WORKSPACE') == 'no':  # fixes to pages that are already public; the workspace is not released
+        draft = ['--no-workspace']
+    elif os.environ.get('OWS_JA'):  # the workspace's Japanese text, for example OWS_JA=bungo to leave the Kougo-yaku out
         draft += ['--ja', os.environ['OWS_JA']]
     run(sys.executable, 'scripts/build_site.py', *draft)
     run(sys.executable, '-m', 'unittest', 'discover', '-s', 'tests')
@@ -32,6 +35,7 @@ def main():
     live = os.path.join(tmp, 'site')
     run('git', *CRED, 'clone', '-q', '--depth', '3', REPO, live)
     run(sys.executable, 'scripts/site_overlay.py', live)
+    msg = os.environ.get('OWS_MESSAGE') or 'Study Workspace on the site, one navigation'
     run('git', 'add', '-A', cwd=live)
     run('git', '--no-pager', 'diff', '--cached', '--shortstat', cwd=live)
     deleted = subprocess.run(['git', 'diff', '--cached', '--name-only', '--diff-filter=D'], cwd=live, capture_output=True, text=True).stdout.split()
@@ -41,12 +45,12 @@ def main():
         return
     head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
     run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
-        'Study Workspace on the site, one navigation, feedback button', cwd=live)
+        msg, cwd=live)
     run('git', *CRED, 'push', '-q', 'origin', 'main', cwd=live)
     ok = False
     for _ in range(20):  # GitHub Pages takes a minute or two
         time.sleep(30)
-        if subprocess.run([sys.executable, 'scripts/check_links.py', '--all'], cwd=ROOT).returncode == 0:
+        if subprocess.run([sys.executable, 'scripts/check_links.py'] + ([] if os.environ.get('OWS_WORKSPACE') == 'no' else ['--all']) + ['--after', msg], cwd=ROOT).returncode == 0:
             ok = True
             break
     if not ok:

@@ -272,6 +272,7 @@ class LatinSearchTests(unittest.TestCase):
             self.assertExact('hebrew', q, k)
 
 
+    @unittest.skipUnless(os.path.exists(os.path.join(SITE, 'workspace', 'index.html')), 'this build leaves the workspace out')
     def test_workspace_is_part_of_the_site_with_one_navigation(self):
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -299,7 +300,8 @@ class LatinSearchTests(unittest.TestCase):
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
         # jpnm-review is built by build_public_review.py and lives only on the live site; the overlay keeps it
-        self.assertEqual([m for m in site_parts.check_permanent(SITE) if not m.startswith('jpnm-review')], [])
+        has_ws = os.path.exists(os.path.join(SITE, 'workspace', 'index.html'))
+        self.assertEqual([m for m in site_parts.check_permanent(SITE) if not m.startswith('jpnm-review') and (has_ws or 'workspace' not in m)], [])
 
     def test_feedback_button_only_when_a_form_is_connected_or_in_a_preview(self):
         import sys
@@ -314,7 +316,8 @@ class LatinSearchTests(unittest.TestCase):
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
-        for folder in [''] + TOOLS + ['sources', 'workspace']:
+        has_ws = os.path.exists(os.path.join(SITE, 'workspace', 'index.html'))
+        for folder in [''] + TOOLS + ['sources'] + (['workspace'] if has_ws else []):
             s = page(folder)
             url = site_parts.SITE_URL + (folder + '/' if folder else '')
             self.assertEqual(s.count('<link rel="canonical" href="%s">' % url), 1, folder)
@@ -330,20 +333,39 @@ class LatinSearchTests(unittest.TestCase):
             self.assertIn(site_parts.NO_DATA, page(folder), folder)
         with open(os.path.join(SITE, 'sitemap.xml'), encoding='utf8') as f:
             sm = f.read()
-        self.assertIn('<loc>%sworkspace/?lang=ja</loc>' % site_parts.SITE_URL, sm)
+        self.assertEqual('<loc>%sworkspace/?lang=ja</loc>' % site_parts.SITE_URL in sm, has_ws)
+        self.assertIn('<loc>%sreader/?lang=ja</loc>' % site_parts.SITE_URL, sm)
         with open(os.path.join(SITE, 'llms.txt'), encoding='utf8') as f:
             ll = f.read()
-        with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
-            m = json.load(f)
-        # what the pages say about the workspace must match what this build holds
-        self.assertEqual('machine draft' in ll, m['alignment']['present'])
-        self.assertEqual('machine draft' in page(), m['alignment']['present'])
-        self.assertEqual('口語訳' in ll, 'kougo' in m['texts'])
-        self.assertEqual('Kougo-yaku' in page(), 'kougo' in m['texts'])
-        self.assertEqual(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'kougo')), 'kougo' in m['texts'])
-        self.assertIn(m['ja'], m['texts'])
+        self.assertEqual('workspace/' in ll, has_ws)
+        self.assertEqual('href="../workspace/"' in page('reader'), has_ws)  # no link to a page that is not there
+        self.assertEqual('href="./workspace/"' in page(), has_ws)
         for church in ('Acts 2', 'Acts2', 'Gracepoint'):
-            self.assertNotIn(church, ll + page() + page('workspace'))
+            self.assertNotIn(church, ll + page())
+        if has_ws:
+            with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
+                m = json.load(f)
+            # what the pages say about the workspace must match what this build holds
+            self.assertEqual('machine draft' in ll, m['alignment']['present'])
+            self.assertEqual('machine draft' in page(), m['alignment']['present'])
+            self.assertEqual('口語訳' in ll, 'kougo' in m['texts'])
+            self.assertEqual('Kougo-yaku' in page(), 'kougo' in m['texts'])
+            self.assertEqual(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'kougo')), 'kougo' in m['texts'])
+            self.assertIn(m['ja'], m['texts'])
+
+    def test_verse_text_keeps_its_closing_quotes_and_has_no_source_markers(self):
+        d = os.path.join(SITE, 'finder', 'data')
+        with open(os.path.join(d, 'Mat.json'), encoding='utf8') as f:
+            mat = {v[0]: v[1] for v in json.load(f)}
+        self.assertTrue(mat[14029].startswith('\u201cCome,\u201d said Jesus.'), mat[14029][:40])
+        self.assertIn('three shelters, one for You', mat[17004])
+        for name in os.listdir(d):
+            with open(os.path.join(d, name), encoding='utf8') as f:
+                for v in json.load(f):
+                    self.assertNotIn('vvv', v[1], v[0])
+                    self.assertNotIn('\u2014', v[1], v[0])
+        self.assertNotIn('God s ', page('workbench') + open(os.path.join(SITE, 'workbench', 'data', 'Jhn.1.json'), encoding='utf8').read())
+        self.assertIn('NO_BRIEF', page('factbook'))
 
 
 if __name__ == '__main__':
