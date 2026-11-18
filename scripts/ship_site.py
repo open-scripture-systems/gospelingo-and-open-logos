@@ -28,6 +28,8 @@ def main():
     # Kentaro chose on 2026-11-17 (card 17, A) to publish the draft links labelled, so a release keeps them unless OWS_DRAFT=0;
     # a release without them would replace the live workspace and drop them silently.
     draft = [] if os.environ.get('OWS_DRAFT') == '0' else ['--draft']
+    for t in filter(None, os.environ.get('OWS_WITH', '').split(',')):  # held texts Kentaro approved, e.g. OWS_WITH=denmo
+        draft += ['--with', t]
     if os.environ.get('OWS_WORKSPACE') == 'no':  # fixes to pages that are already public; the workspace is not released
         draft = ['--no-workspace']
     elif os.environ.get('OWS_JA'):  # the workspace's Japanese text, for example OWS_JA=bungo to leave the Kougo-yaku out

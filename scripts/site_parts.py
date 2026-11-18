@@ -131,6 +131,8 @@ WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__};\n"
            "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
 KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
 KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
+HELD_TEXTS = ['denmo']
+WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']
 WS_DESCRIBE = ''  # set by variant(): what the workspace holds depends on the build
 
 
@@ -171,6 +173,9 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     # and each text only in t/<id>/, so the Japanese text can be swapped without rebuilding the data.
     skip_top = ['c'] + ([] if draft else ['align', 'ws-align', 'lex.align.json'])
     skip_text = [] if ja == 'kougo' else ['kougo']
+    # Texts that are built but not yet approved for the public site (new public content needs Kentaro's tap).
+    # 電網聖書: card k20-1118-bible-23. A build includes it only with --with denmo.
+    skip_text += [t for t in HELD_TEXTS if t not in WITH]
     out = os.path.join(site, 'workspace')
     if os.path.exists(out):
         shutil.rmtree(out)

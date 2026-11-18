@@ -13,7 +13,7 @@ site:
 
 # The site on this Mac only, with the feedback button in preview mode: http://127.0.0.1:8778/
 preview:
-	$(PY) scripts/build_site.py --draft --preview
+	$(PY) scripts/build_site.py --draft --preview --with denmo
 	$(PY) -m http.server 8778 --bind 127.0.0.1 --directory site
 
 ship-dry:
