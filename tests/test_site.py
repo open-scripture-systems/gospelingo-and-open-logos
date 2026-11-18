@@ -18,7 +18,7 @@ BUILT = os.path.exists(os.path.join(SITE, 'index.html'))  # site/ is a gitignore
 class SiteTests(unittest.TestCase):
     def test_home_says_free_and_open_before_the_tools(self):
         s = page()
-        self.assertLess(s.index('open data'), s.index('class="tool"'))
+        self.assertLess(s.index('Every source and its licence'), s.index('class="tool"'))
         self.assertLess(s.index('Free tools'), s.index('class="tool"'))
 
     def test_theme_comes_before_the_data(self):

@@ -312,7 +312,7 @@ TEXT_JS = """<script>
 })();
 </script>
 """
-FOOT = ('<footer><p class="a2foot">Built from open data; see <a href="{home}sources/">sources and licences</a>.</p>'
+FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p></footer>\n')
 
 
@@ -323,7 +323,7 @@ def landmark(body):
 
 SITE_URL = 'https://vadneyk.github.io/open-word-study-site/'
 DESCRIBE = {  # folder -> what the page says when the link is shared
-    '': 'Free Bible word study tools for Greek and Hebrew, built only from open data. No account, no cost.',
+    '': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
     'hebrew': 'Any Hebrew Old Testament word: where it appears, its forms, and how open English renderings carry it.',
     'wheel': 'One Greek or Hebrew word, every occurrence, one ring per open English translation.',
