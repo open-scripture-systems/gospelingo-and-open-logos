@@ -85,6 +85,7 @@ def main():
         shutil.rmtree(os.path.join(live, 'workspace'))
     shutil.copytree(os.path.join(SITE, 'workspace'), os.path.join(live, 'workspace'))
     write(os.path.join(live, 'ja', 'workspace', 'index.html'), read(os.path.join(SITE, 'ja', 'workspace', 'index.html')))
+    write(os.path.join(live, 'ja', 'jpnm-review', 'index.html'), read(os.path.join(SITE, 'ja', 'jpnm-review', 'index.html')))
     shutil.copy(os.path.join(SITE, 'NOTICE.md'), os.path.join(live, 'NOTICE.md'))
     for f in ('sitemap.xml', 'llms.txt'):
         shutil.copy(os.path.join(SITE, f), os.path.join(live, f))

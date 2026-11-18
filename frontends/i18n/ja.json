@@ -4,7 +4,7 @@
   "toJa": "日本語",
   "toEn": "English"
  },
- "note": "比べている翻訳（BSB、ULT、UST など）と語釈は英語です。日本語訳との比較は準備中です。",
+ "note": "比べている翻訳（BSB、ULT、UST など）、語釈、翻訳ノート、小見出し、人名・地名の説明は英語です。日本語訳との比較は準備中です。",
  "blocks": {
   "Free tools for studying the words of the Bible in Greek and Hebrew. No account and no cost, built only from open data.": "<1>聖書のことばをギリシャ語とヘブライ語で学ぶための無料ツールです。</1> アカウントも費用もいりません。公開データだけで作っています。",
   "Try one: read John 1:14 with the Greek under each word, see σκηνόω, \"to dwell\", in its 5 New Testament places, or δικαιοσύνη, \"righteousness\", in Matthew.": "試してみる：<1>ヨハネ 1:14 を、単語ごとにギリシャ語を添えて読む</1>、<2>σκηνόω「住む」が新約聖書で使われている5か所を見る</2>、<3>マタイの δικαιοσύνη「義」を見る</3>。",
@@ -316,7 +316,7 @@
    "{$1} $2:$3〜$4"
   ],
   [
-   "^([GH]\\d+) · (\\d+)× NT$",
+   "^([GH]\\d+[A-Za-z]?) · (\\d+)× NT$",
    "$1 · 新約 $2回"
   ],
   [
@@ -396,15 +396,15 @@
    "このツールのデータを読み込んでいます。初回は約 $1 MB をダウンロードします。"
   ],
   [
-   "^([GH]\\d+) · (\\d+)× in the NT$",
+   "^([GH]\\d+[A-Za-z]?) · (\\d+)× in the NT$",
    "$1 · 新約聖書に$2回"
   ],
   [
-   "^([GH]\\d+) · (\\d+)× in the Old Testament$",
+   "^([GH]\\d+[A-Za-z]?) · (\\d+)× in the Old Testament$",
    "$1 · 旧約聖書に$2回"
   ],
   [
-   "^([GH]\\d+) · (\\d+)×$",
+   "^([GH]\\d+[A-Za-z]?) · (\\d+)×$",
    "$1 · $2回"
   ],
   [
@@ -460,7 +460,7 @@
    "$1節"
   ],
   [
-   "^(.+) · Strong's ([GH]\\d+)$",
+   "^(.+) · Strong's ([GH]\\d+[A-Za-z]?)$",
    "{g:$1} · ストロング番号 $2"
   ]
  ],

@@ -34,13 +34,15 @@
   "workspace/",
   "ja/workspace/",
   "sitemap.xml",
-  "llms.txt"
+  "llms.txt",
+  "ja/jpnm-review/"
  ],
  "not_live_yet": [
   "workspace/",
   "ja/workspace/",
   "sitemap.xml",
-  "llms.txt"
+  "llms.txt",
+  "ja/jpnm-review/"
  ],
  "artifacts": [
   {

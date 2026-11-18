@@ -445,7 +445,8 @@ def main():
     strings['text'][ws_text['en']] = ws_text['ja']
     with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
         json.dump(strings, f, ensure_ascii=False, indent=1)
-    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'workspace'}):
+    # jpnm-review is built apart (build_public_review.py) and lives on the live site; its /ja/ path is made here
+    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'workspace', 'jpnm-review'}):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../../' + folder + '/' if folder else '../'
