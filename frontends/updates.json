@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Notes in the Study Workspace now belong to a verse: write a note on the verse you clicked, give it one of five highlight colours, see all your notes in a list, save them as a file or a backup and load a backup again. Notes you wrote before stay, as chapter notes.",
+  "ja": "スタディ・ワークスペースのメモを、節ごとに書けるようにしました。押した節にメモを書き、5色から色を付けられます。メモは一覧で見られ、ファイルやバックアップに保存し、バックアップを読み込むこともできます。前に書いたメモは、章のメモとして残っています。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Added Guided study to the Study Workspace: nine steps through one passage, with a note box for each, saved on your device and exportable as a file. It is a draft that a pastor or teacher has not checked yet, and the panel says so.",
   "ja": "スタディ・ワークスペースに「学びの手引き」を加えました。1つの箇所を9つの段階で学び、段階ごとにメモを書けます。メモはこの端末に保存され、ファイルにも書き出せます。まだ牧師や先生の確認を受けていない下書きで、パネルにもそう表示しています。"
  },

@@ -587,13 +587,19 @@ class Page(unittest.TestCase):
         page.evaluate("window.workspace.go('Jhn', 2, 1)")
         page.click('#rail [data-open="notes"]')
         page.wait_for_selector(".notes textarea")
-        page.fill(".notes textarea", "カナの婚礼 note")
+        page.fill(".notes textarea", "カナの婚礼 note")   # a note on John 2:1, the verse in view
+        page.click('.notes button[data-c="y"]')
+        self.assertEqual(page.locator('p.vs.hl-y[data-verse="1"]').count() > 0, True)   # the verse is highlighted
         with page.expect_download() as got:
-            page.click("[data-export]")
+            page.click("[data-md]")
         text = Path(got.value.path()).read_text(encoding="utf-8")
-        self.assertEqual(got.value.suggested_filename, "study-notes.txt")
-        self.assertIn("# John 2", text)
+        self.assertEqual(got.value.suggested_filename, "study-notes.md")
+        self.assertIn("2:1", text)
         self.assertIn("カナの婚礼 note", text)
+        with page.expect_download() as got:
+            page.click("[data-backup]")
+        data = json.loads(Path(got.value.path()).read_text(encoding="utf-8"))
+        self.assertEqual(data["notes"]["Jhn.2.1"]["text"], "カナの婚礼 note")
 
     @needs_draft
     def test_slice_end_to_end(self):
