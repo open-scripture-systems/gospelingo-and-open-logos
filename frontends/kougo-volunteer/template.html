@@ -1,4 +1,4 @@
-<title>口語訳 対応づけの確認</title>
+<title>口語訳 対応づけの確認 | みことば工房</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one question a screen, sized for a thumb. A notice band on top, the card, three answers at the bottom. */
@@ -32,6 +32,8 @@ main { max-width: 640px; margin: 0 auto; display: grid; gap: 14px; }
 button, input, textarea { font: inherit; color: inherit; }
 .notice { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 12px; }
 h1 { font-size: 20px; margin: 4px 0 0; text-wrap: balance; }
+.proj { margin: 0; font-size: 13px; color: var(--mute, #57534e); letter-spacing: .02em; }
+.proj span { margin-left: 6px; }
 h2 { font-size: 13px; color: var(--mute); margin: 0 0 4px; font-weight: 600; letter-spacing: .04em; }
 p { margin: 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 12px; min-width: 0; }
@@ -131,6 +133,7 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 6p
   function intro() {
     var ready = state.name.trim() && state.mode;
     return '<p class="notice" role="note"><b>ご注意：</b>このページの「ギリシア語と日本語の対応づけ」は、機械（AI）が作った下書きです。人による確認はまだされていません。聖書の解釈の根拠としては使わないでください。</p>' +
+      '<p class="proj" lang="ja">みことば工房 <span lang="en">Word of God Workshop</span></p>' +
       '<h1>口語訳とギリシア語の対応づけを確認する</h1>' +
       '<div class="card"><p>口語訳聖書（1954年）の日本語が、ギリシア語本文のどの語を訳したものかを、機械で結びつけました。それが正しいかどうかを、人の目で確かめていただきたいのです。</p>' +
       '<ol class="steps"><li>1画面に1つずつ、全部で' + ITEMS.length + '件あります。</li><li>「正しい」「違う」「わからない」のどれかを選びます。</li><li>途中でやめても、同じ端末で続きから再開できます。</li></ol>' +
