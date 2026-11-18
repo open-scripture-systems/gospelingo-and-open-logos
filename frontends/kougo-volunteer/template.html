@@ -46,6 +46,9 @@ input[type=text], textarea { width: 100%; border: 1px solid var(--line); border-
 .modes small { display: block; color: var(--mute); }
 .primary { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; padding: 12px 16px; font-weight: 600; cursor: pointer; }
 .primary:disabled { opacity: .45; cursor: default; }
+.small { font-size: .88em; color: var(--mute, inherit); }
+a.sendbtn { display: block; text-align: center; text-decoration: none; font-size: 1.05em; padding: 14px 16px; }
+details { margin-top: 12px; } summary { cursor: pointer; color: var(--accent); }
 .plain { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
 .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
 .bar > div { height: 100%; background: var(--accent); }
@@ -180,6 +183,15 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 6p
     });
     return lines.join('\n');
   }
+  /* The answers ride in the part of the link after "#", which browsers never send to a server; the site page reads
+   * them there and posts them to the site's Google Form (this page itself cannot reach Google). */
+  var SEND = 'https://vadneyk.github.io/open-word-study-site/review-send/';
+  function sendLink(c, left) {
+    var d = { page: 'kougo-review', name: state.name, mode: state.mode === 'greek' ? 'ギリシア語' : '英語の意味',
+      count: '正しい ' + c.ok + '、違う ' + c.wrong + '、わからない ' + c.unsure + (left ? '、未回答 ' + left : ''), text: resultText() };
+    var b = btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+    return SEND + '#r=' + b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
   function finish() {
     var c = { ok: 0, wrong: 0, unsure: 0 };
     ITEMS.forEach(function (x) { var a = state.v[x.no]; if (a && a.v) c[a.v]++; });
@@ -187,9 +199,11 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 6p
     return '<h1>ありがとうございました</h1><div class="card"><p>' + esc(state.name) + ' さんの回答：正しい ' + c.ok + '、違う ' + c.wrong + '、わからない ' + c.unsure +
       (left ? '、未回答 ' + left : '') + '</p>' +
       (shared === 'shared' ? '<p>回答は保存されました。このまま閉じてかまいません。</p>'
-        : '<p><b>最後のお願い：</b>下の「結果をコピー」を押して、このページを紹介した人に、メールやメッセージで貼り付けて送ってください。</p>' +
-          '<p><b>送っていただくまで、回答は届きません。</b>回答はこの端末の中にしか保存されていないためです。</p>' +
-          '<button class="primary" id="copy">結果をコピー</button><p class="save" id="copied" role="status"></p><pre id="result" tabindex="0">' + esc(resultText()) + '</pre>') +
+        : '<p><b>最後のお願い：</b>下の「回答を送る」を押してください。新しいタブが開いて、回答が届きます。</p>' +
+          '<p><a class="primary sendbtn" id="send" href="' + sendLink(c, left) + '" target="_blank" rel="noopener">回答を送る</a></p>' +
+          '<p class="small">お名前と答えが、みことば工房の Google フォームに届きます。読めるのはこのページの管理者だけです。</p>' +
+          '<details><summary>送れないとき</summary><p>下の「結果をコピー」を押して、このページを紹介した人に、メールやメッセージで貼り付けて送ってください。</p>' +
+          '<button class="plain" id="copy">結果をコピー</button><p class="save" id="copied" role="status"></p><pre id="result" tabindex="0">' + esc(resultText()) + '</pre></details>') +
       '</div><div class="nav"><button class="plain" id="review">回答を見直す</button>' + (left ? '<button class="primary" id="resume">未回答へ戻る</button>' : '') + '</div>' + ownerHTML();
   }
   /* the owner sees every reviewer's answers, read back from the shared store */

@@ -469,6 +469,14 @@ def main():
              site_parts.updates_banner('../') + '\n</html>\n')
         os.makedirs(os.path.join(SITE, plain), exist_ok=True)
         open(os.path.join(SITE, plain, 'index.html'), 'w', encoding='utf8').write(s)
+    # The page the claude.ai review page sends its answers through (it cannot reach Google itself): no index, no chrome
+    cfg = site_parts.feedback_config()
+    if cfg['endpoint']:
+        s = open(os.path.join(F, 'home', 'review-send.html'), encoding='utf8').read()
+        conf = {'endpoint': cfg['endpoint'], 'fields': cfg['fields']}
+        s = s.replace('__FBCONF__', json.dumps(conf, ensure_ascii=False).replace('</', '<\\/'))
+        os.makedirs(os.path.join(SITE, 'review-send'), exist_ok=True)
+        open(os.path.join(SITE, 'review-send', 'index.html'), 'w', encoding='utf8').write(s)
     # Japanese: the strings file, and /ja/ paths that open each page in Japanese
     os.makedirs(os.path.join(SITE, 'i18n'), exist_ok=True)
     with open(os.path.join(F, 'i18n', 'ja.json'), encoding='utf8') as f:

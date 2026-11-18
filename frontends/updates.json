@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "The volunteer review of the draft Kougo-yaku links now has a Send button at the end: the answers reach the site's private Google Form directly, so nobody has to copy and paste them into an email.",
+  "ja": "口語訳の対応づけの確認ページの最後に「回答を送る」ボタンを付けました。回答はみことば工房の Google フォームに直接届くので、コピーしてメールで送る必要はなくなりました。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Link sets in the Study Workspace: a Bible text or the Greek panel can now follow set B or C instead of A, so two or three passages stay open side by side. Click the letter on a panel's tab to change its set, or type \"set B\" in the command box. The top bar moves the set of the panel used last. Word Study, notes and the other study panels stay with set A.",
   "ja": "スタディ・ワークスペースにリンクセットを加えました。聖書本文とギリシア語のパネルは、A のほかにセット B や C に従えるので、二つ三つの箇所を並べて開いておけます。タブの文字を押すとセットが替わります（コマンド欄に「set B」と入力しても替わります）。上のバーは、最後に使ったパネルのセットを動かします。語の研究、ノートなど、ほかのパネルはセット A のままです。"
  },
