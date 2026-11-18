@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Click a Greek word in the Study Workspace to see a small card with its form, lemma, Strong's number and parsing spelled out, and buttons for Word Study, the lexicon, a note on the verse, and copy. Right-click shows the card without opening Word Study.",
+  "ja": "スタディ・ワークスペースでギリシア語の語を押すと、語形、見出し語、ストロング番号、解析を書いた小さなカードが出ます。語の研究、辞書、この節にメモ、コピーのボタンがあります。右クリックでは、語の研究を開かずにカードだけ出します。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Notes in the Study Workspace now belong to a verse: write a note on the verse you clicked, give it one of five highlight colours, see all your notes in a list, save them as a file or a backup and load a backup again. Notes you wrote before stay, as chapter notes.",
   "ja": "スタディ・ワークスペースのメモを、節ごとに書けるようにしました。押した節にメモを書き、5色から色を付けられます。メモは一覧で見られ、ファイルやバックアップに保存し、バックアップを読み込むこともできます。前に書いたメモは、章のメモとして残っています。"
  },
