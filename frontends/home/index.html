@@ -40,6 +40,22 @@ h2 + ul { margin-top: 12px; }
 .verse { margin-top: 32px !important; }
 .about { margin: 10px 0 0; max-width: 62ch; }
 .formerly { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+.sub { margin: 4px 0 0; color: var(--ink-2); max-width: 62ch; }
+/* The all-in-one workspace is shown as an app on purpose, so it reads as a different kind of thing from the single tools. */
+.allin { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 18px; align-items: center; margin: 26px 0 0;
+  padding: 20px; border-radius: 16px; background: #13263d; color: #eef4fb; }
+.allin .kicker { margin: 0; font: 600 13px var(--body); letter-spacing: .06em; color: #a9c7e8; }
+.allin h2 { margin: 2px 0 6px; font-size: 24px; color: #fff; }
+.allin p { margin: 0; color: #d6e2ef; max-width: 56ch; }
+.allin p.allin-lead { color: #fff; font-weight: 600; margin-bottom: 6px; }
+.allin-go { display: inline-block; margin-top: 14px; padding: 12px 20px; border-radius: 999px; background: #ffd166; color: #13263d;
+  font-weight: 700; text-decoration: none; }
+.allin-go:hover { background: #ffe08f; }
+.allin-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.allin-pic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 110px; }
+.allin-pic i { border-radius: 6px; background: #2a4a6e; border: 1px solid #4a7099; }
+.allin-pic i:first-child { grid-row: span 2; background: #34597f; }
+@media (max-width: 560px) { .allin { grid-template-columns: minmax(0, 1fr); } .allin-pic { display: none; } }
 .note { margin-top: 24px; font-size: 13px; color: var(--ink-2); }
 </style>
 
@@ -47,6 +63,7 @@ h2 + ul { margin-top: 12px; }
   <h1>Word of God Workshop</h1>
   <p class="formerly">Formerly Open Word Study.</p>
   <p class="lede"><strong>Free tools for studying the words of the Bible in Greek and Hebrew.</strong> No account and no cost, built only from open data.</p>
+  <!-- ows-allinone -->
   <p class="try">Try one: <a href="./reader/#Jhn.1.14">read John 1:14 with the Greek under each word</a>, see <a href="./wheel/#G4637/NT">σκηνόω, "to dwell", in its 5 New Testament places</a>, or <a href="./wheel/#G1343/Mat">δικαιοσύνη, "righteousness", in Matthew</a>.</p>
   <h2>Three ways to start</h2>
   <ol class="how">
@@ -54,7 +71,8 @@ h2 + ul { margin-top: 12px; }
     <li><b>From a word.</b> In <a href="./word-study/">Word Study</a>, type an English word like "love" or a spelling like "agape", and see everywhere it appears and how it is translated. For Old Testament words such as "hesed", use <a href="https://claude.ai/artifact/N7yjH4Rbx35e9ZV1sufgv2">Hebrew Word Study</a>.</li>
     <li><b>From a person or place.</b> In the <a href="./factbook/">Factbook</a>, find Peter or Jerusalem and open any verse that names them.</li>
   </ol>
-  <h2>All the tools</h2>
+  <h2>Single tools</h2>
+  <p class="sub">Simple pages for one thing at a time: one word, one chapter, one comparison.</p>
   <ul>
     <li><a class="tool" href="./reader/"><b>Interlinear Reader</b><span>Read the English with the Greek or Hebrew word under each word. Start here if you do not read the original languages.</span></a></li>
     <li><a class="tool" href="./compare/"><b>Compare Translations</b><span>Three open English translations of a New Testament verse, with differences traced back to the Greek.</span></a></li>

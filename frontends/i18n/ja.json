@@ -296,7 +296,13 @@
   "Updates": "更新情報",
   "What has been added or changed on this site, newest first.": "このサイトに加えたこと、変えたことを、新しい順に並べています。",
   "New updates": "更新情報があります",
-  "Your browser also remembers, on your device only, whether you closed the updates notice.": "更新情報のお知らせを閉じたかどうかも、お使いの端末のブラウザだけに保存されます。"
+  "Your browser also remembers, on your device only, whether you closed the updates notice.": "更新情報のお知らせを閉じたかどうかも、お使いの端末のブラウザだけに保存されます。",
+  "All-in-one study": "総合スタディ（全部まとめて）",
+  "Open the Study Workspace": "ワークスペースを開く",
+  "Single tools": "単体ツール（1つずつ）",
+  "Simple pages for one thing at a time: one word, one chapter, one comparison.": "1つのことだけを見たいときの、シンプルなページです。1つの語、1つの章、1つの比較。",
+  "Home": "ホーム",
+  "Everything in one screen. To use one thing at a time, the single tools are below.": "すべてを1つの画面で使えます。1つずつ使いたいときは、下の単体ツールへどうぞ。"
  },
  "patterns": [
   [

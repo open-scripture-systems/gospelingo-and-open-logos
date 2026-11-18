@@ -75,7 +75,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button>'
                '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span>')
 # One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
-BAR = ('<nav class="a2bar" aria-label="Site"><a href="{home}">Word of God Workshop</a>' + site_parts.WS_LINK +
+BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">Word of God Workshop</span>' + site_parts.WS_LINK +
        '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 
@@ -422,9 +422,8 @@ def main():
     for aid, (src, folder) in PAGES.items():
         s = open(os.path.join(F, src), encoding='utf8').read()
         if folder == '':  # the workspace comes first in the list of tools, described as this build holds it
-            assert s.count('  <h2>All the tools</h2>\n  <ul>\n') == 1
-            if with_ws:
-                s = s.replace('  <h2>All the tools</h2>\n  <ul>\n', '  <h2>All the tools</h2>\n  <ul>\n' + ws_text['li'])
+            assert s.count('  <!-- ows-allinone -->\n') == 1
+            s = s.replace('  <!-- ows-allinone -->\n', ws_text['section'] if with_ws else '')
         for other, (_, ofolder) in PAGES.items():
             s = s.replace('https://claude.ai/artifact/' + other, rel(folder, ofolder))
         s = s.replace(' target="_blank" rel="noopener"', '') if folder == '' else s

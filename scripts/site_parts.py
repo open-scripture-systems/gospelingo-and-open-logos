@@ -19,6 +19,10 @@ TOOLS = [
     ['finder', 'Verse Finder', '節の検索'], ['factbook', 'Factbook', '人名・地名事典'],
     ['sources', 'Sources and licences', '出典とライセンス'], ['updates', 'Updates', '更新情報'],
 ]
+HOUSE = '<svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>'
+# The home button: the same icon and word in the same corner of every page (the workspace menu uses the same icon)
+HOME_BTN = ('<style>.a2home{{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}}'
+            '.a2home .a2ico{{flex:none}}.a2name{{font-weight:600}}</style><a class="a2home" href="{home}">' + HOUSE + '<span>Home</span></a>')
 WS_LINK = '<a class="a2ws" href="{home}workspace/">Study Workspace</a>'
 WS_LINK_CSS = '<style>.a2bar .a2ws { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }</style>\n'
 
@@ -123,7 +127,7 @@ def feedback(page_name, preview=False):
     return FEEDBACK.replace('__CONFIG__', json.dumps(conf, ensure_ascii=False).replace('</', '<\\/'))
 
 
-WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__};\n"
+WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__, house: __HOUSE__};\n"
            "// One language choice for the whole site: ?lang= wins, then the choice made on any page (ows-lang), then Japanese.\n"
            "(function () { try { var m = /[?&]lang=(ja|en)\\b/.exec(location.search), o = localStorage.getItem('ows-lang'), w = localStorage.getItem('ws.lang');\n"
            "  if (m) { window.WS_LANG_FORCE = m[1]; localStorage.setItem('ows-lang', m[1]); }\n"
@@ -144,14 +148,17 @@ def variant(draft, ja):
                    'word study, side by side in tiles you can drag.' % (('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917') + (', the Denmo Bible draft in modern Japanese' if 'denmo' not in HELD_TEXTS else '')))
     DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
                                 % (('口語訳・文語訳' if both else '文語訳（大正改訳 1917）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '')))
-    en = ('The texts side by side in tiles you can drag: Japanese (%s, with furigana), the Greek with grammar under each word, '
-          'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku' if both else 'the Bungo-yaku of 1917') + (', and the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '')))
-    jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s（ふりがな付き）、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
-          % (('口語訳と文語訳' if both else '文語訳（大正改訳 1917）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '')))
+    en = ('The texts side by side in tiles you can drag: Japanese (%s), the Greek with grammar under each word, '
+          'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', and the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '')))
+    jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
+          % (('口語訳と文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '')))
     if draft:
         en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
         jp += '日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。'
-    return {'en': en, 'ja': jp, 'li': '    <li><a class="tool" href="./workspace/"><b>Study Workspace</b><span>%s</span></a></li>\n' % en}
+    section = ('  <section class="allin" aria-labelledby="allin-h"><div><p class="kicker">All-in-one study</p>'
+               '<h2 id="allin-h">Study Workspace</h2><p class="allin-lead">Everything in one screen. To use one thing at a time, the single tools are below.</p><p>%s</p><a class="allin-go" href="./workspace/">Open the Study Workspace</a></div>'
+               '<div class="allin-pic" aria-hidden="true"><i></i><i></i><i></i></div></section>\n' % en)
+    return {'en': en, 'ja': jp, 'section': section}
 
 
 def build_workspace(site, draft, preview=False, ja='kougo'):
@@ -213,7 +220,7 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         'document.documentElement.classList.add("owsja")}catch(e){}</script>\n%s'
         % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
     rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../"><span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
-    rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)) + '<script src="app.js"></script>')
+    rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<script src="app.js"></script>')
     rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)
     blob = page + ''.join(open(os.path.join(out, f), encoding='utf8').read() for f in WS_CODE)

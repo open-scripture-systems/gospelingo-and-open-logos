@@ -57,7 +57,9 @@ def main():
     rp = os.path.join(live, 'jpnm-review', 'index.html')
     page = read(rp)
     assert len(layer.findall(page)) == 1, 'review page: translation layer not as expected'
-    page = page.replace('<a href="../">Open Word Study</a>', '<a href="../">Word of God Workshop</a>')  # the site's name, 2026-11-18
+    new_nav = site_parts.HOME_BTN.format(home='../') + '<span class="a2name">Word of God Workshop</span>'  # home button and name, 2026-11-18
+    for old in ('<a href="../">Open Word Study</a>', '<a href="../">Word of God Workshop</a>'):
+        page = page.replace(old, new_nav)
     with open(rp, 'w', encoding='utf8') as f:
         f.write(layer.sub(lambda m: new_layer, page))
     r = read(os.path.join(live, 'README.md'))
