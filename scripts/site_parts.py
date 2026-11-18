@@ -131,7 +131,7 @@ WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__};\n"
            "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
 KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
 KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
-HELD_TEXTS = ['denmo']
+HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる)
 WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']
 WS_DESCRIBE = ''  # set by variant(): what the workspace holds depends on the build
 
@@ -141,13 +141,13 @@ def variant(draft, ja):
     global WS_DESCRIBE
     both = ja == 'kougo'
     WS_DESCRIBE = ('A free study workspace for the New Testament: Japanese (%s), Greek with grammar, English, a lexicon and '
-                   'word study, side by side in tiles you can drag.' % ('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917'))
+                   'word study, side by side in tiles you can drag.' % (('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917') + (', the Denmo Bible draft in modern Japanese' if 'denmo' not in HELD_TEXTS else '')))
     DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
-                                % ('口語訳・文語訳' if both else '文語訳（大正改訳 1917）'))
+                                % (('口語訳・文語訳' if both else '文語訳（大正改訳 1917）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '')))
     en = ('The texts side by side in tiles you can drag: Japanese (%s, with furigana), the Greek with grammar under each word, '
-          'English translations, a lexicon and Word Study. New Testament. A prototype.' % ('Kougo-yaku and Bungo-yaku' if both else 'the Bungo-yaku of 1917'))
+          'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku' if both else 'the Bungo-yaku of 1917') + (', and the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '')))
     jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s（ふりがな付き）、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
-          % ('口語訳と文語訳' if both else '文語訳（大正改訳 1917）'))
+          % (('口語訳と文語訳' if both else '文語訳（大正改訳 1917）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '')))
     if draft:
         en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
         jp += '日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。'
