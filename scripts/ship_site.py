@@ -4,8 +4,8 @@
     OWS_SHIP=yes python3 scripts/ship_site.py  the release (make ship). Only after Kentaro's tap for a new public page.
 
 OWS_WORKSPACE=no releases fixes to the pages that are already public and leaves the workspace out.
-OWS_DRAFT=1 puts the machine alignment into the workspace, labelled as a draft (the page starts with the banner on).
-Without it the alignment is left out. OWS_JA=bungo publishes the workspace with the Bungo-yaku (1917) as its Japanese
+The machine alignment is in the workspace by default, labelled as a draft (the page starts with the banner on);
+OWS_DRAFT=0 leaves it out. OWS_JA=bungo publishes the workspace with the Bungo-yaku (1917) as its Japanese
 text and no Kougo-yaku at all (and so no alignment either).
 """
 import os, subprocess, sys, tempfile, time
@@ -25,7 +25,9 @@ def main():
     dry = '--dry-run' in sys.argv
     if not dry and os.environ.get('OWS_SHIP') != 'yes':
         sys.exit('refusing: a release needs OWS_SHIP=yes (set it only after Kentaro approved what is new on the site)')
-    draft = ['--draft'] if os.environ.get('OWS_DRAFT') == '1' else []
+    # Kentaro chose on 2026-11-17 (card 17, A) to publish the draft links labelled, so a release keeps them unless OWS_DRAFT=0;
+    # a release without them would replace the live workspace and drop them silently.
+    draft = [] if os.environ.get('OWS_DRAFT') == '0' else ['--draft']
     if os.environ.get('OWS_WORKSPACE') == 'no':  # fixes to pages that are already public; the workspace is not released
         draft = ['--no-workspace']
     elif os.environ.get('OWS_JA'):  # the workspace's Japanese text, for example OWS_JA=bungo to leave the Kougo-yaku out

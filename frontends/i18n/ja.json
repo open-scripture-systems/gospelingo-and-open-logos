@@ -276,7 +276,7 @@
   "This site collects no data about you: no accounts, no cookies, no analytics.": "このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。",
   "This tool needs JavaScript turned on. このツールには JavaScript が必要です。": "このツールには JavaScript が必要です。",
   "Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.": "日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。",
-  "A Japanese comparison text. Used in Freedom Bible Review and, where a page says so, as a reading text. The 1954 and 1955 wording, unaltered.": "日本語の比較用の本文です。Freedom Bible Review で使い、ページに記載がある場合は読むための本文としても使います。1954年・1955年の本文を、変更せずに載せています。"
+  "A Japanese comparison text, used in Freedom Bible Review and as the Japanese reading text of the Study Workspace. Shown as it is, with nothing changed. The file is titled the 1954/1955 edition and reads as the original wording, but it has not yet been compared line by line with the Japan Bible Society's list of later corrections.": "日本語の比較用の本文で、Freedom Bible Review と、スタディ・ワークスペースの日本語本文に使っています。手を加えずにそのまま載せています。ファイルは「1954/1955年版」と題され、元の本文と思われる言い回しですが、日本聖書協会の「聖書語句訂正一覧」とはまだ一行ずつ照合していません。"
  },
  "patterns": [
   [

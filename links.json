@@ -37,14 +37,11 @@
   "llms.txt",
   "ja/jpnm-review/"
  ],
- "not_live_yet": [
-  "workspace/",
-  "ja/workspace/"
- ],
+ "not_live_yet": [],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",
-   "what": "Study Workspace prototype, shared with a seminary professor on 2026-11-17. Never delete it. When the workspace is on the site it becomes a notice with a link to the site (frontends/workspace/moved.html)."
+   "what": "Study Workspace prototype, shared with a seminary professor on 2026-11-17. Never delete it. Since 2026-11-18 it is a notice with a link to https://vadneyk.github.io/open-word-study-site/workspace/?lang=ja (frontends/workspace/moved.html)."
   }
  ],
  "redirects": {}
