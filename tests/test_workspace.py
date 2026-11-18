@@ -132,7 +132,7 @@ class DataLayer(unittest.TestCase):
         self.assertIn("prayer and fasting", load("t/kjv/Mat/17.json")["v"]["21"])
         for tid, n in self.manifest["stats"]["texts"].items():
             if tid != "grc":
-                self.assertGreater(n, 7900, tid)                 # a whole New Testament each
+                self.assertGreater(n, 5500 if tid == 'denmo' else 7900, tid)  # a whole New Testament each; 電網聖書 is 13 books
         for tid in ("bungo", "web", "kjv"):                      # 2 Corinthians 13 lines up with the Greek numbers
             self.assertEqual(load(f"t/{tid}/2Co/13.json")["lab"], {"12": "13:12-13", "13": "13:14"}, tid)
 
