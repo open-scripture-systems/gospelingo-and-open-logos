@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Added Word by word to the Study Workspace: every Greek word of the chapter in a table with its lemma, Strong's number, parsing in Japanese, gloss and how often it occurs in the New Testament, with the chapter's repeated and rare words listed above.",
+  "ja": "スタディ・ワークスペースに「語ごとの表」を加えました。章のギリシア語を1語1行の表にし、見出し語、ストロング番号、日本語の解析、語釈、新約での回数を並べます。上に、その章でくり返される語と、まれな語の一覧も出します。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Click a Greek word in the Study Workspace to see a small card with its form, lemma, Strong's number and parsing spelled out, and buttons for Word Study, the lexicon, a note on the verse, and copy. Right-click shows the card without opening Word Study.",
   "ja": "スタディ・ワークスペースでギリシア語の語を押すと、語形、見出し語、ストロング番号、解析を書いた小さなカードが出ます。語の研究、辞書、この節にメモ、コピーのボタンがあります。右クリックでは、語の研究を開かずにカードだけ出します。"
  },
