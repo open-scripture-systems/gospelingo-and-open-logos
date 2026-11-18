@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Added a fourth layout to the Study Workspace, Guided study: the guide beside the Bible text and the Greek, with cross references and notes below. Pick it from the Layout menu at the top.",
+  "ja": "スタディ・ワークスペースに4つ目のレイアウト「学びの手引き」を加えました。手引きの横に本文とギリシア語、下に関連箇所とメモが並びます。上の「レイアウト」から選べます。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Added Greek search to the Study Workspace: find verses by a Greek word in dictionary form or a Strong's number, with an optional grammar filter (for example aorist or imperative), and a second word joined by AND, OR, NOT or NEAR, in one book or the whole New Testament. The list can be saved as a file.",
   "ja": "スタディ・ワークスペースに「原語検索」を加えました。ギリシア語の見出し語かストロング番号で節を探せます。文法（アオリスト、命令法など）でしぼることができ、2つ目の語を「かつ」「または」「除く」「近接」でつなげます。範囲はこの書か新約全体です。結果の一覧はファイルに保存できます。"
  },
