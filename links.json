@@ -39,10 +39,7 @@
  ],
  "not_live_yet": [
   "workspace/",
-  "ja/workspace/",
-  "sitemap.xml",
-  "llms.txt",
-  "ja/jpnm-review/"
+  "ja/workspace/"
  ],
  "artifacts": [
   {

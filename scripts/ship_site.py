@@ -12,7 +12,8 @@ import os, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = 'https://github.com/VadneyK/open-word-study-site.git'
-CRED = ['-c', 'credential.helper=', '-c', 'credential.helper=!f() { echo username=VadneyK; echo "password=$(gh auth token -u VadneyK)"; }; f']
+# http.postBuffer: a release that refreshes the data is a large push, which the default buffer refuses (HTTP 400)
+CRED = ['-c', 'http.postBuffer=524288000', '-c', 'credential.helper=', '-c', 'credential.helper=!f() { echo username=VadneyK; echo "password=$(gh auth token -u VadneyK)"; }; f']
 
 
 def run(*a, cwd=ROOT, check=True):

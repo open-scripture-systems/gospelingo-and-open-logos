@@ -129,6 +129,8 @@ WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__};\n"
            "  if (m) { window.WS_LANG_FORCE = m[1]; localStorage.setItem('ows-lang', m[1]); }\n"
            "  else if (o && !(o === 'ja' && w === '\"both\"')) window.WS_LANG_FORCE = o;\n"
            "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
+KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
+KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
 WS_DESCRIBE = ''  # set by variant(): what the workspace holds depends on the build
 
 
@@ -183,6 +185,9 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     m['sources'] = [s for s in m['sources'] if s['id'] not in left]
     m['alignment'] = {'status': 'unverified', 'present': draft, 'default': 'on' if draft else 'off'}
     m['ja'] = ja
+    for src in m['sources']:
+        if src['id'] == 'kougo':  # the open question is stated wherever the text is shown
+            src['license'] = KOUGO_RISK_EN + ' ' + KOUGO_RISK_JA
     if not draft:
         m['rings']['draft'] = ''
     for t in skip_text:
