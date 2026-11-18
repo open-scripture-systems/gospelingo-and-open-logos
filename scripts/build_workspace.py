@@ -599,6 +599,74 @@ def write_macula(lex):
     return len(roles)
 
 
+MAC_BOOK = {"MAT": "Mat", "MRK": "Mrk", "LUK": "Luk", "JHN": "Jhn", "ACT": "Act", "ROM": "Rom", "1CO": "1Co", "2CO": "2Co", "GAL": "Gal",
+            "EPH": "Eph", "PHP": "Php", "COL": "Col", "1TH": "1Th", "2TH": "2Th", "1TI": "1Ti", "2TI": "2Ti", "TIT": "Tit", "PHM": "Phm",
+            "HEB": "Heb", "JAS": "Jas", "1PE": "1Pe", "2PE": "2Pe", "1JN": "1Jn", "2JN": "2Jn", "3JN": "3Jn", "JUD": "Jud", "REV": "Rev"}
+
+
+def write_macula_roles():
+    """Sentence parts for the Greek panel, from MACULA Greek (CC BY 4.0): the head word of each subject (A0), object (A1)
+    and indirect object (A2) of a verb, the verbs, and the predicate words, written per chapter to data/role/<book>/<ch>.json
+    as {verse: {word number in the workspace: part}}. Words are matched to the workspace's SBLGNT words in order, by their
+    letters; a word that does not match is left without a part. Returns (words marked, words not matched)."""
+    path = find("raw/macula/macula-greek-SBLGNT.tsv", "OWS_DATA", HOME_DATA)
+    if not path:
+        return (0, 0)
+    import unicodedata
+    def plain(t):
+        t = unicodedata.normalize("NFD", t)
+        return "".join(c for c in t if unicodedata.category(c)[0] == "L").lower().replace("ς", "σ")
+    words, part = defaultdict(list), {}
+    with open(path, encoding="utf-8") as f:
+        head = f.readline().rstrip("\n").split("\t")
+        col = {k: n for n, k in enumerate(head)}
+        for line in f:
+            r = line.rstrip("\n").split("\t")
+            if len(r) < len(head):
+                continue
+            m = re.match(r"(\w+) (\d+):(\d+)!(\d+)", r[col["ref"]])
+            if not m or m.group(1) not in MAC_BOOK:
+                continue
+            wid, role = r[col["xml:id"]], r[col["role"]]
+            words[(MAC_BOOK[m.group(1)], int(m.group(2)), int(m.group(3)))].append((wid, plain(r[col["text"]])))
+            if r[col["class"]] == "verb" and role in ("v", "vc", ""):
+                part.setdefault(wid, "v")
+            if role in ("p", "s", "o", "io", "o2"):
+                part[wid] = {"o2": "o"}.get(role, role)
+            for arg in r[col["frame"]].split():
+                name, _, ids = arg.partition(":")
+                tag = {"A0": "s", "A1": "o", "A2": "io"}.get(name)
+                for i in ids.split(";") if tag else ():
+                    part.setdefault(i, tag)
+    marked = missed = 0
+    out = defaultdict(dict)
+    for (book, ch, v), ws in words.items():
+        f = OUT / "t" / "grc" / book / f"{ch}.json"
+        if not f.exists():
+            continue
+        if (book, ch) not in out:
+            out[(book, ch)] = {"_v": {x["v"]: x["w"] for x in json.loads(f.read_text(encoding="utf-8"))["verses"]}}
+        mine = [w for w in out[(book, ch)]["_v"].get(v, []) if w.get("i") and w["i"] < 1000]
+        got, j = {}, 0
+        for wid, txt in ws:
+            k = j
+            while k < len(mine) and plain(mine[k]["t"]) != txt and k < j + 3:
+                k += 1
+            if k < len(mine) and plain(mine[k]["t"]) == txt:
+                if wid in part:
+                    got[str(mine[k]["i"])] = part[wid]
+                    marked += 1
+                j = k + 1
+            elif wid in part:
+                missed += 1
+        if got:
+            out[(book, ch)][str(v)] = got
+    for (book, ch), d in out.items():
+        d.pop("_v")
+        write(OUT / "role" / book / f"{ch}.json", d)
+    return (marked, missed)
+
+
 def write(path, obj, indent=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")),
@@ -848,10 +916,12 @@ def main():
     rend = read_renderings(data / "ows.sqlite")
     write_word_study(occ, rend, ja_of, lex)
     mac_n = write_macula(lex)
+    role_n = write_macula_roles()
+    print('MACULA sentence parts: marked', role_n[0], 'not matched', role_n[1])
     print('MACULA verbs:', mac_n)
     sources = [x for x in SOURCES if with_draft or not x.get("unverified")]
     if mac_n:
-        sources.append({"id": "macula", "name": "MACULA Greek Linguistic Datasets (SBLGNT)", "used": "Who does what: the usual subjects and objects of each verb (Word use panel)",
+        sources.append({"id": "macula", "name": "MACULA Greek Linguistic Datasets (SBLGNT)", "used": "Who does what: sentence parts under the Greek words, and the usual subjects and objects of each verb (Word use panel)",
                         "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://github.com/Clear-Bible/macula-greek",
                         "credit": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/",
                         "changes": "Counted subjects (A0) and objects (A1) per verb lemma; the semantic domain fields (UBS, used with permission) are not used."})

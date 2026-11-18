@@ -313,7 +313,8 @@
   "The site is hosted on GitHub Pages. Like any web host, GitHub may keep standard server logs, such as IP addresses; this site adds no tracking of its own.": "このサイトは GitHub Pages に置いています。ほかのウェブサーバーと同じく、GitHub は IP アドレスなどの通常の記録を残すことがあります。このサイト自身は、追跡するものを何も加えていません。",
   "Added a fourth layout to the Study Workspace, Guided study: the guide beside the Bible text and the Greek, with cross references and notes below. Pick it from the Layout menu at the top.": "スタディ・ワークスペースに4つ目のレイアウト「学びの手引き」を加えました。手引きの横に本文とギリシア語、下に関連箇所とメモが並びます。上の「レイアウト」から選べます。",
   "Added Word use to the Study Workspace: for a Greek verb, the words most often its subject and its object across the New Testament, counted from MACULA Greek (CC BY 4.0). Open it from the word card or the left menu.": "スタディ・ワークスペースに「語の使われ方」を加えました。ギリシア語の動詞について、新約全体で主語・目的語になることが多い語を、MACULA Greek（CC BY 4.0）から数えて並べます。語のカードか、左のメニューから開けます。",
-  "Who does what in a Greek sentence: the usual subjects and objects of each verb, counted for the Word use panel of the Study Workspace. Its semantic domain fields are not used.": "ギリシア語の文で「誰が何をするか」のデータです。動詞ごとに、主語・目的語になることが多い語を数え、スタディ・ワークスペースの「語の使われ方」で使っています。意味分類の項目は使っていません。"
+  "Who does what in a Greek sentence: the parts of each sentence (subject, verb, object) marked under the Greek words, and the usual subjects and objects of each verb in the Word use panel of the Study Workspace. Its semantic domain fields are not used.": "ギリシア語の文で「誰が何をするか」のデータです。スタディ・ワークスペースで、ギリシア語の語の下に文の成分（主語、動詞、目的語など）を表示し、「語の使われ方」で動詞ごとの主語・目的語を数えています。意味分類の項目は使っていません。",
+  "In the Study Workspace's Greek interlinear, a new switch shows the parts of each sentence under the words: subject, verb, object, indirect object and predicate, from MACULA Greek (CC BY 4.0).": "スタディ・ワークスペースのギリシア語逐語に、文の成分を表示する切り替えを加えました。語の下に、主語、動詞、目的語、間接目的語、補語が出ます。MACULA Greek（CC BY 4.0）の構文データからです。"
  },
  "patterns": [
   [
