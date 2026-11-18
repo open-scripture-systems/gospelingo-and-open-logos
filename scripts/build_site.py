@@ -383,11 +383,16 @@ def rel(from_dir, to_dir):
 
 def main():
     draft, preview = '--draft' in sys.argv, '--preview' in sys.argv
+    ja = sys.argv[sys.argv.index('--ja') + 1] if '--ja' in sys.argv else 'kougo'  # the workspace's Japanese text
+    ws_text = site_parts.variant(draft, ja)
     if os.path.exists(SITE):
         shutil.rmtree(SITE)
     os.makedirs(SITE)
     for aid, (src, folder) in PAGES.items():
         s = open(os.path.join(F, src), encoding='utf8').read()
+        if folder == '':  # the workspace comes first in the list of tools, described as this build holds it
+            assert s.count('  <h2>All the tools</h2>\n  <ul>\n') == 1
+            s = s.replace('  <h2>All the tools</h2>\n  <ul>\n', '  <h2>All the tools</h2>\n  <ul>\n' + ws_text['li'])
         for other, (_, ofolder) in PAGES.items():
             s = s.replace('https://claude.ai/artifact/' + other, rel(folder, ofolder))
         s = s.replace(' target="_blank" rel="noopener"', '') if folder == '' else s
@@ -434,7 +439,12 @@ def main():
     open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
     # Japanese: the strings file, and /ja/ paths that open each page in Japanese
     os.makedirs(os.path.join(SITE, 'i18n'), exist_ok=True)
-    shutil.copy(os.path.join(F, 'i18n', 'ja.json'), os.path.join(SITE, 'i18n', 'ja.json'))
+    with open(os.path.join(F, 'i18n', 'ja.json'), encoding='utf8') as f:
+        strings = json.load(f)
+    strings['text']['Study Workspace'] = 'スタディ・ワークスペース'
+    strings['text'][ws_text['en']] = ws_text['ja']
+    with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
+        json.dump(strings, f, ensure_ascii=False, indent=1)
     for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'workspace'}):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -442,8 +452,8 @@ def main():
         open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else '')))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
-    site_parts.build_workspace(SITE, draft, preview)
-    site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE))
+    site_parts.build_workspace(SITE, draft, preview, ja)
+    site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE), True, draft, ja)
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 
 

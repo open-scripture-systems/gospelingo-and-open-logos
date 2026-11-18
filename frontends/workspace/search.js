@@ -54,6 +54,7 @@
     el.classList.add('srch');
     function draw() {
       var m = WS.manifest, list = '';
+      if (!m.texts[S.text]) S.text = WS.ja();
       if (S.hits) {
         list = '<p class="count" role="status">「' + esc(S.q) + '」 ' + esc(WS.textInfo(S.text).short) + ' · ' + esc(S.where) + ' · ' +
           (S.busy ? esc(t('s_busy')) + '… ' : '') + S.total + ' ' + esc(t('s_verses')) + '</p>' +
@@ -121,6 +122,7 @@
   WS.search = function (q, text) {
     S.q = q;
     if (text && WS.manifest.texts[text]) S.text = text;
+    if (!WS.manifest.texts[S.text]) S.text = WS.ja();
     var p = WS.ensurePanel('search');
     if (p) p.api.setActive();
     var box = p && document.querySelector('.srch input');

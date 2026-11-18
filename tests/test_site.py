@@ -321,7 +321,8 @@ class LatinSearchTests(unittest.TestCase):
             self.assertIn('hreflang="ja" href="%s?lang=ja"' % url, s, folder)
             self.assertIn('application/ld+json', s, folder)
             self.assertIn(' | Open Word Study' if folder else 'Open Word Study | ', re.search(r'<title>(.*?)</title>', s).group(1), folder)
-            self.assertIn(site_parts.DESCRIBE_JA[folder], s, folder)
+            if folder != 'workspace':  # its description depends on the build (which Japanese text, draft links or not)
+                self.assertIn(site_parts.DESCRIBE_JA[folder], s, folder)
             self.assertNotIn('noindex', s, folder)
             for tracker in ('googletagmanager', 'google-analytics', 'gtag(', 'plausible', 'goatcounter', 'document.cookie'):
                 self.assertNotIn(tracker, s, (folder, tracker))
@@ -332,7 +333,15 @@ class LatinSearchTests(unittest.TestCase):
         self.assertIn('<loc>%sworkspace/?lang=ja</loc>' % site_parts.SITE_URL, sm)
         with open(os.path.join(SITE, 'llms.txt'), encoding='utf8') as f:
             ll = f.read()
-        self.assertIn('machine draft', ll)
+        with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
+            m = json.load(f)
+        # what the pages say about the workspace must match what this build holds
+        self.assertEqual('machine draft' in ll, m['alignment']['present'])
+        self.assertEqual('machine draft' in page(), m['alignment']['present'])
+        self.assertEqual('口語訳' in ll, 'kougo' in m['texts'])
+        self.assertEqual('Kougo-yaku' in page(), 'kougo' in m['texts'])
+        self.assertEqual(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'kougo')), 'kougo' in m['texts'])
+        self.assertIn(m['ja'], m['texts'])
         for church in ('Acts 2', 'Acts2', 'Gracepoint'):
             self.assertNotIn(church, ll + page() + page('workspace'))
 

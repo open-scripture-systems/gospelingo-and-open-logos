@@ -123,13 +123,16 @@ window.WS = (function () {
     }
     return pending[path];
   }
+  /* The Japanese text the layouts, search and the draft alignment start from. The build names it (manifest.ja), so a
+   * site can be published with one Japanese translation or another without a change to the page. */
+  function J() { return (manifest && manifest.ja) || 'kougo'; }
   function textPath(id, key) { return 't/' + id + '/' + (key || here()) + '.json'; }
   /* Load the named texts for the chapter in view, and the draft alignment only while the flag is on. */
   function load(ids) {
     var jobs = (ids || []).map(function (id) { return getJSON(textPath(id)); });
     if (state.align) {
       jobs.push(getJSON('align/' + here() + '.json'));
-      jobs.push(getJSON(textPath('kougo')));
+      jobs.push(getJSON(textPath(J())));
       if (!lexAlign) jobs.push(getJSON('lex.align.json').then(function (d) { lexAlign = d.strongs; }));
     }
     return Promise.all(jobs);
@@ -172,7 +175,7 @@ window.WS = (function () {
     return w && w.s === 'G3588' ? { u: 'a' } : null;
   }
   function stateText(l) { return l.u ? t('u_' + l.u) : t('st_' + l.st) + (l.by ? ' · ' + l.by : '') + (l.where ? ' · ' + t('inVerse') + ' ' + l.where : ''); }
-  function plainJa(v) { var ja = verse('kougo', v) || []; return ja.map(function (s) { return s[0]; }).join(''); }
+  function plainJa(v) { var ja = verse(J(), v) || []; return ja.map(function (s) { return s[0]; }).join(''); }
   function jaFor(v, i) {
     var ls = links(v), str = plainJa(v);
     for (var k = 0; k < ls.length; k++) if (ls[k].g.indexOf(i) >= 0) return ls[k].sp.map(function (p) { return str.slice(p[0], p[1]); }).join('…');
@@ -431,12 +434,12 @@ window.WS = (function () {
   }
   var DEFAULTS = {
     nichiei: function () {
-      add('kougo'); add('greek', { referencePanel: 'kougo', direction: 'right' });
+      add(J()); add('greek', { referencePanel: J(), direction: 'right' });
       add('bsb', { referencePanel: 'greek', direction: 'right' }); add('word', { referencePanel: 'bsb', direction: 'below' });
     },
     /* Passage study: Bible, commentary, details */
     passage: function () {
-      add('bsb'); add('kougo', { referencePanel: 'bsb', direction: 'within' });
+      add('bsb'); add(J(), { referencePanel: 'bsb', direction: 'within' });
       add('parallel', { referencePanel: 'bsb', direction: 'within' });
       add('commentary', { referencePanel: 'bsb', direction: 'right' });
       add('word', { referencePanel: 'commentary', direction: 'right' });
@@ -447,19 +450,22 @@ window.WS = (function () {
     word: function () {
       add('greek'); add('word', { referencePanel: 'greek', direction: 'right' });
       add('lexicon', { referencePanel: 'word', direction: 'right' });
-      add('kougo', { referencePanel: 'greek', direction: 'below' }); add('notes', { referencePanel: 'kougo', direction: 'within' });
-      dock.getPanel('kougo').api.setActive();
+      add(J(), { referencePanel: 'greek', direction: 'below' }); add('notes', { referencePanel: J(), direction: 'within' });
+      dock.getPanel(J()).api.setActive();
     }
   };
   /* Phone: the same panels as tabs in two stacked tiles (texts above, study below), as Logos and AndBible do.
    * A phone layout is saved under its own key so it never overwrites the desktop arrangement. */
-  var PHONE = {
-    nichiei: [['kougo', 'greek', 'bsb'], ['word', 'notes']],
-    passage: [['bsb', 'kougo', 'parallel'], ['commentary', 'word', 'notes']],
-    word: [['greek', 'kougo'], ['word', 'lexicon', 'notes']]
+  var PHONE_ = {
+    nichiei: [['@ja', 'greek', 'bsb'], ['word', 'notes']],
+    passage: [['bsb', '@ja', 'parallel'], ['commentary', 'word', 'notes']],
+    word: [['greek', '@ja'], ['word', 'lexicon', 'notes']]
   };
+  var PHONE = {};
+  function phoneRows(name) { return PHONE_[name].map(function (ids) { return ids.map(function (id) { return id === '@ja' ? J() : id; }); }); }
   function layoutKey(name) { return 'ws.layout.' + name + (narrow() ? '.phone' : ''); }
   function phoneLayout(name) {
+    PHONE[name] = phoneRows(name);
     PHONE[name].forEach(function (ids, row) {
       ids.forEach(function (id, n) {
         add(id, n ? { referencePanel: ids[0], direction: 'within' } : (row ? { referencePanel: PHONE[name][0][0], direction: 'below' } : undefined));
@@ -473,7 +479,7 @@ window.WS = (function () {
     var saved = fresh ? null : store.get(layoutKey(name), null);
     dock.clear();
     var ok = false;
-    if (saved) { try { dock.fromJSON(saved); ok = dock.panels.length > 0 && dock.panels.every(function (p) { return ITEM[p.id]; }); } catch (e) { ok = false; } }
+    if (saved) { try { dock.fromJSON(saved); ok = dock.panels.length > 0 && dock.panels.every(function (p) { return ITEM[p.id] && (!ITEM[p.id].text || manifest.texts[ITEM[p.id].text]); }); } catch (e) { ok = false; } }
     if (!ok) { dock.clear(); (narrow() ? phoneLayout : DEFAULTS[name])(name); }
     applying = false;
     retitle();
@@ -504,7 +510,7 @@ window.WS = (function () {
     var b = manifest.books[state.book], grid = '';
     for (var c = 1; c <= b.chapters; c++) grid += '<button data-ch="' + c + '"' + (c === state.ch ? ' aria-current="true"' : '') + ' aria-label="' + esc(b.en + ' ' + c) + '">' + c + '</button>';
     var lib = GROUPS.map(function (g) {
-      var items = ITEMS.filter(function (i) { return i.group === g[0]; });
+      var items = ITEMS.filter(function (i) { return i.group === g[0] && (!i.text || manifest.texts[i.text]); });  // a text left out of this build has no entry
       if (!items.length) return '';
       return '<div class="small">' + esc(state.lang === 'en' ? g[1].en : state.lang === 'ja' ? g[1].ja : g[1].ja + ' · ' + g[1].en) + '</div>' +
         items.map(function (i) { return '<button class="item" data-open="' + i.id + '">' + esc(itemName(i.id)) + '</button>'; }).join('');
@@ -578,7 +584,7 @@ window.WS = (function () {
     }).sort(function (a, b) { return lex[b].n - lex[a].n; });
     if (!hits.length) {
       /* not a place, a number or a Greek word: look for it in the text, Japanese in the 口語訳, anything else in the BSB */
-      if (api.search) return api.search(q, /[\u3040-\u30ff\u3400-\u9fff]/.test(q) ? 'kougo' : 'bsb');
+      if (api.search) return api.search(q, /[\u3040-\u30ff\u3400-\u9fff]/.test(q) ? J() : 'bsb');
       return say(t('notFound') + ' ' + q);
     }
     selectWord(state.v, null, hits[0]);
@@ -667,7 +673,7 @@ window.WS = (function () {
   }
 
   var api = {
-    state: state, store: store, T: T, t: t, on: on, emit: emit, esc: esc, $: $, narrow: narrow,
+    ja: J, state: state, store: store, T: T, t: t, on: on, emit: emit, esc: esc, $: $, narrow: narrow,
     getJSON: getJSON, load: load, text: text, verse: verse, label: label, pointer: pointer, lastVerse: lastVerse,
     links: links, plainJa: plainJa, jaFor: jaFor, linkFor: linkFor, stateText: stateText, refs: refs, lexAlign: function () { return lexAlign; },
     bookName: bookName, textName: textName, textInfo: textInfo, textClass: textClass, verseHTML: verseHTML, notSbl: notSbl,

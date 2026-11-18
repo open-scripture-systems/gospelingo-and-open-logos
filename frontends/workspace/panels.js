@@ -140,9 +140,9 @@
   function parallel(el) {
     function cols() {
       var saved = WS.store.get('ws.par.cols', null);
-      var c = saved || (state.lang === 'en' ? ['grc', 'bsb', 'web', 'kjv'] : state.lang === 'ja' ? ['kougo', 'bungo', 'grc'] : ['kougo', 'bungo', 'bsb', 'web', 'kjv']);
+      var c = saved || (state.lang === 'en' ? ['grc', 'bsb', 'web', 'kjv'] : state.lang === 'ja' ? [WS.ja(), 'kougo', 'bungo', 'grc'] : [WS.ja(), 'kougo', 'bungo', 'bsb', 'web', 'kjv']);
       c = ORDER.filter(function (id) { return c.indexOf(id) >= 0 && WS.textInfo(id); });
-      return c.length ? c : ['kougo'];
+      return c.length ? c : [WS.ja()];
     }
     function diffOn() { return WS.store.get('ws.par.diff', true); }
     el.addEventListener('click', function (ev) {

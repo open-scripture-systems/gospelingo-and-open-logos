@@ -129,11 +129,28 @@ WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__};\n"
            "  if (m) { window.WS_LANG_FORCE = m[1]; localStorage.setItem('ows-lang', m[1]); }\n"
            "  else if (o && !(o === 'ja' && w === '\"both\"')) window.WS_LANG_FORCE = o;\n"
            "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
-WS_DESCRIBE = ('A free study workspace for the New Testament: Japanese (Kougo-yaku, Bungo-yaku), Greek with grammar, English, '
-               'a lexicon and word study, side by side in tiles you can drag.')
+WS_DESCRIBE = ''  # set by variant(): what the workspace holds depends on the build
 
 
-def build_workspace(site, draft, preview=False):
+def variant(draft, ja):
+    """The sentences that say what is in the workspace, for this build: which Japanese text, and the draft links or not."""
+    global WS_DESCRIBE
+    both = ja == 'kougo'
+    WS_DESCRIBE = ('A free study workspace for the New Testament: Japanese (%s), Greek with grammar, English, a lexicon and '
+                   'word study, side by side in tiles you can drag.' % ('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917'))
+    DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
+                                % ('口語訳・文語訳' if both else '文語訳（大正改訳 1917）'))
+    en = ('The texts side by side in tiles you can drag: Japanese (%s, with furigana), the Greek with grammar under each word, '
+          'English translations, a lexicon and Word Study. New Testament. A prototype.' % ('Kougo-yaku and Bungo-yaku' if both else 'the Bungo-yaku of 1917'))
+    jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s（ふりがな付き）、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
+          % ('口語訳と文語訳' if both else '文語訳（大正改訳 1917）'))
+    if draft:
+        en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
+        jp += '日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。'
+    return {'en': en, 'ja': jp, 'li': '    <li><a class="tool" href="./workspace/"><b>Study Workspace</b><span>%s</span></a></li>\n' % en}
+
+
+def build_workspace(site, draft, preview=False, ja='kougo'):
     """Write site/workspace/ from frontends/workspace and its built data.
 
     Left out of every public build: the commentary texts (their printing is not traced yet, see SOURCES.md).
@@ -146,8 +163,12 @@ def build_workspace(site, draft, preview=False):
     has = bool(m['alignment'].get('present'))
     if draft:
         assert has, 'the workspace data has no draft alignment: run scripts/build_workspace.py --review-sheet --draft-alignment'
-    else:
-        assert not has, 'the workspace data holds the draft alignment: run scripts/build_workspace.py (no flag) before a plain build'
+        assert ja == 'kougo', 'the draft alignment is made on the Kougo-yaku: it cannot be shown without that text'
+    assert ja in m['texts'] and m['texts'][ja]['lang'] == 'ja', ja
+    # What a build leaves out is dropped here, by folder: the alignment lives only in align/, ws-align/ and lex.align.json,
+    # and each text only in t/<id>/, so the Japanese text can be swapped without rebuilding the data.
+    skip_top = ['c'] + ([] if draft else ['align', 'ws-align', 'lex.align.json'])
+    skip_text = [] if ja == 'kougo' else ['kougo']
     out = os.path.join(site, 'workspace')
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -155,11 +176,18 @@ def build_workspace(site, draft, preview=False):
     for f in WS_CODE:
         shutil.copy(os.path.join(WS, f), os.path.join(out, f))
     shutil.copytree(os.path.join(WS, 'vendor', 'dockview'), os.path.join(out, 'vendor', 'dockview'))
-    shutil.copytree(data, os.path.join(out, 'data'), ignore=lambda d, names: ['c'] if os.path.samefile(d, data) else [])
-    left = {v['source'] for v in m['commentaries'].values()}
+    shutil.copytree(data, os.path.join(out, 'data'), ignore=lambda d, names: skip_top if os.path.samefile(d, data) else
+                    skip_text if os.path.samefile(d, os.path.join(data, 't')) else [])
+    left = {v['source'] for v in m['commentaries'].values()} | (set() if draft else {'kougo-align'})
     m['commentaries'] = {}
     m['sources'] = [s for s in m['sources'] if s['id'] not in left]
     m['alignment'] = {'status': 'unverified', 'present': draft, 'default': 'on' if draft else 'off'}
+    m['ja'] = ja
+    if not draft:
+        m['rings']['draft'] = ''
+    for t in skip_text:
+        left.add(m['texts'].pop(t)['source'])
+    m['sources'] = [s for s in m['sources'] if s['id'] not in left]
     with open(os.path.join(out, 'data', 'manifest.json'), 'w', encoding='utf8') as f:
         json.dump(m, f, ensure_ascii=False, separators=(',', ':'))
     page = open(os.path.join(WS, 'index.html'), encoding='utf8').read()
@@ -184,7 +212,8 @@ def build_workspace(site, draft, preview=False):
         assert os.sep + 'c' + os.sep not in root_ + os.sep, root_
     n = sum(len(fs) for _, _, fs in os.walk(out))
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(out) for f in fs)
-    print('workspace    %8d files, %.1f MB, draft alignment %s, commentaries left out' % (n, size / 1e6, 'IN (labelled)' if draft else 'out'))
+    print('workspace    %8d files, %.1f MB, Japanese text %s%s, draft alignment %s, commentaries left out' %
+          (n, size / 1e6, ja, '' if ja == 'kougo' else ' (Kougo-yaku left out)', 'IN (labelled)' if draft else 'out'))
 
 
 def check_permanent(site):
@@ -264,7 +293,7 @@ def seo(folder, page_title, describe_en):
             '}A();addEventListener("DOMContentLoaded",A)})();</script>\n<!-- /ows-seo -->\n')
 
 
-def write_crawl_files(site, describe_en, with_workspace=True):
+def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='kougo'):
     """sitemap.xml and llms.txt. No robots.txt: this is a project site under vadneyk.github.io, and crawlers read
     robots.txt only at the root of the host, which belongs to another repository."""
     folders = [''] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
@@ -288,9 +317,9 @@ def write_crawl_files(site, describe_en, with_workspace=True):
             continue
         lines.append('- [%s](%s%s/): %s 日本語（%s）：%s' % (en[f], SITE_URL, f, describe_en[f], NAME_JA[f], DESCRIBE_JA[f]))
     lines += ['', '## What to know before citing it', '',
-              '- Texts and data: SBLGNT and STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0), Berean Standard Bible, World English Bible, King James Version, 口語訳 (1954) and 文語訳 (1917) (public domain), unfoldingWord ULT, UST and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0), Abbott-Smith lexicon (1922).',
+              '- Texts and data: SBLGNT and STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0), Berean Standard Bible, World English Bible, King James Version' + (', 口語訳 (1954)' if ja == 'kougo' and with_workspace else '') + ' and 文語訳 (1917) (public domain), unfoldingWord ULT, UST and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0), Abbott-Smith lexicon (1922).',
               '- No copyrighted translation is used (no ESV, NIV, 新改訳, 新共同訳 or 聖書協会共同訳).']
-    if with_workspace:
+    if with_workspace and draft:
         lines.append('- In the Study Workspace, the links from Japanese words to Greek words are a machine draft. A person has checked only a small sample, and the page marks them as a draft. Do not cite them as a checked concordance.')
     lines += ['- It is a study aid and a work in progress, not a replacement for a full Bible software library, and it is not affiliated with any Bible software company.', '',
               '## More', '', '- [Sources and licences](%ssources/)' % SITE_URL, '- [Sitemap](%ssitemap.xml)' % SITE_URL, '']

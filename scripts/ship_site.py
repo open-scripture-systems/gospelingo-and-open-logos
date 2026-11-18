@@ -4,7 +4,8 @@
     OWS_SHIP=yes python3 scripts/ship_site.py  the release (make ship). Only after Kentaro's tap for a new public page.
 
 OWS_DRAFT=1 puts the machine alignment into the workspace, labelled as a draft (the page starts with the banner on).
-Without it the workspace data must have been built without the alignment.
+Without it the alignment is left out. OWS_JA=bungo publishes the workspace with the Bungo-yaku (1917) as its Japanese
+text and no Kougo-yaku at all (and so no alignment either).
 """
 import os, subprocess, sys, tempfile, time
 
@@ -23,6 +24,8 @@ def main():
     if not dry and os.environ.get('OWS_SHIP') != 'yes':
         sys.exit('refusing: a release needs OWS_SHIP=yes (set it only after Kentaro approved what is new on the site)')
     draft = ['--draft'] if os.environ.get('OWS_DRAFT') == '1' else []
+    if os.environ.get('OWS_JA'):  # the workspace's Japanese text, for example OWS_JA=bungo to leave the Kougo-yaku out
+        draft += ['--ja', os.environ['OWS_JA']]
     run(sys.executable, 'scripts/build_site.py', *draft)
     run(sys.executable, '-m', 'unittest', 'discover', '-s', 'tests')
     tmp = tempfile.mkdtemp(prefix='ows-ship-')
