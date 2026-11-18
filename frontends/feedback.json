@@ -1,0 +1,10 @@
+{
+ "_readme": "Where the Feedback button sends a note. Empty endpoint: the button is left out of public builds (a preview build shows it and says it is not connected). No form is connected until Kentaro picks where feedback lands.",
+ "endpoint": "",
+ "fields": {
+  "message": "",
+  "page": "",
+  "lang": "",
+  "contact": ""
+ }
+}

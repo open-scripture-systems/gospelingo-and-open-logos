@@ -15,7 +15,7 @@
 body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--body); }
 .wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
 h1 { font: 700 28px/1.1 var(--greek); margin: 0; letter-spacing: .01em; text-wrap: balance; }
 .eyebrow:empty { display: none; }
 .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); margin-bottom: 6px; }
@@ -38,7 +38,8 @@ svg#wheel { width: 100%; height: auto; display: block; max-width: 520px; margin:
 .slice { cursor: pointer; transition: opacity .18s ease, transform .18s ease; transform-box: view-box; transform-origin: 50% 50%; }
 .dim .slice { opacity: .18; }
 .dim .slice.on { opacity: 1; }
-.ringname { font: 500 10.5px var(--mono); fill: var(--ink-2); letter-spacing: .04em; }
+.ringname { font: 600 12px var(--mono); fill: var(--ink); letter-spacing: .04em; paint-order: stroke; stroke: var(--sheet); stroke-width: 3.5px; stroke-linejoin: round; }
+.key { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); }
 .center-gk { font: 700 30px var(--greek); fill: var(--ink); }
 .center-sub { font: italic 15px var(--greek); fill: var(--ink-2); }
 .center-n { font: 500 12px var(--mono); fill: var(--ink-2); }
@@ -67,6 +68,8 @@ td .hl { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--hl) 35%, transpa
 tr.hide { display: none; }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
 .note a { color: inherit; }
+.lede a { color: var(--s1); }
+.detail a, td.ref a { color: var(--s1); }
 .tag { font: 12px var(--mono); }
 h1, h2 { font-family: var(--display); }
 body { font-family: var(--body); }
@@ -74,13 +77,14 @@ h1 { font-weight: 800; letter-spacing: -.01em; } h2 { font-weight: 800; }
 </style>
 
 <div class="wrap">
-  <header>
+  <div class="head">
     <div>
       <div class="eyebrow">Design study: for seminary students</div>
       <h1>Word Wheel</h1>
       <p class="lede">How a Greek or Hebrew word is carried into English. Each ring is one open translation; each slice groups the places it uses the same English word. Pick a slice to see where.</p>
+      <p class="lede">These four words are worked examples with every occurrence listed. For any other word, <a href="../word-study/">Greek Word Study</a> and <a href="../hebrew/">Hebrew Word Study</a> draw the same rings.</p>
     </div>
-  </header>
+  </div>
 
   <div class="controls">
     <span class="label" id="l-word">Word</span>
@@ -92,6 +96,7 @@ h1 { font-weight: 800; letter-spacing: -.01em; } h2 { font-weight: 800; }
   <div class="grid">
     <section class="panel" aria-label="Translation wheel">
       <svg id="wheel" viewBox="0 0 520 520" role="group" aria-label="Translation wheel"></svg>
+      <p class="key" id="key"></p>
       <div class="legend" id="legend" role="group" aria-label="Renderings"></div>
       <div class="detail" id="detail" aria-live="polite">Tap a slice or a row in the list.</div>
     </section>
@@ -114,9 +119,18 @@ const SCOPE_NAMES = { NT: 'New Testament', Mat: 'Matthew', OT: 'Old Testament' }
 const BOOKS = { Mat:'Matthew',Mrk:'Mark',Luk:'Luke',Jhn:'John',Act:'Acts',Rom:'Romans','1Co':'1 Corinthians','2Co':'2 Corinthians',Gal:'Galatians',Eph:'Ephesians',Php:'Philippians',Col:'Colossians','1Th':'1 Thessalonians','2Th':'2 Thessalonians','1Ti':'1 Timothy','2Ti':'2 Timothy',Tit:'Titus',Phm:'Philemon',Heb:'Hebrews',Jas:'James','1Pe':'1 Peter','2Pe':'2 Peter','1Jn':'1 John','2Jn':'2 John','3Jn':'3 John',Jud:'Jude',Rev:'Revelation' };
 if (DATA.names) Object.assign(BOOKS, DATA.names);
 const nice = r => { const [b, cv] = r.split(' '); return (BOOKS[b] || b) + ' ' + cv; };
+const refLink = r => { const [b, cv] = r.split(' '); return `<a href="../reader/#${b}.${cv.replace(':', '.')}">${nice(r)}</a>`; };
 let state = { sk: Object.keys(DATA.lemmas)[0], scope: 'NT', sel: null };
 try { const s = JSON.parse(localStorage.getItem('ww-state') || 'null'); if (s && DATA.lemmas[s.sk]) state = { ...state, sk: s.sk, scope: DATA.lemmas[s.sk].scopes[s.scope] ? s.scope : Object.keys(DATA.lemmas[s.sk].scopes)[0] }; } catch (e) {}
-const save = () => { try { localStorage.setItem('ww-state', JSON.stringify({ sk: state.sk, scope: state.scope })); } catch (e) {} };
+// Shareable links: #G1343/Mat opens that word and scope, and wins over the remembered state
+function readHash() {
+  const [sk, scope] = location.hash.slice(1).split('/'), w = DATA.lemmas[sk];
+  if (!w) return false;
+  state.sk = sk; state.scope = w.scopes[scope] ? scope : Object.keys(w.scopes)[0]; state.sel = null; return true;
+}
+readHash();
+const save = () => { try { localStorage.setItem('ww-state', JSON.stringify({ sk: state.sk, scope: state.scope })); } catch (e) {}
+  const h = '#' + state.sk + '/' + state.scope; if (location.hash !== h) history.replaceState(null, '', h); };
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -214,7 +228,7 @@ function renderDetail(view, label) {
   if (!label) { d.textContent = 'Tap a slice or a row in the list.'; return; }
   const parts = RING_ORDER.slice().reverse().map(v => {
     const r = view.wheel.rings.find(x => x.version === v); const s = r && r.slices.find(x => x.label === label);
-    return s ? `<b>${v}</b> ${s.count}: ${s.refs.map(nice).join(', ')}` : `<b>${v}</b> 0`;
+    return s ? `<b>${v}</b> ${s.count}: ${s.refs.map(refLink).join(', ')}` : `<b>${v}</b> 0`;
   });
   d.innerHTML = `<b>“${label}”</b><br>` + parts.join('<br>');
 }
@@ -229,7 +243,7 @@ function renderTable(view, cm) {
     const n = (seen[o.ref] = (seen[o.ref] || 0) + 1) - 1;
     const labels = vs.map(v => (keyOf[v + '|' + o.ref] || [])[n]);
     const on = state.sel && labels.includes(state.sel);
-    return `<tr class="${state.sel && !on ? 'hide' : ''}"><td class="ref">${nice(o.ref)}</td><td class="gk">${o.greek}<small>${o.translit} · ${o.morph}</small></td>` +
+    return `<tr class="${state.sel && !on ? 'hide' : ''}"><td class="ref">${refLink(o.ref)}</td><td class="gk">${o.greek}<small>${o.translit} · ${o.morph}</small></td>` +
       vs.map((v, i) => { const txt = o.renderings[v] || '<span class="label">not aligned</span>'; const lab = labels[i];
         return `<td>${lab && lab === state.sel ? `<span class="hl" style="--hl:${cm.map[lab]}">${txt}</span>` : txt}</td>`; }).join('') + '</tr>';
   }).join('');
@@ -249,6 +263,7 @@ function render(keepWheel) {
   const view = DATA.lemmas[state.sk].scopes[state.scope], cm = colorMap(view);
   RING_ORDER = RING_ALL.filter(v => view.wheel.rings.some(r => r.version === v));
   renderControls();
+  $('key').textContent = 'Rings, outside to inside: ' + RING_ORDER.slice().reverse().map(v => `${v} (${NAMES[v]})`).join(', ') + '.';
   if (!keepWheel) renderWheel(view, cm); else preview(null);
   renderLegend(view, cm); renderDetail(view, state.sel); renderTable(view, cm);
 }
@@ -256,5 +271,6 @@ function render(keepWheel) {
 $('note').innerHTML = 'A free study aid built only from open data, and a work in progress. Greek text and glosses: ' +
   DATA.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a> (${s.licence})`).join('; ') +
   '. This is a design study made for a conversation with Biola University and Talbot School of Theology students and faculty. It is not made by or affiliated with them, and its colours are chosen for the study, not official. Slices group renderings by their main English word, so “he will dwell” and “dwelling” sit together. Words a translation does not align one to one are shown as a dashed gap, not hidden. It does not use any copyrighted translation and is not affiliated with any Bible software company.';
+addEventListener('hashchange', () => { if (readHash()) render(); });
 render();
 </script>

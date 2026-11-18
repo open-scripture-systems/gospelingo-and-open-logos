@@ -272,5 +272,43 @@ class LatinSearchTests(unittest.TestCase):
             self.assertExact('hebrew', q, k)
 
 
+    def test_workspace_is_part_of_the_site_with_one_navigation(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        ws = page('workspace')
+        for folder, en, ja in site_parts.TOOLS:
+            self.assertIn('"%s"' % folder, ws)  # the rail lists every tool
+            self.assertIn('href="../workspace/"', page(folder), folder)  # and every tool links to the workspace
+        self.assertIn('href="./workspace/"', page())
+        self.assertNotIn('claude.ai', ws)
+        self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'c')))  # commentaries: printing not traced
+        with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
+            m = json.load(f)
+        self.assertEqual(m['commentaries'], {})
+        self.assertEqual(m['alignment']['status'], 'unverified')
+        if m['alignment']['present']:  # the machine alignment may only be there with the draft banner on from the start
+            self.assertEqual(m['alignment']['default'], 'on')
+        else:
+            self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'align')))
+        with open(os.path.join(SITE, 'ja', 'workspace', 'index.html'), encoding='utf8') as f:
+            self.assertIn('../../workspace/?lang=ja', f.read())
+
+    def test_no_permanent_link_is_missing_from_the_build(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        # jpnm-review is built by build_public_review.py and lives only on the live site; the overlay keeps it
+        self.assertEqual([m for m in site_parts.check_permanent(SITE) if not m.startswith('jpnm-review')], [])
+
+    def test_feedback_button_only_when_a_form_is_connected_or_in_a_preview(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        self.assertEqual(site_parts.feedback('reader', False) == '', not site_parts.feedback_config()['endpoint'])
+        self.assertIn('ows-feedback', site_parts.feedback('reader', True))
+        self.assertNotIn('cookie', site_parts.feedback('reader', True).split('<script>')[1].split('var S')[0].lower())
+
+
 if __name__ == '__main__':
     unittest.main()

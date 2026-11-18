@@ -4,7 +4,10 @@ Each tool gets its own folder with an index.html, and links between pages become
 ministry design studies of the wheel stay out of the public site (they are for private conversations only).
 Run after build_pages.py and build_variants.py.
 """
-import gzip, json, os, re, shutil
+import gzip, json, os, re, shutil, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_parts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
@@ -71,8 +74,9 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 """
 TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button>'
                '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span>')
-BAR = ('<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a><span>Free Bible study tools from open data</span>'
-       + TEXT_BUTTON + '</nav>\n')
+# One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
+BAR = ('<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a>' + site_parts.WS_LINK +
+       '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 
 # Larger text: one button at the top right of every page, for readers who find small print hard. The choice is kept
@@ -376,6 +380,7 @@ def rel(from_dir, to_dir):
 
 
 def main():
+    draft, preview = '--draft' in sys.argv, '--preview' in sys.argv
     if os.path.exists(SITE):
         shutil.rmtree(SITE)
     os.makedirs(SITE)
@@ -402,7 +407,8 @@ def main():
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + ACTS2 + TEXT_CSS +
              (ERROR + BAR.format(home=home) + loading if folder else HOME_BAR) +
-             landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + TEXT_JS + LANG_JS.replace('__HOME__', home) + '\n</html>\n')
+             landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + TEXT_JS + LANG_JS.replace('__HOME__', home) +
+             site_parts.feedback(folder or 'home', preview) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
@@ -418,18 +424,20 @@ def main():
     i = s.index('<div class="wrap">')
     title = re.search(r'<title>(.*?)</title>', s).group(1)
     s = (HEAD + TEXT_EARLY + LANG_EARLY + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + BAR.format(home='../') + landmark(s[i:]) +
-         FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + '\n</html>\n')
+         FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback('sources', preview) + '\n</html>\n')
     os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
     open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
     # Japanese: the strings file, and /ja/ paths that open each page in Japanese
     os.makedirs(os.path.join(SITE, 'i18n'), exist_ok=True)
     shutil.copy(os.path.join(F, 'i18n', 'ja.json'), os.path.join(SITE, 'i18n', 'ja.json'))
-    for folder in sorted({f for _, f in PAGES.values()} | {'sources'}):
+    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'workspace'}):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../../' + folder + '/' if folder else '../'
         open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else '')))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
+    # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
+    site_parts.build_workspace(SITE, draft, preview)
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 
 

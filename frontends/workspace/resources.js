@@ -16,6 +16,7 @@
     lexNone: { en: 'No entry for this word.', ja: 'この語の項目はありません。' },
     lexOff: { en: 'The lexicon is not in this build.', ja: 'このビルドには辞書が入っていません。' },
     comOff: { en: 'No commentary is in this build. Run scripts/fetch_commentary.py, then build again.', ja: 'このビルドには注解が入っていません。scripts/fetch_commentary.py を実行してから再ビルドしてください。' },
+    comSite: { en: 'The commentaries are not on the website yet. Their text is public domain by age, but the printing it was keyed from has not been traced, so it stays off until that is done.', ja: '注解はまだウェブサイトに入っていません。本文は年代によりパブリックドメインですが、もとになった版をまだ確認できていないため、確認が済むまで載せません。' },
     comNone: { en: 'This commentary has nothing on this chapter.', ja: 'この注解にはこの章の記述がありません。' },
     comIntro: { en: 'On the chapter', ja: '章の概要' },
     comWork: { en: 'Commentary shown', ja: '表示する注解' },
@@ -76,7 +77,7 @@
       },
       render: function () {
         var head = '<h2>' + esc(t('commentary') + ' · ' + WS.bookName() + ' ' + state.ch) + '</h2>';
-        if (!works().length) { el.innerHTML = head + '<p>' + esc(t('comOff')) + '</p>'; return; }
+        if (!works().length) { el.innerHTML = head + '<p>' + esc(t(window.WS_SITE ? 'comSite' : 'comOff')) + '</p>'; return; }
         if (!data || data.p !== path()) return;
         var info = WS.manifest.commentaries[work()], d = data.d;
         var html = head + '<div class="chips" role="group" aria-label="' + esc(t('comWork')) + '">' + works().map(function (w) {

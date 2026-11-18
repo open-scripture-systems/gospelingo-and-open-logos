@@ -36,10 +36,15 @@ window.WS = (function () {
       en: 'Draft: an unverified machine alignment of the Kougo-yaku to the Greek is showing. No person has checked it. Do not quote or share it.',
       ja: '下書き：口語訳とギリシア語の機械アラインメント（未検証）を表示中です。人による確認はまだです。引用や共有はしないでください。'
     },
+    bannerSite: {
+      en: 'Draft: the links from Japanese words to Greek words are machine work. A person has checked only a small sample. Do not rely on them or quote them; check the Greek text yourself.',
+      ja: '下書き：日本語の語とギリシア語の語の対応は、機械による作業です。人が確認したのは一部の抜き取りだけです。この対応を根拠にしたり引用したりせず、必ずギリシア語本文で確かめてください。'
+    },
     library: { en: 'Library', ja: 'ライブラリ' }, guides: { en: 'Guides', ja: 'ガイド' },
     notes: { en: 'Notes', ja: 'ノート' }, layouts: { en: 'Layouts', ja: 'レイアウト' },
     book: { en: 'Book', ja: '書' }, chapters: { en: 'Chapter', ja: '章' },
     guidesSoon: { en: 'Not built yet.', ja: '未実装です。' },
+    siteTools: { en: 'All tools', ja: 'ツール一覧' }, siteHome: { en: 'Home', ja: 'ホーム' },
     L_passage: { en: 'Passage study', ja: '聖書箇所の研究' }, L_word: { en: 'Word study', ja: '語の研究' },
     L_nichiei: { en: 'Japanese and English', ja: '日英対照' }, reset: { en: 'Reset this layout', ja: 'このレイアウトを初期化' },
     notFound: { en: 'Nothing found for', ja: '見つかりません：' },
@@ -88,7 +93,7 @@ window.WS = (function () {
   }
 
   /* ---------- shared state (link set A) ---------- */
-  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: store.get('ws.lang', window.WS_LANG || 'ja'), align: false };
+  var state = { book: 'Jhn', ch: 1, v: 1, strong: null, word: null, lang: window.WS_LANG_FORCE || store.get('ws.lang', window.WS_LANG || 'ja'), align: false };
   var subs = [];
   function on(fn) { subs.push(fn); return function () { subs.splice(subs.indexOf(fn), 1); }; }
   function emit(kind, origin) { subs.slice().forEach(function (fn) { fn(kind, origin); }); }
@@ -491,7 +496,7 @@ window.WS = (function () {
     var big = document.documentElement.classList.contains('owsbig');
     $('bigText').querySelector('.lbl').textContent = t(big ? 'bigOff' : 'big');
     $('bigText').setAttribute('aria-label', t(big ? 'bigOff' : 'big')); $('bigText').setAttribute('aria-pressed', String(big));
-    $('draftBanner').hidden = !state.align; $('draftBanner').textContent = t('banner');
+    $('draftBanner').hidden = !state.align; $('draftBanner').textContent = t(window.WS_SITE ? 'bannerSite' : 'banner');
     document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
     var pick = $('layoutPick');
     pick.innerHTML = ['nichiei', 'passage', 'word'].map(function (n) { return '<option value="' + n + '">' + esc(t('L_' + n)) + '</option>'; }).join('');
@@ -504,6 +509,11 @@ window.WS = (function () {
       return '<div class="small">' + esc(state.lang === 'en' ? g[1].en : state.lang === 'ja' ? g[1].ja : g[1].ja + ' · ' + g[1].en) + '</div>' +
         items.map(function (i) { return '<button class="item" data-open="' + i.id + '">' + esc(itemName(i.id)) + '</button>'; }).join('');
     }).join('');
+    /* On the website the rail also lists the single tools, so the workspace and the tools share one navigation. */
+    var site = window.WS_SITE, q = state.lang === 'en' ? '?lang=en' : '?lang=ja', tools = !site ? '' : '<h2>' + esc(t('siteTools')) + '</h2>' +
+      '<a class="item" href="' + site.home + q + '">' + esc(t('siteHome')) + '</a>' + site.tools.map(function (x) {
+        return '<a class="item" href="' + site.home + x[0] + '/' + q + '">' + esc(state.lang === 'en' ? x[1] : state.lang === 'ja' ? x[2] : x[2] + ' · ' + x[1]) + '</a>';
+      }).join('');
     $('rail').innerHTML = '<h2>' + esc(t('library')) + '</h2>' + lib +
       '<h2>' + esc(t('book')) + '</h2><select id="bookPick" aria-label="' + esc(t('book')) + '">' + manifest.order.map(function (code) {
         return '<option value="' + code + '"' + (code === state.book ? ' selected' : '') + '>' + esc(bookName(code)) + '</option>';
@@ -513,7 +523,7 @@ window.WS = (function () {
       '<h2>' + esc(t('guides')) + '</h2><div class="small">' + esc(t('guidesSoon')) + '</div>' +
       '<h2>' + esc(t('notes')) + '</h2><button class="item" data-open="notes">' + esc(t('notes')) + '</button>' +
       '<h2>' + esc(t('layouts')) + '</h2>' + ['nichiei', 'passage', 'word'].map(function (n) { return '<button class="item" data-layout="' + n + '">' + esc(t('L_' + n)) + '</button>'; }).join('') +
-      '<button class="item" data-reset="1">' + esc(t('reset')) + '</button>';
+      '<button class="item" data-reset="1">' + esc(t('reset')) + '</button>' + tools;
   }
   /* The review states of the chapter in view, counted, so the reader sees how much of it a person has checked. */
   function legend() {
@@ -615,7 +625,10 @@ window.WS = (function () {
     $('nextCh').addEventListener('click', function () { step(1); });
     $('langSeg').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-lang]'); if (!b) return;
-      state.lang = b.dataset.lang; store.set('ws.lang', state.lang); syncChrome(); retitle(); emit('lang');
+      state.lang = b.dataset.lang; store.set('ws.lang', state.lang);
+      // the other Open Word Study pages read this key, so the language carries over between them and the workspace
+      try { if (state.lang !== 'both') localStorage.setItem('ows-lang', state.lang); } catch (e) {}
+      syncChrome(); retitle(); emit('lang');
     });
     $('layoutPick').addEventListener('change', function (ev) { applyLayout(ev.target.value); });
     $('alignFlag').addEventListener('change', function (ev) { setAlign(ev.target.checked); });

@@ -87,3 +87,16 @@ time out); the Hebrew lexicon uses a compact encoding for that reason.
 
 - `python3 -m unittest discover -s tests`: 92 tests, counts checked against STEPBible TAGNT and TAHOT.
 - Every page was checked at 375 px and in dark mode, and with axe (WCAG 2 A and AA): 0 violations on 2026-11-07.
+
+## The public site, one navigation, and links that never die
+
+    make check      tests, then every permanent link on the live site (links.json, docs/LINKS.md)
+    make preview    the whole site on this Mac at http://127.0.0.1:8778/ (workspace included, feedback button in preview mode)
+    make ship-dry   rehearse a release: build, test, lay the new parts over a fresh copy of the live site, push nothing
+    make ship       the only way to release; refuses without OWS_SHIP=yes
+
+The Study Workspace is a folder of the same site (workspace/). Every tool page links to it and its rail lists every
+tool. A release lays the new parts over the live site (scripts/site_overlay.py) and leaves the live tool pages and
+their data as they are. The commentaries are left out of the public workspace until their printing is traced, and the
+machine alignment goes in only with OWS_DRAFT=1, where the page starts with the draft banner showing.
+

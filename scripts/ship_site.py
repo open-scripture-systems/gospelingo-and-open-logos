@@ -1,0 +1,58 @@
+"""Release the site: build, test, overlay on the live site, push, check every permanent link live, roll back on failure.
+
+    python3 scripts/ship_site.py --dry-run     everything except the push; prints what would change
+    OWS_SHIP=yes python3 scripts/ship_site.py  the release (make ship). Only after Kentaro's tap for a new public page.
+
+OWS_DRAFT=1 puts the machine alignment into the workspace, labelled as a draft (the page starts with the banner on).
+Without it the workspace data must have been built without the alignment.
+"""
+import os, subprocess, sys, tempfile, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = 'https://github.com/VadneyK/open-word-study-site.git'
+CRED = ['-c', 'credential.helper=', '-c', 'credential.helper=!f() { echo username=VadneyK; echo "password=$(gh auth token -u VadneyK)"; }; f']
+
+
+def run(*a, cwd=ROOT, check=True):
+    print('+', ' '.join(a[:6]), flush=True)
+    return subprocess.run(a, cwd=cwd, check=check)
+
+
+def main():
+    dry = '--dry-run' in sys.argv
+    if not dry and os.environ.get('OWS_SHIP') != 'yes':
+        sys.exit('refusing: a release needs OWS_SHIP=yes (set it only after Kentaro approved what is new on the site)')
+    draft = ['--draft'] if os.environ.get('OWS_DRAFT') == '1' else []
+    run(sys.executable, 'scripts/build_site.py', *draft)
+    run(sys.executable, '-m', 'unittest', 'discover', '-s', 'tests')
+    tmp = tempfile.mkdtemp(prefix='ows-ship-')
+    live = os.path.join(tmp, 'site')
+    run('git', *CRED, 'clone', '-q', '--depth', '3', REPO, live)
+    run(sys.executable, 'scripts/site_overlay.py', live)
+    run('git', 'add', '-A', cwd=live)
+    run('git', '--no-pager', 'diff', '--cached', '--shortstat', cwd=live)
+    deleted = subprocess.run(['git', 'diff', '--cached', '--name-only', '--diff-filter=D'], cwd=live, capture_output=True, text=True).stdout.split()
+    assert not deleted, ('a release never deletes a page', deleted[:5])
+    if dry:
+        print('dry run: nothing pushed. Checkout with the changes staged:', live)
+        return
+    head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
+    run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
+        'Study Workspace on the site, one navigation, feedback button', cwd=live)
+    run('git', *CRED, 'push', '-q', 'origin', 'main', cwd=live)
+    ok = False
+    for _ in range(20):  # GitHub Pages takes a minute or two
+        time.sleep(30)
+        if subprocess.run([sys.executable, 'scripts/check_links.py', '--all'], cwd=ROOT).returncode == 0:
+            ok = True
+            break
+    if not ok:
+        print('live check failed: rolling back to', head)
+        run('git', 'revert', '--no-edit', 'HEAD', cwd=live)
+        run('git', *CRED, 'push', '-q', 'origin', 'main', cwd=live)
+        sys.exit(1)
+    print('released and every permanent link answers')
+
+
+if __name__ == '__main__':
+    main()
