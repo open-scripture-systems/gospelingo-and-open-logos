@@ -229,7 +229,12 @@
     return { title: title, author: str(raw.author, 120), steps: steps };
   }
   function newId() { return 'my-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function addStudy(st) { var m = mine(), id = newId(); m[id] = st; setMine(m); WS.store.set('ws.guide.study', id); return id; }
+  /* The same study opened twice (a link clicked again) is kept once. */
+  function addStudy(st) {
+    var m = mine(), same = JSON.stringify(st), id = Object.keys(m).filter(function (k) { return JSON.stringify(m[k]) === same; })[0];
+    if (!id) { id = newId(); m[id] = st; setMine(m); }
+    WS.store.set('ws.guide.study', id); return id;
+  }
 
   /* text <-> the part of a link after #study= (UTF-8, base64 with - and _) */
   function pack(obj) {

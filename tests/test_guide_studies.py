@@ -2,8 +2,12 @@
 as a file or a link, a hand-in file a teacher opens read only, and a print view. Uses the same page harness as
 test_workspace.py (Playwright, built data)."""
 import json
+import os
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import test_workspace as tw
 from test_workspace import sync_playwright, DATA
@@ -74,6 +78,9 @@ class GuideStudies(unittest.TestCase):
         self.assertIn("3", sp.inner_text(".guide p.small"))           # John 3
         self.assertNotIn("study=", sp.url)                            # the hash is cleared after import
         self.assertEqual(sp.evaluate("document.documentElement.scrollWidth"), 414)
+        sp.goto(self.url + link[link.index("#"):])                     # the same link again adds nothing new
+        sp.wait_for_selector(".guide #gpick")
+        self.assertEqual(sp.eval_on_selector_all("#gpick option", "os => os.filter(o => o.textContent.includes('ヨハネ1章の光')).length"), 1)
         self.assertEqual(errs, [])
         student.close()
 
