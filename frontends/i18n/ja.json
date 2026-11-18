@@ -279,7 +279,9 @@
   "A Japanese comparison text, used in Freedom Bible Review and as the Japanese reading text of the Study Workspace. Shown as it is, with nothing changed. The file is titled the 1954/1955 edition and reads as the original wording, but it has not yet been compared line by line with the Japan Bible Society's list of later corrections.": "日本語の比較用の本文で、Freedom Bible Review と、スタディ・ワークスペースの日本語本文に使っています。手を加えずにそのまま載せています。ファイルは「1954/1955年版」と題され、元の本文と思われる言い回しですが、日本聖書協会の「聖書語句訂正一覧」とはまだ一行ずつ照合していません。",
   "No accounts and no analytics. Your browser remembers the last word or passage you opened, your display choices, and whether you turned on Larger text, on your device only. Fonts load from Google Fonts, so Google can see that request; if they are blocked, the pages still work with your device's fonts. The Feedback button sends your note to a Google Form, so Google receives it; the note carries the page name and its language, and an email address only if you write one. Notes are read privately and are not published.": "アカウントもアクセス解析もありません。最後に開いた語や聖書箇所、表示の設定、「文字を大きく」と表示言語の選択は、お使いの端末のブラウザだけに保存されます。フォントは Google Fonts から読み込むため、その通信は Google に見えます。読み込めない場合も、端末のフォントでページは表示されます。フィードバックボタンのご意見は Google フォームに送られるため、Google が受け取ります。ご意見と一緒に送られるのはページの名前と表示言語で、メールアドレスは書いた場合だけです。ご意見は非公開で読み、公開しません。",
   "Denmo Bible (電網聖書, 2002 draft)": "電網聖書（2002年の草稿）",
-  "A modern Japanese translation made from the World English Bible. A draft of 13 books: Matthew to Acts, and Hebrews to Jude. Used in the Study Workspace.": "世界英語聖書（World English Bible）から訳した現代日本語の聖書です。13書の草稿で、マタイから使徒行伝まで、ヘブル書からユダ書までです。スタディ・ワークスペースで使っています。"
+  "A modern Japanese translation made from the World English Bible. A draft of 13 books: Matthew to Acts, and Hebrews to Jude. Used in the Study Workspace.": "世界英語聖書（World English Bible）から訳した現代日本語の聖書です。13書の草稿で、マタイから使徒行伝まで、ヘブル書からユダ書までです。スタディ・ワークスペースで使っています。",
+  "Word of God Workshop": "みことば工房",
+  "Formerly Open Word Study.": "旧名 Open Word Study。"
  },
  "patterns": [
   [

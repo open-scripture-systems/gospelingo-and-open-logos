@@ -212,7 +212,7 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         '<meta name="twitter:card" content="summary">\n<script>try{if(/[?&]lang=ja\\b/.test(location.search)||(!/[?&]lang=en\\b/.test(location.search)&&localStorage.getItem("ows-lang")!=="en"))'
         'document.documentElement.classList.add("owsja")}catch(e){}</script>\n%s'
         % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
-    rep('Open Word Study <span>workspace</span>', '<a href="../">Open Word Study</a> <span>ワークスペース（試作）</span>')
+    rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../"><span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
     rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)) + '<script src="app.js"></script>')
     rep('</body>', feedback('workspace', preview) + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)
@@ -240,10 +240,10 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://vadneyk.github.io/open-word-study-site/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Word Study', 'workspace': '聖書スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
+NAME_JA.update({'': 'みことば工房', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
-    '': ('Open Word Study | Free Greek and Hebrew Bible study tools', 'Open Word Study | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
-    'workspace': ('Study Workspace (prototype) | Open Word Study', '聖書スタディ・ワークスペース（試作） | Open Word Study'),
+    '': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
+    'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
     '': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
@@ -258,7 +258,7 @@ DESCRIBE_JA = {
     'reader': '英語の本文を、単語ごとにギリシア語・ヘブライ語を添えて読めます。原語を読めなくても使えます。',
     'compare': '公開されている三つの英訳が同じ節をどう訳しているかを比べ、違いをギリシア語までたどります。',
     'factbook': '新約聖書に出てくる人物・場所・事物と、その名前が出てくるすべての箇所。',
-    'sources': 'Open Word Study が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
+    'sources': 'みことば工房が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
 }
 NO_DATA = 'This site collects no data about you: no accounts, no cookies, no analytics.'
 NO_DATA_JA = 'このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。'
@@ -266,7 +266,7 @@ NO_DATA_P = '<p class="a2foot ows-nodata">' + NO_DATA + '</p>\n'
 
 
 def titles(folder, page_title):
-    en, ja = TITLE.get(folder, (page_title + ' | Open Word Study', NAME_JA.get(folder, page_title) + ' | Open Word Study'))
+    en, ja = TITLE.get(folder, (page_title + ' | Word of God Workshop', NAME_JA.get(folder, page_title) + ' | みことば工房'))
     return en, ja
 
 
@@ -279,20 +279,20 @@ def seo(folder, page_title, describe_en):
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
     kind = 'WebSite' if folder == '' else 'WebPage' if folder == 'sources' else 'WebApplication'
-    ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Word Study',
-          'alternateName': NAME_JA.get(folder, page_title), 'url': url, 'description': describe_en,
+    ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Word of God Workshop',
+          'alternateName': (['みことば工房', 'Open Word Study'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True}
     if kind == 'WebApplication':
         ld.update({'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any (web browser)',
                    'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
                    'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student, teacher, pastor'},
-                   'isPartOf': {'@type': 'WebSite', 'name': 'Open Word Study', 'url': SITE_URL}})
+                   'isPartOf': {'@type': 'WebSite', 'name': 'Word of God Workshop', 'alternateName': ['みことば工房', 'Open Word Study'], 'url': SITE_URL}})
     ld['disambiguatingDescription'] = DESCRIBE_JA[folder]  # the Japanese description, for readers and engines that do not run scripts
     swap = {'t': ja, 'd': DESCRIBE_JA[folder], 'u': url + '?lang=ja'}
     return ('<!-- ows-seo -->\n<link rel="canonical" href="%s">\n' % url +
             '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="ja" href="%s?lang=ja">\n' % (url, url) +
             '<link rel="alternate" hreflang="x-default" href="%s">\n' % url +
-            '<meta property="og:site_name" content="Open Word Study">\n<meta property="og:locale" content="en_US">\n'
+            '<meta property="og:site_name" content="Word of God Workshop">\n<meta property="og:locale" content="en_US">\n'
             '<meta property="og:locale:alternate" content="ja_JP">\n'
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
             '<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J=' +
@@ -317,9 +317,9 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
     en = {f: e for f, e, _ in TOOLS}
     en['workspace'] = 'Study Workspace (prototype)'
-    lines = ['# Open Word Study', '',
+    lines = ['# Word of God Workshop (みことば工房)', '', 'Formerly Open Word Study. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
              '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese, built only from open data. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
-             'Open Word Study（オープン・ワード・スタディ）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。公開データだけで作っており、アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
+             'みことば工房（Word of God Workshop、旧名 Open Word Study）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。公開データだけで作っており、アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
              'Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew and Strong\'s numbers are data and stay as they are.', '',
              '## Tools', '']
     for f in folders[1:]:

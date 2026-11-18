@@ -1,5 +1,7 @@
 # open-word-study
 
+The source of Word of God Workshop (みことば工房), https://vadneyk.github.io/open-word-study-site/ . The site was called Open Word Study until 2026-11-18; the repository and the web address keep that name so every link keeps working.
+
 Free, open tools for the Greek New Testament: word study, translation wheel, grammar highlighting, passage guide, verse finder and factbook. It started as a word study with a translation wheel
 that shows how each occurrence of a word is rendered across several open English translations.
 

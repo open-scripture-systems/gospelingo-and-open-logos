@@ -75,7 +75,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button>'
                '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span>')
 # One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
-BAR = ('<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a>' + site_parts.WS_LINK +
+BAR = ('<nav class="a2bar" aria-label="Site"><a href="{home}">Word of God Workshop</a>' + site_parts.WS_LINK +
        '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 
@@ -252,7 +252,7 @@ LANG_JS = """<script data-home="__HOME__">
 })();
 </script>
 """
-JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>Open Word Study（日本語）</title>\n'
+JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>みことば工房（日本語）</title>\n'
                '<meta name="robots" content="noindex">\n<link rel="canonical" href="{url}">\n'
                '<script>location.replace("{to}?lang=ja" + location.hash)</script>\n</head>\n'
                '<body><p><a href="{to}?lang=ja">日本語で開く</a></p></body>\n</html>\n')
@@ -334,7 +334,7 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'reader': 'Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed.',
     'compare': 'See how three open English translations say the same New Testament verse, and trace differences back to the Greek.',
     'factbook': 'The people, places and things the New Testament names, with every mention.',
-    'sources': 'Every dataset behind Open Word Study, with its licence and how it was changed.',
+    'sources': 'Every dataset behind Word of God Workshop, with its licence and how it was changed.',
 }
 ERROR = """<script>
 addEventListener('error', function (e) {

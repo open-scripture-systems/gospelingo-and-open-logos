@@ -59,7 +59,7 @@ NOTE_CSS = """[hidden]{display:none!important}
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_site import LANG_EARLY, LANG_JS, TEXT_BUTTON, TEXT_CSS, TEXT_EARLY, TEXT_JS  # noqa: E402  the same Larger text button as every page
 
-NAV = ('<nav class="a2bar" aria-label="Site"><a href="../">Open Word Study</a><span>Free Bible study tools from open data</span>'
+NAV = ('<nav class="a2bar" aria-label="Site"><a href="../">Word of God Workshop</a><span>Free Bible study tools from open data</span>'
        + TEXT_BUTTON + '</nav>\n')
 FOOT = ('<footer><p class="a2foot">This is not an eBible.org page. '
         'Built from open data; see <a href="../sources/">sources and licences</a>.</p></footer>\n')
