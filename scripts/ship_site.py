@@ -21,6 +21,27 @@ def run(*a, cwd=ROOT, check=True):
     return subprocess.run(a, cwd=cwd, check=check)
 
 
+def wait_for_pages(sha, minutes=25):
+    """True once GitHub Pages reports a finished build of this commit; False if it errors or takes too long."""
+    tok = subprocess.run(['gh', 'auth', 'token', '-u', 'VadneyK'], capture_output=True, text=True).stdout.strip()
+    env = dict(os.environ, GH_TOKEN=tok)
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        time.sleep(20)
+        r = subprocess.run(['gh', 'api', 'repos/VadneyK/open-word-study-site/pages/builds/latest', '--jq', '.commit + " " + .status'],
+                           capture_output=True, text=True, env=env)
+        got = r.stdout.split()
+        if len(got) == 2 and got[0] == sha:
+            if got[1] == 'built':
+                print('pages built', sha[:7], flush=True)
+                return True
+            if got[1] == 'errored':
+                print('pages build errored for', sha[:7], flush=True)
+                return False
+    print('pages did not finish building', sha[:7], 'in', minutes, 'minutes', flush=True)
+    return False
+
+
 def main():
     dry = '--dry-run' in sys.argv
     if not dry and os.environ.get('OWS_SHIP') != 'yes':
@@ -52,9 +73,10 @@ def main():
     run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
         msg, cwd=live)
     run('git', *CRED, 'push', '-q', 'origin', 'main', cwd=live)
-    ok = False
-    for _ in range(20):  # GitHub Pages takes a minute or two
-        time.sleep(30)
+    pushed = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
+    ok = wait_for_pages(pushed)  # the live check must run against the new version, not the one still being served
+    for _ in range(20 if ok else 0):
+        time.sleep(15)
         if subprocess.run([sys.executable, 'scripts/check_links.py'] + ([] if os.environ.get('OWS_WORKSPACE') == 'no' else ['--all']) + ['--after', msg], cwd=ROOT).returncode == 0:
             ok = True
             break

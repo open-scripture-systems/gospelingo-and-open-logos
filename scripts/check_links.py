@@ -6,6 +6,7 @@
 
 Exit code 1 if any link fails. A path that was moved must answer through its redirect page.
 """
+import time
 import os, sys, urllib.request, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +15,16 @@ import site_parts
 UA = {'User-Agent': 'Mozilla/5.0 (link check)'}
 
 
-def get(url):
+def get(url, tries=3):
+    # a single 503 or dropped connection from the host is retried; a lasting failure is still reported
+    for n in range(tries):
+        code, body = _get(url)
+        if code == 200 or 400 <= code < 500 or n == tries - 1:
+            return code, body
+        time.sleep(5 * (n + 1))
+
+
+def _get(url):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
             return r.status, r.read(400000).decode('utf8', 'replace')
