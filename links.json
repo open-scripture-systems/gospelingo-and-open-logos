@@ -39,10 +39,7 @@
   "updates/",
   "ja/updates/"
  ],
- "not_live_yet": [
-  "updates/",
-  "ja/updates/"
- ],
+ "not_live_yet": [],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",
