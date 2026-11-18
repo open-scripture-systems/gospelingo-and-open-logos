@@ -547,6 +547,58 @@ def write_word_study(occ, rend, ja_of, lex):
             "words": entries})
 
 
+def write_macula(lex):
+    """Who does what with each verb, from MACULA Greek (CC BY 4.0): for every verb lemma, the words most often its subject
+    (frame A0) and its object (A1), counted over the New Testament. Written to data/mac/<bucket>.json, the same buckets
+    as Word Study. The semantic domain fields (domain, ln: United Bible Societies, used with permission) are not read.
+    Returns the number of verbs written, or 0 when the MACULA file is not here."""
+    path = find("raw/macula/macula-greek-SBLGNT.tsv", "OWS_DATA", HOME_DATA)
+    if not path:
+        return 0
+    rows, by_id = [], {}
+    with open(path, encoding="utf-8") as f:
+        head = f.readline().rstrip("\n").split("\t")
+        col = {k: n for n, k in enumerate(head)}
+        for line in f:
+            r = line.rstrip("\n").split("\t")
+            if len(r) < len(head):
+                continue
+            by_id[r[col["xml:id"]]] = (r[col["lemma"]], r[col["strong"]])
+            if r[col["frame"]]:
+                rows.append((r[col["lemma"]], r[col["strong"]], r[col["frame"]]))
+    keys_by_num = defaultdict(list)
+    for k in lex:
+        m = re.match(r"G(\d+)", k)
+        if m:
+            keys_by_num[int(m.group(1))].append(k)
+    def key(lemma, num):
+        ks = keys_by_num.get(int(num) if num.isdigit() else -1, [])
+        same = [k for k in ks if lex[k]["l"] == lemma]
+        return (same or ks or [None])[0]
+    roles = defaultdict(lambda: {"s": Counter(), "o": Counter(), "n": 0})
+    for lemma, num, frame in rows:
+        k = key(lemma, num)
+        if not k:
+            continue
+        roles[k]["n"] += 1
+        for part in frame.split():
+            name, _, ids = part.partition(":")
+            slot = "s" if name == "A0" else "o" if name == "A1" else None
+            if not slot:
+                continue
+            for i in ids.split(";"):
+                w = by_id.get(i)
+                if w:
+                    roles[k][slot][key(*w) or w[0]] += 1
+    out = defaultdict(dict)
+    for k, r in roles.items():
+        b = lex[k].get("w") or k[:3]
+        out[b][k] = {"n": r["n"], "s": r["s"].most_common(8), "o": r["o"].most_common(8)}
+    for b, d in out.items():
+        write(OUT / "mac" / f"{b}.json", d)
+    return len(roles)
+
+
 def write(path, obj, indent=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")),
@@ -795,7 +847,14 @@ def main():
                         "r": [{"ja": ja, "n": n, "refs": rend_refs[s][ja]} for ja, n in top]}
     rend = read_renderings(data / "ows.sqlite")
     write_word_study(occ, rend, ja_of, lex)
+    mac_n = write_macula(lex)
+    print('MACULA verbs:', mac_n)
     sources = [x for x in SOURCES if with_draft or not x.get("unverified")]
+    if mac_n:
+        sources.append({"id": "macula", "name": "MACULA Greek Linguistic Datasets (SBLGNT)", "used": "Who does what: the usual subjects and objects of each verb (Word use panel)",
+                        "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://github.com/Clear-Bible/macula-greek",
+                        "credit": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/",
+                        "changes": "Counted subjects (A0) and objects (A1) per verb lemma; the semantic domain fields (UBS, used with permission) are not used."})
     order = list(books)
     lexicons, commentaries = {}, {}
     as_path = find("raw/lexicon/abbott-smith.tei.xml", "OWS_DATA", HOME_DATA)

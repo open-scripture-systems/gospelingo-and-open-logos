@@ -45,6 +45,8 @@ curl -sSL -o data/raw/lexicon/abbott-smith.tei.xml https://raw.githubusercontent
 curl -sSL -o data/raw/lexicon/tbesg.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt"
 # 電網聖書 (Denmo Bible), 2002 draft, public domain by its makers' statement: 13 books, one Shift_JIS file per book.
 mkdir -p data/raw/denmo && curl -sSL -o data/raw/denmo/den_olb.zip https://www.cozoh.org/denmo/20020303/den_olb.zip && unzip -o -q data/raw/denmo/den_olb.zip -d data/raw/denmo/olb
+# MACULA Greek (CC BY 4.0): syntax data for the Word use panel. The semantic domain fields are not used.
+mkdir -p data/raw/macula && curl -sSL -o data/raw/macula/macula-greek-SBLGNT.tsv https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv
 # Hebrew side of the same brief lexicon (CC BY 4.0). Fetched for root families and related words; no page reads it yet.
 curl -sSL -o data/raw/lexicon/tbesh.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt"
 # Commentary panel: Jamieson-Fausset-Brown and Adam Clarke, New Testament (about 500 small files).
