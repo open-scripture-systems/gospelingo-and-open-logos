@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Added Cross references to the Study Workspace: for the verse you click, the other passages readers linked to it (OpenBible.info, most votes first), with the English text. New Testament passages open in the workspace. The Guided study's step 6 now opens it.",
+  "ja": "スタディ・ワークスペースに「関連箇所」を加えました。押した節につながる箇所を、読者の投票の多い順に（OpenBible.info）、英語の本文つきで並べます。新約の箇所はワークスペースで開きます。学びの手引きの6番目の段階からも開けます。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Added Word by word to the Study Workspace: every Greek word of the chapter in a table with its lemma, Strong's number, parsing in Japanese, gloss and how often it occurs in the New Testament, with the chapter's repeated and rare words listed above.",
   "ja": "スタディ・ワークスペースに「語ごとの表」を加えました。章のギリシア語を1語1行の表にし、見出し語、ストロング番号、日本語の解析、語釈、新約での回数を並べます。上に、その章でくり返される語と、まれな語の一覧も出します。"
  },
