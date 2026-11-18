@@ -17,7 +17,7 @@ TOOLS = [
     ['wheel', 'Word Wheel', 'ワードホイール（訳語の輪）'], ['workbench', 'Passage Workbench', '本文ワークベンチ'],
     ['companion', 'Passage Companion', '聖書箇所コンパニオン'], ['lens', 'Grammar Lens', '文法レンズ'],
     ['finder', 'Verse Finder', '節の検索'], ['factbook', 'Factbook', '人名・地名事典'],
-    ['sources', 'Sources and licences', '出典とライセンス'],
+    ['sources', 'Sources and licences', '出典とライセンス'], ['updates', 'Updates', '更新情報'],
 ]
 WS_LINK = '<a class="a2ws" href="{home}workspace/">Study Workspace</a>'
 WS_LINK_CSS = '<style>.a2bar .a2ws { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }</style>\n'
@@ -214,7 +214,7 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
     rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../"><span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
     rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)) + '<script src="app.js"></script>')
-    rep('</body>', feedback('workspace', preview) + '</body>')
+    rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)
     blob = page + ''.join(open(os.path.join(out, f), encoding='utf8').read() for f in WS_CODE)
     assert 'claude.ai' not in blob
@@ -258,6 +258,7 @@ DESCRIBE_JA = {
     'reader': '英語の本文を、単語ごとにギリシア語・ヘブライ語を添えて読めます。原語を読めなくても使えます。',
     'compare': '公開されている三つの英訳が同じ節をどう訳しているかを比べ、違いをギリシア語までたどります。',
     'factbook': '新約聖書に出てくる人物・場所・事物と、その名前が出てくるすべての箇所。',
+    'updates': 'みことば工房に加えたこと、変えたことの記録です。新しい順に並べています。',
     'sources': 'みことば工房が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
 }
 NO_DATA = 'This site collects no data about you: no accounts, no cookies, no analytics.'
@@ -278,7 +279,7 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder == 'sources' else 'WebApplication'
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates') else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Word of God Workshop',
           'alternateName': (['みことば工房', 'Open Word Study'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True}
@@ -323,7 +324,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
              'Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew and Strong\'s numbers are data and stay as they are.', '',
              '## Tools', '']
     for f in folders[1:]:
-        if f == 'sources':
+        if f in ('sources', 'updates'):
             continue
         lines.append('- [%s](%s%s/): %s 日本語（%s）：%s' % (en[f], SITE_URL, f, describe_en[f], NAME_JA[f], DESCRIBE_JA[f]))
     lines += ['', '## What to know before citing it', '',
@@ -332,6 +333,54 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     if with_workspace and draft:
         lines.append('- In the Study Workspace, the links from Japanese words to Greek words are a machine draft. A person has checked only a small sample, and the page marks them as a draft. Do not cite them as a checked concordance.')
     lines += ['- It is a study aid and a work in progress, not a replacement for a full Bible software library, and it is not affiliated with any Bible software company.', '',
-              '## More', '', '- [Sources and licences](%ssources/)' % SITE_URL, '- [Sitemap](%ssitemap.xml)' % SITE_URL, '']
+              '## More', '', '- [Sources and licences](%ssources/)' % SITE_URL, '- [Updates, newest first](%supdates/)' % SITE_URL, '- [Sitemap](%ssitemap.xml)' % SITE_URL, '']
     open(os.path.join(site, 'llms.txt'), 'w', encoding='utf8').write('\n'.join(lines))
+
+
+# ---------- Update log and its banner ----------
+def updates():
+    with open(os.path.join(F, 'updates.json'), encoding='utf8') as f:
+        return json.load(f)
+
+
+UPDATES_JS = """<!-- ows-updates -->
+<style>
+.owsup { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0; box-sizing: border-box;
+  padding: 6px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px));
+  font: 500 14px/1.4 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; background: #e8f1f8; color: #12324a; border-bottom: 1px solid #b9d3e6; }
+.owsup a { color: inherit; font-weight: 700; }
+.owsup button { font: inherit; line-height: 1; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px;
+  min-width: 32px; min-height: 32px; padding: 0 8px; cursor: pointer; }
+.owsup a:focus-visible, .owsup button:focus-visible { outline: 3px solid #0069a8; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .owsup { background: #12324a; color: #e3f0fa; border-bottom-color: #2b5677; } }
+</style>
+<script>
+(function () {
+  var LATEST = __LATEST__, KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var seen = null;
+  try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (/\\/updates\\/?(index\\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
+  if (seen && seen >= LATEST) return;
+  function ja() { return window.WS && WS.state ? WS.state.lang !== 'en' : root.classList.contains('owsja'); }
+  function put() {
+    var bar = document.createElement('div'), j = ja();
+    bar.className = 'owsup'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', j ? '更新情報' : 'Updates');
+    bar.setAttribute('data-ja', '1'); bar.lang = j ? 'ja' : 'en';
+    var a = document.createElement('a'); a.href = HOME + 'updates/' + (j ? '?lang=ja' : ''); a.textContent = j ? '更新情報があります' : 'New updates';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '\\u00d7'; x.setAttribute('aria-label', j ? '閉じる' : 'Close');
+    x.addEventListener('click', function () { try { localStorage.setItem(KEY, LATEST); } catch (e) {} bar.remove(); });
+    bar.appendChild(a); bar.appendChild(x);
+    var spot = document.getElementById('notices');
+    if (spot) spot.insertBefore(bar, spot.firstChild); else document.body.insertBefore(bar, document.body.firstChild);
+  }
+  if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+})();
+</script>
+"""
+
+
+def updates_banner(home):
+    u = updates()
+    latest = u[0]['date'] + '#' + str(len(u))  # a new entry, even on the same day, shows the banner again
+    return UPDATES_JS.replace('__LATEST__', json.dumps(latest)).replace('<script>\n(function', '<script data-home="%s">\n(function' % home, 1)
 

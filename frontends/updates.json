@@ -1,0 +1,57 @@
+[
+ {
+  "date": "2026-11-18",
+  "en": "The site is now called Word of God Workshop (みことば工房 in Japanese). It was called Open Word Study. The web address is the same.",
+  "ja": "サイトの名前を「みことば工房」（英語は Word of God Workshop）にしました。旧名は Open Word Study です。サイトの住所は変わりません。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added the Denmo Bible, a modern Japanese translation its makers placed in the public domain (a 2002 draft of 13 books), to the Study Workspace.",
+  "ja": "スタディ・ワークスペースに、電網聖書を加えました。作った人たちがパブリックドメインにした現代語訳で、13書の草稿（2002年）です。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added a Feedback button to every page. It sends your note, the name of the page and its language, and your email only if you write one.",
+  "ja": "すべてのページに「ご意見」ボタンを付けました。送られるのは、ご意見とページの名前と表示言語だけです（メールアドレスは書いた場合のみ）。"
+ },
+ {
+  "date": "2026-11-17",
+  "en": "Published the Study Workspace: the Kougo-yaku, the Bungo-yaku, the Greek text with grammar, English translations, lexicons and word study, side by side in tiles you can drag. The links from Japanese words to Greek words are a machine draft and are marked as one.",
+  "ja": "スタディ・ワークスペースを公開しました。口語訳、文語訳、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。日本語の語とギリシア語の語の対応は機械による下書きで、画面にもそう表示しています。"
+ },
+ {
+  "date": "2026-11-17",
+  "en": "Improved the Japanese wording and the Greek grammar terms (for example 未完了過去 and 能動態), and fixed closing quotation marks that were missing in the English verse text.",
+  "ja": "日本語の言い回しとギリシア語の文法用語（未完了過去、能動態など）を直しました。英語の本文で閉じかぎが抜けていた所も直しました。"
+ },
+ {
+  "date": "2026-11-13",
+  "en": "Every tool can now be used in Japanese: press 日本語 at the top of any page.",
+  "ja": "すべてのツールを日本語で使えるようにしました。各ページ上の「日本語」で切り替えます。"
+ },
+ {
+  "date": "2026-11-13",
+  "en": "Added a Larger text button to every page.",
+  "ja": "すべてのページに「文字を大きく」ボタンを付けました。"
+ },
+ {
+  "date": "2026-11-11",
+  "en": "Published Freedom Bible Review, an English page of suggested improvements to the Japanese Freedom Bible, checked against the Greek.",
+  "ja": "Freedom Bible Review を公開しました。日本語の Freedom Bible への改善案を、ギリシア語と照らして載せた英語のページです。"
+ },
+ {
+  "date": "2026-11-09",
+  "en": "Added Compare Translations for the New Testament. Grammar Lens and Passage Companion now work on the Old Testament too.",
+  "ja": "新約聖書の「翻訳の比較」を加えました。文法レンズと聖書箇所コンパニオンが、旧約聖書でも使えるようになりました。"
+ },
+ {
+  "date": "2026-11-09",
+  "en": "The Interlinear Reader covers all 66 books of the Bible.",
+  "ja": "行間対訳リーダーで、聖書66巻すべてを読めるようにしました。"
+ },
+ {
+  "date": "2026-11-07",
+  "en": "First published, under the name Open Word Study.",
+  "ja": "最初の公開です（当時の名前は Open Word Study）。"
+ }
+]

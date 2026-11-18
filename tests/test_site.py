@@ -180,7 +180,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in [''] + TOOLS + ['sources'])
+        raw = ' '.join(page(f) for f in [''] + TOOLS + ['sources', 'updates'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:
@@ -366,6 +366,24 @@ class LatinSearchTests(unittest.TestCase):
                     self.assertNotIn('\u2014', v[1], v[0])
         self.assertNotIn('God s ', page('workbench') + open(os.path.join(SITE, 'workbench', 'data', 'Jhn.1.json'), encoding='utf8').read())
         self.assertIn('NO_BRIEF', page('factbook'))
+
+
+    def test_update_log_page_and_banner(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        u = site_parts.updates()
+        self.assertEqual([e['date'] for e in u], sorted((e['date'] for e in u), reverse=True))  # newest first
+        s = page('updates')
+        for e in u:
+            self.assertIn(e['en'], s)
+        latest = u[0]['date'] + '#' + str(len(u))
+        for folder in [''] + TOOLS + ['sources', 'updates', 'workspace']:
+            self.assertIn('ows-updates', page(folder), folder)
+            self.assertIn(json.dumps(latest), page(folder), folder)
+        self.assertIn('href="../updates/"', page('reader'))
+        with open(os.path.join(SITE, 'sitemap.xml'), encoding='utf8') as f:
+            self.assertIn('updates/', f.read())
 
 
 if __name__ == '__main__':

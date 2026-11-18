@@ -313,7 +313,7 @@ TEXT_JS = """<script>
 </script>
 """
 FOOT = ('<footer><p class="a2foot">Built from open data; see <a href="{home}sources/">sources and licences</a>.</p>'
-        + site_parts.NO_DATA_P.strip() + '</footer>\n')
+        + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p></footer>\n')
 
 
 def landmark(body):
@@ -334,6 +334,7 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'reader': 'Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed.',
     'compare': 'See how three open English translations say the same New Testament verse, and trace differences back to the Greek.',
     'factbook': 'The people, places and things the New Testament names, with every mention.',
+    'updates': 'What has been added or changed on Word of God Workshop, newest first.',
     'sources': 'Every dataset behind Word of God Workshop, with its licence and how it was changed.',
 }
 ERROR = """<script>
@@ -447,7 +448,7 @@ def main():
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + ACTS2 + TEXT_CSS +
              (ERROR + bar.format(home=home) + loading if folder else HOME_BAR) +
              landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + TEXT_JS + LANG_JS.replace('__HOME__', home) +
-             site_parts.feedback(folder or 'home', preview) + '\n</html>\n')
+             site_parts.feedback(folder or 'home', preview) + site_parts.updates_banner(home) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
@@ -458,16 +459,17 @@ def main():
     shutil.copytree(os.path.join(F, 'guide', 'data'), os.path.join(SITE, 'workbench', 'data'))
     shutil.copytree(os.path.join(F, 'passage', 'data'), os.path.join(SITE, 'companion', 'data'))
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
-    # The sources page is plain HTML with no data, built with the same head and footer
-    s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
-    i = s.index('<div class="wrap">')
-    title = re.search(r'<title>(.*?)</title>', s).group(1)
-    s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles('sources', title)[0])
-    i = s.index('<div class="wrap">')
-    s = (HEAD + TEXT_EARLY + LANG_EARLY + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
-         FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback('sources', preview) + '\n</html>\n')
-    os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
-    open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
+    # The sources and updates pages are plain HTML with no data, built with the same head and footer
+    for plain in ('sources', 'updates'):
+        s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+        title = re.search(r'<title>(.*?)</title>', s).group(1)
+        s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(plain, title)[0])
+        i = s.index('<div class="wrap">')
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
+             FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
+             site_parts.updates_banner('../') + '\n</html>\n')
+        os.makedirs(os.path.join(SITE, plain), exist_ok=True)
+        open(os.path.join(SITE, plain, 'index.html'), 'w', encoding='utf8').write(s)
     # Japanese: the strings file, and /ja/ paths that open each page in Japanese
     os.makedirs(os.path.join(SITE, 'i18n'), exist_ok=True)
     with open(os.path.join(F, 'i18n', 'ja.json'), encoding='utf8') as f:
@@ -478,7 +480,7 @@ def main():
     with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
         json.dump(strings, f, ensure_ascii=False, indent=1)
     # jpnm-review is built apart (build_public_review.py) and lives on the live site; its /ja/ path is made here
-    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'jpnm-review'} | ({'workspace'} if with_ws else set())):
+    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'updates', 'jpnm-review'} | ({'workspace'} if with_ws else set())):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../../' + folder + '/' if folder else '../'

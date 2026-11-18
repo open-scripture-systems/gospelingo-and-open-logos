@@ -35,9 +35,14 @@
   "ja/workspace/",
   "sitemap.xml",
   "llms.txt",
-  "ja/jpnm-review/"
+  "ja/jpnm-review/",
+  "updates/",
+  "ja/updates/"
  ],
- "not_live_yet": [],
+ "not_live_yet": [
+  "updates/",
+  "ja/updates/"
+ ],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",
