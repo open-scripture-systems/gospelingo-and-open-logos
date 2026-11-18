@@ -117,7 +117,11 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(self.manifest["books"]["Rom"]["verses"]["14"], 26)
 
     def test_five_versions_for_the_parallel_panel(self):
-        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv"])
+        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo"])
+        # 電網聖書 is a 13-book draft: the manifest says which books, and John 3:16 reads as the draft does
+        self.assertEqual(len(self.manifest["texts"]["denmo"]["books"]), 13)
+        self.assertNotIn("Rom", self.manifest["texts"]["denmo"]["books"])
+        self.assertTrue(load("t/denmo/Jhn/3.json")["v"]["16"].startswith("神はご自分のひとり子を与えるほどに世を愛された"))
         bungo = load("t/bungo/Jhn/3.json")["v"]["16"]
         self.assertTrue("".join(s[0] for s in bungo).startswith("それ神はその獨子を賜ふほどに世を愛し給へり"))  # old forms kept
         self.assertIn(["獨子", "ひとりご"], bungo)

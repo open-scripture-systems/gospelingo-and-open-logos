@@ -158,7 +158,12 @@ TEXTS = {
     "bsb": {"short": "BSB", "en": "BSB (English)", "ja": "BSB（英語）", "lang": "en", "kind": "plain", "source": "bsb"},
     "web": {"short": "WEB", "en": "WEB (English)", "ja": "WEB（英語）", "lang": "en", "kind": "plain", "source": "web"},
     "kjv": {"short": "KJV", "en": "KJV (English)", "ja": "KJV（英語）", "lang": "en", "kind": "plain", "source": "kjv"},
+    # A modern Japanese translation its makers placed in the public domain; a 2002 draft of 13 books only
+    "denmo": {"short": "電網", "en": "Denmo Bible (2002 draft)", "ja": "電網聖書（2002年草稿）", "lang": "ja", "kind": "plain", "source": "denmo"},
 }
+# 電網聖書's file names (den_olb.zip) and the workspace book codes; the draft has these 13 books and no others
+DENMO_BOOKS = {"Mt": "Mat", "Mr": "Mrk", "Lu": "Luk", "Joh": "Jhn", "Ac": "Act", "Heb": "Heb", "Jas": "Jas",
+               "1Pe": "1Pe", "2Pe": "2Pe", "1Jo": "1Jn", "2Jo": "2Jn", "3Jo": "3Jn", "Jude": "Jud"}
 
 # Texts that must never enter this build. The check runs over every source row in the manifest.
 NOT_FREE = ("NET", "新改訳", "Shinkaiyaku", "Rahlfs", "ESV", "NIV")
@@ -196,6 +201,11 @@ SOURCES = [
      "url": "https://ebible.org/Scriptures/engwebp_vpl.zip",
      "credit": "World English Bible, eBible.org. 'World English Bible' is a trademark of eBible.org; the text here is unchanged.",
      "changes": "None."},
+    {"id": "denmo", "name": "電網聖書 (Denmo Bible), draft of 2002-03-03", "used": "Modern Japanese text, 13 books: Matthew to Acts, Hebrews to Jude",
+     "license": "Public domain: 「電網聖書はパブリック・ドメインに置かれます。」 (its readme and its page)", "license_url": "https://www.cozoh.org/denmo/",
+     "url": "https://www.cozoh.org/denmo/20020303/den_olb.zip",
+     "credit": "電網聖書 http://Denmo.org, a new Japanese translation made from the World English Bible (its foreword says other Japanese translations were consulted)",
+     "changes": "None to the wording. Read from Shift_JIS; trailing spaces dropped. Romans to Jude's gaps are the draft's own: those books were not translated."},
     {"id": "kjv", "name": "King James Version (KJV)", "used": "English text, in the parallel panel and on its own",
      "license": "Public domain (outside the United Kingdom, where Crown letters patent cover printing)", "license_url": "",
      "url": "https://github.com/seven1m/open-bibles",
@@ -330,6 +340,20 @@ def read_vpl(path):
         m = re.match(r"^([A-Z0-9]{3}) (\d+):(\d+) ?(.*)$", line)
         if m and m.group(4).strip():
             out[(m.group(1), int(m.group(2)), int(m.group(3)))] = m.group(4).strip()
+    return out
+
+
+def read_denmo(path):
+    """電網聖書, one file per book, Shift_JIS, lines 'ch:v text' -> {TAGNT-style ref: verse}. Missing: an empty dict."""
+    out = {}
+    if not path:
+        return out
+    for name, code in DENMO_BOOKS.items():
+        f = path.parent / name
+        for line in f.read_bytes().decode("shift_jis", "replace").splitlines():
+            m = re.match(r"^(\d+):(\d+) (.*)$", line.strip())
+            if m and m.group(3).strip():
+                out[f"{code}.{int(m.group(1))}.{int(m.group(2))}"] = m.group(3).strip()
     return out
 
 
@@ -548,6 +572,7 @@ def main():
     bungo, bungo_merged = read_osis(extra)
     kjv_osis, kjv_merged = read_osis(extra.parent / "eng-kjv.osis.xml", ruby=False)
     web_vpl = read_vpl(web_path)
+    denmo = read_denmo(find("raw/denmo/olb/Joh", "OWS_DATA", HOME_DATA))
     # The draft alignment is looked for on its own: it lives only where the alignment lane left it.
     align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
     align_dir = align_path.parent if align_path else None
@@ -585,7 +610,7 @@ def main():
              "ja_mismatch": 0, "links": 0, "verses": 0, "books": {},
              "review": {"m": 0, "q": 0, "ok": 0, "un": 0, "a": 0, "p": 0, "w": 0}}
 
-    plain = {"bsb": bsb_text, "web": {}, "kjv": {}}     # text id -> {TAGNT-style ref: verse}
+    plain = {"bsb": bsb_text, "web": {}, "kjv": {}, "denmo": denmo}     # text id -> {TAGNT-style ref: verse}
     for n, code in enumerate(books):
         osis = books[code]["osis"]
         for (b, c, v), text in web_vpl.items():
@@ -807,6 +832,8 @@ def main():
     for src in sources:
         blob = json.dumps(src, ensure_ascii=False)
         assert not any(bad in blob for bad in NOT_FREE), f"not-free text named in sources: {src['id']}"
+    # a text that covers only some books says which, so the page can say so instead of showing an empty chapter
+    TEXTS["denmo"]["books"] = sorted({r.split(".")[0] for r in denmo}, key=list(books).index)
     manifest = {"order": list(books), "books": books, "texts": TEXTS,
                 "rings": {"free": list(RING_FREE), "sa": list(RING_SA) if rend else [], "draft": "口語訳" if ja_of else ""}, "alias": alias, "notes": notes, "sources": sources, "stats": stats,
                 "lexicons": lexicons, "commentaries": commentaries,
