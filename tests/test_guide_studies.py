@@ -216,6 +216,28 @@ class GuideStudies(unittest.TestCase):
         self.assertEqual(self.errors, [])
         page.close()
 
+    def test_old_testament_chapters(self):
+        page = self.guided()
+        page.evaluate("window.workspace.go('Gen', 1, 1)")
+        page.click('.guide button[data-g="go"][data-i="4"]')               # the original-language step
+        self.assertIn("ヘブライ語", page.inner_text(".guide .gact"))
+        page.click('#rail [data-open="grammar"]')
+        page.wait_for_selector(".gram")
+        text = page.inner_text(".gram")
+        self.assertIn("新約だけ", text)
+        self.assertNotIn("この章にはありません", text)
+        page.click('#rail [data-open="readplan"]')
+        page.wait_for_selector(".rplan")
+        page.click(".rplan .gteach summary")
+        page.click('.rplan button[data-r="new"]')
+        page.fill("#rtitle", "旧約")
+        page.fill("#rlines", "創世記 1-2\n詩篇 23")
+        page.click('.rplan button[data-r="save"]')
+        page.wait_for_selector(".rlist")
+        self.assertEqual(page.locator(".rlist li").count(), 3)
+        self.assertEqual(self.errors, [])
+        page.close()
+
 
 if __name__ == "__main__":
     unittest.main()
