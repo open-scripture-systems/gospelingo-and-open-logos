@@ -196,6 +196,26 @@ class GuideStudies(unittest.TestCase):
         self.assertEqual(errs, [])
         student.close()
 
+    def test_reading_aid_and_word_study_mistakes(self):
+        page = self.guided()
+        cases = page.evaluate("""() => ['λόγος','ἀγάπη','Ἰησοῦς','ἐκκλησία','ὕδωρ','ἄγγελος','πνεῦμα','ψυχή'].map(w => WS.kana(w).ja + '|' + WS.kana(w).en)""")
+        self.assertEqual(cases, ["ロゴス|logos", "アガペー|agapē", "イエースース|iēsous", "エックレーシア|ekklēsia", "ヒュドール|hydōr",
+                                 "アンゲロス|angelos", "プネウマ|pneuma", "プシュケー|psychē"])
+        page.click('#rail [data-open="greek"]')
+        page.wait_for_selector(".il .iw")
+        page.locator('.iw[data-s="G3056"]').first.click()               # logos in John 1:1
+        page.wait_for_selector(".wmenu")
+        card = page.inner_text(".wmenu")
+        self.assertIn("ロゴス", card)
+        self.assertIn("エラスムス式の目安", card)
+        page.keyboard.press("Escape")
+        page.click('#rail [data-open="word"]')
+        page.wait_for_selector(".ws .wfall")
+        self.assertIn("ロゴス", page.inner_text(".ws .wsay"))
+        self.assertIn("成り立ちから意味を決めること", page.inner_text(".ws .wfall"))
+        self.assertEqual(self.errors, [])
+        page.close()
+
 
 if __name__ == "__main__":
     unittest.main()

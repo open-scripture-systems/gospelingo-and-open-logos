@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Reading aid and a caution in the Study Workspace: the word card and Word Study show each Greek word in katakana and Latin letters (the Erasmian way many Japanese seminaries teach, marked as a guide only), and Word Study lists three mistakes to avoid: meaning from a word's parts, all meanings at once, and later meanings read back. The word card's Greek also uses the Greek font now.",
+  "ja": "スタディ・ワークスペースに読みの助けと注意を加えました。単語カードと語の研究に、ギリシア語の語をカタカナとローマ字で表示します（日本の神学校でよく教えられるエラスムス式で、目安として表示）。語の研究には、避けたい三つの誤り（成り立ちから意味を決めること、全部の意味を一度に読み込むこと、後の意味を読み込むこと）を載せました。単語カードのギリシア語も、ギリシア語の書体で表示するようにしました。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "New panel in the Study Workspace: Structure. The Greek of the chapter is laid out in clause lines, in text order, with a clause that does a job inside another set one step in, from MACULA Greek's syntax trees (CC BY 4.0). Move any line in or out to make your own outline, kept on your device, and save it as a file.",
   "ja": "スタディ・ワークスペースに「文の構造」パネルを加えました。章のギリシア語を、節（クローズ）ごとの行に分けて本文の順に並べ、ほかの節の中で働く節は一段下げて表示します（MACULA Greek の構文解析、CC BY 4.0）。行を左右に動かして自分のアウトラインを作り、端末に残したり、ファイルに保存したりできます。"
  },
