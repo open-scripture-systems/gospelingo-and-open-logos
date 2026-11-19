@@ -392,15 +392,17 @@ if __name__ == '__main__':
 
 @unittest.skipUnless(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'manifest.json')), 'site/ has no workspace')
 class OldTestamentHoldTests(unittest.TestCase):
-    """The Kougo-yaku Old Testament stays out of the public build until Kentaro says yes (card k20-1118-bible-29)."""
+    """The Old Testament ships in every text that has it; the Kougo-yaku Old Testament goes out with the same risk note as
+    its New Testament (card k20-1118-bible-29), and --with kougo-ot-hold would leave it out."""
 
-    def test_kougo_old_testament_is_held(self):
+    def test_old_testament_texts(self):
         import json
         m = json.load(open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8'))
         ot = [c for c, b in m['books'].items() if b.get('ot')]
-        self.assertTrue(ot, 'the build should carry the Old Testament books')
-        self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'kougo', 'Gen')))
-        if 'kougo' in m['texts']:
-            self.assertFalse(set(m['texts']['kougo'].get('books', [])) & set(ot))
-        self.assertTrue(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'hbo', 'Gen', '1.json')))
-        self.assertTrue(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'bungo', 'Gen', '1.json')))
+        self.assertEqual(len(ot), 39)
+        for text in ('hbo', 'bungo', 'kougo'):
+            self.assertTrue(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', text, 'Gen', '1.json')), text)
+        self.assertFalse(set(m['texts']['kougo'].get('books') or ot) - set(m['order']))
+        kougo = [s for s in m['sources'] if s['id'] == 'kougo'][0]
+        self.assertIn('1955', kougo['name'])
+        self.assertIn('remove', kougo['license'].lower())  # the risk note and the takedown promise travel with the text

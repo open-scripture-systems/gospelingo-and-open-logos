@@ -16,7 +16,7 @@ TOOLS = [
     ['word-study', 'Word Study', '語句研究'], ['hebrew', 'Hebrew Word Study', 'ヘブライ語の語句研究'],
     ['wheel', 'Word Wheel', 'ワードホイール（訳語の輪）'], ['workbench', 'Passage Workbench', '本文ワークベンチ'],
     ['companion', 'Passage Companion', '聖書箇所コンパニオン'], ['lens', 'Grammar Lens', '文法レンズ'],
-    ['finder', 'Verse Finder', '節の検索'], ['factbook', 'Factbook', '人名・地名事典'],
+    ['finder', 'Verse Finder', '節の検索'], ['factbook', 'People and Places', '人名・地名事典'],
     ['sources', 'Sources and licences', '出典とライセンス'], ['updates', 'Updates', '更新情報'],
 ]
 HOUSE = '<svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>'
@@ -190,10 +190,11 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     for f in WS_CODE:
         shutil.copy(os.path.join(WS, f), os.path.join(out, f))
     shutil.copytree(os.path.join(WS, 'vendor', 'dockview'), os.path.join(out, 'vendor', 'dockview'))
-    # The Kougo-yaku's Old Testament (1955) is built but held until Kentaro says yes (card k20-1118-bible-29): a build
-    # includes it only with --with kougo-ot. Held by folder (t/kougo/<OT book>), and the manifest lists only the books shipped.
+    # The Kougo-yaku's Old Testament (1955) ships like its New Testament, with the same risk note (card k20-1118-bible-29,
+    # decided 2026-11-19 on the same terms Kentaro set for the New Testament). --with kougo-ot-hold leaves it out again,
+    # by folder (t/kougo/<OT book>), with the manifest listing only the books shipped: the takedown takes one release.
     ot = [c for c, b in m['books'].items() if b.get('ot')]
-    hold_ot = 'kougo-ot' not in WITH
+    hold_ot = 'kougo-ot-hold' in WITH
     def ignore(d, names):
         if os.path.samefile(d, data):
             return skip_top

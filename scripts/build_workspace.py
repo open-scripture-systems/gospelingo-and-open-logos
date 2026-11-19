@@ -180,7 +180,7 @@ SOURCES = [
      "url": "https://github.com/STEPBible/STEPBible-Data",
      "credit": "STEP Bible, Tyndale House Cambridge, STEPBible.org",
      "changes": "Rows reduced to the fields shown; words counted per Strong's number."},
-    {"id": "kougo", "name": "口語訳聖書 (Kougo-yaku), New Testament 1954", "used": "Japanese text with furigana",
+    {"id": "kougo", "name": "口語訳聖書 (Kougo-yaku), New Testament 1954, Old Testament 1955", "used": "Japanese text with furigana",
      "license": "Public domain in Japan: the Japan Bible Society states that the protection period of the 1955 edition has ended (US status not checked). Moral rights remain, so the wording is shown unaltered.",
      "license_url": "https://www.bible.or.jp/read/bible_copyright.html",
      "url": "https://github.com/seven1m/open-bibles",

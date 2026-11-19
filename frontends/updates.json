@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-11-19",
+  "en": "Plain names: the tool called Factbook is now People and Places in English (人名・地名事典 in Japanese, as before). Its address stays the same.",
+  "ja": "名前をわかりやすくしました。英語で Factbook と呼んでいた道具は、People and Places になりました（日本語は今までどおり人名・地名事典）。アドレスは変わりません。"
+ },
+ {
+  "date": "2026-11-19",
+  "en": "The Kougo-yaku Old Testament (1955) is now in the Study Workspace too, with the same note as its New Testament: public domain in Japan, possibly still protected in the United States, and removed if the rights holder asks.",
+  "ja": "スタディ・ワークスペースに口語訳の旧約（1955年）も入れました。新約と同じ注意書きを付けています。日本では保護期間が終わっていますが、米国ではまだ保護されている可能性があり、権利者から求めがあれば取り下げます。"
+ },
+ {
   "date": "2026-11-18",
   "en": "Hebrew search in the Study Workspace: find an Old Testament word by its Hebrew (vowel points not needed), its transliteration, an English meaning or its Strong's number, see how often it is used, and open it in Hebrew Word Study.",
   "ja": "スタディ・ワークスペースに「ヘブライ語検索」を加えました。旧約の語を、ヘブライ語（母音記号は不要）、読み（ローマ字）、英語の意味、ストロング番号で探せます。使われる回数が出て、押すとヘブライ語の語の研究で開きます。"
