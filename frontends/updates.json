@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Reading aid and a caution in the Study Workspace: the word card and Word Study show each Greek word in katakana and Latin letters (the Erasmian way many Japanese seminaries teach, marked as a guide only), and Word Study lists three mistakes to avoid: meaning from a word's parts, all meanings at once, and later meanings read back. The word card's Greek also uses the Greek font now.",
+  "ja": "スタディ・ワークスペースに読みの助けと注意を加えました。単語カードと語の研究に、ギリシア語の語をカタカナとローマ字で表示します（日本の神学校でよく教えられるエラスムス式で、目安として表示）。語の研究には、避けたい三つの誤り（成り立ちから意味を決めること、全部の意味を一度に読み込むこと、後の意味を読み込むこと）を載せました。単語カードのギリシア語も、ギリシア語の書体で表示するようにしました。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "New panel in the Study Workspace: Reading plan. A teacher lists chapters, with dates if wanted, and shares the plan as a file or a link; each student ticks off what they have read on their own device, and a click opens the chapter. A range like John 2-3 becomes two readings. Nothing is sent to this site, and a teacher does not see who read what.",
   "ja": "スタディ・ワークスペースに「通読計画」パネルを加えました。先生が章を並べ（日付も付けられます）、ファイルかリンクで渡します。学生は自分の端末で読んだ所に印を付け、押すとその章が開きます。「ヨハネ 2-3」のような範囲は二つに分かれます。このサイトには何も送られず、誰が何を読んだかを先生が見ることもありません。"
  },
