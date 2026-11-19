@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "The Old Testament is in the Study Workspace: all 39 books in the Hebrew (STEPBible TAHOT, CC BY 4.0, right to left with transliteration and glosses), the Bungo-yaku (Meiji translation, 1887), BSB, WEB and KJV. Pick a book from the menu or type a reference such as Psalm 23. The Kougo-yaku Old Testament is not on the site yet. Word Study and the other Greek tools stay New Testament only for now.",
+  "ja": "スタディ・ワークスペースで旧約が読めるようになりました。39書すべてを、ヘブライ語（STEPBible TAHOT、CC BY 4.0、右から左へ、読みと語釈付き）、文語訳（明治元訳 1887）、BSB、WEB、KJV で表示します。書の一覧から選ぶか、「詩篇 23」のように入力してください。口語訳の旧約は、まだこのサイトに載せていません。語の研究などギリシア語の道具は、今は新約だけです。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Reading aid and a caution in the Study Workspace: the word card and Word Study show each Greek word in katakana and Latin letters (the Erasmian way many Japanese seminaries teach, marked as a guide only), and Word Study lists three mistakes to avoid: meaning from a word's parts, all meanings at once, and later meanings read back. The word card's Greek also uses the Greek font now.",
   "ja": "スタディ・ワークスペースに読みの助けと注意を加えました。単語カードと語の研究に、ギリシア語の語をカタカナとローマ字で表示します（日本の神学校でよく教えられるエラスムス式で、目安として表示）。語の研究には、避けたい三つの誤り（成り立ちから意味を決めること、全部の意味を一度に読み込むこと、後の意味を読み込むこと）を載せました。単語カードのギリシア語も、ギリシア語の書体で表示するようにしました。"
  },

@@ -90,6 +90,66 @@ def table():
     return books, alias
 
 
+# The 39 Old Testament books: TAHOT code, OSIS id, English name, the Kougo-yaku (1955) title, a short Japanese name,
+# and extra names. Numbered books are 上 and 下 in Japanese (サムエル記上), not 第一 and 第二.
+OT_BOOKS = [
+    ("Gen", "Gen", "Genesis", "創世記", "創世記", ["gn", "ge", "創", "創世"]),
+    ("Exo", "Exod", "Exodus", "出エジプト記", "出エジプト記", ["ex", "exod", "出", "出エ", "出エジプト"]),
+    ("Lev", "Lev", "Leviticus", "レビ記", "レビ記", ["lv", "le", "レビ"]),
+    ("Num", "Num", "Numbers", "民数記", "民数記", ["nm", "nu", "民", "民数"]),
+    ("Deu", "Deut", "Deuteronomy", "申命記", "申命記", ["dt", "deut", "申", "申命"]),
+    ("Jos", "Josh", "Joshua", "ヨシュア記", "ヨシュア記", ["josh", "jsh", "ヨシュア"]),
+    ("Jdg", "Judg", "Judges", "士師記", "士師記", ["jdg", "judg", "jg", "士", "士師"]),
+    ("Rut", "Ruth", "Ruth", "ルツ記", "ルツ記", ["ru", "rt", "ルツ"]),
+    ("1Sa", "1Sam", "1 Samuel", "サムエル記上", "サムエル記上", ["1sm", "1sa", "isamuel", "firstsamuel", "サムエル上", "サム上"]),
+    ("2Sa", "2Sam", "2 Samuel", "サムエル記下", "サムエル記下", ["2sm", "2sa", "iisamuel", "secondsamuel", "サムエル下", "サム下"]),
+    ("1Ki", "1Kgs", "1 Kings", "列王紀上", "列王紀上", ["1kgs", "1ki", "ikings", "firstkings", "列王記上", "列王上", "王上"]),
+    ("2Ki", "2Kgs", "2 Kings", "列王紀下", "列王紀下", ["2kgs", "2ki", "iikings", "secondkings", "列王記下", "列王下", "王下"]),
+    ("1Ch", "1Chr", "1 Chronicles", "歴代志上", "歴代志上", ["1chr", "1ch", "ichronicles", "firstchronicles", "歴代誌上", "歴代上", "代上"]),
+    ("2Ch", "2Chr", "2 Chronicles", "歴代志下", "歴代志下", ["2chr", "2ch", "iichronicles", "secondchronicles", "歴代誌下", "歴代下", "代下"]),
+    ("Ezr", "Ezra", "Ezra", "エズラ記", "エズラ記", ["ezr", "エズラ"]),
+    ("Neh", "Neh", "Nehemiah", "ネヘミヤ書", "ネヘミヤ記", ["ne", "ネヘミヤ", "ネヘミヤ記"]),
+    ("Est", "Esth", "Esther", "エステル記", "エステル記", ["esth", "es", "エステル"]),
+    ("Job", "Job", "Job", "ヨブ記", "ヨブ記", ["jb", "ヨブ"]),
+    ("Psa", "Ps", "Psalms", "詩篇", "詩篇", ["ps", "psa", "psalm", "pss", "詩", "詩編"]),
+    ("Pro", "Prov", "Proverbs", "箴言", "箴言", ["prov", "pr", "prv", "箴"]),
+    ("Ecc", "Eccl", "Ecclesiastes", "伝道の書", "伝道の書", ["eccl", "ec", "qoh", "伝道者の書", "コヘレトの言葉", "伝道", "伝"]),
+    ("Sng", "Song", "Song of Solomon", "雅歌", "雅歌", ["song", "sos", "songofsongs", "canticles", "雅"]),
+    ("Isa", "Isa", "Isaiah", "イザヤ書", "イザヤ書", ["is", "isa", "イザヤ", "イザ"]),
+    ("Jer", "Jer", "Jeremiah", "エレミヤ書", "エレミヤ書", ["je", "jr", "エレミヤ", "エレ"]),
+    ("Lam", "Lam", "Lamentations", "哀歌", "哀歌", ["la", "哀"]),
+    ("Ezk", "Ezek", "Ezekiel", "エゼキエル書", "エゼキエル書", ["ezek", "eze", "ezk", "エゼキエル", "エゼ"]),
+    ("Dan", "Dan", "Daniel", "ダニエル書", "ダニエル書", ["dn", "da", "ダニエル", "ダニ"]),
+    ("Hos", "Hos", "Hosea", "ホセア書", "ホセア書", ["ho", "ホセア"]),
+    ("Jol", "Joel", "Joel", "ヨエル書", "ヨエル書", ["jl", "joel", "ヨエル"]),
+    ("Amo", "Amos", "Amos", "アモス書", "アモス書", ["am", "アモス"]),
+    ("Oba", "Obad", "Obadiah", "オバデヤ書", "オバデヤ書", ["ob", "obad", "オバデヤ"]),
+    ("Jon", "Jonah", "Jonah", "ヨナ書", "ヨナ書", ["jnh", "jonah", "ヨナ"]),
+    ("Mic", "Mic", "Micah", "ミカ書", "ミカ書", ["mi", "ミカ"]),
+    ("Nam", "Nah", "Nahum", "ナホム書", "ナホム書", ["na", "nah", "ナホム"]),
+    ("Hab", "Hab", "Habakkuk", "ハバクク書", "ハバクク書", ["hb", "ハバクク"]),
+    ("Zep", "Zeph", "Zephaniah", "ゼパニヤ書", "ゼパニヤ書", ["zeph", "zp", "ゼパニヤ", "ゼファニヤ書"]),
+    ("Hag", "Hag", "Haggai", "ハガイ書", "ハガイ書", ["hg", "ハガイ"]),
+    ("Zec", "Zech", "Zechariah", "ゼカリヤ書", "ゼカリヤ書", ["zech", "zc", "ゼカリヤ"]),
+    ("Mal", "Mal", "Malachi", "マラキ書", "マラキ書", ["ml", "マラキ"]),
+]
+
+
+def ot_table(taken):
+    """The Old Testament books in the same shape as table(), order numbers before the New Testament (negative);
+    a name the New Testament already uses (in taken) is left to it."""
+    books, alias = {}, {}
+    for n, (code, osis, en, ja, short, extra) in enumerate(OT_BOOKS):
+        books[code] = {"osis": osis, "en": en, "ja": ja, "short": short, "order": n - len(OT_BOOKS), "ot": True}
+        for a in {key(x) for x in [code, osis, en, ja, short] + extra if x}:
+            if a in taken:
+                continue
+            if alias.get(a, code) != code:
+                raise ValueError(f"book name {a!r} means both {alias[a]} and {code}")
+            alias[a] = code
+    return books, alias
+
+
 if __name__ == "__main__":
     b, a = table()
     print(len(b), "books,", len(a), "names")

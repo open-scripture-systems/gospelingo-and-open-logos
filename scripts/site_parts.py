@@ -9,7 +9,7 @@ import json, os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
 WS = os.path.join(F, 'workspace')
-WS_CODE = ['app.css', 'app.js', 'panels.js', 'kana.js', 'wordstudy.js', 'resources.js', 'search.js', 'guide.js', 'wordmenu.js', 'wordtable.js', 'xrefs.js', 'gsearch.js', 'usage.js', 'hover.js', 'struct.js', 'grammar.js', 'readplan.js']
+WS_CODE = ['app.css', 'app.js', 'panels.js', 'kana.js', 'wordstudy.js', 'resources.js', 'search.js', 'guide.js', 'wordmenu.js', 'wordtable.js', 'xrefs.js', 'gsearch.js', 'usage.js', 'hover.js', 'struct.js', 'hebrew.js', 'grammar.js', 'readplan.js']
 # folder, English name, Japanese name (the Japanese names are the ones in frontends/i18n/ja.json)
 TOOLS = [
     ['reader', 'Interlinear Reader', '行間対訳リーダー'], ['compare', 'Compare Translations', '翻訳の比較'],
@@ -190,8 +190,21 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     for f in WS_CODE:
         shutil.copy(os.path.join(WS, f), os.path.join(out, f))
     shutil.copytree(os.path.join(WS, 'vendor', 'dockview'), os.path.join(out, 'vendor', 'dockview'))
-    shutil.copytree(data, os.path.join(out, 'data'), ignore=lambda d, names: skip_top if os.path.samefile(d, data) else
-                    skip_text if os.path.samefile(d, os.path.join(data, 't')) else [])
+    # The Kougo-yaku's Old Testament (1955) is built but held until Kentaro says yes (card k20-1118-bible-29): a build
+    # includes it only with --with kougo-ot. Held by folder (t/kougo/<OT book>), and the manifest lists only the books shipped.
+    ot = [c for c, b in m['books'].items() if b.get('ot')]
+    hold_ot = 'kougo-ot' not in WITH
+    def ignore(d, names):
+        if os.path.samefile(d, data):
+            return skip_top
+        if os.path.samefile(d, os.path.join(data, 't')):
+            return skip_text
+        if hold_ot and os.path.isdir(os.path.join(data, 't', 'kougo')) and os.path.samefile(d, os.path.join(data, 't', 'kougo')):
+            return [n for n in names if n in ot]
+        return []
+    shutil.copytree(data, os.path.join(out, 'data'), ignore=ignore)
+    if hold_ot and 'kougo' in m['texts']:
+        m['texts']['kougo']['books'] = [c for c in m['order'] if c not in ot]
     left = {v['source'] for v in m['commentaries'].values()} | (set() if draft else {'kougo-align'})
     m['commentaries'] = {}
     m['sources'] = [s for s in m['sources'] if s['id'] not in left]

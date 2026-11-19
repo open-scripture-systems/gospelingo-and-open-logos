@@ -388,3 +388,19 @@ class LatinSearchTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'manifest.json')), 'site/ has no workspace')
+class OldTestamentHoldTests(unittest.TestCase):
+    """The Kougo-yaku Old Testament stays out of the public build until Kentaro says yes (card k20-1118-bible-29)."""
+
+    def test_kougo_old_testament_is_held(self):
+        import json
+        m = json.load(open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8'))
+        ot = [c for c, b in m['books'].items() if b.get('ot')]
+        self.assertTrue(ot, 'the build should carry the Old Testament books')
+        self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'kougo', 'Gen')))
+        if 'kougo' in m['texts']:
+            self.assertFalse(set(m['texts']['kougo'].get('books', [])) & set(ot))
+        self.assertTrue(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'hbo', 'Gen', '1.json')))
+        self.assertTrue(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'bungo', 'Gen', '1.json')))

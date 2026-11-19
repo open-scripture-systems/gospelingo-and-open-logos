@@ -61,15 +61,21 @@ class DataLayer(unittest.TestCase):
 
     def test_all_27_books_are_built(self):
         m = self.manifest
-        self.assertEqual(len(m["order"]), 27)
-        self.assertEqual((m["order"][0], m["order"][-1]), ("Mat", "Rev"))
-        self.assertEqual(sum(b["chapters"] for b in m["books"].values()), 260)
+        nt = [c for c in m["order"] if not m["books"][c].get("ot")]
+        self.assertEqual(len(nt), 27)
+        self.assertEqual(len(m["order"]), 66)  # the 39 Old Testament books come first (Logos build list item 11)
+        self.assertEqual((nt[0], nt[-1], m["order"][0]), ("Mat", "Rev", "Gen"))
+        self.assertEqual(sum(m["books"][c]["chapters"] for c in nt), 260)
+        self.assertEqual(m["texts"]["grc"]["books"], nt)
         self.assertEqual(m["books"]["Rev"]["chapters"], 22)
         for code, b in m["books"].items():
-            for text in m["texts"]:
+            for text, info in m["texts"].items():
+                if info.get("books") and code not in info["books"]:
+                    continue  # a text that lists its books has only those (Greek: NT, Hebrew: OT, Denmo: 13)
                 for ch in (1, b["chapters"]):
                     self.assertTrue((DATA / "t" / text / code / f"{ch}.json").exists(), f"{text} {code} {ch}")
-            self.assertTrue((DATA / "refs" / f"{code}.json").exists())
+            if not b.get("ot"):
+                self.assertTrue((DATA / "refs" / f"{code}.json").exists())
         rom = self.greek("Rom", 8, 28)
         self.assertIn("G0025", [w.get("s") for w in rom["w"]])  # ἀγαπάω
         self.assertIn("万事を益", "".join(s[0] for s in load("t/kougo/Rom/8.json")["v"]["28"]))
@@ -117,7 +123,7 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(self.manifest["books"]["Rom"]["verses"]["14"], 26)
 
     def test_five_versions_for_the_parallel_panel(self):
-        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo"])
+        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "hbo"])
         # 電網聖書 is a 13-book draft: the manifest says which books, and John 3:16 reads as the draft does
         self.assertEqual(len(self.manifest["texts"]["denmo"]["books"]), 13)
         self.assertNotIn("Rom", self.manifest["texts"]["denmo"]["books"])
@@ -690,9 +696,12 @@ class Page(unittest.TestCase):
         page.wait_for_selector('.t-en[data-verse="1"]:has-text("The elder")')  # 3 John
         page.select_option("#bookPick", "Rom")
         page.wait_for_selector('.t-en[data-verse="1"]:has-text("Paul, a servant")')
-        page.fill("#cmdBox", "Nahum 1:1")
+        page.fill("#cmdBox", "Nahum 1:1")                                    # the Old Testament is built now
         page.press("#cmdBox", "Enter")
-        self.assertIn("Nahum", page.inner_text("#status"))
+        page.wait_for_function("/Nahum|ナホム/.test(document.querySelector('#chLabel').textContent)")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("Nineveh")')
+        page.select_option("#bookPick", "Rom")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("Paul, a servant")')
         # layouts and language
         page.select_option("#layoutPick", "word")
         page.wait_for_selector(".lexi")

@@ -191,10 +191,10 @@ SOURCES = [
      "url": "https://github.com/scrollmapper/bible_databases",
      "credit": "The Holy Bible, Berean Standard Bible, BSB. Dedicated to the public domain.",
      "changes": "None."},
-    {"id": "bungo", "name": "文語訳聖書 (Bungo-yaku), New Testament: 大正改訳 1917", "used": "Japanese text with furigana, in the parallel panel and on its own",
-     "license": "Public domain (published 1917; the term in Japan has run out)", "license_url": "",
+    {"id": "bungo", "name": "文語訳聖書 (Bungo-yaku): New Testament 大正改訳 1917, Old Testament 明治元訳 1887", "used": "Japanese text with furigana, in the parallel panel and on its own",
+     "license": "Public domain (published 1887 and 1917; the term in Japan has run out)", "license_url": "",
      "url": "https://github.com/seven1m/open-bibles",
-     "credit": "大正改訳 新約聖書 (1917), digitized in seven1m/open-bibles (jpn-bungo.osis.xml, listed there as public domain)",
+     "credit": "大正改訳 新約聖書 (1917) and 明治元訳 旧約聖書 (1887), digitized in seven1m/open-bibles (jpn-bungo.osis.xml, listed there as public domain)",
      "changes": "None to the wording. Furigana kept as ruby; old character forms kept."},
     {"id": "web", "name": "World English Bible (WEB)", "used": "English text, in the parallel panel and on its own",
      "license": "Public domain", "license_url": "https://ebible.org/find/details.php?id=engwebp",
@@ -739,6 +739,68 @@ def write_macula_struct():
     return count
 
 
+OT_ORDER_OSIS = [b[1] for b in __import__("workspace_books").OT_BOOKS]
+OT_USFM = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SOL ISA JER LAM EZE DAN "
+           "HOS JOE AMO OBA JON MIC NAH HAB ZEP HAG ZEC MAL").split()  # the WEB file's codes, in OT_BOOKS order
+
+
+def read_tahot(paths):
+    """STEPBible TAHOT (CC BY 4.0): (book, ch, v) -> [{t, x, g, s, m}] in the English (KJV) numbering the file gives first
+    (a Psalm title is verse 0). The read form is kept: rows marked L (Leningrad) or Q (qere); X and R rows are left out."""
+    out = defaultdict(list)
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                r = line.rstrip("\n").split("\t")
+                m = re.match(r"(\w{3})\.(\d+)\.(\d+)(?:\([\d.]+\))?#(\d+)=(\S+)", r[0]) if len(r) > 8 else None
+                if not m or m.group(5)[0] not in "LQ":
+                    continue
+                strong = re.search(r"\{(H\d+[A-Za-z]?)\}", r[4])
+                out[(m.group(1), int(m.group(2)), int(m.group(3)))].append(
+                    {"t": r[1].replace("/", "").replace("\\", ""), "x": r[2].replace("/", ""), "g": r[3].replace("/", "").strip(),
+                     "s": strong.group(1) if strong else r[4].split("/")[-1], "m": r[5]})
+    return out
+
+
+def write_ot(texts, plain_ot, rubied_ot, stats):
+    """The Old Testament: every text that has it, and the Hebrew (TAHOT). Verse keys are the KJV numbering all of them
+    share. Returns the book table entries {code: meta}, in order."""
+    import workspace_books
+    _, nt_alias = workspace_books.table()
+    ot_books, ot_alias = workspace_books.ot_table(set(nt_alias))
+    tahot = read_tahot(sorted(find("raw/tahot/tahot-Gen-Deu.txt", "OWS_DATA", HOME_DATA).parent.glob("tahot-*.txt")))
+    for code, b in ot_books.items():
+        content = {tid: {} for tid in list(plain_ot) + list(rubied_ot)}
+        for tid, verses in list(plain_ot.items()) + list(rubied_ot.items()):
+            for vid, text in verses.items():
+                if vid.startswith(b["osis"] + "."):
+                    m = re.match(r"[^.]+\.(\d+)\.(\d+)", vid)  # a part of a verse (Gen.3.3!b) joins its verse
+                    if not m:
+                        continue
+                    k = (int(m.group(1)), int(m.group(2)))
+                    if k in content[tid]:
+                        content[tid][k] = content[tid][k] + text if isinstance(text, list) else content[tid][k] + " " + text
+                    else:
+                        content[tid][k] = text
+        heb = {(c, v): ws for (bk, c, v), ws in tahot.items() if bk == code}
+        every = [k for verses in content.values() for k in verses] + list(heb)
+        chapters = sorted({c for c, _ in every})
+        assert chapters == list(range(1, len(chapters) + 1)), code
+        b["chapters"], b["verses"] = len(chapters), {}
+        for ch in chapters:
+            b["verses"][str(ch)] = max(v for c, v in every if c == ch)
+            write(OUT / "t" / "hbo" / code / f"{ch}.json",
+                  {"text": "hbo", "book": code, "chapter": ch,
+                   "verses": [{"v": v, "w": [dict(w, n=n + 1) for n, w in enumerate(heb[(c, v)])]} for c, v in sorted(heb) if c == ch]})
+            stats["texts"]["hbo"] = stats["texts"].get("hbo", 0) + sum(1 for c, _ in heb if c == ch)
+            for tid, verses in content.items():
+                got = {str(v): verses[(c, v)] for c, v in sorted(verses) if c == ch}
+                if got:
+                    stats["texts"][tid] += len(got)
+                    write(OUT / "t" / tid / code / f"{ch}.json", {"text": tid, "book": code, "chapter": ch, "v": got, "lab": {}})
+    return ot_books, ot_alias
+
+
 def write(path, obj, indent=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")),
@@ -1036,7 +1098,30 @@ def main():
         assert not any(bad in blob for bad in NOT_FREE), f"not-free text named in sources: {src['id']}"
     # a text that covers only some books says which, so the page can say so instead of showing an empty chapter
     TEXTS["denmo"]["books"] = sorted({r.split(".")[0] for r in denmo}, key=list(books).index)
-    manifest = {"order": list(books), "books": books, "texts": TEXTS,
+    nt_order = list(books)
+    # The Old Testament (Logos build list item 11): the Hebrew and every text that has it. The Kougo-yaku's Old
+    # Testament is written here like the rest; the public site leaves it out until Kentaro says yes (card 29).
+    web_ot = {f"{OT_ORDER_OSIS[n]}.{c}.{v}": t for (bk, c, v), t in web_vpl.items() if bk in OT_USFM for n in [OT_USFM.index(bk)]}
+    bsb_ot = {}
+    for n, bk in enumerate(bsb_books[:39]):
+        for chap in bk["chapters"]:
+            for v in chap["verses"]:
+                if v["text"].strip():
+                    bsb_ot[f"{OT_ORDER_OSIS[n]}.{chap['chapter']}.{v['verse']}"] = v["text"].strip()
+    ot_books, ot_alias = write_ot(TEXTS, {"bsb": bsb_ot, "web": web_ot, "kjv": kjv_osis},
+                                  {"kougo": kougo, "bungo": bungo}, stats)
+    sources.append({"id": "tahot", "name": "STEPBible TAHOT (Translators Amalgamated Hebrew OT)",
+                    "used": "Hebrew text of the Old Testament with transliteration, English glosses, Strong's numbers and morphology (Hebrew panel)",
+                    "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+                    "url": "https://github.com/STEPBible/STEPBible-Data",
+                    "credit": "STEP Bible, Tyndale House Cambridge, STEPBible.org",
+                    "changes": "The read form kept (Leningrad text, qere where marked); verse numbers as the English Bibles number them."})
+    TEXTS["hbo"] = {"short": "ヘブライ語", "en": "Hebrew (TAHOT)", "ja": "ヘブライ語（TAHOT）", "lang": "hbo", "kind": "hebrew", "source": "tahot",
+                    "books": list(ot_books)}
+    TEXTS["grc"]["books"] = nt_order
+    books = dict(ot_books, **books)
+    alias = dict(ot_alias, **alias)
+    manifest = {"order": list(ot_books) + nt_order, "books": books, "texts": TEXTS,
                 "rings": {"free": list(RING_FREE), "sa": list(RING_SA) if rend else [], "draft": "口語訳" if ja_of else ""}, "alias": alias, "notes": notes, "sources": sources, "stats": stats,
                 "lexicons": lexicons, "commentaries": commentaries,
                 "alignment": {"status": "unverified", "present": with_draft, "default": "off"}}

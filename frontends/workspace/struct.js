@@ -48,6 +48,7 @@
     }
     function depth(n, l) { return Math.max(0, l.d + (moves()[lk(n)] || 0)); }
     function draw() {
+      if (!WS.covers('grc')) { el.innerHTML = '<h2>' + esc(L(S.title)) + '</h2><p class="small">' + esc(WS.t('ntOnly')) + '</p>' + (WS.covers('hbo') ? '<p><button class="btn" data-open-alt="hebrew">' + esc(WS.t('openHebrew')) + '</button></p>' : ''); return; }
       var head = '<h2>' + esc(L(S.title) + ' · ' + WS.bookName() + ' ' + state.ch) + '</h2>';
       if (!lines) { el.innerHTML = head + '<p>' + esc(L(S.off)) + '</p>'; return; }
       var last = 0;
@@ -80,6 +81,7 @@
     return {
       texts: function () { return ['grc']; },
       ready: function () {
+        if (!WS.covers('grc')) { lines = null; return Promise.resolve(); }  // New Testament only
         return WS.getJSON('struct/' + state.book + '/' + state.ch + '.json').then(function (d) { lines = d; }, function () { lines = null; });
       },
       render: draw,
