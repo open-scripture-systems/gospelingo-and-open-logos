@@ -837,6 +837,8 @@ def write_hebrew_study(tahot, ot_books):
         hw[s[:3]][s] = occ[s]
     for b, d in hx.items():
         write(OUT / "hx" / f"{b}.json", d)
+    # a small index for Hebrew search: [number, lemma, transliteration, gloss, count], most used first
+    write(OUT / "hidx.json", sorted(([s, e["l"], e["x"], e["g"], e["n"]] for d in hx.values() for s, e in d.items()), key=lambda r: -r[4]))
     for b, d in hw.items():
         write(OUT / "hw" / f"{b}.json", d)
     return len(count)

@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "Hebrew search in the Study Workspace: find an Old Testament word by its Hebrew (vowel points not needed), its transliteration, an English meaning or its Strong's number, see how often it is used, and open it in Hebrew Word Study.",
+  "ja": "スタディ・ワークスペースに「ヘブライ語検索」を加えました。旧約の語を、ヘブライ語（母音記号は不要）、読み（ローマ字）、英語の意味、ストロング番号で探せます。使われる回数が出て、押すとヘブライ語の語の研究で開きます。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Hebrew Word Study in the Study Workspace: click a word in the Hebrew panel to see its lemma, transliteration, gloss, the STEPBible brief lexicon entry (from the abridged BDB), how often it is used, the books that use it most, and every place it occurs in the Old Testament, with the same word marked in the passage.",
   "ja": "スタディ・ワークスペースに「ヘブライ語の語の研究」を加えました。ヘブライ語のパネルで語を押すと、見出し語、読み、語釈、STEPBible の簡易辞書（簡約 BDB にもとづく）、使われる回数、多く使われている書、旧約で出てくる箇所すべてが出ます。本文の中の同じ語にも印が付きます。"
  },
