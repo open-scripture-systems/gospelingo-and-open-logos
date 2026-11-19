@@ -604,6 +604,9 @@ MAC_BOOK = {"MAT": "Mat", "MRK": "Mrk", "LUK": "Luk", "JHN": "Jhn", "ACT": "Act"
             "HEB": "Heb", "JAS": "Jas", "1PE": "1Pe", "2PE": "2Pe", "1JN": "1Jn", "2JN": "2Jn", "3JN": "3Jn", "JUD": "Jud", "REV": "Rev"}
 
 
+WID = {}  # MACULA word id -> (book, chapter, verse, workspace word number), filled by write_macula_roles
+
+
 def write_macula_roles():
     """Sentence parts for the Greek panel, from MACULA Greek (CC BY 4.0): the head word of each subject (A0), object (A1)
     and indirect object (A2) of a verb, the verbs, and the predicate words, written per chapter to data/role/<book>/<ch>.json
@@ -653,6 +656,7 @@ def write_macula_roles():
             while k < len(mine) and plain(mine[k]["t"]) != txt and k < j + 3:
                 k += 1
             if k < len(mine) and plain(mine[k]["t"]) == txt:
+                WID[wid] = (book, ch, v, mine[k]["i"])
                 if wid in part:
                     got[str(mine[k]["i"])] = part[wid]
                     marked += 1
@@ -665,6 +669,74 @@ def write_macula_roles():
         d.pop("_v")
         write(OUT / "role" / book / f"{ch}.json", d)
     return (marked, missed)
+
+
+def write_macula_struct():
+    """Clause outline for the Structure panel, from MACULA Greek's syntax trees (lowfat XML, CC BY 4.0). Text order is kept:
+    each word carries the depth and kind of the clause it belongs to (a clause with a role, or one inside a phrase such as
+    a relative or participle clause, is one deeper), and a new line starts where the clause changes. A conjunction goes
+    with the word after it. Written per chapter to data/struct/<book>/<ch>.json as [{v, d, r, w: [[v, i] or text]}].
+    Needs write_macula_roles first (its word matching). Returns the number of lines."""
+    top = find("raw/macula/lowfat/04-john.xml", "OWS_DATA", HOME_DATA)
+    if not top or not WID:
+        return 0
+    import xml.etree.ElementTree as ET
+    XID = "{http://www.w3.org/XML/1998/namespace}id"
+    def has_verb(c):
+        return c.get("predication") == "elided" or any(w.get("class") == "verb" for w in c.iter("w"))
+    def outline(sentence):
+        tag = {}
+        def bare(e):  # clauses with no role directly under e, or under a group with no class (coordination)
+            n = 0
+            for c in e:
+                if c.tag == "wg" and c.get("class") == "cl" and has_verb(c) and not c.get("role"):
+                    n += 1
+                elif c.tag == "wg" and not c.get("class"):
+                    n += bare(c)
+            return n
+        def walk(el, cid, depth, role, inphrase, coord):
+            for c in el:
+                if c.tag == "w":
+                    tag[c] = [cid, depth, role, c]
+                elif c.tag == "wg" and c.get("class") == "cl" and has_verb(c):
+                    r = c.get("role") or ""
+                    sub = bool(r or inphrase)
+                    # a clause with a job, or inside a phrase (relative, participle): one deeper, its own line.
+                    # Two or more clauses side by side: each its own line, same depth. A lone wrapped clause: same line.
+                    own = sub or coord
+                    walk(c, id(c) if own else cid, depth + (1 if sub else 0), (r or "mod") if sub else role, False, bare(c) > 1)
+                elif c.tag == "wg":
+                    walk(c, cid, depth, role, inphrase or c.get("class") not in (None, "cl"), coord)
+        walk(sentence, 0, 0, "", False, bare(sentence) > 1)
+        ws = sorted(tag.values(), key=lambda t: t[3].get(XID))
+        for n in range(len(ws) - 2, -1, -1):  # a conjunction (also a postpositive one) or an article goes with the word after it
+            if ws[n][3].get("class") in ("conj", "det"):
+                ws[n][:3] = ws[n + 1][:3]
+        lines = []
+        for cid, d, r, w in ws:
+            if lines and lines[-1][0] == cid:
+                lines[-1][3].append(w)
+            else:
+                lines.append([cid, d, r, [w]])
+        return lines
+    out = defaultdict(list)
+    count = 0
+    for f in sorted(top.parent.glob("*.xml")):
+        for sentence in ET.parse(f).getroot().iter("sentence"):
+            for _, d, r, ws in outline(sentence):
+                first = next((WID[w.get(XID)] for w in ws if w.get(XID) in WID), None)  # the line's place: its first matched word
+                if not first:
+                    continue
+                book, ch, v, _ = first
+                items = []
+                for w in ws:
+                    m = WID.get(w.get(XID))
+                    items.append([m[2], m[3]] if m and m[0] == book and m[1] == ch else (w.text or ""))
+                out[(book, ch)].append({"v": v, "d": d, "r": r, "w": items})
+                count += 1
+    for (book, ch), lines in out.items():
+        write(OUT / "struct" / book / f"{ch}.json", lines)
+    return count
 
 
 def write(path, obj, indent=None):
@@ -918,10 +990,11 @@ def main():
     mac_n = write_macula(lex)
     role_n = write_macula_roles()
     print('MACULA sentence parts: marked', role_n[0], 'not matched', role_n[1])
+    print('MACULA structure lines:', write_macula_struct())
     print('MACULA verbs:', mac_n)
     sources = [x for x in SOURCES if with_draft or not x.get("unverified")]
     if mac_n:
-        sources.append({"id": "macula", "name": "MACULA Greek Linguistic Datasets (SBLGNT)", "used": "Who does what: sentence parts under the Greek words, and the usual subjects and objects of each verb (Word use panel)",
+        sources.append({"id": "macula", "name": "MACULA Greek Linguistic Datasets (SBLGNT)", "used": "Who does what: sentence parts under the Greek words, the usual subjects and objects of each verb (Word use panel), and the clause outline of the Structure panel",
                         "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://github.com/Clear-Bible/macula-greek",
                         "credit": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/",
                         "changes": "Counted subjects (A0) and objects (A1) per verb lemma; the semantic domain fields (UBS, used with permission) are not used."})

@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "New panel in the Study Workspace: Structure. The Greek of the chapter is laid out in clause lines, in text order, with a clause that does a job inside another set one step in, from MACULA Greek's syntax trees (CC BY 4.0). Move any line in or out to make your own outline, kept on your device, and save it as a file.",
+  "ja": "スタディ・ワークスペースに「文の構造」パネルを加えました。章のギリシア語を、節（クローズ）ごとの行に分けて本文の順に並べ、ほかの節の中で働く節は一段下げて表示します（MACULA Greek の構文解析、CC BY 4.0）。行を左右に動かして自分のアウトラインを作り、端末に残したり、ファイルに保存したりできます。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "Guided study for classes: three more studies (word study in the original language, passage exegesis, a short reading and prayer), all marked as drafts until a pastor or teacher checks them. A teacher can now write a study in the browser, save it as a file or copy a link that carries it; a student who opens the link gets the study and the passage on their own device. Students can print their answers or save a hand-in file, which the teacher opens read only. Nothing is sent to this site.",
   "ja": "学びの手引きを授業で使えるようにしました。新しく三つの学び（原語の語句研究、聖書箇所の釈義、短いみことばの黙想）を加えました。どれも牧師や先生が確認するまでは下書きと表示します。先生はブラウザで学びを作り、ファイルに保存したり、学びを含むリンクをコピーしたりできます。リンクを開いた学生の端末に、その学びと箇所が入ります。学生は答えを印刷したり、提出用ファイルに保存したりでき、先生はそれを読むだけの画面で開けます。このサイトには何も送られません。"
  },
