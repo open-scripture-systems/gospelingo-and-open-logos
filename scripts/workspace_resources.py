@@ -129,12 +129,12 @@ class AbbottSmith:
         return body
 
 
-def read_tbesg(path):
-    """extended Strong's -> (gloss, HTML of the entry)."""
+def read_tbesg(path, prefix="G"):
+    """extended Strong's -> (gloss, HTML of the entry). prefix "H" reads TBESH, the Hebrew brief lexicon, the same way."""
     out = {}
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         cols = line.split("\t")
-        if len(cols) < 8 or not re.match(r"^G\d{4}", cols[0]):
+        if len(cols) < 8 or not re.match(r"^" + prefix + r"\d{4}", cols[0]):
             continue
         key = cols[1].split("=")[0].strip()
         parts = []

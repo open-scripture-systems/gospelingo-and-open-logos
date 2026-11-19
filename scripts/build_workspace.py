@@ -798,7 +798,48 @@ def write_ot(texts, plain_ot, rubied_ot, stats):
                 if got:
                     stats["texts"][tid] += len(got)
                     write(OUT / "t" / tid / code / f"{ch}.json", {"text": tid, "book": code, "chapter": ch, "v": got, "lab": {}})
+    stats["hebrew_lemmas"] = write_hebrew_study(tahot, ot_books)
     return ot_books, ot_alias
+
+
+def write_hebrew_study(tahot, ot_books):
+    """Hebrew word study data from TAHOT and TBESH (both STEPBible, CC BY 4.0): hx/<H00>.json holds, per extended
+    Strong's number, the lemma, transliteration, gloss, the brief lexicon entry (HTML), the count and the count per book;
+    hw/<H00>.json holds every place it occurs as [book, chapter, verse, word]. Returns the number of entries."""
+    tb_path = find("raw/lexicon/tbesh.txt", "OWS_DATA", HOME_DATA)
+    tbesh = {}
+    raw = {}
+    if tb_path:
+        tbesh = resources.read_tbesg(tb_path, "H")
+        for line in tb_path.read_text(encoding="utf-8-sig").splitlines():
+            cols = line.split("\t")
+            if len(cols) >= 8 and re.match(r"^H\d{4}", cols[0]):
+                raw[cols[1].split("=")[0].strip()] = (cols[3].strip(), cols[4].strip())
+    occ, count, per = defaultdict(list), Counter(), defaultdict(Counter)
+    gloss = {}
+    for (bk, c, v), ws in tahot.items():
+        if bk not in ot_books:
+            continue
+        for n, w in enumerate(ws, 1):
+            s = w["s"]
+            if not re.match(r"^H\d{4}", s):
+                continue
+            occ[s].append([bk, c, v, n])
+            count[s] += 1
+            per[s][bk] += 1
+            gloss.setdefault(s, w["g"])
+    hx, hw = defaultdict(dict), defaultdict(dict)
+    for s in count:
+        lemma, translit = raw.get(s, ("", ""))
+        g, html_entry = tbesh.get(s, (gloss.get(s, ""), ""))
+        hx[s[:3]][s] = {"l": lemma, "x": translit, "g": g or gloss.get(s, ""), "d": html_entry, "n": count[s],
+                        "bk": dict(per[s])}
+        hw[s[:3]][s] = occ[s]
+    for b, d in hx.items():
+        write(OUT / "hx" / f"{b}.json", d)
+    for b, d in hw.items():
+        write(OUT / "hw" / f"{b}.json", d)
+    return len(count)
 
 
 def write(path, obj, indent=None):
@@ -1116,6 +1157,12 @@ def main():
                     "url": "https://github.com/STEPBible/STEPBible-Data",
                     "credit": "STEP Bible, Tyndale House Cambridge, STEPBible.org",
                     "changes": "The read form kept (Leningrad text, qere where marked); verse numbers as the English Bibles number them."})
+    sources.append({"id": "tbesh", "name": "STEPBible TBESH (Translators Brief lexicon of Extended Strongs for Hebrew)",
+                    "used": "The brief lexicon entry in Hebrew Word Study",
+                    "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+                    "url": "https://github.com/STEPBible/STEPBible-Data",
+                    "credit": "STEP Bible, Tyndale House Cambridge, STEPBible.org; based on the abridged BDB by Online Bible",
+                    "changes": "Entries shown as given; links to verses kept."})
     TEXTS["hbo"] = {"short": "ヘブライ語", "en": "Hebrew (TAHOT)", "ja": "ヘブライ語（TAHOT）", "lang": "hbo", "kind": "hebrew", "source": "tahot",
                     "books": list(ot_books)}
     TEXTS["grc"]["books"] = nt_order
