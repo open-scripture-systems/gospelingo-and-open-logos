@@ -47,6 +47,13 @@ curl -sSL -o data/raw/lexicon/tbesg.txt "https://raw.githubusercontent.com/STEPB
 mkdir -p data/raw/denmo && curl -sSL -o data/raw/denmo/den_olb.zip https://www.cozoh.org/denmo/20020303/den_olb.zip && unzip -o -q data/raw/denmo/den_olb.zip -d data/raw/denmo/olb
 # MACULA Greek (CC BY 4.0): syntax data for the Word use panel. The semantic domain fields are not used.
 mkdir -p data/raw/macula && curl -sSL -o data/raw/macula/macula-greek-SBLGNT.tsv https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv
+# MACULA Greek syntax trees (lowfat XML, CC BY 4.0): the clause lines of the Structure panel
+mkdir -p data/raw/macula/lowfat
+for f in 01-matthew 02-mark 03-luke 04-john 05-acts 06-romans 07-1corinthians 08-2corinthians 09-galatians 10-ephesians \
+         11-philippians 12-colossians 13-1thessalonians 14-2thessalonians 15-1timothy 16-2timothy 17-titus 18-philemon \
+         19-hebrews 20-james 21-1peter 22-2peter 23-1john 24-2john 25-3john 26-jude 27-revelation; do
+  [ -s "data/raw/macula/lowfat/$f.xml" ] || curl -sSL -o "data/raw/macula/lowfat/$f.xml" "https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/lowfat/$f.xml"
+done
 # Hebrew side of the same brief lexicon (CC BY 4.0). Fetched for root families and related words; no page reads it yet.
 curl -sSL -o data/raw/lexicon/tbesh.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt"
 # Commentary panel: Jamieson-Fausset-Brown and Adam Clarke, New Testament (about 500 small files).
