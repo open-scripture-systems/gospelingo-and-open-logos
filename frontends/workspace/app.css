@@ -322,3 +322,13 @@ html.noruby .t-ja { line-height: 1.9; }
 .guide .gstep legend { font-size: 13px; font-weight: 700; }
 .guide .ghand h4 { margin: 10px 0 2px; font-size: 15px; }
 .guide .gans { white-space: normal; border-left: 3px solid var(--accent); padding-left: 8px; margin: 4px 0; }
+/* grammar terms */
+.gram h3 { font-size: 15px; margin: 12px 0 4px; }
+.gram dl { margin: 0; }
+.gram .gterm { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.gram dd { margin: 2px 0 0; }
+.gram .gex { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 1px 6px; margin: 2px 2px 0 0; cursor: pointer; font: inherit; }
+.gram .gex:hover { background: var(--accent-soft); }
+.gram .gdraft { background: #fff4e0; color: #6a4300; border: 1px solid #e8c88f; border-radius: 6px; padding: 6px 8px; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .gram .gdraft { background: #3a2a10; color: #f3d9a6; border-color: #6b5228; } }
+.gram [lang="grc"] { font-family: var(--greek); font-size: 1.08em; }

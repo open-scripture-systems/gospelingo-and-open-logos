@@ -144,6 +144,23 @@ class GuideStudies(unittest.TestCase):
         self.assertEqual(self.errors, [])
         page.close()
 
+    def test_grammar_terms_panel(self):
+        page = self.guided()
+        page.click('#rail [data-open="grammar"]')
+        page.wait_for_selector(".gram .gterm")
+        text = page.inner_text(".gram")
+        self.assertIn("未完了過去", text)
+        self.assertIn("下書き", text)
+        self.assertIn("「一回だけ」という意味ではありません", text)   # the aorist note against a common mistake
+        # John 1 has imperfects (ἦν); an example button selects that word
+        imp = page.locator(".gterm:has-text('未完了過去') .gex").first
+        imp.click()
+        self.assertEqual(page.evaluate("window.workspace.state.strong"), "G1510")
+        page.fill("#gmf", "分詞")
+        self.assertEqual(page.locator(".gram .gterm").count(), 1)
+        self.assertEqual(self.errors, [])
+        page.close()
+
 
 if __name__ == "__main__":
     unittest.main()
