@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-18",
+  "en": "New panel in the Study Workspace: Reading plan. A teacher lists chapters, with dates if wanted, and shares the plan as a file or a link; each student ticks off what they have read on their own device, and a click opens the chapter. A range like John 2-3 becomes two readings. Nothing is sent to this site, and a teacher does not see who read what.",
+  "ja": "スタディ・ワークスペースに「通読計画」パネルを加えました。先生が章を並べ（日付も付けられます）、ファイルかリンクで渡します。学生は自分の端末で読んだ所に印を付け、押すとその章が開きます。「ヨハネ 2-3」のような範囲は二つに分かれます。このサイトには何も送られず、誰が何を読んだかを先生が見ることもありません。"
+ },
+ {
+  "date": "2026-11-18",
   "en": "New panel in the Study Workspace: Grammar terms. Every Greek grammar label the workspace shows (for example imperfect, middle voice, participle) with a one-line plain explanation in Japanese and English, and the places in the chapter in view that carry it; click one to select that word. The explanations are a draft until a teacher checks them.",
   "ja": "スタディ・ワークスペースに「文法用語」パネルを加えました。ワークスペースに出てくるギリシア語の文法の表示（未完了過去、中動態、分詞など）に、日本語と英語の短い説明を付け、今開いている章でその形を持つ語を並べます。押すとその語を選べます。説明は、先生が確認するまでは下書きです。"
  },
