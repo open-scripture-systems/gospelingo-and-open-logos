@@ -4,7 +4,7 @@ Each tool gets its own folder with an index.html, and links between pages become
 ministry design studies of the wheel stay out of the public site (they are for private conversations only).
 Run after build_pages.py and build_variants.py.
 """
-import gzip, json, os, re, shutil, sys
+import gzip, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_parts
@@ -253,7 +253,7 @@ LANG_JS = """<script data-home="__HOME__">
 </script>
 """
 JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>みことば工房（日本語）</title>\n'
-               '<meta name="robots" content="noindex">\n<link rel="canonical" href="{url}">\n'
+               '<meta name="robots" content="noindex">\n<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}?lang=ja">\n'
                '<script>location.replace("{to}?lang=ja" + location.hash)</script>\n</head>\n'
                '<body><p><a href="{to}?lang=ja">日本語で開く</a></p></body>\n</html>\n')
 
@@ -313,7 +313,8 @@ TEXT_JS = """<script>
 </script>
 """
 FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
-        + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p></footer>\n')
+        + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
+        + '<p class="a2foot">Word of God Workshop (みことば工房), by Open Scripture Systems</p></footer>\n')
 
 
 def landmark(body):
@@ -321,7 +322,7 @@ def landmark(body):
     return body.replace('<div class="wrap">', '<div class="wrap" role="main">', 1)
 
 
-SITE_URL = 'https://vadneyk.github.io/open-word-study-site/'
+SITE_URL = 'https://vadneyk.github.io/open-scripture-systems/'
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
@@ -491,7 +492,7 @@ def main():
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../../' + folder + '/' if folder else '../'
-        open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else '')))
+        open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else ''), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'みことば工房：無料の聖書の学びの道具（日本語と英語）。'))))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
     if with_ws:

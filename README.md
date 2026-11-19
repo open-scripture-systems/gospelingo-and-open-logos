@@ -1,6 +1,6 @@
 # open-word-study
 
-The source of Word of God Workshop (みことば工房), https://vadneyk.github.io/open-word-study-site/ . The site was called Open Word Study until 2026-11-18; the repository and the web address keep that name so every link keeps working.
+The source of Word of God Workshop (みことば工房), https://vadneyk.github.io/open-scripture-systems/ . The site was called Open Word Study until 2026-11-18; the repository and the web address keep that name so every link keeps working.
 
 Free, open tools for the Greek New Testament: word study, translation wheel, grammar highlighting, passage guide, verse finder and factbook. It started as a word study with a translation wheel
 that shows how each occurrence of a word is rendered across several open English translations.
@@ -57,7 +57,7 @@ See NOTICE.md. The downloaded data and the built database are not committed.
 
 ## The tools
 
-Public site since 2026-11-07: https://vadneyk.github.io/open-word-study-site/ (built by scripts/build_site.py into site/, published from the VadneyK/open-word-study-site repo). On the site, Grammar Lens and Passage Workbench open any New Testament chapter, Passage Companion any chapter of the Bible, and every verse reference opens the Interlinear Reader. The claude.ai pages below are the earlier private single-file builds.
+Public site since 2026-11-07: https://vadneyk.github.io/open-scripture-systems/ (built by scripts/build_site.py into site/, published from the VadneyK/open-scripture-systems repo; the old VadneyK/open-word-study-site address only redirects). On the site, Grammar Lens and Passage Workbench open any New Testament chapter, Passage Companion any chapter of the Bible, and every verse reference opens the Interlinear Reader. The claude.ai pages below are the earlier private single-file builds.
 
 | Tool | What it helps you see | Page |
 |---|---|---|
@@ -65,8 +65,8 @@ Public site since 2026-11-07: https://vadneyk.github.io/open-word-study-site/ (b
 | Greek Word Study | Any NT word: where, forms, renderings, words translated the same way | https://claude.ai/artifact/XTrBBYGzKywuQwd5xshDU4 |
 | Hebrew Word Study | The same for every OT word (TAHOT, BSB) | https://claude.ai/artifact/N7yjH4Rbx35e9ZV1sufgv2 |
 | Word Wheel | One word, every occurrence, a ring per translation (plus 8 design studies) | https://claude.ai/artifact/XR9MCnaRK3GbQa27DxU6c5 |
-| Compare Translations | BSB, ULT and UST side by side for a New Testament verse, differences traced through the Greek (site only) | https://vadneyk.github.io/open-word-study-site/compare/ |
-| Interlinear Reader | English first, the Greek or Hebrew word under each word, all 66 books (site only) | https://vadneyk.github.io/open-word-study-site/reader/ |
+| Compare Translations | BSB, ULT and UST side by side for a New Testament verse, differences traced through the Greek (site only) | https://vadneyk.github.io/open-scripture-systems/compare/ |
+| Interlinear Reader | English first, the Greek or Hebrew word under each word, all 66 books (site only) | https://vadneyk.github.io/open-scripture-systems/reader/ |
 | Passage Companion | Cross references, translation notes, people and places for a passage | https://claude.ai/artifact/3FA5TqMvivFDkB7iEaAiFD |
 | Passage Workbench | Word by word: rare and repeated words, where Greek editions differ | https://claude.ai/artifact/Sa7v75WN1EfVS7wZkeCEVp |
 | Grammar Lens | Color commands, aorists or one word through a passage | https://claude.ai/artifact/SUmSbQ8Egvny9JbwyHwNck |
