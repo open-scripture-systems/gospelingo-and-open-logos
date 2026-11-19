@@ -12,7 +12,7 @@ WS = os.path.join(F, 'workspace')
 WS_CODE = ['app.css', 'app.js', 'panels.js', 'kana.js', 'wordstudy.js', 'resources.js', 'search.js', 'guide.js', 'wordmenu.js', 'wordtable.js', 'xrefs.js', 'gsearch.js', 'usage.js', 'hover.js', 'struct.js', 'hebrew.js', 'hword.js', 'hsearch.js', 'grammar.js', 'readplan.js']
 # folder, English name, Japanese name (the Japanese names are the ones in frontends/i18n/ja.json)
 TOOLS = [
-    ['reader', 'Interlinear Reader', '行間対訳リーダー'], ['compare', 'Compare Translations', '翻訳の比較'],
+    ['reader', 'Interlinear Reader', '逐語対訳リーダー'], ['compare', 'Compare Translations', '翻訳の比較'],
     ['word-study', 'Word Study', '語句研究'], ['hebrew', 'Hebrew Word Study', 'ヘブライ語の語句研究'],
     ['wheel', 'Word Wheel', 'ワードホイール（訳語の輪）'], ['workbench', 'Passage Workbench', '本文ワークベンチ'],
     ['companion', 'Passage Companion', '聖書箇所コンパニオン'], ['lens', 'Grammar Lens', '文法レンズ'],
@@ -259,7 +259,7 @@ def check_permanent(site):
 
 
 # ---------- Search and AI answer engines (no tracking involved) ----------
-SITE_URL = 'https://vadneyk.github.io/open-scripture-systems/'
+SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
 NAME_JA.update({'': 'みことば工房', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
@@ -340,7 +340,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
     en = {f: e for f, e, _ in TOOLS}
     en['workspace'] = 'Study Workspace (prototype)'
-    lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems. Formerly Open Word Study (now the name of its word study tool only). Until 2026-11-19 the site was at https://vadneyk.github.io/open-word-study-site/ , which now redirects here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
+    lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
              '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese. Every source and its licence is listed on the sources page. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
              'みことば工房（Word of God Workshop、旧名 Open Word Study）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。使っている資料とライセンスはすべて出典ページに載せています。アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
              'Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew and Strong\'s numbers are data and stay as they are.', '',

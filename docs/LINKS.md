@@ -3,7 +3,7 @@
 People outside hold links to this work. On 2026-11-17 a seminary professor in Japan was given two of them and said
 he would show them to his students:
 
-- https://vadneyk.github.io/open-scripture-systems/?lang=ja (the public site, in Japanese)
+- https://open-scripture-systems.github.io/?lang=ja (the public site, in Japanese)
 - https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP (the Study Workspace prototype)
 
 ## The rule

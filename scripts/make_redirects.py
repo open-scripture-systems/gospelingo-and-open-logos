@@ -11,8 +11,10 @@ import html
 import os
 import sys
 
-NEW = 'https://vadneyk.github.io/open-scripture-systems/'
-OLD_PREFIX = '/open-word-study-site/'
+NEW = 'https://open-scripture-systems.github.io/'
+# the old project path this redirect site serves: /open-word-study-site/ (until 2026-11-19) or /open-scripture-systems/
+# (2026-11-19, before the move into the open-scripture-systems organization); set with OWS_OLD_PREFIX
+OLD_PREFIX = os.environ.get('OWS_OLD_PREFIX', '/open-word-study-site/')
 PAGE = '''<!doctype html>
 <html lang="ja">
 <head>
@@ -67,9 +69,9 @@ def main():
     open(os.path.join(out, '404.html'), 'w', encoding='utf8').write(page(''))
     open(os.path.join(out, '.nojekyll'), 'w').close()
     open(os.path.join(out, 'README.md'), 'w', encoding='utf8').write(
-        '# open-word-study-site (moved)\n\nWord of God Workshop (みことば工房) moved to ' + NEW + ' on 2026-11-19.\n'
+        '# ' + OLD_PREFIX.strip('/') + ' (moved)\n\nWord of God Workshop (みことば工房) moved to ' + NEW + ' (Open Scripture Systems).\n'
         'Every page here sends the reader to the same page there, keeping ?lang=ja and the #hash. Source: '
-        'https://github.com/VadneyK/open-word-study (scripts/make_redirects.py).\n')
+        'https://github.com/open-scripture-systems/open-word-study (scripts/make_redirects.py).\n')
     print(n, 'pages and 404.html written to', out)
 
 

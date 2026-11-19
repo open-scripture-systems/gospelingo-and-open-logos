@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-19",
+  "en": "Clearer Japanese names, to match the demo videos: 逐語対訳リーダー (was 行間対訳リーダー), 語句研究 (was 語の研究), and the home page box スタディ・ワークスペース (was 総合スタディ). Addresses stay the same.",
+  "ja": "日本語の名前をわかりやすくしました（紹介動画と同じ名前です）：逐語対訳リーダー（旧：行間対訳リーダー）、語句研究（旧：語の研究）、ホームの「スタディ・ワークスペース」（旧：総合スタディ）。アドレスは変わりません。"
+ },
+ {
+  "date": "2026-11-19",
   "en": "In the Study Workspace's Greek interlinear, each word now shows its reading in katakana with the Latin letters in brackets, for example ロゴス (logos), on Japanese screens (a seminary professor asked for this). It follows the Erasmian reading many Japanese seminaries teach beginners and is a reading aid, not the authority on pronunciation; a button hides it.",
   "ja": "スタディ・ワークスペースのギリシア語逐語で、各語の読みをカタカナで表示し、かっこ内にローマ字を添えるようにしました（例：ロゴス (logos)）。日本語の画面だけです（神学校の先生からのご提案です）。日本の神学校で初めに教えることの多いエラスムス式の読みによる、読み上げの助けで、正しい発音を決めるものではありません。ボタンで隠せます。"
  },

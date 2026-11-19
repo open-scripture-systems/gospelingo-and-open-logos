@@ -185,7 +185,7 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 6p
   }
   /* The answers ride in the part of the link after "#", which browsers never send to a server; the site page reads
    * them there and posts them to the site's Google Form (this page itself cannot reach Google). */
-  var SEND = 'https://vadneyk.github.io/open-scripture-systems/review-send/';
+  var SEND = 'https://open-scripture-systems.github.io/review-send/';
   function sendLink(c, left) {
     var d = { page: 'kougo-review', name: state.name, mode: state.mode === 'greek' ? 'ギリシア語' : '英語の意味',
       count: '正しい ' + c.ok + '、違う ' + c.wrong + '、わからない ' + c.unsure + (left ? '、未回答 ' + left : ''), text: resultText() };

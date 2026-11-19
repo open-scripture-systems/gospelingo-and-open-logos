@@ -322,7 +322,7 @@ def landmark(body):
     return body.replace('<div class="wrap">', '<div class="wrap" role="main">', 1)
 
 
-SITE_URL = 'https://vadneyk.github.io/open-scripture-systems/'
+SITE_URL = 'https://open-scripture-systems.github.io/'
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',

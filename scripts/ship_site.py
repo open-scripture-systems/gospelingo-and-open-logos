@@ -11,7 +11,7 @@ text and no Kougo-yaku at all (and so no alignment either).
 import os, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = 'https://github.com/VadneyK/open-scripture-systems.git'
+REPO = 'https://github.com/open-scripture-systems/open-scripture-systems.github.io.git'
 # http.postBuffer: a release that refreshes the data is a large push, which the default buffer refuses (HTTP 400)
 CRED = ['-c', 'http.postBuffer=524288000', '-c', 'credential.helper=', '-c', 'credential.helper=!f() { echo username=VadneyK; echo "password=$(gh auth token -u VadneyK)"; }; f']
 
@@ -28,7 +28,7 @@ def wait_for_pages(sha, minutes=25):
     end = time.time() + minutes * 60
     while time.time() < end:
         time.sleep(20)
-        r = subprocess.run(['gh', 'api', 'repos/VadneyK/open-scripture-systems/pages/builds/latest', '--jq', '.commit + " " + .status'],
+        r = subprocess.run(['gh', 'api', 'repos/open-scripture-systems/open-scripture-systems.github.io/pages/builds/latest', '--jq', '.commit + " " + .status'],
                            capture_output=True, text=True, env=env)
         got = r.stdout.split()
         if len(got) == 2 and got[0] == sha:
