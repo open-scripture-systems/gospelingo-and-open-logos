@@ -9,7 +9,7 @@ import json, os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
 WS = os.path.join(F, 'workspace')
-WS_CODE = ['app.css', 'app.js', 'panels.js', 'wordstudy.js', 'resources.js', 'search.js', 'guide.js', 'wordmenu.js', 'wordtable.js', 'xrefs.js', 'gsearch.js', 'usage.js', 'hover.js', 'struct.js']
+WS_CODE = ['app.css', 'app.js', 'panels.js', 'wordstudy.js', 'resources.js', 'search.js', 'guide.js', 'wordmenu.js', 'wordtable.js', 'xrefs.js', 'gsearch.js', 'usage.js', 'hover.js', 'struct.js', 'grammar.js', 'readplan.js']
 # folder, English name, Japanese name (the Japanese names are the ones in frontends/i18n/ja.json)
 TOOLS = [
     ['reader', 'Interlinear Reader', '行間対訳リーダー'], ['compare', 'Compare Translations', '翻訳の比較'],

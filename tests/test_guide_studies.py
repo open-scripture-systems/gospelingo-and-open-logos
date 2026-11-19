@@ -144,6 +144,58 @@ class GuideStudies(unittest.TestCase):
         self.assertEqual(self.errors, [])
         page.close()
 
+    def test_grammar_terms_panel(self):
+        page = self.guided()
+        page.click('#rail [data-open="grammar"]')
+        page.wait_for_selector(".gram .gterm")
+        text = page.inner_text(".gram")
+        self.assertIn("未完了過去", text)
+        self.assertIn("下書き", text)
+        self.assertIn("「一回だけ」という意味ではありません", text)   # the aorist note against a common mistake
+        # John 1 has imperfects (ἦν); an example button selects that word
+        imp = page.locator(".gterm:has-text('未完了過去') .gex").first
+        imp.click()
+        self.assertEqual(page.evaluate("window.workspace.state.strong"), "G1510")
+        page.fill("#gmf", "分詞")
+        self.assertEqual(page.locator(".gram .gterm").count(), 1)
+        self.assertEqual(self.errors, [])
+        page.close()
+
+    def test_reading_plan_shared_by_link(self):
+        page = self.guided()
+        page.click('#rail [data-open="readplan"]')
+        page.wait_for_selector(".rplan")
+        page.click(".rplan .gteach summary")
+        page.click('.rplan button[data-r="new"]')
+        page.fill("#rtitle", "12月の通読")
+        page.fill("#rlines", "2026-12-01 ヨハネ 1\n2026-12-02 ヨハネ 2-3\nあいうえお 9")
+        page.click('.rplan button[data-r="save"]')
+        self.assertIn("あいうえお", page.inner_text("#rsay"))          # a line it cannot read is named, nothing saved
+        page.fill("#rlines", "2026-12-01 ヨハネ 1\n2026-12-02 ヨハネ 2-3\nロマ 8")
+        page.click('.rplan button[data-r="save"]')
+        page.wait_for_selector(".rlist")
+        self.assertEqual(page.locator(".rlist li").count(), 4)          # John 2-3 became two readings
+        page.check('.rlist input[data-tick="0"]')
+        self.assertIn("1 ／ 4", page.inner_text(".rplan"))
+        page.click('.rlist button[data-c="8"]')
+        self.assertEqual(page.evaluate("[window.workspace.state.book, window.workspace.state.ch]"), ["Rom", 8])
+        page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+        page.click(".rplan .gteach summary")
+        page.click('.rplan button[data-r="link"]')
+        page.wait_for_function("document.querySelector('#rsay').textContent.length > 0")
+        link = page.evaluate("navigator.clipboard.readText()")
+        page.close()
+        student = self.browser.new_context()
+        sp = student.new_page()
+        errs = []
+        sp.on("pageerror", lambda e: errs.append(str(e)))
+        sp.goto(self.url + link[link.index("#"):])
+        sp.wait_for_selector(".rlist")
+        self.assertIn("計画を追加しました", sp.inner_text("#rsay"))
+        self.assertEqual(sp.locator(".rlist input:checked").count(), 0)   # the teacher's ticks stay with the teacher
+        self.assertEqual(errs, [])
+        student.close()
+
 
 if __name__ == "__main__":
     unittest.main()
