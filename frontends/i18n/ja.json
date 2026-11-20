@@ -331,7 +331,8 @@
   "Plain names: the tool called Factbook is now People and Places in English (人名・地名事典 in Japanese, as before). Its address stays the same.": "名前をわかりやすくしました。英語で Factbook と呼んでいた道具は、People and Places になりました（日本語は今までどおり人名・地名事典）。アドレスは変わりません。",
   "In the Study Workspace's Greek interlinear, each word now shows its reading in katakana with the Latin letters in brackets, for example ロゴス (logos), on Japanese screens (a seminary professor asked for this). It follows the Erasmian reading many Japanese seminaries teach beginners and is a reading aid, not the authority on pronunciation; a button hides it.": "スタディ・ワークスペースのギリシア語逐語で、各語の読みをカタカナで表示し、かっこ内にローマ字を添えるようにしました（例：ロゴス (logos)）。日本語の画面だけです（神学校の先生からのご提案です）。日本の神学校で初めに教えることの多いエラスムス式の読みによる、読み上げの助けで、正しい発音を決めるものではありません。ボタンで隠せます。",
   "Word of God Workshop (みことば工房), by Open Scripture Systems": "みことば工房（Word of God Workshop）・Open Scripture Systems",
-  "Clearer Japanese names, to match the demo videos: 逐語対訳リーダー (was 行間対訳リーダー), 語句研究 (was 語の研究), and the home page box スタディ・ワークスペース (was 総合スタディ). Addresses stay the same.": "日本語の名前をわかりやすくしました（紹介動画と同じ名前です）：逐語対訳リーダー（旧：行間対訳リーダー）、語句研究（旧：語の研究）、ホームの「スタディ・ワークスペース」（旧：総合スタディ）。アドレスは変わりません。"
+  "Clearer Japanese names, to match the demo videos: 逐語対訳リーダー (was 行間対訳リーダー), 語句研究 (was 語の研究), and the home page box スタディ・ワークスペース (was 総合スタディ). Addresses stay the same.": "日本語の名前をわかりやすくしました（紹介動画と同じ名前です）：逐語対訳リーダー（旧：行間対訳リーダー）、語句研究（旧：語の研究）、ホームの「スタディ・ワークスペース」（旧：総合スタディ）。アドレスは変わりません。",
+  "The home page now has the demo video, about 5 minutes, in English and in Japanese (the one in your language shows, the other is a link under it). Nothing plays until you press play.": "ホームに約5分のデモ動画を載せました（英語版と日本語版。見ている言語の動画が表示され、もう一方は下のリンクから開けます）。再生ボタンを押すまで何も再生されません。"
  },
  "patterns": [
   [

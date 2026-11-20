@@ -26,3 +26,4 @@ data/kougo-align/kougo-nt-alignment.jsonl
 data/kougo-align/concordance/
 review-page/
 data/review-backup-*/
+frontends/home/demo/*.mp4

@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-11-20",
+  "en": "The home page now has the demo video, about 5 minutes, in English and in Japanese (the one in your language shows, the other is a link under it). Nothing plays until you press play.",
+  "ja": "ホームに約5分のデモ動画を載せました（英語版と日本語版。見ている言語の動画が表示され、もう一方は下のリンクから開けます）。再生ボタンを押すまで何も再生されません。"
+ },
+ {
   "date": "2026-11-19",
   "en": "Clearer Japanese names, to match the demo videos: 逐語対訳リーダー (was 行間対訳リーダー), 語句研究 (was 語の研究), and the home page box スタディ・ワークスペース (was 総合スタディ). Addresses stay the same.",
   "ja": "日本語の名前をわかりやすくしました（紹介動画と同じ名前です）：逐語対訳リーダー（旧：行間対訳リーダー）、語句研究（旧：語の研究）、ホームの「スタディ・ワークスペース」（旧：総合スタディ）。アドレスは変わりません。"

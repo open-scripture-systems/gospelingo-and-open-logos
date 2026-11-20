@@ -21,6 +21,19 @@ class SiteTests(unittest.TestCase):
         self.assertLess(s.index('Every source and its licence'), s.index('class="tool"'))
         self.assertLess(s.index('Free tools'), s.index('class="tool"'))
 
+    def test_home_demo_videos_never_autoplay_and_files_exist(self):
+        s = page()
+        for lang in ('en', 'ja'):
+            m = re.search(r'<figure class="demo demo-%s".*?</figure>' % lang, s, re.S)
+            self.assertTrue(m, lang)
+            v = m.group(0)
+            self.assertIn('controls', v)
+            self.assertIn('preload="none"', v)
+            self.assertIn('playsinline', v)
+            self.assertNotRegex(v, r'\b(autoplay|muted|loop)\b')
+            for ref in re.findall(r'(?:src|poster)="\./(demo/[^"]+)"', v):
+                self.assertTrue(os.path.exists(os.path.join(SITE, ref)), ref)
+
     def test_theme_comes_before_the_data(self):
         for t in TOOLS:
             s = page(t)

@@ -453,6 +453,8 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+    # The demo videos on the home page: posters are in git, the two mp4 files are not (gitignored, 60 MB); a build copies what is there
+    shutil.copytree(os.path.join(F, 'home', 'demo'), os.path.join(SITE, 'demo'))
     shutil.copytree(os.path.join(F, 'reader', 'data'), os.path.join(SITE, 'reader', 'data'))
     shutil.copytree(os.path.join(F, 'compare', 'data'), os.path.join(SITE, 'compare', 'data'))
     shutil.copytree(os.path.join(F, 'highlight', 'data'), os.path.join(SITE, 'lens', 'data'))
