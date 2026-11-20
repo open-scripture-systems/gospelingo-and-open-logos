@@ -1,11 +1,13 @@
-// Per-book check of the Study Workspace for the 27 New Testament books, at phone (390) and desktop (1280) width.
+// Per-book check of the Study Workspace for the 27 New Testament books (--ot: the 39 Old Testament books, Hebrew), at phone (390) and desktop (1280) width.
 // Usage: node --experimental-websocket books.mjs <base url ending /workspace/> <out dir> [BookCode ...]
 import { launch, sleep } from './cdp.mjs';
 import fs from 'node:fs';
-const [base, out, ...only] = process.argv.slice(2);
+const argv = process.argv.slice(2), OT = argv.includes('--ot'), [base, out, ...only] = argv.filter(a => a !== '--ot');
 fs.mkdirSync(out, { recursive: true });
 const NT = ['Mat','Mrk','Luk','Jhn','Act','Rom','1Co','2Co','Gal','Eph','Php','Col','1Th','2Th','1Ti','2Ti','Tit','Phm','Heb','Jas','1Pe','2Pe','1Jn','2Jn','3Jn','Jud','Rev'];
-const books = only.length ? only : NT;
+const OTB = ['Gen','Exo','Lev','Num','Deu','Jos','Jdg','Rut','1Sa','2Sa','1Ki','2Ki','1Ch','2Ch','Ezr','Neh','Est','Job','Psa','Pro','Ecc','Sng','Isa','Jer','Lam','Ezk','Dan','Hos','Jol','Amo','Oba','Jon','Mic','Nam','Hab','Zep','Hag','Zec','Mal'];
+const books = only.length ? only : OT ? OTB : NT;
+const ORIG = OT ? 'hbo' : 'grc';
 const results = {};
 const b = await launch();
 async function open(w, h) {
@@ -17,12 +19,12 @@ const DATA = (book) => `(async()=>{
   let verses = 0;
   for (let ch = 1; ch <= m.chapters; ch++) {
     WS.go('${book}', ch, 1);
-    await WS.load(['grc','kougo','bsb']);
+    await WS.load(['${ORIG}','kougo','bsb']);
     for (let v = 1; v <= m.verses[ch]; v++) {
       verses++;
-      const g = WS.verse('grc', v), k = WS.verse('kougo', v), e = WS.verse('bsb', v);
+      const g = WS.verse('${ORIG}', v), k = WS.verse('kougo', v), e = WS.verse('bsb', v);
       const ptr = (id) => { const n = WS.manifest.notes['${book}.'+ch+'.'+v]; return !!(n && n[id]); };  // a pointer to where the words are counts as handled
-      if ((!g || !(g.w||[]).length) && !ptr('grc')) bad.push(ch+':'+v+' no Greek');
+      if ((!g || !(g.w||[]).length) && !ptr('${ORIG}')) bad.push(ch+':'+v+' no original');
       if ((!k || !JSON.stringify(k).length > 2) && !ptr('kougo')) bad.push(ch+':'+v+' no Kougo');
       if ((!e || !String(e).trim()) && !ptr('bsb')) bad.push(ch+':'+v+' no BSB');
     }
@@ -34,12 +36,13 @@ const RENDER = (book, ch) => `(async()=>{
   const W = innerWidth, de = document.documentElement;
   const groups = [...document.querySelectorAll('.dv-groupview')].map(g => { const r = g.getBoundingClientRect(); return {l:r.left,t:r.top,w:r.width,h:r.height,txt:g.innerText.trim().length, name:g.innerText.trim().slice(0,12).replace(/\\n/g,' ')}; });
   const tabs = [...document.querySelectorAll('.dv-tab')].map(t=>t.textContent.trim().slice(0,14));
-  const kougo = [...document.querySelectorAll('.dv-groupview')].find(g=>/口語訳/.test(g.innerText));
-  const words = document.querySelectorAll('.jl, .gw, [data-s]').length;
-  const first = document.querySelector('[data-s^=G], [data-s]');
+  if (${OT}) { WS.ensurePanel('greek'); await new Promise(r=>setTimeout(r,600));
+    const ob = document.querySelector('[data-open-alt=hebrew]'); if (ob) { ob.click(); await new Promise(r=>setTimeout(r,1500)); } }
+  const words = document.querySelectorAll('.jl, .gw, .hw, [data-s]').length;
+  const first = ${OT} ? document.querySelector('.hw[data-hs]') : document.querySelector('[data-s^=G], [data-s]');
   let wordOk = null;
   if (first) { first.click(); await new Promise(r=>setTimeout(r,1200));
-    const wp = [...document.querySelectorAll('.dv-groupview')].map(g=>g.innerText).find(t=>/G\\d{3,4}/.test(t) && /語句研究|Word Study/.test(t));
+    const wp = [...document.querySelectorAll('.dv-groupview')].map(g=>g.innerText).find(t=>${OT} ? /H\\d{4}/.test(t) : (/G\\d{3,4}/.test(t) && /語句研究|Word Study/.test(t)));
     wordOk = !!wp; }
   const sw = de.scrollWidth;
   const overlaps = []; for (let i=0;i<groups.length;i++) for (let j=i+1;j<groups.length;j++) { const a=groups[i], c=groups[j]; const ix=Math.max(0,Math.min(a.l+a.w,c.l+c.w)-Math.max(a.l,c.l)), iy=Math.max(0,Math.min(a.t+a.h,c.t+c.h)-Math.max(a.t,c.t)); if (ix*iy>200) overlaps.push(a.name+' x '+c.name); }
