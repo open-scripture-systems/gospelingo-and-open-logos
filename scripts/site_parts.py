@@ -327,8 +327,9 @@ def seo(folder, page_title, describe_en):
 
 
 def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='kougo'):
-    """sitemap.xml and llms.txt. No robots.txt: this is a project site under vadneyk.github.io, and crawlers read
-    robots.txt only at the root of the host, which belongs to another repository."""
+    """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
+    root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
+    open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
     folders = [''] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
     rows = []
     for f in folders:

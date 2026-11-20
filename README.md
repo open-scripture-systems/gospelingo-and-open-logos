@@ -57,7 +57,7 @@ See NOTICE.md. The downloaded data and the built database are not committed.
 
 ## The tools
 
-Public site since 2026-11-07: https://open-scripture-systems.github.io/ (built by scripts/build_site.py into site/, published from the VadneyK/open-scripture-systems repo; the old VadneyK/open-word-study-site address only redirects). On the site, Grammar Lens and Passage Workbench open any New Testament chapter, Passage Companion any chapter of the Bible, and every verse reference opens the Interlinear Reader. The claude.ai pages below are the earlier private single-file builds.
+Public site since 2026-11-07: https://open-scripture-systems.github.io/ (built by scripts/build_site.py into site/, published from the open-scripture-systems/open-scripture-systems.github.io repo; the earlier addresses under vadneyk.github.io only redirect). On the site, Grammar Lens and Passage Workbench open any New Testament chapter, Passage Companion any chapter of the Bible, and every verse reference opens the Interlinear Reader. The claude.ai pages below are the earlier private single-file builds.
 
 | Tool | What it helps you see | Page |
 |---|---|---|
