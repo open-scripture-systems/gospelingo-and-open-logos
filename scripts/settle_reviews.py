@@ -25,18 +25,22 @@ import html
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REVIEW = ROOT / "data" / "kougo-align" / "review"
-SHEET = REVIEW / "alignment-review-sample-50.csv"
+sys.path.insert(0, str(ROOT / "scripts"))
+import review_samples as rs  # noqa: E402
+
+REVIEW = rs.REVIEW
+SHEET = rs.SHEET50
 SEND = "https://open-scripture-systems.github.io/review-send/"
 TEST = re.compile(r"(^|\W)(test|テスト)(\W|$)", re.I)
 
 
 def blocks(rows):
-    """(kind, name, mode, date, timestamp, {no: (verdict, fix, note)}) for every review or settle text in the Sheet."""
+    """(kind, name, mode, date, timestamp, {no: (verdict, fix, note)}, sheet id) for every review or settle text in the
+    Sheet. The sheet id is the header's second field: '1' for the 35-link page, '200a' to '200d' for the parts."""
     out = []
     for r in rows:
         msg, page = r.get("Message", ""), (r.get("Page") or "").strip()
@@ -58,16 +62,17 @@ def blocks(rows):
             p = l.split("|")
             if len(p) >= 2 and p[0].strip().isdigit() and p[1].strip() in ("ok", "wrong", "unsure"):
                 ans[int(p[0])] = (p[1].strip(), (p[2] if len(p) > 2 else "").strip(), (p[3] if len(p) > 3 else "").strip())
-        out.append((kind, name, mode, date, r.get("Timestamp", ""), ans))
+        out.append((kind, name, mode, date, r.get("Timestamp", ""), ans, (h[1] if len(h) > 1 else "").strip()))
     return out
 
 
 def latest(bl, kind):
-    """name -> (mode, date, answers): a person's last submission of that kind replaces the earlier ones."""
+    """(name, sheet id) -> (mode, date, answers): a person's last submission of that kind for that page replaces the
+    earlier ones; a person who sends two parts of the 200 keeps both."""
     by = {}
-    for k, name, mode, date, ts, ans in bl:   # the Sheet lists rows in the order they arrived
+    for k, name, mode, date, ts, ans, sheet in bl:   # the Sheet lists rows in the order they arrived
         if k == kind:
-            by[name] = (mode, date, ans)
+            by[(name, sheet)] = (mode, date, ans)
     return by
 
 
@@ -90,12 +95,16 @@ def status(answers, settle):
 def reconcile(rows, sheet_rows):
     bl = blocks(rows)
     reviews, settles = latest(bl, "review"), latest(bl, "settle")
-    per = defaultdict(list)
-    for name, (mode, date, ans) in reviews.items():
+    part = {int(r["no"]): r.get("part", "") for r in sheet_rows}
+    per = defaultdict(dict)
+    for (name, sheet), (mode, date, ans) in reviews.items():
         for no, (v, fix, note) in ans.items():
-            per[no].append((name, mode, v, fix, note))
+            if sheet in rs.PARTS and part.get(no) != sheet:
+                continue     # a part page answers only its own links
+            per[no][name] = (name, mode, v, fix, note)   # one voice per person per link, from any page
+    per = {no: list(by.values()) for no, by in per.items()}
     settled = {}
-    for name, (_, date, ans) in settles.items():
+    for (name, _), (_, date, ans) in settles.items():
         for no, (v, _, note) in ans.items():
             if v in ("ok", "wrong"):
                 settled[no] = (name, v, note)
@@ -105,7 +114,8 @@ def reconcile(rows, sheet_rows):
         st, final = status(per.get(no, []), settled.get(no))
         state[no] = {"status": st, "final": final, "ref": row["ref"], "strongs": row["strongs"], "ja": row["japanese_linked"],
                      "reviews": [{"name": a[0], "mode": a[1], "verdict": a[2], "fix": a[3], "note": a[4]} for a in per.get(no, [])],
-                     "settled_by": settled[no][0] if no in settled else None}
+                     "settled_by": settled[no][0] if no in settled else None,
+                     "in200": bool(row.get("in200")), "kind": row.get("kind", "")}
     return state
 
 
@@ -114,10 +124,22 @@ def numbers(state):
     same = sum(1 for s in two if len({r["verdict"] for r in s["reviews"] if r["mode"] == "greek" and r["verdict"] in ("ok", "wrong")}) == 1)
     final = [s for s in state.values() if s["final"]]
     wrong = sum(1 for s in final if s["final"] == "wrong")
-    return {"links": len(state), "two_greek_readers": len(two), "agreement": (same / len(two)) if two else None,
-            "decided": len(final), "wrong": wrong, "error_rate": (wrong / len(final)) if final else None,
-            "by_status": {k: sum(1 for s in state.values() if s["status"] == k) for k in
-                          ("agreed", "agreed-wrong", "settled", "disagree", "needs-greek", "needs-more")}}
+    out = {"links": len(state), "two_greek_readers": len(two), "agreement": (same / len(two)) if two else None,
+           "decided": len(final), "wrong": wrong, "error_rate": (wrong / len(final)) if final else None,
+           "by_status": {k: sum(1 for s in state.values() if s["status"] == k) for k in
+                         ("agreed", "agreed-wrong", "settled", "disagree", "needs-greek", "needs-more")}}
+    # The rate to publish: the 200-link random sample only (the queue rows of the 50 sheet are not random). It is
+    # given with its 95% interval and the count still undecided; the rate per kind is a rough breakdown, not published.
+    s200 = [s for s in state.values() if s.get("in200")]
+    if s200:
+        d = [s for s in s200 if s["final"]]
+        w = sum(1 for s in d if s["final"] == "wrong")
+        per_kind = Counter(s["kind"] for s in d)
+        out["sample_200"] = {"links": len(s200), "decided": len(d), "wrong": w,
+                             "error_rate": (w / len(d)) if d else None, "interval_95": rs.wilson(w, len(d)),
+                             "by_kind_rough": {k: [sum(1 for s in d if s["kind"] == k and s["final"] == "wrong"), n]
+                                               for k, n in sorted(per_kind.items())}}
+    return out
 
 
 def write_csv(state, path):
@@ -186,7 +208,7 @@ var b=btoa(unescape(encodeURIComponent(JSON.stringify(d))));e.target.href=SEND+'
 
 def main():
     rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig", newline="")))
-    sheet_rows = [r for r in csv.DictReader(open(SHEET, encoding="utf-8-sig", newline=""))]
+    sheet_rows = rs.all_rows()
     state = reconcile(rows, sheet_rows)
     out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else None
     review, page = (out, out / "settle.html") if out else (REVIEW, ROOT / "review-page" / "settle.html")

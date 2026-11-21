@@ -1,6 +1,12 @@
-"""Build the volunteer review page for the 35 random links of the 50-link sample of the draft Kougo-yaku alignment.
+"""Build the volunteer review page for the 35 random links of the 50-link sample of the draft Kougo-yaku alignment,
+or for one part of the 200-link sample.
 
-    python3 scripts/build_review_page.py        # writes review-page/index.html (not committed)
+    python3 scripts/build_review_page.py              # writes review-page/index.html (not committed)
+    python3 scripts/build_review_page.py --part 200a  # writes review-page/200a.html: links 1-50 of the 200 sheet
+    python3 scripts/build_review_page.py --all-parts  # the four parts, 200a to 200d
+
+A part page keeps its answers under its own browser storage key and sends them under its own header id
+(OWS-REVIEW|200a|...), so it never mixes with the 35-link page or another part (scripts/review_samples.py).
 
 The page shows one link a screen and asks: right, wrong or not sure. It holds ONLY the links of the sample
 sheet (data/kougo-align/review/alignment-review-sample-50.csv), never the whole alignment, and it says at
@@ -21,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 import build_workspace as bw  # noqa: E402
+import review_samples as rs  # noqa: E402
 from ows.filters import parse_morph  # noqa: E402
 
 SHEET = ROOT / "data" / "kougo-align" / "review" / "alignment-review-sample-50.csv"
@@ -104,7 +111,7 @@ def english_marks(verse, words, renderings):
     return out, kind
 
 
-def main():
+def build(part=None):
     data = bw.find("raw/tagnt-mat-jhn.txt", "OWS_DATA", bw.HOME_DATA).parent.parent
     align_path = bw.find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", bw.HOME_DATA)
     align = bw.load_alignment(align_path)
@@ -115,9 +122,12 @@ def main():
     items, tally = [], Counter()
     db = data / "ows.sqlite"   # the Berean translation tables, through scripts/fetch_data.sh; without it, glosses only
     con = sqlite3.connect(str(db)) if db.exists() else None
-    with open(SHEET, encoding="utf-8-sig", newline="") as f:
+    sheet = rs.SHEET200 if part else SHEET
+    with open(sheet, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            if row["sample"] != "random":
+            if part and row["part"] != part:
+                continue
+            if not part and row["sample"] != "random":
                 continue        # see QUEUE_LEFT_OUT
             ref = row["ref"]
             link = next(l for l in align[ref]["links"]
@@ -143,12 +153,43 @@ def main():
                            "gloss": r["g"], "lex": r["lg"]} for r in words],
                 "ja": "…".join(link["ja"]), "ja_html": marked_ruby(segs, link["spans"]), "en_html": en_html, "en_kind": en_kind,
             })
-    assert len(items) == 35 and len({x["no"] for x in items}) == 35 and max(x["no"] for x in items) == 35
+    if part:
+        assert len(items) == rs.PART_SIZE and len({x["no"] for x in items}) == rs.PART_SIZE, part
+    else:
+        assert len(items) == 35 and len({x["no"] for x in items}) == 35 and max(x["no"] for x in items) == 35
     blob = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/null", blob)
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
-    print("review page:", OUT, len(page), "bytes,", len(items), "links; English marks:", dict(tally))
+    out = OUT
+    if part:
+        page = part_page(page, part)
+        out = OUT.parent / f"{part}.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+    print("review page:", out, len(page), "bytes,", len(items), "links; English marks:", dict(tally))
+
+
+def part_page(page, part):
+    """The 35-link page made into one part of the 200: its own storage key, header id and heading."""
+    n = rs.PARTS.index(part) + 1
+    swaps = [("var KEY = 'kougo-review-v1';", f"var KEY = 'kougo-review-{part}';"),
+             ("'OWS-REVIEW|1|'", f"'OWS-REVIEW|{part}|'"),
+             ("{ name: state.name, mode: state.mode, updated:", f"{{ sheet: '{part}', name: state.name, mode: state.mode, updated:"),
+             ("<h1>口語訳とギリシア語の対応づけを確認する</h1>",
+              f"<h1>口語訳とギリシア語の対応づけを確認する（第{n}部 / 全{len(rs.PARTS)}部）</h1>"),
+             ("<title>口語訳 対応づけの確認 | みことば工房</title>",
+              f"<title>口語訳 対応づけの確認 第{n}部 | みことば工房</title>")]
+    for old, new in swaps:
+        assert page.count(old) == 1, old
+        page = page.replace(old, new)
+    return page
+
+
+def main():
+    if "--all-parts" in sys.argv:
+        for part in rs.PARTS:
+            build(part)
+    else:
+        build(sys.argv[sys.argv.index("--part") + 1] if "--part" in sys.argv else None)
 
 
 if __name__ == "__main__":
