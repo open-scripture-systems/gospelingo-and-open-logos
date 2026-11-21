@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-20",
+  "en": "Study Workspace: in an Old Testament chapter the Hebrew now comes to the front where the Greek was (on a phone it is a tab next to the Japanese), and the Greek comes back in the New Testament. The New Testament review counts and the hint to click a Greek word no longer show on Old Testament chapters.",
+  "ja": "ワークスペース：旧約の章では、ギリシア語の欄の代わりにヘブライ語が前に出るようにしました（スマホでは口語訳の隣のタブです）。新約に戻るとギリシア語に戻ります。新約用の確認の集計と、ギリシア語の語をクリックするよう促す案内は、旧約の章では表示しません。"
+ },
+ {
+  "date": "2026-11-20",
   "en": "The home page now has the demo video, about 5 minutes, in English and in Japanese (the one in your language shows, the other is a link under it). Nothing plays until you press play.",
   "ja": "ホームに約5分のデモ動画を載せました（英語版と日本語版。見ている言語の動画が表示され、もう一方は下のリンクから開けます）。再生ボタンを押すまで何も再生されません。"
  },
