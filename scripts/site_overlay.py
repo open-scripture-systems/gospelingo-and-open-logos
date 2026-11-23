@@ -78,7 +78,7 @@ def main():
         with open(os.path.join(live, 'README.md'), 'w', encoding='utf8') as f:
             f.write(r.rstrip('\n') + '\n' + README)
     # the home page's demo videos must be on the live site after a release (the mp4 files are only in a build made on a Mac that holds them)
-    for v in ('demo/demo-en.mp4', 'demo/demo-ja.mp4', 'demo/demo-en-poster.jpg', 'demo/demo-ja-poster.jpg'):
+    for v in ('demo/demo-en.mp4', 'demo/demo-ja.mp4', 'demo/demo-en-poster.jpg', 'demo/demo-ja-poster.jpg') if site_parts.SHOW_DEMO else ():
         assert os.path.exists(os.path.join(live, v)), ('demo file missing: ' + v + ' (copy the mp4 files into frontends/home/demo/ first)')
     after = files(live)
     gone = sorted(x for x in before - after if not x.startswith('workspace' + os.sep))

@@ -37,9 +37,15 @@ class SiteTests(unittest.TestCase):
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
-        form = site_parts.join_form()  # empty until the form is approved; then only a Google Form address may go in
-        self.assertTrue(form == '' or form.startswith('https://docs.google.com/forms/') or form.startswith('https://forms.gle/'))
-        self.assertEqual('The form is not open yet' in join, form == '')
+        en, ja = site_parts.join_form()  # both empty until the forms are approved; then only Google Form addresses may go in
+        for form in (en, ja):
+            self.assertTrue(form == '' or form.startswith('https://docs.google.com/forms/') or form.startswith('https://forms.gle/'))
+        self.assertEqual('The form is not open yet' in join, not (en and ja))
+        if en and ja:  # one link per language, and the page shows the one that matches the language it is read in
+            self.assertNotEqual(en, ja)
+            self.assertIn('<a class="formgo form-en" href="%s">Open the form</a>' % en, join)
+            self.assertIn('<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % ja, join)
+            self.assertIn('html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }', join)
 
     def test_demo_videos_are_off_the_site_while_held(self):
         import sys

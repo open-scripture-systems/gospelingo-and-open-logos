@@ -485,7 +485,9 @@ def main():
             s = s.replace('__STRONGS__', './workspace/' if with_ws else './join/')
         else:  # the form's address is in frontends/join.json; until it is there the page says the form is not open yet
             assert s.count('__FORM__') == 1
-            s = s.replace('__FORM__', ('<a class="formgo" href="%s">Open the form</a>' % html.escape(form)) if form else
+            # two forms, one per language: the page shows the one that matches the language it is read in (html.owsja)
+            s = s.replace('__FORM__', ('<a class="formgo form-en" href="%s">Open the form</a>'
+                                       '<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % tuple(html.escape(u) for u in form)) if all(form) else
                           '<p class="soon">The form is not open yet. Please come back soon.</p>')
         home = rel(folder, '')
         i = s.index('<div class="wrap">')

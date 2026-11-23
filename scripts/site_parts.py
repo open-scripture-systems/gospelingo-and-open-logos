@@ -62,9 +62,10 @@ def links():
 
 
 def join_form():
-    """The address of the volunteer form on the Join us page (frontends/join.json). Empty until Kentaro approves the form."""
+    """The addresses of the two volunteer forms on the Join us page (frontends/join.json): (English, Japanese). Empty until approved."""
     with open(os.path.join(F, 'join.json'), encoding='utf8') as f:
-        return json.load(f)['form']
+        j = json.load(f)
+    return j['form_en'], j['form_ja']
 
 
 def feedback_config():

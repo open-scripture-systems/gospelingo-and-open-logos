@@ -37,9 +37,18 @@
   "llms.txt",
   "ja/jpnm-review/",
   "updates/",
-  "ja/updates/"
+  "ja/updates/",
+  "workshop/",
+  "join/",
+  "ja/workshop/",
+  "ja/join/"
  ],
- "not_live_yet": [],
+ "not_live_yet": [
+  "workshop/",
+  "join/",
+  "ja/workshop/",
+  "ja/join/"
+ ],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",
