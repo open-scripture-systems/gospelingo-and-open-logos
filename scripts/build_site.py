@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
 SITE = os.path.join(ROOT, 'site')
 PAGES = {  # artifact id -> (source file, site folder)
-    'DZQMQSyLy6Uje84AqijuJT': ('home/index.html', ''),
+    'DZQMQSyLy6Uje84AqijuJT': ('home/index.html', 'workshop'),  # the tool shelf; the site root is the group home (home/group.html)
     'XTrBBYGzKywuQwd5xshDU4': ('study/dist/index.html', 'word-study'),
     'N7yjH4Rbx35e9ZV1sufgv2': ('hstudy/dist/index.html', 'hebrew'),
     'XR9MCnaRK3GbQa27DxU6c5': ('wheel/dist/index.html', 'wheel'),
@@ -80,6 +80,9 @@ TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" l
 BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Word of God Workshop</span>' + site_parts.WS_LINK +
        '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
+# The group's own pages (the home page is the site root, Join us is join/): the group's name, not the workshop's
+GROUP_BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) +
+             'Open Scripture Systems</span>' + TEXT_BUTTON + '</nav>\n')
 
 # Larger text: one button at the top right of every page, for readers who find small print hard. The choice is kept
 # in localStorage on this device only; ?text=large opens a page in the mode without storing it (a link to share).
@@ -235,7 +238,7 @@ LANG_JS = """<script data-home="__HOME__">
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note) {
+    if (bar && D.note && page !== 'join' && page !== '') {  /* the group home and Join us have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
@@ -326,7 +329,9 @@ def landmark(body):
 
 SITE_URL = 'https://open-scripture-systems.github.io/'
 DESCRIBE = {  # folder -> what the page says when the link is shared
-    '': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
+    '': 'Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.',
+    'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
+    'join': 'Help check open Japanese Bible translations and study data against the Greek and Hebrew. Volunteers suggest; the editors of each translation decide.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
     'hebrew': 'Any Hebrew Old Testament word: where it appears, its forms, and how open English renderings carry it.',
     'wheel': 'One Greek or Hebrew word, every occurrence, one ring per open English translation.',
@@ -424,7 +429,7 @@ def main():
     os.makedirs(SITE)
     for aid, (src, folder) in PAGES.items():
         s = open(os.path.join(F, src), encoding='utf8').read()
-        if folder == '':  # the workspace comes first in the list of tools, described as this build holds it
+        if folder == 'workshop':  # the workspace comes first in the list of tools, described as this build holds it
             assert s.count('  <!-- ows-allinone -->\n') == 1
             s = s.replace('  <!-- ows-allinone -->\n', ws_text['section'] if with_ws else '')
             if not site_parts.SHOW_DEMO:  # demo videos held back (site_parts.SHOW_DEMO)
@@ -432,7 +437,9 @@ def main():
                 assert n == 2, n
         for other, (_, ofolder) in PAGES.items():
             s = s.replace('https://claude.ai/artifact/' + other, rel(folder, ofolder))
-        s = s.replace(' target="_blank" rel="noopener"', '') if folder == '' else s
+        if folder == 'workshop':  # the shelf was written for the site root: its links to the other pages go up one folder
+            s = s.replace(' target="_blank" rel="noopener"', '').replace('href="./?', 'href="?')
+            s = re.sub(r'(href|src|srcset|poster)="\./', r'\1="../', s)
         assert 'claude.ai/artifact' not in s, (src, re.findall(r'claude\.ai/artifact/\w+', s)[:3])
         if folder in SPLIT:
             s = split_lexicon(s, folder)
@@ -451,13 +458,13 @@ def main():
                    '<noscript><p class="owsload">This tool needs JavaScript turned on. このツールには JavaScript が必要です。</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + ACTS2 + TEXT_CSS +
-             (ERROR + bar.format(home=home) + loading if folder else HOME_BAR) +
-             landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + TEXT_JS + LANG_JS.replace('__HOME__', home) +
-             site_parts.feedback(folder or 'home', preview) + site_parts.updates_banner(home) + '\n</html>\n')
+             (bar.format(home=home) if folder == 'workshop' else ERROR + bar.format(home=home) + loading) +
+             landmark(s[i:]) + FOOT.format(home=home) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + LANG_JS.replace('__HOME__', home) +
+             site_parts.feedback(folder, preview) + site_parts.updates_banner(home) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
-        print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+        print('%-12s %8d bytes' % (folder, len(s.encode())))
     # The demo videos on the home page: posters are in git, the two mp4 files are not (gitignored, 60 MB); a build copies what is there
     if site_parts.SHOW_DEMO:
         shutil.copytree(os.path.join(F, 'home', 'demo'), os.path.join(SITE, 'demo'))
@@ -467,6 +474,28 @@ def main():
     shutil.copytree(os.path.join(F, 'guide', 'data'), os.path.join(SITE, 'workbench', 'data'))
     shutil.copytree(os.path.join(F, 'passage', 'data'), os.path.join(SITE, 'companion', 'data'))
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
+    # The group's pages: the home page at the site root and Join us. Plain HTML, the same head and footer as the tools.
+    form = site_parts.join_form()
+    for plain, folder in (('group', ''), ('join', 'join')):
+        s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+        title = re.search(r'<title>(.*?)</title>', s).group(1)
+        s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
+        if plain == 'group':  # the Strong's links are shown in the workspace; a build without it sends the reader to Join us
+            assert s.count('__STRONGS__') == 1
+            s = s.replace('__STRONGS__', './workspace/' if with_ws else './join/')
+        else:  # the form's address is in frontends/join.json; until it is there the page says the form is not open yet
+            assert s.count('__FORM__') == 1
+            s = s.replace('__FORM__', ('<a class="formgo" href="%s">Open the form</a>' % html.escape(form)) if form else
+                          '<p class="soon">The form is not open yet. Please come back soon.</p>')
+        home = rel(folder, '')
+        i = s.index('<div class="wrap">')
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS +
+             (GROUP_BAR.format(home=home) if folder else HOME_BAR) + landmark(s[i:]) +
+             FOOT.format(home=home) + TEXT_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
+             site_parts.updates_banner(home) + '\n</html>\n')
+        os.makedirs(os.path.join(SITE, folder), exist_ok=True)
+        open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
+        print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer
     for plain in ('sources', 'updates'):
         s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
@@ -496,7 +525,7 @@ def main():
     with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
         json.dump(strings, f, ensure_ascii=False, indent=1)
     # jpnm-review is built apart (build_public_review.py) and lives on the live site; its /ja/ path is made here
-    for folder in sorted({f for _, f in PAGES.values()} | {'sources', 'updates', 'jpnm-review'} | ({'workspace'} if with_ws else set())):
+    for folder in sorted({f for _, f in PAGES.values()} | {'', 'join', 'sources', 'updates', 'jpnm-review'} | ({'workspace'} if with_ws else set())):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../../' + folder + '/' if folder else '../'

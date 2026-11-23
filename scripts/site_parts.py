@@ -61,6 +61,12 @@ def links():
         return json.load(f)
 
 
+def join_form():
+    """The address of the volunteer form on the Join us page (frontends/join.json). Empty until Kentaro approves the form."""
+    with open(os.path.join(F, 'join.json'), encoding='utf8') as f:
+        return json.load(f)['form']
+
+
 def feedback_config():
     with open(os.path.join(F, 'feedback.json'), encoding='utf8') as f:
         return json.load(f)
@@ -291,13 +297,17 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'みことば工房', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
-    '': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
+    '': ('Open Scripture Systems | Volunteers for open Bible translations and study tools', 'Open Scripture Systems | 自由に使える聖書と学びの道具を整えるボランティア'),
+    'workshop': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
+    'join': ('Join us | Open Scripture Systems', '参加する | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
-    '': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
+    '': '自由に使える聖書の翻訳と学びの道具を、ていねいに確かめ、使いやすくするクリスチャンのボランティアの集まりです。まず日本語から始めています。',
+    'workshop': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
+    'join': '自由に使える日本語の聖書翻訳と学びのデータを、ギリシア語・ヘブライ語と照らして確かめる奉仕者を募集しています。奉仕者は提案し、各翻訳の編集者が決めます。',
     'workspace': '新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。',
     'word-study': '新約聖書のギリシア語の語を一つ選び、出てくる箇所、語形、公開されている英訳での訳され方を調べます。',
     'hebrew': '旧約聖書のヘブライ語の語を一つ選び、出てくる箇所、語形、英語での訳され方を調べます。',
@@ -333,9 +343,9 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates') else 'WebApplication'
-    ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Word of God Workshop',
-          'alternateName': (['みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join') else 'WebApplication'
+    ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
+          'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
           'publisher': PUBLISHER}
     if kind == 'WebApplication':
@@ -373,7 +383,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
     root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
     open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
-    folders = [''] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    folders = ['', 'workshop', 'join'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
     rows = []
     for f in folders:
         u = SITE_URL + (f + '/' if f else '')
@@ -384,7 +394,8 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
     en = {f: e for f, e, _ in TOOLS}
     en['workspace'] = 'Study Workspace (prototype)'
-    lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
+    en['workshop'], en['join'] = 'Word of God Workshop, the list of tools', 'Join us, for volunteers'
+    lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems, a group of Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese. Volunteers check and suggest; the editors of each translation decide. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
              '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese. Every source and its licence is listed on the sources page. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
              'みことば工房（Word of God Workshop、旧名 Open Word Study）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。使っている資料とライセンスはすべて出典ページに載せています。アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
              'Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew and Strong\'s numbers are data and stay as they are.', '',

@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Scripture Systems</title>
+<style>
+/* Layout: the group's front door. Who we are in two sentences, the way in for volunteers, then one card per project. */
+:root { --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.homelogo { margin: 0 0 12px; } .homelogo img { display: block; }
+h1 { margin: 0; }
+h2 { font-size: 22px; margin: 40px 0 0; }
+p { max-width: 62ch; margin: 12px 0 0; }
+p.lede { font-size: 18px; margin-top: 16px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.go a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 999px; font-weight: 650;
+  text-decoration: none; border: 2px solid var(--accent); color: var(--accent); background: var(--sheet); }
+.go a.main { background: #1f3a5f; border-color: #1f3a5f; color: #fff; }
+.go a:hover { filter: brightness(1.08); }
+ul.plain, ul.proj { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+ul.plain li { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+ul.plain b { display: block; }
+ul.plain span { color: var(--ink-2); font-size: 15px; }
+a.tool { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 16px; text-decoration: none; color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+a.tool:hover { border-color: var(--accent); }
+a.tool b { font: 700 18px var(--greek); color: var(--accent); }
+a.tool span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 600px) { a.tool { grid-template-columns: minmax(0, 1fr); } }
+.note { margin-top: 32px; font-size: 14px; color: var(--ink-2); }
+</style>
+
+<div class="wrap">
+  <p class="homelogo"><picture><source srcset="./brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/oss-mark.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
+  <h1>Open Scripture Systems</h1>
+  <p class="lede">We are Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.</p>
+  <p>Open means anyone may read, copy and share them at no cost. We want them to be as trustworthy as they are free.</p>
+  <p class="go"><a class="main" href="./join/">Join us</a><a href="./workshop/">Open the study tools</a></p>
+
+  <h2>What we do</h2>
+  <ul class="plain">
+    <li><b>We build free study tools.</b><span>Tools for reading the Bible beside the Greek and Hebrew, in Japanese and English, made only from open data.</span></li>
+    <li><b>We check open translations and data.</b><span>Volunteers read them beside the Greek and Hebrew and write down what could be better.</span></li>
+    <li><b>We send what we find to the editors.</b><span>Volunteers suggest. The editors of each translation decide what changes.</span></li>
+  </ul>
+
+  <h2>Our projects</h2>
+  <ul class="proj">
+    <li><a class="tool" href="./workshop/"><b>Word of God Workshop</b><span>Free tools for studying the words of the Bible in Greek and Hebrew: a reader, word studies, and a study workspace in Japanese and English.</span></a></li>
+    <li><a class="tool" href="https://open-scripture-systems.github.io/jpnm-review/"><b>Freedom Bible Review</b><span>The Japanese Freedom Bible is a public domain translation that is still a draft. We read it beside the Greek and send suggestions to its publisher, eBible.org.</span></a></li>
+    <li><a class="tool" href="__STRONGS__"><b>Japanese Strong's links</b><span>Each word of the Kougo-yaku New Testament linked to the Greek word behind it. A computer made the first draft, and it is marked as a draft until people have checked it.</span></a></li>
+  </ul>
+
+  <h2>Who decides</h2>
+  <p>Volunteers check and suggest. They do not change any translation. The final decision stays with the editors of each translation. A small review committee is being formed to look at suggestions before they are sent.</p>
+  <p>Everyone who helps agrees to a short statement of faith. You can read it on the <a href="./join/">Join us page</a>.</p>
+
+  <p class="note">Open Scripture Systems is a volunteer group, not a company, and it is not affiliated with any Bible publisher or Bible software company. Every source and its licence is on the <a href="./sources/">sources page</a>.</p>
+</div>

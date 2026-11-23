@@ -3,6 +3,7 @@ import json, os, re, shutil, subprocess, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
+GROUP = ['', 'workshop', 'join']  # the group home at the site root, the workshop's list of tools, and Join us
 TOOLS = ['compare', 'reader', 'word-study', 'hebrew', 'wheel', 'companion', 'workbench', 'lens', 'finder', 'factbook']
 
 
@@ -17,9 +18,28 @@ BUILT = os.path.exists(os.path.join(SITE, 'index.html'))  # site/ is a gitignore
 @unittest.skipUnless(BUILT, 'site/ not built; run scripts/build_site.py')
 class SiteTests(unittest.TestCase):
     def test_home_says_free_and_open_before_the_tools(self):
-        s = page()
+        s = page('workshop')
         self.assertLess(s.index('Every source and its licence'), s.index('class="tool"'))
         self.assertLess(s.index('Free tools'), s.index('class="tool"'))
+
+    def test_group_home_and_join_page_say_who_decides_and_name_no_person_or_church(self):
+        home, join = page(), page('join')
+        self.assertIn('href="./join/"', home)
+        self.assertIn('href="./workshop/"', home)
+        for s in (home, join):
+            self.assertIn('Volunteers check and suggest. They do not change any translation.', s)
+            self.assertIn('review committee is being formed', s)
+            for word in ('Kentaro', 'Vadney', 'Acts 2', 'Acts2', 'Gracepoint', '@gmail', 'mailto:'):
+                self.assertNotIn(word, s, word)
+        for part in ('id="roles"', 'id="decides"', 'id="faith"', 'id="form"', 'the final authority for faith and life',
+                     "Apostles' Creed and the Nicene Creed"):
+            self.assertIn(part, join)
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        form = site_parts.join_form()  # empty until the form is approved; then only a Google Form address may go in
+        self.assertTrue(form == '' or form.startswith('https://docs.google.com/forms/') or form.startswith('https://forms.gle/'))
+        self.assertEqual('The form is not open yet' in join, form == '')
 
     def test_demo_videos_are_off_the_site_while_held(self):
         import sys
@@ -27,7 +47,7 @@ class SiteTests(unittest.TestCase):
         import site_parts
         if site_parts.SHOW_DEMO:
             self.skipTest('demo videos are on')
-        for folder in ['', 'sources', 'updates']:
+        for folder in ['', 'workshop', 'join', 'sources', 'updates']:
             self.assertNotIn('<video', page(folder), folder)
             self.assertNotIn('demo-en.mp4', page(folder), folder)
         self.assertFalse(os.path.exists(os.path.join(SITE, 'demo')))
@@ -57,13 +77,13 @@ class SiteTests(unittest.TestCase):
             self.assertLess(s.index('.a2bar {'), s.index('class="wrap"'), t)
 
     def test_one_non_blocking_font_request(self):
-        for t in [''] + TOOLS + ['sources']:
+        for t in GROUP + TOOLS + ['sources']:
             links = re.findall(r'<link\b[^>]*fonts\.googleapis\.com[^>]*>', page(t)[:20000])
             self.assertEqual(len(links), 1, t)
             self.assertIn('media="print"', links[0], t)
 
     def test_every_page_can_be_shared(self):
-        for t in [''] + TOOLS + ['sources']:
+        for t in GROUP + TOOLS + ['sources']:
             head = page(t)[:20000]
             self.assertIn('name="description"', head, t)
             self.assertIn('property="og:title"', head, t)
@@ -172,8 +192,8 @@ class SiteTests(unittest.TestCase):
     def test_wheel_and_word_study_point_to_each_other(self):
         self.assertIn('href="../word-study/"', page('wheel'))
         self.assertIn('../wheel/#', page('word-study'))
-        self.assertIn('Three ways to start', page())
-        self.assertRegex(page(), r'"hesed", use <a href="\./hebrew/"')
+        self.assertIn('Three ways to start', page('workshop'))
+        self.assertRegex(page('workshop'), r'"hesed", use <a href="\.\./hebrew/"')
 
     def test_verse_references_open_the_reader(self):
         for t in ['word-study', 'hebrew', 'wheel', 'factbook', 'finder', 'companion', 'workbench', 'lens']:
@@ -191,14 +211,14 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn('reftext', f.read(), name)
 
     def test_every_page_has_one_main_landmark_and_a_footer(self):
-        for folder in [''] + TOOLS + ['sources']:
+        for folder in GROUP + TOOLS + ['sources']:
             s = page(folder)
             self.assertEqual(s.count('role="main"'), 1, folder)
             self.assertEqual(s.count('<footer>'), 1, folder)
             self.assertNotIn('<header', s, folder)  # a header inside the main region reads as a second banner
 
     def test_every_page_has_the_larger_text_button_and_no_maker_credit(self):
-        for folder in [''] + TOOLS + ['sources']:
+        for folder in GROUP + TOOLS + ['sources']:
             s = page(folder)
             self.assertEqual(s.count('<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button>'), 1, folder)
             self.assertIn("localStorage.getItem('ows-text')", s, folder)
@@ -209,7 +229,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in [''] + TOOLS + ['sources', 'updates'])
+        raw = ' '.join(page(f) for f in GROUP + TOOLS + ['sources', 'updates'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:
@@ -224,7 +244,7 @@ class SiteTests(unittest.TestCase):
         text = json.dumps(ja, ensure_ascii=False)
         self.assertNotIn('\u2014', text)
         self.assertNotIn('\u2013', text)
-        for folder in [''] + TOOLS + ['sources']:
+        for folder in GROUP + TOOLS + ['sources']:
             s = page(folder)
             self.assertEqual(s.count('class="owslang-btn" lang="ja">日本語</button>'), 1, folder)
             self.assertTrue(os.path.exists(os.path.join(SITE, 'ja', folder, 'index.html')), folder)
@@ -241,7 +261,7 @@ class SiteTests(unittest.TestCase):
             def handle_starttag(self, tag, attrs):
                 self.found += [v for k, v in attrs if k in ('href', 'src') and v is not None]
 
-        for folder in [''] + TOOLS + ['sources']:
+        for folder in GROUP + TOOLS + ['sources']:
             h = Links()
             h.feed(page(folder))
             for u in h.found:
@@ -268,7 +288,7 @@ class SiteTests(unittest.TestCase):
                             self.assertIn(w[4], known, '%s verse %s' % (name, v[0]))
 
     def test_no_private_links_or_parity_claims(self):
-        for t in [''] + TOOLS + ['sources']:
+        for t in GROUP + TOOLS + ['sources']:
             s = page(t)
             self.assertNotIn('claude.ai/artifact', s, t)
             self.assertNotRegex(s[:30000], r'(?i)(better than|as good as|replaces?|same as) Logos', t)
@@ -314,6 +334,7 @@ class LatinSearchTests(unittest.TestCase):
         for folder, en, ja in site_parts.TOOLS:
             self.assertIn('"%s"' % folder, ws)  # the rail lists every tool
             self.assertIn('href="../workspace/"', page(folder), folder)  # and every tool links to the workspace
+        self.assertIn('href="../workspace/"', page('workshop'))
         self.assertIn('href="./workspace/"', page())
         self.assertNotIn('claude.ai', ws)
         self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'c')))  # commentaries: printing not traced
@@ -356,19 +377,19 @@ class LatinSearchTests(unittest.TestCase):
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
         has_ws = os.path.exists(os.path.join(SITE, 'workspace', 'index.html'))
-        for folder in [''] + TOOLS + ['sources'] + (['workspace'] if has_ws else []):
+        for folder in GROUP + TOOLS + ['sources'] + (['workspace'] if has_ws else []):
             s = page(folder)
             url = site_parts.SITE_URL + (folder + '/' if folder else '')
             self.assertEqual(s.count('<link rel="canonical" href="%s">' % url), 1, folder)
             self.assertIn('hreflang="ja" href="%s?lang=ja"' % url, s, folder)
             self.assertIn('application/ld+json', s, folder)
-            self.assertIn(' | Word of God Workshop' if folder else 'Word of God Workshop | ', re.search(r'<title>(.*?)</title>', s).group(1), folder)
+            self.assertIn({'': 'Open Scripture Systems | ', 'workshop': 'Word of God Workshop | ', 'join': ' | Open Scripture Systems'}.get(folder, ' | Word of God Workshop'), re.search(r'<title>(.*?)</title>', s).group(1), folder)
             if folder != 'workspace':  # its description depends on the build (which Japanese text, draft links or not)
                 self.assertIn(site_parts.DESCRIBE_JA[folder], s, folder)
             self.assertNotIn('noindex', s, folder)
             for tracker in ('googletagmanager', 'google-analytics', 'gtag(', 'plausible', 'goatcounter', 'document.cookie'):
                 self.assertNotIn(tracker, s, (folder, tracker))
-        for folder in [''] + TOOLS + ['sources']:
+        for folder in GROUP + TOOLS + ['sources']:
             self.assertIn(site_parts.NO_DATA, page(folder), folder)
         with open(os.path.join(SITE, 'sitemap.xml'), encoding='utf8') as f:
             sm = f.read()
@@ -378,17 +399,18 @@ class LatinSearchTests(unittest.TestCase):
             ll = f.read()
         self.assertEqual('workspace/' in ll, has_ws)
         self.assertEqual('href="../workspace/"' in page('reader'), has_ws)  # no link to a page that is not there
+        self.assertEqual('href="../workspace/"' in page('workshop'), has_ws)
         self.assertEqual('href="./workspace/"' in page(), has_ws)
         for church in ('Acts 2', 'Acts2', 'Gracepoint'):
-            self.assertNotIn(church, ll + page())
+            self.assertNotIn(church, ll + page() + page('workshop') + page('join'))
         if has_ws:
             with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
                 m = json.load(f)
             # what the pages say about the workspace must match what this build holds
             self.assertEqual('machine draft' in ll, m['alignment']['present'])
-            self.assertEqual('machine draft' in page(), m['alignment']['present'])
+            self.assertEqual('machine draft' in page('workshop'), m['alignment']['present'])
             self.assertEqual('口語訳' in ll, 'kougo' in m['texts'])
-            self.assertEqual('Kougo-yaku' in page(), 'kougo' in m['texts'])
+            self.assertEqual('Kougo-yaku' in page('workshop'), 'kougo' in m['texts'])
             self.assertEqual(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'kougo')), 'kougo' in m['texts'])
             self.assertIn(m['ja'], m['texts'])
 
@@ -419,7 +441,7 @@ class LatinSearchTests(unittest.TestCase):
         for e in u:
             self.assertIn(e['en'], s)
         latest = u[0]['date'] + '#' + str(len(u))
-        for folder in [''] + TOOLS + ['sources', 'updates', 'workspace']:
+        for folder in GROUP + TOOLS + ['sources', 'updates', 'workspace']:
             self.assertIn('ows-updates', page(folder), folder)
             self.assertIn(json.dumps(latest), page(folder), folder)
         self.assertIn('href="../updates/"', page('reader'))
