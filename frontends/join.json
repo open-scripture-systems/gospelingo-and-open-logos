@@ -1,0 +1,4 @@
+{
+ "_readme": "The address of the volunteer form that the Join us page links to. Leave form empty until the form is approved: the page then says the form is not open yet.",
+ "form": ""
+}
