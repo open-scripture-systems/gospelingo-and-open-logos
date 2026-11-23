@@ -21,6 +21,31 @@ TOOLS = [
 ]
 HOUSE = '<svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>'
 # The home button: the same icon and word in the same corner of every page (the workspace menu uses the same icon)
+# The Open Scripture Systems ring logo (frontends/brand, chosen 2026-11-23). Icons and the link-preview image sit at the
+# site root, where browsers and link previews look for them; the marks are in brand/. Dark mode swaps the mark.
+BRAND_FILES_ROOT = ('favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
+                    'og-image.png', 'site.webmanifest')
+BRAND_HEAD = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n'
+              '<meta name="theme-color" content="#1f3a5f">\n')
+
+
+def brand_mark(home, size, cls='osslogo', alt=''):
+    """The ring logo as a picture that follows the reader's light or dark mode."""
+    return ('<picture class="%s" style="display:inline-flex;flex:none;vertical-align:middle">'
+            '<source srcset="%sbrand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)">'
+            '<img src="%sbrand/oss-mark.svg" width="%d" height="%d" alt="%s" style="display:block"></picture>' % (cls, home, home, size, size, alt))
+
+
+def copy_brand(site):
+    src = os.path.join(F, 'brand')
+    os.makedirs(os.path.join(site, 'brand'), exist_ok=True)
+    for name in BRAND_FILES_ROOT:
+        shutil.copyfile(os.path.join(src, name), os.path.join(site, name))
+    for name in ('oss-mark.svg', 'oss-mark-dark.svg'):
+        shutil.copyfile(os.path.join(src, name), os.path.join(site, 'brand', name))
+
+
 HOME_BTN = ('<style>.a2home{{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}}'
             '.a2home .a2ico{{flex:none}}.a2name{{font-weight:600}}</style><a class="a2home" href="{home}">' + HOUSE + '<span>Home</span></a>')
 WS_LINK = '<a class="a2ws" href="{home}workspace/">Study Workspace</a>'
@@ -230,10 +255,11 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     rep('<title>Study Workspace (local draft)</title>\n<meta name="robots" content="noindex">',
         '<title>%s</title>\n<meta name="description" content="%s">\n<meta property="og:title" content="%s">\n'
         '<meta property="og:description" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:url" content="%sworkspace/">\n'
-        '<meta name="twitter:card" content="summary">\n<script>try{if(/[?&]lang=ja\\b/.test(location.search)||(!/[?&]lang=en\\b/.test(location.search)&&localStorage.getItem("ows-lang")!=="en"))'
+        '<meta name="twitter:card" content="summary_large_image">\n<script>try{if(/[?&]lang=ja\\b/.test(location.search)||(!/[?&]lang=en\\b/.test(location.search)&&localStorage.getItem("ows-lang")!=="en"))'
         'document.documentElement.classList.add("owsja")}catch(e){}</script>\n%s'
         % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
-    rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../"><span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
+    rep('<meta name="twitter:card" content="summary_large_image">\n', '<meta name="twitter:card" content="summary_large_image">\n' + BRAND_HEAD)
+    rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../" class="wsbrand" style="display:inline-flex;align-items:center;gap:8px">' + brand_mark('../', 26, 'osslogo osslogo-ws') + '<span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
     rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<script src="app.js"></script>')
     rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)
@@ -292,6 +318,9 @@ def titles(folder, page_title):
     return en, ja
 
 
+PUBLISHER = {'@type': 'Organization', 'name': 'Open Scripture Systems', 'url': SITE_URL, 'logo': SITE_URL + 'icon-512.png'}
+
+
 def seo(folder, page_title, describe_en):
     """Canonical address, the two language versions, structured data, and the Japanese title and description for ?lang=ja.
 
@@ -304,7 +333,7 @@ def seo(folder, page_title, describe_en):
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Word of God Workshop',
           'alternateName': (['みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
-          'publisher': {'@type': 'Organization', 'name': 'Open Scripture Systems', 'url': SITE_URL}}
+          'publisher': PUBLISHER}
     if kind == 'WebApplication':
         ld.update({'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any (web browser)',
                    'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
@@ -316,7 +345,7 @@ def seo(folder, page_title, describe_en):
     if folder == '':  # the two demo videos on the home page (2026-11-20), for engines that read structured data
         vids = [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': n, 'description': d, 'inLanguage': l, 'duration': dur,
                  'uploadDate': '2026-11-20', 'thumbnailUrl': SITE_URL + 'demo/demo-%s-poster.jpg' % l, 'contentUrl': SITE_URL + 'demo/demo-%s.mp4' % l,
-                 'isFamilyFriendly': True, 'publisher': {'@type': 'Organization', 'name': 'Open Scripture Systems', 'url': SITE_URL}}
+                 'isFamilyFriendly': True, 'publisher': PUBLISHER}
                 for l, n, d, dur in (('en', 'Word of God Workshop demo (English)', 'About 5 minutes: a walk through the Study Workspace, with John 3 in Japanese beside the Greek and English, and a tap on a word to see where it is used.', 'PT4M52S'),
                                      ('ja', 'みことば工房 デモ動画（日本語）', '約5分の案内です。ヨハネ3章を口語訳で読み、ギリシア語と英語を並べて、語をタップして用例を調べます。', 'PT5M6S'))]
         videos = ''.join('<script type="application/ld+json">' + json.dumps(v, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' for v in vids)
@@ -325,6 +354,8 @@ def seo(folder, page_title, describe_en):
             '<link rel="alternate" hreflang="x-default" href="%s">\n' % url +
             '<meta property="og:site_name" content="Word of God Workshop">\n<meta property="og:locale" content="en_US">\n'
             '<meta property="og:locale:alternate" content="ja_JP">\n'
+            '<meta property="og:image" content="%sog-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">\n' % SITE_URL +
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' + videos +
             '<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J=' +
             json.dumps(swap, ensure_ascii=False).replace('</', '<\\/') +

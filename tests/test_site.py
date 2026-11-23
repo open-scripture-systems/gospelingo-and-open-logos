@@ -231,7 +231,9 @@ class SiteTests(unittest.TestCase):
             for u in h.found:
                 if re.match(r'(https?|mailto|data):', u) or u.startswith('#'):
                     continue
-                target = os.path.normpath(os.path.join(SITE, folder, unquote(urlparse(u).path)))
+                path = unquote(urlparse(u).path)
+                # the site is served at the domain root, so /favicon.svg means site/favicon.svg
+                target = os.path.normpath(os.path.join(SITE, path.lstrip('/')) if path.startswith('/') else os.path.join(SITE, folder, path))
                 if os.path.isdir(target):
                     target = os.path.join(target, 'index.html')
                 self.assertTrue(os.path.exists(target), '%s links to %s' % (folder or 'home', u))

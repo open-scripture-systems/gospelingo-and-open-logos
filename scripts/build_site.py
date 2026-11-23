@@ -35,8 +35,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
          '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?'
          'family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&'
          'family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">\n')
-ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-        "%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%230069a8' stroke-width='6'/%3E%3C/svg%3E\">\n")
+ICON = site_parts.BRAND_HEAD
 ACTS2 = """
 <style>
 :root {
@@ -68,6 +67,9 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2bar span { color: var(--ink-2); }
 .a2foot { max-width: 1180px; margin: 0 auto 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   font: 13px/1.5 var(--a2-ui); color: var(--ink-2); }
+.osslogo { display: inline-flex; flex: none; } .osslogo img { display: block; }
+.a2name { display: inline-flex; align-items: center; gap: 8px; }
+.a2by { display: flex; align-items: center; gap: 10px; }
 .owsload { max-width: 1180px; margin: 8px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 14px/1.5 var(--a2-ui); color: var(--ink-2); }
 .owsload a { color: inherit; }
 </style>
@@ -75,7 +77,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button>'
                '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span>')
 # One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
-BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">Word of God Workshop</span>' + site_parts.WS_LINK +
+BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Word of God Workshop</span>' + site_parts.WS_LINK +
        '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 
@@ -314,7 +316,7 @@ TEXT_JS = """<script>
 """
 FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
-        + '<p class="a2foot">Word of God Workshop (みことば工房), by Open Scripture Systems</p></footer>\n')
+        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>\n')
 
 
 def landmark(body):
@@ -356,7 +358,7 @@ def meta(folder, title):
     full = site_parts.titles(folder, title)[0]
     return (site_parts.seo(folder, title, d) + f'<meta name="description" content="{d}">\n<meta property="og:title" content="{full}">\n'
             f'<meta property="og:description" content="{d}">\n<meta property="og:type" content="website">\n'
-            f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary">\n')
+            f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary_large_image">\n')
 
 
 SPLIT = ('word-study', 'hebrew')
@@ -499,6 +501,7 @@ def main():
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
     if with_ws:
         site_parts.build_workspace(SITE, draft, preview, ja)
+    site_parts.copy_brand(SITE)
     site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE), with_ws, draft, ja)
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 

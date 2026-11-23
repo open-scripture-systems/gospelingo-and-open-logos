@@ -56,6 +56,7 @@ h2 + ul { margin-top: 12px; }
 .allin-pic i { border-radius: 6px; background: #2a4a6e; border: 1px solid #4a7099; }
 .allin-pic i:first-child { grid-row: span 2; background: #34597f; }
 @media (max-width: 560px) { .allin { grid-template-columns: minmax(0, 1fr); } .allin-pic { display: none; } }
+.homelogo { margin: 8px 0 4px; } .homelogo img { display: block; }
 .note { margin-top: 24px; font-size: 13px; color: var(--ink-2); }
 /* The demo video: the one in the reader's language shows, the other is a link. Nothing downloads until Play (preload none). */
 .demo { margin: 26px 0 0; }
@@ -68,6 +69,7 @@ html:not([lang="ja"]) .demo-ja { display: none; }
 </style>
 
 <div class="wrap">
+  <p class="homelogo"><picture><source srcset="./brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/oss-mark.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
   <h1>Word of God Workshop</h1>
   <p class="formerly">Formerly Open Word Study.</p>
   <p class="lede"><strong>Free tools for studying the words of the Bible in Greek and Hebrew.</strong> No account and no cost. Every source and its licence is listed on the <a href="./sources/">sources page</a>.</p>
