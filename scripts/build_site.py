@@ -427,6 +427,9 @@ def main():
         if folder == '':  # the workspace comes first in the list of tools, described as this build holds it
             assert s.count('  <!-- ows-allinone -->\n') == 1
             s = s.replace('  <!-- ows-allinone -->\n', ws_text['section'] if with_ws else '')
+            if not site_parts.SHOW_DEMO:  # demo videos held back (site_parts.SHOW_DEMO)
+                s, n = re.subn(r'  <figure class="demo demo-(?:en|ja)".*?</figure>\n', '', s, flags=re.S)
+                assert n == 2, n
         for other, (_, ofolder) in PAGES.items():
             s = s.replace('https://claude.ai/artifact/' + other, rel(folder, ofolder))
         s = s.replace(' target="_blank" rel="noopener"', '') if folder == '' else s
@@ -456,7 +459,8 @@ def main():
         open(out, 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
     # The demo videos on the home page: posters are in git, the two mp4 files are not (gitignored, 60 MB); a build copies what is there
-    shutil.copytree(os.path.join(F, 'home', 'demo'), os.path.join(SITE, 'demo'))
+    if site_parts.SHOW_DEMO:
+        shutil.copytree(os.path.join(F, 'home', 'demo'), os.path.join(SITE, 'demo'))
     shutil.copytree(os.path.join(F, 'reader', 'data'), os.path.join(SITE, 'reader', 'data'))
     shutil.copytree(os.path.join(F, 'compare', 'data'), os.path.join(SITE, 'compare', 'data'))
     shutil.copytree(os.path.join(F, 'highlight', 'data'), os.path.join(SITE, 'lens', 'data'))

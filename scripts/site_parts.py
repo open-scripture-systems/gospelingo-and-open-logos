@@ -21,6 +21,10 @@ TOOLS = [
 ]
 HOUSE = '<svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>'
 # The home button: the same icon and word in the same corner of every page (the workspace menu uses the same icon)
+# The demo videos (2026-11-20) are off the public site until the professor shown them has seen them (Kentaro, 2026-11-23).
+# True puts the two figures, the files and the structured data back.
+SHOW_DEMO = False
+
 # The Open Scripture Systems ring logo (frontends/brand, chosen 2026-11-23). Icons and the link-preview image sit at the
 # site root, where browsers and link previews look for them; the marks are in brand/. Dark mode swaps the mark.
 BRAND_FILES_ROOT = ('favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
@@ -342,7 +346,7 @@ def seo(folder, page_title, describe_en):
     ld['disambiguatingDescription'] = DESCRIBE_JA[folder]  # the Japanese description, for readers and engines that do not run scripts
     swap = {'t': ja, 'd': DESCRIBE_JA[folder], 'u': url + '?lang=ja'}
     videos = ''
-    if folder == '':  # the two demo videos on the home page (2026-11-20), for engines that read structured data
+    if folder == '' and SHOW_DEMO:  # the two demo videos on the home page (2026-11-20), for engines that read structured data
         vids = [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': n, 'description': d, 'inLanguage': l, 'duration': dur,
                  'uploadDate': '2026-11-20', 'thumbnailUrl': SITE_URL + 'demo/demo-%s-poster.jpg' % l, 'contentUrl': SITE_URL + 'demo/demo-%s.mp4' % l,
                  'isFamilyFriendly': True, 'publisher': PUBLISHER}

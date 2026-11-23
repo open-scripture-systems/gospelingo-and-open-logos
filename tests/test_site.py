@@ -21,8 +21,24 @@ class SiteTests(unittest.TestCase):
         self.assertLess(s.index('Every source and its licence'), s.index('class="tool"'))
         self.assertLess(s.index('Free tools'), s.index('class="tool"'))
 
+    def test_demo_videos_are_off_the_site_while_held(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        if site_parts.SHOW_DEMO:
+            self.skipTest('demo videos are on')
+        for folder in ['', 'sources', 'updates']:
+            self.assertNotIn('<video', page(folder), folder)
+            self.assertNotIn('demo-en.mp4', page(folder), folder)
+        self.assertFalse(os.path.exists(os.path.join(SITE, 'demo')))
+
     def test_home_demo_videos_never_autoplay_and_files_exist(self):
         s = page()
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        if not site_parts.SHOW_DEMO:
+            self.skipTest('demo videos are held back')
         for lang in ('en', 'ja'):
             m = re.search(r'<figure class="demo demo-%s".*?</figure>' % lang, s, re.S)
             self.assertTrue(m, lang)
@@ -291,6 +307,8 @@ class LatinSearchTests(unittest.TestCase):
     def test_workspace_is_part_of_the_site_with_one_navigation(self):
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
         ws = page('workspace')
         for folder, en, ja in site_parts.TOOLS:
@@ -313,12 +331,16 @@ class LatinSearchTests(unittest.TestCase):
     def test_no_permanent_link_is_missing_from_the_build(self):
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
         # jpnm-review is built by build_public_review.py and lives only on the live site; the overlay keeps it
         has_ws = os.path.exists(os.path.join(SITE, 'workspace', 'index.html'))
         self.assertEqual([m for m in site_parts.check_permanent(SITE) if not m.startswith('jpnm-review') and (has_ws or 'workspace' not in m)], [])
 
     def test_feedback_button_only_when_a_form_is_connected_or_in_a_preview(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
@@ -328,6 +350,8 @@ class LatinSearchTests(unittest.TestCase):
 
 
     def test_every_page_can_be_found_in_both_languages_without_tracking(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
@@ -384,6 +408,8 @@ class LatinSearchTests(unittest.TestCase):
 
 
     def test_update_log_page_and_banner(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts

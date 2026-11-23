@@ -61,10 +61,17 @@ def main():
     live = os.path.join(tmp, 'site')
     run('git', *CRED, 'clone', '-q', '--depth', '3', REPO, live)
     run(sys.executable, 'scripts/site_overlay.py', live)
+    # OWS_REMOVE=demo takes a folder off the live site on purpose (Kentaro, 2026-11-23: the demo videos come down until the
+    # professor has seen them). Only the named paths may be deleted; any other deletion still stops the release.
+    removed = [p for p in os.environ.get('OWS_REMOVE', '').split(',') if p]
+    for p in removed:
+        if os.path.exists(os.path.join(live, p)):
+            run('git', 'rm', '-r', '-q', p, cwd=live)
     msg = os.environ.get('OWS_MESSAGE') or 'Study Workspace on the site, one navigation'
     run('git', 'add', '-A', cwd=live)
     run('git', '--no-pager', 'diff', '--cached', '--shortstat', cwd=live)
     deleted = subprocess.run(['git', 'diff', '--cached', '--name-only', '--diff-filter=D'], cwd=live, capture_output=True, text=True).stdout.split()
+    deleted = [d for d in deleted if not any(d == p or d.startswith(p.rstrip('/') + '/') for p in removed)]
     assert not deleted, ('a release never deletes a page', deleted[:5])
     if dry:
         print('dry run: nothing pushed. Checkout with the changes staged:', live)
