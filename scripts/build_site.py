@@ -331,7 +331,7 @@ SITE_URL = 'https://open-scripture-systems.github.io/'
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
-    'join': 'Help check open Japanese Bible translations and study data against the Greek and Hebrew. Volunteers suggest; the editors of each translation decide.',
+    'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
     'hebrew': 'Any Hebrew Old Testament word: where it appears, its forms, and how open English renderings carry it.',
     'wheel': 'One Greek or Hebrew word, every occurrence, one ring per open English translation.',
