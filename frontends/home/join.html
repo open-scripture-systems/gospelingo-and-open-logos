@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join us</title>
 <style>
-/* Layout: one column a volunteer can read on a phone. What the work is, who decides, what we believe, then the form. */
+/* Layout: one column a volunteer can read on a phone. A 30-second summary, then what the work is, who decides, what we believe, then the form. */
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 56px;
@@ -27,6 +27,11 @@ a.formgo { display: inline-flex; align-items: center; min-height: 48px; margin-t
 a.formgo:hover { filter: brightness(1.12); }
 .soon { font-weight: 650; }
 html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }
+dl.short { margin: 16px 0 0; padding: 20px; border-radius: 16px; background: var(--sheet); border: 1px solid var(--rule); max-width: 62ch; display: grid; gap: 4px 0; }
+dl.short dt { font-weight: 650; margin-top: 12px; }
+dl.short dt:first-child { margin-top: 0; }
+dl.short dd { margin: 0; }
+a.jump { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 650; }
 .note { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
 </style>
 
@@ -34,6 +39,21 @@ html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }
   <h1>Join us</h1>
   <p class="lede">We are looking for people who read Japanese, people who read Greek, and designers, to help make open Bible translations and study tools trustworthy and easy to use.</p>
   <p>This is volunteer work. There is no minimum amount of time, and you can stop whenever you need to.</p>
+
+  <h2 id="short">In 30 seconds</h2>
+  <dl class="short">
+    <dt>What this is</dt>
+    <dd>Open Scripture Systems is a small volunteer group that makes free, open Bible study tools, starting with Japan.</dd>
+    <dt>Why Japan</dt>
+    <dd>Japanese Bibles have few word-level study tools, such as a Strong's concordance that links each Japanese word to the Greek or Hebrew behind it.</dd>
+    <dt>Who can join</dt>
+    <dd>Christians from any denomination who agree with the statement of faith below.</dd>
+    <dt>What you do</dt>
+    <dd>You check drafts and suggest changes, from home, when you have time. You never change a translation yourself; its editors decide.</dd>
+    <dt>How to start</dt>
+    <dd>Fill in the short form at the bottom of this page. If none of the roles below fits you, choose Something else on the form and tell us what you would like to do.</dd>
+  </dl>
+  <a class="jump" href="#form">Go to the form</a>
 
   <h2 id="roles">Where we need help first</h2>
   <ul class="roles">

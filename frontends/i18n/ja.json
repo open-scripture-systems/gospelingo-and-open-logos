@@ -389,7 +389,19 @@
   "You do not need Greek or Japanese.": "ギリシア語も日本語も必要ありません。",
   "the languages you read, or your design work": "読める言語、またはデザインの経験",
   "Volunteers read them beside the Greek and write down what could be better.": "ボランティアがギリシア語と照らして読み、良くできるところを書きとめます。",
-  "The home page is now the home of Open Scripture Systems, the volunteer group behind this site, with a Join us page for people who read Japanese, people who read Greek, and designers. The list of tools, Word of God Workshop, has its own page; every earlier link still works.": "ホームが、このサイトを作っているボランティアの集まり Open Scripture Systems の紹介になりました。日本語が読める方、ギリシア語が読める方、デザイナーの方に向けた「参加する」ページもあります。道具の一覧（みことば工房）は専用のページに移りました。これまでのリンクはすべてそのまま使えます。"
+  "The home page is now the home of Open Scripture Systems, the volunteer group behind this site, with a Join us page for people who read Japanese, people who read Greek, and designers. The list of tools, Word of God Workshop, has its own page; every earlier link still works.": "ホームが、このサイトを作っているボランティアの集まり Open Scripture Systems の紹介になりました。日本語が読める方、ギリシア語が読める方、デザイナーの方に向けた「参加する」ページもあります。道具の一覧（みことば工房）は専用のページに移りました。これまでのリンクはすべてそのまま使えます。",
+  "In 30 seconds": "30秒で読める紹介",
+  "What this is": "これは何か",
+  "Open Scripture Systems is a small volunteer group that makes free, open Bible study tools, starting with Japan.": "Open Scripture Systems は、無料で誰でも使える聖書研究ツールを作る、小さなボランティアのグループです。まず日本から始めています。",
+  "Why Japan": "なぜ日本か",
+  "Japanese Bibles have few word-level study tools, such as a Strong's concordance that links each Japanese word to the Greek or Hebrew behind it.": "日本語の聖書には、単語ごとに学べるツールがほとんどありません。たとえば、一つひとつの日本語を元のギリシア語やヘブライ語に結ぶストロング・コンコルダンスです。",
+  "Who can join": "参加できる方",
+  "Christians from any denomination who agree with the statement of faith below.": "下の信仰告白に同意する、どの教派のクリスチャンの方でも歓迎します。",
+  "What you do": "すること",
+  "You check drafts and suggest changes, from home, when you have time. You never change a translation yourself; its editors decide.": "下書きを確認して、直したほうがよいところを提案します。家から、時間のあるときにできます。翻訳そのものを変えることはありません。決めるのは各翻訳の編集者です。",
+  "How to start": "始め方",
+  "Fill in the short form at the bottom of this page. If none of the roles below fits you, choose Something else on the form and tell us what you would like to do.": "このページのいちばん下にある短いフォームにご記入ください。下の役割のどれにも当てはまらない場合は、フォームで「ほか」を選び、したいことを書いてください。",
+  "Go to the form": "フォームへ進む"
  },
  "patterns": [
   [
