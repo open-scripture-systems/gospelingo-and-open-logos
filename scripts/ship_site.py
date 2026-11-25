@@ -26,6 +26,8 @@ FLAG_VARS = ('OWS_DRAFT', 'OWS_WITH', 'OWS_WORKSPACE', 'OWS_JA', 'OWS_REMOVE')
 STAGE_BAR = ('<div id="ows-staging-bar" style="background:#7a1f1f;color:#fff;font:600 14px/1.4 system-ui,sans-serif;'
              'padding:6px 16px;text-align:center">STAGING: not the live site. Live: '
              '<a style="color:#fff" href="https://open-scripture-systems.github.io/">open-scripture-systems.github.io</a></div>')
+STAGE_BAR_JS = ('\n<script>document.addEventListener("DOMContentLoaded",function(){if(!document.getElementById("ows-staging-bar"))'
+                'document.body.insertAdjacentHTML("afterbegin",%s)})</script>' % json.dumps(STAGE_BAR))
 # http.postBuffer: a release that refreshes the data is a large push, which the default buffer refuses (HTTP 400)
 CRED = ['-c', 'http.postBuffer=524288000', '-c', 'credential.helper=', '-c', 'credential.helper=!f() { echo username=VadneyK; echo "password=$(gh auth token -u VadneyK)"; }; f']
 
@@ -91,7 +93,8 @@ def mark_staging(top):
             if 'name="robots"' not in page:
                 page = re.sub(r'(<head(?:\s[^>]*)?>)', r'\1\n<meta name="robots" content="noindex">', page, count=1)
             if 'ows-staging-bar' not in page:
-                page = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + STAGE_BAR, page, count=1)
+                # most pages have no <body> tag (the body is implied), so the bar is added once the page has loaded
+                page = re.sub(r'(<head(?:\s[^>]*)?>)', lambda m: m.group(1) + STAGE_BAR_JS, page, count=1)
             open(p, 'w', encoding='utf8', errors='surrogateescape').write(page)
             n += 1
     with open(os.path.join(top, 'robots.txt'), 'w') as f:
