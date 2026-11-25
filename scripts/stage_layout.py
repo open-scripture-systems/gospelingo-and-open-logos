@@ -28,11 +28,19 @@ def main():
             url = site + p + '?lang=' + lang
             d = os.path.join(out, (p.strip('/').replace('/', '_') or 'home') + '-' + lang)
             os.makedirs(d, exist_ok=True)
-            r = subprocess.run(['node', '--experimental-websocket', CHECKER, url, '--out', d, '--json', os.path.join(d, 'result.json')],
-                               capture_output=True, text=True)
-            open(os.path.join(d, 'report.md'), 'w').write(r.stdout + r.stderr)
-            print('%s %s' % ('ok  ' if r.returncode == 0 else 'FAIL', url), flush=True)
-            if r.returncode:
+            code, out = 1, ''
+            for attempt in (1, 2):  # headless Chrome now and then fails to start or hangs; one retry, then it counts
+                try:
+                    r = subprocess.run(['node', '--experimental-websocket', CHECKER, url, '--out', d, '--json',
+                                        os.path.join(d, 'result.json')], capture_output=True, text=True, timeout=300)
+                    code, out = r.returncode, r.stdout + r.stderr
+                except subprocess.TimeoutExpired:
+                    code, out = 1, 'layout check timed out after 300 s'
+                if code == 0 or '| Width |' in out:  # a real result, pass or fail
+                    break
+            open(os.path.join(d, 'report.md'), 'w').write(out)
+            print('%s %s' % ('ok  ' if code == 0 else 'FAIL', url), flush=True)
+            if code:
                 bad.append(url)
     print('%d of %d page views failed %s' % (len(bad), 2 * len(PAGES), bad or ''))
     return 1 if bad else 0
