@@ -116,6 +116,10 @@ def built_pages():
 
 
 def check_header(require):
+    if not require:
+        # a site/ left from an older build would fail here; the release build runs this with --require-site
+        print('check_design: header check runs on the release build (ship_site.py, --require-site)')
+        return []
     if not os.path.exists(os.path.join(SITE, 'index.html')):
         if require:
             return ['site/ is not built: the header check needs the build (scripts/build_site.py)']

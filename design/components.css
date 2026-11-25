@@ -89,7 +89,7 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-feature { padding: 20px; border-radius: var(--r-lg); background: var(--feature-bg); color: var(--feature-ink); margin: var(--sp-5) 0 0; }
 .ows-feature h2, .ows-feature h3 { color: var(--feature-ink); margin-top: 0; }
 .ows-feature p { color: var(--feature-muted); }
-.ows-feature .ows-btn { background: var(--feature-cta); border-color: var(--feature-cta); color: var(--feature-cta-ink); }
+.ows-feature .ows-btn, .ows-page .wrap .ows-feature a.ows-btn { background: var(--feature-cta); border-color: var(--feature-cta); color: var(--feature-cta-ink); }
 .ows-feature .ows-btn:focus-visible { outline-color: var(--feature-ink); }
 
 /* ---- Larger text: the whole page is zoomed by the build's text-size rules; components only add room ---- */

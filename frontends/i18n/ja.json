@@ -499,7 +499,7 @@
   "How every page of Open Scripture Systems looks and behaves. Use these parts as they are; do not invent new colors or controls.": "Open Scripture Systems のすべてのページの見た目と動きを決めています。ここにある部品をそのまま使い、新しい色やボタンを作らないでください。",
   "The rules are in the repository, in the design folder: README.md for when to use what, tokens.css for every color, size and font, components.md for each part below.": "決まりはリポジトリの design フォルダにあります。README.md はどれをいつ使うか、tokens.css はすべての色・大きさ・書体、components.md は下にある各部品の説明です。",
   "Header controls": "ヘッダーの切り替えボタン",
-  "Every page has the same three controls in the top right corner: English, Japanese, and larger text. They are in this page's own header above. A copy:": "どのページにも、右上の同じ場所に三つのボタンがあります。英語、日本語、文字を大きく。このページでも上のヘッダーにあります。見本：",
+  "Every page built from the source repository has the same three controls in the top right corner: English, Japanese, and larger text (the Study Workspace has its own language switch, with English and Japanese side by side, in the same place). They are in this page's own header above. A copy:": "このサイトのソースから作るページには、どれも右上の同じ場所に三つのボタンがあります。英語、日本語、文字を大きく（ワークスペースは、英語と日本語を並べて出せる独自の切り替えを同じ場所に置いています）。このページでも上のヘッダーにあります。見本：",
   "The language buttons open the same page in the other language and remember the choice on this device.": "言語のボタンは同じページをもう一方の言語で開き、その選択をこの端末に覚えておきます。",
   "Larger text makes everything on the page a quarter bigger, in English and in Japanese, and is remembered on this device.": "「文字を大きく」は、英語でも日本語でもページ全体を4分の1ほど大きくし、この端末に覚えておきます。",
   "On a phone the larger text button shows Aa only; screen readers still hear its full name.": "スマートフォンでは「文字を大きく」のボタンは Aa だけを表示します。読み上げソフトには正式な名前が伝わります。",

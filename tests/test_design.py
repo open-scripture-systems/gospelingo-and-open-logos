@@ -85,7 +85,7 @@ class DesignTests(unittest.TestCase):
         c = site_parts.CONTROLS
         for part in ('data-ows-controls', 'data-lang="en"', 'data-lang="ja"', 'data-ows-control="big"', 'aria-pressed'):
             self.assertIn(part, c)
-        self.assertNotIn('—', site_parts.CONTROLS_CSS + c + TOKENS)
+        self.assertNotIn('\u2014', site_parts.CONTROLS_CSS + c + TOKENS)
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, 'site', 'index.html')), 'site/ not built; run scripts/build_site.py')
