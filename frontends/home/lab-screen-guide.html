@@ -5,13 +5,12 @@
 /* Layout: the Screen Guide, a phone held beside the TV. One reading column: the work, the colors, then a sticky
    season and episode picker, then one card per scene. Same column, tokens and cards as the other Lab pages.
    The scene data is fetched from ./data/ (one file per work and season, built by scripts/export_screen_guide.py). */
-:root {
-  --sg-scr: #1d6a4b; --sg-scr-bg: #e0f0e7; --sg-his: #285591; --sg-his-bg: #e2ebf6; --sg-pla: #7a540b; --sg-pla-bg: #f5ead2;
-  --sg-inv: #55554e; --sg-inv-bg: #ebeae5; --sg-con: #a3332b; --sg-con-bg: #f8e1de;
+:root {  /* the six labels, from the design tokens (design/tokens.css): they follow light and dark mode by themselves */
+  --sg-scr: var(--scripture); --sg-his: var(--accent); --sg-pla: var(--added); --sg-inv: var(--ink-2); --sg-con: var(--conflict);
+  --sg-scr-bg: color-mix(in srgb, var(--scripture) 12%, var(--sheet)); --sg-his-bg: color-mix(in srgb, var(--accent) 12%, var(--sheet));
+  --sg-pla-bg: color-mix(in srgb, var(--added) 12%, var(--sheet)); --sg-inv-bg: color-mix(in srgb, var(--ink-2) 10%, var(--sheet));
+  --sg-con-bg: color-mix(in srgb, var(--conflict) 12%, var(--sheet));
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --sg-scr: #7fcca7; --sg-scr-bg: #1d3a2d; --sg-his: #8db6ea; --sg-his-bg: #1d2c42; --sg-pla: #e2b55f; --sg-pla-bg: #3a2e14;
-  --sg-inv: #c4c3ba; --sg-inv-bg: #34342f; --sg-con: #f39a91; --sg-con-bg: #44211d; } }
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 56px;
