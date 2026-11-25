@@ -1,6 +1,6 @@
 """Turn the repo's open sources into benchmark JSONL files under data/bench-texts/ (gitignored).
 
-    python3 -m bench.engine.importers [--raw DIR] [--db FILE] [--jpnm DIR] [--out DIR] [id ...]
+    python3 -m bench.text.engine.importers [--raw DIR] [--db FILE] [--jpnm DIR] [--out DIR] [id ...]
 
 Defaults: --raw data/raw, --db data/ows.sqlite (filled by scripts/fetch_data.sh). Sources are read only.
 Ids: bsb ult ust web kjv kougo bungo jpnm (all by default; missing sources are skipped with a note).

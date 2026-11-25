@@ -1,24 +1,36 @@
 # Biblical Benchmark (BB)
 
-Rates Bible translations on six dimensions, side by side, never as one total: readability, usability, preservation
-of original context, target context, possible heresy (human review only) and faithfulness. Humans validate and
-maintain it; the engine lays out the evidence.
+One family, two benchmarks (Kentaro's decision, 2026-11-25), sharing one ground-truth layer:
 
+- **BB-Text** (`text/`): rates Bible translations verse by verse on six dimensions, side by side, never as one
+  total: readability, usability, preservation of original context, target context, possible heresy (human review only)
+  and faithfulness.
+- **BB-Screen** (`screen/`): rates screen adaptations (films, series) scene by scene: scripture share, invented
+  share, conflicts, chronology, share of Jesus's speech that is Gospel text. Planned; its schema is being written in
+  the hub (see `screen/README.md`).
+
+Shared by both:
+
+- `groundtruth/`: creed checkpoints, offense-of-the-cross checks, context markers, the passage sample,
+  versification. The same items, the same answer labels and the same human-review design for text and screen.
+- `FORMAT.md`: the verse reference format (STEPBible codes, `Jhn.1.1`, KJV versification) and the BB-Text input
+  format.
 - `RUBRIC.md`: every dimension, how it is measured, what is automatic and what is human-rated, how to re-run.
-- `FORMAT.md`: the input format (one JSONL per translation plus `targets/<id>.json`).
-- `groundtruth/`: creed checkpoints, offense-of-the-cross checks, context markers, the passage sample, versification.
-- `engine/`: importers, scorers, review-sheet generator (Python, stdlib only).
-- `results/`: scores and verse references only (`summary.md` is the table).
 
-Run:
+BB-Text layout: `text/engine/` (importers, scorers, review sheets; Python, stdlib only), `text/targets/` (metadata),
+`text/results/` (scores and verse references only; `summary.md` is the table), `text/data/` (reference lists),
+`text/reviews/` (human answers, when people give them).
 
-    scripts/fetch_data.sh                                  # open sources into data/raw, data/ows.sqlite
-    python3 -m bench.engine.importers                      # data/bench-texts/<id>.jsonl (gitignored)
-    python3 -m bench.run --all                             # bench/results/
-    python3 -m bench.engine.review kjv web bsb --set creeds   # review sheet for people to answer
+Run BB-Text:
+
+    scripts/fetch_data.sh                                     # open sources into data/raw, data/ows.sqlite
+    python3 -m bench.text.engine.importers                    # data/bench-texts/<id>.jsonl (gitignored)
+    python3 -m bench.run --all                                # bench/text/results/
+    python3 -m bench.text.engine.review kjv web bsb --set creeds   # review sheet for people to answer
 
 The importer reads `data/raw` and `data/ows.sqlite` by default; `--raw`, `--db` and `--jpnm` point it elsewhere
-(read only). The first run (2026-11-25) read the sources from another checkout of this repo that had them.
+(read only). The runner reads texts from `data/bench-texts/`, or from `--texts DIR` / `BB_TEXTS=DIR` (for example
+the private folder outside the repo where copyrighted texts are kept).
 
 Texts of targets never enter git: `data/bench-texts/` is gitignored, and results carry no verse text (a test checks
 this).

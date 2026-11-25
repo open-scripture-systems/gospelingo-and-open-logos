@@ -32,9 +32,14 @@ def _expected(books_present):
     return out
 
 
-def verse_coverage(text):
+def verse_coverage(text, scope=None):
+    """scope: optional list of ranges ('Jhn.1.1-18') the text claims to cover; default every book it touches."""
     books = {refs.parse(r)[0] for r, rec in text.items() if rec.get('text')}
-    expected = _expected(books)
+    if scope:
+        expected = sorted({r for rng in scope for r in refs.expand(rng)}, key=refs.sort_key)
+        books = {refs.parse(r)[0] for r in expected}
+    else:
+        expected = _expected(books)
     have = set()
     omitted, merged = [], []
     for r, rec in text.items():
@@ -49,7 +54,8 @@ def verse_coverage(text):
     missing_tc = [r for r in missing if r in KNOWN_TEXT_CRITICAL]
     missing = [r for r in missing if r not in KNOWN_TEXT_CRITICAL]
     extra = sorted((r for r in have if refs.parse(r)[0] in books and r not in set(expected)), key=refs.sort_key)
-    out = {'books_present': [b for b in refs.BOOKS if b in books], 'books_present_count': len(books)}
+    out = {'scope': scope or 'every book present', 'books_present': [b for b in refs.BOOKS if b in books],
+           'books_present_count': len(books)}
     for t, names in (('OT', refs.OT), ('NT', refs.NT)):
         exp = [r for r in expected if refs.parse(r)[0] in names]
         got = [r for r in exp if r in have]

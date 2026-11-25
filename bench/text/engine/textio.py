@@ -5,13 +5,14 @@ import re
 
 from . import refs
 
-BENCH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEXT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # bench/text (BB-Text)
+BENCH = os.path.dirname(TEXT)                                         # bench (shared ground truth)
 ROOT = os.path.dirname(BENCH)
 TEXTS = os.environ.get('BB_TEXTS') or os.path.join(ROOT, 'data', 'bench-texts')
-TARGETS = os.path.join(BENCH, 'targets')
+TARGETS = os.path.join(TEXT, 'targets')
 GROUNDTRUTH = os.path.join(BENCH, 'groundtruth')
-RESULTS = os.path.join(BENCH, 'results')
-REVIEWS = os.path.join(BENCH, 'reviews')
+RESULTS = os.path.join(TEXT, 'results')
+REVIEWS = os.path.join(TEXT, 'reviews')
 
 REQUIRED = ('id', 'name', 'language', 'year', 'publisher', 'licence', 'can_publish_text')
 KINDS = ('translation', 'screen-adaptation', 'mts-draft')

@@ -1,16 +1,16 @@
 {
- "id": "kjv",
- "name": "King James Version",
- "language": "en",
+ "id": "bungo",
+ "name": "文語訳聖書 (Bungo-yaku)",
+ "language": "ja",
  "kind": "translation",
- "year": 1769,
- "licence": "Public Domain outside the United Kingdom; in the UK the Crown holds perpetual rights under letters patent",
+ "year": 1917,
+ "licence": "Public Domain",
  "can_publish_text": true,
  "engine_version": "0.1.0",
  "run_date": "2026-11-25",
  "input": {
-  "verses": 31102,
-  "sha256": "558254e9a89a67c7e03f3cd5a27fd43f64c0823c4f782d653c939a4a330b6ba6"
+  "verses": 31104,
+  "sha256": "31f2c1e19b33dc40b71f0c426f971d5c72115b597ed31105ab420aecb7aac44f"
  },
  "dimensions": {
   "readability": {
@@ -23,151 +23,125 @@
    },
    "sample": {
     "all": {
-     "words": 5032,
-     "sentences": 207,
-     "words_per_sentence": 24.31,
-     "syllables_per_word": 1.243,
-     "flesch_kincaid_grade": 8.56,
-     "flesch_reading_ease": 77.0,
-     "rare_word_share": 0.1532,
-     "archaic_form_share": 0.0589,
-     "counted_for_rarity": 4739
+     "characters": 8700,
+     "sentences": 114,
+     "chars_per_sentence": 76.3,
+     "kanji_ratio": 0.2959,
+     "kanji": 2574,
+     "non_joyo_kanji_share": 0.2055,
+     "classical_markers_per_100_sentences": 104.4
     },
     "OT": {
-     "words": 2900,
-     "sentences": 120,
-     "words_per_sentence": 24.17,
-     "syllables_per_word": 1.237,
-     "flesch_kincaid_grade": 8.43,
-     "flesch_reading_ease": 77.69,
-     "rare_word_share": 0.1675,
-     "archaic_form_share": 0.075,
-     "counted_for_rarity": 2705
+     "characters": 5040,
+     "sentences": 13,
+     "chars_per_sentence": 387.7,
+     "kanji_ratio": 0.2732,
+     "kanji": 1377,
+     "non_joyo_kanji_share": 0.2389,
+     "classical_markers_per_100_sentences": 492.3
     },
     "NT": {
-     "words": 2132,
-     "sentences": 87,
-     "words_per_sentence": 24.51,
-     "syllables_per_word": 1.252,
-     "flesch_kincaid_grade": 8.74,
-     "flesch_reading_ease": 76.05,
-     "rare_word_share": 0.1331,
-     "archaic_form_share": 0.037,
-     "counted_for_rarity": 2029
+     "characters": 3660,
+     "sentences": 101,
+     "chars_per_sentence": 36.2,
+     "kanji_ratio": 0.327,
+     "kanji": 1197,
+     "non_joyo_kanji_share": 0.1671,
+     "classical_markers_per_100_sentences": 54.5
     }
    },
    "sample_by_genre": {
     "apocalyptic": {
-     "words": 208,
-     "sentences": 10,
-     "words_per_sentence": 20.8,
-     "syllables_per_word": 1.226,
-     "flesch_kincaid_grade": 6.99,
-     "flesch_reading_ease": 82.01,
-     "rare_word_share": 0.1058,
-     "archaic_form_share": 0.0212,
-     "counted_for_rarity": 189
+     "characters": 356,
+     "sentences": 8,
+     "chars_per_sentence": 44.5,
+     "kanji_ratio": 0.3146,
+     "kanji": 112,
+     "non_joyo_kanji_share": 0.1161,
+     "classical_markers_per_100_sentences": 75.0
     },
     "epistle": {
-     "words": 892,
-     "sentences": 27,
-     "words_per_sentence": 33.04,
-     "syllables_per_word": 1.283,
-     "flesch_kincaid_grade": 12.43,
-     "flesch_reading_ease": 64.8,
-     "rare_word_share": 0.1627,
-     "archaic_form_share": 0.0514,
-     "counted_for_rarity": 836
+     "characters": 1587,
+     "sentences": 37,
+     "chars_per_sentence": 42.9,
+     "kanji_ratio": 0.3302,
+     "kanji": 524,
+     "non_joyo_kanji_share": 0.1565,
+     "classical_markers_per_100_sentences": 81.1
     },
     "gospel": {
-     "words": 879,
-     "sentences": 44,
-     "words_per_sentence": 19.98,
-     "syllables_per_word": 1.217,
-     "flesch_kincaid_grade": 6.57,
-     "flesch_reading_ease": 83.58,
-     "rare_word_share": 0.1037,
-     "archaic_form_share": 0.0224,
-     "counted_for_rarity": 849
+     "characters": 1436,
+     "sentences": 51,
+     "chars_per_sentence": 28.2,
+     "kanji_ratio": 0.3357,
+     "kanji": 482,
+     "non_joyo_kanji_share": 0.1971,
+     "classical_markers_per_100_sentences": 33.3
     },
     "law": {
-     "words": 444,
-     "sentences": 16,
-     "words_per_sentence": 27.75,
-     "syllables_per_word": 1.225,
-     "flesch_kincaid_grade": 9.69,
-     "flesch_reading_ease": 75.01,
-     "rare_word_share": 0.295,
-     "archaic_form_share": 0.1918,
-     "counted_for_rarity": 417
+     "characters": 709,
+     "sentences": 2,
+     "chars_per_sentence": 354.5,
+     "kanji_ratio": 0.3695,
+     "kanji": 262,
+     "non_joyo_kanji_share": 0.2328,
+     "classical_markers_per_100_sentences": 700.0
     },
     "narrative": {
-     "words": 1328,
-     "sentences": 54,
-     "words_per_sentence": 24.59,
-     "syllables_per_word": 1.237,
-     "flesch_kincaid_grade": 8.6,
-     "flesch_reading_ease": 77.21,
-     "rare_word_share": 0.1141,
-     "archaic_form_share": 0.0364,
-     "counted_for_rarity": 1209
+     "characters": 2111,
+     "sentences": 9,
+     "chars_per_sentence": 234.6,
+     "kanji_ratio": 0.2984,
+     "kanji": 630,
+     "non_joyo_kanji_share": 0.2444,
+     "classical_markers_per_100_sentences": 155.6
     },
     "poetry": {
-     "words": 317,
-     "sentences": 18,
-     "words_per_sentence": 17.61,
-     "syllables_per_word": 1.303,
-     "flesch_kincaid_grade": 6.65,
-     "flesch_reading_ease": 78.74,
-     "rare_word_share": 0.2349,
-     "archaic_form_share": 0.0973,
-     "counted_for_rarity": 298
+     "characters": 674,
+     "sentences": 2,
+     "chars_per_sentence": 337.0,
+     "kanji_ratio": 0.1573,
+     "kanji": 106,
+     "non_joyo_kanji_share": 0.2264,
+     "classical_markers_per_100_sentences": 550.0
     },
     "prophecy": {
-     "words": 652,
-     "sentences": 21,
-     "words_per_sentence": 31.05,
-     "syllables_per_word": 1.236,
-     "flesch_kincaid_grade": 11.11,
-     "flesch_reading_ease": 70.74,
-     "rare_word_share": 0.1445,
-     "archaic_form_share": 0.0341,
-     "counted_for_rarity": 616
+     "characters": 1246,
+     "sentences": 3,
+     "chars_per_sentence": 415.3,
+     "kanji_ratio": 0.2199,
+     "kanji": 274,
+     "non_joyo_kanji_share": 0.1642,
+     "classical_markers_per_100_sentences": 700.0
     },
     "wisdom": {
-     "words": 312,
-     "sentences": 17,
-     "words_per_sentence": 18.35,
-     "syllables_per_word": 1.218,
-     "flesch_kincaid_grade": 5.94,
-     "flesch_reading_ease": 85.17,
-     "rare_word_share": 0.1852,
-     "archaic_form_share": 0.1212,
-     "counted_for_rarity": 297
+     "characters": 581,
+     "sentences": 2,
+     "chars_per_sentence": 290.5,
+     "kanji_ratio": 0.3167,
+     "kanji": 184,
+     "non_joyo_kanji_share": 0.2989,
+     "classical_markers_per_100_sentences": 300.0
     }
    },
    "whole_text": {
     "OT": {
-     "words": 609937,
-     "sentences": 22248,
-     "words_per_sentence": 27.42,
-     "syllables_per_word": 1.285,
-     "flesch_kincaid_grade": 10.27,
-     "flesch_reading_ease": 70.26,
-     "rare_word_share": 0.1752,
-     "archaic_form_share": 0.0585,
-     "counted_for_rarity": 576427
+     "characters": 1068276,
+     "sentences": 933,
+     "chars_per_sentence": 1145.0,
+     "kanji_ratio": 0.2823,
+     "kanji": 301614,
+     "non_joyo_kanji_share": 0.2122,
+     "classical_markers_per_100_sentences": 1424.7
     },
     "NT": {
-     "words": 180388,
-     "sentences": 7500,
-     "words_per_sentence": 24.05,
-     "syllables_per_word": 1.292,
-     "flesch_kincaid_grade": 9.04,
-     "flesch_reading_ease": 73.09,
-     "rare_word_share": 0.1624,
-     "archaic_form_share": 0.0538,
-     "counted_for_rarity": 173928
+     "characters": 310505,
+     "sentences": 6904,
+     "chars_per_sentence": 45.0,
+     "kanji_ratio": 0.318,
+     "kanji": 98729,
+     "non_joyo_kanji_share": 0.1772,
+     "classical_markers_per_100_sentences": 47.6
     }
    },
    "status": "measured"
@@ -176,7 +150,7 @@
    "automatic": {
     "verse_numbering_complete_NT": 1.0,
     "verse_numbering_complete_OT": 1.0,
-    "marks_added_words": true,
+    "marks_added_words": false,
     "open_text_licence": true,
     "machine_readable_source": true
    },
@@ -204,8 +178,8 @@
   },
   "target_context": {
    "automatic": {
-    "archaic_form_share": 0.0589,
-    "classical_markers_per_100_sentences": null
+    "archaic_form_share": null,
+    "classical_markers_per_100_sentences": 104.4
    },
    "human": {
     "status": "unrated",
@@ -250,6 +224,7 @@
   },
   "faithfulness": {
    "verse_coverage": {
+    "scope": "every book present",
     "books_present": [
      "Gen",
      "Exo",
@@ -335,13 +310,41 @@
     "missing_count": 0,
     "missing_refs": [],
     "omitted_refs": [],
-    "merged_refs": [],
-    "extra_refs": []
+    "merged_refs": [
+     "Num.15.5",
+     "1Ch.16.13",
+     "Psa.49.2",
+     "Psa.49.9",
+     "Psa.50.17",
+     "Psa.58.5",
+     "Psa.63.6",
+     "Psa.66.14",
+     "Psa.76.9",
+     "Psa.89.51",
+     "Psa.105.6",
+     "Psa.113.6",
+     "Psa.132.4",
+     "Psa.132.5",
+     "Pro.26.19",
+     "Jer.9.26",
+     "Luk.2.5",
+     "Act.1.25",
+     "2Co.8.4",
+     "Eph.2.15",
+     "Eph.3.15",
+     "Tit.3.6",
+     "Heb.7.16",
+     "1Pe.3.2"
+    ],
+    "extra_refs": [
+     "3Jn.1.15",
+     "Rev.12.18"
+    ]
    },
    "marked_additions": {
-    "status": "measured",
-    "share": 0.0242,
-    "verses_with_additions": 14116
+    "status": "not marked",
+    "reason": "this text does not mark words added by the translator",
+    "share": null
    },
    "alignment_coverage": {
     "status": "not measured",

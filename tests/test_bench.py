@@ -6,8 +6,8 @@ import shutil
 import tempfile
 import unittest
 
-from bench import run
-from bench.engine import faithfulness, importers, readability, refs, review, textio
+from bench.text import run
+from bench.text.engine import faithfulness, importers, readability, refs, review, textio
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

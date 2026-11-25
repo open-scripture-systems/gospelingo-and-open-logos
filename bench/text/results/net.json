@@ -1,16 +1,16 @@
 {
- "id": "web",
- "name": "World English Bible",
+ "id": "net",
+ "name": "NET Bible (text without notes)",
  "language": "en",
  "kind": "translation",
- "year": 2020,
- "licence": "Public Domain (\"World English Bible\" is a trademark of eBible.org)",
- "can_publish_text": true,
+ "year": 2019,
+ "licence": "Copyright. Non-commercial: the text may be quoted in any form without written permission with the (NET) mark; it may be copied and given away free; 「provided for personal study ... or other noncommercial study」; downloads at https://bible.org/downloads.",
+ "can_publish_text": false,
  "engine_version": "0.1.0",
  "run_date": "2026-11-25",
  "input": {
-  "verses": 30863,
-  "sha256": "c6938d0a1f886c5611fb674ba123dbcb859d92c5c02fe8ea596f58f6eba915d5"
+  "verses": 31102,
+  "sha256": "f7bdb6cc6e2f9bc3c7b7f82f1be8f4217c39dd91cabf335febbbdb96dedbacb0"
  },
  "dimensions": {
   "readability": {
@@ -23,161 +23,161 @@
    },
    "sample": {
     "all": {
-     "words": 4861,
-     "sentences": 291,
-     "words_per_sentence": 16.7,
-     "syllables_per_word": 1.238,
-     "flesch_kincaid_grade": 5.53,
-     "flesch_reading_ease": 85.18,
-     "rare_word_share": 0.0807,
+     "words": 4930,
+     "sentences": 282,
+     "words_per_sentence": 17.48,
+     "syllables_per_word": 1.276,
+     "flesch_kincaid_grade": 6.29,
+     "flesch_reading_ease": 81.12,
+     "rare_word_share": 0.0892,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 4571
+     "counted_for_rarity": 4642
     },
     "OT": {
-     "words": 2792,
-     "sentences": 182,
-     "words_per_sentence": 15.34,
-     "syllables_per_word": 1.234,
-     "flesch_kincaid_grade": 4.95,
-     "flesch_reading_ease": 86.88,
-     "rare_word_share": 0.0769,
+     "words": 2819,
+     "sentences": 174,
+     "words_per_sentence": 16.2,
+     "syllables_per_word": 1.286,
+     "flesch_kincaid_grade": 5.9,
+     "flesch_reading_ease": 81.63,
+     "rare_word_share": 0.0871,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 2600
+     "counted_for_rarity": 2629
     },
     "NT": {
-     "words": 2069,
-     "sentences": 109,
-     "words_per_sentence": 18.98,
-     "syllables_per_word": 1.243,
-     "flesch_kincaid_grade": 6.48,
-     "flesch_reading_ease": 82.44,
-     "rare_word_share": 0.0851,
+     "words": 2111,
+     "sentences": 108,
+     "words_per_sentence": 19.55,
+     "syllables_per_word": 1.264,
+     "flesch_kincaid_grade": 6.95,
+     "flesch_reading_ease": 80.07,
+     "rare_word_share": 0.0911,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 1963
+     "counted_for_rarity": 2008
     }
    },
    "sample_by_genre": {
     "apocalyptic": {
-     "words": 195,
-     "sentences": 12,
-     "words_per_sentence": 16.25,
-     "syllables_per_word": 1.2,
-     "flesch_kincaid_grade": 4.91,
-     "flesch_reading_ease": 88.82,
-     "rare_word_share": 0.0787,
+     "words": 208,
+     "sentences": 13,
+     "words_per_sentence": 16.0,
+     "syllables_per_word": 1.231,
+     "flesch_kincaid_grade": 5.17,
+     "flesch_reading_ease": 86.47,
+     "rare_word_share": 0.0829,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 178
+     "counted_for_rarity": 193
     },
     "epistle": {
-     "words": 881,
-     "sentences": 32,
-     "words_per_sentence": 27.53,
-     "syllables_per_word": 1.253,
-     "flesch_kincaid_grade": 9.93,
-     "flesch_reading_ease": 72.88,
-     "rare_word_share": 0.0958,
+     "words": 900,
+     "sentences": 35,
+     "words_per_sentence": 25.71,
+     "syllables_per_word": 1.281,
+     "flesch_kincaid_grade": 9.56,
+     "flesch_reading_ease": 72.35,
+     "rare_word_share": 0.1114,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 825
+     "counted_for_rarity": 853
     },
     "gospel": {
-     "words": 848,
-     "sentences": 58,
-     "words_per_sentence": 14.62,
-     "syllables_per_word": 1.233,
-     "flesch_kincaid_grade": 4.67,
-     "flesch_reading_ease": 87.64,
-     "rare_word_share": 0.0748,
+     "words": 861,
+     "sentences": 54,
+     "words_per_sentence": 15.94,
+     "syllables_per_word": 1.245,
+     "flesch_kincaid_grade": 5.32,
+     "flesch_reading_ease": 85.32,
+     "rare_word_share": 0.0701,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 815
+     "counted_for_rarity": 827
     },
     "law": {
-     "words": 440,
+     "words": 442,
      "sentences": 20,
-     "words_per_sentence": 22.0,
-     "syllables_per_word": 1.225,
-     "flesch_kincaid_grade": 7.45,
-     "flesch_reading_ease": 80.87,
-     "rare_word_share": 0.0726,
+     "words_per_sentence": 22.1,
+     "syllables_per_word": 1.269,
+     "flesch_kincaid_grade": 8.01,
+     "flesch_reading_ease": 77.03,
+     "rare_word_share": 0.087,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 413
+     "counted_for_rarity": 414
     },
     "narrative": {
      "words": 1244,
-     "sentences": 76,
-     "words_per_sentence": 16.37,
-     "syllables_per_word": 1.229,
-     "flesch_kincaid_grade": 5.3,
-     "flesch_reading_ease": 86.24,
-     "rare_word_share": 0.0579,
+     "sentences": 84,
+     "words_per_sentence": 14.81,
+     "syllables_per_word": 1.288,
+     "flesch_kincaid_grade": 5.38,
+     "flesch_reading_ease": 82.86,
+     "rare_word_share": 0.0698,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 1140
+     "counted_for_rarity": 1132
     },
     "poetry": {
-     "words": 331,
-     "sentences": 34,
-     "words_per_sentence": 9.74,
-     "syllables_per_word": 1.29,
-     "flesch_kincaid_grade": 3.43,
-     "flesch_reading_ease": 87.82,
-     "rare_word_share": 0.1163,
+     "words": 329,
+     "sentences": 30,
+     "words_per_sentence": 10.97,
+     "syllables_per_word": 1.313,
+     "flesch_kincaid_grade": 4.18,
+     "flesch_reading_ease": 84.62,
+     "rare_word_share": 0.132,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 301
+     "counted_for_rarity": 303
     },
     "prophecy": {
      "words": 634,
-     "sentences": 38,
-     "words_per_sentence": 16.68,
-     "syllables_per_word": 1.248,
-     "flesch_kincaid_grade": 5.64,
-     "flesch_reading_ease": 84.35,
-     "rare_word_share": 0.1035,
+     "sentences": 31,
+     "words_per_sentence": 20.45,
+     "syllables_per_word": 1.312,
+     "flesch_kincaid_grade": 7.87,
+     "flesch_reading_ease": 75.06,
+     "rare_word_share": 0.1115,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 599
+     "counted_for_rarity": 601
     },
     "wisdom": {
-     "words": 288,
-     "sentences": 21,
-     "words_per_sentence": 13.71,
-     "syllables_per_word": 1.201,
-     "flesch_kincaid_grade": 3.93,
-     "flesch_reading_ease": 91.28,
-     "rare_word_share": 0.0655,
+     "words": 312,
+     "sentences": 15,
+     "words_per_sentence": 20.8,
+     "syllables_per_word": 1.231,
+     "flesch_kincaid_grade": 7.05,
+     "flesch_reading_ease": 81.6,
+     "rare_word_share": 0.0633,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 275
+     "counted_for_rarity": 300
     }
    },
    "whole_text": {
     "OT": {
-     "words": 582329,
-     "sentences": 32974,
-     "words_per_sentence": 17.66,
-     "syllables_per_word": 1.28,
-     "flesch_kincaid_grade": 6.41,
-     "flesch_reading_ease": 80.59,
+     "words": 573535,
+     "sentences": 33759,
+     "words_per_sentence": 16.99,
+     "syllables_per_word": 1.331,
+     "flesch_kincaid_grade": 6.74,
+     "flesch_reading_ease": 77.01,
      "rare_word_share": 0.1113,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 547834
+     "counted_for_rarity": 537961
     },
     "NT": {
-     "words": 169623,
-     "sentences": 9106,
-     "words_per_sentence": 18.63,
-     "syllables_per_word": 1.289,
-     "flesch_kincaid_grade": 6.88,
-     "flesch_reading_ease": 78.9,
-     "rare_word_share": 0.0999,
+     "words": 179035,
+     "sentences": 9364,
+     "words_per_sentence": 19.12,
+     "syllables_per_word": 1.299,
+     "flesch_kincaid_grade": 7.2,
+     "flesch_reading_ease": 77.52,
+     "rare_word_share": 0.0882,
      "archaic_form_share": 0.0,
-     "counted_for_rarity": 162191
+     "counted_for_rarity": 171307
     }
    },
    "status": "measured"
   },
   "usability": {
    "automatic": {
-    "verse_numbering_complete_NT": 0.9991,
+    "verse_numbering_complete_NT": 0.9979,
     "verse_numbering_complete_OT": 1.0,
     "marks_added_words": false,
-    "open_text_licence": true,
+    "open_text_licence": false,
     "machine_readable_source": true
    },
    "human": {
@@ -250,6 +250,7 @@
   },
   "faithfulness": {
    "verse_coverage": {
+    "scope": "every book present",
     "books_present": [
      "Gen",
      "Exo",
@@ -309,12 +310,16 @@
      "Tit",
      "Phm",
      "Heb",
+     "Jas",
      "1Pe",
      "2Pe",
+     "1Jn",
+     "2Jn",
+     "3Jn",
      "Jud",
      "Rev"
     ],
-    "books_present_count": 62,
+    "books_present_count": 66,
     "OT": {
      "books": 39,
      "expected_verses": 23145,
@@ -322,30 +327,35 @@
      "share": 1.0
     },
     "NT": {
-     "books": 23,
-     "expected_verses": 7717,
-     "verses_with_text": 7710,
-     "share": 0.9991
+     "books": 27,
+     "expected_verses": 7957,
+     "verses_with_text": 7940,
+     "share": 0.9979
     },
-    "missing_known_text_critical": [
+    "missing_known_text_critical": [],
+    "missing_count": 0,
+    "missing_refs": [],
+    "omitted_refs": [
+     "Mat.17.21",
+     "Mat.18.11",
+     "Mat.23.14",
+     "Mrk.7.16",
+     "Mrk.9.44",
+     "Mrk.9.46",
+     "Mrk.11.26",
+     "Mrk.15.28",
      "Luk.17.36",
+     "Luk.23.17",
+     "Jhn.5.4",
      "Act.8.37",
      "Act.15.34",
-     "Act.24.7"
+     "Act.24.7",
+     "Act.28.29",
+     "Rom.16.24",
+     "2Co.13.14"
     ],
-    "missing_count": 3,
-    "missing_refs": [
-     "Rom.16.25",
-     "Rom.16.26",
-     "Rom.16.27"
-    ],
-    "omitted_refs": [],
     "merged_refs": [],
-    "extra_refs": [
-     "Rom.14.24",
-     "Rom.14.25",
-     "Rom.14.26"
-    ]
+    "extra_refs": []
    },
    "marked_additions": {
     "status": "not marked",

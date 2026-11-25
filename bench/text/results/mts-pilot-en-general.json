@@ -1,0 +1,229 @@
+{
+ "id": "mts-pilot-en-general",
+ "name": "MTS pilot draft, English general reader",
+ "language": "en",
+ "kind": "mts-draft",
+ "year": 2026,
+ "licence": "Unreleased draft; licence not decided (Kentaro's call)",
+ "can_publish_text": false,
+ "engine_version": "0.1.0",
+ "run_date": "2026-11-25",
+ "input": {
+  "verses": 37,
+  "sha256": "ae3a8f1879b7ee99ca287acca6271486f32062e9f6e4452c1353a1a9d1675779"
+ },
+ "dimensions": {
+  "readability": {
+   "method": "automatic",
+   "sample_version": "2026-11-25",
+   "sample_coverage": {
+    "verses_present": 14,
+    "verses_in_sample": 223,
+    "share": 0.0628
+   },
+   "sample": {
+    "all": {
+     "words": 235,
+     "sentences": 13,
+     "words_per_sentence": 18.08,
+     "syllables_per_word": 1.174,
+     "flesch_kincaid_grade": 5.32,
+     "flesch_reading_ease": 89.13,
+     "rare_word_share": 0.036,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 222
+    },
+    "OT": null,
+    "NT": {
+     "words": 235,
+     "sentences": 13,
+     "words_per_sentence": 18.08,
+     "syllables_per_word": 1.174,
+     "flesch_kincaid_grade": 5.32,
+     "flesch_reading_ease": 89.13,
+     "rare_word_share": 0.036,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 222
+    }
+   },
+   "sample_by_genre": {
+    "gospel": {
+     "words": 235,
+     "sentences": 13,
+     "words_per_sentence": 18.08,
+     "syllables_per_word": 1.174,
+     "flesch_kincaid_grade": 5.32,
+     "flesch_reading_ease": 89.13,
+     "rare_word_share": 0.036,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 222
+    }
+   },
+   "whole_text": {
+    "OT": null,
+    "NT": {
+     "words": 696,
+     "sentences": 34,
+     "words_per_sentence": 20.47,
+     "syllables_per_word": 1.273,
+     "flesch_kincaid_grade": 7.41,
+     "flesch_reading_ease": 78.36,
+     "rare_word_share": 0.0828,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 640
+    }
+   },
+   "status": "measured"
+  },
+  "usability": {
+   "automatic": {
+    "verse_numbering_complete_NT": 1.0,
+    "verse_numbering_complete_OT": null,
+    "marks_added_words": true,
+    "open_text_licence": false,
+    "machine_readable_source": true
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "layout, footnotes, cross references, study helps, availability in print and app"
+   }
+  },
+  "original_context": {
+   "context_markers": {
+    "method": "automatic lexical check; a person reads each miss",
+    "set_version": "2026-11-25",
+    "checked": 0,
+    "kept": 0,
+    "share_kept": null,
+    "missed_refs": [],
+    "absent_refs": [
+     "Mat.22.19",
+     "Mrk.2.27",
+     "Luk.2.41",
+     "Exo.12.11",
+     "Mrk.14.12",
+     "Jhn.7.2",
+     "Act.2.1",
+     "Mat.23.13",
+     "Mrk.12.18",
+     "Mat.6.2",
+     "Jhn.4.9",
+     "Jhn.1.29",
+     "Jhn.1.41",
+     "Mrk.5.41",
+     "Mrk.15.34",
+     "Jhn.19.13",
+     "Mrk.7.11",
+     "Jhn.2.6",
+     "Mat.27.2",
+     "Luk.2.1",
+     "Gen.17.10",
+     "Lev.16.30",
+     "Psa.23.1",
+     "Rut.4.7",
+     "Mat.5.22"
+    ]
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "history, names and setting kept and made visible (not removed); notes explain"
+   }
+  },
+  "target_context": {
+   "automatic": {
+    "archaic_form_share": 0.0,
+    "classical_markers_per_100_sentences": null
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "natural for its readers today: idiom, register, terms a reader of this culture knows"
+   }
+  },
+  "possible_heresy": {
+   "creeds": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25",
+    "items": 43,
+    "answered": 0,
+    "unrated": 43,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "offense_of_the_cross": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25",
+    "items": 30,
+    "answered": 0,
+    "unrated": 30,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "note": "Points people at verses to check. It never replaces church discernment and is never a score."
+  },
+  "faithfulness": {
+   "verse_coverage": {
+    "scope": [
+     "Luk.1.1-4",
+     "Jhn.1.1-18",
+     "Mrk.1.1-15"
+    ],
+    "books_present": [
+     "Mrk",
+     "Luk",
+     "Jhn"
+    ],
+    "books_present_count": 3,
+    "OT": {
+     "books": 0,
+     "expected_verses": 0,
+     "verses_with_text": 0,
+     "share": null
+    },
+    "NT": {
+     "books": 3,
+     "expected_verses": 37,
+     "verses_with_text": 37,
+     "share": 1.0
+    },
+    "missing_known_text_critical": [],
+    "missing_count": 0,
+    "missing_refs": [],
+    "omitted_refs": [],
+    "merged_refs": [],
+    "extra_refs": []
+   },
+   "marked_additions": {
+    "status": "measured",
+    "share": 0.007,
+    "verses_with_additions": 6
+   },
+   "alignment_coverage": {
+    "status": "not measured",
+    "share": null,
+    "reason": "no open word-level alignment of this text to the Greek is available to the benchmark"
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "nothing added and nothing left out against the Greek and Hebrew, verse by verse"
+   }
+  }
+ }
+}

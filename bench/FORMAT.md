@@ -28,7 +28,7 @@ One verse per line, UTF-8:
 A file may cover only part of the Bible. Scorers report coverage against each ground-truth set and score only the
 verses present.
 
-## 2. Metadata: `bench/targets/<id>.json` (committed)
+## 2. Metadata: `bench/text/targets/<id>.json` (committed)
 
     {
       "id": "web",
@@ -51,8 +51,11 @@ verses present.
   text may be generated locally with `--private`, into `data/bench-texts/review/`, which is also gitignored.
 - `kind`: `translation`, `screen-adaptation` (bb-chosen, bb-angel-acts) or `mts-draft`.
 - `base_text`: optional, the Greek/Hebrew text the translation follows, when known.
+- `scope`: optional list of ranges within one chapter each (`["Jhn.1.1-18", "Mrk.1.1-15"]`) for a partial text such
+  as an MTS pilot. Verse coverage is then counted against the scope, not against every book the text touches.
+  (Added 2026-11-25 for the MTS pilot; the bench session wrote it into the pilot's metadata copies.)
 
 ## 3. Output
 
-`python3 -m bench.run <id> [<id> ...]` writes `bench/results/<id>.json` and `bench/results/summary.json`: scores,
-counts and references only. No verse text from any target ever appears in `bench/results/`.
+`python3 -m bench.run <id> [<id> ...]` writes `bench/text/results/<id>.json` and `bench/text/results/summary.json`: scores,
+counts and references only. No verse text from any target ever appears in `bench/text/results/`.

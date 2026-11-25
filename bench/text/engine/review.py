@@ -1,13 +1,13 @@
 """Human review sheets for the creed and offense-of-the-cross checks.
 
-    python3 -m bench.engine.review <id> [<id> ...] [--set creeds|cross|all] [--private]
+    python3 -m bench.text.engine.review <id> [<id> ...] [--set creeds|cross|all] [--private]
 
 Each check, each verse, each target side by side, with empty answer columns (yes / no / ambiguous / na) and a note.
 A keyword hint says whether a word the check is about appears; it only points the reviewer at the verse and is never
 a verdict. Without --private, a target whose licence does not allow publishing its text shows its reference only.
 With --private the full text goes to data/bench-texts/review/ (gitignored), for a reviewer on this machine.
 
-Answers are recorded in bench/reviews/<id>.json (see bench/RUBRIC.md); bench.run summarises them.
+Answers are recorded in bench/text/reviews/<id>.json (see bench/RUBRIC.md); bench.run summarises them.
 """
 import argparse
 import csv
@@ -84,7 +84,7 @@ def main(argv=None):
     if a.private:
         out = a.out or os.path.join(textio.TEXTS, 'review', name)
     else:
-        out = a.out or os.path.join(textio.BENCH, 'review-sheets', name)
+        out = a.out or os.path.join(textio.TEXT, 'review-sheets', name)
     write_sheet(rows, out, a.private)
     print('%d rows -> %s' % (len(rows), out))
     return 0

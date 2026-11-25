@@ -19,3 +19,5 @@ frontends/passage/data/
 
 # Biblical Benchmark: texts of targets (copyrighted texts must never be committed)
 data/bench-texts/
+# BB-Text review sheets are generated on demand (python3 -m bench.text.engine.review), not committed
+bench/text/review-sheets/

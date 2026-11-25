@@ -250,6 +250,7 @@
   },
   "faithfulness": {
    "verse_coverage": {
+    "scope": "every book present",
     "books_present": [
      "Gen",
      "Exo",

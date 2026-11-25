@@ -1,7 +1,15 @@
 # Biblical Benchmark (BB): rubric
 
 Version 0.1, 2026-11-25. Draft written by an AI tool for the people who keep OSS; every method and every ground-truth
-item is open to correction by them. Engine: `bench/engine/`, runner: `python3 -m bench.run`.
+item is open to correction by them.
+
+BB is one family with two benchmarks (Kentaro's decision, 2026-11-25) on one shared ground-truth layer
+(`bench/groundtruth/`: creed and cross checkpoints, the verse reference format, the labels scripture / added /
+conflicts, the human-review design):
+
+- **BB-Text** (`bench/text/`): translations, verse by verse. Engine `bench/text/engine/`, runner
+  `python3 -m bench.run`. Dimensions 1 to 6 below.
+- **BB-Screen** (`bench/screen/`): screen adaptations, scene by scene. Planned; see the last section.
 
 ## Purpose and limits
 
@@ -22,17 +30,56 @@ Bounds, from the OSS biblical check (2026-11-25) and the OSS faith statement:
 6. No single total. The six dimensions are never added into one number: a paraphrase for new readers and a literal
    study text are good at different things, and a ranking would hide exactly the trade-off BB exists to show.
 
+## Where BB stands among existing work, and what it reuses
+
+Landscape scan: hub `docs/research/oss-bb/landscape-2026-11-25.md` (session bb-outreach). Tools that check one
+team's draft exist (SIL AQuA, Greek Room, unfoldingWord translationCore); benchmarks that rate chatbot answers against
+Christian criteria exist (Fide AI FMG-Bench, TGC, Gloo). No public, reproducible rating across finished
+translations, none in Japanese, and no creed-keyed checklist applied to translation text was found. BB builds that,
+and borrows the rest:
+
+| Reused | Licence | Used for |
+|---|---|---|
+| FOBAI Basic Principles (2017) and UBS COTP "Quality in Bible Translation" (2023): accurate, clear, natural, acceptable | published papers, cited | BB's dimensions are mapped onto these terms (table below) instead of a new vocabulary |
+| Fide AI FMG-Bench doctrine tiers (primary / secondary / tertiary) | CC BY 4.0 data and docs | every creed and cross item carries `"tier": "primary"`; only primary-tier items are checked in 0.1. Its fields map onto BB's: expected behaviours = `keep`, disallowed failure modes = `softening`, grounding anchors = `ref`. Credit: Fide AI, FMG-Bench, https://github.com/FideAI/fmg-bench |
+| STEPBible TAGNT and TAHOT, and the BSB, ULT and UST word alignments already built into this repo (`src/ows/build.py`) | CC BY 4.0; public domain; CC BY-SA 4.0 | alignment coverage, Greek notes |
+| unfoldingWord's {brace} marking of supplied words, KJV italics (`transChange`) | as the texts | marked additions |
+| New General Service List 1.2 | CC BY-SA 4.0 | English rare-word share |
+| Unicode Unihan `kJoyoKanji` (the 2010 常用漢字表) | Unicode License v3 | Japanese non-常用 share |
+| Flesch-Kincaid grade and reading ease (published formulas, 1948/1975) | formulas | English readability |
+| Apostles' and Nicene Creeds, Schaff, *The Creeds of Christendom* (1877) | public domain | creed checkpoints |
+
+Built new, and why: the scorers are short stdlib Python because this repo uses no third-party packages (so no
+textstat, SudachiPy or sacrebleu). sacrebleu's BLEU/chrF need a reference translation and score closeness to it,
+which does not rate a finished Bible on its own terms; SudachiPy would allow Japanese word-level rarity and is the
+first candidate if the stdlib rule is relaxed. jReadability (Lee and Hasebe) is the established Japanese readability
+formula, but its terms are research and education only, so it is not built in. Next reuse to add: Clear Bible
+MACULA and Clear Alignments (CC BY 4.0) for faithfulness on texts with no alignment in this repo.
+
+Why people, not a metric, decide at the top end: in a study of expert ratings of machine translations of Ancient
+Greek prose, no automatic metric told apart the high-quality translations (arXiv 2602.24119). BB's numbers point;
+human validators judge.
+
+Mapping to the agency quality terms:
+
+| FOBAI / UBS term | BB dimension |
+|---|---|
+| accurate (no distortion, best original text, historical context) | 6 faithfulness, 3 original context, 5 possible heresy |
+| clear | 1 readability |
+| natural | 4 target context |
+| acceptable / appropriate (community use) | 2 usability, and the human parts of 4 and 5 |
+
 ## How anyone re-runs and verifies it
 
 1. `scripts/fetch_data.sh` downloads the open sources (STEPBible TAGNT/TAHOT, BSB tables, ULT, UST, WEB, KJV,
    口語訳, 文語訳, JPNM) and builds `data/ows.sqlite`.
-2. `python3 -m bench.engine.importers` turns them into `data/bench-texts/<id>.jsonl` (format: `bench/FORMAT.md`).
+2. `python3 -m bench.text.engine.importers` turns them into `data/bench-texts/<id>.jsonl` (format: `bench/FORMAT.md`).
    Any other text, including a copyrighted one you own, can be put in the same format by hand.
-3. `python3 -m bench.run <id> ...` writes `bench/results/<id>.json`, `summary.json` and `summary.md`.
+3. `python3 -m bench.run <id> ...` writes `bench/text/results/<id>.json`, `summary.json` and `summary.md`.
 4. Each result records `input.sha256`, the hash of the JSONL that was scored, and `engine_version`. Same hash, same
    engine version, same ground-truth versions: same numbers. Tests: `python3 -m unittest discover -s tests`.
 
-Reference lists shipped with the engine (`bench/data/`):
+Reference lists shipped with the engine (`bench/text/data/`):
 
 | File | What | Source and licence |
 |---|---|---|
@@ -135,11 +182,11 @@ There is no automatic score, by design. The engine builds review sheets; people 
   (verse absent). Items marked `ambiguous_ok` or `text_critical` (Titus 2:13, Rom 9:5, John 1:18, 1 Tim 3:16,
   Isa 7:14, Heb 1:8) must not be answered `no` only for taking the other reading: orthodox translations differ there in
   good faith.
-- Sheets: `python3 -m bench.engine.review <id> ...` writes a CSV, each check, each verse, each target side by side,
+- Sheets: `python3 -m bench.text.engine.review <id> ...` writes a CSV, each check, each verse, each target side by side,
   with a keyword hint (does a word the check is about appear at all). The hint only points; it is never an answer. A
   target whose text may not be published shows its reference only; `--private` puts full text in
   `data/bench-texts/review/` (gitignored) for a reviewer on this machine.
-- Recording answers: `bench/reviews/<id>.json`:
+- Recording answers: `bench/text/reviews/<id>.json`:
 
       {"target": "kjv",
        "reviews": [{"item": "cr-jhn-1-1", "answer": "yes", "note": "", "reviewer": "initials", "date": "2026-11-30"}]}
@@ -172,16 +219,18 @@ Automatic:
 
 Human (unrated in 0.1): verse-by-verse comparison with the Greek and Hebrew on the sample.
 
-## Screen-adaptation variant (planned)
+## BB-Screen (planned)
 
-Films and series (The Chosen; Angel Studios' Acts) are translations into another medium. They are studied in the
-hub, `docs/research/oss-bb/` (sessions bb-chosen and bb-angel-acts). The input format already allows
-`"kind": "screen-adaptation"`: the scene's spoken lines go in under the verse they render. Readability and the
-lexical checks apply as they are; faithfulness needs two more measures from that study (scenes with no verse behind
-them, and verses a scene leaves out), and target context needs viewing, not reading. This section will be filled when
-that study lands.
+Films and series (The Chosen; Angel Studios' The Book of Acts / Testament) are translations into another medium, rated
+scene by scene, not verse by verse. Measures named so far: scripture share, invented share, conflicts with the text,
+chronology, and the share of Jesus's speech that is Gospel text. The scene schema is being written in the hub,
+`docs/research/oss-bb/chosen/` (bb-chosen: METHOD.md, scenes.json, tallies.json) and
+`docs/research/oss-bb/testament/` (bb-angel-acts). For The Chosen, Peter T. Chattaway's episode-by-episode scripture
+index already exists and is cited and linked, not rebuilt; BB-Screen adds only the grades it does not carry.
+BB-Screen shares this rubric's ground truth (creed and cross checkpoints, verse references, labels, review design)
+and will live in `bench/screen/` (README only for now).
 
 ## What is unrated in 0.1
 
-All human parts of all six dimensions, all 43 creed checks and all 30 cross checks for every target. Every ground-truth
+BB-Screen is not built. In BB-Text: all human parts of all six dimensions, all 43 creed checks and all 30 cross checks for every target. Every ground-truth
 item is itself a draft until a person reviews it.

@@ -192,6 +192,7 @@
   },
   "faithfulness": {
    "verse_coverage": {
+    "scope": "every book present",
     "books_present": [
      "Mat",
      "Mrk",

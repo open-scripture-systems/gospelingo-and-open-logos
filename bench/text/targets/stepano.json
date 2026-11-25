@@ -1,0 +1,13 @@
+{
+ "id": "stepano",
+ "name": "すてぱの訳聖書 (STY2026)",
+ "language": "ja",
+ "year": 2026,
+ "publisher": "Uniting Church in Japan (一宮教会・吉備教会)",
+ "licence": "No licence stated; footer only 「© Uniting Church in Japan」. All rights reserved until they say otherwise.",
+ "can_publish_text": false,
+ "kind": "translation",
+ "source_url": "https://uniting-church.com/sutepano-bible-translation/",
+ "base_text": "BHS OT, compared with 新改訳2017 and NRSVue (Genesis 1 page)",
+ "notes": "can score now. Metadata copied from the hub docs/research/oss-bb/targets.json (bench-targets session), 2026-11-25. Kentaro decided 2026-11-25: score privately, never publish its text; results carry scores and a link to the church site only; review sheets with its verses stay private. Non-AI scorers only (site robots.txt: ai-train=no)."
+}

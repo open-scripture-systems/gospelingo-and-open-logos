@@ -1,16 +1,16 @@
 {
- "id": "jpnm",
- "name": "フリーダム・バイブル (Japanese Freedom Bible)",
+ "id": "kougo",
+ "name": "口語訳聖書 (Kougo-yaku)",
  "language": "ja",
  "kind": "translation",
- "year": 2026,
- "licence": "Public Domain",
- "can_publish_text": true,
+ "year": 1955,
+ "licence": "Public domain in Japan since 2006 (the Society says so); United States status an open question (see SOURCES.md on the main branch)",
+ "can_publish_text": false,
  "engine_version": "0.1.0",
  "run_date": "2026-11-25",
  "input": {
   "verses": 31103,
-  "sha256": "d5bb445647829e263b39ca54b98fc5b28145767d0a86f5c1850816af39694ce3"
+  "sha256": "a52a2e02930c94d8450070e112798338e0eca7a70b8906849c1846c5f02d8f16"
  },
  "dimensions": {
   "readability": {
@@ -23,135 +23,135 @@
    },
    "sample": {
     "all": {
-     "characters": 10004,
-     "sentences": 422,
-     "chars_per_sentence": 23.7,
-     "kanji_ratio": 0.2607,
-     "kanji": 2608,
-     "non_joyo_kanji_share": 0.0092,
-     "classical_markers_per_100_sentences": 0.0
+     "characters": 10409,
+     "sentences": 324,
+     "chars_per_sentence": 32.1,
+     "kanji_ratio": 0.2023,
+     "kanji": 2106,
+     "non_joyo_kanji_share": 0.0052,
+     "classical_markers_per_100_sentences": 0.3
     },
     "OT": {
-     "characters": 5407,
-     "sentences": 243,
-     "chars_per_sentence": 22.3,
-     "kanji_ratio": 0.2721,
-     "kanji": 1471,
-     "non_joyo_kanji_share": 0.0109,
-     "classical_markers_per_100_sentences": 0.0
-    },
-    "NT": {
-     "characters": 4597,
-     "sentences": 179,
-     "chars_per_sentence": 25.7,
-     "kanji_ratio": 0.2473,
+     "characters": 5690,
+     "sentences": 187,
+     "chars_per_sentence": 30.4,
+     "kanji_ratio": 0.1998,
      "kanji": 1137,
      "non_joyo_kanji_share": 0.007,
+     "classical_markers_per_100_sentences": 0.5
+    },
+    "NT": {
+     "characters": 4719,
+     "sentences": 137,
+     "chars_per_sentence": 34.4,
+     "kanji_ratio": 0.2053,
+     "kanji": 969,
+     "non_joyo_kanji_share": 0.0031,
      "classical_markers_per_100_sentences": 0.0
     }
    },
    "sample_by_genre": {
     "apocalyptic": {
-     "characters": 390,
-     "sentences": 19,
-     "chars_per_sentence": 20.5,
-     "kanji_ratio": 0.2487,
-     "kanji": 97,
+     "characters": 391,
+     "sentences": 15,
+     "chars_per_sentence": 26.1,
+     "kanji_ratio": 0.2353,
+     "kanji": 92,
      "non_joyo_kanji_share": 0.0,
      "classical_markers_per_100_sentences": 0.0
     },
     "epistle": {
-     "characters": 2153,
-     "sentences": 66,
-     "chars_per_sentence": 32.6,
-     "kanji_ratio": 0.2378,
-     "kanji": 512,
-     "non_joyo_kanji_share": 0.0098,
+     "characters": 2098,
+     "sentences": 48,
+     "chars_per_sentence": 43.7,
+     "kanji_ratio": 0.2083,
+     "kanji": 437,
+     "non_joyo_kanji_share": 0.0,
      "classical_markers_per_100_sentences": 0.0
     },
     "gospel": {
-     "characters": 1709,
-     "sentences": 83,
-     "chars_per_sentence": 20.6,
-     "kanji_ratio": 0.2668,
-     "kanji": 456,
-     "non_joyo_kanji_share": 0.0066,
+     "characters": 1853,
+     "sentences": 65,
+     "chars_per_sentence": 28.5,
+     "kanji_ratio": 0.2008,
+     "kanji": 372,
+     "non_joyo_kanji_share": 0.0081,
      "classical_markers_per_100_sentences": 0.0
     },
     "law": {
-     "characters": 774,
-     "sentences": 35,
-     "chars_per_sentence": 22.1,
-     "kanji_ratio": 0.2649,
-     "kanji": 205,
-     "non_joyo_kanji_share": 0.0098,
+     "characters": 851,
+     "sentences": 29,
+     "chars_per_sentence": 29.3,
+     "kanji_ratio": 0.1998,
+     "kanji": 170,
+     "non_joyo_kanji_share": 0.0059,
      "classical_markers_per_100_sentences": 0.0
     },
     "narrative": {
-     "characters": 2410,
-     "sentences": 110,
-     "chars_per_sentence": 21.9,
-     "kanji_ratio": 0.2668,
-     "kanji": 643,
-     "non_joyo_kanji_share": 0.014,
+     "characters": 2500,
+     "sentences": 74,
+     "chars_per_sentence": 33.8,
+     "kanji_ratio": 0.1964,
+     "kanji": 491,
+     "non_joyo_kanji_share": 0.0122,
      "classical_markers_per_100_sentences": 0.0
     },
     "poetry": {
-     "characters": 685,
-     "sentences": 34,
-     "chars_per_sentence": 20.1,
-     "kanji_ratio": 0.2803,
-     "kanji": 192,
-     "non_joyo_kanji_share": 0.0052,
+     "characters": 777,
+     "sentences": 28,
+     "chars_per_sentence": 27.8,
+     "kanji_ratio": 0.1467,
+     "kanji": 114,
+     "non_joyo_kanji_share": 0.0,
      "classical_markers_per_100_sentences": 0.0
     },
     "prophecy": {
-     "characters": 1279,
-     "sentences": 46,
-     "chars_per_sentence": 27.8,
-     "kanji_ratio": 0.2651,
-     "kanji": 339,
-     "non_joyo_kanji_share": 0.0118,
-     "classical_markers_per_100_sentences": 0.0
+     "characters": 1317,
+     "sentences": 43,
+     "chars_per_sentence": 30.6,
+     "kanji_ratio": 0.2232,
+     "kanji": 294,
+     "non_joyo_kanji_share": 0.0034,
+     "classical_markers_per_100_sentences": 2.3
     },
     "wisdom": {
-     "characters": 604,
-     "sentences": 29,
-     "chars_per_sentence": 20.8,
-     "kanji_ratio": 0.2715,
-     "kanji": 164,
+     "characters": 622,
+     "sentences": 22,
+     "chars_per_sentence": 28.3,
+     "kanji_ratio": 0.2186,
+     "kanji": 136,
      "non_joyo_kanji_share": 0.0,
      "classical_markers_per_100_sentences": 0.0
     }
    },
    "whole_text": {
     "OT": {
-     "characters": 1148738,
-     "sentences": 44512,
-     "chars_per_sentence": 25.8,
-     "kanji_ratio": 0.2674,
-     "kanji": 307131,
-     "non_joyo_kanji_share": 0.0084,
-     "classical_markers_per_100_sentences": 0.3
+     "characters": 1203520,
+     "sentences": 33412,
+     "chars_per_sentence": 36.0,
+     "kanji_ratio": 0.2105,
+     "kanji": 253377,
+     "non_joyo_kanji_share": 0.0045,
+     "classical_markers_per_100_sentences": 0.4
     },
     "NT": {
-     "characters": 387484,
-     "sentences": 14236,
-     "chars_per_sentence": 27.2,
-     "kanji_ratio": 0.2499,
-     "kanji": 96845,
-     "non_joyo_kanji_share": 0.0046,
-     "classical_markers_per_100_sentences": 0.3
+     "characters": 406781,
+     "sentences": 11338,
+     "chars_per_sentence": 35.9,
+     "kanji_ratio": 0.2066,
+     "kanji": 84059,
+     "non_joyo_kanji_share": 0.0028,
+     "classical_markers_per_100_sentences": 0.4
     }
    },
    "status": "measured"
   },
   "usability": {
    "automatic": {
-    "verse_numbering_complete_NT": 0.9991,
+    "verse_numbering_complete_NT": 0.9999,
     "verse_numbering_complete_OT": 1.0,
     "marks_added_words": false,
-    "open_text_licence": true,
+    "open_text_licence": false,
     "machine_readable_source": true
    },
    "human": {
@@ -179,7 +179,7 @@
   "target_context": {
    "automatic": {
     "archaic_form_share": null,
-    "classical_markers_per_100_sentences": 0.0
+    "classical_markers_per_100_sentences": 0.3
    },
    "human": {
     "status": "unrated",
@@ -224,6 +224,7 @@
   },
   "faithfulness": {
    "verse_coverage": {
+    "scope": "every book present",
     "books_present": [
      "Gen",
      "Exo",
@@ -296,33 +297,45 @@
     "OT": {
      "books": 39,
      "expected_verses": 23145,
-     "verses_with_text": 23145,
+     "verses_with_text": 23144,
      "share": 1.0
     },
     "NT": {
      "books": 27,
      "expected_verses": 7957,
-     "verses_with_text": 7950,
-     "share": 0.9991
+     "verses_with_text": 7956,
+     "share": 0.9999
     },
-    "missing_known_text_critical": [
-     "Luk.17.36",
-     "Act.8.37",
-     "Act.15.34",
-     "Act.24.7"
-    ],
-    "missing_count": 3,
+    "missing_known_text_critical": [],
+    "missing_count": 2,
     "missing_refs": [
-     "Rom.16.25",
-     "Rom.16.26",
-     "Rom.16.27"
+     "Exo.22.3",
+     "2Co.13.14"
     ],
     "omitted_refs": [],
-    "merged_refs": [],
+    "merged_refs": [
+     "Num.15.5",
+     "1Ch.16.13",
+     "Psa.49.9",
+     "Psa.58.5",
+     "Psa.63.6",
+     "Psa.65.3",
+     "Psa.76.9",
+     "Psa.89.51",
+     "Psa.105.6",
+     "Psa.106.22",
+     "Psa.132.4",
+     "Psa.132.5",
+     "Pro.26.19",
+     "Isa.4.4",
+     "Rom.1.10",
+     "Rom.2.20",
+     "Rom.16.26"
+    ],
     "extra_refs": [
-     "Rom.14.24",
-     "Rom.14.25",
-     "Rom.14.26"
+     "Psa.47.10",
+     "3Jn.1.15",
+     "Rev.12.18"
     ]
    },
    "marked_additions": {
