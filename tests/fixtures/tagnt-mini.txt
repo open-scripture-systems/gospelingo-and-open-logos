@@ -30,6 +30,9 @@ Mrk.1.2#20=NKO	ὁδόν (hodon)	way	G3598=N-ASF	ὁδός=road	NA28+NA27+Tyn+
 Mrk.1.2#21=NKO	σου (sou)	of You	G4771=P-2GS	σύ=you	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de ti	of you	#21«20:G3598	G4771_B	G4675				
 Mrk.1.2#22=K	ἔμπροσθέν (emprosthen)	before	G1715=PREP	ἔμπροσθεν=before	TR+Byz			enfrente de	before	#22	G1715		^ 			
 Mrk.1.2#23=K	σου. (sou)	of you.	G4771=P-2GS	σύ=you	TR+Byz			de ti	you	#23«22:G1715	G4771_c	G4675	^ ἔμπροσθέν   σου.   (<i>emprosthen sou</i>) 'before of you.' is only in traditional manuscripts (TR+Byz)			
+Mrk.1.6#04=NKO	ὁ (ho)	<the>	G3588=T-NSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+Byz+KJV			el	the	#04»04:G2491	G3588_A					
+Mrk.1.9#18=NKO	ὑπὸ (hupo)	by	G5259G=PREP	ὑπό=by/under	NA28+NA27+Tyn+SBL+WH+Treg+TR«4+Byz«4			por	: by»by/under|1_by	#18	G5259					
+Mrk.1.9#19=NKO	Ἰωάννου. (Iōannou)	John.	G2491G=N-GSM-P	Ἰωάννης=John	NA28+NA27+Tyn+SBL+WH+Treg+TR«5+Byz«5		WH: Ἰωάνου ; 	Juan	John»John|John@Mat.3.1	#19	G2491					
 Luk.1.1#01=NKO	Ἐπειδήπερ (Epeidēper)	Inasmuch as	G1895=CONJ	ἐπειδήπερ=since	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Puesto que	since	#01	G1895					
 Luk.1.1#02=NKO	πολλοὶ (polloi)	many	G4183=A-NPM	πολύς=much	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			muchos	many	#02	G4183					
 Luk.1.1#03=NKO	ἐπεχείρησαν (epecheirēsan)	undertook	G2021=V-AAI-3P	ἐπιχειρέω=to attempt	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			pusieron en mano	to attempt	#03	G2021					

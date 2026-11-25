@@ -5,9 +5,11 @@
  "passage": "Luk.1.1-4",
  "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.",
  "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
+ "context_notes_license": "Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear glosses (public domain). This file is shared under CC BY-SA 4.0.",
  "provenance_key": {
   "auto": "read or computed from TAGNT by mts/meaning.py",
-  "curated": "from mts/checkpoints.json or mts/context_notes.json; written by a model or a person, needs human review",
+  "curated": "from mts/checkpoints.json or an OSS note in mts/oss_notes.json; written by a model or a person, needs human review",
+  "sourced": "a context note from unfoldingWord Translation Notes or Translation Words (CC BY-SA 4.0) or MACULA Greek (CC BY 4.0); source, source_id and license are on the note",
   "model-draft": "written by a model; not final until a human approves it",
   "human": "approved by a named human reviewer"
  },
@@ -166,12 +168,9 @@
      {
       "about": "genre",
       "note": "Luke opens like a Greek historian (compare the prefaces of Josephus and Thucydides): a careful account of real events, checked against eyewitnesses.",
-      "origin": "curated",
-      "status": "unreviewed"
-     },
-     {
-      "about": "διήγησις (G1335)",
-      "note": "Diegesis, 'narrative, account': an ordered telling of events.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
       "origin": "curated",
       "status": "unreviewed"
      }
@@ -363,22 +362,74 @@
     ],
     "context_notes": [
      {
-      "about": "servants of the word",
-      "note": "The first eyewitnesses later became servants (Greek hyperetes, 'assistant, attendant') of the message they had seen; Luke is not one of them but learned from them.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metonymy: οἱ ... αὐτόπται ... γενόμενοι",
+      "note": "The term eyewitnesses describes people who saw something happen personally, “with their own eyes.” The term describes such people by reference to something associated with sight, the eye. Alternate translation: [who … saw these things personally]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:2 hud2",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
      },
      {
-      "about": "αὐτόπτης (G0845)",
-      "note": "Autoptes, 'eyewitness': one who saw with his own eyes.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metonymy: ὑπηρέται ... τοῦ λόγου",
+      "note": "Here, word describes the things that the people who brought the message conveyed by using words. Alternate translation: [servants of the message]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:2 z9dq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
      },
      {
-      "about": "λόγος (G3056)",
-      "note": "Logos, 'word, message, reason'. Jewish readers would hear God's creating word in Gen 1 ('And God said') and his word in the prophets; Greek readers knew logos as the reason behind the world. John uses it for a person.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metaphor: ὑπηρέται ... τοῦ λόγου",
+      "note": "The people who brought this message were actually serving God by doing that. But Luke describes them as servants of the word, as if they were serving the message from God. Alternate translation: [served God by telling people his message]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:2 l000",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (αὐτόπται)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl LUK 1:2 huby",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "servant, serve, maidservant, young man, young women (ὑπηρέται)",
+      "note": "A “servant” refers to a person who works for (or obeys) another person, either by choice or by force. A servant was under his master’s direction. In the Bible, “servant” and “slave” are mostly interchangeable terms. The term “serve” generally means to do work for someone, and the concept can be applied in a wide variety of contexts. In the Bible the words “young man” or “young woman” often mean “servant” or “slave.” This meaning will be discerned from context. One indicator of this situation is if the possessive is used, eg. “her young women” which could be translated as “her servants” or “her slaves.”",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/servant; twl LUK 1:2 nh6x",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/servant.md"
+     },
+     {
+      "about": "word of God, word of Yahweh, word of the Lord, word of truth, scripture (τοῦ λόγου)",
+      "note": "In the Bible, the term “word of God” refers to anything that God has communicated to people. This includes spoken and written messages. Jesus is also called “the Word of God.” The term “scriptures” means “writings.” It is only used in the New Testament and refers to the Hebrew scriptures, which is the Old Testament. These writings were God’s message that he had told people to write down so that many years in the future people could still read it. The related terms “word of Yahweh” and “word of the Lord” often refer to a specific message from God that was given to a prophet or other person in the Bible. Sometimes this term occurs as simply “the word” or “my word” or “your word” (when talking about God’s word).",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/wordofgod; twl LUK 1:2 fvhc",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/wordofgod.md"
+     },
+     {
+      "about": "syntax: predicate (αὐτόπται καὶ ὑπηρέται)",
+      "note": "MACULA marks \"αὐτόπται καὶ ὑπηρέται\" (eyewitnesses and servants) as the predicate; the subject is not written as a separate word.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Luk.1.2 role=p rule=ADV-P-VC-ADV",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -556,14 +607,61 @@
     ],
     "context_notes": [
      {
-      "about": "orderly account",
-      "note": "'In order' (kathexes) means a well-arranged account, not always strict time order.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "writing background: παρηκολουθηκότι ἄνωθεν πᾶσιν ἀκριβῶς",
+      "note": "Luke provides this background information to explain that he was careful to find out exactly what happened. He probably talked to different people who saw what happened to make sure that what he wrote down about these events was correct. Alternate translation: [because I have conducted careful research and interviews]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 fud1",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
      },
      {
-      "about": "Θεόφιλος (G2321)",
-      "note": "Theophilus, 'loved by God' or 'friend of God': a real person Luke addresses, whose title 'most excellent' suggests rank (compare Acts 23:26). Who he was is not known.",
+      "about": "note: κράτιστε Θεόφιλε",
+      "note": "Luke is dedicating this work to Theophilus, and within his dedication, this is the conventional personal greeting. If it would be more customary in your language and culture, you could put this greeting in 1:1 at the start of the dedication, at the very beginning of the book. Alternate translation: [To most excellent Theophilus]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 nr63",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "note: κράτιστε",
+      "note": "Luke uses the term most excellent to address Theophilus in a way that shows honor and respect. This may mean that Theophilus was an important government official. In your translation, it would be appropriate to use the form of address that your culture uses for people of high status. Alternate translation: [Honorable]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 vhj8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "translate names: Θεόφιλε",
+      "note": "The name Theophilus means “friend of God.” It may describe this man’s character, or it may have been his actual name. Most translations treat it as a name.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 h7q1",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: σοι (to you) = Θεόφιλε.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Luk.1.3 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "orderly account",
+      "note": "'In order' (kathexes) means a well-arranged account, not always strict time order.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
       "origin": "curated",
       "status": "unreviewed"
      }
@@ -707,16 +805,34 @@
     ],
     "context_notes": [
      {
-      "about": "λόγος (G3056)",
-      "note": "Logos, 'word, message, reason'. Jewish readers would hear God's creating word in Gen 1 ('And God said') and his word in the prophets; Greek readers knew logos as the reason behind the world. John uses it for a person.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs explicit: ὧν κατηχήθης λόγων",
+      "note": "Luke assumes that Theophilus will know that he means what he has been taught about Jesus. Alternate translation: [what people have taught you about Jesus]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:4 l003",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
      },
      {
-      "about": "ἀσφάλεια (G0803)",
-      "note": "Asphaleia, 'certainty, security': firm ground to stand on, the opposite of rumor.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "know, knew, knowledge, known, unknown, distinguish (ἐπιγνῷς)",
+      "note": "Used in this sense the term “know” and “knowledge” mean generally to understand something. It can also mean to be aware of a fact. The expression “to make known” means to tell information. The term “knowledge” refers to information that people know. It can apply to knowing physical concepts or abstract concepts. To “know about” God means to understand facts about him because of what he has revealed to us. To “know the Law” means to be aware of what God has commanded or to understand what God has instructed in the laws he gave to Moses.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/know; twl LUK 1:4 eeqk",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/know.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ὧν (which) = λόγων.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Luk.1.4 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [

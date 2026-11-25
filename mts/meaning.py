@@ -1,11 +1,15 @@
 """MTS stage (a) and (b): source text, textual variants and the source meaning layer, as JSON.
 
-Built only from STEPBible TAGNT (CC BY 4.0, Tyndale House, https://STEPBible.github.io/STEPBible-Data)
-plus two small curated files in this folder (checkpoints.json, context_notes.json). Standard library only.
+Built from STEPBible TAGNT (CC BY 4.0, Tyndale House, https://STEPBible.github.io/STEPBible-Data) plus two files
+in this folder: checkpoints.json (curated) and context_notes.json (built by build_context_notes.py from
+unfoldingWord Translation Notes and Translation Words, CC BY-SA 4.0, and MACULA Greek, CC BY 4.0, with OSS notes
+only where those do not cover a point). Output that includes context notes is shared under CC BY-SA 4.0.
+Standard library only.
 
 Every field carries an origin:
   auto         read or computed from TAGNT by this script
   curated      from a curated file in this folder (written by a model or a person, listed for review)
+  sourced      copied or restated from a named open source (each note carries source, source_id, license)
   model-draft  written by a model; never final until a human approves it
   human        approved by a named human reviewer (always empty when this script runs)
 
@@ -32,7 +36,8 @@ SOURCE_NOTE = ('Greek text, editions, glosses and grammar: STEPBible TAGNT, Tynd
 
 PROVENANCE_KEY = {
     'auto': 'read or computed from TAGNT by mts/meaning.py',
-    'curated': 'from mts/checkpoints.json or mts/context_notes.json; written by a model or a person, needs human review',
+    'curated': 'from mts/checkpoints.json or an OSS note in mts/oss_notes.json; written by a model or a person, needs human review',
+    'sourced': 'a context note from unfoldingWord Translation Notes or Translation Words (CC BY-SA 4.0) or MACULA Greek (CC BY 4.0); source, source_id and license are on the note',
     'model-draft': 'written by a model; not final until a human approves it',
     'human': 'approved by a named human reviewer',
 }
@@ -119,7 +124,9 @@ def describe_morph(morph):
         if rest[0] and (rest[0][0] in CASE or rest[0][0] in PERSON):
             words.append(' '.join(_cng(rest[0])))
         for extra in rest[1:]:
-            if extra in PROPER:
+            if head == 'A' and extra == 'C':  # on adjectives -C is the comparative, not a contracted form
+                words.append('comparative')
+            elif extra in PROPER:
                 words.append(PROPER[extra])
     return ', '.join(w.strip() for w in words if w.strip())
 
@@ -160,11 +167,12 @@ def read_words(raw_dir, book, start, end):
                 lemma, _, lemma_gloss = p[4].partition('=')
                 gm = re.match(r'(.*?)\s*\((.*)\)\s*$', p[1])
                 greek, translit = (gm.group(1), gm.group(2)) if gm else (p[1], '')
-                # '+'-joined editions; a '»N' suffix gives the word's position in that edition where word order differs
+                # '+'-joined editions; a '»N' or '«N' suffix gives the word's position in that edition where word order
+                # differs. Only the editions in EDITIONS count (TAGNT also writes a 'KJV' token on some words).
                 eds, order = [], {}
                 for e in p[5].strip().split('+'):
-                    name, _, pos = e.partition('»')
-                    if name:
+                    name, pos = re.match(r'([^»«]*)[»«]?(.*)', e.strip()).groups()
+                    if name in EDITIONS and name not in eds:
                         eds.append(name)
                         if pos:
                             order[name] = pos
@@ -215,16 +223,18 @@ def checkpoints_for(ref, verse_words, checkpoints):
 
 
 def notes_for(ref, verse_words, notes):
+    """Context notes for one verse from mts/context_notes.json (built by build_context_notes.py). Each note keeps
+    its source, source id and licence; sourced notes are 'sourced', OSS notes are 'curated'."""
     out = []
-    seen = set()
     for n in notes['by_ref'].get(ref, []):
-        out.append({'about': n.get('about', ''), 'note': n['note'], 'origin': 'curated', 'status': 'unreviewed'})
-    for w in verse_words:
-        n = notes['by_strong'].get(w['strong'])
-        if n and w['strong'] not in seen:
-            seen.add(w['strong'])
-            out.append({'about': '%s (%s)' % (w['lemma'], w['strong']), 'note': n, 'origin': 'curated',
-                        'status': 'unreviewed'})
+        e = {'about': n.get('about', ''), 'note': n['note'], 'source': n['source'], 'source_id': n['source_id'],
+             'license': n['license'], 'origin': 'curated' if n['source'] == 'OSS note, not sourced' else 'sourced',
+             'status': 'unreviewed'}
+        if n.get('source_url'):
+            e['source_url'] = n['source_url']
+        if n.get('xref_check'):
+            e['xref_check'] = n['xref_check']
+        out.append(e)
     return out
 
 
@@ -285,7 +295,7 @@ def build(passage, raw_dir=None, base='NA28'):
             'stage_a': {
                 'base_text': ' '.join(w['greek'] for w in base_words),
                 'variants': [variant_entry(w, base) for w in vw
-                             if len(w['editions']) < len(EDITIONS) or w['alt_reading'] or w['edition_order']],
+                             if set(EDITIONS) - set(w['editions']) or w['alt_reading'] or w['edition_order']],
                 'origin': 'auto',
             },
             'stage_b': {
@@ -304,6 +314,13 @@ def build(passage, raw_dir=None, base='NA28'):
                       'follows TAGNT line order; where an edition orders words differently, its positions are listed under '
                       'variants (word_order_by_edition) and not applied.' % base),
         'source': SOURCE_NOTE,
+        'context_notes_license': ('Context notes are a modified derivative of unfoldingWord Translation Notes and '
+                                  'Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from '
+                                  'https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA '
+                                  'Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ '
+                                  '(CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY '
+                                  '4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear '
+                                  'glosses (public domain). This file is shared under CC BY-SA 4.0.'),
         'provenance_key': PROVENANCE_KEY,
         'verses': out,
     }

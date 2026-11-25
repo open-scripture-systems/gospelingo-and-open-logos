@@ -23,6 +23,15 @@ for b in MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM
   curl -sfL -o "data/raw/tn/tn_$b.tsv" "https://git.door43.org/unfoldingWord/en_tn/raw/branch/master/tn_$b.tsv"
 done
 PYTHONPATH=src python3 -m ows.build
+# MTS stage (b) context notes (mts/build_context_notes.py): Translation Words Links and articles, MACULA Greek trees.
+mkdir -p data/raw/twl data/raw/tw data/raw/macula
+for b in MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV; do
+  curl -sfL -o "data/raw/twl/twl_$b.tsv" "https://git.door43.org/unfoldingWord/en_twl/raw/branch/master/twl_$b.tsv"
+done
+curl -sfL -o data/raw/tw/en_tw.zip https://git.door43.org/unfoldingWord/en_tw/archive/master.zip && (cd data/raw/tw && unzip -oq en_tw.zip)
+M="https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/lowfat"
+for f in 01-matthew 02-mark 03-luke 04-john; do curl -sfL -o "data/raw/macula/$f.xml" "$M/$f.xml"; done
+curl -sfL -o data/raw/macula/LICENSE.md https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/LICENSE.md
 mkdir -p data/raw/tahot
 for f in Gen-Deu Jos-Est Job-Sng Isa-Mal; do
   curl -sfL -o "data/raw/tahot/tahot-$f.txt" "$B/TAHOT%20$f%20-%20Translators%20Amalgamated%20Hebrew%20OT%20-%20STEPBible.org%20CC%20BY.txt"

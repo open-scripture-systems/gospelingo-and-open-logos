@@ -38,6 +38,8 @@ quote them as Scripture.
 3. Japanese register: です・ます for a seeker (used here) or the plain である style of most Bibles?
 4. Japanese key terms for a seeker: 神 (with a note) for the one God; ことば or 言; 人となって or a bodily word for
    "became flesh" (John 1:14); 「よい知らせ」 or 「福音」; 洗礼 or バプテスマ; ［神の］霊 or 御霊. A native reader decides.
-5. The checkpoint list and context notes are model drafts. Who owns them, and are the Apostles' and Nicene Creeds the
-   right shared ground truths?
+5. Context notes now come from unfoldingWord Translation Notes and Translation Words and MACULA Greek (each note names
+   its source); 10 points neither covers stay as "OSS note, not sourced" in mts/oss_notes.json and need a reviewer.
+   The checkpoint questions are still model drafts (creed lines quoted from Creeds.json). Who owns them, and are the
+   Apostles' and Nicene Creeds the right shared ground truths?
 6. The name "Master Translation System".
