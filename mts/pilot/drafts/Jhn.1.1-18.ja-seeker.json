@@ -1,0 +1,434 @@
+{
+ "passage": "Jhn.1.1-18",
+ "profile": "ja-seeker",
+ "label": "下書き。聖書本文ではありません（DRAFT, NOT SCRIPTURE）",
+ "verses": [
+  {
+   "ref": "Jhn.1.1",
+   "text": "初めに、ことばがありました。ことばは神とともにありました。ことばは神でした。",
+   "added": [],
+   "notes": [
+    "ここでの「神」は、多くの神々の一人ではなく、すべてを造られたただひとりの神です。",
+    "「ことば」は人格をもつかたで、14節で人となられたかたです。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神 used for the one Creator; note explains it is not one kami among many.",
+     "concern": "Native reviewer: does 神 alone still read as a kami to a seeker?"
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "「ことばは神でした」: not 「神のようなもの」 or 「神的」; 「神とともに」 keeps him distinct.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "ことば (hiragana) or 言 (as in 口語訳). Native Japanese reader to confirm naturalness."
+   ]
+  },
+  {
+   "ref": "Jhn.1.2",
+   "text": "このかたは、初めに神とともにありました。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "このかた keeps the Word personal and distinct.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.3",
+   "text": "すべてのものは、このかたによってできました。できたもので、このかたによらずにできたものは、一つもありません。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-NOT-MADE",
+     "answer": "All things came to be through him; he is not among the things made.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "Punctuation: NA28 joins \"what has come into being\" to verse 4. A human editor decides."
+   ]
+  },
+  {
+   "ref": "Jhn.1.4",
+   "text": "このかたのうちにいのちがありました。このいのちは人々の光でした。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.5",
+   "text": "光はやみの中に輝いています。やみは光に打ち勝ちませんでした。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "katelaben: 「打ち勝つ」 or 「理解する」."
+   ]
+  },
+  {
+   "ref": "Jhn.1.6",
+   "text": "神から遣わされた一人の人が現れました。その名はヨハネです。",
+   "added": [],
+   "notes": [
+    "このヨハネは「洗礼者ヨハネ」で、この福音書を書いたヨハネとは別の人です。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John named.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.7",
+   "text": "この人は証言するために来ました。光について証言し、すべての人が彼によって信じるようになるためでした。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "「証言」 chosen over church word 「証し」 for a seeker."
+   ]
+  },
+  {
+   "ref": "Jhn.1.8",
+   "text": "彼は光ではありませんでした。ただ光について証言するために［来たのです］。",
+   "added": [
+    "［来たのです］"
+   ],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.9",
+   "text": "すべての人を照らすまことの光が、世に来ようとしていました。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "\"coming into the world\" may go with the light (chosen) or with every person."
+   ]
+  },
+  {
+   "ref": "Jhn.1.10",
+   "text": "このかたは世におられました。世はこのかたによってできたのに、世はこのかたを知りませんでした。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": "のに reads kai as contrast; the Greek has only \"and\"."
+    },
+    {
+     "id": "NIC-NOT-MADE",
+     "answer": "The world came into being through him.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "のに (contrast) or そして (and)."
+   ]
+  },
+  {
+   "ref": "Jhn.1.11",
+   "text": "このかたはご自分のところに来られたのに、ご自分の［民］はこのかたを受け入れませんでした。",
+   "added": [
+    "［民］"
+   ],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": "のに again reads kai as contrast."
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.12",
+   "text": "しかし、このかたを受け入れた人々、すなわちその名を信じた人々には、神の子どもとなる権利をお与えになりました。",
+   "added": [],
+   "notes": [
+    "「名」は、そのかたご自身、そのかたがどなたであるかを表します。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets. 「すなわち」 joins the apposition.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "Children of God through receiving and believing in him.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "pisteuousin is present: 「信じる人々」 may be better than past 「信じた」."
+   ]
+  },
+  {
+   "ref": "Jhn.1.13",
+   "text": "この人々は、血によってでも、肉の望むところによってでも、人の望むところによってでもなく、神によって生まれたのです。",
+   "added": [],
+   "notes": [
+    "「血」「肉」「人の望み」は、家系や人間の思いによって家族になるという当時の考え方を指します。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-INCARNATION",
+     "answer": "Not about the incarnation here; trigger is a false positive.",
+     "concern": "Reviewer: confirm."
+    }
+   ],
+   "uncertain": [
+    "「肉の望むところ」 may be opaque to a seeker. Native Japanese reader to confirm naturalness."
+   ]
+  },
+  {
+   "ref": "Jhn.1.14",
+   "text": "ことばは人となって、わたしたちの間に住まわれました。わたしたちはこのかたの栄光を見ました。父のみもとからのひとり子としての栄光です。このかたは恵みと真理に満ちておられました。",
+   "added": [],
+   "notes": [
+    "「人となって」は、ギリシア語では「肉となって」です。見せかけではなく、本当の肉体をもつ人間になられたということです。",
+    "「住まわれた」は、直訳では「天幕を張った」で、神の栄光が宿った幕屋を思い出させます。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": "「人」 renders sarx (flesh); see note."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "\"we saw\" kept.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-INCARNATION",
+     "answer": "Real human nature kept; note says real body, not appearance.",
+     "concern": "Reviewer: 「人となって」 loses the bodily word \"flesh\" in the text itself; decide whether the text should say 肉体."
+    },
+    {
+     "id": "TRINITY",
+     "answer": "Father named.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "「ひとり子」 unique.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.15",
+   "text": "ヨハネはこのかたについて証言し、大声でこう言っています。「『わたしの後から来るかたは、わたしにまさるかたです。わたしより先におられたからです』とわたしが言ったのは、このかたのことです。」",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John named.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.16",
+   "text": "わたしたちはみな、このかたの満ちあふれる豊かさから受けたのです。恵みの上に、さらに恵みを。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": "hoti (for) is carried by のです; a reviewer may want 「なぜなら」."
+    }
+   ],
+   "uncertain": [
+    "anti: 「恵みの上に恵み」 or 「恵みに代わる恵み」."
+   ]
+  },
+  {
+   "ref": "Jhn.1.17",
+   "text": "律法はモーセを通して与えられ、恵みと真理はイエス・キリストを通して来たからです。",
+   "added": [],
+   "notes": [
+    "「律法」は、神がモーセを通してイスラエルに与えた教えです。ギリシア語に「しかし」はありません。",
+    "「キリスト」は名字ではなく「メシア（油を注がれた王）」という称号です。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Moses and Jesus named.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "Grace and truth through Jesus Christ.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "キリスト kept with Messiah note.",
+     "concern": ""
+    },
+    {
+     "id": "NO-ANTI-JUDAISM",
+     "answer": "No contrast word added; the Law kept as given.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.18",
+   "text": "いまだかつて神を見た者はいません。父のふところにおられるひとり子の神、このかたが［神を］明らかにされたのです。",
+   "added": [
+    "［神を］"
+   ],
+   "notes": [
+    "「父のふところ」は、食事の席で隣にいる、いちばん親しい位置を表します。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "「ひとり子の神」 follows NA28 \"only God\".",
+     "concern": "Variant: TR and Byz read 「ひとり子」 (only Son). A human decides."
+    },
+    {
+     "id": "TRINITY",
+     "answer": "Father and Son both persons.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "He alone makes God known.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "Variant: 「ひとり子の神」 (NA28) or 「ひとり子」 (TR, Byz)."
+   ]
+  }
+ ],
+ "generated_by": {
+  "model_requested": "claude-opus-5-5 (via render.py)",
+  "model_served": "none: no API credentials in the pilot session; drafted by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md",
+  "prompt": "mts/prompts/render_v1.md",
+  "stage": "d (model-draft)",
+  "human_review": "pending"
+ }
+}

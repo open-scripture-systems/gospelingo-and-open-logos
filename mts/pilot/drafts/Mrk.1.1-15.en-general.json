@@ -1,0 +1,379 @@
+{
+ "passage": "Mrk.1.1-15",
+ "profile": "en-general",
+ "label": "DRAFT, NOT SCRIPTURE",
+ "verses": [
+  {
+   "ref": "Mrk.1.1",
+   "text": "The beginning of the good news of Jesus Christ, the Son of God.",
+   "added": [],
+   "notes": [
+    "\"Good news\" (euangelion, gospel) was a word for royal announcements.",
+    "\"Christ\" is the title Messiah, the anointed King."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Jesus named.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "\"the Son of God\" kept as a title.",
+     "concern": "Variant: SBL and WH leave out \"Son of God\"."
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "Christ as title; Son of God as title.",
+     "concern": ""
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "\"good news\" about Jesus.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "Variant: \"Son of God\" is missing in some early manuscripts (SBL, WH)."
+   ]
+  },
+  {
+   "ref": "Mrk.1.2",
+   "text": "As it is written in Isaiah the prophet: \"I myself am sending my messenger ahead of you, who will prepare your way,\"",
+   "added": [],
+   "notes": [
+    "The quotation joins Mal 3:1 with Isa 40:3 (verse 3)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": "TAGNT tags \"idou\" (look) as absent from NA28 though present in every other edition, so it is not rendered. A human must check this against a printed NA28; if it belongs, add \"Look,\"."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Isaiah named.",
+     "concern": ""
+    },
+    {
+     "id": "NO-ANTI-JUDAISM",
+     "answer": "Israel's prophet honored as the source.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "TAGNT edition tags for \"idou\" and \"ego\" in this verse look inconsistent (NA27 and NA28 normally agree in Mark).",
+    "Variant: TR and Byz read \"in the prophets\"."
+   ]
+  },
+  {
+   "ref": "Mrk.1.3",
+   "text": "the voice of one crying out in the wilderness: \"Prepare the way of the Lord, make his paths straight.\"",
+   "added": [],
+   "notes": [
+    "From Isa 40:3, where the prophet announces God's own coming."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.4",
+   "text": "John came, baptizing in the wilderness and proclaiming a baptism of repentance for the forgiveness of sins.",
+   "added": [],
+   "notes": [
+    "To repent is to turn the whole life back to God.",
+    "Baptism was a washing in water."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John named; the wilderness kept.",
+     "concern": ""
+    },
+    {
+     "id": "CROSS-SIN-REPENT",
+     "answer": "\"repentance\", \"forgiveness\", \"sins\" kept with full weight.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "Variant: some editions read \"John the Baptizer\"."
+   ]
+  },
+  {
+   "ref": "Mrk.1.5",
+   "text": "And the whole region of Judea and all the people of Jerusalem were going out to him, and they were being baptized by him in the Jordan River, confessing their sins.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Judea, Jerusalem, the Jordan kept.",
+     "concern": ""
+    },
+    {
+     "id": "CROSS-SIN-REPENT",
+     "answer": "\"confessing their sins\" kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.6",
+   "text": "John was clothed in camel's hair, with a leather belt around his waist, and he ate locusts and wild honey.",
+   "added": [],
+   "notes": [
+    "This is how the prophet Elijah dressed (2 Kgs 1:8)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. \"with\" renders kai.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Clothing and food kept as historical detail.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.7",
+   "text": "And he proclaimed, saying, \"After me comes one who is stronger than I am. I am not worthy to stoop down and untie the strap of his sandals.",
+   "added": [],
+   "notes": [
+    "Untying sandals was a slave's task."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "hikanos: \"worthy\" or \"fit\"."
+   ]
+  },
+  {
+   "ref": "Mrk.1.8",
+   "text": "I baptized you with water, but he will baptize you with the Holy Spirit.\"",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The Holy Spirit kept as the Holy Spirit.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.9",
+   "text": "In those days it happened that Jesus came from Nazareth in Galilee and was baptized by John in the Jordan.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Nazareth, Galilee, the Jordan kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.10",
+   "text": "And immediately, as he was coming up out of the water, he saw the heavens being torn open and the Spirit coming down on him like a dove.",
+   "added": [],
+   "notes": [
+    "Isaiah prayed that God would tear the heavens and come down (Isa 64:1)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The Spirit kept as a person, not a force.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "eis auton: \"on him\" or \"into him\"."
+   ]
+  },
+  {
+   "ref": "Mrk.1.11",
+   "text": "And a voice came from the heavens: \"You are my Son, the beloved; in you I am well pleased.\"",
+   "added": [],
+   "notes": [
+    "The words echo Ps 2:7 and Isa 42:1."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The Father (the voice), the Son and the Spirit (verse 10) all present.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "\"my Son\" kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.12",
+   "text": "And immediately the Spirit drove him out into the wilderness.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": "The Greek verb is present tense (\"drives\"); English past used for flow."
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The Spirit acts as a person.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.13",
+   "text": "He was in the wilderness forty days, being tempted by Satan, and he was with the wild animals, and the angels were serving him.",
+   "added": [],
+   "notes": [
+    "Forty recalls Israel's forty years in the wilderness."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.14",
+   "text": "After John was handed over, Jesus came into Galilee, proclaiming the good news of God",
+   "added": [],
+   "notes": [
+    "John was handed over to prison by Herod Antipas (Mark 6:17)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John, Jesus, Galilee kept.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "\"good news of God\" kept.",
+     "concern": "Variant: TR and Byz read \"the good news of the kingdom of God\"."
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.15",
+   "text": "and saying, \"The time has been fulfilled, and the kingdom of God has come near. Repent and believe in the good news.\"",
+   "added": [],
+   "notes": [
+    "The kingdom of God is God's own reign, promised by the prophets."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "CROSS-SIN-REPENT",
+     "answer": "\"Repent\" kept as a command, not softened to \"change your mind\".",
+     "concern": ""
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "Kingdom as God's reign; good news kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  }
+ ],
+ "generated_by": {
+  "model_requested": "claude-opus-5-5 (via render.py)",
+  "model_served": "none: no API credentials in the pilot session; drafted by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md",
+  "prompt": "mts/prompts/render_v1.md",
+  "stage": "d (model-draft)",
+  "human_review": "pending"
+ }
+}

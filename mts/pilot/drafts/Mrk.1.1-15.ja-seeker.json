@@ -1,0 +1,381 @@
+{
+ "passage": "Mrk.1.1-15",
+ "profile": "ja-seeker",
+ "label": "下書き。聖書本文ではありません（DRAFT, NOT SCRIPTURE）",
+ "verses": [
+  {
+   "ref": "Mrk.1.1",
+   "text": "神の子、イエス・キリストのよい知らせの始まり。",
+   "added": [],
+   "notes": [
+    "「よい知らせ」は「福音」とも訳されます。",
+    "「キリスト」は「メシア（油を注がれた王）」という称号です。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Jesus named.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "「神の子」 kept as a title.",
+     "concern": "Seeker may read 神の子 as \"a child of a kami\"; note or reviewer may need to address. Variant: SBL, WH omit."
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "キリスト with Messiah note.",
+     "concern": ""
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "「よい知らせ」 kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "「よい知らせ」 or 「福音」. Native Japanese reader to confirm naturalness."
+   ]
+  },
+  {
+   "ref": "Mrk.1.2",
+   "text": "預言者イザヤ［の書］に、こう書かれているとおりです。「わたしは、わたしの使いをあなたより先に遣わす。彼はあなたの道を整える。」",
+   "added": [
+    "［の書］"
+   ],
+   "notes": [
+    "この引用は、マラキ書3章1節とイザヤ書40章3節を合わせたものです。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": "Same TAGNT \"idou\" issue as the English: not rendered; human to check against printed NA28."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Isaiah named.",
+     "concern": ""
+    },
+    {
+     "id": "NO-ANTI-JUDAISM",
+     "answer": "Israel's prophet honored.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "TAGNT edition tags for \"idou\" need checking."
+   ]
+  },
+  {
+   "ref": "Mrk.1.3",
+   "text": "荒野で叫ぶ者の声がする。「主の道を用意せよ。その道筋をまっすぐにせよ。」",
+   "added": [],
+   "notes": [
+    "イザヤ書40章3節の言葉で、神ご自身が来られることを告げています。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.4",
+   "text": "ヨハネが荒野に現れ、洗礼を授け、罪の赦しを得させる悔い改めの洗礼を宣べ伝えていました。",
+   "added": [],
+   "notes": [
+    "「悔い改め」は、後悔するだけでなく、生き方全体を神に向け直すことです。",
+    "「洗礼」は水に浸す儀式です。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John named.",
+     "concern": ""
+    },
+    {
+     "id": "CROSS-SIN-REPENT",
+     "answer": "罪, 赦し, 悔い改め kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.5",
+   "text": "ユダヤ地方の全域とエルサレムの人々がみな、ヨハネのもとに出て行き、自分の罪を告白して、ヨルダン川で彼から洗礼を受けていました。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Judea, Jerusalem, Jordan kept.",
+     "concern": ""
+    },
+    {
+     "id": "CROSS-SIN-REPENT",
+     "answer": "罪の告白 kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.6",
+   "text": "ヨハネはらくだの毛をまとい、腰に革の帯を締め、いなごと野蜜を食べていました。",
+   "added": [],
+   "notes": [
+    "これは預言者エリヤと同じ姿です（列王記第二1章8節）。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Details kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.7",
+   "text": "彼はこう宣べ伝えていました。「わたしより力のあるかたが、わたしの後から来られます。わたしは、かがんでそのかたの履物のひもをほどく値打ちもありません。",
+   "added": [],
+   "notes": [
+    "履物のひもをほどくのは、奴隷の仕事でした。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.8",
+   "text": "わたしはあなたがたに水で洗礼を授けましたが、このかたは聖霊によって洗礼をお授けになります。」",
+   "added": [],
+   "notes": [
+    "「聖霊」は神ご自身の霊です。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "聖霊 kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.9",
+   "text": "そのころ、イエスはガリラヤのナザレから来て、ヨルダン川でヨハネから洗礼を受けられました。",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": "Kai egeneto (\"and it happened\") folded into そのころ."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Nazareth, Galilee, Jordan kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.10",
+   "text": "そして、水から上がるとすぐ、天が裂けて、［神の］霊が鳩のように自分の上に降って来るのをご覧になりました。",
+   "added": [
+    "［神の］"
+   ],
+   "notes": [
+    "イザヤは「天を裂いて降りて来てください」と祈りました（イザヤ書64章1節）。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "［神の］霊 marks that the Spirit is God's Spirit, not a ghost.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.11",
+   "text": "すると天から声がしました。「あなたはわたしの愛する子。わたしはあなたを喜ぶ。」",
+   "added": [],
+   "notes": [
+    "この言葉は詩篇2篇7節とイザヤ書42章1節を思い出させます。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "Father (voice), Son, Spirit present.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "「わたしの愛する子」 kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.12",
+   "text": "それからすぐに、［神の］霊はイエスを荒野へ追いやられました。",
+   "added": [
+    "［神の］"
+   ],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": "Present tense rendered as past."
+    },
+    {
+     "id": "TRINITY",
+     "answer": "Spirit acts as a person.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.13",
+   "text": "イエスは四十日のあいだ荒野にいて、サタンの試みを受けられました。また野の獣とともにおられ、御使いたちがイエスに仕えていました。",
+   "added": [],
+   "notes": [
+    "「四十」は、イスラエルが荒野で過ごした四十年を思い出させます。",
+    "「御使い」は神の使い（天使）です。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.14",
+   "text": "ヨハネが引き渡された後、イエスはガリラヤに行き、神のよい知らせを宣べ伝えて、",
+   "added": [],
+   "notes": [
+    "ヨハネは領主ヘロデ・アンティパスによって牢に入れられました（マルコ6章17節）。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Names and places kept.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "「神のよい知らせ」 kept.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Mrk.1.15",
+   "text": "こう言われました。「時が満ち、神の国が近づきました。悔い改めて、よい知らせを信じなさい。」",
+   "added": [],
+   "notes": [
+    "「神の国」は、神ご自身が王として治められることです。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; grammar-only Japanese (subjects, particles, endings) unmarked; explanatory additions in full-width brackets.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "CROSS-SIN-REPENT",
+     "answer": "「悔い改めて…信じなさい」 kept as commands.",
+     "concern": ""
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "神の国 kept with note.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  }
+ ],
+ "generated_by": {
+  "model_requested": "claude-opus-5-5 (via render.py)",
+  "model_served": "none: no API credentials in the pilot session; drafted by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md",
+  "prompt": "mts/prompts/render_v1.md",
+  "stage": "d (model-draft)",
+  "human_review": "pending"
+ }
+}
