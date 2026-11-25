@@ -120,7 +120,7 @@ class Render(unittest.TestCase):
 
     def test_validate_catches_unanswered_checkpoint_and_dash(self):
         self.assertTrue(render.validate(self.draft('x', [], answers=['ADD-NOTHING']), self.stage_b))
-        self.assertTrue(render.validate(self.draft('a — b', []), self.stage_b))
+        self.assertTrue(render.validate(self.draft('a \u2014 b', []), self.stage_b))
 
     def test_parse_json_reply(self):
         self.assertEqual(render.parse_json_reply('```json\n{"a": 1}\n```'), {'a': 1})
@@ -159,8 +159,9 @@ class PilotFiles(unittest.TestCase):
         for path in glob.glob(os.path.join(ROOT, 'mts', '**', '*'), recursive=True):
             if os.path.isfile(path) and path.endswith(('.py', '.md', '.json', '.jsonl')):
                 text = open(path, encoding='utf-8').read()
-                self.assertNotIn('—', text, path)
-                self.assertNotIn('–', text, path)
+                self.assertNotIn('\u2014', text, path)
+                self.assertNotIn('\u2013', text, path)
+                self.assertNotIn('\u2015', text, path)
 
 
 if __name__ == '__main__':

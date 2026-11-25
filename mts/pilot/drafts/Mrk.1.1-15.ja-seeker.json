@@ -372,7 +372,7 @@
   }
  ],
  "generated_by": {
-  "model_requested": "claude-opus-5-5 (via render.py)",
+  "model_requested": "none (render.py not run)",
   "model_served": "none: no API credentials in the pilot session; drafted by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md",
   "prompt": "mts/prompts/render_v1.md",
   "stage": "d (model-draft)",

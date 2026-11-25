@@ -95,6 +95,9 @@ def checks(stage_b, drafts):
                         must.append('- %s (%s, %s): %s' % (v['ref'], pid, a['id'], a['concern']))
                 for u in v['uncertain']:
                     must.append('- %s (%s, choice): %s' % (v['ref'], pid, u))
+    must += ['- Mrk.1.3 (both, gap the checkpoints missed): "the way of the Lord" quotes Isa 40:3, where "Lord" stands for '
+             'the divine name (YHWH); Mark applies it to Jesus. No checkpoint fires on kyrios (G2962), and a seeker reading '
+             '"Lord" or 「主」 will not see it. A reviewer decides whether a note or a new checkpoint is needed.']
     out += ['## What a human reviewer must look at', '',
             'Pilot-level decisions (base text, Japanese register and key terms, who owns the checkpoints, the name) '
             'are listed in mts/pilot/README.md. Verse-level items:', ''] + must + ['']

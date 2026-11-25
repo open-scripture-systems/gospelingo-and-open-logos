@@ -42,7 +42,9 @@ Each stage has an input, an output file and an owner. Every field in the JSON ca
 (NA28, NA27, Tyndale House, SBL, Westcott-Hort, Tregelles, Textus Receptus, Byzantine). The base text is the words
 present in the chosen edition (default NA28, `--base Byz` for the Byzantine text). Every word missing from some
 editions, every alternative reading, and every word-order difference is listed under `variants` with the editions
-that have it. Variants are never silently chosen: the rendering follows the base text and the notes name the
+that have it. Word order follows TAGNT line order (the NA28 order); where another edition orders words
+differently (for example the Byzantine text in Mark 1:5), its positions are listed and not yet applied, so a
+`--base Byz` text can be out of order in those places. Variants are never silently chosen: the rendering follows the base text and the notes name the
 other reading where it changes meaning (for example John 1:18 "only God" or "only Son").
 
 ### (b) Source meaning layer (the "decontextualize" step, done by making context visible)

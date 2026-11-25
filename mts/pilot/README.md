@@ -31,7 +31,7 @@ quote them as Scripture.
 ## Questions for Kentaro and the reviewers (pilot level)
 
 1. Base text: NA28 (used here) or the Byzantine text (used as master in the repo's JPNM review)? `meaning.py --base Byz`
-   switches it; the drafts would change at Mark 1:2, 1:10-11, 1:14, John 1:16, 1:18 and others.
+   switches the words (not yet the word order, see METHOD.md); the drafts would change at Mark 1:2, 1:10-11, 1:14, John 1:16, 1:18 and others.
 2. Mark 1:2: TAGNT tags ἰδοὺ ("look") as absent from NA28 but present in NA27 and every other edition. NA27 and NA28
    normally agree in Mark, so this tag looks wrong. Not rendered here; check a printed NA28.
 3. Japanese register: です・ます for a seeker (used here) or the plain である style of most Bibles?

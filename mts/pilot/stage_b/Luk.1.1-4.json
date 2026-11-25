@@ -3,7 +3,7 @@
  "stage": "a+b: source text, variants, source meaning layer",
  "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
  "passage": "Luk.1.1-4",
- "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants.",
+ "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.",
  "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
  "provenance_key": {
   "auto": "read or computed from TAGNT by mts/meaning.py",

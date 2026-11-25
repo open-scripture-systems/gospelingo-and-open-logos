@@ -4,7 +4,7 @@
 
 No Claude API credentials were available in the pilot session, so render.py was not called. The stage (d) drafts were written by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md, with the same inputs (stage b) and output shape. Stage (a) and (b) are built by mts/meaning.py from TAGNT.
 
-Stages: (a) base text and variants, (b) source meaning layer (words, notes, checkpoints), (d) recontextualized drafts for two readers, (e) human review (pending for every verse). Stage (c), the reader profiles, is in mts/profiles/. Added words are in [brackets] (English) and ［full-width brackets］ (Japanese). Base text: NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants.
+Stages: (a) base text and variants, (b) source meaning layer (words, notes, checkpoints), (d) recontextualized drafts for two readers, (e) human review (pending for every verse). Stage (c), the reader profiles, is in mts/profiles/. Added words are in [brackets] (English) and ［full-width brackets］ (Japanese). Base text: NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.
 
 Source of Greek data: Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data
 

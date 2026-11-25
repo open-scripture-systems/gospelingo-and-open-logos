@@ -11,5 +11,9 @@
 | unfoldingWord Literal Text (ULT), https://git.door43.org/unfoldingWord/en_ult | English renderings aligned to Greek | CC BY-SA 4.0 |
 | unfoldingWord Simplified Text (UST), https://git.door43.org/unfoldingWord/en_ust | English renderings aligned to Greek | CC BY-SA 4.0 |
 
+The MTS pilot (mts/) uses STEPBible TAGNT for its stage (a)+(b) files (mts/pilot/stage_b/) and for the test
+fixture tests/fixtures/tagnt-mini.txt (verbatim TAGNT lines). Changes made by mts/meaning.py: Greek normalized to
+Unicode NFC, edition and word-order tags parsed into lists, morphology codes described in plain English.
+
 Anything derived from the ULT or UST is shared under CC BY-SA 4.0. Copyrighted translations (ESV, NIV
 and others) are not used. No data, text or interface from Logos Bible Software is used.

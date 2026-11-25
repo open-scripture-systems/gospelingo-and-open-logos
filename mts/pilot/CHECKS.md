@@ -55,6 +55,7 @@ Pilot-level decisions (base text, Japanese register and key terms, who owns the 
 - Mrk.1.2 (ja-seeker, choice): TAGNT edition tags for "idou" need checking.
 - Mrk.1.9 (ja-seeker, ADD-NOTHING): Kai egeneto ("and it happened") folded into そのころ.
 - Mrk.1.12 (ja-seeker, ADD-NOTHING): Present tense rendered as past.
+- Mrk.1.3 (both, gap the checkpoints missed): "the way of the Lord" quotes Isa 40:3, where "Lord" stands for the divine name (YHWH); Mark applies it to Jesus. No checkpoint fires on kyrios (G2962), and a seeker reading "Lord" or 「主」 will not see it. A reviewer decides whether a note or a new checkpoint is needed.
 
 ## The checkpoints
 

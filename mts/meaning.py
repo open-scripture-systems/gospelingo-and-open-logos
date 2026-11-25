@@ -300,7 +300,9 @@ def build(passage, raw_dir=None, base='NA28'):
         'stage': 'a+b: source text, variants, source meaning layer',
         'label': 'DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.',
         'passage': passage,
-        'base_text': '%s, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants.' % base,
+        'base_text': ('%s, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order '
+                      'follows TAGNT line order; where an edition orders words differently, its positions are listed under '
+                      'variants (word_order_by_edition) and not applied.' % base),
         'source': SOURCE_NOTE,
         'provenance_key': PROVENANCE_KEY,
         'verses': out,
