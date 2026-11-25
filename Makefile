@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: check site preview ship ship-dry
+.PHONY: check site preview stage stage-layout ship ship-dry
 
 # Tests, then every permanent link (links.json) on the live site and the shared artifact links.
 check:
@@ -19,6 +19,16 @@ preview:
 ship-dry:
 	$(PY) scripts/ship_site.py --dry-run
 
-# The only way to release the site. Refuses without OWS_SHIP=yes, which is set only after Kentaro approved what is new.
+# Staging: the same build and overlay as a release, pushed to https://open-scripture-systems.github.io/staging/,
+# then every permanent link and the layout check (nine widths, English and Japanese) against it. Needs no approval.
+stage: check
+	$(PY) scripts/ship_site.py --stage
+	$(PY) scripts/stage_layout.py
+
+stage-layout:
+	$(PY) scripts/stage_layout.py
+
+# The only way to release the site. Refuses without OWS_SHIP=yes, which is set only after Kentaro approved what is new
+# on staging, and refuses unless this commit, with these flags, is what make stage last put on staging.
 ship: check
 	$(PY) scripts/ship_site.py

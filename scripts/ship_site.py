@@ -1,17 +1,31 @@
 """Release the site: build, test, overlay on the live site, push, check every permanent link live, roll back on failure.
 
     python3 scripts/ship_site.py --dry-run     everything except the push; prints what would change
+    python3 scripts/ship_site.py --stage       the same build and overlay, pushed to the staging site (make stage)
     OWS_SHIP=yes python3 scripts/ship_site.py  the release (make ship). Only after Kentaro's tap for a new public page.
+
+Staging (https://open-scripture-systems.github.io/staging/, repo open-scripture-systems/staging) gets exactly what a
+release would put on the live site: the live site as it is, with this build laid over it. Every page there is marked
+noindex and carries a staging bar. Stage records the commit and the flags it ran with; a release refuses to run from a
+dirty tree, from another commit, or with other flags, so what Kentaro saw on staging is what goes live.
 
 OWS_WORKSPACE=no releases fixes to the pages that are already public and leaves the workspace out.
 The machine alignment is in the workspace by default, labelled as a draft (the page starts with the banner on);
 OWS_DRAFT=0 leaves it out. OWS_JA=bungo publishes the workspace with the Bungo-yaku (1917) as its Japanese
 text and no Kougo-yaku at all (and so no alignment either).
 """
-import os, subprocess, sys, tempfile, time
+import json, os, re, shutil, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = 'https://github.com/open-scripture-systems/open-scripture-systems.github.io.git'
+LIVE_SLUG = 'open-scripture-systems/open-scripture-systems.github.io'
+STAGE_SLUG = 'open-scripture-systems/staging'
+STAGE_REPO = 'https://github.com/%s.git' % STAGE_SLUG
+STAGE_SITE = 'https://open-scripture-systems.github.io/staging/'
+FLAG_VARS = ('OWS_DRAFT', 'OWS_WITH', 'OWS_WORKSPACE', 'OWS_JA', 'OWS_REMOVE')
+STAGE_BAR = ('<div id="ows-staging-bar" style="background:#7a1f1f;color:#fff;font:600 14px/1.4 system-ui,sans-serif;'
+             'padding:6px 16px;text-align:center">STAGING: not the live site. Live: '
+             '<a style="color:#fff" href="https://open-scripture-systems.github.io/">open-scripture-systems.github.io</a></div>')
 # http.postBuffer: a release that refreshes the data is a large push, which the default buffer refuses (HTTP 400)
 CRED = ['-c', 'http.postBuffer=524288000', '-c', 'credential.helper=', '-c', 'credential.helper=!f() { echo username=VadneyK; echo "password=$(gh auth token -u VadneyK)"; }; f']
 
@@ -21,14 +35,93 @@ def run(*a, cwd=ROOT, check=True):
     return subprocess.run(a, cwd=cwd, check=check)
 
 
-def wait_for_pages(sha, minutes=25):
-    """True once GitHub Pages reports a finished build of this commit; False if it errors or takes too long."""
+def gh_env():
     tok = subprocess.run(['gh', 'auth', 'token', '-u', 'VadneyK'], capture_output=True, text=True).stdout.strip()
-    env = dict(os.environ, GH_TOKEN=tok)
+    return dict(os.environ, GH_TOKEN=tok)
+
+
+def git_out(*a):
+    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def flags():
+    return {k: os.environ.get(k, '') for k in FLAG_VARS}
+
+
+def record_path():
+    d = git_out('rev-parse', '--git-dir')
+    return os.path.join(d if os.path.isabs(d) else os.path.join(ROOT, d), 'ows-stage.json')
+
+
+def clean_head():
+    """The commit being built, or exit if the tree has changes a release would not show."""
+    dirty = git_out('status', '--porcelain', '--untracked-files=no')
+    if dirty:
+        sys.exit('refusing: the tree has uncommitted changes (stage and ship build only committed work)\n' + dirty[:500])
+    return git_out('rev-parse', 'HEAD')
+
+
+def check_staged(head):
+    """A release must be the commit and flags last put on staging."""
+    try:
+        rec = json.load(open(record_path()))
+    except (OSError, ValueError):
+        sys.exit('refusing: nothing was staged from this checkout. Run make stage first and let Kentaro see it.')
+    if rec.get('sha') != head:
+        sys.exit('refusing: HEAD is %s but staging shows %s. Run make stage again.' % (head[:7], rec.get('sha', '')[:7]))
+    if rec.get('flags') != flags():
+        sys.exit('refusing: the release flags %s differ from the staged ones %s.' % (flags(), rec.get('flags')))
+    print('staged on', rec.get('time'), 'from', head[:7], 'with', rec.get('flags'))
+
+
+def mark_staging(top):
+    """noindex and a visible bar on every page; the site-root icons point at the staging copies."""
+    n = 0
+    for r, d, fs in os.walk(top):
+        if '.git' in r.split(os.sep):
+            continue
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            p = os.path.join(r, f)
+            page = open(p, encoding='utf8', errors='surrogateescape').read()
+            if '<head' not in page:
+                continue
+            page = re.sub(r'(href|src)="/(?!/|staging/)', r'\1="/staging/', page)
+            if 'name="robots"' not in page:
+                page = re.sub(r'(<head(?:\s[^>]*)?>)', r'\1\n<meta name="robots" content="noindex">', page, count=1)
+            if 'ows-staging-bar' not in page:
+                page = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + STAGE_BAR, page, count=1)
+            open(p, 'w', encoding='utf8', errors='surrogateescape').write(page)
+            n += 1
+    with open(os.path.join(top, 'robots.txt'), 'w') as f:
+        f.write('User-agent: *\nDisallow: /\n')
+    print('staging marks on', n, 'pages')
+
+
+def push_stage(live, head):
+    """One fresh commit with the whole overlaid site, force-pushed, so the staging repo never grows a history."""
+    shutil.rmtree(os.path.join(live, '.git'))
+    mark_staging(live)
+    run('git', 'init', '-q', '-b', 'main', cwd=live)
+    run('git', 'add', '-A', cwd=live)
+    run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
+        'staging of open-word-study %s' % head[:7], cwd=live)
+    run('git', *CRED, 'push', '-q', '--force', STAGE_REPO, 'main', cwd=live)
+    pushed = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
+    env = gh_env()
+    if subprocess.run(['gh', 'api', 'repos/%s/pages' % STAGE_SLUG], capture_output=True, env=env).returncode:
+        run('gh', 'api', '-X', 'POST', 'repos/%s/pages' % STAGE_SLUG, '-f', 'source[branch]=main', '-f', 'source[path]=/')
+    return pushed
+
+
+def wait_for_pages(sha, minutes=25, slug=LIVE_SLUG):
+    """True once GitHub Pages reports a finished build of this commit; False if it errors or takes too long."""
+    env = gh_env()
     end = time.time() + minutes * 60
     while time.time() < end:
         time.sleep(20)
-        r = subprocess.run(['gh', 'api', 'repos/open-scripture-systems/open-scripture-systems.github.io/pages/builds/latest', '--jq', '.commit + " " + .status'],
+        r = subprocess.run(['gh', 'api', 'repos/%s/pages/builds/latest' % slug, '--jq', '.commit + " " + .status'],
                            capture_output=True, text=True, env=env)
         got = r.stdout.split()
         if len(got) == 2 and got[0] == sha:
@@ -44,8 +137,12 @@ def wait_for_pages(sha, minutes=25):
 
 def main():
     dry = '--dry-run' in sys.argv
-    if not dry and os.environ.get('OWS_SHIP') != 'yes':
+    stage = '--stage' in sys.argv
+    if not dry and not stage and os.environ.get('OWS_SHIP') != 'yes':
         sys.exit('refusing: a release needs OWS_SHIP=yes (set it only after Kentaro approved what is new on the site)')
+    src = git_out('rev-parse', 'HEAD') if dry else clean_head()
+    if not dry and not stage:
+        check_staged(src)
     # Kentaro chose on 2026-11-17 (card 17, A) to publish the draft links labelled, so a release keeps them unless OWS_DRAFT=0;
     # a release without them would replace the live workspace and drop them silently.
     draft = [] if os.environ.get('OWS_DRAFT') == '0' else ['--draft']
@@ -75,6 +172,21 @@ def main():
     assert not deleted, ('a release never deletes a page', deleted[:5])
     if dry:
         print('dry run: nothing pushed. Checkout with the changes staged:', live)
+        return
+    if stage:
+        pushed = push_stage(live, src)
+        ok = wait_for_pages(pushed, slug=STAGE_SLUG)
+        for _ in range(20 if ok else 0):
+            time.sleep(15)
+            ok = subprocess.run([sys.executable, 'scripts/check_links.py', '--site', STAGE_SITE, '--all', '--after', msg],
+                                cwd=ROOT).returncode == 0
+            if ok:
+                break
+        if not ok:
+            sys.exit('staging check failed (staging is not live, nothing to roll back): ' + STAGE_SITE)
+        with open(record_path(), 'w') as f:
+            json.dump({'sha': src, 'flags': flags(), 'time': time.strftime('%Y-%m-%d %H:%M %Z'), 'site': STAGE_SITE}, f)
+        print('staged %s at %s and every permanent link answers there' % (src[:7], STAGE_SITE))
         return
     head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
     run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
