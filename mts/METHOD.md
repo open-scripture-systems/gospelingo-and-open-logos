@@ -142,6 +142,21 @@ MTS follows the rule of not re-inventing what already exists. Pages below were r
   translators); all CC BY-SA 4.0.
 - USFM 3.0 [`\add`](https://ubsicap.github.io/usfm/characters/index.html): the standard marker for words a translator
   adds for clarity.
+- From an earlier OSS landscape scan (not re-read for this section): the Lausanne Movement's
+  ["AI in Bible Translation"](https://lausanne.org/global-analysis/ai-in-bible-translation) (October 2025: humans in
+  the loop, mother-tongue teams decide) and the UBS COTP paper
+  ["Quality in Bible Translation"](https://translation.bible/wp-content/uploads/2026/07/COTP-Position-Paper-Translation.pdf)
+  (October 2023: accurate, clear, natural, acceptable) are the principles BB's rubric should cite rather than invent.
+  The BSB is CC0 since 2023-04-30 ([terms](https://berean.bible/terms.htm)); its publishers ask that the Berean name
+  not be used on altered text. Biblica's policy bars its texts (NIV, JCB) from use like this, so MTS never uses them
+  as sources.
+
+**Paratext and Scripture Forge.** A separate OSS evaluation (not yet in this repo) recommends that MTS become a layer
+on SIL's [Paratext](https://paratext.org) and [Scripture Forge](https://scriptureforge.org) rather than standalone
+code. Stage (a), the checkpoints, the reader profiles and added-word marking stay. `render.py` becomes a second
+draft scored next to the Scripture Forge draft. Stage (e) moves to Paratext notes and Scripture Forge community
+checking, and any alignment work uses SIL's `sil-machine` library. That decision belongs to the project, and this
+section will link the evaluation once it is published.
 
 **Per stage**
 
