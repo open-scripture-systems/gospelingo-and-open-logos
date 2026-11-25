@@ -50,6 +50,51 @@ def copy_brand(site):
         shutil.copyfile(os.path.join(src, name), os.path.join(site, 'brand', name))
 
 
+# ---------- The design system (design/README.md) ----------
+DESIGN = os.path.join(ROOT, 'design')
+with open(os.path.join(DESIGN, 'tokens.css'), encoding='utf8') as _f:
+    TOKENS_STYLE = '<!-- ows-tokens: design/tokens.css -->\n<style>\n' + _f.read() + '</style>\n'
+with open(os.path.join(DESIGN, 'components.css'), encoding='utf8') as _f:
+    COMPONENTS_STYLE = '<!-- ows-components: design/components.css -->\n<style>\n' + _f.read() + '</style>\n'
+# English, Japanese and larger text in the top right corner of every page (design/components.md, "Header controls").
+# The language buttons say where they go (data-lang); the build's language script and text-size script run them.
+CONTROLS = ('<div class="owsctl" data-ows-controls role="group" aria-label="Language and text size">'
+            '<span class="owsseg" role="group" aria-label="Language / 言語">'
+            '<button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>'
+            '<button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span>'
+            '<button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false">'
+            '<span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div>')
+CONTROLS_CSS = """<style>
+/* Header controls: one row, top right. Below 480px (600px in larger text) the bar stacks and the controls stay on top, right. */
+.a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.a2bar-home { grid-template-columns: minmax(0, 1fr); }
+.owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--sp-2); align-items: center; }
+.owsseg { display: inline-flex; }
+.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink);
+  min-height: var(--tap); min-width: var(--tap); padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+.owsseg .owslang-btn:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); border-right-width: 1px; }
+.owsseg .owslang-btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; border-left-width: 1px; }
+.owsbig-btn { border-radius: var(--r-pill); }
+.owslang-btn:hover, .owsbig-btn:hover { background: var(--paper); }
+.owslang-btn[aria-pressed="true"], .owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.owslang-btn:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
+.a2bar .owsctl span { color: inherit; }
+.owsbig-glyph { font-weight: 700; }
+.owsbig-btn[aria-pressed="true"] .owsbig-glyph::after { content: "−"; margin-left: 2px; }
+.owsbig-btn[aria-pressed="false"] .owsbig-glyph::after { content: "+"; margin-left: 2px; }
+@media (max-width: 599px) {
+  .owsbig-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .owslang-btn, .owsbig-btn { padding: 0 10px; }
+  html.owsbig .a2bar { grid-template-columns: minmax(0, 1fr); }
+  html.owsbig .owsctl { grid-column: 1; }
+}
+@media (max-width: 479px) { .a2bar { grid-template-columns: minmax(0, 1fr); } .owsctl { grid-column: 1; } }
+.a2links { grid-row: 1; }
+@media (max-width: 479px) { .a2links { grid-row: 2; } }
+@media (max-width: 599px) { html.owsbig .a2links { grid-row: 2; } }
+</style>
+"""
+
 HOME_BTN = ('<style>.a2home{{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}}'
             '.a2home .a2ico{{flex:none}}.a2name{{font-weight:600}}</style><a class="a2home" href="{home}">' + HOUSE + '<span>Home</span></a>')
 WS_LINK = '<a class="a2ws" href="{home}workspace/">Study Workspace</a>'
@@ -76,27 +121,23 @@ def feedback_config():
 FEEDBACK = """<!-- ows-feedback -->
 <style>
 .owsfb-btn { position: fixed; z-index: 50; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  font: 600 14px system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color: #fff; background: #1c1917; border: 2px solid #fff;
-  border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
-.owsfb-btn:focus-visible, .owsfb button:focus-visible, .owsfb textarea:focus-visible, .owsfb input:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; }
+  font: 600 14px system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color: var(--ows-fab-ink); background: var(--ows-fab-bg); border: 2px solid var(--ows-fab-ink);
+  border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; box-shadow: 0 2px 10px var(--ows-shadow); }
+.owsfb-btn:focus-visible, .owsfb button:focus-visible, .owsfb textarea:focus-visible, .owsfb input:focus-visible { outline: 3px solid var(--ows-fab-focus); outline-offset: 2px; }
 .owsfb { position: fixed; z-index: 51; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; box-sizing: border-box; padding: 16px;
-  font: 15px/1.6 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color: #1c1917; background: #fff; border: 1px solid #a8a29e;
-  border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+  font: 15px/1.6 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color: var(--ows-panel-ink); background: var(--ows-panel-bg); border: 1px solid var(--ows-panel-line);
+  border-radius: 14px; box-shadow: 0 8px 30px var(--ows-shadow-strong); }
 .owsfb h2 { font: 650 17px/1.3 system-ui, -apple-system, "Hiragino Sans", sans-serif !important; margin: 0 0 6px; letter-spacing: 0; }
-.owsfb p { margin: 0 0 10px; font-size: 14px; color: #44403c; }
+.owsfb p { margin: 0 0 10px; font-size: 14px; color: var(--ows-panel-muted); }
 .owsfb label { display: block; font-size: 14px; font-weight: 600; margin: 8px 0 4px; }
-.owsfb textarea, .owsfb input { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: #fff; border: 1px solid #78716c; border-radius: 8px; padding: 8px; }
+.owsfb textarea, .owsfb input { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: var(--ows-field-bg); border: 1px solid var(--ows-field-line); border-radius: 8px; padding: 8px; }
 .owsfb textarea { min-height: 110px; resize: vertical; }
 .owsfb .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-.owsfb button { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid #1c1917; background: #fff; color: #1c1917; cursor: pointer; }
-.owsfb button.send { background: #1c1917; color: #fff; }
-.owsfb .msg { font-weight: 600; color: #1c1917; }
-@media (prefers-color-scheme: dark) {
-  .owsfb { color: #e7e5e4; background: #292524; border-color: #57534e; } .owsfb p { color: #d6d3d1; } .owsfb .msg { color: #e7e5e4; }
-  .owsfb textarea, .owsfb input { background: #1c1917; border-color: #a8a29e; }
-  .owsfb button { background: #292524; color: #e7e5e4; border-color: #e7e5e4; } .owsfb button.send { background: #e7e5e4; color: #1c1917; }
-}
+.owsfb button { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ows-panel-ink); background: var(--ows-panel-bg); color: var(--ows-panel-ink); cursor: pointer; }
+.owsfb button.send { background: var(--ows-panel-ink); color: var(--ows-panel-bg); }
+.owsfb .msg { font-weight: 600; color: var(--ows-panel-ink); }
+/* dark mode: the --ows-* tokens change with the theme (design/tokens.css) */
 </style>
 <script>
 (function () {
@@ -272,6 +313,7 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
     rep('<meta name="twitter:card" content="summary_large_image">\n', '<meta name="twitter:card" content="summary_large_image">\n' + BRAND_HEAD)
     rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../" class="wsbrand" style="display:inline-flex;align-items:center;gap:8px">' + brand_mark('../', 26, 'osslogo osslogo-ws') + '<span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
+    rep('<link rel="stylesheet" href="app.css">', TOKENS_STYLE + '<link rel="stylesheet" href="app.css">')
     rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<script src="app.js"></script>')
     rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)
@@ -299,12 +341,13 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Volunteers for open Bible translations and study tools', 'Open Scripture Systems | 自由に使える聖書と学びの道具を整えるボランティア'),
     'workshop': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
     'join': ('Join us | Open Scripture Systems', '参加する | Open Scripture Systems'),
+    'design': ('Design system | Open Scripture Systems', 'デザインシステム | Open Scripture Systems'),
     'lab': ('Lab (beta) | Open Scripture Systems', 'ラボ（ベータ） | Open Scripture Systems'),
     'lab/translation-benchmark': ('Translation Benchmark (beta) | Open Scripture Systems', '翻訳ベンチマーク（ベータ） | Open Scripture Systems'),
     'lab/translation-system': ('Translation System (beta) | Open Scripture Systems', '翻訳システム（ベータ） | Open Scripture Systems'),
@@ -312,6 +355,7 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
 }
 DESCRIBE_JA = {
     '': '自由に使える聖書の翻訳と学びの道具を、ていねいに確かめ、使いやすくするクリスチャンのボランティアの集まりです。まず日本語から始めています。',
+    'design': 'Open Scripture Systems のデザインシステム。色、文字、ヘッダーの切り替えボタン、すべてのページに使う部品をまとめています。',
     'workshop': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
     'join': '日本語が読める方、ギリシア語が読める方、デザイナーの方を探しています。自由に使える聖書の翻訳と学びの道具を、信頼でき、使いやすいものにする手伝いです。ボランティアは提案し、各翻訳の編集者が決めます。',
     'lab': 'Open Scripture Systems の、まだ設計中の取り組みです。それぞれ提案と方法だけで、「準備中」と表示しています。',
@@ -352,7 +396,7 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join') or folder.startswith('lab') else 'WebApplication'
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
           'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
@@ -434,12 +478,11 @@ UPDATES_JS = """<!-- ows-updates -->
 <style>
 .owsup { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0; box-sizing: border-box;
   padding: 6px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px));
-  font: 500 14px/1.4 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; background: #e8f1f8; color: #12324a; border-bottom: 1px solid #b9d3e6; }
+  font: 500 14px/1.4 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; background: var(--ows-notice-bg); color: var(--ows-notice-ink); border-bottom: 1px solid var(--ows-notice-line); }
 .owsup a { color: inherit; font-weight: 700; }
 .owsup button { font: inherit; line-height: 1; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px;
   min-width: 32px; min-height: 32px; padding: 0 8px; cursor: pointer; }
-.owsup a:focus-visible, .owsup button:focus-visible { outline: 3px solid #0069a8; outline-offset: 2px; }
-@media (prefers-color-scheme: dark) { .owsup { background: #12324a; color: #e3f0fa; border-bottom-color: #2b5677; } }
+.owsup a:focus-visible, .owsup button:focus-visible { outline: 3px solid var(--ows-notice-focus); outline-offset: 2px; }
 </style>
 <script>
 (function () {

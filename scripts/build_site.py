@@ -29,39 +29,25 @@ HEAD = ('<!doctype html>\n<html lang="en">\n<head>\n'
         '<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
 
 
-# Acts2 Network design system tokens (member-built reference in the hub, docs/research/acts2-network-2026-10-21).
-# Personal and small-group tools may use the tokens and type, without the wordmark unless the network approves.
+# Fonts: Archivo and Inter for the interface, IBM Plex Mono, Gentium Book Plus for Greek (design/tokens.css names them).
 FONTS = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?'
          'family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&'
          'family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">\n')
 ICON = site_parts.BRAND_HEAD
-ACTS2 = """
+# The design system (design/README.md): the tokens, inline in every page, then the shared rules for the bar and footer.
+# They come after each page's own styles, so the tokens win over any older palette a page still carries.
+CHROME_CSS = site_parts.TOKENS_STYLE + """
 <style>
-:root {
-  --paper: #f3f1f1; --sheet: #ffffff; --ink: #1c1917; --ink-2: #473c39; --rule: rgba(71, 60, 57, 0.18); --focus: #0069a8;
-  --accent: #0069a8; --bar: #0069a8; --person: #0069a8; --place: #047857; --other: #a35f00;
-  --s1: #0069a8; --s2: #009966; --s3: #d48c00; --s4: #1d1816; --s5: #7a4f9e; --s6: #c2410c; --s7: #0e7490; --s8: #65a30d; --s9: #9f1239; --s0: #a89e93;
-  --l1: #b45309; --l2: #0069a8; --l3: #047857; --l4: #9f1239; --l5: #4d7c0f; --l6: #6d28d9;
-  --rare: #9f1239; --rep: #047857; --var: #a35f00; --c1: #0069a8; --c2: #a35f00; --c3: #047857; --c4: #9f1239;
-  --ot: #8a4b00; --nt: #0069a8; --note: #047857; --name: #9f1239;
-  --body: "Archivo", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --display: "Archivo", system-ui, sans-serif;
-  --a2-ui: "Inter", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #1d1816; --sheet: #241f1d; --ink: #e7e5e4; --ink-2: #d8d2d0; --rule: rgba(255, 255, 255, 0.14); --focus: #ffb800;
-  --accent: #6cb6ea; --bar: #6cb6ea; --person: #6cb6ea; --place: #34c38f; --other: #ffb800;
-  --s1: #6cb6ea; --s2: #34c38f; --s3: #ffb800; --s4: #d8d2d0; --s5: #c4a3e6; --s6: #f08a5d; --s7: #5fd3e6; --s8: #a3d65c; --s9: #f27a9a; --s0: #78716c;
-  --l1: #ffb800; --l2: #6cb6ea; --l3: #34c38f; --l4: #f27a9a; --l5: #a3d65c; --l6: #c4a3e6;
-  --rare: #f27a9a; --rep: #34c38f; --var: #ffb800; --c1: #6cb6ea; --c2: #ffb800; --c3: #34c38f; --c4: #f27a9a;
-  --ot: #ffb800; --nt: #6cb6ea; --note: #34c38f; --name: #f27a9a; color-scheme: dark; } }
 body { font-family: var(--body); }
 h1, h2 { font-family: var(--display) !important; font-weight: 650 !important; letter-spacing: -0.01em; }
 h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important; }
 .panel, .box, .text, .words, .card, .cond { border-radius: 24px !important; }
 .label, .eyebrow, th { font-family: var(--a2-ui) !important; }
-.a2bar { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; max-width: 1180px; margin: 12px auto 0;
-  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 500 14px var(--a2-ui); }
+.a2bar { gap: 8px 16px; align-items: start; max-width: var(--page-max); margin: 12px auto 0;
+  padding-block: 10px; padding-left: var(--gutter); padding-right: var(--gutter-r); font: 500 14px var(--font-ui); }
+.a2links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; flex: 1 1 auto; min-width: 0; min-height: var(--tap); }
+.a2home .a2ico { width: 18px; height: 18px; }
 .a2bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .a2bar a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .a2bar span { color: var(--ink-2); }
@@ -74,33 +60,27 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .owsload a { color: inherit; }
 </style>
 """
-TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button>'
-               '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span>')
+# The header controls (design/components.md): English, Japanese and larger text, in the top right corner of every page.
+# make check fails a page without them (scripts/check_design.py looks for data-ows-controls and the two data-ows-control).
+CONTROLS = site_parts.CONTROLS
+TEXT_BUTTON = CONTROLS
 # One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
-BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Word of God Workshop</span>' + site_parts.WS_LINK +
-       '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
+BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Word of God Workshop</span>' + site_parts.WS_LINK +
+       '<span>Free Bible study tools from open data</span></div>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 # The group's own pages (the home page is the site root, Join us is join/): the group's name, not the workshop's
-GROUP_BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) +
-             'Open Scripture Systems</span>' + TEXT_BUTTON + '</nav>\n')
+GROUP_BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) +
+             'Open Scripture Systems</span></div>' + TEXT_BUTTON + '</nav>\n')
 
 # Larger text: one button at the top right of every page, for readers who find small print hard. The choice is kept
 # in localStorage on this device only; ?text=large opens a page in the mode without storing it (a link to share).
 # Text under 14px is raised to 14px in both modes (SVG chart labels included), so the mode is a boost, not a repair.
 TEXT_EARLY = ("<script>try{if(/[?&]text=large\\b/.test(location.search)||localStorage.getItem('ows-text')==='large')"
               "document.documentElement.classList.add('owsbig')}catch(e){}</script>\n")
-TEXT_CSS = """<style>
-.owsctl { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-.owsbig-btn, .owslang-btn { font: 600 15px var(--a2-ui, system-ui, sans-serif); color: var(--ink, #1c1917); background: var(--sheet, #fff);
-  border: 2px solid currentColor; border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
-.owsbig-btn:hover, .owslang-btn:hover { background: var(--paper, #f3f1f1); }
-.owsbig-btn:focus-visible, .owslang-btn:focus-visible { outline: 3px solid var(--focus, #0069a8); outline-offset: 2px; }
-.owsbig-btn[aria-pressed="true"] { background: var(--ink, #1c1917); color: var(--sheet, #fff); }
+TEXT_CSS = site_parts.CONTROLS_CSS + """<style>
 .a2bar-home { justify-content: flex-end; }
 html.owsbig body { zoom: 1.25; }
 html.owsbig { --ink-2: var(--ink); --muted: var(--fg, var(--ink)); }
-html.owsbig .owsctl { zoom: 0.8; }
-html.owsbig .owsctl button { font-size: 19px; min-height: 55px; }
 html.owsbig :is(p, li, td, dd, blockquote) { line-height: 1.7; }
 html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
 html.owsbig :is(button, select, input, [role="button"], [role="tab"], [role="option"]) { min-height: 44px; }
@@ -122,10 +102,12 @@ LANG_EARLY = ("<script>try{var m=/[?&]lang=(ja|en)\\b/.exec(location.search),l=m
 LANG_JS = """<script data-home="__HOME__">
 (function () {
   var root = document.documentElement, home = document.currentScript.getAttribute('data-home'), ja = root.classList.contains('owsja');
+  [].forEach.call(document.querySelectorAll('.owslang-btn[data-lang]'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-lang') === 'ja') === ja)); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.owslang-btn');
     if (!b) return;
-    var to = ja ? 'en' : 'ja', u = new URL(location.href);
+    var to = b.getAttribute('data-lang') || (ja ? 'en' : 'ja'), u = new URL(location.href);
+    if ((to === 'ja') === ja) return;
     try { localStorage.setItem('ows-lang', to); } catch (err) {}
     u.searchParams.set('lang', to);
     location.href = u.toString();
@@ -238,13 +220,13 @@ LANG_JS = """<script data-home="__HOME__">
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system'].indexOf(page) < 0) {  /* the group's own pages have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
     }
     sweep(document.body);
-    [].forEach.call(document.querySelectorAll('.owslang-btn'), function (b) { b.textContent = D.switch.toEn; b.lang = 'en'; });
+    [].forEach.call(document.querySelectorAll('.owslang-btn:not([data-lang])'), function (b) { b.textContent = D.switch.toEn; b.lang = 'en'; });
     new MutationObserver(function (ms) {
       ms.forEach(function (m) {
         if (m.type === 'attributes') attrs(m.target);
@@ -303,7 +285,8 @@ TEXT_JS = """<script>
     var on = root.classList.contains('owsbig');
     document.querySelectorAll('.owsbig-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? 'Normal text' : 'Larger text';
+      var l = b.querySelector('.owsbig-lbl');
+      (l || b).textContent = on ? 'Normal text' : 'Larger text';
     });
   }
   document.addEventListener('click', function (e) {
@@ -330,10 +313,14 @@ def landmark(body):
 SITE_URL = 'https://open-scripture-systems.github.io/'
 # The Lab: projects still being designed, one hand-written page each in frontends/home/ (page file, site folder)
 LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-system', 'lab/translation-system'))
+# Hand-written pages outside frontends/home: (source file from the repo root, site folder). They get the same head, header
+# controls and footer as the group's pages. The design system's live examples are published at /design/.
+OTHER_PAGES = (('design/gallery.html', 'design'),)
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
+    'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
     'lab': 'Projects of Open Scripture Systems that are still being designed: a proposal and a method each, marked under construction.',
     'lab/translation-benchmark': 'Under construction: a proposal for a public, checkable way to rate Bible translations (BB-Text) and film and TV adaptations (BB-Screen) on readability, context, faithfulness and doctrine, so their trade-offs can be seen.',
     'lab/translation-system': 'Under construction: a proposal for translating the Bible for a reader\'s language and culture that keeps the history, makes the context visible, and leaves decisions to people.',
@@ -462,7 +449,7 @@ def main():
         loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
                    '<noscript><p class="owsload">This tool needs JavaScript turned on. このツールには JavaScript が必要です。</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + ACTS2 + TEXT_CSS +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + CHROME_CSS + TEXT_CSS +
              (bar.format(home=home) if folder == 'workshop' else ERROR + bar.format(home=home) + loading) +
              landmark(s[i:]) + FOOT.format(home=home) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + LANG_JS.replace('__HOME__', home) +
              site_parts.feedback(folder, preview) + site_parts.updates_banner(home) + '\n</html>\n')
@@ -481,11 +468,13 @@ def main():
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
     # The group's pages: the home page at the site root and Join us. Plain HTML, the same head and footer as the tools.
     form = site_parts.join_form()
-    for plain, folder in (('group', ''), ('join', 'join')) + LAB:
-        s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+    for plain, folder in (('group', ''), ('join', 'join')) + LAB + OTHER_PAGES:
+        s = open(os.path.join(ROOT, plain) if plain.endswith('.html') else os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
-        if folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
+        if folder == 'design':  # the gallery shows a copy of the header controls next to its description
+            s = s.replace('__CONTROLS__', CONTROLS)
+        elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
         elif plain == 'group':  # the Strong's links are shown in the workspace; a build without it sends the reader to Join us
             assert s.count('__STRONGS__') == 1
@@ -498,7 +487,7 @@ def main():
                           '<p class="soon">The form is not open yet. Please come back soon.</p>')
         home = '../' * (folder.count('/') + 1) if folder else './'  # the Lab's project pages are two folders down
         i = s.index('<div class="wrap">')
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS +
              (GROUP_BAR.format(home=home) if folder else HOME_BAR) + landmark(s[i:]) +
              FOOT.format(home=home) + TEXT_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
              site_parts.updates_banner(home) + '\n</html>\n')
@@ -511,7 +500,7 @@ def main():
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(plain, title)[0])
         i = s.index('<div class="wrap">')
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
              FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
              site_parts.updates_banner('../') + '\n</html>\n')
         os.makedirs(os.path.join(SITE, plain), exist_ok=True)
@@ -534,7 +523,7 @@ def main():
     with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
         json.dump(strings, f, ensure_ascii=False, indent=1)
     # jpnm-review is built apart (build_public_review.py) and lives on the live site; its /ja/ path is made here
-    for folder in sorted({f for _, f in PAGES.values()} | {'', 'join', 'sources', 'updates', 'jpnm-review'} | {f for _, f in LAB} | ({'workspace'} if with_ws else set())):
+    for folder in sorted({f for _, f in PAGES.values()} | {'', 'join', 'sources', 'updates', 'jpnm-review'} | {f for _, f in LAB + OTHER_PAGES} | ({'workspace'} if with_ws else set())):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../' * (folder.count('/') + 2) + folder + '/' if folder else '../'

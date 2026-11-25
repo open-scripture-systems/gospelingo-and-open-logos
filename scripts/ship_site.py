@@ -154,6 +154,7 @@ def main():
         draft += ['--ja', os.environ['OWS_JA']]
     run(sys.executable, 'scripts/build_site.py', *draft)
     run(sys.executable, '-m', 'unittest', 'discover', '-s', 'tests')
+    run(sys.executable, 'scripts/check_design.py', '--require-site')  # every page built for release has the EN / JA / larger text controls
     tmp = tempfile.mkdtemp(prefix='ows-ship-')
     live = os.path.join(tmp, 'site')
     run('git', *CRED, 'clone', '-q', '--depth', '3', REPO, live)

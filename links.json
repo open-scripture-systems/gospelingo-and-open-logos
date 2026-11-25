@@ -47,7 +47,9 @@
   "lab/translation-system/",
   "ja/lab/",
   "ja/lab/translation-benchmark/",
-  "ja/lab/translation-system/"
+  "ja/lab/translation-system/",
+  "design/",
+  "ja/design/"
  ],
  "not_live_yet": [
   "lab/",
@@ -55,7 +57,9 @@
   "lab/translation-system/",
   "ja/lab/",
   "ja/lab/translation-benchmark/",
-  "ja/lab/translation-system/"
+  "ja/lab/translation-system/",
+  "design/",
+  "ja/design/"
  ],
  "artifacts": [
   {

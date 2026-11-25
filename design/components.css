@@ -1,0 +1,96 @@
+/* Open Scripture Systems components. Shared classes for hand-written pages (group home, Join us, Lab, sources, updates,
+   guides, the gallery). Every class starts with ows- so it never collides with a tool's own styles.
+   Uses only the tokens in design/tokens.css. Examples: design/gallery.html (published at /design/). */
+
+/* ---- Reading page ---- */
+.ows-page { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
+.ows-page .wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-5) var(--sp-8); padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.ows-page h2 { font-size: var(--fs-lg); margin: var(--sp-7) 0 0; scroll-margin-top: var(--sp-4); }
+.ows-page h3 { font-size: 17px; margin: var(--sp-5) 0 0; }
+.ows-page p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
+.ows-page .wrap a { color: var(--accent); }
+.ows-page .wrap a:focus-visible, .ows-page .wrap button:focus-visible, .ows-page .wrap summary:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.ows-lede { font-size: var(--fs-md); }
+.ows-muted { color: var(--ink-2); }
+html:lang(ja) .ows-page, html.owsja .ows-page { font-family: var(--body), var(--ja-sans); line-break: strict; }
+
+/* ---- Both languages written in the page (for a page written first in Japanese, or text the strings file cannot hold):
+        the build's language switch sets html.owsja; the other language's block is hidden ---- */
+html.owsja .ows-en, html:not(.owsja) .ows-ja { display: none !important; }
+
+/* ---- Buttons and button-like links ---- */
+.ows-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: var(--tap); padding: 10px 22px;
+  border-radius: var(--r-pill); border: 2px solid var(--accent); background: var(--sheet); color: var(--accent);
+  font: 650 var(--fs-base)/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.ows-page .wrap a.ows-btn { color: var(--accent); }
+.ows-btn-main, .ows-page .wrap a.ows-btn-main { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.ows-btn:hover { filter: brightness(1.08); }
+.ows-btn[disabled], .ows-btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; filter: none; }
+.ows-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-5) 0 0; }
+
+/* ---- Cards ---- */
+.ows-cards { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: 10px; }
+.ows-card { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-md); padding: var(--sp-4); }
+.ows-card > :first-child { margin-top: 0; }
+a.ows-card { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); text-decoration: none; color: var(--ink); }
+a.ows-card:hover { border-color: var(--accent); }
+a.ows-card b { font: 700 var(--fs-md) var(--greek); color: var(--accent); }
+a.ows-card span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 600px) { a.ows-card { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Verse block: Bible text with its reference and source ---- */
+.ows-verse { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--scripture); background: var(--sheet);
+  border-radius: 0 var(--r-md) var(--r-md) 0; max-width: var(--measure); }
+.ows-verse p { margin: 0; font-size: var(--fs-md); line-height: 1.7; }
+.ows-verse p:lang(ja) { font-family: var(--ja-serif); }
+.ows-verse p:lang(grc), .ows-verse p:lang(el) { font-family: var(--greek); }
+.ows-verse p:lang(he), .ows-verse p:lang(hbo) { font-family: var(--hebrew); direction: rtl; text-align: right; font-size: 1.25em; }
+.ows-verse cite { display: block; margin-top: var(--sp-2); font: 500 var(--fs-sm) var(--font-ui); font-style: normal; color: var(--ink-2); }
+.ows-verse .ows-added { color: var(--added); font-style: italic; }
+
+/* ---- Original-language word chip: the word, its gloss, its number ---- */
+.ows-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 0; padding: 0; list-style: none; }
+.ows-chip { display: inline-flex; align-items: baseline; gap: 6px; min-height: var(--tap); padding: 6px 14px; border-radius: var(--r-pill);
+  border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); text-decoration: none; }
+a.ows-chip:hover { border-color: var(--accent); }
+.ows-chip .w { font: 600 var(--fs-md) var(--greek); }
+.ows-chip .w:lang(he), .ows-chip .w:lang(hbo) { font-family: var(--hebrew); font-size: 1.2em; }
+.ows-chip .g { font-size: var(--fs-sm); color: var(--ink-2); }
+.ows-chip .n { font: 500 var(--fs-sm) var(--mono); color: var(--ink-2); }
+
+/* ---- Labels: what a piece of text is ---- */
+.ows-label { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 2px 10px; border-radius: var(--r-pill); border: 1.5px solid currentColor;
+  font: 650 var(--fs-sm)/1.5 var(--font-ui); background: var(--sheet); vertical-align: middle; }
+.ows-label-scripture { color: var(--scripture); }
+.ows-label-added { color: var(--added); border-style: dashed; }
+.ows-label-conflict { color: var(--conflict); }
+.ows-label-draft { color: var(--draft-ink); background: var(--draft-bg); border-color: var(--draft-line); }
+.ows-label-beta { color: var(--ink); border-style: dashed; border-width: 2px; }
+
+/* ---- Tables: scroll sideways inside their box, never the page ---- */
+.ows-table-wrap { overflow-x: auto; margin: var(--sp-4) 0 0; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); }
+.ows-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.ows-table caption { text-align: left; padding: var(--sp-3) var(--sp-4) 0; font-weight: 650; }
+.ows-table th, .ows-table td { padding: 10px var(--sp-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.ows-table th { font: 650 var(--fs-sm) var(--font-ui); color: var(--ink-2); }
+.ows-table tr:last-child td { border-bottom: 0; }
+
+/* ---- Notes ---- */
+.ows-note { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); border: 1px solid var(--rule); background: var(--sheet); max-width: var(--measure); }
+.ows-note > :first-child { margin-top: 0; }
+.ows-note-small { font-size: var(--fs-sm); color: var(--ink-2); background: none; border: 0; padding: 0; }
+
+/* ---- Draft banner: on top of anything machine-made or not yet checked ---- */
+.ows-draft { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border: 2px dashed var(--draft-line); border-radius: var(--r-md);
+  background: var(--draft-bg); color: var(--draft-ink); font-weight: 600; max-width: var(--measure); }
+.ows-draft p { margin: 0; color: inherit; }
+
+/* ---- Feature panel: one thing shown as an app, dark in both themes ---- */
+.ows-feature { padding: 20px; border-radius: var(--r-lg); background: var(--feature-bg); color: var(--feature-ink); margin: var(--sp-5) 0 0; }
+.ows-feature h2, .ows-feature h3 { color: var(--feature-ink); margin-top: 0; }
+.ows-feature p { color: var(--feature-muted); }
+.ows-feature .ows-btn { background: var(--feature-cta); border-color: var(--feature-cta); color: var(--feature-cta-ink); }
+.ows-feature .ows-btn:focus-visible { outline-color: var(--feature-ink); }
+
+/* ---- Larger text: the whole page is zoomed by the build's text-size rules; components only add room ---- */
+html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { line-height: 1.75; }

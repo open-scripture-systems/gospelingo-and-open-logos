@@ -2,9 +2,10 @@ PY ?= python3
 
 .PHONY: check site preview stage stage-layout ship ship-dry
 
-# Tests, then every permanent link (links.json) on the live site and the shared artifact links.
+# Tests, the design system lint (design/README.md), then every permanent link (links.json) on the live site and the shared artifact links.
 check:
 	$(PY) -m unittest discover -s tests
+	$(PY) scripts/check_design.py
 	$(PY) scripts/check_links.py
 
 # The whole site in site/ (needs the exports and build_pages.py first, see README). Draft alignment labelled.

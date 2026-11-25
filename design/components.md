@@ -1,0 +1,140 @@
+# Components
+
+Live examples: `/design/` on the site (source `design/gallery.html`). Styles: `design/components.css`, which the build
+puts on every hand-written page. Every class starts with `ows-`. Colors and sizes come only from `design/tokens.css`.
+
+## Header controls (every page, built in)
+
+The build adds the header to every page; never copy it by hand. Markup (`site_parts.CONTROLS`):
+
+```html
+<div class="owsctl" data-ows-controls role="group" aria-label="Language and text size">
+  <span class="owsseg" role="group" aria-label="Language / 言語">
+    <button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+  </span>
+  <button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false">
+    <span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button>
+</div>
+```
+
+- Top right of the header on every page and every width. The lint fails a page without it.
+- Each button is at least 44 pixels square, has a visible 3 pixel focus ring, and states its state with `aria-pressed`.
+- The language script sets which language button is pressed; the text-size script sets the label (Larger text, Normal
+  text) and the Japanese layer translates it.
+
+## Reading page
+
+`<body class="ows-page">` and `<div class="wrap">`: paper background, ink text, 760 pixel column, 62 character lines.
+`.ows-lede` for the opening sentence, `.ows-muted` for secondary text.
+
+## Buttons
+
+```html
+<a class="ows-btn ows-btn-main" href="...">Join us</a>
+<a class="ows-btn" href="...">Open the study tools</a>
+```
+
+- One `ows-btn-main` per screen at most. A link that goes somewhere is an `<a>`; an action on the page is a `<button>`.
+- Disabled: the `disabled` attribute (or `aria-disabled="true"` on a link), and say why nearby.
+- Group buttons in `<div class="ows-row">`.
+
+## Cards
+
+```html
+<ul class="ows-cards">
+  <li><a class="ows-card" href="..."><b>Word Study</b><span>What it helps you do.</span></a></li>
+  <li class="ows-card"><b>Title</b><p class="ows-muted">Facts that belong together.</p></li>
+</ul>
+```
+
+A link card puts the name first and one sentence on what it does; on phones the two stack.
+
+## Verse block
+
+```html
+<blockquote class="ows-verse">
+  <p lang="ja">初めに言があった。</p>
+  <cite>John 1:1, Kougo-yaku (1955)</cite>
+</blockquote>
+```
+
+- Always a reference and the translation's name in `<cite>`; quote only texts the sources page lists.
+- `lang` picks the face: `ja` (Japanese serif), `grc` (Greek), `hbo` or `he` (Hebrew, right to left).
+- Words the translation added: `<span class="ows-added">was</span>` (italic and the added color), and say so in a label
+  or the cite.
+
+## Original-language word chip
+
+```html
+<ul class="ows-chips">
+  <li><a class="ows-chip" href="..."><span class="w" lang="grc">λόγος</span><span class="g">word</span><span class="n">G3056</span></a></li>
+</ul>
+```
+
+The word (with its `lang`), a short gloss, then the Strong's number in mono. A chip is a link to the word's study.
+
+## Labels
+
+```html
+<span class="ows-label ows-label-scripture">Scripture</span>
+<span class="ows-label ows-label-added">Added</span>
+<span class="ows-label ows-label-conflict">Conflicts</span>
+<span class="ows-label ows-label-draft">Draft</span>
+<span class="ows-label ows-label-beta">Under construction</span>
+```
+
+Every label is a word; color only supports it (added also has a dashed border). Use Scripture for Bible text, Added for
+words not in the source (a translation's additions, machine work), Conflicts where sources disagree, Draft for anything
+not yet checked by a person, Under construction for Lab pages.
+
+## Tables
+
+```html
+<div class="ows-table-wrap">
+  <table class="ows-table">
+    <caption>What the table shows</caption>
+    <thead><tr><th scope="col">Text</th>...</tr></thead>
+    <tbody>...</tbody>
+  </table>
+</div>
+```
+
+A caption always; `scope` on header cells. A wide table scrolls inside its box, never the page. On phones prefer cards
+(sources page) when there are more than three columns.
+
+## Notes
+
+`<div class="ows-note"><p>...</p></div>` for context a reader may need; `<p class="ows-note-small">` for a line under a
+section (when it was last checked, a licence).
+
+## Draft banner
+
+```html
+<div class="ows-draft" role="note"><p>Draft. This is machine work that a person has not checked yet.</p></div>
+```
+
+At the top of anything machine-made or unchecked, before the content it describes. Say what is a draft and who has not
+checked it yet; promise nothing about when.
+
+## Feature panel
+
+`<div class="ows-feature">` with a heading, a sentence and one `ows-btn`: one thing shown as an app (the Study Workspace
+card on the tool shelf). At most one per page.
+
+## Both languages in the page
+
+`<div class="ows-en">...</div><div class="ows-ja" lang="ja">...</div>`: the language switch shows one. Use only when the
+strings file (`frontends/i18n/ja.json`) cannot hold the text, such as a page written first in Japanese.
+
+## Footer, feedback button, updates notice (built in)
+
+The build adds the footer (sources and licences, no data collected, updates, the group's name), the feedback button
+(bottom right) and the updates notice (top, until read). They use the `--ows-*` tokens. Do not add another footer.
+
+## Notes for maintainers
+
+- `frontends/home/index.html` (the tool shelf) now relies on the tokens the build injects. Publishing it again as a
+  standalone claude.ai artifact would need `design/tokens.css` pasted into its head.
+- A new page that needs a helper from the build: the page list in `scripts/build_site.py` (`OTHER_PAGES`) gives it the
+  whole chrome; there is nothing to copy.
