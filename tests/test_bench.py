@@ -240,6 +240,7 @@ class EndToEnd(unittest.TestCase):
             json.dump({'target': 'fx-en', 'reviews': [
                 {'item': 'cr-jhn-1-1', 'answer': 'yes', 'reviewer': 'a'},
                 {'item': 'cr-jhn-1-1', 'answer': 'no', 'reviewer': 'b'},
+                {'item': 'cr-jhn-20-28', 'answer': 'no', 'reviewer': 'a'},
                 {'item': 'cr-jhn-20-28', 'answer': 'yes', 'reviewer': 'a'}]}, f)
         old = textio.REVIEWS
         textio.REVIEWS = reviews
@@ -250,7 +251,8 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(h['status'], 'partial')
         self.assertEqual(h['answered'], 2)
         self.assertEqual(h['reviewers_disagree'], ['cr-jhn-1-1'])
-        self.assertEqual(h['items_answered_no'], ['cr-jhn-1-1'])
+        self.assertEqual(h['items_answered_no'], ['cr-jhn-1-1'])  # cr-jhn-20-28: reviewer a changed no to yes
+        self.assertEqual(h['answers'], {'yes': 1, 'no': 0, 'ambiguous': 0, 'na': 0})
 
 
 class PublishedResults(unittest.TestCase):

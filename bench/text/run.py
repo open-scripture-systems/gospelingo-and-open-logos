@@ -105,17 +105,21 @@ def human_reviews(tid, set_name):
             for a in json.load(f).get('reviews', []):
                 if a.get('item') in ids and a.get('answer') in ('yes', 'no', 'ambiguous', 'na'):
                     answers.setdefault(a['item'], []).append(a)
+    # each reviewer's latest answer counts; an item where reviewers' latest answers differ is listed under
+    # reviewers_disagree and not counted under any answer, so the counts never add up to more than 'answered'
     counts = {'yes': 0, 'no': 0, 'ambiguous': 0, 'na': 0}
-    disagree = []
+    disagree, said_no = [], []
     for item, lst in answers.items():
         latest = {}
         for a in lst:
             latest[a.get('reviewer', '')] = a['answer']
         vals = set(latest.values())
+        if 'no' in vals:
+            said_no.append(item)
         if len(vals) > 1:
             disagree.append(item)
-        for v in vals:
-            counts[v] += 1
+        else:
+            counts[vals.pop()] += 1
     return {
         'method': 'human review only; no automatic verdict exists for this dimension',
         'set_version': gt['version'],
@@ -124,7 +128,7 @@ def human_reviews(tid, set_name):
         'unrated': len(ids) - len(answers),
         'status': 'unrated' if not answers else ('complete' if len(answers) == len(ids) else 'partial'),
         'answers': counts,
-        'items_answered_no': sorted(i for i, lst in answers.items() if any(a['answer'] == 'no' for a in lst)),
+        'items_answered_no': sorted(said_no),
         'reviewers_disagree': sorted(disagree),
     }
 
