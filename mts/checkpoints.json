@@ -1,0 +1,90 @@
+{
+ "about": "MTS creed and cross checkpoints. CURATED: drafted by a model for the pilot, to be reviewed and owned by human editors and churches. A checkpoint is a question a human answers about a rendering; it never decides on its own. Triggers say when a checkpoint is shown for a verse (by verse ref, by Strong's number in the verse, or by a TAGNT proper-noun tag). Creed lines are the public-domain English texts of the Apostles' Creed and the Nicene Creed (381).",
+ "status": "draft, not reviewed",
+ "checkpoints": [
+  {
+   "id": "ADD-NOTHING",
+   "name": "Add nothing, take nothing away",
+   "source": "Rev 22:18-19; Deut 4:2; Prov 30:6",
+   "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+   "triggers": {"always": true}
+  },
+  {
+   "id": "KEEP-HISTORY",
+   "name": "Keep the history as content",
+   "source": "1 Cor 15:3-8; Luke 1:1-4; 1 John 4:2-3",
+   "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+   "triggers": {"morph_tags": ["P", "L", "LG", "PG", "G"], "refs": ["Luk.1.1", "Luk.1.2", "Luk.1.3", "Luk.1.4", "Jhn.1.14"]}
+  },
+  {
+   "id": "NIC-ONE-GOD",
+   "name": "One God, maker of all",
+   "source": "Nicene Creed: 'We believe in one God, the Father Almighty, maker of heaven and earth, of all things visible and invisible.'",
+   "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+   "triggers": {"strongs": ["G2316"]}
+  },
+  {
+   "id": "NIC-SON-IS-GOD",
+   "name": "The Son is truly God",
+   "source": "Nicene Creed: 'true God from true God, begotten, not made, of one Being with the Father.'",
+   "question": "Is the Word (or the Son) rendered as truly God, never 'a god', 'divine' in a lesser sense, or 'godlike'; and kept distinct from the Father ('with God')?",
+   "triggers": {"refs": ["Jhn.1.1", "Jhn.1.2", "Jhn.1.18"], "strongs_all": [["G5207", "G2316"]]}
+  },
+  {
+   "id": "NIC-NOT-MADE",
+   "name": "Through him all things were made; he was not made",
+   "source": "Nicene Creed: 'begotten, not made ... through him all things were made.'",
+   "question": "Does the rendering keep that all created things came into being through the Word, and avoid any wording that makes the Word himself a created thing?",
+   "triggers": {"refs": ["Jhn.1.3", "Jhn.1.10"]}
+  },
+  {
+   "id": "NIC-INCARNATION",
+   "name": "The Word truly became flesh",
+   "source": "Nicene Creed: 'was incarnate ... and became truly human.' Apostles' Creed: 'born of the virgin Mary.' 1 John 4:2",
+   "question": "Does the rendering say the Word really became a human being of flesh, not that he seemed to, wore a body, or only appeared?",
+   "triggers": {"strongs": ["G4561"], "refs": ["Jhn.1.14"]}
+  },
+  {
+   "id": "TRINITY",
+   "name": "Father, Son and Holy Spirit",
+   "source": "Nicene Creed: 'We believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father, who with the Father and the Son is worshiped and glorified.'",
+   "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+   "triggers": {"strongs": ["G4151", "G3962"], "refs": ["Mrk.1.10", "Mrk.1.11"]}
+  },
+  {
+   "id": "CROSS-SIN-REPENT",
+   "name": "Sin and repentance are not softened",
+   "source": "Gal 5:11; 1 Cor 1:18-25; Mark 1:15",
+   "question": "Are sin, repentance and forgiveness rendered with their full weight (a turning of the whole person to God, real wrongs against God), not softened to mistakes, regret, self-improvement or a change of opinion; and do commands stay commands?",
+   "triggers": {"strongs": ["G0266", "G3340", "G3341", "G0859", "G0264"]}
+  },
+  {
+   "id": "CHRIST-ALONE",
+   "name": "Christ alone",
+   "source": "John 14:6; Acts 4:12; Apostles' Creed: 'and in Jesus Christ, his only Son, our Lord.'",
+   "question": "Does the rendering keep Jesus as the unique way to the Father (the only Son, the one who makes God known), without widening it to many ways or narrowing who may come?",
+   "triggers": {"strongs": ["G3439"], "refs": ["Jhn.1.12", "Jhn.1.17", "Jhn.1.18"]}
+  },
+  {
+   "id": "MESSIAH-SON",
+   "name": "Jesus is the Messiah, the Son of God",
+   "source": "Mark 1:1; Matt 16:16; Apostles' Creed: 'his only Son, our Lord.'",
+   "question": "Is 'Christ' kept as the title Messiah (the anointed King Israel waited for), not a surname, and is 'Son of God' kept as a title of who Jesus is, not 'a son of a god' or 'a godly man'?",
+   "triggers": {"strongs": ["G5547", "G5207"]}
+  },
+  {
+   "id": "GOSPEL-KINGDOM",
+   "name": "The gospel and the kingdom of God",
+   "source": "Mark 1:14-15; 1 Cor 15:1-4",
+   "question": "Is the good news kept as news of what God has done and is doing in Jesus, and the kingdom as God's own reign arriving, not a political party, a state of mind or human effort?",
+   "triggers": {"strongs": ["G2098", "G0932", "G2097"]}
+  },
+  {
+   "id": "NO-ANTI-JUDAISM",
+   "name": "Keep the Jewish setting without contempt",
+   "source": "Rom 9:4-5; John 4:22; Rom 11:1",
+   "question": "Are Moses, the Law, Israel's prophets and the Jewish people rendered as God's own gift and history, without wording that sets them up as the enemy (for example 'but' where the Greek has no contrast)?",
+   "triggers": {"strongs": ["G3475", "G3551", "G2268", "G2453", "G2474", "G4396"]}
+  }
+ ]
+}

@@ -1,0 +1,4552 @@
+{
+ "mts_version": "pilot-0.1",
+ "stage": "a+b: source text, variants, source meaning layer",
+ "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
+ "passage": "Mrk.1.1-15",
+ "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants.",
+ "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
+ "provenance_key": {
+  "auto": "read or computed from TAGNT by mts/meaning.py",
+  "curated": "from mts/checkpoints.json or mts/context_notes.json; written by a model or a person, needs human review",
+  "model-draft": "written by a model; not final until a human approves it",
+  "human": "approved by a named human reviewer"
+ },
+ "verses": [
+  {
+   "ref": "Mrk.1.1",
+   "stage_a": {
+    "base_text": "Ἀρχὴ τοῦ εὐαγγελίου Ἰησοῦ Χριστοῦ υἱοῦ τοῦ θεοῦ·",
+    "variants": [
+     {
+      "n": 6,
+      "greek": "υἱοῦ",
+      "gloss": "Son",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "SBL",
+       "WH"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 7,
+      "greek": "τοῦ",
+      "gloss": "<the>",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 8,
+      "greek": "θεοῦ·",
+      "gloss": "of God;",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "SBL",
+       "WH"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.1.c1",
+      "greek": "Ἀρχὴ τοῦ εὐαγγελίου Ἰησοῦ Χριστοῦ υἱοῦ τοῦ θεοῦ·",
+      "tagnt_gloss": "[The] beginning of the gospel of Jesus Christ Son <the> of God;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Ἀρχὴ",
+        "translit": "Archē",
+        "lemma": "ἀρχή",
+        "strong": "G0746",
+        "sense": "beginning",
+        "gloss_in_context": "[The] beginning",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "of the",
+        "morph": "T-GSN",
+        "grammar": "article, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "εὐαγγελίου",
+        "translit": "euangeliou",
+        "lemma": "εὐαγγέλιον",
+        "strong": "G2098",
+        "sense": "gospel",
+        "gloss_in_context": "gospel",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "Ἰησοῦ",
+        "translit": "Iēsou",
+        "lemma": "Ἰησοῦς",
+        "strong": "G2424",
+        "sense": "Jesus/Joshua",
+        "gloss_in_context": "of Jesus",
+        "morph": "N-GSM-P",
+        "grammar": "noun, genitive singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "Χριστοῦ",
+        "translit": "Christou",
+        "lemma": "Χριστός",
+        "strong": "G5547",
+        "sense": "Christ",
+        "gloss_in_context": "Christ",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "υἱοῦ",
+        "translit": "huiou",
+        "lemma": "υἱός",
+        "strong": "G5207",
+        "sense": "son",
+        "gloss_in_context": "Son",
+        "morph": "N-GSM",
+        "grammar": "noun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "θεοῦ·",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "of God;",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "εὐαγγέλιον (G2098)",
+      "note": "Euangelion, 'good news'. In the Roman world the word was used for announcements such as a victory or an emperor's birthday; in Isaiah (40:9, 52:7) the herald brings good news that Israel's God reigns.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Ἰησοῦς (G2424)",
+      "note": "Iesous is the Greek form of the Hebrew name Yeshua (Joshua), which means 'the LORD saves'. A common Jewish name in the first century.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Χριστός (G5547)",
+      "note": "Christos is Greek for the Hebrew mashiach, 'anointed one'. In Israel kings (and priests) were anointed with oil; by the first century 'the Messiah' meant the promised King from David's line. It is a title, not a surname.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) P",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-SON-IS-GOD",
+      "name": "The Son is truly God",
+      "question": "Is the Word (or the Son) rendered as truly God, never 'a god', 'divine' in a lesser sense, or 'godlike'; and kept distinct from the Father ('with God')?",
+      "why_triggered": "words together G5207+G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "MESSIAH-SON",
+      "name": "Jesus is the Messiah, the Son of God",
+      "question": "Is 'Christ' kept as the title Messiah (the anointed King Israel waited for), not a surname, and is 'Son of God' kept as a title of who Jesus is, not 'a son of a god' or 'a godly man'?",
+      "why_triggered": "word(s) G5207, G5547",
+      "origin": "auto"
+     },
+     {
+      "id": "GOSPEL-KINGDOM",
+      "name": "The gospel and the kingdom of God",
+      "question": "Is the good news kept as news of what God has done and is doing in Jesus, and the kingdom as God's own reign arriving, not a political party, a state of mind or human effort?",
+      "why_triggered": "word(s) G2098",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.2",
+   "stage_a": {
+    "base_text": "καθὼς γέγραπται ἐν τῷ Ἠσαΐᾳ τῷ προφήτῃ· ἐγὼ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου, ὃς κατασκευάσει τὴν ὁδόν σου",
+    "variants": [
+     {
+      "n": 1,
+      "greek": "καθὼς",
+      "gloss": "Even as",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "Ὡς (t=Hōs) As - G5613=PRT in: TR+Byz"
+     },
+     {
+      "n": 4,
+      "greek": "τῷ",
+      "gloss": "<the>",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 5,
+      "greek": "Ἠσαΐᾳ",
+      "gloss": "Isaiah",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 6,
+      "greek": "τῷ",
+      "gloss": "in the",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "τοῖς (t=tois) in the - G3588=T-DPM in: TR+Byz"
+     },
+     {
+      "n": 7,
+      "greek": "προφήτῃ·",
+      "gloss": "prophet:",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "προφήταις (T=prophētais) prophets - G4396=N-DPM in: TR+Byz"
+     },
+     {
+      "n": 8,
+      "greek": "ἰδοὺ",
+      "gloss": "Behold",
+      "in_base": false,
+      "editions": [
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 9,
+      "greek": "ἐγὼ",
+      "gloss": "I myself",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 22,
+      "greek": "ἔμπροσθέν",
+      "gloss": "before",
+      "in_base": false,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 23,
+      "greek": "σου.",
+      "gloss": "of you.",
+      "in_base": false,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.2.c1",
+      "greek": "καθὼς γέγραπται ἐν τῷ Ἠσαΐᾳ τῷ προφήτῃ·",
+      "tagnt_gloss": "Even as it has been written in <the> Isaiah in the prophet:",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καθὼς",
+        "translit": "kathōs",
+        "lemma": "καθώς",
+        "strong": "G2531",
+        "sense": "as/just as",
+        "gloss_in_context": "Even as",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "γέγραπται",
+        "translit": "gegraptai",
+        "lemma": "γράφω",
+        "strong": "G1125",
+        "sense": "to write",
+        "gloss_in_context": "it has been written",
+        "morph": "V-RPI-3S",
+        "grammar": "verb, perfect passive indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "τῷ",
+        "translit": "tō",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-DSM",
+        "grammar": "article, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "Ἠσαΐᾳ",
+        "translit": "Ēsaia",
+        "lemma": "Ἡσαΐας",
+        "strong": "G2268",
+        "sense": "Isaiah",
+        "gloss_in_context": "Isaiah",
+        "morph": "N-DSM-P",
+        "grammar": "noun, dative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "τῷ",
+        "translit": "tō",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "in the",
+        "morph": "T-DSM",
+        "grammar": "article, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "προφήτῃ·",
+        "translit": "prophētē",
+        "lemma": "προφήτης",
+        "strong": "G4396",
+        "sense": "prophet",
+        "gloss_in_context": "prophet:",
+        "morph": "N-DSM",
+        "grammar": "noun, dative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.2.c2",
+      "greek": "ἐγὼ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου, ὃς κατασκευάσει τὴν ὁδόν σου",
+      "tagnt_gloss": "I myself send the messenger of Mine before face of You, who will prepare the way of You",
+      "words": [
+       {
+        "n": 9,
+        "greek": "ἐγὼ",
+        "translit": "egō",
+        "lemma": "ἐγώ",
+        "strong": "G1473",
+        "sense": "I/we",
+        "gloss_in_context": "I myself",
+        "morph": "P-1NS",
+        "grammar": "personal pronoun, first person nominative singular",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἀποστέλλω",
+        "translit": "apostellō",
+        "lemma": "ἀποστέλλω",
+        "strong": "G0649",
+        "sense": "to send",
+        "gloss_in_context": "send",
+        "morph": "V-PAI-1S",
+        "grammar": "verb, present active indicative, first person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "ἄγγελόν",
+        "translit": "angelon",
+        "lemma": "ἄγγελος",
+        "strong": "G0032",
+        "sense": "angel",
+        "gloss_in_context": "messenger",
+        "morph": "N-ASM",
+        "grammar": "noun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "μου",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "of Mine",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "πρὸ",
+        "translit": "pro",
+        "lemma": "πρό",
+        "strong": "G4253",
+        "sense": "before",
+        "gloss_in_context": "before",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "προσώπου",
+        "translit": "prosōpou",
+        "lemma": "πρόσωπον",
+        "strong": "G4383",
+        "sense": "face",
+        "gloss_in_context": "face",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "σου,",
+        "translit": "sou",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "of You,",
+        "morph": "P-2GS",
+        "grammar": "personal pronoun, second person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "ὃς",
+        "translit": "hos",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "who",
+        "morph": "R-NSM",
+        "grammar": "relative pronoun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "κατασκευάσει",
+        "translit": "kataskeuasei",
+        "lemma": "κατασκευάζω",
+        "strong": "G2680",
+        "sense": "to prepare",
+        "gloss_in_context": "will prepare",
+        "morph": "V-FAI-3S",
+        "grammar": "verb, future active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "ὁδόν",
+        "translit": "hodon",
+        "lemma": "ὁδός",
+        "strong": "G3598",
+        "sense": "road",
+        "gloss_in_context": "way",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 21,
+        "greek": "σου",
+        "translit": "sou",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "of You",
+        "morph": "P-2GS",
+        "grammar": "personal pronoun, second person genitive singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "the quotation",
+      "note": "The quoted words join Mal 3:1 (and Exod 23:20) with Isa 40:3; Mark names Isaiah, the major prophet, as the source of the combined promise. Readings vary here: older manuscripts say 'in Isaiah the prophet', later ones 'in the prophets'.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Ἡσαΐας (G2268)",
+      "note": "Isaiah: a prophet of Israel in the eighth century BC, whose book promises God's coming to save his people.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "προφήτης (G4396)",
+      "note": "Prophetes, 'prophet': a person who speaks a message from God.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἄγγελος (G0032)",
+      "note": "Angelos, 'messenger': a human messenger or a messenger from God (an angel).",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) P",
+      "origin": "auto"
+     },
+     {
+      "id": "NO-ANTI-JUDAISM",
+      "name": "Keep the Jewish setting without contempt",
+      "question": "Are Moses, the Law, Israel's prophets and the Jewish people rendered as God's own gift and history, without wording that sets them up as the enemy (for example 'but' where the Greek has no contrast)?",
+      "why_triggered": "word(s) G2268, G4396",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.3",
+   "stage_a": {
+    "base_text": "φωνὴ βοῶντος ἐν τῇ ἐρήμῳ ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ.¶",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.3.c1",
+      "greek": "φωνὴ βοῶντος ἐν τῇ ἐρήμῳ ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ.¶",
+      "tagnt_gloss": "[The] voice of one crying in the wilderness do prepare the way of [the] Lord, straight do make the paths of Him.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "φωνὴ",
+        "translit": "phōnē",
+        "lemma": "φωνή",
+        "strong": "G5456",
+        "sense": "voice/sound",
+        "gloss_in_context": "[The] voice",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "βοῶντος",
+        "translit": "boōntos",
+        "lemma": "βοάω",
+        "strong": "G0994",
+        "sense": "to cry out",
+        "gloss_in_context": "of one crying",
+        "morph": "V-PAP-GSM",
+        "grammar": "verb, present active participle, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "τῇ",
+        "translit": "tē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSF",
+        "grammar": "article, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἐρήμῳ",
+        "translit": "erēmō",
+        "lemma": "ἔρημος",
+        "strong": "G2048",
+        "sense": "deserted",
+        "gloss_in_context": "wilderness",
+        "morph": "A-DSF",
+        "grammar": "adjective, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἑτοιμάσατε",
+        "translit": "hetoimasate",
+        "lemma": "ἑτοιμάζω",
+        "strong": "G2090",
+        "sense": "to make ready",
+        "gloss_in_context": "do prepare",
+        "morph": "V-AAM-2P",
+        "grammar": "verb, aorist active imperative, second person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ὁδὸν",
+        "translit": "hodon",
+        "lemma": "ὁδός",
+        "strong": "G3598",
+        "sense": "road",
+        "gloss_in_context": "way",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "κυρίου,",
+        "translit": "kuriou",
+        "lemma": "κύριος",
+        "strong": "G2962",
+        "sense": "lord",
+        "gloss_in_context": "of [the] Lord,",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "εὐθείας",
+        "translit": "eutheias",
+        "lemma": "εὐθύς",
+        "strong": "G2117",
+        "sense": "straight/upright",
+        "gloss_in_context": "straight",
+        "morph": "A-APF",
+        "grammar": "adjective, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "ποιεῖτε",
+        "translit": "poieite",
+        "lemma": "ποιέω",
+        "strong": "G4160",
+        "sense": "to do/make",
+        "gloss_in_context": "do make",
+        "morph": "V-PAM-2P",
+        "grammar": "verb, present active imperative, second person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "τὰς",
+        "translit": "tas",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-APF",
+        "grammar": "article, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "τρίβους",
+        "translit": "tribous",
+        "lemma": "τρίβος",
+        "strong": "G5147",
+        "sense": "path",
+        "gloss_in_context": "paths",
+        "morph": "N-APF",
+        "grammar": "noun, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "αὐτοῦ.¶",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "of Him.",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "ἔρημος (G2048)",
+      "note": "Eremos, 'wilderness, desert': empty, dry land. Israel was tested in the wilderness for forty years; prophets announced God's new coming there (Isa 40:3).",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.4",
+   "stage_a": {
+    "base_text": "Ἐγένετο Ἰωάννης βαπτίζων ἐν τῇ ἐρήμῳ καὶ κηρύσσων βάπτισμα μετανοίας εἰς ἄφεσιν ἁμαρτιῶν.",
+    "variants": [
+     {
+      "n": 3,
+      "greek": "ὁ",
+      "gloss": "who",
+      "in_base": false,
+      "editions": [
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "NA28",
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 8,
+      "greek": "καὶ",
+      "gloss": "and",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "SBL",
+       "WH"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.4.c1",
+      "greek": "Ἐγένετο Ἰωάννης βαπτίζων ἐν τῇ ἐρήμῳ καὶ κηρύσσων βάπτισμα μετανοίας εἰς ἄφεσιν ἁμαρτιῶν.",
+      "tagnt_gloss": "Came John is baptizing in the wilderness and proclaiming [a] baptism of repentance for forgiveness of sins.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Ἐγένετο",
+        "translit": "Egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "Came",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "Ἰωάννης",
+        "translit": "Iōannēs",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "John",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "βαπτίζων",
+        "translit": "baptizōn",
+        "lemma": "βαπτίζω",
+        "strong": "G0907",
+        "sense": "to baptize",
+        "gloss_in_context": "is baptizing",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "τῇ",
+        "translit": "tē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSF",
+        "grammar": "article, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἐρήμῳ",
+        "translit": "erēmō",
+        "lemma": "ἔρημος",
+        "strong": "G2048",
+        "sense": "deserted",
+        "gloss_in_context": "wilderness",
+        "morph": "A-DSF",
+        "grammar": "adjective, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "κηρύσσων",
+        "translit": "kērussōn",
+        "lemma": "κηρύσσω",
+        "strong": "G2784",
+        "sense": "to preach",
+        "gloss_in_context": "proclaiming",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "βάπτισμα",
+        "translit": "baptisma",
+        "lemma": "βάπτισμα",
+        "strong": "G0908",
+        "sense": "baptism",
+        "gloss_in_context": "[a] baptism",
+        "morph": "N-ASN",
+        "grammar": "noun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "μετανοίας",
+        "translit": "metanoias",
+        "lemma": "μετάνοια",
+        "strong": "G3341",
+        "sense": "repentance",
+        "gloss_in_context": "of repentance",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "for",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "ἄφεσιν",
+        "translit": "aphesin",
+        "lemma": "ἄφεσις",
+        "strong": "G0859",
+        "sense": "forgiveness",
+        "gloss_in_context": "forgiveness",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἁμαρτιῶν.",
+        "translit": "hamartiōn",
+        "lemma": "ἁμαρτία",
+        "strong": "G0266",
+        "sense": "sin",
+        "gloss_in_context": "of sins.",
+        "morph": "N-GPF",
+        "grammar": "noun, genitive plural feminine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "John",
+      "note": "John (Hebrew Yohanan) was the son of the priest Zechariah (Luke 1). He preached in the wilderness near the Jordan, as the prophets had.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "βαπτίζω (G0907)",
+      "note": "Baptizo, 'to dip, immerse, wash'. Jews knew ritual washing in water; John's baptism was a once-for-all washing in the Jordan as a sign of turning back to God.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἔρημος (G2048)",
+      "note": "Eremos, 'wilderness, desert': empty, dry land. Israel was tested in the wilderness for forty years; prophets announced God's new coming there (Isa 40:3).",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "βάπτισμα (G0908)",
+      "note": "Baptisma, 'baptism, immersion': see baptizo.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "μετάνοια (G3341)",
+      "note": "Metanoia, 'repentance': in the Jewish setting (Hebrew shuv, 'turn back') a turning of the whole life back to God, shown in deeds, not only a feeling of regret.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἄφεσις (G0859)",
+      "note": "Aphesis, 'release, forgiveness': the cancelling of a debt or a wrong.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἁμαρτία (G0266)",
+      "note": "Hamartia, 'sin': wrong done against God, missing what God requires; not only a mistake.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) P",
+      "origin": "auto"
+     },
+     {
+      "id": "CROSS-SIN-REPENT",
+      "name": "Sin and repentance are not softened",
+      "question": "Are sin, repentance and forgiveness rendered with their full weight (a turning of the whole person to God, real wrongs against God), not softened to mistakes, regret, self-improvement or a change of opinion; and do commands stay commands?",
+      "why_triggered": "word(s) G0266, G0859, G3341",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.5",
+   "stage_a": {
+    "base_text": "καὶ ἐξεπορεύετο πρὸς αὐτὸν πᾶσα ἡ Ἰουδαία χώρα καὶ οἱ Ἱεροσολυμῖται πάντες, καὶ ἐβαπτίζοντο ὑπ᾽ αὐτοῦ ἐν τῷ Ἰορδάνῃ ποταμῷ ἐξομολογούμενοι τὰς ἁμαρτίας αὐτῶν.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.5.c1",
+      "greek": "καὶ ἐξεπορεύετο πρὸς αὐτὸν πᾶσα ἡ Ἰουδαία χώρα καὶ οἱ Ἱεροσολυμῖται πάντες, καὶ ἐβαπτίζοντο ὑπ᾽ αὐτοῦ ἐν τῷ Ἰορδάνῃ ποταμῷ ἐξομολογούμενοι τὰς ἁμαρτίας αὐτῶν.",
+      "tagnt_gloss": "And were going out to him all the of Judea region and <the> of Jerusalem all and were being baptized by him in the Jordan river confessing the sins of them.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἐξεπορεύετο",
+        "translit": "exeporeueto",
+        "lemma": "ἐκπορεύω",
+        "strong": "G1607",
+        "sense": "to depart",
+        "gloss_in_context": "were going out",
+        "morph": "V-INI-3S",
+        "grammar": "verb, imperfect middle or passive deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "πρὸς",
+        "translit": "pros",
+        "lemma": "πρός",
+        "strong": "G4314",
+        "sense": "to/with",
+        "gloss_in_context": "to",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "αὐτὸν",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "him",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "πᾶσα",
+        "translit": "pasa",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "all",
+        "morph": "A-NSF",
+        "grammar": "adjective, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἡ",
+        "translit": "hē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSF",
+        "grammar": "article, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "Ἰουδαία",
+        "translit": "Ioudaia",
+        "lemma": "Ἰουδαία",
+        "strong": "G2449",
+        "sense": "Judea",
+        "gloss_in_context": "of Judea",
+        "morph": "N-NSF-L",
+        "grammar": "noun, nominative singular feminine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "χώρα",
+        "translit": "chōra",
+        "lemma": "χώρα",
+        "strong": "G5561",
+        "sense": "country",
+        "gloss_in_context": "region",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "οἱ",
+        "translit": "hoi",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NPM",
+        "grammar": "article, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "Ἱεροσολυμῖται",
+        "translit": "Hi'erosolumitai",
+        "lemma": "Ἱεροσολυμίτης",
+        "strong": "G2415",
+        "sense": "of Jerusalem",
+        "gloss_in_context": "of Jerusalem",
+        "morph": "N-NPM-L",
+        "grammar": "noun, nominative plural masculine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "πάντες,",
+        "translit": "pantes",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "all",
+        "morph": "A-NPM",
+        "grammar": "adjective, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἐβαπτίζοντο",
+        "translit": "ebaptizonto",
+        "lemma": "βαπτίζω",
+        "strong": "G0907",
+        "sense": "to baptize",
+        "gloss_in_context": "were being baptized",
+        "morph": "V-IPI-3P",
+        "grammar": "verb, imperfect passive indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "ὑπ᾽",
+        "translit": "hup᾽",
+        "lemma": "ὑπό",
+        "strong": "G5259",
+        "sense": "by/under",
+        "gloss_in_context": "by",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "αὐτοῦ",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "him",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "τῷ",
+        "translit": "tō",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSM",
+        "grammar": "article, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "Ἰορδάνῃ",
+        "translit": "Iordanē",
+        "lemma": "Ἰορδάνης",
+        "strong": "G2446",
+        "sense": "Jordan",
+        "gloss_in_context": "Jordan",
+        "morph": "N-DSM-L",
+        "grammar": "noun, dative singular masculine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "ποταμῷ",
+        "translit": "potamō",
+        "lemma": "ποταμός",
+        "strong": "G4215",
+        "sense": "river",
+        "gloss_in_context": "river",
+        "morph": "N-DSM",
+        "grammar": "noun, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 21,
+        "greek": "ἐξομολογούμενοι",
+        "translit": "exomologoumenoi",
+        "lemma": "ἐξομολογέομαι",
+        "strong": "G1843",
+        "sense": "to agree",
+        "gloss_in_context": "confessing",
+        "morph": "V-PMP-NPM",
+        "grammar": "verb, present middle participle, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 22,
+        "greek": "τὰς",
+        "translit": "tas",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-APF",
+        "grammar": "article, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 23,
+        "greek": "ἁμαρτίας",
+        "translit": "hamartias",
+        "lemma": "ἁμαρτία",
+        "strong": "G0266",
+        "sense": "sin",
+        "gloss_in_context": "sins",
+        "morph": "N-APF",
+        "grammar": "noun, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 24,
+        "greek": "αὐτῶν.",
+        "translit": "autōn",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "of them.",
+        "morph": "P-GPM",
+        "grammar": "personal pronoun, genitive plural masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "Ἰουδαία (G2449)",
+      "note": "Judea: the southern region of the land of Israel, around Jerusalem.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "βαπτίζω (G0907)",
+      "note": "Baptizo, 'to dip, immerse, wash'. Jews knew ritual washing in water; John's baptism was a once-for-all washing in the Jordan as a sign of turning back to God.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Ἰορδάνης (G2446)",
+      "note": "The Jordan River runs from the Sea of Galilee to the Dead Sea. Israel crossed it into the promised land (Josh 3).",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἁμαρτία (G0266)",
+      "note": "Hamartia, 'sin': wrong done against God, missing what God requires; not only a mistake.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) L",
+      "origin": "auto"
+     },
+     {
+      "id": "CROSS-SIN-REPENT",
+      "name": "Sin and repentance are not softened",
+      "question": "Are sin, repentance and forgiveness rendered with their full weight (a turning of the whole person to God, real wrongs against God), not softened to mistakes, regret, self-improvement or a change of opinion; and do commands stay commands?",
+      "why_triggered": "word(s) G0266",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.6",
+   "stage_a": {
+    "base_text": "καὶ ἦν ὁ Ἰωάννης ἐνδεδυμένος τρίχας καμήλου καὶ ζώνην δερματίνην περὶ τὴν ὀσφὺν αὐτοῦ καὶ ἐσθίων ἀκρίδας καὶ μέλι ἄγριον.",
+    "variants": [
+     {
+      "n": 1,
+      "greek": "καὶ",
+      "gloss": "And",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 3,
+      "greek": "δὲ",
+      "gloss": "now",
+      "in_base": false,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.6.c1",
+      "greek": "καὶ ἦν ὁ Ἰωάννης ἐνδεδυμένος τρίχας καμήλου καὶ ζώνην δερματίνην περὶ τὴν ὀσφὺν αὐτοῦ καὶ ἐσθίων ἀκρίδας καὶ μέλι ἄγριον.",
+      "tagnt_gloss": "And was <the> John having clothed himself in hair of a camel and a belt of leather around the waist of him and he is eating locusts and honey wild.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "Ἰωάννης",
+        "translit": "Iōannēs",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "John",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἐνδεδυμένος",
+        "translit": "endedumenos",
+        "lemma": "ἐνδύω",
+        "strong": "G1746",
+        "sense": "to put on",
+        "gloss_in_context": "having clothed himself in",
+        "morph": "V-RMP-NSM",
+        "grammar": "verb, perfect middle participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τρίχας",
+        "translit": "trichas",
+        "lemma": "θρίξ",
+        "strong": "G2359",
+        "sense": "hair",
+        "gloss_in_context": "hair",
+        "morph": "N-APF",
+        "grammar": "noun, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "καμήλου",
+        "translit": "kamēlou",
+        "lemma": "κάμηλος",
+        "strong": "G2574",
+        "sense": "camel",
+        "gloss_in_context": "of a camel",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ζώνην",
+        "translit": "zōnēn",
+        "lemma": "ζώνη",
+        "strong": "G2223",
+        "sense": "belt/sash/girdle",
+        "gloss_in_context": "a belt",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "δερματίνην",
+        "translit": "dermatinēn",
+        "lemma": "δερμάτινος",
+        "strong": "G1193",
+        "sense": "made of leather",
+        "gloss_in_context": "of leather",
+        "morph": "A-ASF",
+        "grammar": "adjective, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "around",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ὀσφὺν",
+        "translit": "osphun",
+        "lemma": "ὀσφῦς",
+        "strong": "G3751",
+        "sense": "loins",
+        "gloss_in_context": "waist",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "αὐτοῦ",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "of him",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "ἐσθίων",
+        "translit": "esthiōn",
+        "lemma": "ἐσθίω",
+        "strong": "G2068",
+        "sense": "to eat",
+        "gloss_in_context": "he is eating",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "ἀκρίδας",
+        "translit": "akridas",
+        "lemma": "ἀκρίς",
+        "strong": "G0200",
+        "sense": "locust",
+        "gloss_in_context": "locusts",
+        "morph": "N-APF",
+        "grammar": "noun, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "μέλι",
+        "translit": "meli",
+        "lemma": "μέλι",
+        "strong": "G3192",
+        "sense": "honey",
+        "gloss_in_context": "honey",
+        "morph": "N-ASN",
+        "grammar": "noun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 21,
+        "greek": "ἄγριον.",
+        "translit": "agrion",
+        "lemma": "ἄγριος",
+        "strong": "G0066",
+        "sense": "wild",
+        "gloss_in_context": "wild.",
+        "morph": "A-ASN",
+        "grammar": "adjective, accusative singular neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "John's clothing and food",
+      "note": "A camel-hair garment and leather belt is how the prophet Elijah is described (2 Kgs 1:8); Malachi promised Elijah would come before the day of the LORD (Mal 4:5). Locusts and wild honey are wilderness food allowed by the Law (Lev 11:22).",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) P",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.7",
+   "stage_a": {
+    "base_text": "καὶ ἐκήρυσσεν λέγων· ἔρχεται ὁ ἰσχυρότερός μου ὀπίσω μου, οὗ οὐκ εἰμὶ ἱκανὸς κύψας λῦσαι τὸν ἱμάντα τῶν ὑποδημάτων αὐτοῦ.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.7.c1",
+      "greek": "καὶ ἐκήρυσσεν λέγων·",
+      "tagnt_gloss": "And he was preaching saying;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἐκήρυσσεν",
+        "translit": "ekērussen",
+        "lemma": "κηρύσσω",
+        "strong": "G2784",
+        "sense": "to preach",
+        "gloss_in_context": "he was preaching",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "λέγων·",
+        "translit": "legōn",
+        "lemma": "λέγω",
+        "strong": "G3004",
+        "sense": "to speak",
+        "gloss_in_context": "saying;",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.7.c2",
+      "greek": "ἔρχεται ὁ ἰσχυρότερός μου ὀπίσω μου, οὗ οὐκ εἰμὶ ἱκανὸς κύψας λῦσαι τὸν ἱμάντα τῶν ὑποδημάτων αὐτοῦ.",
+      "tagnt_gloss": "He comes who [is] mightier than I after me, of whom not I am sufficient having stooped down to untie the strap of the sandals of Him.",
+      "words": [
+       {
+        "n": 4,
+        "greek": "ἔρχεται",
+        "translit": "erchetai",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "He comes",
+        "morph": "V-PNI-3S",
+        "grammar": "verb, present middle or passive deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "who",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἰσχυρότερός",
+        "translit": "ischuroteros",
+        "lemma": "ἰσχυρός",
+        "strong": "G2478",
+        "sense": "strong",
+        "gloss_in_context": "[is] mightier",
+        "morph": "A-NSM-C",
+        "grammar": "adjective, nominative singular masculine, contracted form",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "μου",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "than I",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ὀπίσω",
+        "translit": "opisō",
+        "lemma": "ὀπίσω",
+        "strong": "G3694",
+        "sense": "after",
+        "gloss_in_context": "after",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "μου,",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "me,",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "οὗ",
+        "translit": "hou",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "of whom",
+        "morph": "R-GSM",
+        "grammar": "relative pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "οὐκ",
+        "translit": "ouk",
+        "lemma": "οὐ",
+        "strong": "G3756",
+        "sense": "no",
+        "gloss_in_context": "not",
+        "morph": "PRT-N",
+        "grammar": "particle, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "εἰμὶ",
+        "translit": "eimi",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "I am",
+        "morph": "V-PAI-1S",
+        "grammar": "verb, present active indicative, first person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "ἱκανὸς",
+        "translit": "hikanos",
+        "lemma": "ἱκανός",
+        "strong": "G2425",
+        "sense": "sufficient",
+        "gloss_in_context": "sufficient",
+        "morph": "A-NSM",
+        "grammar": "adjective, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "κύψας",
+        "translit": "kupsas",
+        "lemma": "κύπτω",
+        "strong": "G2955",
+        "sense": "to stoop/bend down",
+        "gloss_in_context": "having stooped down",
+        "morph": "V-AAP-NSM",
+        "grammar": "verb, aorist active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "λῦσαι",
+        "translit": "lusai",
+        "lemma": "λύω",
+        "strong": "G3089",
+        "sense": "to loose",
+        "gloss_in_context": "to untie",
+        "morph": "V-AAN",
+        "grammar": "verb, aorist active infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "ἱμάντα",
+        "translit": "himanta",
+        "lemma": "ἱμάς",
+        "strong": "G2438",
+        "sense": "leather strap",
+        "gloss_in_context": "strap",
+        "morph": "N-ASM",
+        "grammar": "noun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "of the",
+        "morph": "T-GPN",
+        "grammar": "article, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "ὑποδημάτων",
+        "translit": "hupodēmatōn",
+        "lemma": "ὑπόδημα",
+        "strong": "G5266",
+        "sense": "sandal",
+        "gloss_in_context": "sandals",
+        "morph": "N-GPN",
+        "grammar": "noun, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "αὐτοῦ.",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "of Him.",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "sandals",
+      "note": "Untying a master's sandals was the work of a household slave; John says he is not fit even for that.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.8",
+   "stage_a": {
+    "base_text": "ἐγὼ ἐβάπτισα ὑμᾶς ὕδατι, αὐτὸς δὲ βαπτίσει ὑμᾶς ἐν πνεύματι ἁγίῳ.¶",
+    "variants": [
+     {
+      "n": 2,
+      "greek": "μὲν",
+      "gloss": "indeed",
+      "in_base": false,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 5,
+      "greek": "ἐν",
+      "gloss": "in",
+      "in_base": false,
+      "editions": [
+       "Tyn",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "SBL",
+       "WH"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 11,
+      "greek": "ἐν",
+      "gloss": "with",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "WH"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.8.c1",
+      "greek": "ἐγὼ ἐβάπτισα ὑμᾶς ὕδατι, αὐτὸς δὲ βαπτίσει ὑμᾶς ἐν πνεύματι ἁγίῳ.¶",
+      "tagnt_gloss": "I myself baptized you water, He himself however will baptize you with [the] Spirit Holy.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἐγὼ",
+        "translit": "egō",
+        "lemma": "ἐγώ",
+        "strong": "G1473",
+        "sense": "I/we",
+        "gloss_in_context": "I myself",
+        "morph": "P-1NS",
+        "grammar": "personal pronoun, first person nominative singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐβάπτισα",
+        "translit": "ebaptisa",
+        "lemma": "βαπτίζω",
+        "strong": "G0907",
+        "sense": "to baptize",
+        "gloss_in_context": "baptized",
+        "morph": "V-AAI-1S",
+        "grammar": "verb, aorist active indicative, first person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ὑμᾶς",
+        "translit": "humas",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "you",
+        "morph": "P-2AP",
+        "grammar": "personal pronoun, second person accusative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ὕδατι,",
+        "translit": "hudati",
+        "lemma": "ὕδωρ, ὕδατος",
+        "strong": "G5204",
+        "sense": "water",
+        "gloss_in_context": "water,",
+        "morph": "N-DSN",
+        "grammar": "noun, dative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "αὐτὸς",
+        "translit": "autos",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "He himself",
+        "morph": "P-NSM",
+        "grammar": "personal pronoun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "δὲ",
+        "translit": "de",
+        "lemma": "δέ",
+        "strong": "G1161",
+        "sense": "but/and",
+        "gloss_in_context": "however",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "βαπτίσει",
+        "translit": "baptisei",
+        "lemma": "βαπτίζω",
+        "strong": "G0907",
+        "sense": "to baptize",
+        "gloss_in_context": "will baptize",
+        "morph": "V-FAI-3S",
+        "grammar": "verb, future active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ὑμᾶς",
+        "translit": "humas",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "you",
+        "morph": "P-2AP",
+        "grammar": "personal pronoun, second person accusative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "with",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "πνεύματι",
+        "translit": "pneumati",
+        "lemma": "πνεῦμα",
+        "strong": "G4151",
+        "sense": "spirit/breath",
+        "gloss_in_context": "[the] Spirit",
+        "morph": "N-DSN",
+        "grammar": "noun, dative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "ἁγίῳ.¶",
+        "translit": "hagiō",
+        "lemma": "ἅγιος",
+        "strong": "G0040",
+        "sense": "holy",
+        "gloss_in_context": "Holy.",
+        "morph": "A-DSN",
+        "grammar": "adjective, dative singular neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "βαπτίζω (G0907)",
+      "note": "Baptizo, 'to dip, immerse, wash'. Jews knew ritual washing in water; John's baptism was a once-for-all washing in the Jordan as a sign of turning back to God.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "πνεῦμα (G4151)",
+      "note": "Pneuma, 'spirit, breath, wind'. With 'holy' it is the Holy Spirit, God's own presence and power.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "word(s) G4151",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.9",
+   "stage_a": {
+    "base_text": "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ ἐβαπτίσθη εἰς τὸν Ἰορδάνην ὑπὸ Ἰωάννου.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.9.c1",
+      "greek": "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ ἐβαπτίσθη εἰς τὸν Ἰορδάνην ὑπὸ Ἰωάννου.",
+      "tagnt_gloss": "And it came to pass in those <the> days [that] came Jesus from Nazareth <the> of Galilee and was baptized in the Jordan by John.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Καὶ",
+        "translit": "Kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἐγένετο",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "it came to pass",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐκείναις",
+        "translit": "ekeinais",
+        "lemma": "ἐκεῖνος",
+        "strong": "G1565",
+        "sense": "that",
+        "gloss_in_context": "those",
+        "morph": "D-DPF",
+        "grammar": "demonstrative pronoun, dative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ταῖς",
+        "translit": "tais",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-DPF",
+        "grammar": "article, dative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἡμέραις",
+        "translit": "hēmerais",
+        "lemma": "ἡμέρα",
+        "strong": "G2250",
+        "sense": "day",
+        "gloss_in_context": "days",
+        "morph": "N-DPF",
+        "grammar": "noun, dative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἦλθεν",
+        "translit": "ēlthen",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "[that] came",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "Ἰησοῦς",
+        "translit": "Iēsous",
+        "lemma": "Ἰησοῦς",
+        "strong": "G2424",
+        "sense": "Jesus/Joshua",
+        "gloss_in_context": "Jesus",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἀπὸ",
+        "translit": "apo",
+        "lemma": "ἀπό",
+        "strong": "G0575",
+        "sense": "away from",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "Ναζαρὲτ",
+        "translit": "Nazaret",
+        "lemma": "Ναζαρέθ, Ναζαρά",
+        "strong": "G3478",
+        "sense": "Nazareth",
+        "gloss_in_context": "Nazareth",
+        "morph": "N-GSF-L",
+        "grammar": "noun, genitive singular feminine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τῆς",
+        "translit": "tēs",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSF",
+        "grammar": "article, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "Γαλιλαίας",
+        "translit": "Galilaias",
+        "lemma": "Γαλιλαία",
+        "strong": "G1056",
+        "sense": "Galilee",
+        "gloss_in_context": "of Galilee",
+        "morph": "N-GSF-L",
+        "grammar": "noun, genitive singular feminine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἐβαπτίσθη",
+        "translit": "ebaptisthē",
+        "lemma": "βαπτίζω",
+        "strong": "G0907",
+        "sense": "to baptize",
+        "gloss_in_context": "was baptized",
+        "morph": "V-API-3S",
+        "grammar": "verb, aorist passive indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "Ἰορδάνην",
+        "translit": "Iordanēn",
+        "lemma": "Ἰορδάνης",
+        "strong": "G2446",
+        "sense": "Jordan",
+        "gloss_in_context": "Jordan",
+        "morph": "N-ASM-L",
+        "grammar": "noun, accusative singular masculine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "ὑπὸ",
+        "translit": "hupo",
+        "lemma": "ὑπό",
+        "strong": "G5259",
+        "sense": "by/under",
+        "gloss_in_context": "by",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "Ἰωάννου.",
+        "translit": "Iōannou",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "John.",
+        "morph": "N-GSM-P",
+        "grammar": "noun, genitive singular masculine, name of a person",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "Ἰησοῦς (G2424)",
+      "note": "Iesous is the Greek form of the Hebrew name Yeshua (Joshua), which means 'the LORD saves'. A common Jewish name in the first century.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Ναζαρέθ, Ναζαρά (G3478)",
+      "note": "Nazareth: a small village in Galilee, Jesus' hometown.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Γαλιλαία (G1056)",
+      "note": "Galilee: the northern region of the land of Israel, around the Sea of Galilee; farming and fishing villages, a mixed Jewish and Gentile area.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "βαπτίζω (G0907)",
+      "note": "Baptizo, 'to dip, immerse, wash'. Jews knew ritual washing in water; John's baptism was a once-for-all washing in the Jordan as a sign of turning back to God.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Ἰορδάνης (G2446)",
+      "note": "The Jordan River runs from the Sea of Galilee to the Dead Sea. Israel crossed it into the promised land (Josh 3).",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) L, P",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.10",
+   "stage_a": {
+    "base_text": "καὶ εὐθὺς ἀναβαίνων ἐκ τοῦ ὕδατος εἶδεν σχιζομένους τοὺς οὐρανοὺς καὶ τὸ πνεῦμα ὡς περιστερὰν καταβαῖνον εἰς αὐτόν·",
+    "variants": [
+     {
+      "n": 4,
+      "greek": "ἐκ",
+      "gloss": "from",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ἀπὸ (t=apo) from - G0575=PREP in: TR+Byz"
+     },
+     {
+      "n": 14,
+      "greek": "ὡς",
+      "gloss": "as",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ὡσεὶ (t=hōsei) as - G5616=PREP in: TR+Byz"
+     },
+     {
+      "n": 17,
+      "greek": "εἰς",
+      "gloss": "upon",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ἐπ᾽ (t=ep᾽) upon - G1909=PREP in: TR+Byz"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.10.c1",
+      "greek": "καὶ εὐθὺς ἀναβαίνων ἐκ τοῦ ὕδατος εἶδεν σχιζομένους τοὺς οὐρανοὺς καὶ τὸ πνεῦμα ὡς περιστερὰν καταβαῖνον εἰς αὐτόν·",
+      "tagnt_gloss": "And immediately going up from the water he saw tearing open the heavens and the Spirit as a dove descending upon Him;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "εὐθὺς",
+        "translit": "euthus",
+        "lemma": "εὐθέως",
+        "strong": "G2112",
+        "sense": "immediately",
+        "gloss_in_context": "immediately",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἀναβαίνων",
+        "translit": "anabainōn",
+        "lemma": "ἀναβαίνω",
+        "strong": "G0305",
+        "sense": "to ascend",
+        "gloss_in_context": "going up",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐκ",
+        "translit": "ek",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GSN",
+        "grammar": "article, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ὕδατος",
+        "translit": "hudatos",
+        "lemma": "ὕδωρ, ὕδατος",
+        "strong": "G5204",
+        "sense": "water",
+        "gloss_in_context": "water",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "εἶδεν",
+        "translit": "eiden",
+        "lemma": "εἴδω",
+        "strong": "G1492",
+        "sense": "to perceive",
+        "gloss_in_context": "he saw",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "σχιζομένους",
+        "translit": "schizomenous",
+        "lemma": "σχίζω",
+        "strong": "G4977",
+        "sense": "to split",
+        "gloss_in_context": "tearing open",
+        "morph": "V-PPP-APM",
+        "grammar": "verb, present passive participle, accusative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "τοὺς",
+        "translit": "tous",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-APM",
+        "grammar": "article, accusative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "οὐρανοὺς",
+        "translit": "ouranous",
+        "lemma": "οὐρανός",
+        "strong": "G3772",
+        "sense": "heaven",
+        "gloss_in_context": "heavens",
+        "morph": "N-APM",
+        "grammar": "noun, accusative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASN",
+        "grammar": "article, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "πνεῦμα",
+        "translit": "pneuma",
+        "lemma": "πνεῦμα",
+        "strong": "G4151",
+        "sense": "spirit/breath",
+        "gloss_in_context": "Spirit",
+        "morph": "N-ASN",
+        "grammar": "noun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ὡς",
+        "translit": "hōs",
+        "lemma": "ὡς",
+        "strong": "G5613",
+        "sense": "which/how",
+        "gloss_in_context": "as",
+        "morph": "PRT",
+        "grammar": "particle",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "περιστερὰν",
+        "translit": "peristeran",
+        "lemma": "περιστερά",
+        "strong": "G4058",
+        "sense": "dove",
+        "gloss_in_context": "a dove",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "καταβαῖνον",
+        "translit": "katabainon",
+        "lemma": "καταβαίνω",
+        "strong": "G2597",
+        "sense": "to come/go down",
+        "gloss_in_context": "descending",
+        "morph": "V-PAP-ASN",
+        "grammar": "verb, present active participle, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "upon",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "αὐτόν·",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him;",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "heavens torn open",
+      "note": "Isaiah prayed 'Oh that you would tear the heavens and come down' (Isa 64:1). The dove may recall the Spirit over the waters at creation (Gen 1:2) and Noah's dove (Gen 8).",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "πνεῦμα (G4151)",
+      "note": "Pneuma, 'spirit, breath, wind'. With 'holy' it is the Holy Spirit, God's own presence and power.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "verse listed for this checkpoint; word(s) G4151",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.11",
+   "stage_a": {
+    "base_text": "καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν· σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός, ἐν σοὶ εὐδόκησα.¶",
+    "variants": [
+     {
+      "n": 15,
+      "greek": "σοὶ",
+      "gloss": "you",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ᾧ (T=hō) whom - G3739=R-DSM in: TR+Byz"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.11.c1",
+      "greek": "καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν·",
+      "tagnt_gloss": "And a voice came out of the heavens:",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "φωνὴ",
+        "translit": "phōnē",
+        "lemma": "φωνή",
+        "strong": "G5456",
+        "sense": "voice/sound",
+        "gloss_in_context": "a voice",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐγένετο",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "came",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐκ",
+        "translit": "ek",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "out of",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GPM",
+        "grammar": "article, genitive plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "οὐρανῶν·",
+        "translit": "ouranōn",
+        "lemma": "οὐρανός",
+        "strong": "G3772",
+        "sense": "heaven",
+        "gloss_in_context": "heavens:",
+        "morph": "N-GPM",
+        "grammar": "noun, genitive plural masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.11.c2",
+      "greek": "σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός, ἐν σοὶ εὐδόκησα.¶",
+      "tagnt_gloss": "You yourself are the Son of Mine the beloved, in you I am well pleased.",
+      "words": [
+       {
+        "n": 7,
+        "greek": "σὺ",
+        "translit": "su",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "You yourself",
+        "morph": "P-2NS",
+        "grammar": "personal pronoun, second person nominative singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "εἶ",
+        "translit": "ei",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "are",
+        "morph": "V-PAI-2S",
+        "grammar": "verb, present active indicative, second person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "υἱός",
+        "translit": "huios",
+        "lemma": "υἱός",
+        "strong": "G5207",
+        "sense": "son",
+        "gloss_in_context": "Son",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "μου",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "of Mine",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "ἀγαπητός,",
+        "translit": "agapētos",
+        "lemma": "ἀγαπητός",
+        "strong": "G0027",
+        "sense": "beloved",
+        "gloss_in_context": "beloved,",
+        "morph": "A-NSM",
+        "grammar": "adjective, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "σοὶ",
+        "translit": "soi",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "you",
+        "morph": "P-2DS",
+        "grammar": "personal pronoun, second person dative singular",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "εὐδόκησα.¶",
+        "translit": "eudokēsa",
+        "lemma": "εὐδοκέω",
+        "strong": "G2106",
+        "sense": "to delight",
+        "gloss_in_context": "I am well pleased.",
+        "morph": "V-AAI-1S",
+        "grammar": "verb, aorist active indicative, first person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "the voice",
+      "note": "The words echo Ps 2:7 (the King as God's son) and Isa 42:1 (the servant in whom God delights).",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     },
+     {
+      "id": "MESSIAH-SON",
+      "name": "Jesus is the Messiah, the Son of God",
+      "question": "Is 'Christ' kept as the title Messiah (the anointed King Israel waited for), not a surname, and is 'Son of God' kept as a title of who Jesus is, not 'a son of a god' or 'a godly man'?",
+      "why_triggered": "word(s) G5207",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.12",
+   "stage_a": {
+    "base_text": "Καὶ εὐθὺς τὸ πνεῦμα αὐτὸν ἐκβάλλει εἰς τὴν ἔρημον.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.12.c1",
+      "greek": "Καὶ εὐθὺς τὸ πνεῦμα αὐτὸν ἐκβάλλει εἰς τὴν ἔρημον.",
+      "tagnt_gloss": "And immediately the Spirit Him drives out into the wilderness.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Καὶ",
+        "translit": "Kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "εὐθὺς",
+        "translit": "euthus",
+        "lemma": "εὐθέως",
+        "strong": "G2112",
+        "sense": "immediately",
+        "gloss_in_context": "immediately",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSN",
+        "grammar": "article, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "πνεῦμα",
+        "translit": "pneuma",
+        "lemma": "πνεῦμα",
+        "strong": "G4151",
+        "sense": "spirit/breath",
+        "gloss_in_context": "Spirit",
+        "morph": "N-NSN",
+        "grammar": "noun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "αὐτὸν",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἐκβάλλει",
+        "translit": "ekballei",
+        "lemma": "ἐκβάλλω",
+        "strong": "G1544",
+        "sense": "to expel",
+        "gloss_in_context": "drives out",
+        "morph": "V-PAI-3S",
+        "grammar": "verb, present active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "into",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἔρημον.",
+        "translit": "erēmon",
+        "lemma": "ἔρημος",
+        "strong": "G2048",
+        "sense": "deserted",
+        "gloss_in_context": "wilderness.",
+        "morph": "A-ASF",
+        "grammar": "adjective, accusative singular feminine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "πνεῦμα (G4151)",
+      "note": "Pneuma, 'spirit, breath, wind'. With 'holy' it is the Holy Spirit, God's own presence and power.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἔρημος (G2048)",
+      "note": "Eremos, 'wilderness, desert': empty, dry land. Israel was tested in the wilderness for forty years; prophets announced God's new coming there (Isa 40:3).",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "word(s) G4151",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.13",
+   "stage_a": {
+    "base_text": "καὶ ἦν ἐν τῇ ἐρήμῳ ἡμέρας πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων· καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ.¶",
+    "variants": [
+     {
+      "n": 3,
+      "greek": "ἐκεῖ",
+      "gloss": "there",
+      "in_base": false,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.13.c1",
+      "greek": "καὶ ἦν ἐν τῇ ἐρήμῳ ἡμέρας πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων·",
+      "tagnt_gloss": "And He was in the wilderness days being tempted by <the> Satan And He was with the wild animals;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "He was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "τῇ",
+        "translit": "tē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSF",
+        "grammar": "article, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἐρήμῳ",
+        "translit": "erēmō",
+        "lemma": "ἔρημος",
+        "strong": "G2048",
+        "sense": "deserted",
+        "gloss_in_context": "wilderness",
+        "morph": "A-DSF",
+        "grammar": "adjective, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἡμέρας",
+        "translit": "hēmeras",
+        "lemma": "ἡμέρα",
+        "strong": "G2250",
+        "sense": "day",
+        "gloss_in_context": "days",
+        "morph": "N-APF",
+        "grammar": "noun, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "πειραζόμενος",
+        "translit": "peirazomenos",
+        "lemma": "πειράζω",
+        "strong": "G3985",
+        "sense": "to test/tempt",
+        "gloss_in_context": "being tempted",
+        "morph": "V-PPP-NSM",
+        "grammar": "verb, present passive participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ὑπὸ",
+        "translit": "hupo",
+        "lemma": "ὑπό",
+        "strong": "G5259",
+        "sense": "by/under",
+        "gloss_in_context": "by",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "σατανᾶ",
+        "translit": "satana",
+        "lemma": "Σατανᾶς",
+        "strong": "G4567",
+        "sense": "Satan",
+        "gloss_in_context": "Satan",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "He was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "μετὰ",
+        "translit": "meta",
+        "lemma": "μετά",
+        "strong": "G3326",
+        "sense": "with/after",
+        "gloss_in_context": "with",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GPN",
+        "grammar": "article, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "θηρίων·",
+        "translit": "thēriōn",
+        "lemma": "θηρίον",
+        "strong": "G2342",
+        "sense": "wild animal",
+        "gloss_in_context": "wild animals;",
+        "morph": "N-GPN",
+        "grammar": "noun, genitive plural neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.13.c2",
+      "greek": "καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ.¶",
+      "tagnt_gloss": "and the angels were ministering to Him.",
+      "words": [
+       {
+        "n": 18,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "οἱ",
+        "translit": "hoi",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NPM",
+        "grammar": "article, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "ἄγγελοι",
+        "translit": "angeloi",
+        "lemma": "ἄγγελος",
+        "strong": "G0032",
+        "sense": "angel",
+        "gloss_in_context": "angels",
+        "morph": "N-NPM",
+        "grammar": "noun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 21,
+        "greek": "διηκόνουν",
+        "translit": "diēkonoun",
+        "lemma": "διακονέω",
+        "strong": "G1247",
+        "sense": "to serve",
+        "gloss_in_context": "were ministering",
+        "morph": "V-IAI-3P",
+        "grammar": "verb, imperfect active indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 22,
+        "greek": "αὐτῷ.¶",
+        "translit": "autō",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "to Him.",
+        "morph": "P-DSM",
+        "grammar": "personal pronoun, dative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "forty days",
+      "note": "Forty recalls Israel's forty years in the wilderness and Moses' and Elijah's forty days (Exod 34:28; 1 Kgs 19:8).",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἔρημος (G2048)",
+      "note": "Eremos, 'wilderness, desert': empty, dry land. Israel was tested in the wilderness for forty years; prophets announced God's new coming there (Isa 40:3).",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Σατανᾶς (G4567)",
+      "note": "Satanas, from Hebrew satan, 'adversary, accuser': the chief enemy of God and his people.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἄγγελος (G0032)",
+      "note": "Angelos, 'messenger': a human messenger or a messenger from God (an angel).",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.14",
+   "stage_a": {
+    "base_text": "μετὰ δὲ τὸ παραδοθῆναι τὸν Ἰωάννην ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν κηρύσσων τὸ εὐαγγέλιον τοῦ θεοῦ",
+    "variants": [
+     {
+      "n": 1,
+      "greek": "Καὶ",
+      "gloss": "and",
+      "in_base": false,
+      "editions": [
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 3,
+      "greek": "δὲ",
+      "gloss": "And",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 17,
+      "greek": "τῆς",
+      "gloss": "<the>",
+      "in_base": false,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 18,
+      "greek": "βασιλείας",
+      "gloss": "kingdom",
+      "in_base": false,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.14.c1",
+      "greek": "μετὰ δὲ τὸ παραδοθῆναι τὸν Ἰωάννην ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν κηρύσσων τὸ εὐαγγέλιον τοῦ θεοῦ",
+      "tagnt_gloss": "after And the delivering up <the> of John came <the> Jesus into <the> Galilee proclaiming the gospel <the> of God",
+      "words": [
+       {
+        "n": 2,
+        "greek": "μετὰ",
+        "translit": "meta",
+        "lemma": "μετά",
+        "strong": "G3326",
+        "sense": "with/after",
+        "gloss_in_context": "after",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "δὲ",
+        "translit": "de",
+        "lemma": "δέ",
+        "strong": "G1161",
+        "sense": "but/and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASN",
+        "grammar": "article, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "παραδοθῆναι",
+        "translit": "paradothēnai",
+        "lemma": "παραδίδωμι",
+        "strong": "G3860",
+        "sense": "to deliver",
+        "gloss_in_context": "delivering up",
+        "morph": "V-APN",
+        "grammar": "verb, aorist passive infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "Ἰωάννην",
+        "translit": "Iōannēn",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "of John",
+        "morph": "N-ASM-P",
+        "grammar": "noun, accusative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἦλθεν",
+        "translit": "ēlthen",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "came",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "Ἰησοῦς",
+        "translit": "Iēsous",
+        "lemma": "Ἰησοῦς",
+        "strong": "G2424",
+        "sense": "Jesus/Joshua",
+        "gloss_in_context": "Jesus",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "into",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "Γαλιλαίαν",
+        "translit": "Galilaian",
+        "lemma": "Γαλιλαία",
+        "strong": "G1056",
+        "sense": "Galilee",
+        "gloss_in_context": "Galilee",
+        "morph": "N-ASF-L",
+        "grammar": "noun, accusative singular feminine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "κηρύσσων",
+        "translit": "kērussōn",
+        "lemma": "κηρύσσω",
+        "strong": "G2784",
+        "sense": "to preach",
+        "gloss_in_context": "proclaiming",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASN",
+        "grammar": "article, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "εὐαγγέλιον",
+        "translit": "euangelion",
+        "lemma": "εὐαγγέλιον",
+        "strong": "G2098",
+        "sense": "gospel",
+        "gloss_in_context": "gospel",
+        "morph": "N-ASN",
+        "grammar": "noun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "θεοῦ",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "of God",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "John arrested",
+      "note": "John was imprisoned by Herod Antipas, ruler of Galilee (Mark 6:17).",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Ἰησοῦς (G2424)",
+      "note": "Iesous is the Greek form of the Hebrew name Yeshua (Joshua), which means 'the LORD saves'. A common Jewish name in the first century.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Γαλιλαία (G1056)",
+      "note": "Galilee: the northern region of the land of Israel, around the Sea of Galilee; farming and fishing villages, a mixed Jewish and Gentile area.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "εὐαγγέλιον (G2098)",
+      "note": "Euangelion, 'good news'. In the Roman world the word was used for announcements such as a victory or an emperor's birthday; in Isaiah (40:9, 52:7) the herald brings good news that Israel's God reigns.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) L, P",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "GOSPEL-KINGDOM",
+      "name": "The gospel and the kingdom of God",
+      "question": "Is the good news kept as news of what God has done and is doing in Jesus, and the kingdom as God's own reign arriving, not a political party, a state of mind or human effort?",
+      "why_triggered": "word(s) G2098",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.15",
+   "stage_a": {
+    "base_text": "καὶ λέγων ὅτι πεπλήρωται ὁ καιρὸς καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ· μετανοεῖτε καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ.¶",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.15.c1",
+      "greek": "καὶ λέγων ὅτι πεπλήρωται ὁ καιρὸς καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ·",
+      "tagnt_gloss": "and saying that Has been fulfilled the time and has drawn near the kingdom <the> of God;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "λέγων",
+        "translit": "legōn",
+        "lemma": "λέγω",
+        "strong": "G3004",
+        "sense": "to speak",
+        "gloss_in_context": "saying",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ὅτι",
+        "translit": "hoti",
+        "lemma": "ὅτι",
+        "strong": "G3754",
+        "sense": "that/since",
+        "gloss_in_context": "that",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "πεπλήρωται",
+        "translit": "peplērōtai",
+        "lemma": "πληρόω",
+        "strong": "G4137",
+        "sense": "to fulfill",
+        "gloss_in_context": "Has been fulfilled",
+        "morph": "V-RPI-3S",
+        "grammar": "verb, perfect passive indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "καιρὸς",
+        "translit": "kairos",
+        "lemma": "καιρός",
+        "strong": "G2540",
+        "sense": "time/right time",
+        "gloss_in_context": "time",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἤγγικεν",
+        "translit": "ēngiken",
+        "lemma": "ἐγγίζω",
+        "strong": "G1448",
+        "sense": "to come near",
+        "gloss_in_context": "has drawn near",
+        "morph": "V-RAI-3S",
+        "grammar": "verb, perfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἡ",
+        "translit": "hē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSF",
+        "grammar": "article, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "βασιλεία",
+        "translit": "basileia",
+        "lemma": "βασιλεία",
+        "strong": "G0932",
+        "sense": "kingdom",
+        "gloss_in_context": "kingdom",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "θεοῦ·",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "of God;",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.15.c2",
+      "greek": "μετανοεῖτε καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ.¶",
+      "tagnt_gloss": "do repent and do believe in the gospel.",
+      "words": [
+       {
+        "n": 13,
+        "greek": "μετανοεῖτε",
+        "translit": "metanoeite",
+        "lemma": "μετανοέω",
+        "strong": "G3340",
+        "sense": "to repent",
+        "gloss_in_context": "do repent",
+        "morph": "V-PAM-2P",
+        "grammar": "verb, present active imperative, second person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "πιστεύετε",
+        "translit": "pisteuete",
+        "lemma": "πιστεύω",
+        "strong": "G4100",
+        "sense": "to trust (in)",
+        "gloss_in_context": "do believe",
+        "morph": "V-PAM-2P",
+        "grammar": "verb, present active imperative, second person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "τῷ",
+        "translit": "tō",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSN",
+        "grammar": "article, dative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "εὐαγγελίῳ.¶",
+        "translit": "euangeliō",
+        "lemma": "εὐαγγέλιον",
+        "strong": "G2098",
+        "sense": "gospel",
+        "gloss_in_context": "gospel.",
+        "morph": "N-DSN",
+        "grammar": "noun, dative singular neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "καιρός (G2540)",
+      "note": "Kairos, 'time, season': a set or decisive time, not just a date on a calendar.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἐγγίζω (G1448)",
+      "note": "Engizo, 'to come near': the perfect tense in Mark 1:15 says the kingdom has come near and is now at hand.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "βασιλεία (G0932)",
+      "note": "Basileia, 'kingdom, reign'. In the Jewish setting 'the kingdom of God' is God's own rule over his people and the world, promised by the prophets (for example Dan 2:44).",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "μετανοέω (G3340)",
+      "note": "Metanoeo, 'to repent': to turn the whole life back to God (Hebrew shuv). Not only to change one's mind or feel sorry.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "εὐαγγέλιον (G2098)",
+      "note": "Euangelion, 'good news'. In the Roman world the word was used for announcements such as a victory or an emperor's birthday; in Isaiah (40:9, 52:7) the herald brings good news that Israel's God reigns.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "CROSS-SIN-REPENT",
+      "name": "Sin and repentance are not softened",
+      "question": "Are sin, repentance and forgiveness rendered with their full weight (a turning of the whole person to God, real wrongs against God), not softened to mistakes, regret, self-improvement or a change of opinion; and do commands stay commands?",
+      "why_triggered": "word(s) G3340",
+      "origin": "auto"
+     },
+     {
+      "id": "GOSPEL-KINGDOM",
+      "name": "The gospel and the kingdom of God",
+      "question": "Is the good news kept as news of what God has done and is doing in Jesus, and the kingdom as God's own reign arriving, not a political party, a state of mind or human effort?",
+      "why_triggered": "word(s) G0932, G2098",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  }
+ ]
+}

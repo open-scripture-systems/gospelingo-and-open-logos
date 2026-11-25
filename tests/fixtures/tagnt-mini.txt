@@ -1,0 +1,142 @@
+TAGNT Mat-Jhn - Translators Amalgamated Greek NT -  STEPBible.org CC BY 4.0																
+Mrk.1.1#01=NKO	Ἀρχὴ (Archē)	[The] beginning	G0746=N-NSF	ἀρχή=beginning	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Principio	beginning	#01	G0746					
+Mrk.1.1#02=NKO	τοῦ (tou)	of the	G3588=T-GSN	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de la	the	#02»03:G2098	G3588_A					
+Mrk.1.1#03=NKO	εὐαγγελίου (euangeliou)	gospel	G2098=N-GSN	εὐαγγέλιον=gospel	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			buena noticia	gospel	#03	G2098					
+Mrk.1.1#04=NKO	Ἰησοῦ (Iēsou)	of Jesus	G2424G=N-GSM-P	Ἰησοῦς=Jesus/Joshua	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de Jesús	Jesus»Jesus|Jesus@Mat.1.1	#04	G2424					
+Mrk.1.1#05=NKO	Χριστοῦ (Christou)	Christ	G5547=N-GSM-T	Χριστός=Christ	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Ungido	Christ»Christ|Jesus@Mat.1.1	#05	G5547					
+Mrk.1.1#06=NKO	υἱοῦ (huiou)	Son	G5207=N-GSM	υἱός=son	NA28+NA27+Tyn+Treg+TR+Byz			Hijo	son	#06	G5207					
+Mrk.1.1#07=ko	τοῦ (tou)	<the>	G3588=T-GSM	ὁ=the/this/who	NA28+TR+Byz			de el	the	#07»08:G2316	G3588_b					
+Mrk.1.1#08=NKO	θεοῦ· (theou)	of God;	G2316=N-GSM-T	θεός=God	NA28+NA27+Tyn+Treg+TR+Byz			de Dios	God	#08	G2316					
+Mrk.1.2#01=N(k)O	καθὼς (kathōs)	Even as	G2531=CONJ	καθώς=as/just as	NA28+NA27+Tyn+SBL+WH+Treg	Ὡς (t=Hōs) As - G5613=PRT in: TR+Byz		Según como	as	#01	G2531	G5613				
+Mrk.1.2#02=NKO	γέγραπται (gegraptai)	it has been written	G1125=V-RPI-3S	γράφω=to write	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			ha sido escrito	it is written	#02	G1125					
+Mrk.1.2#03=NKO	ἐν (en)	in	G1722=PREP	ἐν=in/on/among	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			en	in	#03	G1722					
+Mrk.1.2#04=NO	τῷ (tō)	<the>	G3588=T-DSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg			el	the	#04»05:G2268	G3588_a		^ 			
+Mrk.1.2#05=NO	Ἠσαΐᾳ (Ēsaia)	Isaiah	G2268=N-DSM-P	Ἡσαΐας=Isaiah	NA28+NA27+Tyn+SBL+WH+Treg		Tyn: Ἡσαΐᾳ ; 	Isaías	Isaiah»Isaiah|Isaiah@2Ki.19.2	#05	G2268		^ τῷ   Ἠσαΐᾳ   (<i>tō Ēsaia</i>) '<the> Isaiah' is only in older manuscripts (NA28+NA27+Tyn+SBL+WH+Treg)			
+Mrk.1.2#06=N(k)O	τῷ (tō)	in the	G3588=T-DSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg	τοῖς (t=tois) in the - G3588=T-DPM in: TR+Byz		el	the	#06»07:G4396	G3588_B					
+Mrk.1.2#07=N(K)O	προφήτῃ· (prophētē)	prophet:	G4396=N-DSM	προφήτης=prophet	NA28+NA27+Tyn+SBL+WH+Treg	προφήταις (T=prophētais) prophets - G4396=N-DPM in: TR+Byz		vocero	prophet	#07	G4396		v προφήταις  (<i>prophētais</i>) 'prophets' occurs in traditional manuscripts (TR+Byz) instead of προφήτῃ·  (<i>prophētē</i>) 'prophet:' in older manuscripts (NA28+NA27+Tyn+SBL+WH+Treg)			
+Mrk.1.2#08=NKO	ἰδοὺ (idou)	Behold	G2400=INJ	ἰδού=look!	NA27+Tyn+SBL+WH+Treg+TR+Byz			Mira	look!	#08	G2400					
+Mrk.1.2#09=KO	ἐγὼ (egō)	I myself	G1473=P-1NS	ἐγώ=I/we	NA28+TR+Byz			yo	I	#09»10:G0649	G1473		^ ἐγὼ  (<i>egō</i>) 'I myself' is only in traditional manuscripts (NA28+TR+Byz)			
+Mrk.1.2#10=NKO	ἀποστέλλω (apostellō)	send	G0649=V-PAI-1S	ἀποστέλλω=to send	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estoy enviando como emisario	to send	#10	G0649					
+Mrk.1.2#11=NKO	τὸν (ton)	the	G3588=T-ASM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			a el	the	#11»12:G0032	G3588_C					
+Mrk.1.2#12=NKO	ἄγγελόν (angelon)	messenger	G0032H=N-ASM	ἄγγελος=angel	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			mensajero	: messenger»angel|1_messenger	#12	G0032					
+Mrk.1.2#13=NKO	μου (mou)	of Mine	G3165=P-1GS	ἐγώ=I/we	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de mí	my	#13«12:G0032	G3165	G3450				
+Mrk.1.2#14=NKO	πρὸ (pro)	before	G4253=PREP	πρό=before	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			delante de	before	#14	G4253					
+Mrk.1.2#15=NKO	προσώπου (prosōpou)	face	G4383=N-GSN	πρόσωπον=face	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			rostro	face	#15	G4383					
+Mrk.1.2#16=NKO	σου, (sou)	of You,	G4771=P-2GS	σύ=you	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de ti	your	#16«15:G4383	G4771_A	G4675				
+Mrk.1.2#17=NKO	ὃς (hos)	who	G3739=R-NSM	ὅς, ἥ=which	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			quien	which	#17»18:G2680	G3739					
+Mrk.1.2#18=NKO	κατασκευάσει (kataskeuasei)	will prepare	G2680=V-FAI-3S	κατασκευάζω=to prepare	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			preparará	to prepare	#18	G2680					
+Mrk.1.2#19=NKO	τὴν (tēn)	the	G3588=T-ASF	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			el	the	#19»20:G3598	G3588_D					
+Mrk.1.2#20=NKO	ὁδόν (hodon)	way	G3598=N-ASF	ὁδός=road	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			camino	road	#20	G3598					
+Mrk.1.2#21=NKO	σου (sou)	of You	G4771=P-2GS	σύ=you	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de ti	of you	#21«20:G3598	G4771_B	G4675				
+Mrk.1.2#22=K	ἔμπροσθέν (emprosthen)	before	G1715=PREP	ἔμπροσθεν=before	TR+Byz			enfrente de	before	#22	G1715		^ 			
+Mrk.1.2#23=K	σου. (sou)	of you.	G4771=P-2GS	σύ=you	TR+Byz			de ti	you	#23«22:G1715	G4771_c	G4675	^ ἔμπροσθέν   σου.   (<i>emprosthen sou</i>) 'before of you.' is only in traditional manuscripts (TR+Byz)			
+Luk.1.1#01=NKO	Ἐπειδήπερ (Epeidēper)	Inasmuch as	G1895=CONJ	ἐπειδήπερ=since	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Puesto que	since	#01	G1895					
+Luk.1.1#02=NKO	πολλοὶ (polloi)	many	G4183=A-NPM	πολύς=much	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			muchos	many	#02	G4183					
+Luk.1.1#03=NKO	ἐπεχείρησαν (epecheirēsan)	undertook	G2021=V-AAI-3P	ἐπιχειρέω=to attempt	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			pusieron en mano	to attempt	#03	G2021					
+Luk.1.1#04=NKO	ἀνατάξασθαι (anataxasthai)	to draw up	G0392=V-ADN	ἀνατάσσω=to compile	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			poner en orden	to compile	#04	G0392					
+Luk.1.1#05=NKO	διήγησιν (diēgēsin)	a narration	G1335=N-ASF	διήγησις=narrative	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			relato	narrative	#05	G1335					
+Luk.1.1#06=NKO	περὶ (peri)	concerning	G4012=PREP	περί=about	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			acerca de	about	#06	G4012					
+Luk.1.1#07=NKO	τῶν (tōn)	the	G3588=T-GPN	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			los	[those] which	#07»11:G4229	G3588					
+Luk.1.1#08=NKO	πεπληροφορημένων (peplērophorēmenōn)	accomplished	G4135=V-RPP-GPN	πληροφορέω=to fulfill	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			han sido plenamente persuadidos	have been fulfilled	#08	G4135					
+Luk.1.1#09=NKO	ἐν (en)	among	G1722=PREP	ἐν=in/on/among	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			en	among	#09	G1722					
+Luk.1.1#10=NKO	ἡμῖν (hēmin)	us	G3165=P-1DP	ἐγώ=I/we	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			nosotros	to us	#10«09:G1722	G3165	G2254				
+Luk.1.1#11=NKO	πραγμάτων, (pragmatōn)	things,	G4229=N-GPN	πρᾶγμα=thing	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de hechos	thing	#11	G4229					
+Luk.1.2#01=NKO	καθὼς (kathōs)	even as	G2531=CONJ	καθώς=as/just as	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			según como	as	#01	G2531					
+Luk.1.2#02=NKO	παρέδοσαν (paredosan)	delivered [them]	G3860=V-2AAI-3P	παραδίδωμι=to deliver	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			entregaron	to deliver	#02	G3860					
+Luk.1.2#03=NKO	ἡμῖν (hēmin)	to us	G3165=P-1DP	ἐγώ=I/we	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			a nosotros	to us	#03«02:G3860	G3165	G2254				
+Luk.1.2#04=NKO	οἱ (hoi)	those	G3588=T-NPM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			los	the	#04»07:G0845	G3588_A					
+Luk.1.2#05=NKO	ἀπ᾽ (ap᾽)	from	G0575=PREP	ἀπό=away from	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			desde	from	#05	G0575					
+Luk.1.2#06=NKO	ἀρχῆς (archēs)	[the] beginning	G0746=N-GSF	ἀρχή=beginning	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			principio	beginning	#06	G0746					
+Luk.1.2#07=NKO	αὐτόπται (autoptai)	eyewitnesses	G0845=N-NPM	αὐτόπτης=eyewitness	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			testigos oculares	eyewitnesses	#07	G0845					
+Luk.1.2#08=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#08	G2532					
+Luk.1.2#09=NKO	ὑπηρέται (hupēretai)	servants	G5257=N-NPM	ὑπηρέτης=servant	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			subordinados auxiliares	servants	#09	G5257					
+Luk.1.2#10=NKO	γενόμενοι (genomenoi)	having been	G1096=V-2ADP-NPM	γίνομαι=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			habiendo llegado a ser	to be	#10	G1096					
+Luk.1.2#11=NKO	τοῦ (tou)	of the	G3588=T-GSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de la	the	#11»12:G3056	G3588_B					
+Luk.1.2#12=NKO	λόγου, (logou)	word,	G3056=N-GSM	λόγος=word	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			palabra	word	#12	G3056					
+Luk.1.3#01=NKO	ἔδοξεν (edoxen)	it seemed good	G1380=V-AAI-3S	δοκέω=to think	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			pensé	to think	#01	G1380					
+Luk.1.3#02=NKO	κἀμοὶ (kamoi)	also to me	G1473=P-1DS + G2532=CONJ	κἀγώ=and I	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			yo también	and I	#02»03:G3877	G2532, G1473	G2504				
+Luk.1.3#03=NKO	παρηκολουθηκότι (parēkolouthēkoti)	having been acquainted	G3877=V-RAP-DSM	παρακολουθέω=to follow	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			habiendo seguido a lo largo al lado de	to follow	#03	G3877					
+Luk.1.3#04=NKO	ἄνωθεν (anōthen)	from the first	G0509=ADV	ἄνωθεν=from above/again	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			desde arriba	from the beginning	#04	G0509					
+Luk.1.3#05=NKO	πᾶσιν (pasin)	with all things	G3956=A-DPN	πᾶς=all	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			todas (cosas)	all	#05	G3956					
+Luk.1.3#06=NKO	ἀκριβῶς (akribōs)	carefully	G0199=ADV	ἀκριβῶς=exactly	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			cuidadosamente	exactly	#06	G0199					
+Luk.1.3#07=NKO	καθεξῆς (kathexēs)	with method	G2517=ADV	καθεξῆς=in order	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			en orden de secuencia	in order	#07	G2517					
+Luk.1.3#08=NKO	σοι (soi)	to you	G4771=P-2DS	σύ=you	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			a ti	to you	#08»09:G1125	G4771	G4671				
+Luk.1.3#09=NKO	γράψαι, (grapsai)	to write,	G1125=V-AAN	γράφω=to write	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			escribir	to write	#09	G1125					
+Luk.1.3#10=NKO	κράτιστε (kratiste)	most excellent	G2903=A-VSM	κράτιστος=excellent	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Más Fuerte	excellent	#10	G2903					
+Luk.1.3#11=NKO	Θεόφιλε, (Theophile)	Theophilus,	G2321=N-VSM-P	Θεόφιλος=Theophilus	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Teófilo	Theophilus»Theophilus@Luk.1.3	#11	G2321					
+Luk.1.4#01=NKO	ἵνα (ina)	so that	G2443=CONJ	ἵνα=in order that/to	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Para que	in order that	#01	G2443	G3363				
+Luk.1.4#02=NKO	ἐπιγνῷς (epignōs)	you may know	G1921=V-2AAS-2S	ἐπιγινώσκω=to come to know 	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			conozcas plenamente	to come to know	#02	G1921					
+Luk.1.4#03=NKO	περὶ (peri)	concerning	G4012=PREP	περί=about	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			acerca de	about	#03	G4012					
+Luk.1.4#04=NKO	ὧν (hōn)	which	G3739=R-GPM	ὅς, ἥ=which	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			cuales (cosas)	which	#04«03:G4012	G3739					
+Luk.1.4#05=NKO	κατηχήθης (katēchēthēs)	you were instructed	G2727=V-API-2S	κατηχέω=to instruct	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			fuíste enseñado oralmente	to instruct	#05	G2727					
+Luk.1.4#06=NKO	λόγων (logōn)	[of the] things	G3056=N-GPM	λόγος=word	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de palabras	word	#06	G3056					
+Luk.1.4#07=NKO	τὴν (tēn)	the	G3588=T-ASF	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			a la	the	#07»08:G0803	G3588					
+Luk.1.4#08=NKO	ἀσφάλειαν.¶ (asphaleian)	certainty.	G0803=N-ASF	ἀσφάλεια=security	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			seguridad	security	#08	G0803					
+Jhn.1.1#01=NKO	Ἐν (En)	In [the]	G1722=PREP	ἐν=in/on/among	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			En	in	#01	G1722					
+Jhn.1.1#02=NKO	ἀρχῇ (archē)	beginning	G0746=N-DSF	ἀρχή=beginning	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			principio	beginning	#02	G0746					
+Jhn.1.1#03=NKO	ἦν (ēn)	was	G1510=V-IAI-3S	εἰμί=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estaba siendo	to be	#03	G1510_A	G2258				
+Jhn.1.1#04=NKO	ὁ (ho)	the	G3588=T-NSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			la	the	#04»05:G3056	G3588_A					
+Jhn.1.1#05=NKO	λόγος, (logos)	Word,	G3056=N-NSM	λόγος=word	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Palabra	word	#05	G3056_A					
+Jhn.1.1#06=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#06	G2532_A					
+Jhn.1.1#07=NKO	ὁ (ho)	the	G3588=T-NSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			la	the	#07»08:G3056	G3588_B					
+Jhn.1.1#08=NKO	λόγος (logos)	Word	G3056=N-NSM	λόγος=word	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Palabra	word	#08	G3056_B					
+Jhn.1.1#09=NKO	ἦν (ēn)	was	G1510=V-IAI-3S	εἰμί=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estaba siendo	to be	#09	G1510_B	G2258				
+Jhn.1.1#10=NKO	πρὸς (pros)	with	G4314=PREP	πρός=to/with	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			hacia	with	#10	G4314					
+Jhn.1.1#11=NKO	τὸν (ton)	<the>	G3588=T-ASM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			el	the	#11»12:G2316	G3588_C					
+Jhn.1.1#12=NKO	θεόν, (theon)	God,	G2316=N-ASM-T	θεός=God	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Dios	God	#12	G2316_A					
+Jhn.1.1#13=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#13	G2532_B					
+Jhn.1.1#14=NKO	θεὸς (theos)	God	G2316=N-NSM-T	θεός=God	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			dios	God	#14	G2316_B					
+Jhn.1.1#15=NKO	ἦν (ēn)	was	G1510=V-IAI-3S	εἰμί=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estaba siendo	to be	#15	G1510_C	G2258				
+Jhn.1.1#16=NKO	ὁ (ho)	the	G3588=T-NSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			la	the	#16»17:G3056	G3588_D					
+Jhn.1.1#17=NKO	λόγος. (logos)	Word.	G3056=N-NSM	λόγος=word	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Palabra	word	#17	G3056_C					
+Jhn.1.3#01=NKO	πάντα (panta)	All things	G3956=A-NPN	πᾶς=all	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Todas (cosas)	all	#01	G3956					
+Jhn.1.3#02=NKO	δι᾽ (di᾽)	through	G1223=PREP	διά=through/because of	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			a través de	through	#02	G1223					
+Jhn.1.3#03=NKO	αὐτοῦ (autou)	Him	G0846=P-GSM	αὐτός=he/she/it/self	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			él	of him	#03«02:G1223	G0846_A	G3778				
+Jhn.1.3#04=NKO	ἐγένετο, (egeneto)	came into being,	G1096=V-2ADI-3S	γίνομαι=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			llegó a ser	to be	#04	G1096_A					
+Jhn.1.3#05=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#05	G2532					
+Jhn.1.3#06=NKO	χωρὶς (chōris)	without	G5565=PREP	χωρίς=without	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			sin	without	#06	G5565					
+Jhn.1.3#07=NKO	αὐτοῦ (autou)	Him	G0846=P-GSM	αὐτός=he/she/it/self	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			él	of him	#07«06:G5565	G0846_B	G3778				
+Jhn.1.3#08=NKO	ἐγένετο (egeneto)	came into being	G1096=V-2ADI-3S	γίνομαι=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			llegó a ser	to be	#08	G1096_B					
+Jhn.1.3#09=NKO	οὐδὲ (oude)	not even	G3761=CONJ-N	οὐδέ=and not	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			ni	and not	#09»10:G1520	G3761					
+Jhn.1.3#10=NKO	ἓν (hen)	one [thing]	G1520=A-NSN	εἷς=one	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			uno (cosa)	one	#10	G1520					
+Jhn.1.3#11=NKO	ὃ (ho)	that	G3739=R-NSN	ὅς, ἥ=which	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			cual	which	#11»12:G1096	G3739					
+Jhn.1.3#12=NKO	γέγονεν. (gegonen)	has come into being.	G1096=V-2RAI-3S	γίνομαι=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			ha llegado a ser	to be	#12	G1096_C					
+Jhn.1.14#01=NKO	καὶ (kai)	And	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Y	and	#01	G2532_A					
+Jhn.1.14#02=NKO	ὁ (ho)	the	G3588=T-NSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			la	the	#02»03:G3056	G3588_A					
+Jhn.1.14#03=NKO	λόγος (logos)	Word	G3056=N-NSM	λόγος=word	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Palabra	word	#03	G3056					
+Jhn.1.14#04=NKO	σὰρξ (sarx)	flesh	G4561=N-NSF	σάρξ=flesh	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			carne	flesh	#04	G4561					
+Jhn.1.14#05=NKO	ἐγένετο (egeneto)	became	G1096=V-2ADI-3S	γίνομαι=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			llegó a ser	to be	#05	G1096					
+Jhn.1.14#06=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#06	G2532_B					
+Jhn.1.14#07=NKO	ἐσκήνωσεν (eskēnōsen)	He dwelt	G4637=V-AAI-3S	σκηνόω=to dwell	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			habitó en tienda	to dwell	#07	G4637					
+Jhn.1.14#08=NKO	ἐν (en)	among	G1722=PREP	ἐν=in/on/among	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			entre	among	#08	G1722					
+Jhn.1.14#09=NKO	ἡμῖν, (hēmin)	us,	G3165=P-1DP	ἐγώ=I/we	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			nosotros	to us	#09«08:G1722	G3165	G2254				
+Jhn.1.14#10=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#10	G2532_C					
+Jhn.1.14#11=NKO	ἐθεασάμεθα (etheasametha)	we beheld	G2300=V-ADI-1P	θεάομαι=to look at	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			vimos	to see	#11	G2300					
+Jhn.1.14#12=NKO	τὴν (tēn)	the	G3588=T-ASF	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			el	the	#12»13:G1391	G3588_B					
+Jhn.1.14#13=NKO	δόξαν (doxan)	glory	G1391=N-ASF	δόξα=glory	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			esplendor	glory	#13	G1391_A					
+Jhn.1.14#14=NKO	αὐτοῦ, (autou)	of Him,	G0846=P-GSM	αὐτός=he/she/it/self	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de él	his	#14«13:G1391	G0846	G3778				
+Jhn.1.14#15=NKO	δόξαν (doxan)	a glory	G1391=N-ASF	δόξα=glory	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			esplendor	glory	#15	G1391_B					
+Jhn.1.14#16=NKO	ὡς (hōs)	as	G5613=PRT	ὡς=which/how	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			como	as	#16	G5613					
+Jhn.1.14#17=NKO	μονογενοῦς (monogenous)	of an only begotten	G3439=A-GSM	μονογενής=unique	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de unigénito	unique	#17	G3439					
+Jhn.1.14#18=NKO	παρὰ (para)	from	G3844=PREP	παρά=from with	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			al lado de	from	#18	G3844					
+Jhn.1.14#19=NKO	πατρός, (patros)	[the] Father,	G3962=N-GSM-T	πατήρ=father	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Padre	father	#19	G3962					
+Jhn.1.14#20=NKO	πλήρης (plērēs)	full	G4134=A-NSM	πλήρης=full	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			lleno	full	#20	G4134					
+Jhn.1.14#21=NKO	χάριτος (charitos)	of grace	G5485=N-GSF	χάρις=grace	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de bondad inmerecida	grace	#21	G5485					
+Jhn.1.14#22=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#22	G2532_D					
+Jhn.1.14#23=NKO	ἀληθείας.¶ (alētheias)	truth.	G0225=N-GSF	ἀλήθεια=truth	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			verdad	truth	#23	G0225					
+Jhn.1.18#01=NKO	Θεὸν (Theon)	God	G2316=N-ASM-T	θεός=God	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			A Dios	God	#01	G2316_A					
+Jhn.1.18#02=NKO	οὐδεὶς (oudeis)	no [one]	G3762=A-NSM	οὐδείς=none	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			nadie	no one	#02	G3762					
+Jhn.1.18#03=NKO	ἑώρακεν (he'ōraken)	has seen	G3708=V-RAI-3S	ὁράω=to see	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			ha visto	: see»to see|1_see	#03	G3708					
+Jhn.1.18#04=NKO	πώποτε· (pōpote)	ever yet;	G4455=ADV	πώποτε=ever	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			en ningún tiempo	ever	#04	G4455					
+Jhn.1.18#05=ko	ὁ (ho)	the	G3588=T-NSM	ὁ=the/this/who	Tyn+TR+Byz			el	the	#05»07:G2316	G3588_a					
+Jhn.1.18#06=NKO	μονογενὴς (monogenēs)	only begotten	G3439=A-NSM	μονογενής=unique	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			unigénito	unique	#06	G3439					
+Jhn.1.18#07=N(K)O	θεὸς (theos)	God	G2316=N-NSM-T	θεός=God	NA28+NA27+SBL+WH+Treg	υἱός (T=huios) son - G5207=N-NSM in: Tyn+TR+Byz		dios	God	#07	G2316_b	G5207	v υἱός  (<i>huios</i>) 'son' occurs in traditional manuscripts (Tyn+TR+Byz) instead of θεὸς  (<i>theos</i>) 'God' in older manuscripts (NA28+NA27+SBL+WH+Treg)			
+Jhn.1.18#08=NKO	ὁ (ho)	who	G3588=T-NSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			el	which	#08»09:G1510	G3588_B					
+Jhn.1.18#09=NKO	ὢν (ōn)	is being	G1510=V-PAP-NSM	εἰμί=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estando siendo	is	#09	G1510	G5607				
+Jhn.1.18#10=NKO	εἰς (eis)	in	G1519=PREP	εἰς=toward	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			hacia dentro	toward	#10	G1519					
+Jhn.1.18#11=NKO	τὸν (ton)	the	G3588=T-ASM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			el	the	#11»12:G2859	G3588_C					
+Jhn.1.18#12=NKO	κόλπον (kolpon)	bosom	G2859=N-ASM	κόλπος=bosom	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			seno	bosom	#12	G2859					
+Jhn.1.18#13=NKO	τοῦ (tou)	of the	G3588=T-GSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			de el	the	#13»14:G3962	G3588_D					
+Jhn.1.18#14=NKO	πατρός, (patros)	Father,	G3962=N-GSM-T	πατήρ=father	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Padre	father	#14	G3962					
+Jhn.1.18#15=NKO	ἐκεῖνος (ekeinos)	He	G1565=D-NSM	ἐκεῖνος=that	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			aquél	that	#15»16:G1834	G1565					
+Jhn.1.18#16=NKO	ἐξηγήσατο. (exēgēsato)	has made [Him] known.	G1834=V-ADI-3S	ἐξηγέομαι=to tell	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			explicó detalladamente	to tell	#16	G1834					

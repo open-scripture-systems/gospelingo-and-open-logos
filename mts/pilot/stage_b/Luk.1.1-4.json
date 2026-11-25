@@ -1,0 +1,746 @@
+{
+ "mts_version": "pilot-0.1",
+ "stage": "a+b: source text, variants, source meaning layer",
+ "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
+ "passage": "Luk.1.1-4",
+ "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants.",
+ "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
+ "provenance_key": {
+  "auto": "read or computed from TAGNT by mts/meaning.py",
+  "curated": "from mts/checkpoints.json or mts/context_notes.json; written by a model or a person, needs human review",
+  "model-draft": "written by a model; not final until a human approves it",
+  "human": "approved by a named human reviewer"
+ },
+ "verses": [
+  {
+   "ref": "Luk.1.1",
+   "stage_a": {
+    "base_text": "Ἐπειδήπερ πολλοὶ ἐπεχείρησαν ἀνατάξασθαι διήγησιν περὶ τῶν πεπληροφορημένων ἐν ἡμῖν πραγμάτων,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.1.c1",
+      "greek": "Ἐπειδήπερ πολλοὶ ἐπεχείρησαν ἀνατάξασθαι διήγησιν περὶ τῶν πεπληροφορημένων ἐν ἡμῖν πραγμάτων,",
+      "tagnt_gloss": "Inasmuch as many undertook to draw up a narration concerning the accomplished among us things,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Ἐπειδήπερ",
+        "translit": "Epeidēper",
+        "lemma": "ἐπειδήπερ",
+        "strong": "G1895",
+        "sense": "since",
+        "gloss_in_context": "Inasmuch as",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "πολλοὶ",
+        "translit": "polloi",
+        "lemma": "πολύς",
+        "strong": "G4183",
+        "sense": "much",
+        "gloss_in_context": "many",
+        "morph": "A-NPM",
+        "grammar": "adjective, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐπεχείρησαν",
+        "translit": "epecheirēsan",
+        "lemma": "ἐπιχειρέω",
+        "strong": "G2021",
+        "sense": "to attempt",
+        "gloss_in_context": "undertook",
+        "morph": "V-AAI-3P",
+        "grammar": "verb, aorist active indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἀνατάξασθαι",
+        "translit": "anataxasthai",
+        "lemma": "ἀνατάσσω",
+        "strong": "G0392",
+        "sense": "to compile",
+        "gloss_in_context": "to draw up",
+        "morph": "V-ADN",
+        "grammar": "verb, aorist middle deponent infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "διήγησιν",
+        "translit": "diēgēsin",
+        "lemma": "διήγησις",
+        "strong": "G1335",
+        "sense": "narrative",
+        "gloss_in_context": "a narration",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "concerning",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GPN",
+        "grammar": "article, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "πεπληροφορημένων",
+        "translit": "peplērophorēmenōn",
+        "lemma": "πληροφορέω",
+        "strong": "G4135",
+        "sense": "to fulfill",
+        "gloss_in_context": "accomplished",
+        "morph": "V-RPP-GPN",
+        "grammar": "verb, perfect passive participle, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "among",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἡμῖν",
+        "translit": "hēmin",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "us",
+        "morph": "P-1DP",
+        "grammar": "personal pronoun, first person dative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "πραγμάτων,",
+        "translit": "pragmatōn",
+        "lemma": "πρᾶγμα",
+        "strong": "G4229",
+        "sense": "thing",
+        "gloss_in_context": "things,",
+        "morph": "N-GPN",
+        "grammar": "noun, genitive plural neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "genre",
+      "note": "Luke opens like a Greek historian (compare the prefaces of Josephus and Thucydides): a careful account of real events, checked against eyewitnesses.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "διήγησις (G1335)",
+      "note": "Diegesis, 'narrative, account': an ordered telling of events.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Luk.1.2",
+   "stage_a": {
+    "base_text": "καθὼς παρέδοσαν ἡμῖν οἱ ἀπ᾽ ἀρχῆς αὐτόπται καὶ ὑπηρέται γενόμενοι τοῦ λόγου,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.2.c1",
+      "greek": "καθὼς παρέδοσαν ἡμῖν οἱ ἀπ᾽ ἀρχῆς αὐτόπται καὶ ὑπηρέται γενόμενοι τοῦ λόγου,",
+      "tagnt_gloss": "even as delivered [them] to us those from [the] beginning eyewitnesses and servants having been of the word,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καθὼς",
+        "translit": "kathōs",
+        "lemma": "καθώς",
+        "strong": "G2531",
+        "sense": "as/just as",
+        "gloss_in_context": "even as",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "παρέδοσαν",
+        "translit": "paredosan",
+        "lemma": "παραδίδωμι",
+        "strong": "G3860",
+        "sense": "to deliver",
+        "gloss_in_context": "delivered [them]",
+        "morph": "V-2AAI-3P",
+        "grammar": "verb, aorist active indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἡμῖν",
+        "translit": "hēmin",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "to us",
+        "morph": "P-1DP",
+        "grammar": "personal pronoun, first person dative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "οἱ",
+        "translit": "hoi",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "those",
+        "morph": "T-NPM",
+        "grammar": "article, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἀπ᾽",
+        "translit": "ap᾽",
+        "lemma": "ἀπό",
+        "strong": "G0575",
+        "sense": "away from",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἀρχῆς",
+        "translit": "archēs",
+        "lemma": "ἀρχή",
+        "strong": "G0746",
+        "sense": "beginning",
+        "gloss_in_context": "[the] beginning",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "αὐτόπται",
+        "translit": "autoptai",
+        "lemma": "αὐτόπτης",
+        "strong": "G0845",
+        "sense": "eyewitness",
+        "gloss_in_context": "eyewitnesses",
+        "morph": "N-NPM",
+        "grammar": "noun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ὑπηρέται",
+        "translit": "hupēretai",
+        "lemma": "ὑπηρέτης",
+        "strong": "G5257",
+        "sense": "servant",
+        "gloss_in_context": "servants",
+        "morph": "N-NPM",
+        "grammar": "noun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "γενόμενοι",
+        "translit": "genomenoi",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "having been",
+        "morph": "V-2ADP-NPM",
+        "grammar": "verb, aorist middle deponent participle, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "of the",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "λόγου,",
+        "translit": "logou",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "word,",
+        "morph": "N-GSM",
+        "grammar": "noun, genitive singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "servants of the word",
+      "note": "The first eyewitnesses later became servants (Greek hyperetes, 'assistant, attendant') of the message they had seen; Luke is not one of them but learned from them.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "αὐτόπτης (G0845)",
+      "note": "Autoptes, 'eyewitness': one who saw with his own eyes.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "λόγος (G3056)",
+      "note": "Logos, 'word, message, reason'. Jewish readers would hear God's creating word in Gen 1 ('And God said') and his word in the prophets; Greek readers knew logos as the reason behind the world. John uses it for a person.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Luk.1.3",
+   "stage_a": {
+    "base_text": "ἔδοξεν κἀμοὶ παρηκολουθηκότι ἄνωθεν πᾶσιν ἀκριβῶς καθεξῆς σοι γράψαι, κράτιστε Θεόφιλε,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.3.c1",
+      "greek": "ἔδοξεν κἀμοὶ παρηκολουθηκότι ἄνωθεν πᾶσιν ἀκριβῶς καθεξῆς σοι γράψαι, κράτιστε Θεόφιλε,",
+      "tagnt_gloss": "it seemed good also to me having been acquainted from the first with all things carefully with method to you to write, most excellent Theophilus,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἔδοξεν",
+        "translit": "edoxen",
+        "lemma": "δοκέω",
+        "strong": "G1380",
+        "sense": "to think",
+        "gloss_in_context": "it seemed good",
+        "morph": "V-AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "κἀμοὶ",
+        "translit": "kamoi",
+        "lemma": "κἀγώ",
+        "strong": "G1473",
+        "sense": "and I",
+        "gloss_in_context": "also to me",
+        "morph": "P-1DS + CONJ",
+        "grammar": "personal pronoun, first person dative singular + conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "παρηκολουθηκότι",
+        "translit": "parēkolouthēkoti",
+        "lemma": "παρακολουθέω",
+        "strong": "G3877",
+        "sense": "to follow",
+        "gloss_in_context": "having been acquainted",
+        "morph": "V-RAP-DSM",
+        "grammar": "verb, perfect active participle, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἄνωθεν",
+        "translit": "anōthen",
+        "lemma": "ἄνωθεν",
+        "strong": "G0509",
+        "sense": "from above/again",
+        "gloss_in_context": "from the first",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "πᾶσιν",
+        "translit": "pasin",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "with all things",
+        "morph": "A-DPN",
+        "grammar": "adjective, dative plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἀκριβῶς",
+        "translit": "akribōs",
+        "lemma": "ἀκριβῶς",
+        "strong": "G0199",
+        "sense": "exactly",
+        "gloss_in_context": "carefully",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "καθεξῆς",
+        "translit": "kathexēs",
+        "lemma": "καθεξῆς",
+        "strong": "G2517",
+        "sense": "in order",
+        "gloss_in_context": "with method",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "σοι",
+        "translit": "soi",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "to you",
+        "morph": "P-2DS",
+        "grammar": "personal pronoun, second person dative singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "γράψαι,",
+        "translit": "grapsai",
+        "lemma": "γράφω",
+        "strong": "G1125",
+        "sense": "to write",
+        "gloss_in_context": "to write,",
+        "morph": "V-AAN",
+        "grammar": "verb, aorist active infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "κράτιστε",
+        "translit": "kratiste",
+        "lemma": "κράτιστος",
+        "strong": "G2903",
+        "sense": "excellent",
+        "gloss_in_context": "most excellent",
+        "morph": "A-VSM",
+        "grammar": "adjective, vocative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "Θεόφιλε,",
+        "translit": "Theophile",
+        "lemma": "Θεόφιλος",
+        "strong": "G2321",
+        "sense": "Theophilus",
+        "gloss_in_context": "Theophilus,",
+        "morph": "N-VSM-P",
+        "grammar": "noun, vocative singular masculine, name of a person",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "orderly account",
+      "note": "'In order' (kathexes) means a well-arranged account, not always strict time order.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "Θεόφιλος (G2321)",
+      "note": "Theophilus, 'loved by God' or 'friend of God': a real person Luke addresses, whose title 'most excellent' suggests rank (compare Acts 23:26). Who he was is not known.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint; proper noun tag(s) P",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Luk.1.4",
+   "stage_a": {
+    "base_text": "ἵνα ἐπιγνῷς περὶ ὧν κατηχήθης λόγων τὴν ἀσφάλειαν.¶",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.4.c1",
+      "greek": "ἵνα ἐπιγνῷς περὶ ὧν κατηχήθης λόγων τὴν ἀσφάλειαν.¶",
+      "tagnt_gloss": "so that you may know concerning which you were instructed [of the] things the certainty.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἵνα",
+        "translit": "ina",
+        "lemma": "ἵνα",
+        "strong": "G2443",
+        "sense": "in order that/to",
+        "gloss_in_context": "so that",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἐπιγνῷς",
+        "translit": "epignōs",
+        "lemma": "ἐπιγινώσκω",
+        "strong": "G1921",
+        "sense": "to come to know",
+        "gloss_in_context": "you may know",
+        "morph": "V-2AAS-2S",
+        "grammar": "verb, aorist active subjunctive, second person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "concerning",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ὧν",
+        "translit": "hōn",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "which",
+        "morph": "R-GPM",
+        "grammar": "relative pronoun, genitive plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "κατηχήθης",
+        "translit": "katēchēthēs",
+        "lemma": "κατηχέω",
+        "strong": "G2727",
+        "sense": "to instruct",
+        "gloss_in_context": "you were instructed",
+        "morph": "V-API-2S",
+        "grammar": "verb, aorist passive indicative, second person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "λόγων",
+        "translit": "logōn",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "[of the] things",
+        "morph": "N-GPM",
+        "grammar": "noun, genitive plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἀσφάλειαν.¶",
+        "translit": "asphaleian",
+        "lemma": "ἀσφάλεια",
+        "strong": "G0803",
+        "sense": "security",
+        "gloss_in_context": "certainty.",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "λόγος (G3056)",
+      "note": "Logos, 'word, message, reason'. Jewish readers would hear God's creating word in Gen 1 ('And God said') and his word in the prophets; Greek readers knew logos as the reason behind the world. John uses it for a person.",
+      "origin": "curated",
+      "status": "unreviewed"
+     },
+     {
+      "about": "ἀσφάλεια (G0803)",
+      "note": "Asphaleia, 'certainty, security': firm ground to stand on, the opposite of rumor.",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  }
+ ]
+}
