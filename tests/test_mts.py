@@ -27,6 +27,7 @@ class Passage(unittest.TestCase):
         self.assertEqual(meaning.describe_morph('V-PAM-2P'), 'verb, present active imperative, second person plural')
         self.assertEqual(meaning.describe_morph('N-GSM-P'), 'noun, genitive singular masculine, name of a person')
         self.assertEqual(meaning.describe_morph('PRT-N'), 'particle, negative')
+        self.assertTrue(meaning.describe_morph('A-NSM-C').endswith('comparative'))
         self.assertIn('participle, nominative singular masculine', meaning.describe_morph('V-PAP-NSM'))
 
 
@@ -46,11 +47,21 @@ class StageB(unittest.TestCase):
         self.assertTrue(self.mrk['base_text'].startswith('NA28'))
 
     def test_only_fixture_verses(self):
-        self.assertEqual([v['ref'] for v in self.mrk['verses']], ['Mrk.1.1', 'Mrk.1.2', 'Mrk.1.13'])
+        self.assertEqual([v['ref'] for v in self.mrk['verses']], ['Mrk.1.1', 'Mrk.1.2', 'Mrk.1.6', 'Mrk.1.9', 'Mrk.1.13'])
 
     def test_word_order_marker_does_not_drop_words(self):
         # TAGNT writes 'NA28»1+...' where word order differs; 'forty' must stay in the base text
         self.assertIn('τεσσεράκοντα', self.verse(self.mrk, 'Mrk.1.13')['stage_a']['base_text'])
+
+    def test_reverse_order_marker_and_kjv_token(self):
+        # TAGNT also writes 'TR«4' and an extra 'KJV' token; neither may drop a word or hide a variant
+        byz = meaning.build('Mrk.1.9', FIXTURE, base='Byz')['verses'][0]['stage_a']
+        self.assertIn('ὑπὸ Ἰωάννου', byz['base_text'])
+        by = next(x for x in byz['variants'] if x['greek'] == 'ὑπὸ')
+        self.assertEqual(by['word_order_by_edition'], {'TR': '4', 'Byz': '4'})
+        ho = next(x for x in self.verse(self.mrk, 'Mrk.1.6')['stage_a']['variants'] if x['greek'] == 'ὁ')
+        self.assertEqual(ho['missing_from'], ['TR'])
+        self.assertNotIn('KJV', ho['editions'])
 
     def test_variants(self):
         v = self.verse(self.mrk, 'Mrk.1.1')['stage_a']['variants']

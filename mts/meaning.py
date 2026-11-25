@@ -124,7 +124,9 @@ def describe_morph(morph):
         if rest[0] and (rest[0][0] in CASE or rest[0][0] in PERSON):
             words.append(' '.join(_cng(rest[0])))
         for extra in rest[1:]:
-            if extra in PROPER:
+            if head == 'A' and extra == 'C':  # on adjectives -C is the comparative, not a contracted form
+                words.append('comparative')
+            elif extra in PROPER:
                 words.append(PROPER[extra])
     return ', '.join(w.strip() for w in words if w.strip())
 
@@ -165,11 +167,12 @@ def read_words(raw_dir, book, start, end):
                 lemma, _, lemma_gloss = p[4].partition('=')
                 gm = re.match(r'(.*?)\s*\((.*)\)\s*$', p[1])
                 greek, translit = (gm.group(1), gm.group(2)) if gm else (p[1], '')
-                # '+'-joined editions; a '»N' suffix gives the word's position in that edition where word order differs
+                # '+'-joined editions; a '»N' or '«N' suffix gives the word's position in that edition where word order
+                # differs. Only the editions in EDITIONS count (TAGNT also writes a 'KJV' token on some words).
                 eds, order = [], {}
                 for e in p[5].strip().split('+'):
-                    name, _, pos = e.partition('»')
-                    if name:
+                    name, pos = re.match(r'([^»«]*)[»«]?(.*)', e.strip()).groups()
+                    if name in EDITIONS and name not in eds:
                         eds.append(name)
                         if pos:
                             order[name] = pos
@@ -292,7 +295,7 @@ def build(passage, raw_dir=None, base='NA28'):
             'stage_a': {
                 'base_text': ' '.join(w['greek'] for w in base_words),
                 'variants': [variant_entry(w, base) for w in vw
-                             if len(w['editions']) < len(EDITIONS) or w['alt_reading'] or w['edition_order']],
+                             if set(EDITIONS) - set(w['editions']) or w['alt_reading'] or w['edition_order']],
                 'origin': 'auto',
             },
             'stage_b': {
@@ -315,7 +318,9 @@ def build(passage, raw_dir=None, base='NA28'):
                                   'Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from '
                                   'https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA '
                                   'Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ '
-                                  '(CC BY 4.0). This file is shared under CC BY-SA 4.0.'),
+                                  '(CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY '
+                                  '4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear '
+                                  'glosses (public domain). This file is shared under CC BY-SA 4.0.'),
         'provenance_key': PROVENANCE_KEY,
         'verses': out,
     }

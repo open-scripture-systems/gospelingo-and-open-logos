@@ -319,8 +319,10 @@ def build(passages, raw):
             'OpenBible.info cross references (https://www.openbible.info/labs/cross-references/, CC BY 4.0) are '
             'used only to check the Bible references in OSS notes (xref_check).',
             'MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY '
-            '4.0, Biblica, Inc). Only Clear\'s syntax trees and participant referents are used; the Louw-Nida '
-            'domain fields (UBS MARBLE, used with permission) are not.',
+            '4.0, Biblica, Inc). Its syntax trees and participant referents are used; the Louw-Nida domain fields '
+            '(UBS MARBLE, used with permission) are not. The Greek words quoted are the SBLGNT (SBL Greek New '
+            'Testament, https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos '
+            'Bible Software) as carried in the trees; the glosses are the Berean interlinear (public domain).',
         ],
         'changes': ('Translation Notes filtered (support references in tn_dropped_support_refs are dropped as '
                     'grammar-form advice unless the note points to another chapter or book); Markdown '

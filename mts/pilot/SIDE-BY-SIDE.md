@@ -8,7 +8,7 @@ Stages: (a) base text and variants, (b) source meaning layer (words, notes, chec
 
 Source of Greek data: Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data
 
-Context notes: Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0). This file is shared under CC BY-SA 4.0. Each note names its source: [TN] unfoldingWord Translation Notes, [TW] unfoldingWord Translation Words, [MACULA] OSS wording over MACULA Greek data, [OSS note, not sourced] written for this pilot. Source ids are in mts/context_notes.json.
+Context notes: Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear glosses (public domain). This file is shared under CC BY-SA 4.0. Each note names its source: [TN] unfoldingWord Translation Notes, [TW] unfoldingWord Translation Words, [MACULA] OSS wording over MACULA Greek data, [OSS note, not sourced] written for this pilot. Source ids are in mts/context_notes.json.
 
 ## Luke 1:1-4
 
@@ -1255,7 +1255,7 @@ Context notes: Context notes are a modified derivative of unfoldingWord Translat
 | λέγων· | λέγω | G3004 | to speak | verb, present active participle, nominative singular masculine |
 | ἔρχεται | ἔρχομαι | G2064 | to come/go | verb, present middle or passive deponent indicative, third person singular |
 | ὁ | ὁ | G3588 | the/this/who | article, nominative singular masculine |
-| ἰσχυρότερός | ἰσχυρός | G2478 | strong | adjective, nominative singular masculine, contracted form |
+| ἰσχυρότερός | ἰσχυρός | G2478 | strong | adjective, nominative singular masculine, comparative |
 | μου | ἐγώ | G3165 | I/we | personal pronoun, first person genitive singular |
 | ὀπίσω | ὀπίσω | G3694 | after | preposition |
 | μου, | ἐγώ | G3165 | I/we | personal pronoun, first person genitive singular |
