@@ -1,0 +1,14 @@
+{
+ "id": "nlt",
+ "name": "New Living Translation",
+ "language": "en",
+ "year": 2015,
+ "publisher": "Tyndale House",
+ "licence": "Copyright Tyndale House Ministries; no AI clause on the permissions page.",
+ "can_publish_text": false,
+ "kind": "translation",
+ "source_url": "https://scripture.api.bible/",
+ "base_text": "",
+ "notes": "needs API key. Metadata copied from the hub targets.json (bench-targets), 2026-11-25; licence line relayed, not checked by this session. Text not yet delivered.",
+ "text_source": "API.Bible via hub tools/oss_bb (bench-targets session); private folder outside the repo; scores only, per API.Bible terms"
+}

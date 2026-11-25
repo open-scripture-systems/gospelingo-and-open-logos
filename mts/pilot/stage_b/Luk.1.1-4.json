@@ -1,0 +1,862 @@
+{
+ "mts_version": "pilot-0.1",
+ "stage": "a+b: source text, variants, source meaning layer",
+ "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
+ "passage": "Luk.1.1-4",
+ "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.",
+ "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
+ "context_notes_license": "Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear glosses (public domain). This file is shared under CC BY-SA 4.0.",
+ "provenance_key": {
+  "auto": "read or computed from TAGNT by mts/meaning.py",
+  "curated": "from mts/checkpoints.json or an OSS note in mts/oss_notes.json; written by a model or a person, needs human review",
+  "sourced": "a context note from unfoldingWord Translation Notes or Translation Words (CC BY-SA 4.0) or MACULA Greek (CC BY 4.0); source, source_id and license are on the note",
+  "model-draft": "written by a model; not final until a human approves it",
+  "human": "approved by a named human reviewer"
+ },
+ "verses": [
+  {
+   "ref": "Luk.1.1",
+   "stage_a": {
+    "base_text": "Ἐπειδήπερ πολλοὶ ἐπεχείρησαν ἀνατάξασθαι διήγησιν περὶ τῶν πεπληροφορημένων ἐν ἡμῖν πραγμάτων,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.1.c1",
+      "greek": "Ἐπειδήπερ πολλοὶ ἐπεχείρησαν ἀνατάξασθαι διήγησιν περὶ τῶν πεπληροφορημένων ἐν ἡμῖν πραγμάτων,",
+      "tagnt_gloss": "Inasmuch as many undertook to draw up a narration concerning the accomplished among us things,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Ἐπειδήπερ",
+        "translit": "Epeidēper",
+        "lemma": "ἐπειδήπερ",
+        "strong": "G1895",
+        "sense": "since",
+        "gloss_in_context": "Inasmuch as",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "πολλοὶ",
+        "translit": "polloi",
+        "lemma": "πολύς",
+        "strong": "G4183",
+        "sense": "much",
+        "gloss_in_context": "many",
+        "morph": "A-NPM",
+        "grammar": "adjective, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐπεχείρησαν",
+        "translit": "epecheirēsan",
+        "lemma": "ἐπιχειρέω",
+        "strong": "G2021",
+        "sense": "to attempt",
+        "gloss_in_context": "undertook",
+        "morph": "V-AAI-3P",
+        "grammar": "verb, aorist active indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἀνατάξασθαι",
+        "translit": "anataxasthai",
+        "lemma": "ἀνατάσσω",
+        "strong": "G0392",
+        "sense": "to compile",
+        "gloss_in_context": "to draw up",
+        "morph": "V-ADN",
+        "grammar": "verb, aorist middle deponent infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "διήγησιν",
+        "translit": "diēgēsin",
+        "lemma": "διήγησις",
+        "strong": "G1335",
+        "sense": "narrative",
+        "gloss_in_context": "a narration",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "concerning",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GPN",
+        "grammar": "article, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "πεπληροφορημένων",
+        "translit": "peplērophorēmenōn",
+        "lemma": "πληροφορέω",
+        "strong": "G4135",
+        "sense": "to fulfill",
+        "gloss_in_context": "accomplished",
+        "morph": "V-RPP-GPN",
+        "grammar": "verb, perfect passive participle, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "among",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἡμῖν",
+        "translit": "hēmin",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "us",
+        "morph": "P-1DP",
+        "grammar": "personal pronoun, first person dative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "πραγμάτων,",
+        "translit": "pragmatōn",
+        "lemma": "πρᾶγμα",
+        "strong": "G4229",
+        "sense": "thing",
+        "gloss_in_context": "things,",
+        "morph": "N-GPN",
+        "grammar": "noun, genitive plural neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "genre",
+      "note": "Luke opens like a Greek historian (compare the prefaces of Josephus and Thucydides): a careful account of real events, checked against eyewitnesses.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Luk.1.2",
+   "stage_a": {
+    "base_text": "καθὼς παρέδοσαν ἡμῖν οἱ ἀπ᾽ ἀρχῆς αὐτόπται καὶ ὑπηρέται γενόμενοι τοῦ λόγου,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.2.c1",
+      "greek": "καθὼς παρέδοσαν ἡμῖν οἱ ἀπ᾽ ἀρχῆς αὐτόπται καὶ ὑπηρέται γενόμενοι τοῦ λόγου,",
+      "tagnt_gloss": "even as delivered [them] to us those from [the] beginning eyewitnesses and servants having been of the word,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καθὼς",
+        "translit": "kathōs",
+        "lemma": "καθώς",
+        "strong": "G2531",
+        "sense": "as/just as",
+        "gloss_in_context": "even as",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "παρέδοσαν",
+        "translit": "paredosan",
+        "lemma": "παραδίδωμι",
+        "strong": "G3860",
+        "sense": "to deliver",
+        "gloss_in_context": "delivered [them]",
+        "morph": "V-2AAI-3P",
+        "grammar": "verb, aorist active indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἡμῖν",
+        "translit": "hēmin",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "to us",
+        "morph": "P-1DP",
+        "grammar": "personal pronoun, first person dative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "οἱ",
+        "translit": "hoi",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "those",
+        "morph": "T-NPM",
+        "grammar": "article, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἀπ᾽",
+        "translit": "ap᾽",
+        "lemma": "ἀπό",
+        "strong": "G0575",
+        "sense": "away from",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἀρχῆς",
+        "translit": "archēs",
+        "lemma": "ἀρχή",
+        "strong": "G0746",
+        "sense": "beginning",
+        "gloss_in_context": "[the] beginning",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "αὐτόπται",
+        "translit": "autoptai",
+        "lemma": "αὐτόπτης",
+        "strong": "G0845",
+        "sense": "eyewitness",
+        "gloss_in_context": "eyewitnesses",
+        "morph": "N-NPM",
+        "grammar": "noun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ὑπηρέται",
+        "translit": "hupēretai",
+        "lemma": "ὑπηρέτης",
+        "strong": "G5257",
+        "sense": "servant",
+        "gloss_in_context": "servants",
+        "morph": "N-NPM",
+        "grammar": "noun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "γενόμενοι",
+        "translit": "genomenoi",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "having been",
+        "morph": "V-2ADP-NPM",
+        "grammar": "verb, aorist middle deponent participle, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "of the",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "λόγου,",
+        "translit": "logou",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "word,",
+        "morph": "N-GSM",
+        "grammar": "noun, genitive singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs metonymy: οἱ ... αὐτόπται ... γενόμενοι",
+      "note": "The term eyewitnesses describes people who saw something happen personally, “with their own eyes.” The term describes such people by reference to something associated with sight, the eye. Alternate translation: [who … saw these things personally]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:2 hud2",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "figs metonymy: ὑπηρέται ... τοῦ λόγου",
+      "note": "Here, word describes the things that the people who brought the message conveyed by using words. Alternate translation: [servants of the message]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:2 z9dq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "figs metaphor: ὑπηρέται ... τοῦ λόγου",
+      "note": "The people who brought this message were actually serving God by doing that. But Luke describes them as servants of the word, as if they were serving the message from God. Alternate translation: [served God by telling people his message]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:2 l000",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (αὐτόπται)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl LUK 1:2 huby",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "servant, serve, maidservant, young man, young women (ὑπηρέται)",
+      "note": "A “servant” refers to a person who works for (or obeys) another person, either by choice or by force. A servant was under his master’s direction. In the Bible, “servant” and “slave” are mostly interchangeable terms. The term “serve” generally means to do work for someone, and the concept can be applied in a wide variety of contexts. In the Bible the words “young man” or “young woman” often mean “servant” or “slave.” This meaning will be discerned from context. One indicator of this situation is if the possessive is used, eg. “her young women” which could be translated as “her servants” or “her slaves.”",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/servant; twl LUK 1:2 nh6x",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/servant.md"
+     },
+     {
+      "about": "word of God, word of Yahweh, word of the Lord, word of truth, scripture (τοῦ λόγου)",
+      "note": "In the Bible, the term “word of God” refers to anything that God has communicated to people. This includes spoken and written messages. Jesus is also called “the Word of God.” The term “scriptures” means “writings.” It is only used in the New Testament and refers to the Hebrew scriptures, which is the Old Testament. These writings were God’s message that he had told people to write down so that many years in the future people could still read it. The related terms “word of Yahweh” and “word of the Lord” often refer to a specific message from God that was given to a prophet or other person in the Bible. Sometimes this term occurs as simply “the word” or “my word” or “your word” (when talking about God’s word).",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/wordofgod; twl LUK 1:2 fvhc",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/wordofgod.md"
+     },
+     {
+      "about": "syntax: predicate (αὐτόπται καὶ ὑπηρέται)",
+      "note": "MACULA marks \"αὐτόπται καὶ ὑπηρέται\" (eyewitnesses and servants) as the predicate; the subject is not written as a separate word.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Luk.1.2 role=p rule=ADV-P-VC-ADV",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Luk.1.3",
+   "stage_a": {
+    "base_text": "ἔδοξεν κἀμοὶ παρηκολουθηκότι ἄνωθεν πᾶσιν ἀκριβῶς καθεξῆς σοι γράψαι, κράτιστε Θεόφιλε,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.3.c1",
+      "greek": "ἔδοξεν κἀμοὶ παρηκολουθηκότι ἄνωθεν πᾶσιν ἀκριβῶς καθεξῆς σοι γράψαι, κράτιστε Θεόφιλε,",
+      "tagnt_gloss": "it seemed good also to me having been acquainted from the first with all things carefully with method to you to write, most excellent Theophilus,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἔδοξεν",
+        "translit": "edoxen",
+        "lemma": "δοκέω",
+        "strong": "G1380",
+        "sense": "to think",
+        "gloss_in_context": "it seemed good",
+        "morph": "V-AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "κἀμοὶ",
+        "translit": "kamoi",
+        "lemma": "κἀγώ",
+        "strong": "G1473",
+        "sense": "and I",
+        "gloss_in_context": "also to me",
+        "morph": "P-1DS + CONJ",
+        "grammar": "personal pronoun, first person dative singular + conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "παρηκολουθηκότι",
+        "translit": "parēkolouthēkoti",
+        "lemma": "παρακολουθέω",
+        "strong": "G3877",
+        "sense": "to follow",
+        "gloss_in_context": "having been acquainted",
+        "morph": "V-RAP-DSM",
+        "grammar": "verb, perfect active participle, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἄνωθεν",
+        "translit": "anōthen",
+        "lemma": "ἄνωθεν",
+        "strong": "G0509",
+        "sense": "from above/again",
+        "gloss_in_context": "from the first",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "πᾶσιν",
+        "translit": "pasin",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "with all things",
+        "morph": "A-DPN",
+        "grammar": "adjective, dative plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἀκριβῶς",
+        "translit": "akribōs",
+        "lemma": "ἀκριβῶς",
+        "strong": "G0199",
+        "sense": "exactly",
+        "gloss_in_context": "carefully",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "καθεξῆς",
+        "translit": "kathexēs",
+        "lemma": "καθεξῆς",
+        "strong": "G2517",
+        "sense": "in order",
+        "gloss_in_context": "with method",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "σοι",
+        "translit": "soi",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "to you",
+        "morph": "P-2DS",
+        "grammar": "personal pronoun, second person dative singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "γράψαι,",
+        "translit": "grapsai",
+        "lemma": "γράφω",
+        "strong": "G1125",
+        "sense": "to write",
+        "gloss_in_context": "to write,",
+        "morph": "V-AAN",
+        "grammar": "verb, aorist active infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "κράτιστε",
+        "translit": "kratiste",
+        "lemma": "κράτιστος",
+        "strong": "G2903",
+        "sense": "excellent",
+        "gloss_in_context": "most excellent",
+        "morph": "A-VSM",
+        "grammar": "adjective, vocative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "Θεόφιλε,",
+        "translit": "Theophile",
+        "lemma": "Θεόφιλος",
+        "strong": "G2321",
+        "sense": "Theophilus",
+        "gloss_in_context": "Theophilus,",
+        "morph": "N-VSM-P",
+        "grammar": "noun, vocative singular masculine, name of a person",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "writing background: παρηκολουθηκότι ἄνωθεν πᾶσιν ἀκριβῶς",
+      "note": "Luke provides this background information to explain that he was careful to find out exactly what happened. He probably talked to different people who saw what happened to make sure that what he wrote down about these events was correct. Alternate translation: [because I have conducted careful research and interviews]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 fud1",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "note: κράτιστε Θεόφιλε",
+      "note": "Luke is dedicating this work to Theophilus, and within his dedication, this is the conventional personal greeting. If it would be more customary in your language and culture, you could put this greeting in 1:1 at the start of the dedication, at the very beginning of the book. Alternate translation: [To most excellent Theophilus]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 nr63",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "note: κράτιστε",
+      "note": "Luke uses the term most excellent to address Theophilus in a way that shows honor and respect. This may mean that Theophilus was an important government official. In your translation, it would be appropriate to use the form of address that your culture uses for people of high status. Alternate translation: [Honorable]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 vhj8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "translate names: Θεόφιλε",
+      "note": "The name Theophilus means “friend of God.” It may describe this man’s character, or it may have been his actual name. Most translations treat it as a name.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:3 h7q1",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: σοι (to you) = Θεόφιλε.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Luk.1.3 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "orderly account",
+      "note": "'In order' (kathexes) means a well-arranged account, not always strict time order.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint; proper noun tag(s) P",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Luk.1.4",
+   "stage_a": {
+    "base_text": "ἵνα ἐπιγνῷς περὶ ὧν κατηχήθης λόγων τὴν ἀσφάλειαν.¶",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Luk.1.4.c1",
+      "greek": "ἵνα ἐπιγνῷς περὶ ὧν κατηχήθης λόγων τὴν ἀσφάλειαν.¶",
+      "tagnt_gloss": "so that you may know concerning which you were instructed [of the] things the certainty.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἵνα",
+        "translit": "ina",
+        "lemma": "ἵνα",
+        "strong": "G2443",
+        "sense": "in order that/to",
+        "gloss_in_context": "so that",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἐπιγνῷς",
+        "translit": "epignōs",
+        "lemma": "ἐπιγινώσκω",
+        "strong": "G1921",
+        "sense": "to come to know",
+        "gloss_in_context": "you may know",
+        "morph": "V-2AAS-2S",
+        "grammar": "verb, aorist active subjunctive, second person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "concerning",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ὧν",
+        "translit": "hōn",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "which",
+        "morph": "R-GPM",
+        "grammar": "relative pronoun, genitive plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "κατηχήθης",
+        "translit": "katēchēthēs",
+        "lemma": "κατηχέω",
+        "strong": "G2727",
+        "sense": "to instruct",
+        "gloss_in_context": "you were instructed",
+        "morph": "V-API-2S",
+        "grammar": "verb, aorist passive indicative, second person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "λόγων",
+        "translit": "logōn",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "[of the] things",
+        "morph": "N-GPM",
+        "grammar": "noun, genitive plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἀσφάλειαν.¶",
+        "translit": "asphaleian",
+        "lemma": "ἀσφάλεια",
+        "strong": "G0803",
+        "sense": "security",
+        "gloss_in_context": "certainty.",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: ὧν κατηχήθης λόγων",
+      "note": "Luke assumes that Theophilus will know that he means what he has been taught about Jesus. Alternate translation: [what people have taught you about Jesus]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn LUK 1:4 l003",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_LUK.tsv"
+     },
+     {
+      "about": "know, knew, knowledge, known, unknown, distinguish (ἐπιγνῷς)",
+      "note": "Used in this sense the term “know” and “knowledge” mean generally to understand something. It can also mean to be aware of a fact. The expression “to make known” means to tell information. The term “knowledge” refers to information that people know. It can apply to knowing physical concepts or abstract concepts. To “know about” God means to understand facts about him because of what he has revealed to us. To “know the Law” means to be aware of what God has commanded or to understand what God has instructed in the laws he gave to Moses.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/know; twl LUK 1:4 eeqk",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/know.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ὧν (which) = λόγων.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Luk.1.4 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  }
+ ]
+}

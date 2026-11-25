@@ -1,0 +1,343 @@
+{
+ "id": "stepano",
+ "name": "すてぱの訳聖書 (STY2026)",
+ "language": "ja",
+ "kind": "translation",
+ "year": 2026,
+ "licence": "No licence stated; footer only 「© Uniting Church in Japan」. All rights reserved until they say otherwise.",
+ "can_publish_text": false,
+ "engine_version": "0.1.0",
+ "run_date": "2026-11-25",
+ "input": {
+  "verses": 3078,
+  "sha256": "087f3402cb5baeecf29cf6e8bd720ab293702226358b9392f62092622f030100",
+  "text_source": "hub tools/oss_bb/fetch.py (bench-targets session); private folder outside the repo; not reproducible from this repo alone"
+ },
+ "groundtruth_sha256": {
+  "context-markers.json": "c961963ae63275cf3aae32a24a7635605e25864f67be8ba167545ec87e0e0d17",
+  "creeds.json": "209e816540b1deb6ef56c22d1f912323d95b3bb928c75425ddef41d566283268",
+  "cross.json": "26dc3ba9f0b11959b4aa5ee2d22ac1e1226f54869f1b63e6cb960e78d1235dee",
+  "sample.json": "7cfe91006585343826ebb5c9d13037ae6961931a409fd807342f829832d9636d",
+  "versification-kjv.json": "476066a386f8e8ce8b45a132e65e9ad0ba33d2e080ce9ece6d43c8f709b6773b"
+ },
+ "dimensions": {
+  "readability": {
+   "method": "automatic",
+   "sample_version": "2026-11-25",
+   "sample_coverage": {
+    "verses_present": 37,
+    "verses_in_sample": 223,
+    "share": 0.1659
+   },
+   "sample": {
+    "all": {
+     "characters": 1371,
+     "sentences": 74,
+     "chars_per_sentence": 18.5,
+     "kanji_ratio": 0.3012,
+     "kanji": 413,
+     "non_joyo_kanji_share": 0.0097,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "OT": {
+     "characters": 1371,
+     "sentences": 74,
+     "chars_per_sentence": 18.5,
+     "kanji_ratio": 0.3012,
+     "kanji": 413,
+     "non_joyo_kanji_share": 0.0097,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "NT": null
+   },
+   "sample_by_genre": {
+    "law": {
+     "characters": 595,
+     "sentences": 26,
+     "chars_per_sentence": 22.9,
+     "kanji_ratio": 0.3008,
+     "kanji": 179,
+     "non_joyo_kanji_share": 0.0112,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "narrative": {
+     "characters": 776,
+     "sentences": 48,
+     "chars_per_sentence": 16.2,
+     "kanji_ratio": 0.3015,
+     "kanji": 234,
+     "non_joyo_kanji_share": 0.0085,
+     "classical_markers_per_100_sentences": 0.0
+    }
+   },
+   "whole_text": {
+    "OT": {
+     "characters": 137489,
+     "sentences": 6065,
+     "chars_per_sentence": 22.7,
+     "kanji_ratio": 0.2663,
+     "kanji": 36612,
+     "non_joyo_kanji_share": 0.0095,
+     "classical_markers_per_100_sentences": 0.1
+    },
+    "NT": {
+     "characters": 2940,
+     "sentences": 127,
+     "chars_per_sentence": 23.1,
+     "kanji_ratio": 0.2473,
+     "kanji": 727,
+     "non_joyo_kanji_share": 0.0096,
+     "classical_markers_per_100_sentences": 0.8
+    }
+   },
+   "status": "measured"
+  },
+  "usability": {
+   "automatic": {
+    "verse_numbering_complete_NT": 1.0,
+    "verse_numbering_complete_OT": 1.0,
+    "marks_added_words": false,
+    "open_text_licence": false,
+    "machine_readable_source": true
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "layout, footnotes, cross references, study helps, availability in print and app"
+   }
+  },
+  "original_context": {
+   "context_markers": {
+    "method": "automatic lexical check; a person reads each miss",
+    "set_version": "2026-11-25.2",
+    "checked": 2,
+    "kept": 2,
+    "share_kept": 1.0,
+    "missed_refs": [],
+    "absent_refs": [
+     "Mat.22.19",
+     "Mrk.2.27",
+     "Luk.2.41",
+     "Mrk.14.12",
+     "Jhn.7.2",
+     "Act.2.1",
+     "Mat.23.13",
+     "Mrk.12.18",
+     "Mat.6.2",
+     "Jhn.4.9",
+     "Jhn.1.29",
+     "Jhn.1.41",
+     "Mrk.5.41",
+     "Mrk.15.34",
+     "Jhn.19.13",
+     "Mrk.7.11",
+     "Jhn.2.6",
+     "Mat.27.2",
+     "Luk.2.1",
+     "Lev.16.30",
+     "Psa.23.1",
+     "Rut.4.7",
+     "Mat.5.22"
+    ]
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "history, names and setting kept and made visible (not removed); notes explain"
+   }
+  },
+  "target_context": {
+   "automatic": {
+    "archaic_form_share": null,
+    "classical_markers_per_100_sentences": 0.0
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "natural for its readers today: idiom, register, terms a reader of this culture knows"
+   }
+  },
+  "possible_heresy": {
+   "creeds": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25.2",
+    "items": 43,
+    "answered": 0,
+    "unrated": 43,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "offense_of_the_cross": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25.2",
+    "items": 30,
+    "answered": 0,
+    "unrated": 30,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "note": "Points people at verses to check. It never replaces church discernment and is never a score."
+  },
+  "faithfulness": {
+   "verse_coverage": {
+    "scope": [
+     "Gen.1.1-31",
+     "Gen.2.1-25",
+     "Gen.3.1-24",
+     "Gen.4.1-26",
+     "Gen.5.1-32",
+     "Gen.6.1-22",
+     "Gen.7.1-24",
+     "Gen.8.1-22",
+     "Gen.9.1-29",
+     "Gen.10.1-32",
+     "Gen.11.1-32",
+     "Gen.12.1-20",
+     "Gen.13.1-18",
+     "Gen.14.1-24",
+     "Gen.15.1-21",
+     "Gen.16.1-16",
+     "Gen.17.1-27",
+     "Gen.18.1-33",
+     "Gen.19.1-38",
+     "Gen.20.1-18",
+     "Gen.21.1-34",
+     "Gen.22.1-24",
+     "Gen.23.1-20",
+     "Gen.24.1-67",
+     "Gen.25.1-34",
+     "Gen.26.1-35",
+     "Gen.27.1-46",
+     "Gen.28.1-22",
+     "Gen.29.1-35",
+     "Gen.30.1-43",
+     "Gen.31.1-55",
+     "Gen.32.1-32",
+     "Gen.33.1-20",
+     "Gen.34.1-31",
+     "Gen.35.1-29",
+     "Gen.36.1-43",
+     "Gen.37.1-36",
+     "Gen.38.1-30",
+     "Gen.39.1-23",
+     "Gen.40.1-23",
+     "Gen.41.1-57",
+     "Gen.42.1-38",
+     "Gen.43.1-34",
+     "Gen.44.1-34",
+     "Gen.45.1-28",
+     "Gen.46.1-34",
+     "Gen.47.1-31",
+     "Gen.48.1-22",
+     "Gen.49.1-33",
+     "Gen.50.1-26",
+     "Exo.1.1-22",
+     "Exo.2.1-25",
+     "Exo.3.1-22",
+     "Exo.4.1-31",
+     "Exo.5.1-23",
+     "Exo.6.1-30",
+     "Exo.7.1-25",
+     "Exo.8.1-32",
+     "Exo.9.1-35",
+     "Exo.10.1-29",
+     "Exo.11.1-10",
+     "Exo.12.1-51",
+     "Exo.13.1-22",
+     "Exo.14.1-31",
+     "Exo.15.1-27",
+     "Exo.16.1-36",
+     "Exo.17.1-16",
+     "Exo.18.1-27",
+     "Exo.19.1-25",
+     "Exo.20.1-26",
+     "Exo.21.1-36",
+     "Exo.22.1-31",
+     "Exo.23.1-33",
+     "Exo.24.1-18",
+     "Exo.25.1-40",
+     "Exo.26.1-37",
+     "Exo.27.1-21",
+     "Exo.28.1-43",
+     "Exo.29.1-46",
+     "Exo.30.1-38",
+     "Exo.31.1-18",
+     "Exo.32.1-35",
+     "Exo.33.1-23",
+     "Exo.34.1-35",
+     "Exo.35.1-35",
+     "Exo.36.1-38",
+     "Exo.37.1-29",
+     "Exo.38.1-31",
+     "Exo.39.1-43",
+     "Exo.40.1-38",
+     "Lev.1.1-17",
+     "Lev.2.1-16",
+     "Lev.3.1-17",
+     "Lev.4.1-35",
+     "Lev.5.1-19",
+     "Lev.6.1-30",
+     "Lev.7.1-38",
+     "Lev.8.1-36",
+     "Lev.9.1-24",
+     "Lev.10.1-20",
+     "Luk.1.1-80"
+    ],
+    "books_present": [
+     "Gen",
+     "Exo",
+     "Lev",
+     "Luk"
+    ],
+    "books_present_count": 4,
+    "OT": {
+     "books": 3,
+     "expected_verses": 2998,
+     "verses_with_text": 2998,
+     "share": 1.0
+    },
+    "NT": {
+     "books": 1,
+     "expected_verses": 80,
+     "verses_with_text": 80,
+     "share": 1.0
+    },
+    "missing_known_text_critical": [],
+    "missing_count": 0,
+    "missing_refs": [],
+    "omitted_refs": [],
+    "merged_refs": [],
+    "extra_refs": []
+   },
+   "marked_additions": {
+    "status": "not marked",
+    "reason": "this text does not mark words added by the translator",
+    "share": null
+   },
+   "alignment_coverage": {
+    "status": "not measured",
+    "share": null,
+    "reason": "no open word-level alignment of this text to the Greek is available to the benchmark"
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "nothing added and nothing left out against the Greek and Hebrew, verse by verse"
+   }
+  }
+ }
+}

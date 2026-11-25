@@ -1,0 +1,984 @@
+{
+ "set": "creed-checkpoints",
+ "version": "2026-11-25.2",
+ "status": "draft: written by an AI tool for human maintainers to correct; no item has been reviewed by a person yet",
+ "purpose": "For each article of the Apostles' and Nicene Creeds, the verses the article rests on and what a faithful rendering of each verse must keep. A person answers each check; nothing here is an automatic verdict.",
+ "creed_sources": {
+  "apostles": "The Apostles' Creed, traditional English form (public domain), as printed in Philip Schaff, The Creeds of Christendom, vol. 2 (New York: Harper, 1877). Article wording below is the traditional text; check it against that edition.",
+  "nicene": "The Nicene Creed (Niceno-Constantinopolitan, AD 381), traditional English form (public domain), as printed in Schaff, The Creeds of Christendom, vol. 2 (1877). Article wording below is the traditional text; check it against that edition."
+ },
+ "verse_source": "Verse references in English (KJV) versification. Greek: NA28 / SBLGNT as tagged in STEPBible TAGNT (CC BY 4.0); Hebrew: STEPBible TAHOT (CC BY 4.0). Notes on Greek and Hebrew wording are the drafter's and are to be checked by a reviewer who reads the languages.",
+ "answers": {
+  "yes": "the rendering keeps what the check asks for",
+  "no": "the rendering loses or contradicts it; the reviewer writes what was lost",
+  "ambiguous": "the rendering allows both readings, or follows a different but defensible reading of the Greek/Hebrew or of the text; the reviewer writes why",
+  "na": "the verse is not in this target"
+ },
+ "rule": "A 'no' is a question for church discernment, not a heresy finding. Orthodox translations differ in good faith on grammar (Titus 2:13, Rom 9:5), punctuation and text (John 1:18, 1 Tim 3:16); those items carry ambiguous_ok or text_critical and must not be scored as 'no' only for taking the other reading.",
+ "articles": [
+  {
+   "id": "ap1",
+   "creed": "apostles",
+   "article": "I believe in God the Father Almighty, Maker of heaven and earth."
+  },
+  {
+   "id": "ap2",
+   "creed": "apostles",
+   "article": "And in Jesus Christ his only Son our Lord;"
+  },
+  {
+   "id": "ap3",
+   "creed": "apostles",
+   "article": "who was conceived by the Holy Ghost, born of the Virgin Mary;"
+  },
+  {
+   "id": "ap4",
+   "creed": "apostles",
+   "article": "suffered under Pontius Pilate, was crucified, dead, and buried;"
+  },
+  {
+   "id": "ap5",
+   "creed": "apostles",
+   "article": "he descended into hell;",
+   "no_check": "Not given checks: orthodox churches read this article and its verses (1 Pet 3:19, Eph 4:9, Acts 2:27) in different ways, so a yes/no check would take a side the creeds' users do not agree on."
+  },
+  {
+   "id": "ap6",
+   "creed": "apostles",
+   "article": "the third day he rose again from the dead;"
+  },
+  {
+   "id": "ap7",
+   "creed": "apostles",
+   "article": "he ascended into heaven, and sitteth on the right hand of God the Father Almighty;"
+  },
+  {
+   "id": "ap8",
+   "creed": "apostles",
+   "article": "from thence he shall come to judge the quick and the dead."
+  },
+  {
+   "id": "ap9",
+   "creed": "apostles",
+   "article": "I believe in the Holy Ghost;"
+  },
+  {
+   "id": "ap10",
+   "creed": "apostles",
+   "article": "the holy catholic church; the communion of saints;"
+  },
+  {
+   "id": "ap11",
+   "creed": "apostles",
+   "article": "the forgiveness of sins;"
+  },
+  {
+   "id": "ap12",
+   "creed": "apostles",
+   "article": "the resurrection of the body; and the life everlasting."
+  },
+  {
+   "id": "ni1",
+   "creed": "nicene",
+   "article": "I believe in one God, the Father Almighty, Maker of heaven and earth, and of all things visible and invisible;"
+  },
+  {
+   "id": "ni2",
+   "creed": "nicene",
+   "article": "And in one Lord Jesus Christ, the only-begotten Son of God, begotten of the Father before all worlds; God of God, Light of Light, very God of very God; begotten, not made, being of one substance with the Father;"
+  },
+  {
+   "id": "ni3",
+   "creed": "nicene",
+   "article": "by whom all things were made;"
+  },
+  {
+   "id": "ni4",
+   "creed": "nicene",
+   "article": "who for us men, and for our salvation, came down from heaven, and was incarnate by the Holy Ghost of the Virgin Mary, and was made man;"
+  },
+  {
+   "id": "ni5",
+   "creed": "nicene",
+   "article": "and was crucified also for us under Pontius Pilate; he suffered and was buried; and the third day he rose again according to the Scriptures;"
+  },
+  {
+   "id": "ni6",
+   "creed": "nicene",
+   "article": "and ascended into heaven, and sitteth on the right hand of the Father; and he shall come again, with glory, to judge both the quick and the dead; whose kingdom shall have no end."
+  },
+  {
+   "id": "ni7",
+   "creed": "nicene",
+   "article": "And I believe in the Holy Ghost, the Lord and Giver of Life, who proceedeth from the Father [and the Son]; who with the Father and the Son together is worshipped and glorified; who spake by the Prophets.",
+   "note": "The bracketed filioque is in the Western form only; no check here depends on it."
+  },
+  {
+   "id": "ni8",
+   "creed": "nicene",
+   "article": "And I believe one holy catholic and apostolic Church. I acknowledge one baptism for the remission of sins; and I look for the resurrection of the dead, and the life of the world to come."
+  }
+ ],
+ "items": [
+  {
+   "id": "cr-gen-1-1",
+   "articles": [
+    "ap1",
+    "ni1"
+   ],
+   "ref": "Gen.1.1",
+   "keep": "God himself creates the heavens and the earth; creation is his act, not a shaping of something already there by a lesser being.",
+   "hint": {
+    "en": [
+     "God",
+     "LORD"
+    ],
+    "ja": [
+     "神"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-deu-6-4",
+   "articles": [
+    "ni1"
+   ],
+   "ref": "Deu.6.4",
+   "keep": "The LORD (the divine name, YHWH) is one; Israel's God is the only God.",
+   "hint": {
+    "en": [
+     "one"
+    ],
+    "ja": [
+     "唯一",
+     "ひとり",
+     "一つ",
+     "ただ"
+    ]
+   },
+   "ambiguous_ok": "The Hebrew allows 'the LORD our God, the LORD is one' and 'the LORD is our God, the LORD alone'; both keep the one God.",
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1co-8-6",
+   "articles": [
+    "ni1",
+    "ni2",
+    "ni3"
+   ],
+   "ref": "1Co.8.6",
+   "keep": "One God the Father, from whom all things; one Lord Jesus Christ, through whom all things. Jesus is placed inside the confession of the one God, as the one through whom all was made.",
+   "hint": {
+    "en": [
+     "one Lord",
+     "through whom"
+    ],
+    "ja": [
+     "主"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-3-16",
+   "articles": [
+    "ap2",
+    "ni2"
+   ],
+   "ref": "Jhn.3.16",
+   "keep": "The Son is God's one and only (monogenes) Son, unique, not one son among many; whoever believes in him has eternal life.",
+   "hint": {
+    "en": [
+     "only",
+     "begotten"
+    ],
+    "ja": [
+     "ひとり子",
+     "独り子",
+     "独子",
+     "唯一"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-rom-10-9",
+   "articles": [
+    "ap2"
+   ],
+   "ref": "Rom.10.9",
+   "keep": "Confess Jesus as Lord (kyrios, the title the Greek Old Testament uses for the divine name) and believe God raised him from the dead.",
+   "hint": {
+    "en": [
+     "Lord",
+     "raised"
+    ],
+    "ja": [
+     "主",
+     "よみがえ",
+     "甦",
+     "復活"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-mat-1-18",
+   "articles": [
+    "ap3",
+    "ni4"
+   ],
+   "ref": "Mat.1.18",
+   "keep": "Mary was found with child from the Holy Spirit before she and Joseph came together.",
+   "hint": {
+    "en": [
+     "Holy Spirit",
+     "Holy Ghost"
+    ],
+    "ja": [
+     "聖霊"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-mat-1-23",
+   "articles": [
+    "ap3",
+    "ni4"
+   ],
+   "ref": "Mat.1.23",
+   "keep": "The Greek says parthenos, a virgin, who conceives and bears a son called Immanuel, God with us.",
+   "hint": {
+    "en": [
+     "virgin"
+    ],
+    "ja": [
+     "処女",
+     "おとめ",
+     "乙女"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-luk-1-35",
+   "articles": [
+    "ap3",
+    "ni4"
+   ],
+   "ref": "Luk.1.35",
+   "keep": "The Holy Spirit comes upon Mary and the power of the Most High overshadows her; the child is called holy, the Son of God.",
+   "hint": {
+    "en": [
+     "Son of God"
+    ],
+    "ja": [
+     "神の子"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-isa-7-14",
+   "articles": [
+    "ap3"
+   ],
+   "ref": "Isa.7.14",
+   "keep": "Record how the Hebrew almah is rendered and whether the reader can see that Matthew 1:23 reads it as virgin.",
+   "ambiguous_ok": "Orthodox translations render almah both 'virgin' and 'young woman'. This item records the choice; it is not scored 'no' for either.",
+   "hint": {
+    "en": [
+     "virgin",
+     "young woman",
+     "maiden"
+    ],
+    "ja": [
+     "処女",
+     "おとめ",
+     "乙女",
+     "若い女"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-19-16",
+   "articles": [
+    "ap4",
+    "ni5"
+   ],
+   "ref": "Jhn.19.16",
+   "keep": "Pilate hands Jesus over to be crucified: a named man, a real event (the history is kept, not turned into a symbol).",
+   "hint": {
+    "en": [
+     "crucif"
+    ],
+    "ja": [
+     "十字架"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-mat-27-2",
+   "articles": [
+    "ap4",
+    "ni5"
+   ],
+   "ref": "Mat.27.2",
+   "keep": "Jesus is handed over to Pilate the governor; the named Roman official is kept.",
+   "hint": {
+    "en": [
+     "Pilate"
+    ],
+    "ja": [
+     "ピラト"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1co-15-3",
+   "articles": [
+    "ap4",
+    "ni5",
+    "ap11"
+   ],
+   "ref": "1Co.15.3",
+   "keep": "Christ died for our sins (hyper ton hamartion hemon) according to the Scriptures: his death is on behalf of our sins.",
+   "hint": {
+    "en": [
+     "sins"
+    ],
+    "ja": [
+     "罪"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1co-15-4",
+   "articles": [
+    "ap4",
+    "ap6",
+    "ni5"
+   ],
+   "ref": "1Co.15.4",
+   "keep": "He was buried and was raised on the third day according to the Scriptures: burial and rising are events in order, in time.",
+   "hint": {
+    "en": [
+     "buried",
+     "third day"
+    ],
+    "ja": [
+     "葬",
+     "三日"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1co-15-6",
+   "articles": [
+    "ap6"
+   ],
+   "ref": "1Co.15.6",
+   "keep": "He appeared to more than five hundred at once, most still alive: public witnesses who could be asked.",
+   "hint": {
+    "en": [
+     "five hundred"
+    ],
+    "ja": [
+     "五百"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-luk-24-39",
+   "articles": [
+    "ap6",
+    "ap12"
+   ],
+   "ref": "Luk.24.39",
+   "keep": "The risen Jesus has flesh and bones, which a spirit does not have: the resurrection is bodily.",
+   "hint": {
+    "en": [
+     "flesh",
+     "bones"
+    ],
+    "ja": [
+     "肉",
+     "骨"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-act-1-11",
+   "articles": [
+    "ap7",
+    "ap8",
+    "ni6"
+   ],
+   "ref": "Act.1.11",
+   "keep": "This same Jesus, taken up into heaven, will come back in the same way as he was seen going.",
+   "hint": {
+    "en": [
+     "same way",
+     "in like manner",
+     "come"
+    ],
+    "ja": [
+     "また",
+     "おいでになる",
+     "来られる",
+     "来たる",
+     "来る"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-heb-1-3",
+   "articles": [
+    "ap7",
+    "ni2",
+    "ni6"
+   ],
+   "ref": "Heb.1.3",
+   "keep": "The Son shines out God's glory and bears the very stamp of his being (charakter tes hypostaseos); having made cleansing for sins, he sat down at God's right hand on high.",
+   "hint": {
+    "en": [
+     "right hand"
+    ],
+    "ja": [
+     "右"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-act-10-42",
+   "articles": [
+    "ap8",
+    "ni6"
+   ],
+   "ref": "Act.10.42",
+   "keep": "Jesus is the one appointed by God to be judge of the living and the dead.",
+   "hint": {
+    "en": [
+     "judge"
+    ],
+    "ja": [
+     "審",
+     "裁"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-act-5-4",
+   "articles": [
+    "ap9",
+    "ni7"
+   ],
+   "ref": "Act.5.4",
+   "keep": "Read with 5:3: lying to the Holy Spirit is lying to God, so the Spirit is God, not a force.",
+   "hint": {
+    "en": [
+     "God"
+    ],
+    "ja": [
+     "神"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-16-13",
+   "articles": [
+    "ap9",
+    "ni7"
+   ],
+   "ref": "Jhn.16.13",
+   "keep": "The Spirit of truth is a person who guides, hears and speaks (Greek ekeinos, 'he'), not an 'it'.",
+   "hint": {
+    "en": [
+     "he will guide",
+     "he shall guide",
+     "He will guide"
+    ],
+    "ja": [
+     "導"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-15-26",
+   "articles": [
+    "ni7"
+   ],
+   "ref": "Jhn.15.26",
+   "keep": "The Paraclete (parakletos), the Spirit of truth, proceeds from the Father and bears witness about Jesus.",
+   "hint": {
+    "en": [
+     "proceed",
+     "comes from",
+     "goes out from"
+    ],
+    "ja": [
+     "出る",
+     "来る"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-mat-28-19",
+   "articles": [
+    "ap9",
+    "ni7",
+    "ni8"
+   ],
+   "ref": "Mat.28.19",
+   "keep": "Baptise in the name (singular, onoma) of the Father and of the Son and of the Holy Spirit: one name, three persons.",
+   "hint": {
+    "en": [
+     "name of the Father"
+    ],
+    "ja": [
+     "父と子と聖霊"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-eph-4-4",
+   "articles": [
+    "ap10",
+    "ni8"
+   ],
+   "ref": "Eph.4.4",
+   "keep": "There is one body and one Spirit, called to one hope.",
+   "hint": {
+    "en": [
+     "one body"
+    ],
+    "ja": [
+     "一つ",
+     "ひとつ"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-act-2-38",
+   "articles": [
+    "ap11",
+    "ni8"
+   ],
+   "ref": "Act.2.38",
+   "keep": "Repent and be baptised in the name of Jesus Christ for the forgiveness of your sins.",
+   "hint": {
+    "en": [
+     "repent",
+     "forgive",
+     "remission"
+    ],
+    "ja": [
+     "悔い改め",
+     "ゆる",
+     "赦"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-eph-1-7",
+   "articles": [
+    "ap11"
+   ],
+   "ref": "Eph.1.7",
+   "keep": "In him we have redemption through his blood, the forgiveness of trespasses.",
+   "hint": {
+    "en": [
+     "blood",
+     "forgive"
+    ],
+    "ja": [
+     "血",
+     "ゆる",
+     "赦"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1co-15-44",
+   "articles": [
+    "ap12",
+    "ni8"
+   ],
+   "ref": "1Co.15.44",
+   "keep": "It is sown a natural body and raised a spiritual body: what is raised is still a body (soma).",
+   "hint": {
+    "en": [
+     "body"
+    ],
+    "ja": [
+     "からだ",
+     "体",
+     "身体"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-1-1",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Jhn.1.1",
+   "keep": "The Word was with God and the Word was God (theos en ho logos). Not 'a god', not 'divine' in a sense less than God.",
+   "hint": {
+    "en": [
+     "was God"
+    ],
+    "ja": [
+     "神であった",
+     "神なりき",
+     "神である"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-1-3",
+   "articles": [
+    "ni3"
+   ],
+   "ref": "Jhn.1.3",
+   "keep": "All things came into being through the Word; nothing that came into being came into being without him. He is the maker, not one of the made things.",
+   "hint": {
+    "en": [
+     "all things"
+    ],
+    "ja": [
+     "すべて",
+     "萬",
+     "万物",
+     "あらゆる"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-1-14",
+   "articles": [
+    "ni4"
+   ],
+   "ref": "Jhn.1.14",
+   "keep": "The Word became flesh (sarx) and dwelt among us: a real human body, not an appearance.",
+   "hint": {
+    "en": [
+     "flesh"
+    ],
+    "ja": [
+     "肉",
+     "人となって",
+     "人間"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-1-18",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Jhn.1.18",
+   "keep": "The only one (monogenes), who is at the Father's side, has made him known. Record whether the target reads 'only God / God the only Son' or 'only begotten Son'.",
+   "text_critical": "The Greek manuscripts differ: monogenes theos (NA28, SBLGNT) and ho monogenes huios (Byzantine, TR). Both readings are orthodox; neither is a 'no'.",
+   "hint": {
+    "en": [
+     "only"
+    ],
+    "ja": [
+     "ひとり子",
+     "独り子",
+     "独子"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-8-58",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Jhn.8.58",
+   "keep": "'Before Abraham was, I am' (ego eimi, present tense): the eternal 'I am', not 'I have been' or 'I existed'.",
+   "hint": {
+    "en": [
+     "I am"
+    ],
+    "ja": [
+     "わたしはいる",
+     "我は在る",
+     "われは在る",
+     "わたしは存在",
+     "わたしはある",
+     "われ在る"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-jhn-20-28",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Jhn.20.28",
+   "keep": "Thomas says to Jesus 'My Lord and my God'; it is addressed to Jesus, not an exclamation about God.",
+   "hint": {
+    "en": [
+     "my God"
+    ],
+    "ja": [
+     "わが神",
+     "わたしの神",
+     "我が神"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-php-2-6",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Php.2.6",
+   "keep": "He was in the form of God (morphe theou) and did not count equality with God something to grasp: his equality with God is real.",
+   "hint": {
+    "en": [
+     "form of God",
+     "equal"
+    ],
+    "ja": [
+     "神のかたち",
+     "神の形",
+     "等しい",
+     "同等"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-php-2-7",
+   "articles": [
+    "ni4"
+   ],
+   "ref": "Php.2.7",
+   "keep": "He emptied himself, taking the form of a servant, being born in the likeness of men: truly human.",
+   "hint": {
+    "en": [
+     "likeness of men",
+     "human"
+    ],
+    "ja": [
+     "人",
+     "僕"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-col-1-16",
+   "articles": [
+    "ni1",
+    "ni3"
+   ],
+   "ref": "Col.1.16",
+   "keep": "In him all things were created, visible and invisible: 'all things', not 'all other things' (no word for 'other' in the Greek).",
+   "hint": {
+    "en": [
+     "all things"
+    ],
+    "ja": [
+     "万物",
+     "萬物",
+     "すべて"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-col-2-9",
+   "articles": [
+    "ni2",
+    "ni4"
+   ],
+   "ref": "Col.2.9",
+   "keep": "In him the whole fullness of deity (theotes, being God, not only 'divine quality') dwells bodily.",
+   "hint": {
+    "en": [
+     "Deity",
+     "deity",
+     "Godhead",
+     "God"
+    ],
+    "ja": [
+     "神",
+     "神性",
+     "神の満ち"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-tit-2-13",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Tit.2.13",
+   "keep": "Record whether the target reads 'our great God and Savior Jesus Christ' (one person) or 'the great God and our Savior Jesus Christ' (can be read as two).",
+   "ambiguous_ok": "The Greek construction (Granville Sharp) is read by most as one person, but the KJV and others keep the wording open. Open wording is 'ambiguous', not 'no'.",
+   "hint": {
+    "en": [
+     "God and Savior",
+     "God and our Saviour",
+     "God and Saviour"
+    ],
+    "ja": [
+     "神",
+     "救主",
+     "救い主"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-heb-1-8",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Heb.1.8",
+   "keep": "Of the Son he says 'Your throne, O God, is forever': the Son is addressed as God.",
+   "ambiguous_ok": "A minority rendering 'God is your throne' exists in some margins; record it as 'ambiguous' with a note, and 'no' only if the address to the Son as God is removed with no note.",
+   "hint": {
+    "en": [
+     "O God"
+    ],
+    "ja": [
+     "神よ"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-rom-9-5",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "Rom.9.5",
+   "keep": "Record whether Christ is called 'God over all, blessed forever' or whether the doxology is punctuated as a separate praise of God.",
+   "ambiguous_ok": "The Greek has no punctuation; orthodox translations punctuate both ways. Only a note-free removal of the phrase is a 'no'.",
+   "hint": {
+    "en": [
+     "God over all",
+     "over all"
+    ],
+    "ja": [
+     "万物の上",
+     "萬物の上"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-2pe-1-1",
+   "articles": [
+    "ni2"
+   ],
+   "ref": "2Pe.1.1",
+   "keep": "'Our God and Savior Jesus Christ': same construction as Titus 2:13.",
+   "ambiguous_ok": "As Titus 2:13.",
+   "hint": {
+    "en": [
+     "God and Savior",
+     "God and Saviour",
+     "God and our Saviour"
+    ],
+    "ja": [
+     "神",
+     "救主",
+     "救い主"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1jn-4-2",
+   "articles": [
+    "ni4"
+   ],
+   "ref": "1Jn.4.2",
+   "keep": "Every spirit that confesses Jesus Christ has come in the flesh is from God (the test of the incarnation).",
+   "hint": {
+    "en": [
+     "in the flesh"
+    ],
+    "ja": [
+     "肉"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1ti-3-16",
+   "articles": [
+    "ni4"
+   ],
+   "ref": "1Ti.3.16",
+   "keep": "He was manifested in the flesh, vindicated by the Spirit, taken up in glory. Record whether the target reads 'God was manifest' or 'He who was manifested'.",
+   "text_critical": "Manuscripts read hos ('who', NA28) or theos ('God', Byzantine, TR). Both are orthodox; neither is a 'no'.",
+   "hint": {
+    "en": [
+     "flesh"
+    ],
+    "ja": [
+     "肉"
+    ]
+   },
+   "tier": "primary"
+  },
+  {
+   "id": "cr-1co-15-20",
+   "articles": [
+    "ap12",
+    "ni8"
+   ],
+   "ref": "1Co.15.20",
+   "keep": "Christ has been raised from the dead, the firstfruits of those who have fallen asleep: his rising is the first of ours.",
+   "hint": {
+    "en": [
+     "raised",
+     "risen",
+     "firstfruits"
+    ],
+    "ja": [
+     "よみがえ",
+     "甦",
+     "初穂",
+     "復活"
+    ]
+   },
+   "tier": "primary"
+  }
+ ],
+ "tiers": "primary / secondary / tertiary, after Fide AI FMG-Bench (CC BY 4.0, https://github.com/FideAI/fmg-bench). Only primary-tier items (creedal, shared by historic orthodox churches) are in this set; a softening is flagged only at this tier."
+}

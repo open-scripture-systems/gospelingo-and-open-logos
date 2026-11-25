@@ -1,0 +1,32 @@
+{
+  "set": "passage-sample",
+  "version": "2026-11-25",
+  "selection_rule": "24 contiguous passages, chosen by hand (not at random) so that every main genre of both testaments is present and each passage is a complete paragraph a reader would meet on its own. Passages are contiguous so that sentences can be counted across verse breaks. Ranges are in English (KJV) versification and never cross a chapter. To rebuild: expand each range; nothing else is involved. Changing the list changes every readability score, so a change needs a new version and a note.",
+  "source": "Passage references only; no verse text is stored here.",
+  "passages": [
+    {"range": "Gen.1.1-10", "genre": "narrative", "testament": "OT"},
+    {"range": "Gen.22.1-10", "genre": "narrative", "testament": "OT"},
+    {"range": "Exo.20.1-17", "genre": "law", "testament": "OT"},
+    {"range": "Deu.6.4-9", "genre": "law", "testament": "OT"},
+    {"range": "Rut.1.1-10", "genre": "narrative", "testament": "OT"},
+    {"range": "1Sa.17.40-50", "genre": "narrative", "testament": "OT"},
+    {"range": "Job.38.1-11", "genre": "wisdom", "testament": "OT"},
+    {"range": "Psa.23.1-6", "genre": "poetry", "testament": "OT"},
+    {"range": "Psa.51.1-12", "genre": "poetry", "testament": "OT"},
+    {"range": "Pro.3.1-10", "genre": "wisdom", "testament": "OT"},
+    {"range": "Isa.53.1-12", "genre": "prophecy", "testament": "OT"},
+    {"range": "Jer.31.31-34", "genre": "prophecy", "testament": "OT"},
+    {"range": "Mic.6.6-8", "genre": "prophecy", "testament": "OT"},
+    {"range": "Mat.5.1-12", "genre": "gospel", "testament": "NT"},
+    {"range": "Mrk.15.33-39", "genre": "gospel", "testament": "NT"},
+    {"range": "Luk.15.11-24", "genre": "gospel", "testament": "NT"},
+    {"range": "Jhn.1.1-14", "genre": "gospel", "testament": "NT"},
+    {"range": "Act.2.36-41", "genre": "narrative", "testament": "NT"},
+    {"range": "Rom.3.21-26", "genre": "epistle", "testament": "NT"},
+    {"range": "Rom.8.31-39", "genre": "epistle", "testament": "NT"},
+    {"range": "1Co.15.1-8", "genre": "epistle", "testament": "NT"},
+    {"range": "Eph.2.1-10", "genre": "epistle", "testament": "NT"},
+    {"range": "Heb.1.1-8", "genre": "epistle", "testament": "NT"},
+    {"range": "Rev.21.1-7", "genre": "apocalyptic", "testament": "NT"}
+  ]
+}
