@@ -1,0 +1,14 @@
+{
+ "id": "asv",
+ "name": "American Standard Version",
+ "language": "en",
+ "year": 1901,
+ "publisher": "Thomas Nelson & Sons (original)",
+ "licence": "Public Domain.",
+ "can_publish_text": true,
+ "kind": "translation",
+ "source_url": "https://ebible.org/Scriptures/eng-asv_vpl.zip",
+ "base_text": "",
+ "notes": "can score now. Metadata copied from the hub docs/research/oss-bb/targets.json (bench-targets session), 2026-11-25.",
+ "text_source": "hub tools/oss_bb/fetch.py (bench-targets session); private folder outside the repo; not reproducible from this repo alone"
+}

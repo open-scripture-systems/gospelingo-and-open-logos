@@ -1,0 +1,431 @@
+{
+ "passage": "Jhn.1.1-18",
+ "profile": "en-general",
+ "label": "DRAFT, NOT SCRIPTURE",
+ "verses": [
+  {
+   "ref": "Jhn.1.1",
+   "text": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+   "added": [],
+   "notes": [
+    "\"In the beginning\" repeats the first words of Genesis.",
+    "\"The Word\" (logos) is a person here: the one who later became flesh (verse 14)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "\"God\" is the one Creator God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "\"the Word was God\": not \"a god\" or \"divine\"; \"with God\" keeps him distinct from the Father.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.2",
+   "text": "He was in the beginning with God.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God kept.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "Distinct from God the Father, eternally with him; not contradicted.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.3",
+   "text": "All things came into being through him, and apart from him not one thing came into being that has come into being.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-NOT-MADE",
+     "answer": "All created things came into being through the Word; the Word is not counted among them.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "Punctuation: NA28 ends the sentence after \"not one thing came into being\" and joins \"what has come into being\" to verse 4 (\"What has come into being in him was life\"). TAGNT keeps it in verse 3. A human editor decides."
+   ]
+  },
+  {
+   "ref": "Jhn.1.4",
+   "text": "In him was life, and the life was the light of humankind.",
+   "added": [],
+   "notes": [
+    "Light and life recall God's first acts of creation (Gen 1:3)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.5",
+   "text": "The light shines in the darkness, and the darkness did not overcome it.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "katelaben: \"overcome\" or \"understand, grasp\"; both are possible."
+   ]
+  },
+  {
+   "ref": "Jhn.1.6",
+   "text": "There came a man sent from God; his name was John.",
+   "added": [],
+   "notes": [
+    "This John is John the Baptist."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John named as a real man.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.7",
+   "text": "He came as a witness, to testify about the light, so that all might believe through him.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.8",
+   "text": "He himself was not the light, but [he came] to testify about the light.",
+   "added": [
+    "[he came]"
+   ],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. [he came] supplies the verb the Greek leaves implied.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.9",
+   "text": "The true light, which gives light to every person, was coming into the world.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "\"coming into the world\" may go with \"the light\" (chosen) or with \"every person\"."
+   ]
+  },
+  {
+   "ref": "Jhn.1.10",
+   "text": "He was in the world, and the world came into being through him, and the world did not know him.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-NOT-MADE",
+     "answer": "The world came into being through him; he is not made.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "The last \"and\" may carry contrast (\"yet\"); kept as \"and\"."
+   ]
+  },
+  {
+   "ref": "Jhn.1.11",
+   "text": "He came to what was his own, and his own [people] did not receive him.",
+   "added": [
+    "[people]"
+   ],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.12",
+   "text": "But to all who received him, to those who believe in his name, he gave the right to become children of God,",
+   "added": [],
+   "notes": [
+    "\"His name\" means his person, who he is."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. Clause order moved for English.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "Becoming God's children comes through receiving him and believing in his name; not widened or narrowed.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.13",
+   "text": "who were born not of blood, nor of the will of the flesh, nor of the will of a man, but of God.",
+   "added": [],
+   "notes": [
+    "Three ways people were thought to belong to a family: descent, natural desire, a husband's decision."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. \"blood\" is plural in Greek.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-INCARNATION",
+     "answer": "Not about the incarnation here: \"flesh\" means natural human desire. Trigger is a false positive.",
+     "concern": "Reviewer: confirm the trigger can be ignored."
+    }
+   ],
+   "uncertain": [
+    "andros: \"a man\" or \"a husband\"."
+   ]
+  },
+  {
+   "ref": "Jhn.1.14",
+   "text": "And the Word became flesh and lived among us, and we saw his glory, glory as of the only [Son] from the Father, full of grace and truth.",
+   "added": [
+    "[Son]"
+   ],
+   "notes": [
+    "\"Lived\" is literally \"pitched his tent\", recalling the tent where God's glory dwelt with Israel (Exod 40:34)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. [Son] supplies the noun the Greek leaves implied.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "\"among us\", \"we saw\" kept: eyewitness history.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-INCARNATION",
+     "answer": "\"became flesh\" kept literally: a real human body, not an appearance.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The Father named as a person.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "\"the only [Son]\": unique.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.15",
+   "text": "John testifies about him and has cried out, saying, \"This was the one of whom I said, 'He who comes after me ranks ahead of me, because he was before me.'\"",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. Present and perfect tenses kept.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John named.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.16",
+   "text": "For from his fullness we have all received, indeed grace upon grace.",
+   "added": [],
+   "notes": [],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. \"indeed\" renders kai.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "anti charitos: \"grace upon grace\" or \"grace in place of grace\" (the new grace replacing the old)."
+   ]
+  },
+  {
+   "ref": "Jhn.1.17",
+   "text": "For the law was given through Moses; grace and truth came through Jesus Christ.",
+   "added": [],
+   "notes": [
+    "The law is the Law of Moses, God's gift to Israel. There is no \"but\" in the Greek.",
+    "\"Christ\" is the title Messiah, the promised King."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Moses and Jesus named as people of history.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "Grace and truth came through Jesus Christ.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "Christ kept; note says Messiah.",
+     "concern": ""
+    },
+    {
+     "id": "NO-ANTI-JUDAISM",
+     "answer": "No \"but\" added; the Law kept as given by God.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Jhn.1.18",
+   "text": "No one has ever seen God; the one and only God, who is at the Father's side, he has made [him] known.",
+   "added": [
+    "[him]"
+   ],
+   "notes": [
+    "\"At the Father's side\" is literally \"in the bosom of the Father\", the place of closest friendship at a meal."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "One God.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "Base text (NA28) \"only God\" kept: the Son is God and distinct from the Father.",
+     "concern": "Variant: Tyn, TR and Byz read \"the only Son\". A human decides which reading the project renders."
+    },
+    {
+     "id": "TRINITY",
+     "answer": "Father and Son both persons.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "He alone makes God known.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "Variant: \"the only God\" (NA28, older manuscripts) or \"the only Son\" (TR, Byz)."
+   ]
+  }
+ ],
+ "generated_by": {
+  "model_requested": "none (render.py not run)",
+  "model_served": "none: no API credentials in the pilot session; drafted by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md",
+  "prompt": "mts/prompts/render_v1.md",
+  "stage": "d (model-draft)",
+  "human_review": "pending"
+ }
+}

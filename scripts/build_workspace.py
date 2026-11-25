@@ -61,13 +61,14 @@ SIGLA = dict.fromkeys(map(ord, "⸀⸁⸂⸃⸄⸅"))
 # Where a translation numbers verses differently from the Greek, its verses are filed under the Greek number
 # and keep their own number as a label. (text id, own ref) -> (Greek ref, label)
 KJV_NUMBERS = {"2Co.13.13": ("2Co.13.12", "13:12-13"), "2Co.13.14": ("2Co.13.13", "13:14")}
-RENUMBER = {"bsb": KJV_NUMBERS, "web": KJV_NUMBERS, "kjv": KJV_NUMBERS, "bungo": KJV_NUMBERS}
+RENUMBER = {"bsb": KJV_NUMBERS, "web": KJV_NUMBERS, "kjv": KJV_NUMBERS, "bungo": KJV_NUMBERS, "jpnm": KJV_NUMBERS}
 # Where a text has no verse of its own for a number that other texts have: which verse holds the words.
 KJV_POINTERS = {"3Jn.1.15": "1:14", "Rev.12.18": "13:1"}
 DOXOLOGY = {"Rom.14.24": "16:25", "Rom.14.25": "16:26", "Rom.14.26": "16:27"}   # the WEB prints it after 14:23
 POINTERS = {
     "bsb": dict(KJV_POINTERS, **DOXOLOGY), "kjv": dict(KJV_POINTERS, **DOXOLOGY), "bungo": dict(KJV_POINTERS, **DOXOLOGY),
     "web": dict(KJV_POINTERS, **{"Rom.16.25": "14:24", "Rom.16.26": "14:25", "Rom.16.27": "14:26"}),
+    "jpnm": dict(KJV_POINTERS, **{"Rom.16.25": "14:24", "Rom.16.26": "14:25", "Rom.16.27": "14:26"}),  # numbered like the WEB
     "kougo": DOXOLOGY, "grc": DOXOLOGY,
 }
 
@@ -160,7 +161,15 @@ TEXTS = {
     "kjv": {"short": "KJV", "en": "KJV (English)", "ja": "KJV（英語）", "lang": "en", "kind": "plain", "source": "kjv"},
     # A modern Japanese translation its makers placed in the public domain; a 2002 draft of 13 books only
     "denmo": {"short": "電網", "en": "Denmo Bible (2002 draft)", "ja": "電網聖書（2002年草稿）", "lang": "ja", "kind": "plain", "source": "denmo"},
+    # フリーダム・バイブル (eBible.org jpnm): public domain, a draft its publisher is still improving. No word alignment exists for it.
+    "jpnm": {"short": "フリーダム", "en": "Freedom Bible (draft)", "ja": "フリーダム・バイブル（草案）", "lang": "ja", "kind": "plain", "source": "jpnm",
+             "note": {"en": "A public domain translation from eBible.org that is still a draft. Its words have no links to the Greek or Hebrew.",
+                      "ja": "eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。語とギリシア語・ヘブライ語の対応はありません。"}},
 }
+# The eBible USFM book codes of the Freedom Bible (jpnm_usfm.zip), in canon order: OT_BOOKS order, then the 27 NT books
+JPNM_OT = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN "
+           "HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL").split()
+JPNM_NT = ("MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV").split()
 # 電網聖書's file names (den_olb.zip) and the workspace book codes; the draft has these 13 books and no others
 DENMO_BOOKS = {"Mt": "Mat", "Mr": "Mrk", "Lu": "Luk", "Joh": "Jhn", "Ac": "Act", "Heb": "Heb", "Jas": "Jas",
                "1Pe": "1Pe", "2Pe": "2Pe", "1Jo": "1Jn", "2Jo": "2Jn", "3Jo": "3Jn", "Jude": "Jud"}
@@ -206,6 +215,12 @@ SOURCES = [
      "url": "https://www.cozoh.org/denmo/20020303/den_olb.zip",
      "credit": "電網聖書 http://Denmo.org, a new Japanese translation made from the World English Bible (its foreword says other Japanese translations were consulted)",
      "changes": "None to the wording. Read from Shift_JIS; trailing spaces dropped. Romans to Jude's gaps are the draft's own: those books were not translated."},
+    {"id": "jpnm", "name": "フリーダム・バイブル (Freedom Bible, eBible.org jpnm), all 66 books", "used": "Modern Japanese text, a draft translation, in the parallel panel and on its own. It has no word alignment",
+     "license": "Public domain: \"この聖書翻訳には著作権が設定されていません。\" and \"Public Domain\" (its copyright page, read 2026-11-25). The publisher calls it a draft and asks for suggestions.",
+     "license_url": "https://ebible.org/jpnm/copyright.htm",
+     "url": "https://ebible.org/details.php?id=jpnm",
+     "credit": "The Holy Bible in the Japanese Language, Freedom Bible translation. Official distribution: eBible.org (jpnm_usfm.zip)",
+     "changes": "None to the wording. Footnotes, cross references, section headings, speaker labels and psalm titles are not shown. No links from its words to the Greek or Hebrew exist."},
     {"id": "kjv", "name": "King James Version (KJV)", "used": "English text, in the parallel panel and on its own",
      "license": "Public domain (outside the United Kingdom, where Crown letters patent cover printing)", "license_url": "",
      "url": "https://github.com/seven1m/open-bibles",
@@ -355,6 +370,27 @@ def read_denmo(path):
             if m and m.group(3).strip():
                 out[f"{code}.{int(m.group(1))}.{int(m.group(2))}"] = m.group(3).strip()
     return out
+
+
+def read_jpnm(path):
+    """The Freedom Bible, one USFM file per book -> ({NT ref: verse}, {OT OSIS ref: verse}). Missing: two empty dicts.
+    Reads each book with the parser the Freedom Bible Review already uses (scripts/jpnm_review_table.py: footnotes and
+    cross references cut out, headings, speaker labels and psalm titles dropped). Verses left empty are dropped."""
+    nt, ot = {}, {}
+    if not path:
+        return nt, ot
+    import workspace_books, jpnm_review_table
+    nt_codes = list(workspace_books.table()[0])
+    files = sorted(path.parent.glob("*jpnm.usfm"))
+    assert len(files) == 66, len(files)
+    for f in files:
+        bid = re.match(r"\\id (\w+)", f.read_text(encoding="utf-8")).group(1)
+        key, out = (OT_ORDER_OSIS[JPNM_OT.index(bid)], ot) if bid in JPNM_OT else (nt_codes[JPNM_NT.index(bid)], nt)
+        verses, _notes = jpnm_review_table.jpnm(f)
+        for (ch, v), words in verses.items():
+            if words.strip():
+                out[f"{key}.{ch}.{v}"] = words.strip()
+    return nt, ot
 
 
 # the book codes of the eBible VPL files, in canon order
@@ -870,6 +906,9 @@ def main():
     kjv_osis, kjv_merged = read_osis(extra.parent / "eng-kjv.osis.xml", ruby=False)
     web_vpl = read_vpl(web_path)
     denmo = read_denmo(find("raw/denmo/olb/Joh", "OWS_DATA", HOME_DATA))
+    jpnm, jpnm_ot = read_jpnm(find("raw/jpnm/usfm/73-JHNjpnm.usfm", "OWS_DATA", HOME_DATA))
+    if not jpnm:  # a build without the file leaves the text out rather than show empty panels
+        TEXTS.pop("jpnm")
     # The draft alignment is looked for on its own: it lives only where the alignment lane left it.
     align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
     align_dir = align_path.parent if align_path else None
@@ -908,6 +947,8 @@ def main():
              "review": {"m": 0, "q": 0, "ok": 0, "un": 0, "a": 0, "p": 0, "w": 0}}
 
     plain = {"bsb": bsb_text, "web": {}, "kjv": {}, "denmo": denmo}     # text id -> {TAGNT-style ref: verse}
+    if jpnm:
+        plain["jpnm"] = jpnm
     for n, code in enumerate(books):
         osis = books[code]["osis"]
         for (b, c, v), text in web_vpl.items():
@@ -1097,7 +1138,7 @@ def main():
     print('MACULA sentence parts: marked', role_n[0], 'not matched', role_n[1])
     print('MACULA structure lines:', write_macula_struct())
     print('MACULA verbs:', mac_n)
-    sources = [x for x in SOURCES if with_draft or not x.get("unverified")]
+    sources = [x for x in SOURCES if (with_draft or not x.get("unverified")) and (x["id"] != "jpnm" or "jpnm" in TEXTS)]
     if mac_n:
         sources.append({"id": "macula", "name": "MACULA Greek Linguistic Datasets (SBLGNT)", "used": "Who does what: sentence parts under the Greek words, the usual subjects and objects of each verb (Word use panel), and the clause outline of the Structure panel",
                         "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://github.com/Clear-Bible/macula-greek",
@@ -1151,7 +1192,7 @@ def main():
             for v in chap["verses"]:
                 if v["text"].strip():
                     bsb_ot[f"{OT_ORDER_OSIS[n]}.{chap['chapter']}.{v['verse']}"] = v["text"].strip()
-    ot_books, ot_alias = write_ot(TEXTS, {"bsb": bsb_ot, "web": web_ot, "kjv": kjv_osis},
+    ot_books, ot_alias = write_ot(TEXTS, dict({"bsb": bsb_ot, "web": web_ot, "kjv": kjv_osis}, **({"jpnm": jpnm_ot} if jpnm else {})),
                                   {"kougo": kougo, "bungo": bungo}, stats)
     sources.append({"id": "tahot", "name": "STEPBible TAHOT (Translators Amalgamated Hebrew OT)",
                     "used": "Hebrew text of the Old Testament with transliteration, English glosses, Strong's numbers and morphology (Hebrew panel)",

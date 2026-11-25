@@ -1,0 +1,14 @@
+{
+ "id": "kjv",
+ "name": "King James Version",
+ "language": "en",
+ "year": 1769,
+ "publisher": "Cambridge (Blayney 1769 standard text of the 1611 translation)",
+ "licence": "Public Domain outside the United Kingdom; in the UK the Crown holds perpetual rights under letters patent",
+ "can_publish_text": true,
+ "kind": "translation",
+ "source_url": "https://github.com/seven1m/open-bibles (eng-kjv.osis.xml)",
+ "base_text": "Textus Receptus NT; Masoretic Text (Bomberg) OT",
+ "notes": "Italicised supplied words (<transChange type=\"added\">) become \"added\" spans. Year is the standard text; the translation is 1611.",
+ "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+}

@@ -1,0 +1,327 @@
+{
+ "about": "MTS creed and cross checkpoints. A checkpoint is a question a human answers about a rendering; it never decides on its own. Triggers say when a checkpoint is shown for a verse (by verse ref, by Strong's number in the verse, or by a TAGNT proper-noun tag). REUSED: creed lines are quoted exactly from Creeds.json (https://github.com/NonlinearFruit/Creeds.json, commit 2ae21a4; Nicene Creed and Apostles' Creed marked Public Domain there; the Nicene text there is the Western form with 'and the Son', which the TRINITY quote leaves out with an ellipsis so that no checkpoint turns on that clause). twl_keyterms names the unfoldingWord Translation Words key-term articles (linked to verses by unfoldingWord Translation Words Links, CC BY-SA 4.0) that cover the same ground, used to cross-check the triggers. OSS-WRITTEN: the checkpoint questions, names and triggers. No existing dataset of translation checkpoints keyed to the creeds was found (searched: unfoldingWord TW/TWL/TA, MACULA, Creeds.json, ReformedDevs christian-standards); they need human review and ownership by editors and churches.",
+ "status": "draft, not reviewed",
+ "checkpoints": [
+  {
+   "id": "ADD-NOTHING",
+   "name": "Add nothing, take nothing away",
+   "source": "Rev 22:18-19; Deut 4:2; Prov 30:6",
+   "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+   "triggers": {
+    "always": true
+   }
+  },
+  {
+   "id": "KEEP-HISTORY",
+   "name": "Keep the history as content",
+   "source": "1 Cor 15:3-8; Luke 1:1-4; 1 John 4:2-3",
+   "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+   "triggers": {
+    "morph_tags": [
+     "P",
+     "L",
+     "LG",
+     "PG",
+     "G"
+    ],
+    "refs": [
+     "Luk.1.1",
+     "Luk.1.2",
+     "Luk.1.3",
+     "Luk.1.4",
+     "Jhn.1.14"
+    ]
+   }
+  },
+  {
+   "id": "NIC-ONE-GOD",
+   "name": "One God, maker of all",
+   "source": "Nicene Creed: 'We believe in one God, the Father Almighty, Maker of heaven and earth, and of all things visible and invisible.'",
+   "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+   "triggers": {
+    "strongs": [
+     "G2316"
+    ]
+   },
+   "creed_text_source": [
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/nicene_creed.json",
+     "status": "Public Domain (Creeds.json metadata; repo under the Unlicense)"
+    }
+   ],
+   "twl_keyterms": [
+    "kt/god"
+   ]
+  },
+  {
+   "id": "NIC-SON-IS-GOD",
+   "name": "The Son is truly God",
+   "source": "Nicene Creed: 'God of God, Light of Light, very God of very God; begotten, not made, being of one substance with the Father'",
+   "question": "Is the Word (or the Son) rendered as truly God, never 'a god', 'divine' in a lesser sense, or 'godlike'; and kept distinct from the Father ('with God')?",
+   "triggers": {
+    "refs": [
+     "Jhn.1.1",
+     "Jhn.1.2",
+     "Jhn.1.18"
+    ],
+    "strongs_all": [
+     [
+      "G5207",
+      "G2316"
+     ]
+    ]
+   },
+   "creed_text_source": [
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/nicene_creed.json",
+     "status": "Public Domain (Creeds.json metadata; repo under the Unlicense)"
+    }
+   ],
+   "twl_keyterms": [
+    "kt/sonofgod"
+   ],
+   "see_also": {
+    "title": "unfoldingWord Translation Academy: Translating Son and Father",
+    "url": "https://git.door43.org/unfoldingWord/en_ta/src/branch/master/translate/guidelines-sonofgodprinciples/01.md",
+    "license": "CC BY-SA 4.0"
+   }
+  },
+  {
+   "id": "NIC-NOT-MADE",
+   "name": "Through him all things were made; he was not made",
+   "source": "Nicene Creed: 'begotten, not made, being of one substance with the Father, by whom all things were made.'",
+   "question": "Does the rendering keep that all created things came into being through the Word, and avoid any wording that makes the Word himself a created thing?",
+   "triggers": {
+    "refs": [
+     "Jhn.1.3",
+     "Jhn.1.10"
+    ]
+   },
+   "creed_text_source": [
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/nicene_creed.json",
+     "status": "Public Domain (Creeds.json metadata; repo under the Unlicense)"
+    }
+   ]
+  },
+  {
+   "id": "NIC-INCARNATION",
+   "name": "The Word truly became flesh",
+   "source": "Nicene Creed: 'and was incarnate by the Holy Spirit of the virgin Mary, and was made man'. Apostles' Creed: 'born of the Virgin Mary'. 1 John 4:2",
+   "question": "Does the rendering say the Word really became a human being of flesh, not that he seemed to, wore a body, or only appeared?",
+   "triggers": {
+    "strongs": [
+     "G4561"
+    ],
+    "refs": [
+     "Jhn.1.14"
+    ]
+   },
+   "creed_text_source": [
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/nicene_creed.json",
+     "status": "Public Domain (Creeds.json metadata; repo under the Unlicense)"
+    },
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/apostles_creed.json",
+     "status": "Public Domain per Creeds.json metadata; the wording follows the modern ecumenical (ELLC-style) text from crcna.org, whose own status OSS has not checked"
+    }
+   ],
+   "twl_keyterms": [
+    "kt/flesh"
+   ]
+  },
+  {
+   "id": "TRINITY",
+   "name": "Father, Son and Holy Spirit",
+   "source": "Nicene Creed: 'And we believe in the Holy Ghost, the Lord and Giver of Life; ... who with the Father and the Son together is worshipped and glorified'",
+   "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+   "triggers": {
+    "strongs": [
+     "G4151",
+     "G3962"
+    ],
+    "refs": [
+     "Mrk.1.10",
+     "Mrk.1.11"
+    ]
+   },
+   "creed_text_source": [
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/nicene_creed.json",
+     "status": "Public Domain (Creeds.json metadata; repo under the Unlicense)"
+    }
+   ],
+   "twl_keyterms": [
+    "kt/holyspirit",
+    "kt/godthefather"
+   ]
+  },
+  {
+   "id": "CROSS-SIN-REPENT",
+   "name": "Sin and repentance are not softened",
+   "source": "Gal 5:11; 1 Cor 1:18-25; Mark 1:15",
+   "question": "Are sin, repentance and forgiveness rendered with their full weight (a turning of the whole person to God, real wrongs against God), not softened to mistakes, regret, self-improvement or a change of opinion; and do commands stay commands?",
+   "triggers": {
+    "strongs": [
+     "G0266",
+     "G3340",
+     "G3341",
+     "G0859",
+     "G0264"
+    ]
+   },
+   "twl_keyterms": [
+    "kt/sin",
+    "kt/repent",
+    "kt/forgive"
+   ]
+  },
+  {
+   "id": "CHRIST-ALONE",
+   "name": "Christ alone",
+   "source": "John 14:6; Acts 4:12; Apostles' Creed: 'I believe in Jesus Christ, God's only Son, our Lord'",
+   "question": "Does the rendering keep Jesus as the unique way to the Father (the only Son, the one who makes God known), without widening it to many ways or narrowing who may come?",
+   "triggers": {
+    "strongs": [
+     "G3439"
+    ],
+    "refs": [
+     "Jhn.1.12",
+     "Jhn.1.17",
+     "Jhn.1.18"
+    ]
+   },
+   "creed_text_source": [
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/apostles_creed.json",
+     "status": "Public Domain per Creeds.json metadata; the wording follows the modern ecumenical (ELLC-style) text from crcna.org, whose own status OSS has not checked"
+    }
+   ]
+  },
+  {
+   "id": "MESSIAH-SON",
+   "name": "Jesus is the Messiah, the Son of God",
+   "source": "Mark 1:1; Matt 16:16; Apostles' Creed: 'I believe in Jesus Christ, God's only Son, our Lord'",
+   "question": "Is 'Christ' kept as the title Messiah (the anointed King Israel waited for), not a surname, and is 'Son of God' kept as a title of who Jesus is, not 'a son of a god' or 'a godly man'?",
+   "triggers": {
+    "strongs": [
+     "G5547",
+     "G5207"
+    ]
+   },
+   "creed_text_source": [
+    {
+     "dataset": "Creeds.json",
+     "file": "https://github.com/NonlinearFruit/Creeds.json/blob/2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5/creeds/apostles_creed.json",
+     "status": "Public Domain per Creeds.json metadata; the wording follows the modern ecumenical (ELLC-style) text from crcna.org, whose own status OSS has not checked"
+    }
+   ],
+   "twl_keyterms": [
+    "kt/christ",
+    "kt/sonofgod"
+   ],
+   "see_also": {
+    "title": "unfoldingWord Translation Academy: Translating Son and Father",
+    "url": "https://git.door43.org/unfoldingWord/en_ta/src/branch/master/translate/guidelines-sonofgodprinciples/01.md",
+    "license": "CC BY-SA 4.0"
+   }
+  },
+  {
+   "id": "GOSPEL-KINGDOM",
+   "name": "The gospel and the kingdom of God",
+   "source": "Mark 1:14-15; 1 Cor 15:1-4",
+   "question": "Is the good news kept as news of what God has done and is doing in Jesus, and the kingdom as God's own reign arriving, not a political party, a state of mind or human effort?",
+   "triggers": {
+    "strongs": [
+     "G2098",
+     "G0932",
+     "G2097"
+    ]
+   },
+   "twl_keyterms": [
+    "kt/goodnews",
+    "kt/kingdomofgod"
+   ]
+  },
+  {
+   "id": "NO-ANTI-JUDAISM",
+   "name": "Keep the Jewish setting without contempt",
+   "source": "Rom 9:4-5; John 4:22; Rom 11:1",
+   "question": "Are Moses, the Law, Israel's prophets and the Jewish people rendered as God's own gift and history, without wording that sets them up as the enemy (for example 'but' where the Greek has no contrast)?",
+   "triggers": {
+    "strongs": [
+     "G3475",
+     "G3551",
+     "G2268",
+     "G2453",
+     "G2474",
+     "G4396"
+    ]
+   },
+   "twl_keyterms": [
+    "kt/lawofmoses",
+    "names/moses",
+    "names/isaiah",
+    "kt/prophet",
+    "names/israel",
+    "kt/jew"
+   ]
+  }
+ ],
+ "keyterm_crosscheck": {
+  "method": "For Luk.1.1-4, Jhn.1.1-18 and Mrk.1.1-15, compare the verses where each checkpoint fires (Strong's and verse triggers) with the verses where unfoldingWord TWL links one of its twl_keyterms.",
+  "agree": "All other verse and checkpoint pairs agree.",
+  "differences": [
+   {
+    "ref": "Mrk.1.11",
+    "checkpoint": "NIC-SON-IS-GOD",
+    "fires": false,
+    "twl": "kt/sonofgod (ὁ Υἱός μου)",
+    "note": "Gap for a human to decide: 'You are my beloved Son' does not fire the Son-is-God checkpoint, because the trigger needs Son and God words in one verse. MESSIAH-SON does fire. Triggers are left unchanged in this pilot so the hand-answered checkpoints stay complete."
+   },
+   {
+    "ref": "Mrk.1.1",
+    "checkpoint": "NIC-ONE-GOD",
+    "fires": true,
+    "twl": "none (TWL links Theou here inside kt/sonofgod)",
+    "note": "Strong's trigger is wider than TWL; expected."
+   },
+   {
+    "ref": "Mrk.1.15",
+    "checkpoint": "NIC-ONE-GOD",
+    "fires": true,
+    "twl": "none (TWL links Theou here inside kt/kingdomofgod)",
+    "note": "Strong's trigger is wider than TWL; expected."
+   },
+   {
+    "ref": "Mrk.1.11",
+    "checkpoint": "TRINITY",
+    "fires": true,
+    "twl": "none (fires by verse list: Father voice and Son, Spirit in 1:10)",
+    "note": "Verse trigger; expected."
+   },
+   {
+    "ref": "Jhn.1.1, Jhn.1.2, Jhn.1.18",
+    "checkpoint": "NIC-SON-IS-GOD",
+    "fires": true,
+    "twl": "none (TWL uses kt/wordofgod and kt/god)",
+    "note": "Verse trigger; expected."
+   },
+   {
+    "ref": "Jhn.1.13, Jhn.1.14",
+    "checkpoint": "NIC-INCARNATION",
+    "fires": true,
+    "twl": "none (TWL does not link sarx to kt/flesh here)",
+    "note": "Jhn.1.14 is the core verse; the Jhn.1.13 firing is the known false trigger."
+   }
+  ]
+ }
+}

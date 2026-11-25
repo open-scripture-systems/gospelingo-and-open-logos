@@ -1,0 +1,12 @@
+{
+ "id": "en-general",
+ "language": "English",
+ "language_code": "en",
+ "reader": "An adult general reader of English: secondary-school reading level (about grade 8 to 10), no Greek, may or may not go to church, knows little of first-century Jewish life.",
+ "reading_level": "plain modern English, sentences mostly under 25 words, common words over technical ones",
+ "register": "clear and dignified; not slangy, not archaic",
+ "keep_as_is": ["names of people and places, in their common English forms", "Christ (with a note that it is the title Messiah)", "the kingdom of God", "repent, sin, forgive", "God, Lord, Spirit, Son of God"],
+ "may_explain_in_notes": ["Jewish customs, places, Old Testament echoes", "titles and measures"],
+ "added_words": "Words not in the Greek that English needs for sense go in [square brackets]. Ordinary English articles and the verb 'to be' supplied by grammar may be left unmarked only where the TAGNT gloss already supplies them in brackets; when unsure, mark them.",
+ "output_label": "DRAFT, NOT SCRIPTURE"
+}

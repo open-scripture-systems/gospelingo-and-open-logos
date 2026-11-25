@@ -1,0 +1,18 @@
+{
+ "about": "OSS notes: points that neither unfoldingWord Translation Notes, unfoldingWord Translation Words nor MACULA Greek covers for these verses. Each is labelled 'OSS note, not sourced' wherever it is shown, and needs a human reviewer before it is relied on. 'xrefs' lists Bible references the note points to; mts/build_context_notes.py checks each against OpenBible.info cross references (CC BY 4.0) and records the vote count, or that the link is not there. A vote count shows that readers link the two verses; it does not source the wording of the note.",
+ "status": "draft, not reviewed",
+ "by_ref": {
+  "Luk.1.1": [{"about": "genre", "note": "Luke opens like a Greek historian (compare the prefaces of Josephus and Thucydides): a careful account of real events, checked against eyewitnesses.", "xrefs": []}],
+  "Luk.1.3": [{"about": "orderly account", "note": "'In order' (kathexes) means a well-arranged account, not always strict time order.", "xrefs": []}],
+  "Jhn.1.1": [
+   {"about": "In the beginning", "note": "The opening words repeat Gen 1:1 in the Greek Old Testament, en arche.", "xrefs": ["Gen.1.1"]},
+   {"about": "grammar of 'the Word was God'", "note": "Theos without the article stands first for emphasis and says what the Word is (his nature); 'with God' (pros ton theon, with the article) keeps the Word distinct from the Father. It does not mean 'a god'. (MACULA's tree marks theos as the predicate and ho logos as the subject; the reading of that structure here is the OSS note.)", "xrefs": []}
+  ],
+  "Jhn.1.9": [{"about": "coming into the world", "note": "MACULA's tree joins 'was ... coming' and makes the light the one coming into the world. The Greek can also attach 'coming into the world' to every person (every person who comes into the world); older English Bibles such as the KJV read it that way.", "xrefs": []}],
+  "Jhn.1.14": [{"about": "dwelt", "note": "Skenoo, 'to pitch a tent, dwell', echoes the tabernacle (Greek skene), the tent where God's glory dwelt among Israel in the wilderness.", "xrefs": ["Exod.40.34", "Exod.25.8"]}],
+  "Mrk.1.6": [{"about": "John's clothing", "note": "A camel-hair garment and leather belt is how the prophet Elijah is described (2 Kgs 1:8); Malachi promised Elijah would come before the day of the LORD (Mal 4:5). Locusts are among the insects the Law allows as food (Lev 11:22).", "xrefs": ["2Kgs.1.8", "Mal.4.5", "Lev.11.22"]}],
+  "Mrk.1.10": [{"about": "heavens torn open", "note": "Isaiah prayed 'Oh that you would tear the heavens and come down' (Isa 64:1). The dove may recall the Spirit over the waters at creation (Gen 1:2) and Noah's dove (Gen 8).", "xrefs": ["Isa.64.1", "Gen.1.2", "Gen.8.8"]}],
+  "Mrk.1.11": [{"about": "the voice", "note": "The words echo Ps 2:7 (the King as God's son) and Isa 42:1 (the servant in whom God delights).", "xrefs": ["Ps.2.7", "Isa.42.1"]}],
+  "Mrk.1.13": [{"about": "forty days", "note": "Forty recalls Israel's forty years in the wilderness and Moses' and Elijah's forty days (Exod 34:28; 1 Kgs 19:8).", "xrefs": ["Exod.34.28", "1Kgs.19.8", "Deut.8.2"]}]
+ }
+}

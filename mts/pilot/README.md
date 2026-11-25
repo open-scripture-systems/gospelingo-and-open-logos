@@ -1,0 +1,45 @@
+# MTS pilot sample ("Claude-en" sample): DRAFT, NOT SCRIPTURE
+
+Three passages (Luke 1:1-4, John 1:1-18, Mark 1:1-15), each rendered for two readers: `en-general` (English,
+general reader) and `ja-seeker` (Japanese, seeker with no church background). 37 verses per reader.
+
+**These are drafts of a method, not a Bible translation.** No human editor or church has reviewed them. Do not
+quote them as Scripture.
+
+## How they were made
+
+- Stage (a) and (b): `mts/meaning.py` from STEPBible TAGNT, base text NA28 (files in `stage_b/`).
+- Stage (c): `mts/profiles/`.
+- Stage (d): **No Claude API credentials were available in the pilot session, so `render.py` was not called.**
+  The drafts in `drafts/` were written by hand in a Claude Code session (Claude Opus 5.5) following
+  `mts/prompts/render_v1.md` with the same inputs and output shape, then checked with `render.validate()`.
+  Running `render.py` on the same inputs later will give different wording; compare them.
+- Stage (e): pending.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `mts-en-general.jsonl`, `mts-ja-seeker.jsonl` | BB input in the bench/FORMAT.md shape: `{"ref", "text", "added"}`, plain text, `added` = character spans [start, end) of every word added for clarity |
+| `mts-en-general.marked.jsonl`, `mts-ja-seeker.marked.jsonl` | The same verses with added words shown in brackets, for people |
+| `bench-targets/` | BB metadata (`kind: mts-draft`, `can_publish_text: false` until Kentaro decides) |
+| `SIDE-BY-SIDE.md` | Every stage for every verse: Greek, variants, word table, notes, checkpoints, both drafts |
+| `CHECKS.md` | Every creed and cross checkpoint answered per draft; at the top, everything a human must confirm |
+| `drafts/` | Stage (d) as JSON, in the prompt's output shape |
+| `stage_b/` | Stage (a)+(b) as JSON |
+| `build_pilot.py` | Rebuilds the JSONL and markdown from `stage_b/` and `drafts/` |
+
+## Questions for Kentaro and the reviewers (pilot level)
+
+1. Base text: NA28 (used here) or the Byzantine text (used as master in the repo's JPNM review)? `meaning.py --base Byz`
+   switches the words (not yet the word order, see METHOD.md); the drafts would change at Mark 1:2, 1:10-11, 1:14, John 1:16, 1:18 and others.
+2. Mark 1:2: TAGNT tags ἰδοὺ ("look") as absent from NA28 but present in NA27 and every other edition. NA27 and NA28
+   normally agree in Mark, so this tag looks wrong. Not rendered here; check a printed NA28.
+3. Japanese register: です・ます for a seeker (used here) or the plain である style of most Bibles?
+4. Japanese key terms for a seeker: 神 (with a note) for the one God; ことば or 言; 人となって or a bodily word for
+   "became flesh" (John 1:14); 「よい知らせ」 or 「福音」; 洗礼 or バプテスマ; ［神の］霊 or 御霊. A native reader decides.
+5. Context notes now come from unfoldingWord Translation Notes and Translation Words and MACULA Greek (each note names
+   its source); 10 points neither covers stay as "OSS note, not sourced" in mts/oss_notes.json and need a reviewer.
+   The checkpoint questions are still model drafts (creed lines quoted from Creeds.json). Who owns them, and are the
+   Apostles' and Nicene Creeds the right shared ground truths?
+6. The name "Master Translation System".

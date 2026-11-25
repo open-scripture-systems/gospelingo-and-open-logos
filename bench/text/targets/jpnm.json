@@ -1,0 +1,14 @@
+{
+ "id": "jpnm",
+ "name": "フリーダム・バイブル (Japanese Freedom Bible)",
+ "language": "ja",
+ "year": 2026,
+ "publisher": "eBible.org",
+ "licence": "Public Domain",
+ "can_publish_text": true,
+ "kind": "translation",
+ "source_url": "https://ebible.org/Scriptures/jpnm_usfm.zip",
+ "base_text": "Byzantine Majority Text NT (its notes cite NU and TR readings); OT basis not stated",
+ "notes": "Its copyright page calls it a draft translation (翻訳の草案). Source files dated 2026-11-14. Footnotes dropped for scoring.",
+ "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+}
