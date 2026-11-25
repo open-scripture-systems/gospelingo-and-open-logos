@@ -1,0 +1,5195 @@
+{
+ "mts_version": "pilot-0.1",
+ "stage": "a+b: source text, variants, source meaning layer",
+ "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
+ "passage": "Jhn.1.1-18",
+ "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.",
+ "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
+ "context_notes_license": "Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear glosses (public domain). This file is shared under CC BY-SA 4.0.",
+ "provenance_key": {
+  "auto": "read or computed from TAGNT by mts/meaning.py",
+  "curated": "from mts/checkpoints.json or an OSS note in mts/oss_notes.json; written by a model or a person, needs human review",
+  "sourced": "a context note from unfoldingWord Translation Notes or Translation Words (CC BY-SA 4.0) or MACULA Greek (CC BY 4.0); source, source_id and license are on the note",
+  "model-draft": "written by a model; not final until a human approves it",
+  "human": "approved by a named human reviewer"
+ },
+ "verses": [
+  {
+   "ref": "Jhn.1.1",
+   "stage_a": {
+    "base_text": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.1.c1",
+      "greek": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
+      "tagnt_gloss": "In [the] beginning was the Word, and the Word was with <the> God, and God was the Word.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Ἐν",
+        "translit": "En",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "In [the]",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἀρχῇ",
+        "translit": "archē",
+        "lemma": "ἀρχή",
+        "strong": "G0746",
+        "sense": "beginning",
+        "gloss_in_context": "beginning",
+        "morph": "N-DSF",
+        "grammar": "noun, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "λόγος,",
+        "translit": "logos",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "Word,",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "λόγος",
+        "translit": "logos",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "Word",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "πρὸς",
+        "translit": "pros",
+        "lemma": "πρός",
+        "strong": "G4314",
+        "sense": "to/with",
+        "gloss_in_context": "with",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "θεόν,",
+        "translit": "theon",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "God,",
+        "morph": "N-ASM-T",
+        "grammar": "noun, accusative singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "θεὸς",
+        "translit": "theos",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "God",
+        "morph": "N-NSM-T",
+        "grammar": "noun, nominative singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "λόγος.",
+        "translit": "logos",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "Word.",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: ἐν ἀρχῇ ἦν",
+      "note": "This phrase refers to the very earliest time before God created the heavens and the earth. It does not refer to time in the distant past. You could include this information if that would be helpful to your readers. Alternate translation: [Before the beginning of the universe there was] or [Before the universe began there was]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:1 er9g",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "guidelines sonofgodprinciples: ὁ λόγος",
+      "note": "Here, the Word refers to Jesus. It does not refer to a spoken word. The ULT capitalizes Word to indicate that this is a title for Jesus. Be sure to retain this title in your translation. Use whatever convention your language uses to indicate that this is a title. If “word” is feminine in your language, it could be translated as “the one who is called the Word.” See the discussion in the chapter introduction for more information. Alternate translation: [Jesus, who is the Word]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:1 z59q",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "word of God, word of Yahweh, word of the Lord, word of truth, scripture (λόγος)",
+      "note": "In the Bible, the term “word of God” refers to anything that God has communicated to people. This includes spoken and written messages. Jesus is also called “the Word of God.” The term “scriptures” means “writings.” It is only used in the New Testament and refers to the Hebrew scriptures, which is the Old Testament. These writings were God’s message that he had told people to write down so that many years in the future people could still read it. The related terms “word of Yahweh” and “word of the Lord” often refer to a specific message from God that was given to a prophet or other person in the Bible. Sometimes this term occurs as simply “the word” or “my word” or “your word” (when talking about God’s word).",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/wordofgod; twl JHN 1:1 mhuj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/wordofgod.md"
+     },
+     {
+      "about": "God (τὸν Θεόν)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:1 gj8t",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "syntax: predicate (θεὸς)",
+      "note": "MACULA marks \"θεὸς\" (God) as the predicate and \"ὁ λόγος\" (the Word) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.1 role=p rule=P-VC-S",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "In the beginning",
+      "note": "The opening words repeat Gen 1:1 in the Greek Old Testament, en arche.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed",
+      "xref_check": [
+       {
+        "to": "Gen.1.1",
+        "openbible_votes": 346
+       }
+      ]
+     },
+     {
+      "about": "grammar of 'the Word was God'",
+      "note": "Theos without the article stands first for emphasis and says what the Word is (his nature); 'with God' (pros ton theon, with the article) keeps the Word distinct from the Father. It does not mean 'a god'. (MACULA's tree marks theos as the predicate and ho logos as the subject; the reading of that structure here is the OSS note.)",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-SON-IS-GOD",
+      "name": "The Son is truly God",
+      "question": "Is the Word (or the Son) rendered as truly God, never 'a god', 'divine' in a lesser sense, or 'godlike'; and kept distinct from the Father ('with God')?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.2",
+   "stage_a": {
+    "base_text": "οὗτος ἦν ἐν ἀρχῇ πρὸς τὸν θεόν.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.2.c1",
+      "greek": "οὗτος ἦν ἐν ἀρχῇ πρὸς τὸν θεόν.",
+      "tagnt_gloss": "He was in [the] beginning with <the> God.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "οὗτος",
+        "translit": "houtos",
+        "lemma": "οὗτος",
+        "strong": "G3778",
+        "sense": "this/he/she/it",
+        "gloss_in_context": "He",
+        "morph": "D-NSM",
+        "grammar": "demonstrative pronoun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in [the]",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἀρχῇ",
+        "translit": "archē",
+        "lemma": "ἀρχή",
+        "strong": "G0746",
+        "sense": "beginning",
+        "gloss_in_context": "beginning",
+        "morph": "N-DSF",
+        "grammar": "noun, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "πρὸς",
+        "translit": "pros",
+        "lemma": "πρός",
+        "strong": "G4314",
+        "sense": "to/with",
+        "gloss_in_context": "with",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "θεόν.",
+        "translit": "theon",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "God.",
+        "morph": "N-ASM-T",
+        "grammar": "noun, accusative singular masculine, title",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: ἐν ἀρχῇ",
+      "note": "John assumes that his readers will understand that this phrase refers to the very earliest time before God created the heavens and the earth. You could include this information if that would be helpful to your readers. See how you translated this phrase in verse 1. Alternate translation: [before the beginning of the universe] or [before the universe began]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:2 k8cf",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "God (τὸν Θεόν)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:2 yj3d",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: οὗτος (He) = λόγος (1:1).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.2 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-SON-IS-GOD",
+      "name": "The Son is truly God",
+      "question": "Is the Word (or the Son) rendered as truly God, never 'a god', 'divine' in a lesser sense, or 'godlike'; and kept distinct from the Father ('with God')?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.3",
+   "stage_a": {
+    "base_text": "πάντα δι᾽ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἓν ὃ γέγονεν.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.3.c1",
+      "greek": "πάντα δι᾽ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἓν ὃ γέγονεν.",
+      "tagnt_gloss": "All things through Him came into being, and without Him came into being not even one [thing] that has come into being.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "πάντα",
+        "translit": "panta",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "All things",
+        "morph": "A-NPN",
+        "grammar": "adjective, nominative plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "δι᾽",
+        "translit": "di᾽",
+        "lemma": "διά",
+        "strong": "G1223",
+        "sense": "through/because of",
+        "gloss_in_context": "through",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "αὐτοῦ",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐγένετο,",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "came into being,",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "χωρὶς",
+        "translit": "chōris",
+        "lemma": "χωρίς",
+        "strong": "G5565",
+        "sense": "without",
+        "gloss_in_context": "without",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "αὐτοῦ",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἐγένετο",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "came into being",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "οὐδὲ",
+        "translit": "oude",
+        "lemma": "οὐδέ",
+        "strong": "G3761",
+        "sense": "and not",
+        "gloss_in_context": "not even",
+        "morph": "CONJ-N",
+        "grammar": "conjunction, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἓν",
+        "translit": "hen",
+        "lemma": "εἷς",
+        "strong": "G1520",
+        "sense": "one",
+        "gloss_in_context": "one [thing]",
+        "morph": "A-NSN",
+        "grammar": "adjective, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "ὃ",
+        "translit": "ho",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "that",
+        "morph": "R-NSN",
+        "grammar": "relative pronoun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "γέγονεν.",
+        "translit": "gegonen",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "has come into being.",
+        "morph": "V-2RAI-3S",
+        "grammar": "verb, perfect active indicative, third person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (Him) = λόγος (1:1); ὃ (that) = ἕν.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.3 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-NOT-MADE",
+      "name": "Through him all things were made; he was not made",
+      "question": "Does the rendering keep that all created things came into being through the Word, and avoid any wording that makes the Word himself a created thing?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.4",
+   "stage_a": {
+    "base_text": "ἐν αὐτῷ ζωὴ ἦν, καὶ ἡ ζωὴ ἦν τὸ φῶς τῶν ἀνθρώπων,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.4.c1",
+      "greek": "ἐν αὐτῷ ζωὴ ἦν, καὶ ἡ ζωὴ ἦν τὸ φῶς τῶν ἀνθρώπων,",
+      "tagnt_gloss": "In Him life was, and the life was the light <the> of men,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "In",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "αὐτῷ",
+        "translit": "autō",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-DSM",
+        "grammar": "personal pronoun, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ζωὴ",
+        "translit": "zōē",
+        "lemma": "ζωή",
+        "strong": "G2222",
+        "sense": "life",
+        "gloss_in_context": "life",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἦν,",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was,",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἡ",
+        "translit": "hē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSF",
+        "grammar": "article, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ζωὴ",
+        "translit": "zōē",
+        "lemma": "ζωή",
+        "strong": "G2222",
+        "sense": "life",
+        "gloss_in_context": "life",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSN",
+        "grammar": "article, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "φῶς",
+        "translit": "phōs",
+        "lemma": "φῶς",
+        "strong": "G5457",
+        "sense": "light",
+        "gloss_in_context": "light",
+        "morph": "N-NSN",
+        "grammar": "noun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GPM",
+        "grammar": "article, genitive plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "ἀνθρώπων,",
+        "translit": "anthrōpōn",
+        "lemma": "ἄνθρωπος",
+        "strong": "G0444",
+        "sense": "a human",
+        "gloss_in_context": "of men,",
+        "morph": "N-GPM",
+        "grammar": "noun, genitive plural masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: ζωὴ",
+      "note": "Here it is best to use a general term for life. If you must use a more specific word, consider that life here could refer to: (1) eternal life, which is the meaning John uses for this term throughout this Gospel. Alternate translation: [the means of receiving eternal life]; or (2) physical life, which would mean that this verse continues the discussion about the creation of the universe in the previous verses. Alternate translation: [the life of all living things]; or (3) both physical life and eternal life. Alternate translation: [the life of all living things and the source of eternal life]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 pz5c",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: καὶ ἡ ζωὴ",
+      "note": "Here, the life refers to the same life stated in the previous phrase. You could include this information if that would be helpful to your readers. Alternate translation: [and that life]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 ffbw",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: τὸ φῶς τῶν ἀνθρώπων",
+      "note": "John uses light to refer to God’s truth and goodness. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the true and good things God has for men]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 dpeb",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs possession: τὸ φῶς τῶν ἀνθρώπων",
+      "note": "John uses of to indicate to whom the light is given. If this is not clear in your language, you could use a different expression. Alternate translation: [the light given to men]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 saci",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "syntax: predicate (τὸ φῶς τῶν ἀνθρώπων)",
+      "note": "MACULA marks \"τὸ φῶς τῶν ἀνθρώπων\" (the light - of men) as the predicate and \"ἡ ζωὴ\" (the life) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.4 role=p rule=S-VC-P",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτῷ (Him) = λόγος (1:1).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.4 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.5",
+   "stage_a": {
+    "base_text": "καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν.¶",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.5.c1",
+      "greek": "καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν.¶",
+      "tagnt_gloss": "And the Light in the darkness shines, and the darkness it not grasped [it].",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSN",
+        "grammar": "article, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "φῶς",
+        "translit": "phōs",
+        "lemma": "φῶς",
+        "strong": "G5457",
+        "sense": "light",
+        "gloss_in_context": "Light",
+        "morph": "N-NSN",
+        "grammar": "noun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "τῇ",
+        "translit": "tē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSF",
+        "grammar": "article, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "σκοτίᾳ",
+        "translit": "skotia",
+        "lemma": "σκοτία",
+        "strong": "G4653",
+        "sense": "darkness",
+        "gloss_in_context": "darkness",
+        "morph": "N-DSF",
+        "grammar": "noun, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "φαίνει,",
+        "translit": "phainei",
+        "lemma": "φαίνω",
+        "strong": "G5316",
+        "sense": "to shine/appear",
+        "gloss_in_context": "shines,",
+        "morph": "V-PAI-3S",
+        "grammar": "verb, present active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἡ",
+        "translit": "hē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSF",
+        "grammar": "article, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "σκοτία",
+        "translit": "skotia",
+        "lemma": "σκοτία",
+        "strong": "G4653",
+        "sense": "darkness",
+        "gloss_in_context": "darkness",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "αὐτὸ",
+        "translit": "auto",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "it",
+        "morph": "P-ASN",
+        "grammar": "personal pronoun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "οὐ",
+        "translit": "ou",
+        "lemma": "οὐ",
+        "strong": "G3756",
+        "sense": "no",
+        "gloss_in_context": "not",
+        "morph": "PRT-N",
+        "grammar": "particle, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "κατέλαβεν.¶",
+        "translit": "katelaben",
+        "lemma": "καταλαμβάνω",
+        "strong": "G2638",
+        "sense": "to grasp",
+        "gloss_in_context": "grasped [it].",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs metaphor: τὸ φῶς ... φαίνει",
+      "note": "John uses the light shines to refer to God’s truth and goodness being revealed as if it were a light shining. This truth and goodness was revealed to the world by Jesus. He is the embodiment of God’s truth and goodness. If it would be helpful in your language, you could express the meaning plainly or with a simile. Alternate translation: [God reveals his truth and goodness] or [God’s truth and goodness is like a light that shines]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:5 dgin",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: ἐν τῇ σκοτίᾳ ... καὶ ἡ σκοτία",
+      "note": "John uses darkness to refer to what is false and evil. It is the spiritual darkness of the people in the world who do not love Jesus. If it would be helpful in your language, you could express the meaning plainly or with a simile. Alternate translation: [in the false and evil world, and that evil world] or [in the evil world that is like a dark place, and that dark place]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:5 y5ry",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: αὐτὸ οὐ κατέλαβεν",
+      "note": "The word translated as overcome could also be translated as “understand.” It could mean: (1) the evil forces in the world did not conquer God’s truth and goodness. Alternate translation: [did not conquer it]; or (2) the people in the world who do not know God do not understand his truth and goodness. Alternate translation: [did not comprehend it]; or (3) the evil forces of this world neither conquered nor understood God’s truth and goodness. Alternate translation: [did not conquer or comprehend it]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:5 w9ni",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτὸ (it) = φῶς.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.5 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.6",
+   "stage_a": {
+    "base_text": "Ἐγένετο ἄνθρωπος ἀπεσταλμένος παρὰ θεοῦ, ὄνομα αὐτῷ Ἰωάννης.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.6.c1",
+      "greek": "Ἐγένετο ἄνθρωπος ἀπεσταλμένος παρὰ θεοῦ, ὄνομα αὐτῷ Ἰωάννης.",
+      "tagnt_gloss": "There came a man sent from God, [the] name to Him [was] John.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Ἐγένετο",
+        "translit": "Egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "There came",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἄνθρωπος",
+        "translit": "anthrōpos",
+        "lemma": "ἄνθρωπος",
+        "strong": "G0444",
+        "sense": "a human",
+        "gloss_in_context": "a man",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἀπεσταλμένος",
+        "translit": "apestalmenos",
+        "lemma": "ἀποστέλλω",
+        "strong": "G0649",
+        "sense": "to send",
+        "gloss_in_context": "sent",
+        "morph": "V-RPP-NSM",
+        "grammar": "verb, perfect passive participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "παρὰ",
+        "translit": "para",
+        "lemma": "παρά",
+        "strong": "G3844",
+        "sense": "from with",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "θεοῦ,",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "God,",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ὄνομα",
+        "translit": "onoma",
+        "lemma": "ὄνομα",
+        "strong": "G3686",
+        "sense": "name",
+        "gloss_in_context": "[the] name",
+        "morph": "N-NSN",
+        "grammar": "noun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "αὐτῷ",
+        "translit": "autō",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "to Him",
+        "morph": "P-DSM",
+        "grammar": "personal pronoun, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "Ἰωάννης.",
+        "translit": "Iōannēs",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "[was] John.",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: Ἰωάννης",
+      "note": "Here, John refers to Jesus’ cousin, often referred to as “John the Baptist.” It does not refer to the apostle John, who wrote this Gospel. You could include this information if that would be helpful to your readers. Alternate translation: [John the Baptist] or [John the Immerser]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:6 gih6",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "God (Θεοῦ)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:6 z5dg",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "John (the Baptist) (Ἰωάννης)",
+      "note": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/johnthebaptist; twl JHN 1:6 erdm",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/johnthebaptist.md"
+     },
+     {
+      "about": "syntax: predicate (Ἰωάννης)",
+      "note": "MACULA marks \"Ἰωάννης\" (was John) as the predicate and \"ὄνομα\" (the name) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.6 role=p rule=S-ADV-P",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτῷ (to Him) = ἄνθρωπος.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.6 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) P",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.7",
+   "stage_a": {
+    "base_text": "οὗτος ἦλθεν εἰς μαρτυρίαν ἵνα μαρτυρήσῃ περὶ τοῦ φωτός, ἵνα πάντες πιστεύσωσιν δι᾽ αὐτοῦ.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.7.c1",
+      "greek": "οὗτος ἦλθεν εἰς μαρτυρίαν ἵνα μαρτυρήσῃ περὶ τοῦ φωτός, ἵνα πάντες πιστεύσωσιν δι᾽ αὐτοῦ.",
+      "tagnt_gloss": "He came as a witness that he may testify concerning the Light, that all may believe through him.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "οὗτος",
+        "translit": "houtos",
+        "lemma": "οὗτος",
+        "strong": "G3778",
+        "sense": "this/he/she/it",
+        "gloss_in_context": "He",
+        "morph": "D-NSM",
+        "grammar": "demonstrative pronoun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἦλθεν",
+        "translit": "ēlthen",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "came",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "as",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "μαρτυρίαν",
+        "translit": "marturian",
+        "lemma": "μαρτυρία",
+        "strong": "G3141",
+        "sense": "testimony",
+        "gloss_in_context": "a witness",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἵνα",
+        "translit": "ina",
+        "lemma": "ἵνα",
+        "strong": "G2443",
+        "sense": "in order that/to",
+        "gloss_in_context": "that",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "μαρτυρήσῃ",
+        "translit": "marturēsē",
+        "lemma": "μαρτυρέω",
+        "strong": "G3140",
+        "sense": "to testify",
+        "gloss_in_context": "he may testify",
+        "morph": "V-AAS-3S",
+        "grammar": "verb, aorist active subjunctive, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "concerning",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GSN",
+        "grammar": "article, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "φωτός,",
+        "translit": "phōtos",
+        "lemma": "φῶς",
+        "strong": "G5457",
+        "sense": "light",
+        "gloss_in_context": "Light,",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἵνα",
+        "translit": "ina",
+        "lemma": "ἵνα",
+        "strong": "G2443",
+        "sense": "in order that/to",
+        "gloss_in_context": "that",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "πάντες",
+        "translit": "pantes",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "all",
+        "morph": "A-NPM",
+        "grammar": "adjective, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "πιστεύσωσιν",
+        "translit": "pisteusōsin",
+        "lemma": "πιστεύω",
+        "strong": "G4100",
+        "sense": "to trust (in)",
+        "gloss_in_context": "may believe",
+        "morph": "V-AAS-3P",
+        "grammar": "verb, aorist active subjunctive, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "δι᾽",
+        "translit": "di᾽",
+        "lemma": "διά",
+        "strong": "G1223",
+        "sense": "through/because of",
+        "gloss_in_context": "through",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "αὐτοῦ.",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "him.",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs metaphor: περὶ τοῦ φωτός",
+      "note": "John uses light to refer to the revelation of God’s truth and goodness in Jesus. If it would be helpful in your language, you could express the meaning plainly. Alternate translation: [about Jesus, who revealed the true and good things of God]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:7 mht8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: δι’ αὐτοῦ",
+      "note": "John assumes that his readers will understand that through him indicates the means by which everyone might believe in the light. You could include this information if that would be helpful to your readers. Alternate translation: [by means of him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:7 cdl5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (μαρτυρίαν)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl JHN 1:7 zup3",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "believe, believer, belief, unbeliever, unbelief (πιστεύσωσιν)",
+      "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/believe; twl JHN 1:7 rkwu",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: οὗτος (He) = ἄνθρωπος (1:6); αὐτοῦ (him) = ἄνθρωπος (1:6).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.7 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.8",
+   "stage_a": {
+    "base_text": "οὐκ ἦν ἐκεῖνος τὸ φῶς, ἀλλ᾽ ἵνα μαρτυρήσῃ περὶ τοῦ φωτός.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.8.c1",
+      "greek": "οὐκ ἦν ἐκεῖνος τὸ φῶς, ἀλλ᾽ ἵνα μαρτυρήσῃ περὶ τοῦ φωτός.",
+      "tagnt_gloss": "Not was He the Light, but that he may witness concerning the Light.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "οὐκ",
+        "translit": "ouk",
+        "lemma": "οὐ",
+        "strong": "G3756",
+        "sense": "no",
+        "gloss_in_context": "Not",
+        "morph": "PRT-N",
+        "grammar": "particle, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐκεῖνος",
+        "translit": "ekeinos",
+        "lemma": "ἐκεῖνος",
+        "strong": "G1565",
+        "sense": "that",
+        "gloss_in_context": "He",
+        "morph": "D-NSM",
+        "grammar": "demonstrative pronoun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSN",
+        "grammar": "article, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "φῶς,",
+        "translit": "phōs",
+        "lemma": "φῶς",
+        "strong": "G5457",
+        "sense": "light",
+        "gloss_in_context": "Light,",
+        "morph": "N-NSN",
+        "grammar": "noun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἀλλ᾽",
+        "translit": "all᾽",
+        "lemma": "ἀλλά",
+        "strong": "G0235",
+        "sense": "but",
+        "gloss_in_context": "but",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἵνα",
+        "translit": "ina",
+        "lemma": "ἵνα",
+        "strong": "G2443",
+        "sense": "in order that/to",
+        "gloss_in_context": "that",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "μαρτυρήσῃ",
+        "translit": "marturēsē",
+        "lemma": "μαρτυρέω",
+        "strong": "G3140",
+        "sense": "to testify",
+        "gloss_in_context": "he may witness",
+        "morph": "V-AAS-3S",
+        "grammar": "verb, aorist active subjunctive, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "concerning",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GSN",
+        "grammar": "article, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "φωτός.",
+        "translit": "phōtos",
+        "lemma": "φῶς",
+        "strong": "G5457",
+        "sense": "light",
+        "gloss_in_context": "Light.",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs metaphor: τὸ φῶς ... τοῦ φωτός",
+      "note": "See how you translated light in the previous verse. Alternate translation: [Jesus, who revealed the true and good things of God … Jesus]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:8 kbwh",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (μαρτυρήσῃ)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl JHN 1:8 vsfa",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "syntax: predicate (τὸ φῶς)",
+      "note": "MACULA marks \"τὸ φῶς\" (the Light) as the predicate and \"ἐκεῖνος\" (He) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.8 role=p rule=VC-S-P",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ἐκεῖνος (He) = ἄνθρωπος (1:6).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.8 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.9",
+   "stage_a": {
+    "base_text": "ἦν τὸ φῶς τὸ ἀληθινὸν ὃ φωτίζει πάντα ἄνθρωπον ἐρχόμενον εἰς τὸν κόσμον.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.9.c1",
+      "greek": "ἦν τὸ φῶς τὸ ἀληθινὸν ὃ φωτίζει πάντα ἄνθρωπον ἐρχόμενον εἰς τὸν κόσμον.",
+      "tagnt_gloss": "Was the Light <the> true who enlightens every man coming into the world.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "Was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSN",
+        "grammar": "article, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "φῶς",
+        "translit": "phōs",
+        "lemma": "φῶς",
+        "strong": "G5457",
+        "sense": "light",
+        "gloss_in_context": "Light",
+        "morph": "N-NSN",
+        "grammar": "noun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NSN",
+        "grammar": "article, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἀληθινὸν",
+        "translit": "alēthinon",
+        "lemma": "ἀληθινός",
+        "strong": "G0228",
+        "sense": "true",
+        "gloss_in_context": "true",
+        "morph": "A-NSN",
+        "grammar": "adjective, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ὃ",
+        "translit": "ho",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "who",
+        "morph": "R-NSN",
+        "grammar": "relative pronoun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "φωτίζει",
+        "translit": "phōtizei",
+        "lemma": "φωτίζω",
+        "strong": "G5461",
+        "sense": "to illuminate",
+        "gloss_in_context": "enlightens",
+        "morph": "V-PAI-3S",
+        "grammar": "verb, present active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "πάντα",
+        "translit": "panta",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "every",
+        "morph": "A-ASM",
+        "grammar": "adjective, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἄνθρωπον",
+        "translit": "anthrōpon",
+        "lemma": "ἄνθρωπος",
+        "strong": "G0444",
+        "sense": "a human",
+        "gloss_in_context": "man",
+        "morph": "N-ASM",
+        "grammar": "noun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἐρχόμενον",
+        "translit": "erchomenon",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "coming",
+        "morph": "V-PNP-ASM",
+        "grammar": "verb, present middle or passive deponent participle, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "into",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "κόσμον.",
+        "translit": "kosmon",
+        "lemma": "κόσμος",
+        "strong": "G2889",
+        "sense": "world",
+        "gloss_in_context": "world.",
+        "morph": "N-ASM",
+        "grammar": "noun, accusative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs metaphor: τὸ φῶς τὸ ἀληθινὸν, ὃ",
+      "note": "John uses light to refer to Jesus as the one who both reveals the truth about God and is himself that truth. If it would be helpful in your language, you could express the meaning plainly. Alternate translation: [Jesus, who truly embodied God’s truth, who]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:9 xe1z",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: ὃ φωτίζει πάντα ἄνθρωπον",
+      "note": "John uses light to refer to God’s truth and goodness. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [which reveals the true and good things of God to all men]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:9 rbsj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "world, worldly (κόσμον)",
+      "note": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/world; twl JHN 1:9 f726",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/world.md"
+     },
+     {
+      "about": "syntax: verb phrase (ἦν ἐρχόμενον)",
+      "note": "MACULA reads \"ἦν ἐρχόμενον\" (Was coming) as one verb phrase whose subject is \"τὸ φῶς τὸ ἀληθινὸν ὃ φωτίζει πάντα ἄνθρωπον\" (the Light - true who enlightens every man).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.9 rule=BeVerb",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ὃ (who) = φῶς.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.9 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "coming into the world",
+      "note": "MACULA's tree joins 'was ... coming' and makes the light the one coming into the world. The Greek can also attach 'coming into the world' to every person (every person who comes into the world); older English Bibles such as the KJV read it that way.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.10",
+   "stage_a": {
+    "base_text": "ἐν τῷ κόσμῳ ἦν, καὶ ὁ κόσμος δι᾽ αὐτοῦ ἐγένετο, καὶ ὁ κόσμος αὐτὸν οὐκ ἔγνω.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.10.c1",
+      "greek": "ἐν τῷ κόσμῳ ἦν, καὶ ὁ κόσμος δι᾽ αὐτοῦ ἐγένετο, καὶ ὁ κόσμος αὐτὸν οὐκ ἔγνω.",
+      "tagnt_gloss": "In the world He was, and the world through Him came into being, and the world Him not knew.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "In",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "τῷ",
+        "translit": "tō",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSM",
+        "grammar": "article, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "κόσμῳ",
+        "translit": "kosmō",
+        "lemma": "κόσμος",
+        "strong": "G2889",
+        "sense": "world",
+        "gloss_in_context": "world",
+        "morph": "N-DSM",
+        "grammar": "noun, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἦν,",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "He was,",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "κόσμος",
+        "translit": "kosmos",
+        "lemma": "κόσμος",
+        "strong": "G2889",
+        "sense": "world",
+        "gloss_in_context": "world",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "δι᾽",
+        "translit": "di᾽",
+        "lemma": "διά",
+        "strong": "G1223",
+        "sense": "through/because of",
+        "gloss_in_context": "through",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "αὐτοῦ",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἐγένετο,",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "came into being,",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "κόσμος",
+        "translit": "kosmos",
+        "lemma": "κόσμος",
+        "strong": "G2889",
+        "sense": "world",
+        "gloss_in_context": "world",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "αὐτὸν",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "οὐκ",
+        "translit": "ouk",
+        "lemma": "οὐ",
+        "strong": "G3756",
+        "sense": "no",
+        "gloss_in_context": "not",
+        "morph": "PRT-N",
+        "grammar": "particle, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ἔγνω.",
+        "translit": "egnō",
+        "lemma": "γινώσκω",
+        "strong": "G1097",
+        "sense": "to know",
+        "gloss_in_context": "knew.",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs metonymy: ἐν τῷ κόσμῳ",
+      "note": "Here, world refers to the earth on which people live. It does not refer only to the people in the world or to the entire universe. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [on the earth]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 io8w",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: ὁ κόσμος",
+      "note": "Here, world refers to the universe God created. It does not refer only to the people in the world or only to the earth. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the whole universe]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 krcb",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "grammar connect logic contrast: καὶ ὁ κόσμος αὐτὸν οὐκ ἔγνω",
+      "note": "Here, and introduces a contrast between what was expected, that the world would recognize its Creator, and what happened, that the world did to do that. Use a natural way in your language for introducing a contrast. Alternate translation: [but the world did not know him] or [yet the world did not know him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 b93e",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: ὁ κόσμος",
+      "note": "Here, world refers to the people who lived in it. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the people in the world]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 ke5s",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: οὐκ ἔγνω",
+      "note": "Alternate translation: [did not acknowledge]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 t1qv",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "world, worldly (κόσμῳ)",
+      "note": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/world; twl JHN 1:10 vbed",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/world.md"
+     },
+     {
+      "about": "know, knew, knowledge, known, unknown, distinguish (ἔγνω)",
+      "note": "Used in this sense the term “know” and “knowledge” mean generally to understand something. It can also mean to be aware of a fact. The expression “to make known” means to tell information. The term “knowledge” refers to information that people know. It can apply to knowing physical concepts or abstract concepts. To “know about” God means to understand facts about him because of what he has revealed to us. To “know the Law” means to be aware of what God has commanded or to understand what God has instructed in the laws he gave to Moses.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/know; twl JHN 1:10 zfz8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/know.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (Him) = φῶς (1:9); αὐτὸν (Him) = φῶς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.10 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-NOT-MADE",
+      "name": "Through him all things were made; he was not made",
+      "question": "Does the rendering keep that all created things came into being through the Word, and avoid any wording that makes the Word himself a created thing?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.11",
+   "stage_a": {
+    "base_text": "εἰς τὰ ἴδια ἦλθεν, καὶ οἱ ἴδιοι αὐτὸν οὐ παρέλαβον.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.11.c1",
+      "greek": "εἰς τὰ ἴδια ἦλθεν, καὶ οἱ ἴδιοι αὐτὸν οὐ παρέλαβον.",
+      "tagnt_gloss": "To <the> [His] own He came, and <the> [His] own Him not received.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "To",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "τὰ",
+        "translit": "ta",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-APN",
+        "grammar": "article, accusative plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἴδια",
+        "translit": "idia",
+        "lemma": "ἴδιος",
+        "strong": "G2398",
+        "sense": "one's own/private",
+        "gloss_in_context": "[His] own",
+        "morph": "A-APN",
+        "grammar": "adjective, accusative plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἦλθεν,",
+        "translit": "ēlthen",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "He came,",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "οἱ",
+        "translit": "hoi",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NPM",
+        "grammar": "article, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἴδιοι",
+        "translit": "idioi",
+        "lemma": "ἴδιος",
+        "strong": "G2398",
+        "sense": "one's own/private",
+        "gloss_in_context": "[His] own",
+        "morph": "A-NPM",
+        "grammar": "adjective, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "αὐτὸν",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "οὐ",
+        "translit": "ou",
+        "lemma": "οὐ",
+        "strong": "G3756",
+        "sense": "no",
+        "gloss_in_context": "not",
+        "morph": "PRT-N",
+        "grammar": "particle, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "παρέλαβον.",
+        "translit": "parelabon",
+        "lemma": "παραλαμβάνω",
+        "strong": "G3880",
+        "sense": "to take",
+        "gloss_in_context": "received.",
+        "morph": "V-2AAI-3P",
+        "grammar": "verb, aorist active indicative, third person plural",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: τὰ ἴδια ... οἱ ἴδιοι",
+      "note": "Here, his own could refer to: (1) his own people, the nation of Israel. Alternate translation: [his fellow Jews … his fellow Jews]; or (2) his own creation. Alternate translation: [the people he created … the people he created]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:11 jvgs",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "grammar connect logic contrast: καὶ",
+      "note": "Here, and introduces a contrast between what was expected, that his own people would know their Messiah, and what happened, that his own people did not do that. Use a natural way in your language for introducing a contrast. Alternate translation: [but]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:11 h13y",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: αὐτὸν οὐ παρέλαβον",
+      "note": "John assumes that his readers will understand that receive means to accept a person into one’s presence with friendliness. You could include this information if that would be helpful to your readers. Alternate translation: [did not accept him] or [did not welcome him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:11 va1w",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "receive, welcome, taken up, acceptance (παρέλαβον)",
+      "note": "The term “receive” generally means to get or accept something that is given, offered, or presented. To “receive” can also mean to suffer or experience something, as in “he received punishment for what he did.” There is also a special sense in which we can “receive” a person. For example, to “receive” guests or visitors means to welcome them and treat them with honor in order to build a relationship with them. To “receive the gift of the Holy Spirit” means we are given the Holy Spirit and welcome him to work in and through our lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/receive; twl JHN 1:11 tvdj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/receive.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτὸν (Him) = φῶς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.11 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.12",
+   "stage_a": {
+    "base_text": "ὅσοι δὲ ἔλαβον αὐτόν, ἔδωκεν αὐτοῖς ἐξουσίαν τέκνα θεοῦ γενέσθαι, τοῖς πιστεύουσιν εἰς τὸ ὄνομα αὐτοῦ,",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.12.c1",
+      "greek": "ὅσοι δὲ ἔλαβον αὐτόν, ἔδωκεν αὐτοῖς ἐξουσίαν τέκνα θεοῦ γενέσθαι, τοῖς πιστεύουσιν εἰς τὸ ὄνομα αὐτοῦ,",
+      "tagnt_gloss": "As many as however received Him, He gave to them authority children of God to be, to those believing in the name of Him,",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ὅσοι",
+        "translit": "hosoi",
+        "lemma": "ὅσος",
+        "strong": "G3745",
+        "sense": "just as/how much",
+        "gloss_in_context": "As many as",
+        "morph": "K-NPM",
+        "grammar": "correlative pronoun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "δὲ",
+        "translit": "de",
+        "lemma": "δέ",
+        "strong": "G1161",
+        "sense": "but/and",
+        "gloss_in_context": "however",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἔλαβον",
+        "translit": "elabon",
+        "lemma": "λαμβάνω",
+        "strong": "G2983",
+        "sense": "to take",
+        "gloss_in_context": "received",
+        "morph": "V-2AAI-3P",
+        "grammar": "verb, aorist active indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "αὐτόν,",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him,",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἔδωκεν",
+        "translit": "edōken",
+        "lemma": "δίδωμι",
+        "strong": "G1325",
+        "sense": "to give",
+        "gloss_in_context": "He gave",
+        "morph": "V-AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "αὐτοῖς",
+        "translit": "autois",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "to them",
+        "morph": "P-DPM",
+        "grammar": "personal pronoun, dative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἐξουσίαν",
+        "translit": "exousian",
+        "lemma": "ἐξουσία",
+        "strong": "G1849",
+        "sense": "authority",
+        "gloss_in_context": "authority",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "τέκνα",
+        "translit": "tekna",
+        "lemma": "τέκνον",
+        "strong": "G5043",
+        "sense": "child",
+        "gloss_in_context": "children",
+        "morph": "N-APN",
+        "grammar": "noun, accusative plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "θεοῦ",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "of God",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "γενέσθαι,",
+        "translit": "genesthai",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "to be,",
+        "morph": "V-2ADN",
+        "grammar": "verb, aorist middle deponent infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τοῖς",
+        "translit": "tois",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "to those",
+        "morph": "T-DPM",
+        "grammar": "article, dative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "πιστεύουσιν",
+        "translit": "pisteuousin",
+        "lemma": "πιστεύω",
+        "strong": "G4100",
+        "sense": "to trust (in)",
+        "gloss_in_context": "believing",
+        "morph": "V-PAP-DPM",
+        "grammar": "verb, present active participle, dative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASN",
+        "grammar": "article, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "ὄνομα",
+        "translit": "onoma",
+        "lemma": "ὄνομα",
+        "strong": "G3686",
+        "sense": "name",
+        "gloss_in_context": "name",
+        "morph": "N-ASN",
+        "grammar": "noun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "αὐτοῦ,",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "of Him,",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: ἔλαβον αὐτόν",
+      "note": "Here, received means to accept a person into one’s presence with friendliness. See how you translated this word in the previous verse. Alternate translation: [accepted him] or [welcomed him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 ijje",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἔδωκεν αὐτοῖς ἐξουσίαν",
+      "note": "Alternate translation: [he gave to them the right] or [he made it possible for them]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 x4f9",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: τέκνα Θεοῦ",
+      "note": "John uses children to refer to people who love and obey God. The relationship between God and those who love him is like the relationship between a father and his children. Because this is an important concept in the Bible, you should not state the meaning plainly here, but you may use a simile. Alternate translation: [like children who have God as their father]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 uc6e",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: πιστεύουσιν εἰς τὸ ὄνομα αὐτοῦ",
+      "note": "John uses name to refer to Jesus’ identity and everything about him. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [who believed in him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 jp3y",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "receive, welcome, taken up, acceptance (ἔλαβον)",
+      "note": "The term “receive” generally means to get or accept something that is given, offered, or presented. To “receive” can also mean to suffer or experience something, as in “he received punishment for what he did.” There is also a special sense in which we can “receive” a person. For example, to “receive” guests or visitors means to welcome them and treat them with honor in order to build a relationship with them. To “receive the gift of the Holy Spirit” means we are given the Holy Spirit and welcome him to work in and through our lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/receive; twl JHN 1:12 t3ab",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/receive.md"
+     },
+     {
+      "about": "authority (ἐξουσίαν)",
+      "note": "The term “authority” usually refers to a position of influence, responsibility, or rule over another person. Kings and other governing rulers have authority over the people they are ruling. The word “authorities” can refer to people, governments, or organizations that have authority over others. The word “authorities” can also refer to spirit beings who have power over people who have not submitted themselves to God’s authority.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/authority; twl JHN 1:12 bd3c",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/authority.md"
+     },
+     {
+      "about": "God (Θεοῦ)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:12 v4er",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "believe, believer, belief, unbeliever, unbelief (πιστεύουσιν)",
+      "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/believe; twl JHN 1:12 cvsm",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md"
+     },
+     {
+      "about": "syntax: predicate (τέκνα θεοῦ)",
+      "note": "MACULA marks \"τέκνα θεοῦ\" (children of God) as the predicate; the subject is not written as a separate word.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.12 role=p rule=P-VC",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτόν (Him) = φῶς (1:9); αὐτοῖς (to them) = ἔλαβον; αὐτοῦ (of Him) = φῶς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.12 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "CHRIST-ALONE",
+      "name": "Christ alone",
+      "question": "Does the rendering keep Jesus as the unique way to the Father (the only Son, the one who makes God known), without widening it to many ways or narrowing who may come?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.13",
+   "stage_a": {
+    "base_text": "οἳ οὐκ ἐξ αἱμάτων οὐδὲ ἐκ θελήματος σαρκὸς οὐδὲ ἐκ θελήματος ἀνδρὸς ἀλλ᾽ ἐκ θεοῦ ἐγεννήθησαν.",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.13.c1",
+      "greek": "οἳ οὐκ ἐξ αἱμάτων οὐδὲ ἐκ θελήματος σαρκὸς οὐδὲ ἐκ θελήματος ἀνδρὸς ἀλλ᾽ ἐκ θεοῦ ἐγεννήθησαν.",
+      "tagnt_gloss": "who not [born] of blood nor [born] of will of flesh nor [born] of will of man but of God were born.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "οἳ",
+        "translit": "hoi",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "who",
+        "morph": "R-NPM",
+        "grammar": "relative pronoun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "οὐκ",
+        "translit": "ouk",
+        "lemma": "οὐ",
+        "strong": "G3756",
+        "sense": "no",
+        "gloss_in_context": "not [born]",
+        "morph": "PRT-N",
+        "grammar": "particle, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐξ",
+        "translit": "ex",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "of",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "αἱμάτων",
+        "translit": "haimatōn",
+        "lemma": "αἷμα",
+        "strong": "G0129",
+        "sense": "blood",
+        "gloss_in_context": "blood",
+        "morph": "N-GPN",
+        "grammar": "noun, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "οὐδὲ",
+        "translit": "oude",
+        "lemma": "οὐδέ",
+        "strong": "G3761",
+        "sense": "and not",
+        "gloss_in_context": "nor [born]",
+        "morph": "CONJ-N",
+        "grammar": "conjunction, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἐκ",
+        "translit": "ek",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "of",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "θελήματος",
+        "translit": "thelēmatos",
+        "lemma": "θέλημα",
+        "strong": "G2307",
+        "sense": "will/desire",
+        "gloss_in_context": "will",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "σαρκὸς",
+        "translit": "sarkos",
+        "lemma": "σάρξ",
+        "strong": "G4561",
+        "sense": "flesh",
+        "gloss_in_context": "of flesh",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "οὐδὲ",
+        "translit": "oude",
+        "lemma": "οὐδέ",
+        "strong": "G3761",
+        "sense": "and not",
+        "gloss_in_context": "nor [born]",
+        "morph": "CONJ-N",
+        "grammar": "conjunction, negative",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἐκ",
+        "translit": "ek",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "of",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "θελήματος",
+        "translit": "thelēmatos",
+        "lemma": "θέλημα",
+        "strong": "G2307",
+        "sense": "will/desire",
+        "gloss_in_context": "will",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "ἀνδρὸς",
+        "translit": "andros",
+        "lemma": "ἀνήρ",
+        "strong": "G0435",
+        "sense": "man",
+        "gloss_in_context": "of man",
+        "morph": "N-GSM",
+        "grammar": "noun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "ἀλλ᾽",
+        "translit": "all᾽",
+        "lemma": "ἀλλά",
+        "strong": "G0235",
+        "sense": "but",
+        "gloss_in_context": "but",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἐκ",
+        "translit": "ek",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "of",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "θεοῦ",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "God",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ἐγεννήθησαν.",
+        "translit": "egennēthēsan",
+        "lemma": "γεννάω",
+        "strong": "G1080",
+        "sense": "to beget",
+        "gloss_in_context": "were born.",
+        "morph": "V-API-3P",
+        "grammar": "verb, aorist passive indicative, third person plural",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: οἳ",
+      "note": "Here the ones refers to the children of God mentioned in the previous verse. If it would be misunderstood for your readers, you could state this explicitly, as in the UST.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 no4j",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: οἳ οὐκ ἐξ αἱμάτων ... ἐγεννήθησαν",
+      "note": "John uses born to describe God changing a person from being spiritually dead to being spiritually alive when they believe in Jesus. John recorded Jesus referring to this change as being “born again” in 3:3. If it would be helpful in your language, you could use an expression that indicates spiritual rebirth rather than physical birth. Alternate translation: [These were born spiritually, not from blood]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 ygxb",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: οὐκ ἐξ αἱμάτων ... ἐγεννήθησαν",
+      "note": "Here, bloods refers to the bloodlines or genetic contributions of both parents of a child. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [were not born from human bloodlines] or [were not born from human decent]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 k24g",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐξ",
+      "note": "Here, from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 it6r",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ",
+      "note": "Again, from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 oj53",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: ἐκ θελήματος σαρκὸς",
+      "note": "John is using the term flesh to refer to a human being, which is made of flesh. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [from the human will]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 kqdf",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ",
+      "note": "Again, from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 v4t0",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ θελήματος ἀνδρὸς",
+      "note": "The term a man used here refers specifically to an adult male person and may also be translated as “husband.” In this verse it refers to a father’s desire to have a child like himself. Alternate translation: [from the will of a husband]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 pbur",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ",
+      "note": "The word from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 yo2q",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "born again, born of God, new birth (ἐγεννήθησαν)",
+      "note": "The term “born again” was first used by Jesus to describe what it means for God to change a person from being dead spiritually to being alive spiritually. The terms “born of God” and “born of the Spirit” also refer to a person being given new spiritual life. All humans are born spiritually dead and are given a “new birth” when they accept Jesus Christ as their Savior. At the moment of the spiritual new birth, God’s Holy Spirit begins to live in the new believer and empowers him to produce good spiritual fruit in his life. It is God’s work to cause a person to be born again and become his child.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/bornagain; twl JHN 1:13 ddyv",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/bornagain.md"
+     },
+     {
+      "about": "God (Θεοῦ)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:13 sh6e",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: οἳ (who) = ἔλαβον (1:12).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.13 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-INCARNATION",
+      "name": "The Word truly became flesh",
+      "question": "Does the rendering say the Word really became a human being of flesh, not that he seemed to, wore a body, or only appeared?",
+      "why_triggered": "word(s) G4561",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.14",
+   "stage_a": {
+    "base_text": "καὶ ὁ λόγος σὰρξ ἐγένετο καὶ ἐσκήνωσεν ἐν ἡμῖν, καὶ ἐθεασάμεθα τὴν δόξαν αὐτοῦ, δόξαν ὡς μονογενοῦς παρὰ πατρός, πλήρης χάριτος καὶ ἀληθείας.¶",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.14.c1",
+      "greek": "καὶ ὁ λόγος σὰρξ ἐγένετο καὶ ἐσκήνωσεν ἐν ἡμῖν, καὶ ἐθεασάμεθα τὴν δόξαν αὐτοῦ, δόξαν ὡς μονογενοῦς παρὰ πατρός, πλήρης χάριτος καὶ ἀληθείας.¶",
+      "tagnt_gloss": "And the Word flesh became and He dwelt among us, and we beheld the glory of Him, a glory as of an only begotten from [the] Father, full of grace and truth.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "λόγος",
+        "translit": "logos",
+        "lemma": "λόγος",
+        "strong": "G3056",
+        "sense": "word",
+        "gloss_in_context": "Word",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "σὰρξ",
+        "translit": "sarx",
+        "lemma": "σάρξ",
+        "strong": "G4561",
+        "sense": "flesh",
+        "gloss_in_context": "flesh",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ἐγένετο",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "became",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἐσκήνωσεν",
+        "translit": "eskēnōsen",
+        "lemma": "σκηνόω",
+        "strong": "G4637",
+        "sense": "to dwell",
+        "gloss_in_context": "He dwelt",
+        "morph": "V-AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "among",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἡμῖν,",
+        "translit": "hēmin",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "us,",
+        "morph": "P-1DP",
+        "grammar": "personal pronoun, first person dative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "ἐθεασάμεθα",
+        "translit": "etheasametha",
+        "lemma": "θεάομαι",
+        "strong": "G2300",
+        "sense": "to look at",
+        "gloss_in_context": "we beheld",
+        "morph": "V-ADI-1P",
+        "grammar": "verb, aorist middle deponent indicative, first person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "δόξαν",
+        "translit": "doxan",
+        "lemma": "δόξα",
+        "strong": "G1391",
+        "sense": "glory",
+        "gloss_in_context": "glory",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "αὐτοῦ,",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "of Him,",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "δόξαν",
+        "translit": "doxan",
+        "lemma": "δόξα",
+        "strong": "G1391",
+        "sense": "glory",
+        "gloss_in_context": "a glory",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ὡς",
+        "translit": "hōs",
+        "lemma": "ὡς",
+        "strong": "G5613",
+        "sense": "which/how",
+        "gloss_in_context": "as",
+        "morph": "PRT",
+        "grammar": "particle",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "μονογενοῦς",
+        "translit": "monogenous",
+        "lemma": "μονογενής",
+        "strong": "G3439",
+        "sense": "unique",
+        "gloss_in_context": "of an only begotten",
+        "morph": "A-GSM",
+        "grammar": "adjective, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "παρὰ",
+        "translit": "para",
+        "lemma": "παρά",
+        "strong": "G3844",
+        "sense": "from with",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "πατρός,",
+        "translit": "patros",
+        "lemma": "πατήρ",
+        "strong": "G3962",
+        "sense": "father",
+        "gloss_in_context": "[the] Father,",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "πλήρης",
+        "translit": "plērēs",
+        "lemma": "πλήρης",
+        "strong": "G4134",
+        "sense": "full",
+        "gloss_in_context": "full",
+        "morph": "A-NSM",
+        "grammar": "adjective, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 21,
+        "greek": "χάριτος",
+        "translit": "charitos",
+        "lemma": "χάρις",
+        "strong": "G5485",
+        "sense": "grace",
+        "gloss_in_context": "of grace",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 22,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 23,
+        "greek": "ἀληθείας.¶",
+        "translit": "alētheias",
+        "lemma": "ἀλήθεια",
+        "strong": "G0225",
+        "sense": "truth",
+        "gloss_in_context": "truth.",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "guidelines sonofgodprinciples: ὁ λόγος",
+      "note": "The phrase the Word refers to Jesus. It does not refer to a spoken word. ULT indicates this by capitalizing Word to indicate that this is a title for Jesus. Use whatever convention your language uses to indicate that this is a name. If “word” is feminine in your language, it could be translated as “the one who is called the Word.” See how you translated this phrase in John 1:1. Alternate translation: [Jesus, the Word]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 ft2l",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs synecdoche: σὰρξ ἐγένετο",
+      "note": "Here, flesh represents “a person” or “a human being.” If this might confuse your readers, you could express the meaning plainly. Alternate translation: [became human] or [became a human being]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 x1ae",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: μονογενοῦς παρὰ πατρός",
+      "note": "The phrase the One and Only refers to Jesus. You could include this information if that would be helpful to your readers. Alternate translation: [of the One and Only from the Father, Jesus,]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 x8l3",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "guidelines sonofgodprinciples: μονογενοῦς",
+      "note": "Here and throughout John’s Gospel, the phrase the One and Only is a title for Jesus that could refer to: (1) Jesus being unique as the only member of his kind. Alternate translation: [the Unique One]; or (2) Jesus being the only child of his Father. Alternate translation: [the Only Begotten One]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 wa23",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: παρὰ πατρός",
+      "note": "The implication is that the phrase from the Father means that Jesus came to the world from the presence of God the Father. You could include this information if that would be helpful to your readers.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 zirk",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "guidelines sonofgodprinciples: πατρός",
+      "note": "Father is an important title for God.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 b5t5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: πλήρης χάριτος καὶ ἀληθείας",
+      "note": "John uses full of to describe Jesus fully possessing a quality, as if grace and truth were objects that could fill a person. If this might confuse you readers, you could express the meaning plainly. Alternate translation: [fully possessing grace and truth]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 tg4m",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "word of God, word of Yahweh, word of the Lord, word of truth, scripture (λόγος)",
+      "note": "In the Bible, the term “word of God” refers to anything that God has communicated to people. This includes spoken and written messages. Jesus is also called “the Word of God.” The term “scriptures” means “writings.” It is only used in the New Testament and refers to the Hebrew scriptures, which is the Old Testament. These writings were God’s message that he had told people to write down so that many years in the future people could still read it. The related terms “word of Yahweh” and “word of the Lord” often refer to a specific message from God that was given to a prophet or other person in the Bible. Sometimes this term occurs as simply “the word” or “my word” or “your word” (when talking about God’s word).",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/wordofgod; twl JHN 1:14 jvwf",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/wordofgod.md"
+     },
+     {
+      "about": "glory, glorious, glorify (τὴν δόξαν)",
+      "note": "The term “glory” is a general term for a family of concepts including value, worth, importance, honor, splendor, or majesty. The term “glorify” means to ascribe glory to someone or something, or to show or tell how glorious something or someone is. In the Bible, the term “glory” is especially used to describe God, who is more valuable, more worthy, more important, more honorable, more splendid, and more majestic than anyone or anything in the universe. Everything about his character reveals his glory. People can glorify God by telling about the wonderful things he has done. They can also glorify God by living in accordance with God’s character, because doing so shows to others his value, worth, importance, honor, splendor, and majesty. The expression to “glory in” means to boast about or take pride in something.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/glory; twl JHN 1:14 hf7r",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/glory.md"
+     },
+     {
+      "about": "God the Father, heavenly Father, Father (πατρός)",
+      "note": "The terms “God the Father” and “heavenly Father” refer to Yahweh, the one true God. Another term with the same meaning is “Father,” used most often when Jesus was referring to him. God exists as God the Father, God the Son, and God the Holy Spirit. Each one is fully God, and yet they are only one God. This is a mystery that mere humans cannot fully understand. God the Father sent God the Son (Jesus) into the world and he sends the Holy Spirit to his people. Anyone who believes in God the Son becomes a child of God the Father, and God the Holy Spirit comes to live in that person. This is another mystery that human beings cannot fully understand.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/godthefather; twl JHN 1:14 a59a",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/godthefather.md"
+     },
+     {
+      "about": "grace, gracious (χάριτος)",
+      "note": "The word “grace” refers to help or blessing that is given to someone who has not earned it. The term “gracious” describes someone who shows grace to others. God’s grace toward sinful human beings is a gift that is freely given. The concept of grace also refers to being kind and forgiving to someone who has done wrong or hurtful things. The expression to “find grace” is an expression that means to receive help and mercy from God. Often it includes the meaning that God is pleased with someone and helps him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/grace; twl JHN 1:14 u3v5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/grace.md"
+     },
+     {
+      "about": "syntax: predicate (σὰρξ)",
+      "note": "MACULA marks \"σὰρξ\" (flesh) as the predicate and \"ὁ λόγος\" (the Word) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.14 role=p rule=S-P-VC",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (of Him) = λόγος.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.14 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "dwelt",
+      "note": "Skenoo, 'to pitch a tent, dwell', echoes the tabernacle (Greek skene), the tent where God's glory dwelt among Israel in the wilderness.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed",
+      "xref_check": [
+       {
+        "to": "Exod.40.34",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       },
+       {
+        "to": "Exod.25.8",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       }
+      ]
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-INCARNATION",
+      "name": "The Word truly became flesh",
+      "question": "Does the rendering say the Word really became a human being of flesh, not that he seemed to, wore a body, or only appeared?",
+      "why_triggered": "verse listed for this checkpoint; word(s) G4561",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "word(s) G3962",
+      "origin": "auto"
+     },
+     {
+      "id": "CHRIST-ALONE",
+      "name": "Christ alone",
+      "question": "Does the rendering keep Jesus as the unique way to the Father (the only Son, the one who makes God known), without widening it to many ways or narrowing who may come?",
+      "why_triggered": "word(s) G3439",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.15",
+   "stage_a": {
+    "base_text": "Ἰωάννης μαρτυρεῖ περὶ αὐτοῦ καὶ κέκραγεν λέγων· οὗτος ἦν ὃν εἶπον· ὁ ὀπίσω μου ἐρχόμενος ἔμπροσθέν μου γέγονεν, ὅτι πρῶτός μου ἦν.",
+    "variants": [
+     {
+      "n": 10,
+      "greek": "ὃν",
+      "gloss": "of whom",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "WH"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ὁ (o=ho) <the> - G3588=T-NSM in: WH"
+     },
+     {
+      "n": 11,
+      "greek": "εἶπον·",
+      "gloss": "I was saying;",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "WH"
+      ],
+      "origin": "auto",
+      "alternative_reading": "εἰπών (o=eipōn) having said - G2036=V-2AAP-NSM in: WH"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.15.c1",
+      "greek": "Ἰωάννης μαρτυρεῖ περὶ αὐτοῦ καὶ κέκραγεν λέγων·",
+      "tagnt_gloss": "John witnesses concerning Him and he has cried out saying;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Ἰωάννης",
+        "translit": "Iōannēs",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "John",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "μαρτυρεῖ",
+        "translit": "marturei",
+        "lemma": "μαρτυρέω",
+        "strong": "G3140",
+        "sense": "to testify",
+        "gloss_in_context": "witnesses",
+        "morph": "V-PAI-3S",
+        "grammar": "verb, present active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "περὶ",
+        "translit": "peri",
+        "lemma": "περί",
+        "strong": "G4012",
+        "sense": "about",
+        "gloss_in_context": "concerning",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "αὐτοῦ",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "κέκραγεν",
+        "translit": "kekragen",
+        "lemma": "κράζω",
+        "strong": "G2896",
+        "sense": "to cry",
+        "gloss_in_context": "he has cried out",
+        "morph": "V-2RAI-3S",
+        "grammar": "verb, perfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "λέγων·",
+        "translit": "legōn",
+        "lemma": "λέγω",
+        "strong": "G3004",
+        "sense": "to speak",
+        "gloss_in_context": "saying;",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Jhn.1.15.c2",
+      "greek": "οὗτος ἦν ὃν εἶπον·",
+      "tagnt_gloss": "This was He of whom I was saying;",
+      "words": [
+       {
+        "n": 8,
+        "greek": "οὗτος",
+        "translit": "houtos",
+        "lemma": "οὗτος",
+        "strong": "G3778",
+        "sense": "this/he/she/it",
+        "gloss_in_context": "This",
+        "morph": "D-NSM",
+        "grammar": "demonstrative pronoun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "was He",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ὃν",
+        "translit": "hon",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "of whom",
+        "morph": "R-ASM",
+        "grammar": "relative pronoun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "εἶπον·",
+        "translit": "eipon",
+        "lemma": "ἔπω, ἐρῶ, εἶπον",
+        "strong": "G2036",
+        "sense": "to say",
+        "gloss_in_context": "I was saying;",
+        "morph": "V-2AAI-1S",
+        "grammar": "verb, aorist active indicative, first person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Jhn.1.15.c3",
+      "greek": "ὁ ὀπίσω μου ἐρχόμενος ἔμπροσθέν μου γέγονεν, ὅτι πρῶτός μου ἦν.",
+      "tagnt_gloss": "The [One] after me coming precedence over me has, because before me He was.’",
+      "words": [
+       {
+        "n": 12,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "The [One]",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "ὀπίσω",
+        "translit": "opisō",
+        "lemma": "ὀπίσω",
+        "strong": "G3694",
+        "sense": "after",
+        "gloss_in_context": "after",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "μου",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "me",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "ἐρχόμενος",
+        "translit": "erchomenos",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "coming",
+        "morph": "V-PNP-NSM",
+        "grammar": "verb, present middle or passive deponent participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ἔμπροσθέν",
+        "translit": "emprosthen",
+        "lemma": "ἔμπροσθεν",
+        "strong": "G1715",
+        "sense": "before",
+        "gloss_in_context": "precedence",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "μου",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "over me",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "γέγονεν,",
+        "translit": "gegonen",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "has,",
+        "morph": "V-2RAI-3S",
+        "grammar": "verb, perfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "ὅτι",
+        "translit": "hoti",
+        "lemma": "ὅτι",
+        "strong": "G3754",
+        "sense": "that/since",
+        "gloss_in_context": "because",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "πρῶτός",
+        "translit": "prōtos",
+        "lemma": "πρῶτος",
+        "strong": "G4413",
+        "sense": "first",
+        "gloss_in_context": "before",
+        "morph": "A-NSM",
+        "grammar": "adjective, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 21,
+        "greek": "μου",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "me",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 22,
+        "greek": "ἦν.",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "He was.’",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs pastforfuture: Ἰωάννης μαρτυρεῖ περὶ αὐτοῦ",
+      "note": "To call attention to a development in the story, John uses the present tense in past narration. If it would not be natural to do that in your language, you can use the past tense in your translation. Alternate translation: [John testified about him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 xduu",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: ὁ ὀπίσω μου ἐρχόμενος",
+      "note": "John is speaking about Jesus. The phrase coming after me means that John’s ministry has already started, and Jesus’ ministry will start later. If it would be helpful to your readers, you could state this plainly. Alternate translation: [He who starts his ministry after I have done so]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 k7rm",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἔμπροσθέν μου γέγονεν",
+      "note": "Alternate translation: [is more important than I am] or [is superior to me]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 q75h",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: ὅτι πρῶτός μου ἦν",
+      "note": "Here, before me means that Jesus existed earlier in time than John. This does not mean that Jesus is more important because he is older than John in human years. Jesus is greater and more important than John because he is God the Son, who has always existed. Alternate translation: [for he existed before I was born]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 lrd7",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "John (the Baptist) (Ἰωάννης)",
+      "note": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/johnthebaptist; twl JHN 1:15 mprz",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/johnthebaptist.md"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (μαρτυρεῖ)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl JHN 1:15 tf82",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "cry, cry out, outcry (κέκραγεν)",
+      "note": "The terms “cry” or “cry out” usually mean to say something loudly or urgently. Someone can “cry out” in pain, distress, anger, or fear, often with the intent of asking for help. The phrase “cry out” can mean to shout or to call out with the intent of asking for help. The terms “cry” or “cry out” can also mean to pray. This term could also be translated as “exclaim loudly” or “urgently ask for help,” depending on the context.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/cry; twl JHN 1:15 v5ze",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/cry.md"
+     },
+     {
+      "about": "syntax: predicate (πρῶτός)",
+      "note": "MACULA marks \"πρῶτός\" (before) as the predicate; the subject is not written as a separate word.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.15 role=p rule=P-ADV-VC",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (Him) = λόγος (1:14); Οὗτος (This) = λόγος (1:14); μου (me) = Ἰωάννης; μου (over me) = Ἰωάννης.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.15 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) P",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.16",
+   "stage_a": {
+    "base_text": "ὅτι ἐκ τοῦ πληρώματος αὐτοῦ ἡμεῖς πάντες ἐλάβομεν καὶ χάριν ἀντὶ χάριτος.",
+    "variants": [
+     {
+      "n": 1,
+      "greek": "ὅτι",
+      "gloss": "For",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "Καὶ (T=Kai) and - G2532=CONJ in: TR+Byz"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.16.c1",
+      "greek": "ὅτι ἐκ τοῦ πληρώματος αὐτοῦ ἡμεῖς πάντες ἐλάβομεν καὶ χάριν ἀντὶ χάριτος.",
+      "tagnt_gloss": "For from the fullness of Him we ourselves all have received then grace for grace.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ὅτι",
+        "translit": "hoti",
+        "lemma": "ὅτι",
+        "strong": "G3754",
+        "sense": "that/since",
+        "gloss_in_context": "For",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἐκ",
+        "translit": "ek",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GSN",
+        "grammar": "article, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "πληρώματος",
+        "translit": "plērōmatos",
+        "lemma": "πλήρωμα",
+        "strong": "G4138",
+        "sense": "fulfillment",
+        "gloss_in_context": "fullness",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "αὐτοῦ",
+        "translit": "autou",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "of Him",
+        "morph": "P-GSM",
+        "grammar": "personal pronoun, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἡμεῖς",
+        "translit": "hēmeis",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "we ourselves",
+        "morph": "P-1NP",
+        "grammar": "personal pronoun, first person nominative plural",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "πάντες",
+        "translit": "pantes",
+        "lemma": "πᾶς",
+        "strong": "G3956",
+        "sense": "all",
+        "gloss_in_context": "all",
+        "morph": "A-NPM",
+        "grammar": "adjective, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἐλάβομεν",
+        "translit": "elabomen",
+        "lemma": "λαμβάνω",
+        "strong": "G2983",
+        "sense": "to take",
+        "gloss_in_context": "have received",
+        "morph": "V-2AAI-1P",
+        "grammar": "verb, aorist active indicative, first person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "then",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "χάριν",
+        "translit": "charin",
+        "lemma": "χάρις",
+        "strong": "G5485",
+        "sense": "grace",
+        "gloss_in_context": "grace",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "ἀντὶ",
+        "translit": "anti",
+        "lemma": "ἀντί",
+        "strong": "G0473",
+        "sense": "for",
+        "gloss_in_context": "for",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "χάριτος.",
+        "translit": "charitos",
+        "lemma": "χάρις",
+        "strong": "G5485",
+        "sense": "grace",
+        "gloss_in_context": "grace.",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "grammar connect logic result: ὅτι",
+      "note": "For introduces the reason why John said that Jesus is “full of grace and truth” in verse 14. Alternate translation: [We can say that Jesus is full of grace and truth because]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:16 punh",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: πάντες ἐλάβομεν καὶ χάριν",
+      "note": "Alternate translation: [have all received, that is, grace] or [have all received, namely, grace]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:16 yrg8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: χάριν ἀντὶ χάριτος",
+      "note": "Here, after could mean: (1) the second “grace” replaces the first “grace,” which is the most common use for this word. This meaning could indicate that the first “grace” refers to “the law” and the second “grace” refers to “Grace and truth” in the next verse. Alternate translation: [grace in place of grace] or [grace instead of grace]; or (2) the second “grace” is in addition to the first “grace.” Alternate translation: [grace in addition to] or [grace upon grace]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:16 avst",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "receive, welcome, taken up, acceptance (ἐλάβομεν)",
+      "note": "The term “receive” generally means to get or accept something that is given, offered, or presented. To “receive” can also mean to suffer or experience something, as in “he received punishment for what he did.” There is also a special sense in which we can “receive” a person. For example, to “receive” guests or visitors means to welcome them and treat them with honor in order to build a relationship with them. To “receive the gift of the Holy Spirit” means we are given the Holy Spirit and welcome him to work in and through our lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/receive; twl JHN 1:16 djes",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/receive.md"
+     },
+     {
+      "about": "grace, gracious (χάριν)",
+      "note": "The word “grace” refers to help or blessing that is given to someone who has not earned it. The term “gracious” describes someone who shows grace to others. God’s grace toward sinful human beings is a gift that is freely given. The concept of grace also refers to being kind and forgiving to someone who has done wrong or hurtful things. The expression to “find grace” is an expression that means to receive help and mercy from God. Often it includes the meaning that God is pleased with someone and helps him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/grace; twl JHN 1:16 pscy",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/grace.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (of Him) = λόγος (1:14).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.16 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.17",
+   "stage_a": {
+    "base_text": "ὅτι ὁ νόμος διὰ Μωϋσέως ἐδόθη, ἡ χάρις καὶ ἡ ἀλήθεια διὰ Ἰησοῦ Χριστοῦ ἐγένετο.¶",
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.17.c1",
+      "greek": "ὅτι ὁ νόμος διὰ Μωϋσέως ἐδόθη, ἡ χάρις καὶ ἡ ἀλήθεια διὰ Ἰησοῦ Χριστοῦ ἐγένετο.¶",
+      "tagnt_gloss": "For the law through Moses was given, <the> grace and <the> truth through Jesus Christ came.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "ὅτι",
+        "translit": "hoti",
+        "lemma": "ὅτι",
+        "strong": "G3754",
+        "sense": "that/since",
+        "gloss_in_context": "For",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "νόμος",
+        "translit": "nomos",
+        "lemma": "νόμος",
+        "strong": "G3551",
+        "sense": "law",
+        "gloss_in_context": "law",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "διὰ",
+        "translit": "dia",
+        "lemma": "διά",
+        "strong": "G1223",
+        "sense": "through/because of",
+        "gloss_in_context": "through",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "Μωϋσέως",
+        "translit": "Mōuseōs",
+        "lemma": "Μωϋσῆς, Μωσῆς",
+        "strong": "G3475",
+        "sense": "Moses",
+        "gloss_in_context": "Moses",
+        "morph": "N-GSM-P",
+        "grammar": "noun, genitive singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἐδόθη,",
+        "translit": "edothē",
+        "lemma": "δίδωμι",
+        "strong": "G1325",
+        "sense": "to give",
+        "gloss_in_context": "was given,",
+        "morph": "V-API-3S",
+        "grammar": "verb, aorist passive indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἡ",
+        "translit": "hē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NSF",
+        "grammar": "article, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "χάρις",
+        "translit": "charis",
+        "lemma": "χάρις",
+        "strong": "G5485",
+        "sense": "grace",
+        "gloss_in_context": "grace",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ἡ",
+        "translit": "hē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NSF",
+        "grammar": "article, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "ἀλήθεια",
+        "translit": "alētheia",
+        "lemma": "ἀλήθεια",
+        "strong": "G0225",
+        "sense": "truth",
+        "gloss_in_context": "truth",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "διὰ",
+        "translit": "dia",
+        "lemma": "διά",
+        "strong": "G1223",
+        "sense": "through/because of",
+        "gloss_in_context": "through",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "Ἰησοῦ",
+        "translit": "Iēsou",
+        "lemma": "Ἰησοῦς",
+        "strong": "G2424",
+        "sense": "Jesus/Joshua",
+        "gloss_in_context": "Jesus",
+        "morph": "N-GSM-P",
+        "grammar": "noun, genitive singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "Χριστοῦ",
+        "translit": "Christou",
+        "lemma": "Χριστός",
+        "strong": "G5547",
+        "sense": "Christ",
+        "gloss_in_context": "Christ",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "ἐγένετο.¶",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "came.",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "grammar connect logic contrast: ὁ νόμος διὰ Μωϋσέως ἐδόθη, ἡ χάρις καὶ ἡ ἀλήθεια διὰ Ἰησοῦ Χριστοῦ ἐγένετο",
+      "note": "John placed the two sentences in this verse next to each other without any connecting word in order to show a contrast between the law of Moses and the grace and truth of Jesus. This does not mean that the law of Moses did not have grace and truth. Rather, John is indicating that the grace and truth revealed by Jesus is more complete than that revealed in the law of Moses. Although God revealed himself and his will through the law of Moses, he did so much more clearly though Jesus, who is God in human form. Alternate translation: [the law was given through Moses. In contrast, grace and truth came about through Jesus Christ]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:17 iata",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "law, law of Moses, law of Yahweh, law of God (νόμος)",
+      "note": "Most simply, the term “law” refers to a rule or instruction that should be followed. In the Bible, the term “law” is often used generally to refer to anything and everything God wants his people to obey and do. The specific term “law of Moses” refers to the commandments and instructions that God gave Moses for the Israelites to obey. Depending on the context, the “law” can refer to: the Ten Commandments that God wrote on stone tablets for the Israelites The phrase “the Law and the Prophets” is used in the New Testament to refer to the Hebrew scriptures (or “Old Testament”)",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/lawofmoses; twl JHN 1:17 fb96",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/lawofmoses.md"
+     },
+     {
+      "about": "Moses (Μωϋσέως)",
+      "note": "Moses was a prophet and leader of the Israelite people for over 40 years. He was the leader of the Israelite people when they came out of Egypt, as described in the book of Exodus. When Moses was a baby, Moses’ parents put him in a basket in the reeds of the Nile River to hide him from the Egyptian Pharaoh. Moses’ sister Miriam watched over him there. Moses’ life was spared when the pharaoh’s daughter found him and took him to the palace to raise him as her son. God chose Moses to free the Israelites from slavery in Egypt and to lead them to the Promised Land. After the Israelites’ escape from Egypt and while they were wandering in the desert, God gave Moses two stone tablets with the Ten Commandments written on them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/moses; twl JHN 1:17 p2j2",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/moses.md"
+     },
+     {
+      "about": "grace, gracious (ἡ χάρις)",
+      "note": "The word “grace” refers to help or blessing that is given to someone who has not earned it. The term “gracious” describes someone who shows grace to others. God’s grace toward sinful human beings is a gift that is freely given. The concept of grace also refers to being kind and forgiving to someone who has done wrong or hurtful things. The expression to “find grace” is an expression that means to receive help and mercy from God. Often it includes the meaning that God is pleased with someone and helps him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/grace; twl JHN 1:17 th67",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/grace.md"
+     },
+     {
+      "about": "Jesus, Jesus Christ, Christ Jesus (Ἰησοῦ)",
+      "note": "Jesus is God’s Son. The name “Jesus” means “Yahweh saves.” The term “Christ” is a title that means “anointed one” and is another word for Messiah. The two names are often combined as “Jesus Christ” or “Christ Jesus.” These names emphasize that God’s Son is the Messiah, who came to save people from being punished eternally for their sins. In a miraculous way, the Holy Spirit caused the eternal Son of God to be born as a human being. His mother was told by an angel to call him “Jesus” because he was destined to save people from their sins. Jesus did many miracles that revealed that he is God and that he is the Christ, or the Messiah.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/jesus; twl JHN 1:17 ecjq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/jesus.md"
+     },
+     {
+      "about": "Christ, Messiah (Χριστοῦ)",
+      "note": "The terms “Messiah” and “Christ” mean “Anointed One” and refer to Jesus, God’s Son. Both “Messiah” and “Christ” are used in the New Testament to refer to God’s Son, whom God the Father appointed to rule as king over his people, and to save them from sin and death. In the Old Testament, the prophets wrote prophecies about the Messiah hundreds of years before he came to earth. Often a word meaning “anointed (one)” is used in the Old Testament to refer to the Messiah who would come.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/christ; twl JHN 1:17 dmed",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/christ.md"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) P",
+      "origin": "auto"
+     },
+     {
+      "id": "CHRIST-ALONE",
+      "name": "Christ alone",
+      "question": "Does the rendering keep Jesus as the unique way to the Father (the only Son, the one who makes God known), without widening it to many ways or narrowing who may come?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     },
+     {
+      "id": "MESSIAH-SON",
+      "name": "Jesus is the Messiah, the Son of God",
+      "question": "Is 'Christ' kept as the title Messiah (the anointed King Israel waited for), not a surname, and is 'Son of God' kept as a title of who Jesus is, not 'a son of a god' or 'a godly man'?",
+      "why_triggered": "word(s) G5547",
+      "origin": "auto"
+     },
+     {
+      "id": "NO-ANTI-JUDAISM",
+      "name": "Keep the Jewish setting without contempt",
+      "question": "Are Moses, the Law, Israel's prophets and the Jewish people rendered as God's own gift and history, without wording that sets them up as the enemy (for example 'but' where the Greek has no contrast)?",
+      "why_triggered": "word(s) G3475, G3551",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Jhn.1.18",
+   "stage_a": {
+    "base_text": "Θεὸν οὐδεὶς ἑώρακεν πώποτε· μονογενὴς θεὸς ὁ ὢν εἰς τὸν κόλπον τοῦ πατρός, ἐκεῖνος ἐξηγήσατο.",
+    "variants": [
+     {
+      "n": 5,
+      "greek": "ὁ",
+      "gloss": "the",
+      "in_base": false,
+      "editions": [
+       "Tyn",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 7,
+      "greek": "θεὸς",
+      "gloss": "God",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "Tyn",
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "υἱός (T=huios) son - G5207=N-NSM in: Tyn+TR+Byz"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Jhn.1.18.c1",
+      "greek": "Θεὸν οὐδεὶς ἑώρακεν πώποτε·",
+      "tagnt_gloss": "God no [one] has seen ever yet;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Θεὸν",
+        "translit": "Theon",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "God",
+        "morph": "N-ASM-T",
+        "grammar": "noun, accusative singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "οὐδεὶς",
+        "translit": "oudeis",
+        "lemma": "οὐδείς",
+        "strong": "G3762",
+        "sense": "none",
+        "gloss_in_context": "no [one]",
+        "morph": "A-NSM",
+        "grammar": "adjective, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἑώρακεν",
+        "translit": "he'ōraken",
+        "lemma": "ὁράω",
+        "strong": "G3708",
+        "sense": "to see",
+        "gloss_in_context": "has seen",
+        "morph": "V-RAI-3S",
+        "grammar": "verb, perfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "πώποτε·",
+        "translit": "pōpote",
+        "lemma": "πώποτε",
+        "strong": "G4455",
+        "sense": "ever",
+        "gloss_in_context": "ever yet;",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Jhn.1.18.c2",
+      "greek": "μονογενὴς θεὸς ὁ ὢν εἰς τὸν κόλπον τοῦ πατρός, ἐκεῖνος ἐξηγήσατο.",
+      "tagnt_gloss": "only begotten God who is being in the bosom of the Father, He has made [Him] known.",
+      "words": [
+       {
+        "n": 6,
+        "greek": "μονογενὴς",
+        "translit": "monogenēs",
+        "lemma": "μονογενής",
+        "strong": "G3439",
+        "sense": "unique",
+        "gloss_in_context": "only begotten",
+        "morph": "A-NSM",
+        "grammar": "adjective, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "θεὸς",
+        "translit": "theos",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "God",
+        "morph": "N-NSM-T",
+        "grammar": "noun, nominative singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "who",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ὢν",
+        "translit": "ōn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "is being",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "κόλπον",
+        "translit": "kolpon",
+        "lemma": "κόλπος",
+        "strong": "G2859",
+        "sense": "bosom",
+        "gloss_in_context": "bosom",
+        "morph": "N-ASM",
+        "grammar": "noun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "of the",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "πατρός,",
+        "translit": "patros",
+        "lemma": "πατήρ",
+        "strong": "G3962",
+        "sense": "father",
+        "gloss_in_context": "Father,",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "ἐκεῖνος",
+        "translit": "ekeinos",
+        "lemma": "ἐκεῖνος",
+        "strong": "G1565",
+        "sense": "that",
+        "gloss_in_context": "He",
+        "morph": "D-NSM",
+        "grammar": "demonstrative pronoun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ἐξηγήσατο.",
+        "translit": "exēgēsato",
+        "lemma": "ἐξηγέομαι",
+        "strong": "G1834",
+        "sense": "to tell",
+        "gloss_in_context": "has made [Him] known.",
+        "morph": "V-ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "guidelines sonofgodprinciples: μονογενὴς Θεὸς",
+      "note": "Here and throughout John’s Gospel, the phrase the One and Only is a title for Jesus that could refer to: (1) Jesus being unique as the only member of his kind. Alternate translation: [the Unique God]; or (2) Jesus being the only child of his Father. Alternate translation: [the Only Begotten God]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 vf9q",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: μονογενὴς Θεὸς",
+      "note": "Here, God indicates that Jesus, who is called the One and Only, is God. You could include this information if that would be helpful to your readers. Alternate translation: [the One and Only, who is God]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 r1la",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs idiom: ὁ ὢν εἰς τὸν κόλπον τοῦ Πατρὸς",
+      "note": "Here, in the bosom of is an idiom that refers to having a close and intimate relationship with someone. If your readers would not understand this, you could use an equivalent idiom or use plain language. Alternate translation: [who has a close relationship with the Father]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 rflq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "guidelines sonofgodprinciples: τοῦ Πατρὸς",
+      "note": "Father is an important title for God.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 h5cq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: ἐξηγήσατο",
+      "note": "John assumes that his readers will understand that the word translated as has made him known refers to making people know something by explaining or revealing it clearly. You could include this information if that would be helpful to your readers. Alternate translation: [has explained him] or [has fully revealed him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 pmw5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "God (Θεὸν)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:18 x225",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "God the Father, heavenly Father, Father (Πατρὸς)",
+      "note": "The terms “God the Father” and “heavenly Father” refer to Yahweh, the one true God. Another term with the same meaning is “Father,” used most often when Jesus was referring to him. God exists as God the Father, God the Son, and God the Holy Spirit. Each one is fully God, and yet they are only one God. This is a mystery that mere humans cannot fully understand. God the Father sent God the Son (Jesus) into the world and he sends the Holy Spirit to his people. Anyone who believes in God the Son becomes a child of God the Father, and God the Holy Spirit comes to live in that person. This is another mystery that human beings cannot fully understand.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/godthefather; twl JHN 1:18 at5h",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/godthefather.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ἐκεῖνος (He) = θεὸς.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.18 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-SON-IS-GOD",
+      "name": "The Son is truly God",
+      "question": "Is the Word (or the Son) rendered as truly God, never 'a god', 'divine' in a lesser sense, or 'godlike'; and kept distinct from the Father ('with God')?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "word(s) G3962",
+      "origin": "auto"
+     },
+     {
+      "id": "CHRIST-ALONE",
+      "name": "Christ alone",
+      "question": "Does the rendering keep Jesus as the unique way to the Father (the only Son, the one who makes God known), without widening it to many ways or narrowing who may come?",
+      "why_triggered": "verse listed for this checkpoint; word(s) G3439",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  }
+ ]
+}

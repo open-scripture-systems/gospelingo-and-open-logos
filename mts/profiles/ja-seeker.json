@@ -1,0 +1,12 @@
+{
+ "id": "ja-seeker",
+ "language": "Japanese",
+ "language_code": "ja",
+ "reader": "A Japanese adult with no church background, curious about Jesus; general reading level (newspaper Japanese); thinks of 神 (kami) as one of many gods or spirits, and of religion as custom; knows nothing of Israel, Moses or the prophets.",
+ "reading_level": "everyday written Japanese, common kanji (joyo), furigana-level terms avoided or explained in notes",
+ "register": "です・ます体 (polite form), warm and plain; not the archaic style of older Bibles",
+ "keep_as_is": ["人名と地名 (in the forms used by 口語訳 and 新改訳 where they agree, e.g. イエス, ヨハネ, ガリラヤ, ヨルダン川)", "キリスト (with a note: メシア, 油を注がれた王)", "神の国", "悔い改める, 罪, 赦し", "神 for theos, always the one Creator; never 神々 or a lesser word"],
+ "may_explain_in_notes": ["that 神 here means the one God who made all things", "Jewish customs, places, Old Testament echoes"],
+ "added_words": "Words not in the Greek that Japanese needs only for grammar (an explicit subject, a particle, a verb ending) are NOT marked. Words added to explain meaning go in ［全角角括弧］ in the text and are listed in 'added'.",
+ "output_label": "下書き。聖書本文ではありません（DRAFT, NOT SCRIPTURE）"
+}

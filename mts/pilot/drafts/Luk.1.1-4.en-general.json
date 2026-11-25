@@ -1,0 +1,107 @@
+{
+ "passage": "Luk.1.1-4",
+ "profile": "en-general",
+ "label": "DRAFT, NOT SCRIPTURE",
+ "verses": [
+  {
+   "ref": "Luk.1.1",
+   "text": "Since many have set out to put together an account of the events that have been fulfilled among us,",
+   "added": [],
+   "notes": [
+    "Luke writes like a careful historian: real events, checked with eyewitnesses."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "\"Events fulfilled among us\" stays concrete; nothing turned into an idea.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  },
+  {
+   "ref": "Luk.1.2",
+   "text": "just as those who were eyewitnesses from the beginning and became servants of the message handed [them] down to us.",
+   "added": [
+    "[them]"
+   ],
+   "notes": [
+    "\"The message\" (Greek logos, word) is the good news about Jesus."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words. [them] supplies the object English needs.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Eyewitnesses kept as real people who saw events.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "\"servants of the message\": logos could also be read as \"the word\" in a fuller sense; \"message\" chosen for a general reader."
+   ]
+  },
+  {
+   "ref": "Luk.1.3",
+   "text": "it seemed good to me as well, since I have carefully looked into everything from the start, to write [it] out for you in order, most excellent Theophilus,",
+   "added": [
+    "[it]"
+   ],
+   "notes": [
+    "Theophilus was a real person; \"most excellent\" was a title of respect for people of rank."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Theophilus kept by name with his title.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "\"since\": the Greek participle could also be read \"having followed\", not as a reason.",
+    "anothen: \"from the start\" (or \"for a long time\"); \"from above\" is not meant here."
+   ]
+  },
+  {
+   "ref": "Luk.1.4",
+   "text": "so that you may know the certainty of the things you were taught.",
+   "added": [],
+   "notes": [
+    "\"Certainty\" means firm ground, the opposite of rumor."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Checked word by word against the base text: every Greek word has a counterpart; nothing added except bracketed words.",
+     "concern": ""
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "The purpose stays historical certainty, not a feeling.",
+     "concern": ""
+    }
+   ],
+   "uncertain": []
+  }
+ ],
+ "generated_by": {
+  "model_requested": "none (render.py not run)",
+  "model_served": "none: no API credentials in the pilot session; drafted by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md",
+  "prompt": "mts/prompts/render_v1.md",
+  "stage": "d (model-draft)",
+  "human_review": "pending"
+ }
+}
