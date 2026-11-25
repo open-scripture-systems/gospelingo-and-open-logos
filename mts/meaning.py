@@ -160,13 +160,20 @@ def read_words(raw_dir, book, start, end):
                 lemma, _, lemma_gloss = p[4].partition('=')
                 gm = re.match(r'(.*?)\s*\((.*)\)\s*$', p[1])
                 greek, translit = (gm.group(1), gm.group(2)) if gm else (p[1], '')
-                eds = [e for e in p[5].strip().split('+') if e]
+                # '+'-joined editions; a '»N' suffix gives the word's position in that edition where word order differs
+                eds, order = [], {}
+                for e in p[5].strip().split('+'):
+                    name, _, pos = e.partition('»')
+                    if name:
+                        eds.append(name)
+                        if pos:
+                            order[name] = pos
                 words.append({
                     'ref': '%s.%d.%d' % (book, ch, vs), 'ch': ch, 'vs': vs, 'n': int(m.group(4)),
                     'word_type': m.group(5), 'greek': nfc(greek.strip()), 'translit': translit.strip(),
                     'tagnt_gloss': p[2].strip(), 'strong': strong_key(strongs), 'strongs_raw': strongs.strip(),
                     'morph': morph.strip(), 'lemma': nfc(lemma.strip()), 'lemma_gloss': lemma_gloss.strip(),
-                    'editions': eds, 'alt_reading': nfc(p[6].strip()), 'spelling_variants': nfc(p[7].strip()),
+                    'editions': eds, 'edition_order': order, 'alt_reading': nfc(p[6].strip()), 'spelling_variants': nfc(p[7].strip()),
                     'note': p[13].strip(),
                 })
     words.sort(key=lambda w: (w['ch'], w['vs'], w['n']))
@@ -229,6 +236,8 @@ def variant_entry(w, base):
          'editions': w['editions'], 'missing_from': missing, 'origin': 'auto'}
     if w['alt_reading']:
         v['alternative_reading'] = w['alt_reading']
+    if w['edition_order']:
+        v['word_order_by_edition'] = w['edition_order']
     return v
 
 
@@ -276,7 +285,7 @@ def build(passage, raw_dir=None, base='NA28'):
             'stage_a': {
                 'base_text': ' '.join(w['greek'] for w in base_words),
                 'variants': [variant_entry(w, base) for w in vw
-                             if len(w['editions']) < len(EDITIONS) or w['alt_reading']],
+                             if len(w['editions']) < len(EDITIONS) or w['alt_reading'] or w['edition_order']],
                 'origin': 'auto',
             },
             'stage_b': {

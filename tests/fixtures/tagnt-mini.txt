@@ -140,3 +140,25 @@ Jhn.1.18#13=NKO	τοῦ (tou)	of the	G3588=T-GSM	ὁ=the/this/who	NA28+NA27+Tyn+
 Jhn.1.18#14=NKO	πατρός, (patros)	Father,	G3962=N-GSM-T	πατήρ=father	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Padre	father	#14	G3962					
 Jhn.1.18#15=NKO	ἐκεῖνος (ekeinos)	He	G1565=D-NSM	ἐκεῖνος=that	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			aquél	that	#15»16:G1834	G1565					
 Jhn.1.18#16=NKO	ἐξηγήσατο. (exēgēsato)	has made [Him] known.	G1834=V-ADI-3S	ἐξηγέομαι=to tell	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			explicó detalladamente	to tell	#16	G1834					
+Mrk.1.13#01=NKO	καὶ (kai)	And	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Y	and	#01	G2532_A					
+Mrk.1.13#02=NKO	ἦν (ēn)	He was	G1510=V-IAI-3S	εἰμί=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estaba siendo	to be	#02	G1510_A	G2258				
+Mrk.1.13#03=k	ἐκεῖ (ekei)	there	G1563=ADV	ἐκεῖ=there	TR+Byz			allí	there	#03	G1563					
+Mrk.1.13#04=NKO	ἐν (en)	in	G1722=PREP	ἐν=in/on/among	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			en	in	#04	G1722					
+Mrk.1.13#05=NKO	τῇ (tē)	the	G3588=T-DSF	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			el	the	#05»06:G2048	G3588_A					
+Mrk.1.13#06=NKO	ἐρήμῳ (erēmō)	wilderness	G2048=A-DSF	ἔρημος=deserted	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			desierto	deserted	#06	G2048					
+Mrk.1.13#07=NKO	τεσσεράκοντα (tesserakonta)	forty	G5062=A-NUI	τεσσαράκοντα=forty	NA28»1+NA27»1+Tyn»1+SBL»1+WH»1+Treg»1+TR»1+Byz»1		TR»1: τεσσαράκοντα ; 	cuarenta	forty	#07	G5062					
+Mrk.1.13#08=NKO	ἡμέρας (hēmeras)	days	G2250=N-APF	ἡμέρα=day	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			días	day	#08	G2250					
+Mrk.1.13#09=NKO	πειραζόμενος (peirazomenos)	being tempted	G3985G=V-PPP-NSM	πειράζω=to test/tempt	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estando siendo puesto a prueba	: tempt»to test/tempt|1_tempt	#09	G3985					
+Mrk.1.13#10=NKO	ὑπὸ (hupo)	by	G5259G=PREP	ὑπό=by/under	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			por	: by»by/under|1_by	#10	G5259					
+Mrk.1.13#11=NKO	τοῦ (tou)	<the>	G3588=T-GSM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			el	the	#11»12:G4567	G3588_B					
+Mrk.1.13#12=NKO	σατανᾶ (satana)	Satan	G4567=N-GSM-T	Σατανᾶς=Satan	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			Adversario	Satan»Satan|Satan@Deu.13.13	#12	G4567					
+Mrk.1.13#13=NKO	καὶ (kai)	And	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#13	G2532_B					
+Mrk.1.13#14=NKO	ἦν (ēn)	He was	G1510=V-IAI-3S	εἰμί=to be	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estaba siendo	to be	#14	G1510_B	G2258				
+Mrk.1.13#15=NKO	μετὰ (meta)	with	G3326=PREP	μετά=with/after	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			con	with	#15	G3326					
+Mrk.1.13#16=NKO	τῶν (tōn)	the	G3588=T-GPN	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			las	the	#16»17:G2342	G3588_C					
+Mrk.1.13#17=NKO	θηρίων· (thēriōn)	wild animals;	G2342=N-GPN	θηρίον=wild animal	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			bestias salvajes	wild animal	#17	G2342					
+Mrk.1.13#18=NKO	καὶ (kai)	and	G2532=CONJ	καί=and	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			y	and	#18	G2532_C					
+Mrk.1.13#19=NKO	οἱ (hoi)	the	G3588=T-NPM	ὁ=the/this/who	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			los	the	#19»20:G0032	G3588_D					
+Mrk.1.13#20=NKO	ἄγγελοι (angeloi)	angels	G0032G=N-NPM	ἄγγελος=angel	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			mensajeros	: angel»angel|2_angel	#20	G0032					
+Mrk.1.13#21=NKO	διηκόνουν (diēkonoun)	were ministering	G1247=V-IAI-3P	διακονέω=to serve	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			estaban sirviendo	to serve	#21	G1247					
+Mrk.1.13#22=NKO	αὐτῷ.¶ (autō)	to Him.	G0846=P-DSM	αὐτός=he/she/it/self	NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz			a él	to him	#22«21:G1247	G0846	G3778				

@@ -1253,7 +1253,74 @@
    "ref": "Mrk.1.5",
    "stage_a": {
     "base_text": "καὶ ἐξεπορεύετο πρὸς αὐτὸν πᾶσα ἡ Ἰουδαία χώρα καὶ οἱ Ἱεροσολυμῖται πάντες, καὶ ἐβαπτίζοντο ὑπ᾽ αὐτοῦ ἐν τῷ Ἰορδάνῃ ποταμῷ ἐξομολογούμενοι τὰς ἁμαρτίας αὐτῶν.",
-    "variants": [],
+    "variants": [
+     {
+      "n": 12,
+      "greek": "πάντες,",
+      "gloss": "all",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [],
+      "origin": "auto",
+      "word_order_by_edition": {
+       "TR": "2",
+       "Byz": "2"
+      }
+     },
+     {
+      "n": 15,
+      "greek": "ὑπ᾽",
+      "gloss": "by",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [],
+      "origin": "auto",
+      "word_order_by_edition": {
+       "TR": "5",
+       "Byz": "5"
+      }
+     },
+     {
+      "n": 16,
+      "greek": "αὐτοῦ",
+      "gloss": "him",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [],
+      "origin": "auto",
+      "word_order_by_edition": {
+       "TR": "4",
+       "Byz": "4"
+      }
+     }
+    ],
     "origin": "auto"
    },
    "stage_b": {
@@ -3550,7 +3617,7 @@
   {
    "ref": "Mrk.1.13",
    "stage_a": {
-    "base_text": "καὶ ἦν ἐν τῇ ἐρήμῳ ἡμέρας πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων· καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ.¶",
+    "base_text": "καὶ ἦν ἐν τῇ ἐρήμῳ τεσσεράκοντα ἡμέρας πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων· καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ.¶",
     "variants": [
      {
       "n": 3,
@@ -3570,6 +3637,34 @@
        "Treg"
       ],
       "origin": "auto"
+     },
+     {
+      "n": 7,
+      "greek": "τεσσεράκοντα",
+      "gloss": "forty",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [],
+      "origin": "auto",
+      "word_order_by_edition": {
+       "NA28": "1",
+       "NA27": "1",
+       "Tyn": "1",
+       "SBL": "1",
+       "WH": "1",
+       "Treg": "1",
+       "TR": "1",
+       "Byz": "1"
+      }
      }
     ],
     "origin": "auto"
@@ -3578,8 +3673,8 @@
     "clauses": [
      {
       "id": "Mrk.1.13.c1",
-      "greek": "καὶ ἦν ἐν τῇ ἐρήμῳ ἡμέρας πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων·",
-      "tagnt_gloss": "And He was in the wilderness days being tempted by <the> Satan And He was with the wild animals;",
+      "greek": "καὶ ἦν ἐν τῇ ἐρήμῳ τεσσεράκοντα ἡμέρας πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων·",
+      "tagnt_gloss": "And He was in the wilderness forty days being tempted by <the> Satan And He was with the wild animals;",
       "words": [
        {
         "n": 1,
@@ -3639,6 +3734,18 @@
         "gloss_in_context": "wilderness",
         "morph": "A-DSF",
         "grammar": "adjective, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τεσσεράκοντα",
+        "translit": "tesserakonta",
+        "lemma": "τεσσαράκοντα",
+        "strong": "G5062",
+        "sense": "forty",
+        "gloss_in_context": "forty",
+        "morph": "A-NUI",
+        "grammar": "adjective, nominative",
         "origin": "auto"
        },
        {
