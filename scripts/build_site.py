@@ -238,7 +238,7 @@ LANG_JS = """<script data-home="__HOME__">
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && page !== 'join' && page !== '') {  /* the group home and Join us have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system'].indexOf(page) < 0) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
@@ -328,10 +328,15 @@ def landmark(body):
 
 
 SITE_URL = 'https://open-scripture-systems.github.io/'
+# The Lab: projects still being designed, one hand-written page each in frontends/home/ (page file, site folder)
+LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-system', 'lab/translation-system'))
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
+    'lab': 'Projects of Open Scripture Systems that are still being designed: a proposal and a method each, marked under construction.',
+    'lab/translation-benchmark': 'Under construction: a proposal for a public, checkable way to rate Bible translations (BB-Text) and film and TV adaptations (BB-Screen) on readability, context, faithfulness and doctrine, so their trade-offs can be seen.',
+    'lab/translation-system': 'Under construction: a proposal for translating the Bible for a reader\'s language and culture that keeps the history, makes the context visible, and leaves decisions to people.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
     'hebrew': 'Any Hebrew Old Testament word: where it appears, its forms, and how open English renderings carry it.',
     'wheel': 'One Greek or Hebrew word, every occurrence, one ring per open English translation.',
@@ -476,11 +481,13 @@ def main():
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
     # The group's pages: the home page at the site root and Join us. Plain HTML, the same head and footer as the tools.
     form = site_parts.join_form()
-    for plain, folder in (('group', ''), ('join', 'join')):
+    for plain, folder in (('group', ''), ('join', 'join')) + LAB:
         s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
-        if plain == 'group':  # the Strong's links are shown in the workspace; a build without it sends the reader to Join us
+        if folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
+            assert 'Under construction, beta' in s, plain
+        elif plain == 'group':  # the Strong's links are shown in the workspace; a build without it sends the reader to Join us
             assert s.count('__STRONGS__') == 1
             s = s.replace('__STRONGS__', './workspace/' if with_ws else './join/')
         else:  # the form's address is in frontends/join.json; until it is there the page says the form is not open yet
@@ -489,7 +496,7 @@ def main():
             s = s.replace('__FORM__', ('<a class="formgo form-en" href="%s">Open the form</a>'
                                        '<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % tuple(html.escape(u) for u in form)) if all(form) else
                           '<p class="soon">The form is not open yet. Please come back soon.</p>')
-        home = rel(folder, '')
+        home = '../' * (folder.count('/') + 1) if folder else './'  # the Lab's project pages are two folders down
         i = s.index('<div class="wrap">')
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS +
              (GROUP_BAR.format(home=home) if folder else HOME_BAR) + landmark(s[i:]) +
@@ -527,10 +534,10 @@ def main():
     with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
         json.dump(strings, f, ensure_ascii=False, indent=1)
     # jpnm-review is built apart (build_public_review.py) and lives on the live site; its /ja/ path is made here
-    for folder in sorted({f for _, f in PAGES.values()} | {'', 'join', 'sources', 'updates', 'jpnm-review'} | ({'workspace'} if with_ws else set())):
+    for folder in sorted({f for _, f in PAGES.values()} | {'', 'join', 'sources', 'updates', 'jpnm-review'} | {f for _, f in LAB} | ({'workspace'} if with_ws else set())):
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        to = '../../' + folder + '/' if folder else '../'
+        to = '../' * (folder.count('/') + 2) + folder + '/' if folder else '../'
         open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else ''), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'みことば工房：無料の聖書の学びの道具（日本語と英語）。'))))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.

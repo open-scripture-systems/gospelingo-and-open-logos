@@ -115,15 +115,24 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(co["lab"], {"12": "13:12-13", "13": "13:14"})
         self.assertTrue(co["v"]["13"].startswith("The grace of the Lord Jesus Christ"))
         self.assertEqual(self.manifest["books"]["2Co"]["verses"]["13"], 13)
-        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14", "kjv": "1:14", "web": "1:14"})
+        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14", "kjv": "1:14", "web": "1:14", "jpnm": "1:14"})
         # the WEB prints the doxology of Romans after 14:23; every text points at where the other has it
-        self.assertEqual(notes["Rom.16.25"], {"web": "14:24"})
+        self.assertEqual(notes["Rom.16.25"], {"web": "14:24", "jpnm": "14:24"})  # the Freedom Bible is numbered like the WEB
         self.assertEqual(notes["Rom.14.24"]["kjv"], "16:25")
         self.assertTrue(load("t/web/Rom/14.json")["v"]["24"].startswith("Now to him who is able"))
         self.assertEqual(self.manifest["books"]["Rom"]["verses"]["14"], 26)
 
     def test_five_versions_for_the_parallel_panel(self):
-        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "hbo"])
+        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "jpnm", "hbo"])
+        # フリーダム・バイブル: all 66 books (no book list), labelled a draft with no word alignment; notes and headings cut out
+        jpnm = self.manifest["texts"]["jpnm"]
+        self.assertNotIn("books", jpnm)
+        self.assertIn("no links to the Greek or Hebrew", jpnm["note"]["en"])
+        self.assertTrue(load("t/jpnm/Jhn/1.json")["v"]["1"].startswith("初めに言葉があった。"))
+        self.assertNotIn("κατέλαβεν", load("t/jpnm/Jhn/1.json")["v"]["5"])   # its footnote is not shown
+        self.assertNotIn("25", load("t/jpnm/Rom/16.json")["v"])               # a verse holding only a footnote is dropped
+        self.assertTrue(load("t/jpnm/Gen/1.json")["v"]["1"])
+        self.assertEqual(load("t/jpnm/2Co/13.json")["lab"], {"12": "13:12-13", "13": "13:14"})
         # 電網聖書 is a 13-book draft: the manifest says which books, and John 3:16 reads as the draft does
         self.assertEqual(len(self.manifest["texts"]["denmo"]["books"]), 13)
         self.assertNotIn("Rom", self.manifest["texts"]["denmo"]["books"])
@@ -138,7 +147,7 @@ class DataLayer(unittest.TestCase):
         self.assertIn("prayer and fasting", load("t/kjv/Mat/17.json")["v"]["21"])
         for tid, n in self.manifest["stats"]["texts"].items():
             if tid != "grc":
-                self.assertGreater(n, 5500 if tid == 'denmo' else 7900, tid)  # a whole New Testament each; 電網聖書 is 13 books
+                self.assertGreater(n, 5500 if tid == 'denmo' else 7900, tid)  # a whole New Testament each (the OT adds more); 電網聖書 is 13 books
         for tid in ("bungo", "web", "kjv"):                      # 2 Corinthians 13 lines up with the Greek numbers
             self.assertEqual(load(f"t/{tid}/2Co/13.json")["lab"], {"12": "13:12-13", "13": "13:14"}, tid)
 
@@ -421,10 +430,30 @@ class Page(unittest.TestCase):
             self.assertEqual(self.errors, [])
             page.close()
 
+    def test_freedom_bible_opens_first(self):
+        """A first visit opens the Freedom Bible as the Japanese text, with the Kougo-yaku one tab behind it
+        (Kentaro, 2026-11-25); a layout already saved in the browser is kept."""
+        page = self.open()
+        page.wait_for_selector('.dv-tab[data-tab-panel-id="jpnm"]')
+        self.assertEqual(page.locator('.dv-tab[data-tab-panel-id="kougo"]').count(), 1)
+        active = """id => document.querySelector('.dv-tab[data-tab-panel-id="' + id + '"]').classList.contains('dv-active-tab')"""
+        self.assertTrue(page.evaluate(active, "jpnm"))
+        self.assertFalse(page.evaluate(active, "kougo"))
+        page.click('.dv-tab[data-tab-panel-id="kougo"]')
+        page.wait_for_timeout(1000)  # the layout is saved a moment after a change
+        page.reload()
+        page.wait_for_selector(".il .iw", state="attached")
+        self.assertTrue(page.evaluate(active, "kougo"))
+        page.close()
+
+    def kougo_front(self, page):
+        page.click('.dv-tab[data-tab-panel-id="kougo"]')
+
     def test_japanese_comes_first(self):
         """A first visit is in Japanese: labels, book names, grammar terms. Short book names as Japanese Bibles print
         them reach the right place, furigana can be turned off, and a Japanese word (or its reading) searches the text."""
         page = self.open()
+        self.kougo_front(page)
         self.assertEqual(page.evaluate("document.documentElement.lang"), "ja")
         self.assertEqual(page.get_attribute('#langSeg [data-lang="ja"]', "aria-pressed"), "true")
         self.assertEqual(page.inner_text("#chLabel"), "ヨハネによる福音書 1:1")
@@ -610,6 +639,7 @@ class Page(unittest.TestCase):
     @needs_draft
     def test_slice_end_to_end(self):
         page = self.open()
+        self.kougo_front(page)
         # three texts side by side, alignment off and not even fetched
         self.assertIn("初", page.inner_text('.t-ja[data-verse="1"]'))
         self.assertIn("In the beginning was the Word", page.inner_text('.t-en[data-verse="1"]'))

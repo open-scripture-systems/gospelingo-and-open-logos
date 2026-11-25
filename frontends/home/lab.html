@@ -1,0 +1,53 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab</title>
+<style>
+/* Layout: the Lab, where projects that are still being designed live. A clear "under construction" mark first,
+   then one card per project, then how these projects are held. Same column and cards as the group home. */
+:root { --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0; }
+h2 { font-size: 22px; margin: 40px 0 0; }
+p { max-width: 62ch; margin: 12px 0 0; }
+p.lede { font-size: 18px; margin-top: 16px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.beta { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; border: 2px dashed currentColor;
+  font-weight: 650; font-size: 15px; color: var(--ink); background: var(--sheet); }
+ul.proj { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+a.tool { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 16px; text-decoration: none; color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
+a.tool:hover { border-color: var(--accent); }
+a.tool b { font: 700 18px var(--greek); color: var(--accent); }
+a.tool span { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 600px) { a.tool { grid-template-columns: minmax(0, 1fr); } }
+ul.held { margin: 12px 0 0; padding-left: 1.3em; max-width: 62ch; display: grid; gap: 6px; }
+.note { margin-top: 32px; font-size: 14px; color: var(--ink-2); }
+</style>
+
+<div class="wrap">
+  <p class="beta">Under construction, beta</p>
+  <h1>Lab</h1>
+  <p class="lede">The Lab holds projects that are still being designed. What you find here is a proposal and a method, not a finished tool.</p>
+  <p>Each page says what exists today and what is still an open question. Nothing here is ready to rely on yet.</p>
+
+  <h2>Projects in the Lab</h2>
+  <ul class="proj">
+    <li><a class="tool" href="./translation-benchmark/"><b>Translation Benchmark</b><span>A public way to rate Bible translations, and film and television adaptations of the Bible, on readability, faithfulness, context and doctrine, so that the trade-offs each one makes can be seen and checked.</span></a></li>
+    <li><a class="tool" href="./translation-system/"><b>Translation System</b><span>A method for translating the Bible for a reader's language and culture that keeps the history, makes the original context visible, and leaves every decision to people.</span></a></li>
+  </ul>
+
+  <h2>How these projects are held</h2>
+  <ul class="held">
+    <li>Scripture in its original languages is the final authority. These projects serve it and do not stand over it.</li>
+    <li>They remove barriers of language and culture. They do not remove the offense of the cross.</li>
+    <li>Nothing a computer makes is presented as Scripture. It is labelled as a draft.</li>
+    <li>People check and suggest. The editors of each translation, and the churches, decide.</li>
+  </ul>
+  <p>Everyone who helps agrees to the statement of faith on the <a href="../join/#faith">Join us page</a>.</p>
+
+  <p class="note">The Lab is part of Open Scripture Systems, a volunteer group. To help think these projects through, see <a href="../join/">Join us</a>.</p>
+</div>

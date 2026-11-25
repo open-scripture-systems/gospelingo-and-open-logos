@@ -171,7 +171,7 @@ WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__, house: __HO
            "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
 KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
 KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
-HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる)
+HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる). To hold the Freedom Bible back: ['jpnm']
 WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']
 WS_DESCRIBE = ''  # set by variant(): what the workspace holds depends on the build
 
@@ -181,13 +181,13 @@ def variant(draft, ja):
     global WS_DESCRIBE
     both = ja == 'kougo'
     WS_DESCRIBE = ('A free study workspace for the New Testament: Japanese (%s), Greek with grammar, English, a lexicon and '
-                   'word study, side by side in tiles you can drag.' % (('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917') + (', the Denmo Bible draft in modern Japanese' if 'denmo' not in HELD_TEXTS else '')))
-    DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
-                                % (('口語訳・文語訳' if both else '文語訳（大正改訳 1917）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '')))
+                   'word study, side by side in tiles you can drag.' % (('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917') + (', the Denmo Bible draft in modern Japanese' if 'denmo' not in HELD_TEXTS else '') + (', the Freedom Bible draft' if 'jpnm' not in HELD_TEXTS else '')))
+    DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
+                                % (('口語訳・文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '') + ('・フリーダム・バイブル（草案）' if 'jpnm' not in HELD_TEXTS else '')))
     en = ('The texts side by side in tiles you can drag: Japanese (%s), the Greek with grammar under each word, '
-          'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', and the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '')))
+          'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '') + (', and the Freedom Bible, a public domain draft from eBible.org' if 'jpnm' not in HELD_TEXTS else '')))
     jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
-          % (('口語訳と文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '')))
+          % (('口語訳と文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '') + ('、eBible.org のフリーダム・バイブル（パブリックドメインの草案）' if 'jpnm' not in HELD_TEXTS else '')))
     if draft:
         en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
         jp += '日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。'
@@ -217,7 +217,8 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     skip_top = ['c'] + ([] if draft else ['align', 'ws-align', 'lex.align.json'])
     skip_text = [] if ja == 'kougo' else ['kougo']
     # Texts that are built but not yet approved for the public site (new public content needs Kentaro's tap).
-    # 電網聖書: card k20-1118-bible-23. A build includes it only with --with denmo.
+    # Held texts are left out unless a build names them with --with. None is held now (電網聖書 approved 2026-11-18, card
+    # k20-1118-bible-23; the Freedom Bible, jpnm, approved as the first Japanese text 2026-11-25).
     skip_text += [t for t in HELD_TEXTS if t not in WITH]
     out = os.path.join(site, 'workspace')
     if os.path.exists(out):
@@ -298,17 +299,24 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review',
+                'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Volunteers for open Bible translations and study tools', 'Open Scripture Systems | 自由に使える聖書と学びの道具を整えるボランティア'),
     'workshop': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
     'join': ('Join us | Open Scripture Systems', '参加する | Open Scripture Systems'),
+    'lab': ('Lab (beta) | Open Scripture Systems', 'ラボ（ベータ） | Open Scripture Systems'),
+    'lab/translation-benchmark': ('Translation Benchmark (beta) | Open Scripture Systems', '翻訳ベンチマーク（ベータ） | Open Scripture Systems'),
+    'lab/translation-system': ('Translation System (beta) | Open Scripture Systems', '翻訳システム（ベータ） | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
     '': '自由に使える聖書の翻訳と学びの道具を、ていねいに確かめ、使いやすくするクリスチャンのボランティアの集まりです。まず日本語から始めています。',
     'workshop': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
     'join': '日本語が読める方、ギリシア語が読める方、デザイナーの方を探しています。自由に使える聖書の翻訳と学びの道具を、信頼でき、使いやすいものにする手伝いです。ボランティアは提案し、各翻訳の編集者が決めます。',
+    'lab': 'Open Scripture Systems の、まだ設計中の取り組みです。それぞれ提案と方法だけで、「準備中」と表示しています。',
+    'lab/translation-benchmark': '準備中：聖書の翻訳と、聖書を題材にした映画・テレビ作品を、読みやすさ、文脈、忠実さ、教理の面から、公開された確かめられる方法で評価し、それぞれの翻訳の得失を見えるようにする提案です。',
+    'lab/translation-system': '準備中：歴史をそのまま保ち、もとの文脈を見えるようにしながら、読み手の言葉と文化に向けて聖書を訳す方法の提案です。決めるのは人です。',
     'workspace': '新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。',
     'word-study': '新約聖書のギリシア語の語を一つ選び、出てくる箇所、語形、公開されている英訳での訳され方を調べます。',
     'hebrew': '旧約聖書のヘブライ語の語を一つ選び、出てくる箇所、語形、英語での訳され方を調べます。',
@@ -344,7 +352,7 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join') else 'WebApplication'
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join') or folder.startswith('lab') else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
           'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
@@ -384,7 +392,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
     root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
     open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
-    folders = ['', 'workshop', 'join'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    folders = ['', 'workshop', 'join', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
     rows = []
     for f in folders:
         u = SITE_URL + (f + '/' if f else '')
@@ -396,6 +404,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     en = {f: e for f, e, _ in TOOLS}
     en['workspace'] = 'Study Workspace (prototype)'
     en['workshop'], en['join'] = 'Word of God Workshop, the list of tools', 'Join us, for volunteers'
+    en['lab'], en['lab/translation-benchmark'], en['lab/translation-system'] = 'Lab (beta, under construction)', 'Translation Benchmark (beta, under construction)', 'Translation System (beta, under construction)'
     lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems, a group of Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese. Volunteers check and suggest; the editors of each translation decide. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
              '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese. Every source and its licence is listed on the sources page. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
              'みことば工房（Word of God Workshop、旧名 Open Word Study）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。使っている資料とライセンスはすべて出典ページに載せています。アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
