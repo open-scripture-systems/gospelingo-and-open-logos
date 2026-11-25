@@ -57,13 +57,21 @@ def write_jsonl(drafts):
                 f.write(json.dumps({'ref': v['ref'], 'text': v['text']}, ensure_ascii=False) + '\n')
 
 
+SHORT = {'unfoldingWord Translation Notes': 'TN', 'unfoldingWord Translation Words': 'TW',
+         'MACULA Greek (SBLGNT), OSS wording over MACULA data': 'MACULA'}
+
+
 def side_by_side(stage_b, drafts):
     out = ['# MTS pilot: side by side, every stage', '', LABEL, '', PROVENANCE, '',
            'Stages: (a) base text and variants, (b) source meaning layer (words, notes, checkpoints), '
            '(d) recontextualized drafts for two readers, (e) human review (pending for every verse). '
            'Stage (c), the reader profiles, is in mts/profiles/. Added words are in [brackets] (English) and '
            '［full-width brackets］ (Japanese). Base text: ' + stage_b[PASSAGES[0]]['base_text'], '',
-           'Source of Greek data: ' + stage_b[PASSAGES[0]]['source'], '']
+           'Source of Greek data: ' + stage_b[PASSAGES[0]]['source'], '',
+           'Context notes: ' + stage_b[PASSAGES[0]]['context_notes_license'] + ' Each note names its source: '
+           '[TN] unfoldingWord Translation Notes, [TW] unfoldingWord Translation Words, [MACULA] OSS wording over '
+           'MACULA Greek data, [OSS note, not sourced] written for this pilot. Source ids are in '
+           'mts/context_notes.json.', '']
     for p in PASSAGES:
         out += ['## ' + TITLES[p], '']
         dv = {pid: {v['ref']: v for v in drafts[p][pid]['verses']} for pid in PROFILES}
@@ -81,8 +89,9 @@ def side_by_side(stage_b, drafts):
                     out.append('| %s | %s | %s | %s | %s |' % (w['greek'], w['lemma'], w['strong'], w['sense'], w['grammar']))
             out.append('')
             if v['stage_b']['context_notes']:
-                out.append('**(b) Context notes** (curated, unreviewed):')
-                out += ['- %s: %s' % (n['about'], n['note']) for n in v['stage_b']['context_notes']]
+                out.append('**(b) Context notes** (unreviewed):')
+                out += ['- [%s] %s: %s' % (SHORT.get(n['source'], n['source']), n['about'], n['note'])
+                        for n in v['stage_b']['context_notes']]
                 out.append('')
             out.append('**(b) Checkpoints:** ' + ', '.join(c['id'] for c in v['stage_b']['checkpoints']))
             out.append('')
@@ -115,11 +124,20 @@ def checks(stage_b, drafts):
     must += ['- Mrk.1.3 (both, gap the checkpoints missed): "the way of the Lord" quotes Isa 40:3, where "Lord" stands for '
              'the divine name (YHWH); Mark applies it to Jesus. No checkpoint fires on kyrios (G2962), and a seeker reading '
              '"Lord" or 「主」 will not see it. A reviewer decides whether a note or a new checkpoint is needed.']
+    cpfile = load(os.path.join(os.path.dirname(HERE), 'checkpoints.json'))
+    for x in cpfile.get('keyterm_crosscheck', {}).get('differences', []):
+        if x['note'].startswith('Gap'):
+            must.append('- %s (both, %s, found by the unfoldingWord key-term cross-check): %s' % (x['ref'], x['checkpoint'], x['note']))
+    must += ['- Jhn.1.17 (both, NO-ANTI-JUDAISM): the sourced note (unfoldingWord TN iata) reads the two clauses, set side '
+             'by side with no connecting word, as a contrast in which the grace and truth revealed in Jesus are more '
+             'complete than in the Law, while saying the Law also had grace and truth. The hand note it replaced said '
+             'the two stand side by side as gifts. A reviewer decides which reading the drafts and notes should follow.']
     out += ['## What a human reviewer must look at', '',
             'Pilot-level decisions (base text, Japanese register and key terms, who owns the checkpoints, the name) '
             'are listed in mts/pilot/README.md. Verse-level items:', ''] + must + ['']
-    cps = load(os.path.join(os.path.dirname(HERE), 'checkpoints.json'))['checkpoints']
-    out += ['## The checkpoints', ''] + ['- **%s**, %s: %s (%s)' % (c['id'], c['name'], c['question'], c['source']) for c in cps] + ['']
+    cps = cpfile['checkpoints']
+    out += ['## The checkpoints', '', 'Creed lines are quoted from Creeds.json (Nicene and Apostles\' Creeds marked Public '
+            'Domain there). The questions are OSS-written; see mts/checkpoints.json for sources and the key-term cross-check.', ''] + ['- **%s**, %s: %s (%s)' % (c['id'], c['name'], c['question'], c['source']) for c in cps] + ['']
     for p in PASSAGES:
         out += ['## ' + TITLES[p], '']
         dv = {pid: {v['ref']: v for v in drafts[p][pid]['verses']} for pid in PROFILES}

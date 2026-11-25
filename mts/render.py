@@ -37,7 +37,7 @@ def slim_stage_b(stage_b):
                          'words': [[w['greek'], w['lemma'], w['strong'], w['sense'], w['gloss_in_context'], w['grammar']]
                                    for w in c['words']]}
                         for c in v['stage_b']['clauses']],
-            'context_notes': [n['note'] for n in v['stage_b']['context_notes']],
+            'context_notes': ['[%s] %s' % (n.get('source', 'curated'), n['note']) for n in v['stage_b']['context_notes']],
             'checkpoints': [{'id': c['id'], 'question': c['question']} for c in v['stage_b']['checkpoints']],
         })
     return {'passage': stage_b['passage'], 'base_text': stage_b['base_text'],

@@ -5,9 +5,11 @@
  "passage": "Jhn.1.1-18",
  "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.",
  "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
+ "context_notes_license": "Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0). This file is shared under CC BY-SA 4.0.",
  "provenance_key": {
   "auto": "read or computed from TAGNT by mts/meaning.py",
-  "curated": "from mts/checkpoints.json or mts/context_notes.json; written by a model or a person, needs human review",
+  "curated": "from mts/checkpoints.json or an OSS note in mts/oss_notes.json; written by a model or a person, needs human review",
+  "sourced": "a context note from unfoldingWord Translation Notes or Translation Words (CC BY-SA 4.0) or MACULA Greek (CC BY 4.0); source, source_id and license are on the note",
   "model-draft": "written by a model; not final until a human approves it",
   "human": "approved by a named human reviewer"
  },
@@ -236,20 +238,76 @@
     ],
     "context_notes": [
      {
+      "about": "figs explicit: ἐν ἀρχῇ ἦν",
+      "note": "This phrase refers to the very earliest time before God created the heavens and the earth. It does not refer to time in the distant past. You could include this information if that would be helpful to your readers. Alternate translation: [Before the beginning of the universe there was] or [Before the universe began there was]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:1 er9g",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "guidelines sonofgodprinciples: ὁ λόγος",
+      "note": "Here, the Word refers to Jesus. It does not refer to a spoken word. The ULT capitalizes Word to indicate that this is a title for Jesus. Be sure to retain this title in your translation. Use whatever convention your language uses to indicate that this is a title. If “word” is feminine in your language, it could be translated as “the one who is called the Word.” See the discussion in the chapter introduction for more information. Alternate translation: [Jesus, who is the Word]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:1 z59q",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "word of God, word of Yahweh, word of the Lord, word of truth, scripture (λόγος)",
+      "note": "In the Bible, the term “word of God” refers to anything that God has communicated to people. This includes spoken and written messages. Jesus is also called “the Word of God.” The term “scriptures” means “writings.” It is only used in the New Testament and refers to the Hebrew scriptures, which is the Old Testament. These writings were God’s message that he had told people to write down so that many years in the future people could still read it. The related terms “word of Yahweh” and “word of the Lord” often refer to a specific message from God that was given to a prophet or other person in the Bible. Sometimes this term occurs as simply “the word” or “my word” or “your word” (when talking about God’s word).",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/wordofgod; twl JHN 1:1 mhuj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/wordofgod.md"
+     },
+     {
+      "about": "God (τὸν Θεόν)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:1 gj8t",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "syntax: predicate (θεὸς)",
+      "note": "MACULA marks \"θεὸς\" (God) as the predicate and \"ὁ λόγος\" (the Word) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.1 role=p rule=P-VC-S",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
       "about": "In the beginning",
       "note": "The opening words repeat Gen 1:1 in the Greek Old Testament, en arche.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
       "origin": "curated",
-      "status": "unreviewed"
+      "status": "unreviewed",
+      "xref_check": [
+       {
+        "to": "Gen.1.1",
+        "openbible_votes": 346
+       }
+      ]
      },
      {
       "about": "grammar of 'the Word was God'",
-      "note": "Theos without the article stands first for emphasis and says what the Word is (his nature); 'with God' (pros ton theon, with the article) keeps the Word distinct from the Father. It does not mean 'a god'.",
-      "origin": "curated",
-      "status": "unreviewed"
-     },
-     {
-      "about": "λόγος (G3056)",
-      "note": "Logos, 'word, message, reason'. Jewish readers would hear God's creating word in Gen 1 ('And God said') and his word in the prophets; Greek readers knew logos as the reason behind the world. John uses it for a person.",
+      "note": "Theos without the article stands first for emphasis and says what the Word is (his nature); 'with God' (pros ton theon, with the article) keeps the Word distinct from the Father. It does not mean 'a god'. (MACULA's tree marks theos as the predicate and ho logos as the subject; the reading of that structure here is the OSS note.)",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
       "origin": "curated",
       "status": "unreviewed"
      }
@@ -386,7 +444,38 @@
       "origin": "auto"
      }
     ],
-    "context_notes": [],
+    "context_notes": [
+     {
+      "about": "figs explicit: ἐν ἀρχῇ",
+      "note": "John assumes that his readers will understand that this phrase refers to the very earliest time before God created the heavens and the earth. You could include this information if that would be helpful to your readers. See how you translated this phrase in verse 1. Alternate translation: [before the beginning of the universe] or [before the universe began]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:2 k8cf",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "God (τὸν Θεόν)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:2 yj3d",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: οὗτος (He) = λόγος (1:1).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.2 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
     "checkpoints": [
      {
       "id": "ADD-NOTHING",
@@ -579,7 +668,18 @@
       "origin": "auto"
      }
     ],
-    "context_notes": [],
+    "context_notes": [
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (Him) = λόγος (1:1); ὃ (that) = ἕν.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.3 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
     "checkpoints": [
      {
       "id": "ADD-NOTHING",
@@ -767,10 +867,64 @@
     ],
     "context_notes": [
      {
-      "about": "φῶς (G5457)",
-      "note": "Phos, 'light'. In the Scriptures light goes with God's first act of creation (Gen 1:3), life, truth and salvation (Ps 27:1; Isa 9:2).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs explicit: ζωὴ",
+      "note": "Here it is best to use a general term for life. If you must use a more specific word, consider that life here could refer to: (1) eternal life, which is the meaning John uses for this term throughout this Gospel. Alternate translation: [the means of receiving eternal life]; or (2) physical life, which would mean that this verse continues the discussion about the creation of the universe in the previous verses. Alternate translation: [the life of all living things]; or (3) both physical life and eternal life. Alternate translation: [the life of all living things and the source of eternal life]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 pz5c",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: καὶ ἡ ζωὴ",
+      "note": "Here, the life refers to the same life stated in the previous phrase. You could include this information if that would be helpful to your readers. Alternate translation: [and that life]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 ffbw",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: τὸ φῶς τῶν ἀνθρώπων",
+      "note": "John uses light to refer to God’s truth and goodness. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the true and good things God has for men]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 dpeb",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs possession: τὸ φῶς τῶν ἀνθρώπων",
+      "note": "John uses of to indicate to whom the light is given. If this is not clear in your language, you could use a different expression. Alternate translation: [the light given to men]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:4 saci",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "syntax: predicate (τὸ φῶς τῶν ἀνθρώπων)",
+      "note": "MACULA marks \"τὸ φῶς τῶν ἀνθρώπων\" (the light - of men) as the predicate and \"ἡ ζωὴ\" (the life) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.4 role=p rule=S-VC-P",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτῷ (Him) = λόγος (1:1).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.4 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -965,22 +1119,44 @@
     ],
     "context_notes": [
      {
-      "about": "overcome",
-      "note": "Katalambano can mean 'grasp, understand' or 'seize, overcome'; both senses are possible here.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metaphor: τὸ φῶς ... φαίνει",
+      "note": "John uses the light shines to refer to God’s truth and goodness being revealed as if it were a light shining. This truth and goodness was revealed to the world by Jesus. He is the embodiment of God’s truth and goodness. If it would be helpful in your language, you could express the meaning plainly or with a simile. Alternate translation: [God reveals his truth and goodness] or [God’s truth and goodness is like a light that shines]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:5 dgin",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "φῶς (G5457)",
-      "note": "Phos, 'light'. In the Scriptures light goes with God's first act of creation (Gen 1:3), life, truth and salvation (Ps 27:1; Isa 9:2).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metaphor: ἐν τῇ σκοτίᾳ ... καὶ ἡ σκοτία",
+      "note": "John uses darkness to refer to what is false and evil. It is the spiritual darkness of the people in the world who do not love Jesus. If it would be helpful in your language, you could express the meaning plainly or with a simile. Alternate translation: [in the false and evil world, and that evil world] or [in the evil world that is like a dark place, and that dark place]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:5 y5ry",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "σκοτία (G4653)",
-      "note": "Skotia, 'darkness': the absence of God's light; moral and spiritual blindness, not only night.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "note: αὐτὸ οὐ κατέλαβεν",
+      "note": "The word translated as overcome could also be translated as “understand.” It could mean: (1) the evil forces in the world did not conquer God’s truth and goodness. Alternate translation: [did not conquer it]; or (2) the people in the world who do not know God do not understand his truth and goodness. Alternate translation: [did not comprehend it]; or (3) the evil forces of this world neither conquered nor understood God’s truth and goodness. Alternate translation: [did not conquer or comprehend it]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:5 w9ni",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτὸ (it) = φῶς.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.5 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -1115,10 +1291,54 @@
     ],
     "context_notes": [
      {
-      "about": "John",
-      "note": "This John is John the Baptist, not the writer of the Gospel.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs explicit: Ἰωάννης",
+      "note": "Here, John refers to Jesus’ cousin, often referred to as “John the Baptist.” It does not refer to the apostle John, who wrote this Gospel. You could include this information if that would be helpful to your readers. Alternate translation: [John the Baptist] or [John the Immerser]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:6 gih6",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "God (Θεοῦ)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:6 z5dg",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "John (the Baptist) (Ἰωάννης)",
+      "note": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/johnthebaptist; twl JHN 1:6 erdm",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/johnthebaptist.md"
+     },
+     {
+      "about": "syntax: predicate (Ἰωάννης)",
+      "note": "MACULA marks \"Ἰωάννης\" (was John) as the predicate and \"ὄνομα\" (the name) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.6 role=p rule=S-ADV-P",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτῷ (to Him) = ἄνθρωπος.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.6 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -1339,10 +1559,54 @@
     ],
     "context_notes": [
      {
-      "about": "φῶς (G5457)",
-      "note": "Phos, 'light'. In the Scriptures light goes with God's first act of creation (Gen 1:3), life, truth and salvation (Ps 27:1; Isa 9:2).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metaphor: περὶ τοῦ φωτός",
+      "note": "John uses light to refer to the revelation of God’s truth and goodness in Jesus. If it would be helpful in your language, you could express the meaning plainly. Alternate translation: [about Jesus, who revealed the true and good things of God]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:7 mht8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: δι’ αὐτοῦ",
+      "note": "John assumes that his readers will understand that through him indicates the means by which everyone might believe in the light. You could include this information if that would be helpful to your readers. Alternate translation: [by means of him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:7 cdl5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (μαρτυρίαν)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl JHN 1:7 zup3",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "believe, believer, belief, unbeliever, unbelief (πιστεύσωσιν)",
+      "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/believe; twl JHN 1:7 rkwu",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: οὗτος (He) = ἄνθρωπος (1:6); αὐτοῦ (him) = ἄνθρωπος (1:6).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.7 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -1513,10 +1777,44 @@
     ],
     "context_notes": [
      {
-      "about": "φῶς (G5457)",
-      "note": "Phos, 'light'. In the Scriptures light goes with God's first act of creation (Gen 1:3), life, truth and salvation (Ps 27:1; Isa 9:2).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metaphor: τὸ φῶς ... τοῦ φωτός",
+      "note": "See how you translated light in the previous verse. Alternate translation: [Jesus, who revealed the true and good things of God … Jesus]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:8 kbwh",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (μαρτυρήσῃ)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl JHN 1:8 vsfa",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "syntax: predicate (τὸ φῶς)",
+      "note": "MACULA marks \"τὸ φῶς\" (the Light) as the predicate and \"ἐκεῖνος\" (He) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.8 role=p rule=VC-S-P",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ἐκεῖνος (He) = ἄνθρωπος (1:6).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.8 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -1711,20 +2009,61 @@
     ],
     "context_notes": [
      {
+      "about": "figs metaphor: τὸ φῶς τὸ ἀληθινὸν, ὃ",
+      "note": "John uses light to refer to Jesus as the one who both reveals the truth about God and is himself that truth. If it would be helpful in your language, you could express the meaning plainly. Alternate translation: [Jesus, who truly embodied God’s truth, who]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:9 xe1z",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: ὃ φωτίζει πάντα ἄνθρωπον",
+      "note": "John uses light to refer to God’s truth and goodness. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [which reveals the true and good things of God to all men]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:9 rbsj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "world, worldly (κόσμον)",
+      "note": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/world; twl JHN 1:9 f726",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/world.md"
+     },
+     {
+      "about": "syntax: verb phrase (ἦν ἐρχόμενον)",
+      "note": "MACULA reads \"ἦν ἐρχόμενον\" (Was coming) as one verb phrase whose subject is \"τὸ φῶς τὸ ἀληθινὸν ὃ φωτίζει πάντα ἄνθρωπον\" (the Light - true who enlightens every man).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.9 rule=BeVerb",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ὃ (who) = φῶς.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.9 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
       "about": "coming into the world",
-      "note": "The Greek can attach 'coming into the world' to the light (the light was coming) or to every person (every person who comes into the world).",
-      "origin": "curated",
-      "status": "unreviewed"
-     },
-     {
-      "about": "φῶς (G5457)",
-      "note": "Phos, 'light'. In the Scriptures light goes with God's first act of creation (Gen 1:3), life, truth and salvation (Ps 27:1; Isa 9:2).",
-      "origin": "curated",
-      "status": "unreviewed"
-     },
-     {
-      "about": "κόσμος (G2889)",
-      "note": "Kosmos, 'world': here the created order and the people in it, often the people who turn away from God.",
+      "note": "MACULA's tree joins 'was ... coming' and makes the light the one coming into the world. The Greek can also attach 'coming into the world' to every person (every person who comes into the world); older English Bibles such as the KJV read it that way.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
       "origin": "curated",
       "status": "unreviewed"
      }
@@ -1957,10 +2296,84 @@
     ],
     "context_notes": [
      {
-      "about": "κόσμος (G2889)",
-      "note": "Kosmos, 'world': here the created order and the people in it, often the people who turn away from God.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metonymy: ἐν τῷ κόσμῳ",
+      "note": "Here, world refers to the earth on which people live. It does not refer only to the people in the world or to the entire universe. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [on the earth]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 io8w",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: ὁ κόσμος",
+      "note": "Here, world refers to the universe God created. It does not refer only to the people in the world or only to the earth. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the whole universe]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 krcb",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "grammar connect logic contrast: καὶ ὁ κόσμος αὐτὸν οὐκ ἔγνω",
+      "note": "Here, and introduces a contrast between what was expected, that the world would recognize its Creator, and what happened, that the world did to do that. Use a natural way in your language for introducing a contrast. Alternate translation: [but the world did not know him] or [yet the world did not know him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 b93e",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: ὁ κόσμος",
+      "note": "Here, world refers to the people who lived in it. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the people in the world]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 ke5s",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: οὐκ ἔγνω",
+      "note": "Alternate translation: [did not acknowledge]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:10 t1qv",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "world, worldly (κόσμῳ)",
+      "note": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/world; twl JHN 1:10 vbed",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/world.md"
+     },
+     {
+      "about": "know, knew, knowledge, known, unknown, distinguish (ἔγνω)",
+      "note": "Used in this sense the term “know” and “knowledge” mean generally to understand something. It can also mean to be aware of a fact. The expression “to make known” means to tell information. The term “knowledge” refers to information that people know. It can apply to knowing physical concepts or abstract concepts. To “know about” God means to understand facts about him because of what he has revealed to us. To “know the Law” means to be aware of what God has commanded or to understand what God has instructed in the laws he gave to Moses.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/know; twl JHN 1:10 zfz8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/know.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (Him) = φῶς (1:9); αὐτὸν (Him) = φῶς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.10 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -2124,7 +2537,58 @@
       "origin": "auto"
      }
     ],
-    "context_notes": [],
+    "context_notes": [
+     {
+      "about": "figs explicit: τὰ ἴδια ... οἱ ἴδιοι",
+      "note": "Here, his own could refer to: (1) his own people, the nation of Israel. Alternate translation: [his fellow Jews … his fellow Jews]; or (2) his own creation. Alternate translation: [the people he created … the people he created]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:11 jvgs",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "grammar connect logic contrast: καὶ",
+      "note": "Here, and introduces a contrast between what was expected, that his own people would know their Messiah, and what happened, that his own people did not do that. Use a natural way in your language for introducing a contrast. Alternate translation: [but]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:11 h13y",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: αὐτὸν οὐ παρέλαβον",
+      "note": "John assumes that his readers will understand that receive means to accept a person into one’s presence with friendliness. You could include this information if that would be helpful to your readers. Alternate translation: [did not accept him] or [did not welcome him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:11 va1w",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "receive, welcome, taken up, acceptance (παρέλαβον)",
+      "note": "The term “receive” generally means to get or accept something that is given, offered, or presented. To “receive” can also mean to suffer or experience something, as in “he received punishment for what he did.” There is also a special sense in which we can “receive” a person. For example, to “receive” guests or visitors means to welcome them and treat them with honor in order to build a relationship with them. To “receive the gift of the Holy Spirit” means we are given the Holy Spirit and welcome him to work in and through our lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/receive; twl JHN 1:11 tvdj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/receive.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτὸν (Him) = φῶς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.11 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
     "checkpoints": [
      {
       "id": "ADD-NOTHING",
@@ -2351,7 +2815,108 @@
       "origin": "auto"
      }
     ],
-    "context_notes": [],
+    "context_notes": [
+     {
+      "about": "figs explicit: ἔλαβον αὐτόν",
+      "note": "Here, received means to accept a person into one’s presence with friendliness. See how you translated this word in the previous verse. Alternate translation: [accepted him] or [welcomed him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 ijje",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἔδωκεν αὐτοῖς ἐξουσίαν",
+      "note": "Alternate translation: [he gave to them the right] or [he made it possible for them]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 x4f9",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: τέκνα Θεοῦ",
+      "note": "John uses children to refer to people who love and obey God. The relationship between God and those who love him is like the relationship between a father and his children. Because this is an important concept in the Bible, you should not state the meaning plainly here, but you may use a simile. Alternate translation: [like children who have God as their father]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 uc6e",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: πιστεύουσιν εἰς τὸ ὄνομα αὐτοῦ",
+      "note": "John uses name to refer to Jesus’ identity and everything about him. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [who believed in him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:12 jp3y",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "receive, welcome, taken up, acceptance (ἔλαβον)",
+      "note": "The term “receive” generally means to get or accept something that is given, offered, or presented. To “receive” can also mean to suffer or experience something, as in “he received punishment for what he did.” There is also a special sense in which we can “receive” a person. For example, to “receive” guests or visitors means to welcome them and treat them with honor in order to build a relationship with them. To “receive the gift of the Holy Spirit” means we are given the Holy Spirit and welcome him to work in and through our lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/receive; twl JHN 1:12 t3ab",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/receive.md"
+     },
+     {
+      "about": "authority (ἐξουσίαν)",
+      "note": "The term “authority” usually refers to a position of influence, responsibility, or rule over another person. Kings and other governing rulers have authority over the people they are ruling. The word “authorities” can refer to people, governments, or organizations that have authority over others. The word “authorities” can also refer to spirit beings who have power over people who have not submitted themselves to God’s authority.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/authority; twl JHN 1:12 bd3c",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/authority.md"
+     },
+     {
+      "about": "God (Θεοῦ)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:12 v4er",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "believe, believer, belief, unbeliever, unbelief (πιστεύουσιν)",
+      "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/believe; twl JHN 1:12 cvsm",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md"
+     },
+     {
+      "about": "syntax: predicate (τέκνα θεοῦ)",
+      "note": "MACULA marks \"τέκνα θεοῦ\" (children of God) as the predicate; the subject is not written as a separate word.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.12 role=p rule=P-VC",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτόν (Him) = φῶς (1:9); αὐτοῖς (to them) = ἔλαβον; αὐτοῦ (of Him) = φῶς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.12 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
     "checkpoints": [
      {
       "id": "ADD-NOTHING",
@@ -2594,16 +3159,124 @@
     ],
     "context_notes": [
      {
-      "about": "blood, flesh, will",
-      "note": "Three ways people were thought to belong to a family or a people: by descent, by natural desire, or by a husband's decision. God's children are born of God.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs explicit: οἳ",
+      "note": "Here the ones refers to the children of God mentioned in the previous verse. If it would be misunderstood for your readers, you could state this explicitly, as in the UST.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 no4j",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "σάρξ (G4561)",
-      "note": "Sarx, 'flesh': a real human body and human life, with its weakness. Not a costume or an appearance.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metaphor: οἳ οὐκ ἐξ αἱμάτων ... ἐγεννήθησαν",
+      "note": "John uses born to describe God changing a person from being spiritually dead to being spiritually alive when they believe in Jesus. John recorded Jesus referring to this change as being “born again” in 3:3. If it would be helpful in your language, you could use an expression that indicates spiritual rebirth rather than physical birth. Alternate translation: [These were born spiritually, not from blood]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 ygxb",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: οὐκ ἐξ αἱμάτων ... ἐγεννήθησαν",
+      "note": "Here, bloods refers to the bloodlines or genetic contributions of both parents of a child. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [were not born from human bloodlines] or [were not born from human decent]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 k24g",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐξ",
+      "note": "Here, from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 it6r",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ",
+      "note": "Again, from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 oj53",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metonymy: ἐκ θελήματος σαρκὸς",
+      "note": "John is using the term flesh to refer to a human being, which is made of flesh. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [from the human will]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 kqdf",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ",
+      "note": "Again, from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 v4t0",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ θελήματος ἀνδρὸς",
+      "note": "The term a man used here refers specifically to an adult male person and may also be translated as “husband.” In this verse it refers to a father’s desire to have a child like himself. Alternate translation: [from the will of a husband]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 pbur",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἐκ",
+      "note": "The word from could refer to any of the following: (1) the means by which God’s children are born. Alternate translation, as in the UST: [by]; or (2) the source from which God’s children are born. Alternate translation: [of]; or (3) the cause of the birth of God’s children. Alternate translation: [as a result of]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:13 yo2q",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "born again, born of God, new birth (ἐγεννήθησαν)",
+      "note": "The term “born again” was first used by Jesus to describe what it means for God to change a person from being dead spiritually to being alive spiritually. The terms “born of God” and “born of the Spirit” also refer to a person being given new spiritual life. All humans are born spiritually dead and are given a “new birth” when they accept Jesus Christ as their Savior. At the moment of the spiritual new birth, God’s Holy Spirit begins to live in the new believer and empowers him to produce good spiritual fruit in his life. It is God’s work to cause a person to be born again and become his child.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/bornagain; twl JHN 1:13 ddyv",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/bornagain.md"
+     },
+     {
+      "about": "God (Θεοῦ)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:13 sh6e",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: οἳ (who) = ἔλαβον (1:12).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.13 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -2932,52 +3605,155 @@
     ],
     "context_notes": [
      {
-      "about": "λόγος (G3056)",
-      "note": "Logos, 'word, message, reason'. Jewish readers would hear God's creating word in Gen 1 ('And God said') and his word in the prophets; Greek readers knew logos as the reason behind the world. John uses it for a person.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "guidelines sonofgodprinciples: ὁ λόγος",
+      "note": "The phrase the Word refers to Jesus. It does not refer to a spoken word. ULT indicates this by capitalizing Word to indicate that this is a title for Jesus. Use whatever convention your language uses to indicate that this is a name. If “word” is feminine in your language, it could be translated as “the one who is called the Word.” See how you translated this phrase in John 1:1. Alternate translation: [Jesus, the Word]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 ft2l",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "σάρξ (G4561)",
-      "note": "Sarx, 'flesh': a real human body and human life, with its weakness. Not a costume or an appearance.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs synecdoche: σὰρξ ἐγένετο",
+      "note": "Here, flesh represents “a person” or “a human being.” If this might confuse your readers, you could express the meaning plainly. Alternate translation: [became human] or [became a human being]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 x1ae",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "σκηνόω (G4637)",
-      "note": "Skenoo, 'to pitch a tent, dwell'. Echoes the tabernacle (Greek skene), the tent where God's glory dwelt among Israel in the wilderness (Exod 40:34).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs explicit: μονογενοῦς παρὰ πατρός",
+      "note": "The phrase the One and Only refers to Jesus. You could include this information if that would be helpful to your readers. Alternate translation: [of the One and Only from the Father, Jesus,]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 x8l3",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "δόξα (G1391)",
-      "note": "Doxa, 'glory'. In the Jewish Scriptures the glory of the LORD is his visible, weighty presence (Exod 33:18-23; 40:34).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "guidelines sonofgodprinciples: μονογενοῦς",
+      "note": "Here and throughout John’s Gospel, the phrase the One and Only is a title for Jesus that could refer to: (1) Jesus being unique as the only member of his kind. Alternate translation: [the Unique One]; or (2) Jesus being the only child of his Father. Alternate translation: [the Only Begotten One]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 wa23",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "μονογενής (G3439)",
-      "note": "Monogenes, 'one of a kind, only (child)'. Used of an only son or daughter (Luke 7:12; Heb 11:17). Older English Bibles say 'only begotten'.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs explicit: παρὰ πατρός",
+      "note": "The implication is that the phrase from the Father means that Jesus came to the world from the presence of God the Father. You could include this information if that would be helpful to your readers.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 zirk",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "πατήρ (G3962)",
-      "note": "Pater, 'father'. Jesus speaks of God as his Father in a unique way.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "guidelines sonofgodprinciples: πατρός",
+      "note": "Father is an important title for God.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 b5t5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "χάρις (G5485)",
-      "note": "Charis, 'grace, favor': kindness freely given, not earned.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs metaphor: πλήρης χάριτος καὶ ἀληθείας",
+      "note": "John uses full of to describe Jesus fully possessing a quality, as if grace and truth were objects that could fill a person. If this might confuse you readers, you could express the meaning plainly. Alternate translation: [fully possessing grace and truth]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:14 tg4m",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "ἀλήθεια (G0225)",
-      "note": "Aletheia, 'truth': what is real and reliable; in the Jewish setting also God's faithfulness (Hebrew emet).",
+      "about": "word of God, word of Yahweh, word of the Lord, word of truth, scripture (λόγος)",
+      "note": "In the Bible, the term “word of God” refers to anything that God has communicated to people. This includes spoken and written messages. Jesus is also called “the Word of God.” The term “scriptures” means “writings.” It is only used in the New Testament and refers to the Hebrew scriptures, which is the Old Testament. These writings were God’s message that he had told people to write down so that many years in the future people could still read it. The related terms “word of Yahweh” and “word of the Lord” often refer to a specific message from God that was given to a prophet or other person in the Bible. Sometimes this term occurs as simply “the word” or “my word” or “your word” (when talking about God’s word).",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/wordofgod; twl JHN 1:14 jvwf",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/wordofgod.md"
+     },
+     {
+      "about": "glory, glorious, glorify (τὴν δόξαν)",
+      "note": "The term “glory” is a general term for a family of concepts including value, worth, importance, honor, splendor, or majesty. The term “glorify” means to ascribe glory to someone or something, or to show or tell how glorious something or someone is. In the Bible, the term “glory” is especially used to describe God, who is more valuable, more worthy, more important, more honorable, more splendid, and more majestic than anyone or anything in the universe. Everything about his character reveals his glory. People can glorify God by telling about the wonderful things he has done. They can also glorify God by living in accordance with God’s character, because doing so shows to others his value, worth, importance, honor, splendor, and majesty. The expression to “glory in” means to boast about or take pride in something.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/glory; twl JHN 1:14 hf7r",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/glory.md"
+     },
+     {
+      "about": "God the Father, heavenly Father, Father (πατρός)",
+      "note": "The terms “God the Father” and “heavenly Father” refer to Yahweh, the one true God. Another term with the same meaning is “Father,” used most often when Jesus was referring to him. God exists as God the Father, God the Son, and God the Holy Spirit. Each one is fully God, and yet they are only one God. This is a mystery that mere humans cannot fully understand. God the Father sent God the Son (Jesus) into the world and he sends the Holy Spirit to his people. Anyone who believes in God the Son becomes a child of God the Father, and God the Holy Spirit comes to live in that person. This is another mystery that human beings cannot fully understand.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/godthefather; twl JHN 1:14 a59a",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/godthefather.md"
+     },
+     {
+      "about": "grace, gracious (χάριτος)",
+      "note": "The word “grace” refers to help or blessing that is given to someone who has not earned it. The term “gracious” describes someone who shows grace to others. God’s grace toward sinful human beings is a gift that is freely given. The concept of grace also refers to being kind and forgiving to someone who has done wrong or hurtful things. The expression to “find grace” is an expression that means to receive help and mercy from God. Often it includes the meaning that God is pleased with someone and helps him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/grace; twl JHN 1:14 u3v5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/grace.md"
+     },
+     {
+      "about": "syntax: predicate (σὰρξ)",
+      "note": "MACULA marks \"σὰρξ\" (flesh) as the predicate and \"ὁ λόγος\" (the Word) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.14 role=p rule=S-P-VC",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (of Him) = λόγος.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.14 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "dwelt",
+      "note": "Skenoo, 'to pitch a tent, dwell', echoes the tabernacle (Greek skene), the tent where God's glory dwelt among Israel in the wilderness.",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
       "origin": "curated",
-      "status": "unreviewed"
+      "status": "unreviewed",
+      "xref_check": [
+       {
+        "to": "Exod.40.34",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       },
+       {
+        "to": "Exod.25.8",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       }
+      ]
      }
     ],
     "checkpoints": [
@@ -3363,7 +4139,98 @@
       "origin": "auto"
      }
     ],
-    "context_notes": [],
+    "context_notes": [
+     {
+      "about": "figs pastforfuture: Ἰωάννης μαρτυρεῖ περὶ αὐτοῦ",
+      "note": "To call attention to a development in the story, John uses the present tense in past narration. If it would not be natural to do that in your language, you can use the past tense in your translation. Alternate translation: [John testified about him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 xduu",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: ὁ ὀπίσω μου ἐρχόμενος",
+      "note": "John is speaking about Jesus. The phrase coming after me means that John’s ministry has already started, and Jesus’ ministry will start later. If it would be helpful to your readers, you could state this plainly. Alternate translation: [He who starts his ministry after I have done so]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 k7rm",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: ἔμπροσθέν μου γέγονεν",
+      "note": "Alternate translation: [is more important than I am] or [is superior to me]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 q75h",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs metaphor: ὅτι πρῶτός μου ἦν",
+      "note": "Here, before me means that Jesus existed earlier in time than John. This does not mean that Jesus is more important because he is older than John in human years. Jesus is greater and more important than John because he is God the Son, who has always existed. Alternate translation: [for he existed before I was born]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:15 lrd7",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "John (the Baptist) (Ἰωάννης)",
+      "note": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/johnthebaptist; twl JHN 1:15 mprz",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/johnthebaptist.md"
+     },
+     {
+      "about": "testimony, testify, witness, eyewitness, evidence (μαρτυρεῖ)",
+      "note": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/testimony; twl JHN 1:15 tf82",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/testimony.md"
+     },
+     {
+      "about": "cry, cry out, outcry (κέκραγεν)",
+      "note": "The terms “cry” or “cry out” usually mean to say something loudly or urgently. Someone can “cry out” in pain, distress, anger, or fear, often with the intent of asking for help. The phrase “cry out” can mean to shout or to call out with the intent of asking for help. The terms “cry” or “cry out” can also mean to pray. This term could also be translated as “exclaim loudly” or “urgently ask for help,” depending on the context.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/cry; twl JHN 1:15 v5ze",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/cry.md"
+     },
+     {
+      "about": "syntax: predicate (πρῶτός)",
+      "note": "MACULA marks \"πρῶτός\" (before) as the predicate; the subject is not written as a separate word.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.15 role=p rule=P-ADV-VC",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (Him) = λόγος (1:14); Οὗτος (This) = λόγος (1:14); μου (me) = Ἰωάννης; μου (over me) = Ἰωάννης.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.15 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
     "checkpoints": [
      {
       "id": "ADD-NOTHING",
@@ -3572,10 +4439,64 @@
     ],
     "context_notes": [
      {
-      "about": "χάρις (G5485)",
-      "note": "Charis, 'grace, favor': kindness freely given, not earned.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "grammar connect logic result: ὅτι",
+      "note": "For introduces the reason why John said that Jesus is “full of grace and truth” in verse 14. Alternate translation: [We can say that Jesus is full of grace and truth because]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:16 punh",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: πάντες ἐλάβομεν καὶ χάριν",
+      "note": "Alternate translation: [have all received, that is, grace] or [have all received, namely, grace]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:16 yrg8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "note: χάριν ἀντὶ χάριτος",
+      "note": "Here, after could mean: (1) the second “grace” replaces the first “grace,” which is the most common use for this word. This meaning could indicate that the first “grace” refers to “the law” and the second “grace” refers to “Grace and truth” in the next verse. Alternate translation: [grace in place of grace] or [grace instead of grace]; or (2) the second “grace” is in addition to the first “grace.” Alternate translation: [grace in addition to] or [grace upon grace]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:16 avst",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "receive, welcome, taken up, acceptance (ἐλάβομεν)",
+      "note": "The term “receive” generally means to get or accept something that is given, offered, or presented. To “receive” can also mean to suffer or experience something, as in “he received punishment for what he did.” There is also a special sense in which we can “receive” a person. For example, to “receive” guests or visitors means to welcome them and treat them with honor in order to build a relationship with them. To “receive the gift of the Holy Spirit” means we are given the Holy Spirit and welcome him to work in and through our lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/receive; twl JHN 1:16 djes",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/receive.md"
+     },
+     {
+      "about": "grace, gracious (χάριν)",
+      "note": "The word “grace” refers to help or blessing that is given to someone who has not earned it. The term “gracious” describes someone who shows grace to others. God’s grace toward sinful human beings is a gift that is freely given. The concept of grace also refers to being kind and forgiving to someone who has done wrong or hurtful things. The expression to “find grace” is an expression that means to receive help and mercy from God. Often it includes the meaning that God is pleased with someone and helps him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/grace; twl JHN 1:16 pscy",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/grace.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτοῦ (of Him) = λόγος (1:14).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.16 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [
@@ -3794,46 +4715,64 @@
     ],
     "context_notes": [
      {
-      "about": "Law and grace",
-      "note": "There is no 'but' in the Greek: the Law through Moses and grace and truth through Jesus Christ stand side by side, both gifts of God, the second fulfilling the first.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "grammar connect logic contrast: ὁ νόμος διὰ Μωϋσέως ἐδόθη, ἡ χάρις καὶ ἡ ἀλήθεια διὰ Ἰησοῦ Χριστοῦ ἐγένετο",
+      "note": "John placed the two sentences in this verse next to each other without any connecting word in order to show a contrast between the law of Moses and the grace and truth of Jesus. This does not mean that the law of Moses did not have grace and truth. Rather, John is indicating that the grace and truth revealed by Jesus is more complete than that revealed in the law of Moses. Although God revealed himself and his will through the law of Moses, he did so much more clearly though Jesus, who is God in human form. Alternate translation: [the law was given through Moses. In contrast, grace and truth came about through Jesus Christ]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:17 iata",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "νόμος (G3551)",
-      "note": "Nomos, 'law': here the Law of Moses (the Torah), God's instruction given to Israel; a gift, not a contract to earn God's love.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "law, law of Moses, law of Yahweh, law of God (νόμος)",
+      "note": "Most simply, the term “law” refers to a rule or instruction that should be followed. In the Bible, the term “law” is often used generally to refer to anything and everything God wants his people to obey and do. The specific term “law of Moses” refers to the commandments and instructions that God gave Moses for the Israelites to obey. Depending on the context, the “law” can refer to: the Ten Commandments that God wrote on stone tablets for the Israelites The phrase “the Law and the Prophets” is used in the New Testament to refer to the Hebrew scriptures (or “Old Testament”)",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/lawofmoses; twl JHN 1:17 fb96",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/lawofmoses.md"
      },
      {
-      "about": "Μωϋσῆς, Μωσῆς (G3475)",
-      "note": "Moses: the leader through whom God gave Israel the Law at Sinai (Exod 19-24).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "Moses (Μωϋσέως)",
+      "note": "Moses was a prophet and leader of the Israelite people for over 40 years. He was the leader of the Israelite people when they came out of Egypt, as described in the book of Exodus. When Moses was a baby, Moses’ parents put him in a basket in the reeds of the Nile River to hide him from the Egyptian Pharaoh. Moses’ sister Miriam watched over him there. Moses’ life was spared when the pharaoh’s daughter found him and took him to the palace to raise him as her son. God chose Moses to free the Israelites from slavery in Egypt and to lead them to the Promised Land. After the Israelites’ escape from Egypt and while they were wandering in the desert, God gave Moses two stone tablets with the Ten Commandments written on them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/moses; twl JHN 1:17 p2j2",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/moses.md"
      },
      {
-      "about": "χάρις (G5485)",
-      "note": "Charis, 'grace, favor': kindness freely given, not earned.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "grace, gracious (ἡ χάρις)",
+      "note": "The word “grace” refers to help or blessing that is given to someone who has not earned it. The term “gracious” describes someone who shows grace to others. God’s grace toward sinful human beings is a gift that is freely given. The concept of grace also refers to being kind and forgiving to someone who has done wrong or hurtful things. The expression to “find grace” is an expression that means to receive help and mercy from God. Often it includes the meaning that God is pleased with someone and helps him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/grace; twl JHN 1:17 th67",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/grace.md"
      },
      {
-      "about": "ἀλήθεια (G0225)",
-      "note": "Aletheia, 'truth': what is real and reliable; in the Jewish setting also God's faithfulness (Hebrew emet).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "Jesus, Jesus Christ, Christ Jesus (Ἰησοῦ)",
+      "note": "Jesus is God’s Son. The name “Jesus” means “Yahweh saves.” The term “Christ” is a title that means “anointed one” and is another word for Messiah. The two names are often combined as “Jesus Christ” or “Christ Jesus.” These names emphasize that God’s Son is the Messiah, who came to save people from being punished eternally for their sins. In a miraculous way, the Holy Spirit caused the eternal Son of God to be born as a human being. His mother was told by an angel to call him “Jesus” because he was destined to save people from their sins. Jesus did many miracles that revealed that he is God and that he is the Christ, or the Messiah.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/jesus; twl JHN 1:17 ecjq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/jesus.md"
      },
      {
-      "about": "Ἰησοῦς (G2424)",
-      "note": "Iesous is the Greek form of the Hebrew name Yeshua (Joshua), which means 'the LORD saves'. A common Jewish name in the first century.",
-      "origin": "curated",
-      "status": "unreviewed"
-     },
-     {
-      "about": "Χριστός (G5547)",
-      "note": "Christos is Greek for the Hebrew mashiach, 'anointed one'. In Israel kings (and priests) were anointed with oil; by the first century 'the Messiah' meant the promised King from David's line. It is a title, not a surname.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "Christ, Messiah (Χριστοῦ)",
+      "note": "The terms “Messiah” and “Christ” mean “Anointed One” and refer to Jesus, God’s Son. Both “Messiah” and “Christ” are used in the New Testament to refer to God’s Son, whom God the Father appointed to rule as king over his people, and to save them from sin and death. In the Old Testament, the prophets wrote prophecies about the Messiah hundreds of years before he came to earth. Often a word meaning “anointed (one)” is used in the Old Testament to refer to the Messiah who would come.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/christ; twl JHN 1:17 dmed",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/christ.md"
      }
     ],
     "checkpoints": [
@@ -4128,28 +5067,84 @@
     ],
     "context_notes": [
      {
-      "about": "textual variant",
-      "note": "Older manuscripts read 'the only God' (monogenes theos); later ones read 'the only Son' (ho monogenes huios). Both readings say the one at the Father's side has made him known.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "guidelines sonofgodprinciples: μονογενὴς Θεὸς",
+      "note": "Here and throughout John’s Gospel, the phrase the One and Only is a title for Jesus that could refer to: (1) Jesus being unique as the only member of his kind. Alternate translation: [the Unique God]; or (2) Jesus being the only child of his Father. Alternate translation: [the Only Begotten God]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 vf9q",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "at the Father's side",
-      "note": "Literally 'in the bosom of the Father': reclining next to him at a meal, the place of closest friendship (compare John 13:23).",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs explicit: μονογενὴς Θεὸς",
+      "note": "Here, God indicates that Jesus, who is called the One and Only, is God. You could include this information if that would be helpful to your readers. Alternate translation: [the One and Only, who is God]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 r1la",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "μονογενής (G3439)",
-      "note": "Monogenes, 'one of a kind, only (child)'. Used of an only son or daughter (Luke 7:12; Heb 11:17). Older English Bibles say 'only begotten'.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "figs idiom: ὁ ὢν εἰς τὸν κόλπον τοῦ Πατρὸς",
+      "note": "Here, in the bosom of is an idiom that refers to having a close and intimate relationship with someone. If your readers would not understand this, you could use an equivalent idiom or use plain language. Alternate translation: [who has a close relationship with the Father]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 rflq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
      },
      {
-      "about": "πατήρ (G3962)",
-      "note": "Pater, 'father'. Jesus speaks of God as his Father in a unique way.",
-      "origin": "curated",
-      "status": "unreviewed"
+      "about": "guidelines sonofgodprinciples: τοῦ Πατρὸς",
+      "note": "Father is an important title for God.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 h5cq",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "figs explicit: ἐξηγήσατο",
+      "note": "John assumes that his readers will understand that the word translated as has made him known refers to making people know something by explaining or revealing it clearly. You could include this information if that would be helpful to your readers. Alternate translation: [has explained him] or [has fully revealed him]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn JHN 1:18 pmw5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv"
+     },
+     {
+      "about": "God (Θεὸν)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl JHN 1:18 x225",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     },
+     {
+      "about": "God the Father, heavenly Father, Father (Πατρὸς)",
+      "note": "The terms “God the Father” and “heavenly Father” refer to Yahweh, the one true God. Another term with the same meaning is “Father,” used most often when Jesus was referring to him. God exists as God the Father, God the Son, and God the Holy Spirit. Each one is fully God, and yet they are only one God. This is a mystery that mere humans cannot fully understand. God the Father sent God the Son (Jesus) into the world and he sends the Holy Spirit to his people. Anyone who believes in God the Son becomes a child of God the Father, and God the Holy Spirit comes to live in that person. This is another mystery that human beings cannot fully understand.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/godthefather; twl JHN 1:18 at5h",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/godthefather.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: ἐκεῖνος (He) = θεὸς.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Jhn.1.18 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
      }
     ],
     "checkpoints": [

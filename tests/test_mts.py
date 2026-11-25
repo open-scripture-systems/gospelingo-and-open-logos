@@ -79,8 +79,13 @@ class StageB(unittest.TestCase):
         b = self.verse(self.mrk, 'Mrk.1.1')['stage_b']
         ids = {c['id'] for c in b['checkpoints']}
         self.assertTrue({'ADD-NOTHING', 'MESSIAH-SON', 'NIC-SON-IS-GOD', 'GOSPEL-KINGDOM'} <= ids)
-        self.assertTrue(any('mashiach' in n['note'] for n in b['context_notes']))
+        christ = [n for n in b['context_notes'] if 'kt/christ' in n['source_id']]
+        self.assertEqual(len(christ), 1)
+        self.assertIn('Anointed One', christ[0]['note'])
+        self.assertEqual((christ[0]['source'], christ[0]['license'], christ[0]['origin']),
+                         ('unfoldingWord Translation Words', 'CC BY-SA 4.0', 'sourced'))
         self.assertTrue(all(n['status'] == 'unreviewed' for n in b['context_notes']))
+        self.assertIn('CC BY-SA 4.0', self.mrk['context_notes_license'])
         jb = self.jhn['verses'][0]['stage_b']
         self.assertIn('NIC-SON-IS-GOD', {c['id'] for c in jb['checkpoints']})
         self.assertEqual(self.jhn['verses'][0]['human_review']['status'], 'pending')
@@ -88,6 +93,47 @@ class StageB(unittest.TestCase):
     def test_missing_data_is_a_clear_error(self):
         with self.assertRaises(FileNotFoundError):
             meaning.build('Mrk.1.1', os.path.join(FIXTURE, 'nowhere'))
+
+
+class ContextNotes(unittest.TestCase):
+    """mts/context_notes.json is built from unfoldingWord TN/TW and MACULA; hand notes are labelled."""
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.load(open(os.path.join(ROOT, 'mts', 'context_notes.json'), encoding='utf-8'))
+        cls.oss = json.load(open(os.path.join(ROOT, 'mts', 'oss_notes.json'), encoding='utf-8'))
+        cls.notes = [n for v in cls.data['by_ref'].values() for n in v]
+
+    def test_file_licence_and_attribution(self):
+        self.assertEqual(self.data['license'], 'CC BY-SA 4.0')
+        text = ' '.join(self.data['attribution'])
+        self.assertIn('https://www.unfoldingword.org/utn', text)
+        self.assertIn('MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/', text)
+
+    def test_every_note_has_source_and_licence(self):
+        sources = {'unfoldingWord Translation Notes', 'unfoldingWord Translation Words',
+                   'MACULA Greek (SBLGNT), OSS wording over MACULA data', 'OSS note, not sourced'}
+        for n in self.notes:
+            self.assertIn(n['source'], sources)
+            self.assertIn(n['license'], ('CC BY-SA 4.0', 'CC BY 4.0'))
+            self.assertTrue(n['source_id'] and n['note'])
+
+    def test_hand_notes_are_labelled_and_few(self):
+        oss = [n for n in self.notes if n['source'] == 'OSS note, not sourced']
+        self.assertEqual(len(oss), sum(len(v) for v in self.oss['by_ref'].values()))
+        self.assertLess(len(oss), len(self.notes) / 10)
+
+    def test_no_louw_nida_fields_copied(self):
+        # MACULA's ln and domain fields come from UBS MARBLE ("used with permission"), not under CC BY 4.0.
+        for n in self.notes:
+            if n['source'].startswith('MACULA'):
+                self.assertNotRegex(n['note'] + ' ' + n['source_id'], r'\bln=|domain=|Louw|LN \d')
+
+    def test_builder_helpers(self):
+        import build_context_notes as b
+        self.assertTrue(b.links_elsewhere('see [6:17](../06/17.md)', 1))
+        self.assertTrue(b.links_elsewhere('see [Malachi 3:1](../../mal/03/01.md)', 1))
+        self.assertFalse(b.links_elsewhere('see [1:4](../01/04.md)', 1))
+        self.assertEqual(b.clean('A **word**\\n[1:1](../01/01.md) \u2013 b \u2014 c'), 'A word 1:1 - b, c')
 
 
 class Render(unittest.TestCase):
