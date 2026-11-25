@@ -81,12 +81,17 @@ class SiteTests(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(SITE, 'demo')))
 
     def test_home_demo_videos_never_autoplay_and_files_exist(self):
-        s = page()
+        s = page('workshop')  # the videos sit on the Word of God Workshop page; the site root is the group home
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
         if not site_parts.SHOW_DEMO:
             self.skipTest('demo videos are held back')
+        # the structured data for the videos is on the page that shows them, and nowhere else
+        self.assertEqual(s.count('"@type": "VideoObject"'), 2)
+        for folder in ['', 'join', 'sources', 'updates']:
+            self.assertNotIn('VideoObject', page(folder), folder)
+            self.assertNotIn('<video', page(folder), folder)
         for lang in ('en', 'ja'):
             m = re.search(r'<figure class="demo demo-%s".*?</figure>' % lang, s, re.S)
             self.assertTrue(m, lang)
@@ -95,7 +100,9 @@ class SiteTests(unittest.TestCase):
             self.assertIn('preload="none"', v)
             self.assertIn('playsinline', v)
             self.assertNotRegex(v, r'\b(autoplay|muted|loop)\b')
-            for ref in re.findall(r'(?:src|poster)="\./(demo/[^"]+)"', v):
+            refs = re.findall(r'(?:src|poster)="\.\./(demo/[^"]+)"', v)
+            self.assertEqual(len(refs), 2, (lang, refs))  # the poster and the mp4, one folder up from workshop/
+            for ref in refs:
                 self.assertTrue(os.path.exists(os.path.join(SITE, ref)), ref)
 
     def test_theme_comes_before_the_data(self):
