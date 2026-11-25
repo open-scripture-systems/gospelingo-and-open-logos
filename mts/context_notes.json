@@ -1,6 +1,6 @@
 {
  "about": "MTS context notes (stage b), built by mts/build_context_notes.py from unfoldingWord Translation Notes, unfoldingWord Translation Words (via Translation Words Links) and MACULA Greek, plus OSS notes where none of these covers the point. Notes sit beside the text and never enter it. Every note carries its source, source id and licence.",
- "status": "draft, not reviewed: sourced notes are as published by their sources; OSS notes need a human",
+ "status": "draft, not reviewed: sourced notes are as published by their sources, with the changes listed; OSS notes need a human",
  "license": "CC BY-SA 4.0",
  "attribution": [
   "The original work by unfoldingWord is available from https://www.unfoldingword.org/utn (Translation Notes) and https://www.unfoldingword.org/utw (Translation Words, Translation Words Links). CC BY-SA 4.0. This file is a modified derivative and is not endorsed by unfoldingWord.",

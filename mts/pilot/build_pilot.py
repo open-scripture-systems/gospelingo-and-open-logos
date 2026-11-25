@@ -132,6 +132,16 @@ def checks(stage_b, drafts):
              'by side with no connecting word, as a contrast in which the grace and truth revealed in Jesus are more '
              'complete than in the Law, while saying the Law also had grace and truth. The hand note it replaced said '
              'the two stand side by side as gifts. A reviewer decides which reading the drafts and notes should follow.']
+    # Draft notes checked by hand against the rebuilt stage (b) notes on 2026-11-25 (drafts not changed).
+    must += ['- Draft notes that no longer have a source in stage (b), because the hand note they came from was replaced: '
+             'Luk.1.4 (both, "certainty" as firm ground, not rumor), Mrk.1.1 (en-general, euangelion as a word for royal '
+             'announcements), Jhn.1.4 (en-general, light and life recall Gen 1:3), Jhn.1.18 (en-general, the meal setting '
+             'of "at the Father\'s side"; unfoldingWord TN covers the close relationship). A reviewer keeps, sources or '
+             'drops each.',
+             '- Draft notes that rest on an "OSS note, not sourced": Luk.1.1 (historian\'s preface), Jhn.1.1 (Genesis echo), '
+             'Jhn.1.14 (tent and tabernacle), Mrk.1.6 (Elijah), Mrk.1.10 (Isa 64:1), Mrk.1.11 (Ps 2:7, Isa 42:1), '
+             'Mrk.1.13 (forty). OpenBible cross references link most of these verses (see xref_check in '
+             'mts/context_notes.json); the wording still needs a reviewer.']
     out += ['## What a human reviewer must look at', '',
             'Pilot-level decisions (base text, Japanese register and key terms, who owns the checkpoints, the name) '
             'are listed in mts/pilot/README.md. Verse-level items:', ''] + must + ['']

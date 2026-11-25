@@ -69,7 +69,7 @@ number, lexical sense, its gloss in context and its grammar in plain English, al
      The sentences are OSS wording over MACULA data. MACULA's base is SBLGNT, so each word is aligned to the NA28
      base by accent-free form or lemma; words that do not align are listed in `macula_not_aligned` and left out.
      MACULA's Louw-Nida `ln` and `domain` fields come from UBS MARBLE ("used with permission"), are not openly
-     licensed, and are never read.
+     licensed, and are not used or copied.
   4. **OSS notes** (`mts/oss_notes.json`): only points none of the above covers for these verses, each shown as
      "OSS note, not sourced" (10 in the pilot: Luke's historian's preface, "in order" in Luke 1:3, the Gen 1:1 echo
      and the grammar of "the Word was God" in John 1:1, the other reading of John 1:9, the tabernacle behind

@@ -8,7 +8,7 @@ Sources, in the order notes are shown for a verse:
   3. MACULA Greek (SBLGNT lowfat trees, CC BY 4.0, Clear Bible / Biblica): predicate and subject of clauses that
      have a predicate noun or adjective, periphrastic verb phrases, and who each pronoun refers to. The wording is
      OSS wording over MACULA data. The Louw-Nida `ln` and `domain` fields (UBS MARBLE, "used with permission") are
-     not open and are never read or copied.
+     not open and are not used or copied.
   4. mts/oss_notes.json: notes neither source covers, each labelled "OSS note, not sourced".
 
 The output is a derivative of unfoldingWord material and is shared under CC BY-SA 4.0. Changes made: notes
@@ -310,7 +310,7 @@ def build(passages, raw):
                   'Notes, unfoldingWord Translation Words (via Translation Words Links) and MACULA Greek, plus '
                   'OSS notes where none of these covers the point. Notes sit beside the text and never enter it. '
                   'Every note carries its source, source id and licence.'),
-        'status': 'draft, not reviewed: sourced notes are as published by their sources; OSS notes need a human',
+        'status': 'draft, not reviewed: sourced notes are as published by their sources, with the changes listed; OSS notes need a human',
         'license': LIC_SA,
         'attribution': [
             'The original work by unfoldingWord is available from https://www.unfoldingword.org/utn (Translation '

@@ -26,7 +26,7 @@ unfoldingWord. Changes: notes filtered by support reference, Markdown removed, T
 en and em dashes replaced. The same licence applies to mts/pilot/stage_b/*.json and mts/pilot/SIDE-BY-SIDE.md, which
 show these notes. From MACULA Greek only Clear's own layers are used (syntax trees, participant referents), restated
 in OSS sentences. MACULA's Louw-Nida `ln` and `domain` fields come from the UBS MARBLE project, "used with
-permission", are not under CC BY 4.0, and are not read or copied. OpenBible.info cross references are also used to
+permission", are not under CC BY 4.0, and are not used or copied. OpenBible.info cross references are also used to
 check the Bible references in the few OSS-written notes (mts/oss_notes.json).
 
 Anything derived from the ULT or UST is shared under CC BY-SA 4.0. Copyrighted translations (ESV, NIV
