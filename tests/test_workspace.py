@@ -430,10 +430,30 @@ class Page(unittest.TestCase):
             self.assertEqual(self.errors, [])
             page.close()
 
+    def test_freedom_bible_opens_first(self):
+        """A first visit opens the Freedom Bible as the Japanese text, with the Kougo-yaku one tab behind it
+        (Kentaro, 2026-11-25); a layout already saved in the browser is kept."""
+        page = self.open()
+        page.wait_for_selector('.dv-tab[data-tab-panel-id="jpnm"]')
+        self.assertEqual(page.locator('.dv-tab[data-tab-panel-id="kougo"]').count(), 1)
+        active = """id => document.querySelector('.dv-tab[data-tab-panel-id="' + id + '"]').classList.contains('dv-active-tab')"""
+        self.assertTrue(page.evaluate(active, "jpnm"))
+        self.assertFalse(page.evaluate(active, "kougo"))
+        page.click('.dv-tab[data-tab-panel-id="kougo"]')
+        page.wait_for_timeout(1000)  # the layout is saved a moment after a change
+        page.reload()
+        page.wait_for_selector(".il .iw", state="attached")
+        self.assertTrue(page.evaluate(active, "kougo"))
+        page.close()
+
+    def kougo_front(self, page):
+        page.click('.dv-tab[data-tab-panel-id="kougo"]')
+
     def test_japanese_comes_first(self):
         """A first visit is in Japanese: labels, book names, grammar terms. Short book names as Japanese Bibles print
         them reach the right place, furigana can be turned off, and a Japanese word (or its reading) searches the text."""
         page = self.open()
+        self.kougo_front(page)
         self.assertEqual(page.evaluate("document.documentElement.lang"), "ja")
         self.assertEqual(page.get_attribute('#langSeg [data-lang="ja"]', "aria-pressed"), "true")
         self.assertEqual(page.inner_text("#chLabel"), "ヨハネによる福音書 1:1")
@@ -619,6 +639,7 @@ class Page(unittest.TestCase):
     @needs_draft
     def test_slice_end_to_end(self):
         page = self.open()
+        self.kougo_front(page)
         # three texts side by side, alignment off and not even fetched
         self.assertIn("初", page.inner_text('.t-ja[data-verse="1"]'))
         self.assertIn("In the beginning was the Word", page.inner_text('.t-en[data-verse="1"]'))
