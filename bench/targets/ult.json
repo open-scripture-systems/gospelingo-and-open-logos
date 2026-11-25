@@ -1,0 +1,16 @@
+{
+ "id": "ult",
+ "name": "unfoldingWord Literal Text",
+ "language": "en",
+ "year": 2026,
+ "publisher": "unfoldingWord",
+ "licence": "CC BY-SA 4.0",
+ "can_publish_text": true,
+ "kind": "translation",
+ "source_url": "https://git.door43.org/unfoldingWord/en_ult",
+ "base_text": "UGNT (unfoldingWord Greek New Testament)",
+ "alignment": {
+  "ows_version": "ULT"
+ },
+ "notes": "Living text, master branch fetched by scripts/fetch_data.sh; year is the fetch year. Only the New Testament is fetched. Words supplied by the translators are in {braces} in the source and become \"added\" spans."
+}

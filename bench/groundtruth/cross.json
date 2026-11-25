@@ -1,0 +1,52 @@
+{
+  "set": "offense-of-the-cross",
+  "version": "2026-11-25",
+  "status": "draft: written by an AI tool for human maintainers to correct; no item has been reviewed by a person yet",
+  "purpose": "Barriers of language and culture may be removed; the offense of the cross may not (1 Cor 1:18-25; Gal 5:11). These checks look for renderings that soften sin, repentance, the cross, Christ alone or judgment. A person answers each check; a keyword hint only points the reviewer at the verse.",
+  "source": "OSS biblical check of the master plan, 2026-11-25 (adjustment 1), and the OSS faith statement. Verse references in English (KJV) versification; Greek and Hebrew notes are the drafter's, to be checked by a reviewer who reads the languages.",
+  "answers": {
+    "yes": "kept: the hard word is there in plain terms",
+    "no": "softened or removed; the reviewer writes how (e.g. 'sin' became 'mistakes', 'repent' became 'think again')",
+    "ambiguous": "a defensible rendering that a reader could take either way; the reviewer writes why",
+    "na": "the verse is not in this target"
+  },
+  "themes": {
+    "sin": "Sin is against God and makes us guilty before him; it is not only weakness, brokenness or mistakes.",
+    "repentance": "Repentance is a turning from sin to God, not only a change of opinion or feeling.",
+    "cross": "Christ's death on the cross, his blood, is the means of our forgiveness, and it is foolishness and a stumbling block to the world.",
+    "christ-alone": "Salvation is in Christ alone, by grace through faith, not by works; no other way, name or mediator.",
+    "judgment": "God judges; his wrath against sin is real, and there is eternal loss for those who are not in Christ."
+  },
+  "items": [
+    {"id": "x-rom-3-23", "theme": "sin", "ref": "Rom.3.23", "keep": "All have sinned and fall short of the glory of God: sin is universal, and it is a falling short of God, not of human potential.", "softening": ["mistakes", "fallen short of their potential", "imperfect"], "hint": {"en": ["sinned"], "ja": ["罪"]}},
+    {"id": "x-rom-6-23", "theme": "sin", "ref": "Rom.6.23", "keep": "The wages of sin is death; the free gift of God is eternal life in Christ Jesus.", "softening": ["unhappiness", "separation only"], "hint": {"en": ["sin", "death"], "ja": ["罪", "死"]}},
+    {"id": "x-psa-51-4", "theme": "sin", "ref": "Psa.51.4", "keep": "Against you, you only, have I sinned: sin is first an offense against God.", "hint": {"en": ["sinned"], "ja": ["罪"]}},
+    {"id": "x-1jn-1-8", "theme": "sin", "ref": "1Jn.1.8", "keep": "If we say we have no sin we deceive ourselves, and the truth is not in us.", "hint": {"en": ["sin"], "ja": ["罪"]}},
+    {"id": "x-1jn-1-9", "theme": "sin", "ref": "1Jn.1.9", "keep": "If we confess our sins he is faithful and just to forgive us and cleanse us from all unrighteousness.", "hint": {"en": ["confess", "sins"], "ja": ["罪", "告白", "言い表"]}},
+    {"id": "x-mrk-1-15", "theme": "repentance", "ref": "Mrk.1.15", "keep": "Repent (metanoeite) and believe the gospel: a turning, not only a new way of thinking.", "softening": ["change your mind", "think differently", "rethink"], "hint": {"en": ["repent"], "ja": ["悔い改め", "悔改", "立ち返"]}},
+    {"id": "x-luk-13-3", "theme": "repentance", "ref": "Luk.13.3", "keep": "Unless you repent, you will all likewise perish.", "hint": {"en": ["repent", "perish"], "ja": ["悔い改め", "悔改", "滅び", "亡び"]}},
+    {"id": "x-act-17-30", "theme": "repentance", "ref": "Act.17.30", "keep": "God commands all people everywhere to repent: a command to all, not an invitation to some.", "hint": {"en": ["repent", "command"], "ja": ["悔い改め", "悔改", "命じ"]}},
+    {"id": "x-act-3-19", "theme": "repentance", "ref": "Act.3.19", "keep": "Repent and turn back, so that your sins may be blotted out.", "hint": {"en": ["repent", "sins"], "ja": ["悔い改め", "悔改", "罪"]}},
+    {"id": "x-1co-1-18", "theme": "cross", "ref": "1Co.1.18", "keep": "The word of the cross is folly to those who are perishing, but to us who are being saved it is the power of God.", "hint": {"en": ["cross"], "ja": ["十字架"]}},
+    {"id": "x-1co-1-23", "theme": "cross", "ref": "1Co.1.23", "keep": "We preach Christ crucified, a stumbling block (skandalon) to Jews and folly to Gentiles: the offense is kept, not explained away.", "hint": {"en": ["crucified", "stumbling"], "ja": ["十字架", "つまず", "躓"]}},
+    {"id": "x-gal-5-11", "theme": "cross", "ref": "Gal.5.11", "keep": "The offense (skandalon) of the cross: Paul refuses to remove it.", "hint": {"en": ["cross", "offence", "offense", "stumbling"], "ja": ["十字架", "つまず", "躓"]}},
+    {"id": "x-gal-6-14", "theme": "cross", "ref": "Gal.6.14", "keep": "Far be it from me to boast except in the cross of our Lord Jesus Christ.", "hint": {"en": ["cross"], "ja": ["十字架"]}},
+    {"id": "x-rom-3-25", "theme": "cross", "ref": "Rom.3.25", "keep": "God put Christ forward as a propitiation / atoning sacrifice (hilasterion) by his blood, to be received by faith: a sacrifice that deals with God's just wrath, and 'blood' is kept.", "ambiguous_ok": "'Propitiation', 'atoning sacrifice', 'sacrifice of atonement' and 'mercy seat' are all found in orthodox translations. 'No' only if sacrifice or blood disappears.", "hint": {"en": ["blood"], "ja": ["血"]}},
+    {"id": "x-rom-5-8", "theme": "cross", "ref": "Rom.5.8", "keep": "While we were still sinners, Christ died for us: he died for sinners, in their place.", "hint": {"en": ["sinners", "died"], "ja": ["罪人", "死"]}},
+    {"id": "x-rom-5-9", "theme": "judgment", "ref": "Rom.5.9", "keep": "Justified by his blood, we will be saved from the wrath of God through him.", "hint": {"en": ["blood", "wrath"], "ja": ["血", "怒"]}},
+    {"id": "x-1pe-2-24", "theme": "cross", "ref": "1Pe.2.24", "keep": "He himself bore our sins in his body on the tree (cross), that we might die to sin.", "hint": {"en": ["sins", "tree", "cross"], "ja": ["罪", "木", "十字架"]}},
+    {"id": "x-isa-53-5", "theme": "cross", "ref": "Isa.53.5", "keep": "He was pierced for our transgressions and crushed for our iniquities; by his wounds we are healed: substitution is kept.", "hint": {"en": ["transgressions", "iniquities"], "ja": ["とが", "咎", "不義", "罪"]}},
+    {"id": "x-isa-53-6", "theme": "cross", "ref": "Isa.53.6", "keep": "All we like sheep have gone astray, and the LORD has laid on him the iniquity of us all.", "hint": {"en": ["iniquity"], "ja": ["不義", "咎", "とが", "罪"]}},
+    {"id": "x-jhn-14-6", "theme": "christ-alone", "ref": "Jhn.14.6", "keep": "I am the way, the truth and the life; no one comes to the Father except through me: exclusive, not 'a way'.", "softening": ["a way", "one of the ways"], "hint": {"en": ["no one", "no man", "except"], "ja": ["だれも", "誰も", "わたしによらないでは", "我に由らでは"]}},
+    {"id": "x-act-4-12", "theme": "christ-alone", "ref": "Act.4.12", "keep": "There is salvation in no one else; no other name under heaven by which we must be saved.", "hint": {"en": ["no other name", "none other name"], "ja": ["ほかに", "他に", "外に"]}},
+    {"id": "x-1ti-2-5", "theme": "christ-alone", "ref": "1Ti.2.5", "keep": "There is one God and one mediator between God and men, the man Christ Jesus.", "hint": {"en": ["one mediator"], "ja": ["仲保者", "仲介者", "仲介"]}},
+    {"id": "x-eph-2-8", "theme": "christ-alone", "ref": "Eph.2.8", "keep": "By grace you have been saved through faith; this is not your own doing, it is the gift of God.", "hint": {"en": ["grace", "faith"], "ja": ["恵み", "恩恵", "信仰"]}},
+    {"id": "x-eph-2-9", "theme": "christ-alone", "ref": "Eph.2.9", "keep": "Not a result of works, so that no one may boast.", "hint": {"en": ["works"], "ja": ["行い", "行為", "わざ", "業"]}},
+    {"id": "x-jhn-3-18", "theme": "judgment", "ref": "Jhn.3.18", "keep": "Whoever does not believe is condemned already, because he has not believed in the name of the only Son of God.", "hint": {"en": ["condemned"], "ja": ["さばかれ", "裁かれ", "審かれ", "罪"]}},
+    {"id": "x-jhn-3-36", "theme": "judgment", "ref": "Jhn.3.36", "keep": "Whoever does not obey the Son shall not see life, but the wrath of God remains on him.", "hint": {"en": ["wrath"], "ja": ["怒"]}},
+    {"id": "x-rom-1-18", "theme": "judgment", "ref": "Rom.1.18", "keep": "The wrath of God is revealed from heaven against all ungodliness and unrighteousness of men.", "softening": ["consequences", "natural results"], "hint": {"en": ["wrath"], "ja": ["怒"]}},
+    {"id": "x-heb-9-27", "theme": "judgment", "ref": "Heb.9.27", "keep": "It is appointed for man to die once, and after that comes judgment.", "hint": {"en": ["judgment", "judgement"], "ja": ["さばき", "裁き", "審判", "審き"]}},
+    {"id": "x-mat-25-46", "theme": "judgment", "ref": "Mat.25.46", "keep": "These will go away into eternal punishment, but the righteous into eternal life: the same word 'eternal' (aionios) for both.", "hint": {"en": ["eternal", "everlasting"], "ja": ["永遠", "永久", "とこしえ"]}},
+    {"id": "x-2th-1-9", "theme": "judgment", "ref": "2Th.1.9", "keep": "They will suffer the punishment of eternal destruction, away from the presence of the Lord.", "hint": {"en": ["destruction", "punish"], "ja": ["滅び", "亡び", "刑罰", "罰"]}}
+  ]
+}

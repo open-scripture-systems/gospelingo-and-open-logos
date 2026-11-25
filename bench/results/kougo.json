@@ -1,0 +1,355 @@
+{
+ "id": "kougo",
+ "name": "口語訳聖書 (Kougo-yaku)",
+ "language": "ja",
+ "kind": "translation",
+ "year": 1955,
+ "licence": "Public domain in Japan since 2006 (the Society says so); United States status an open question (see SOURCES.md on the main branch)",
+ "can_publish_text": false,
+ "engine_version": "0.1.0",
+ "run_date": "2026-11-25",
+ "input": {
+  "verses": 31086,
+  "sha256": "f82cd324b9be2d9abb11b087f55f7b0c79800bf51c3c17807053d9922e4d7105"
+ },
+ "dimensions": {
+  "readability": {
+   "method": "automatic",
+   "sample_version": "2026-11-25",
+   "sample_coverage": {
+    "verses_present": 223,
+    "verses_in_sample": 223,
+    "share": 1.0
+   },
+   "sample": {
+    "all": {
+     "characters": 10409,
+     "sentences": 324,
+     "chars_per_sentence": 32.1,
+     "kanji_ratio": 0.2023,
+     "kanji": 2106,
+     "non_joyo_kanji_share": 0.0052,
+     "classical_markers_per_100_sentences": 0.3
+    },
+    "OT": {
+     "characters": 5690,
+     "sentences": 187,
+     "chars_per_sentence": 30.4,
+     "kanji_ratio": 0.1998,
+     "kanji": 1137,
+     "non_joyo_kanji_share": 0.007,
+     "classical_markers_per_100_sentences": 0.5
+    },
+    "NT": {
+     "characters": 4719,
+     "sentences": 137,
+     "chars_per_sentence": 34.4,
+     "kanji_ratio": 0.2053,
+     "kanji": 969,
+     "non_joyo_kanji_share": 0.0031,
+     "classical_markers_per_100_sentences": 0.0
+    }
+   },
+   "sample_by_genre": {
+    "apocalyptic": {
+     "characters": 391,
+     "sentences": 15,
+     "chars_per_sentence": 26.1,
+     "kanji_ratio": 0.2353,
+     "kanji": 92,
+     "non_joyo_kanji_share": 0.0,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "epistle": {
+     "characters": 2098,
+     "sentences": 48,
+     "chars_per_sentence": 43.7,
+     "kanji_ratio": 0.2083,
+     "kanji": 437,
+     "non_joyo_kanji_share": 0.0,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "gospel": {
+     "characters": 1853,
+     "sentences": 65,
+     "chars_per_sentence": 28.5,
+     "kanji_ratio": 0.2008,
+     "kanji": 372,
+     "non_joyo_kanji_share": 0.0081,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "law": {
+     "characters": 851,
+     "sentences": 29,
+     "chars_per_sentence": 29.3,
+     "kanji_ratio": 0.1998,
+     "kanji": 170,
+     "non_joyo_kanji_share": 0.0059,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "narrative": {
+     "characters": 2500,
+     "sentences": 74,
+     "chars_per_sentence": 33.8,
+     "kanji_ratio": 0.1964,
+     "kanji": 491,
+     "non_joyo_kanji_share": 0.0122,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "poetry": {
+     "characters": 777,
+     "sentences": 28,
+     "chars_per_sentence": 27.8,
+     "kanji_ratio": 0.1467,
+     "kanji": 114,
+     "non_joyo_kanji_share": 0.0,
+     "classical_markers_per_100_sentences": 0.0
+    },
+    "prophecy": {
+     "characters": 1317,
+     "sentences": 43,
+     "chars_per_sentence": 30.6,
+     "kanji_ratio": 0.2232,
+     "kanji": 294,
+     "non_joyo_kanji_share": 0.0034,
+     "classical_markers_per_100_sentences": 2.3
+    },
+    "wisdom": {
+     "characters": 622,
+     "sentences": 22,
+     "chars_per_sentence": 28.3,
+     "kanji_ratio": 0.2186,
+     "kanji": 136,
+     "non_joyo_kanji_share": 0.0,
+     "classical_markers_per_100_sentences": 0.0
+    }
+   },
+   "whole_text": {
+    "OT": {
+     "characters": 1203520,
+     "sentences": 33412,
+     "chars_per_sentence": 36.0,
+     "kanji_ratio": 0.2105,
+     "kanji": 253377,
+     "non_joyo_kanji_share": 0.0045,
+     "classical_markers_per_100_sentences": 0.4
+    },
+    "NT": {
+     "characters": 406781,
+     "sentences": 11338,
+     "chars_per_sentence": 35.9,
+     "kanji_ratio": 0.2066,
+     "kanji": 84059,
+     "non_joyo_kanji_share": 0.0028,
+     "classical_markers_per_100_sentences": 0.4
+    }
+   },
+   "status": "measured"
+  },
+  "usability": {
+   "automatic": {
+    "verse_numbering_complete_NT": 0.9995,
+    "verse_numbering_complete_OT": 0.9994,
+    "marks_added_words": false,
+    "open_text_licence": false,
+    "machine_readable_source": true
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "layout, footnotes, cross references, study helps, availability in print and app"
+   }
+  },
+  "original_context": {
+   "context_markers": {
+    "method": "automatic lexical check; a person reads each miss",
+    "set_version": "2026-11-25",
+    "checked": 25,
+    "kept": 25,
+    "share_kept": 1.0,
+    "missed_refs": [],
+    "absent_refs": []
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "history, names and setting kept and made visible (not removed); notes explain"
+   }
+  },
+  "target_context": {
+   "automatic": {
+    "archaic_form_share": null,
+    "classical_markers_per_100_sentences": 0.3
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "natural for its readers today: idiom, register, terms a reader of this culture knows"
+   }
+  },
+  "possible_heresy": {
+   "creeds": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25",
+    "items": 43,
+    "answered": 0,
+    "unrated": 43,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "offense_of_the_cross": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25",
+    "items": 30,
+    "answered": 0,
+    "unrated": 30,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "note": "Points people at verses to check. It never replaces church discernment and is never a score."
+  },
+  "faithfulness": {
+   "verse_coverage": {
+    "books_present": [
+     "Gen",
+     "Exo",
+     "Lev",
+     "Num",
+     "Deu",
+     "Jos",
+     "Jdg",
+     "Rut",
+     "1Sa",
+     "2Sa",
+     "1Ki",
+     "2Ki",
+     "1Ch",
+     "2Ch",
+     "Ezr",
+     "Neh",
+     "Est",
+     "Job",
+     "Psa",
+     "Pro",
+     "Ecc",
+     "Sng",
+     "Isa",
+     "Jer",
+     "Lam",
+     "Ezk",
+     "Dan",
+     "Hos",
+     "Jol",
+     "Amo",
+     "Oba",
+     "Jon",
+     "Mic",
+     "Nam",
+     "Hab",
+     "Zep",
+     "Hag",
+     "Zec",
+     "Mal",
+     "Mat",
+     "Mrk",
+     "Luk",
+     "Jhn",
+     "Act",
+     "Rom",
+     "1Co",
+     "2Co",
+     "Gal",
+     "Eph",
+     "Php",
+     "Col",
+     "1Th",
+     "2Th",
+     "1Ti",
+     "2Ti",
+     "Tit",
+     "Phm",
+     "Heb",
+     "Jas",
+     "1Pe",
+     "2Pe",
+     "1Jn",
+     "2Jn",
+     "3Jn",
+     "Jud",
+     "Rev"
+    ],
+    "books_present_count": 66,
+    "OT": {
+     "books": 39,
+     "expected_verses": 23145,
+     "verses_with_text": 23130,
+     "share": 0.9994
+    },
+    "NT": {
+     "books": 27,
+     "expected_verses": 7957,
+     "verses_with_text": 7953,
+     "share": 0.9995
+    },
+    "missing_count": 19,
+    "missing_refs": [
+     "Exo.22.3",
+     "Num.15.5",
+     "1Ch.16.13",
+     "Psa.49.9",
+     "Psa.58.5",
+     "Psa.63.6",
+     "Psa.65.3",
+     "Psa.76.9",
+     "Psa.89.51",
+     "Psa.105.6",
+     "Psa.106.22",
+     "Psa.132.4",
+     "Psa.132.5",
+     "Pro.26.19",
+     "Isa.4.4",
+     "Rom.1.10",
+     "Rom.2.20",
+     "Rom.16.26",
+     "2Co.13.14"
+    ],
+    "omitted_refs": [],
+    "merged_refs": [],
+    "extra_refs": [
+     "Psa.47.10",
+     "3Jn.1.15",
+     "Rev.12.18"
+    ]
+   },
+   "marked_additions": {
+    "status": "not marked",
+    "reason": "this text does not mark words added by the translator",
+    "share": null
+   },
+   "alignment_coverage": {
+    "status": "not measured",
+    "share": null,
+    "reason": "no open word-level alignment of this text to the Greek is available to the benchmark"
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "nothing added and nothing left out against the Greek and Hebrew, verse by verse"
+   }
+  }
+ }
+}

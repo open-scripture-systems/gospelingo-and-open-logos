@@ -1,0 +1,13 @@
+{
+ "id": "web",
+ "name": "World English Bible",
+ "language": "en",
+ "year": 2020,
+ "publisher": "eBible.org",
+ "licence": "Public Domain (\"World English Bible\" is a trademark of eBible.org)",
+ "can_publish_text": true,
+ "kind": "translation",
+ "source_url": "https://ebible.org/Scriptures/engwebp_vpl.zip",
+ "base_text": "Byzantine Majority Text NT; Biblia Hebraica Stuttgartensia OT",
+ "notes": "2020 stable text edition (engwebp, Protestant canon)."
+}

@@ -1,0 +1,23 @@
+# Biblical Benchmark: summary
+
+Engine 0.1.0, generated 2026-11-25. Scores and references only; see bench/RUBRIC.md for every method.
+
+Scores are shown side by side, never added into one number: each dimension is a trade-off a reader or a church weighs. Compare readability only within one language and one testament, on the fixed passage sample. Human-rated parts are marked unrated until people answer them.
+
+## English
+
+| id | coverage_NT | coverage_OT | sample_verses | fk_grade_NT | words_per_sentence_NT | rare_word_share_NT | archaic_share_NT | fk_grade_OT | rare_word_share_OT | context_markers_kept | marked_additions_share | alignment_coverage | creed_checks | cross_checks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bsb | 99.8% | 100.0% | 223/223 | 6.0 | 17.5 | 8.7% | 0.0% | 6.1 | 9.1% | 96.0% | n/a | 81.4% | unrated (0/43 answered) | unrated (0/30 answered) |
+| kjv | 100.0% | 100.0% | 223/223 | 8.7 | 24.5 | 13.3% | 3.7% | 8.4 | 16.8% | 100.0% | 2.4% | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| ult | 100.0% | n/a | 101/223 | 7.5 | 21.1 | 8.2% | 0.0% | n/a | n/a | 85.0% | 1.0% | 95.6% | unrated (0/43 answered) | unrated (0/30 answered) |
+| ust | 99.5% | n/a | 101/223 | 5.8 | 15.2 | 6.3% | 0.0% | n/a | n/a | 80.0% | 10.1% | 91.8% | unrated (0/43 answered) | unrated (0/30 answered) |
+| web | 99.9% | 100.0% | 223/223 | 6.5 | 19.0 | 8.5% | 0.0% | 5.0 | 7.7% | 96.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+
+## Japanese
+
+| id | coverage_NT | coverage_OT | sample_verses | kanji_ratio_NT | chars_per_sentence_NT | non_joyo_share_NT | classical_per_100_NT | kanji_ratio_OT | non_joyo_share_OT | context_markers_kept | marked_additions_share | alignment_coverage | creed_checks | cross_checks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bungo | 99.9% | 99.9% | 223/223 | 32.7% | 36.2 | 16.7% | 54.5 | 27.3% | 23.9% | 92.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| jpnm | 99.9% | 100.0% | 223/223 | 24.7% | 25.7 | 0.7% | 0.0% | 27.2% | 1.1% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| kougo | 100.0% | 99.9% | 223/223 | 20.5% | 34.4 | 0.3% | 0.0% | 20.0% | 0.7% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |

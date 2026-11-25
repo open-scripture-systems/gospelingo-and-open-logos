@@ -1,0 +1,401 @@
+{
+ "id": "ult",
+ "name": "unfoldingWord Literal Text",
+ "language": "en",
+ "kind": "translation",
+ "year": 2026,
+ "licence": "CC BY-SA 4.0",
+ "can_publish_text": true,
+ "engine_version": "0.1.0",
+ "run_date": "2026-11-25",
+ "input": {
+  "verses": 7958,
+  "sha256": "572b837e20c36b469c5a2f8e34bc55c0d131d5dd35d9c97f083860dae07d7f1e"
+ },
+ "dimensions": {
+  "readability": {
+   "method": "automatic",
+   "sample_version": "2026-11-25",
+   "sample_coverage": {
+    "verses_present": 101,
+    "verses_in_sample": 223,
+    "share": 0.4529
+   },
+   "sample": {
+    "all": {
+     "words": 2127,
+     "sentences": 101,
+     "words_per_sentence": 21.06,
+     "syllables_per_word": 1.264,
+     "flesch_kincaid_grade": 7.54,
+     "flesch_reading_ease": 78.55,
+     "rare_word_share": 0.0816,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 2022
+    },
+    "OT": null,
+    "NT": {
+     "words": 2127,
+     "sentences": 101,
+     "words_per_sentence": 21.06,
+     "syllables_per_word": 1.264,
+     "flesch_kincaid_grade": 7.54,
+     "flesch_reading_ease": 78.55,
+     "rare_word_share": 0.0816,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 2022
+    }
+   },
+   "sample_by_genre": {
+    "apocalyptic": {
+     "words": 204,
+     "sentences": 13,
+     "words_per_sentence": 15.69,
+     "syllables_per_word": 1.211,
+     "flesch_kincaid_grade": 4.82,
+     "flesch_reading_ease": 88.47,
+     "rare_word_share": 0.0798,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 188
+    },
+    "epistle": {
+     "words": 900,
+     "sentences": 32,
+     "words_per_sentence": 28.12,
+     "syllables_per_word": 1.283,
+     "flesch_kincaid_grade": 10.52,
+     "flesch_reading_ease": 69.72,
+     "rare_word_share": 0.0893,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 851
+    },
+    "gospel": {
+     "words": 880,
+     "sentences": 50,
+     "words_per_sentence": 17.6,
+     "syllables_per_word": 1.255,
+     "flesch_kincaid_grade": 6.08,
+     "flesch_reading_ease": 82.84,
+     "rare_word_share": 0.0757,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 846
+    },
+    "narrative": {
+     "words": 143,
+     "sentences": 6,
+     "words_per_sentence": 23.83,
+     "syllables_per_word": 1.273,
+     "flesch_kincaid_grade": 8.72,
+     "flesch_reading_ease": 74.97,
+     "rare_word_share": 0.0703,
+     "archaic_form_share": 0.0,
+     "counted_for_rarity": 128
+    }
+   },
+   "whole_text": {
+    "OT": null,
+    "NT": {
+     "words": 180922,
+     "sentences": 8639,
+     "words_per_sentence": 20.94,
+     "syllables_per_word": 1.303,
+     "flesch_kincaid_grade": 7.95,
+     "flesch_reading_ease": 75.38,
+     "rare_word_share": 0.0861,
+     "archaic_form_share": 0.0001,
+     "counted_for_rarity": 173704
+    }
+   },
+   "status": "measured"
+  },
+  "usability": {
+   "automatic": {
+    "verse_numbering_complete_NT": 0.9999,
+    "verse_numbering_complete_OT": null,
+    "marks_added_words": true,
+    "open_text_licence": true,
+    "machine_readable_source": true
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "layout, footnotes, cross references, study helps, availability in print and app"
+   }
+  },
+  "original_context": {
+   "context_markers": {
+    "method": "automatic lexical check; a person reads each miss",
+    "set_version": "2026-11-25",
+    "checked": 20,
+    "kept": 17,
+    "share_kept": 0.85,
+    "missed_refs": [
+     "Jhn.7.2",
+     "Jhn.4.9",
+     "Jhn.2.6"
+    ],
+    "absent_refs": [
+     "Exo.12.11",
+     "Gen.17.10",
+     "Lev.16.30",
+     "Psa.23.1",
+     "Rut.4.7"
+    ]
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "history, names and setting kept and made visible (not removed); notes explain"
+   }
+  },
+  "target_context": {
+   "automatic": {
+    "archaic_form_share": 0.0,
+    "classical_markers_per_100_sentences": null
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "natural for its readers today: idiom, register, terms a reader of this culture knows"
+   }
+  },
+  "possible_heresy": {
+   "creeds": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25",
+    "items": 43,
+    "answered": 0,
+    "unrated": 43,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "offense_of_the_cross": {
+    "method": "human review only; no automatic verdict exists for this dimension",
+    "set_version": "2026-11-25",
+    "items": 30,
+    "answered": 0,
+    "unrated": 30,
+    "status": "unrated",
+    "answers": {
+     "yes": 0,
+     "no": 0,
+     "ambiguous": 0,
+     "na": 0
+    },
+    "items_answered_no": [],
+    "reviewers_disagree": []
+   },
+   "note": "Points people at verses to check. It never replaces church discernment and is never a score."
+  },
+  "faithfulness": {
+   "verse_coverage": {
+    "books_present": [
+     "Mat",
+     "Mrk",
+     "Luk",
+     "Jhn",
+     "Act",
+     "Rom",
+     "1Co",
+     "2Co",
+     "Gal",
+     "Eph",
+     "Php",
+     "Col",
+     "1Th",
+     "2Th",
+     "1Ti",
+     "2Ti",
+     "Tit",
+     "Phm",
+     "Heb",
+     "Jas",
+     "1Pe",
+     "2Pe",
+     "1Jn",
+     "2Jn",
+     "3Jn",
+     "Jud",
+     "Rev"
+    ],
+    "books_present_count": 27,
+    "OT": {
+     "books": 0,
+     "expected_verses": 0,
+     "verses_with_text": 0,
+     "share": null
+    },
+    "NT": {
+     "books": 27,
+     "expected_verses": 7957,
+     "verses_with_text": 7956,
+     "share": 0.9999
+    },
+    "missing_count": 1,
+    "missing_refs": [
+     "2Co.13.14"
+    ],
+    "omitted_refs": [],
+    "merged_refs": [],
+    "extra_refs": [
+     "3Jn.1.15",
+     "Rev.12.18"
+    ]
+   },
+   "marked_additions": {
+    "status": "measured",
+    "share": 0.0096,
+    "verses_with_additions": 1763
+   },
+   "alignment_coverage": {
+    "status": "measured",
+    "version": "ULT",
+    "greek_words": 137590,
+    "linked_words": 131561,
+    "share": 0.9562,
+    "verses": 7932,
+    "verses_below_80pct": 128,
+    "lowest_verses": [
+     {
+      "ref": "Mrk.16.8",
+      "coverage": 0.327,
+      "greek_words": 52
+     },
+     {
+      "ref": "Mat.24.25",
+      "coverage": 0.333,
+      "greek_words": 3
+     },
+     {
+      "ref": "Luk.23.34",
+      "coverage": 0.368,
+      "greek_words": 19
+     },
+     {
+      "ref": "Jhn.8.6",
+      "coverage": 0.526,
+      "greek_words": 19
+     },
+     {
+      "ref": "Luk.18.28",
+      "coverage": 0.545,
+      "greek_words": 11
+     },
+     {
+      "ref": "Col.3.6",
+      "coverage": 0.583,
+      "greek_words": 12
+     },
+     {
+      "ref": "1Co.15.8",
+      "coverage": 0.625,
+      "greek_words": 8
+     },
+     {
+      "ref": "Rom.9.12",
+      "coverage": 0.625,
+      "greek_words": 8
+     },
+     {
+      "ref": "Mrk.10.7",
+      "coverage": 0.625,
+      "greek_words": 16
+     },
+     {
+      "ref": "Jhn.16.16",
+      "coverage": 0.636,
+      "greek_words": 11
+     },
+     {
+      "ref": "Jhn.13.32",
+      "coverage": 0.647,
+      "greek_words": 17
+     },
+     {
+      "ref": "Jhn.8.11",
+      "coverage": 0.65,
+      "greek_words": 20
+     },
+     {
+      "ref": "Act.14.7",
+      "coverage": 0.667,
+      "greek_words": 3
+     },
+     {
+      "ref": "Luk.9.59",
+      "coverage": 0.667,
+      "greek_words": 18
+     },
+     {
+      "ref": "Luk.2.49",
+      "coverage": 0.684,
+      "greek_words": 19
+     },
+     {
+      "ref": "Mat.6.12",
+      "coverage": 0.692,
+      "greek_words": 13
+     },
+     {
+      "ref": "2Co.11.22",
+      "coverage": 0.7,
+      "greek_words": 10
+     },
+     {
+      "ref": "Heb.2.1",
+      "coverage": 0.7,
+      "greek_words": 10
+     },
+     {
+      "ref": "Jhn.7.29",
+      "coverage": 0.7,
+      "greek_words": 10
+     },
+     {
+      "ref": "Rom.4.1",
+      "coverage": 0.7,
+      "greek_words": 10
+     },
+     {
+      "ref": "Mat.8.21",
+      "coverage": 0.706,
+      "greek_words": 17
+     },
+     {
+      "ref": "1Co.7.34",
+      "coverage": 0.706,
+      "greek_words": 34
+     },
+     {
+      "ref": "1Jn.4.19",
+      "coverage": 0.714,
+      "greek_words": 7
+     },
+     {
+      "ref": "Act.27.26",
+      "coverage": 0.714,
+      "greek_words": 7
+     },
+     {
+      "ref": "Col.4.4",
+      "coverage": 0.714,
+      "greek_words": 7
+     }
+    ],
+    "sample_share": 0.9513
+   },
+   "human": {
+    "status": "unrated",
+    "method": "human",
+    "what": "nothing added and nothing left out against the Greek and Hebrew, verse by verse"
+   }
+  }
+ }
+}
