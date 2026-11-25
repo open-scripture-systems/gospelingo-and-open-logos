@@ -45,21 +45,25 @@
   "lab/",
   "lab/translation-benchmark/",
   "lab/translation-system/",
+  "lab/screen-guide/",
   "ja/lab/",
   "ja/lab/translation-benchmark/",
   "ja/lab/translation-system/",
   "design/",
-  "ja/design/"
+  "ja/design/",
+  "ja/lab/screen-guide/"
  ],
  "not_live_yet": [
   "lab/",
   "lab/translation-benchmark/",
   "lab/translation-system/",
+  "lab/screen-guide/",
   "ja/lab/",
   "ja/lab/translation-benchmark/",
   "ja/lab/translation-system/",
   "design/",
-  "ja/design/"
+  "ja/design/",
+  "ja/lab/screen-guide/"
  ],
  "artifacts": [
   {

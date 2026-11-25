@@ -8,6 +8,7 @@ import gzip, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_parts
+import export_screen_guide
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
@@ -220,7 +221,7 @@ LANG_JS = """<script data-home="__HOME__">
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'screen-guide'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
@@ -312,7 +313,8 @@ def landmark(body):
 
 SITE_URL = 'https://open-scripture-systems.github.io/'
 # The Lab: projects still being designed, one hand-written page each in frontends/home/ (page file, site folder)
-LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-system', 'lab/translation-system'))
+LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-system', 'lab/translation-system'),
+       ('lab-screen-guide', 'lab/screen-guide'))
 # Hand-written pages outside frontends/home: (source file from the repo root, site folder). They get the same head, header
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'),)
@@ -323,6 +325,7 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
     'lab': 'Projects of Open Scripture Systems that are still being designed: a proposal and a method each, marked under construction.',
     'lab/translation-benchmark': 'Under construction: a proposal for a public, checkable way to rate Bible translations (BB-Text) and film and TV adaptations (BB-Screen) on readability, context, faithfulness and doctrine, so their trade-offs can be seen.',
+    'lab/screen-guide': 'Under construction: a scene-by-scene guide to The Chosen and Testament that marks what comes from the Bible, what history supports and what was invented, with sources, for viewers in English and Japanese.',
     'lab/translation-system': 'Under construction: a proposal for translating the Bible for a reader\'s language and culture that keeps the history, makes the context visible, and leaves decisions to people.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
     'hebrew': 'Any Hebrew Old Testament word: where it appears, its forms, and how open English renderings carry it.',
@@ -465,6 +468,7 @@ def main():
     shutil.copytree(os.path.join(F, 'highlight', 'data'), os.path.join(SITE, 'lens', 'data'))
     shutil.copytree(os.path.join(F, 'guide', 'data'), os.path.join(SITE, 'workbench', 'data'))
     shutil.copytree(os.path.join(F, 'passage', 'data'), os.path.join(SITE, 'companion', 'data'))
+    export_screen_guide.build(os.path.join(SITE, 'lab', 'screen-guide', 'data'))  # the Screen Guide's scenes, one file per work and season
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
     # The group's pages: the home page at the site root and Join us. Plain HTML, the same head and footer as the tools.
     form = site_parts.join_form()

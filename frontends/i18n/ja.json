@@ -32,7 +32,8 @@
   "FMG-Bench by Fide AI rates AI answers to questions of faith, with open data.": "Fide AI の<1>FMG-Bench</1>は、信仰に関する問いへの AI の答えを評価するもので、データが公開されています。",
   "For The Chosen, Peter T. Chattaway's scripture index lists the passages each episode adapts.": "The Chosen については、<1>Peter T. Chattaway による聖書箇所の索引</1>が、各話が取り上げた箇所を挙げています。",
   "STEPBible and MACULA, open data already used on this site, describe each Greek and Hebrew word.": "このサイトですでに使っている公開データ<1>STEPBible</1>と<2>MACULA</2>が、ギリシア語とヘブライ語の一語一語を説明しています。",
-  "The Lausanne article on AI in Bible translation finds AI drafts more natural than accurate, and leaves the decisions to the translation teams.": "<1>ローザンヌ運動の記事「聖書翻訳における AI」</1>は、AI の下書きは正確さより自然さにまさると述べ、決めることを翻訳チームに委ねています。"
+  "The Lausanne article on AI in Bible translation finds AI drafts more natural than accurate, and leaves the decisions to the translation teams.": "<1>ローザンヌ運動の記事「聖書翻訳における AI」</1>は、AI の下書きは正確さより自然さにまさると述べ、決めることを翻訳チームに委ねています。",
+  "The first scene labels, for two series, can be read as a draft in the Screen Guide. They are not a rating.": "二つの作品の最初の場面ラベルを、下書きとして<1>聖書ドラマ視聴ガイド</1>で読めます。評価ではありません。"
  },
  "text": {
   "Free Bible study tools from open data": "オープンデータで作った無料の聖書研究ツール",
@@ -548,7 +549,14 @@
   "Footer": "フッター",
   "The footer at the bottom of this page is the same on every page: sources and licences, no data collected, updates, and the group's name.": "このページの下にあるフッターは、どのページでも同じです。出典とライセンス、データを集めないこと、更新情報、そしてグループの名前。",
   "Language and text size": "言語と文字の大きさ",
-  "Type and fonts": "文字と書体"
+  "Type and fonts": "文字と書体",
+  "Screen Guide": "聖書ドラマ視聴ガイド",
+  "A scene-by-scene guide to The Chosen and Testament for viewers: what comes from the Bible, what history supports, and what was invented, with sources.": "「チョーズン」と「テスタメント」を見る人のための、場面ごとのガイドです。聖書に書かれていること、歴史の裏付けがあること、創作されたことを、出典とともに示します。",
+  "Series about Jesus and the apostles mix what the Bible says with what the makers imagined. This guide marks each scene: what comes from the Bible, what history supports, and what was invented.": "イエスや使徒たちを描くドラマには、聖書に書かれていることと、作り手が想像したことが混ざっています。このガイドは場面ごとに、聖書から来ていること、歴史の裏付けがあること、創作されたことを色で示します。",
+  "Use it on your phone while you watch. Each scene lists its Bible passage and the sources behind its label.": "見ながら、手元のスマートフォンで確かめるためのものです。どの場面にも、聖書の箇所と、ラベルの根拠になった出典を載せています。",
+  "Loading the scenes.": "場面を読み込んでいます。",
+  "Draft.": "下書きです。",
+  "The labels come from published reviews and summaries, not from watching the episodes, and they are still being checked. The makers of these series have not reviewed or endorsed this guide.": "ラベルは番組を見て付けたものではなく、公開されているレビューとあらすじから付けたもので、確認を続けています。このガイドは、作品の制作者の確認や推薦を受けたものではありません。"
  },
  "patterns": [
   [

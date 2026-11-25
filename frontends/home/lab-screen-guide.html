@@ -1,0 +1,388 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Screen Guide</title>
+<style>
+/* Layout: the Screen Guide, a phone held beside the TV. One reading column: the work, the colors, then a sticky
+   season and episode picker, then one card per scene. Same column, tokens and cards as the other Lab pages.
+   The scene data is fetched from ./data/ (one file per work and season, built by scripts/export_screen_guide.py). */
+:root {
+  --sg-scr: #1d6a4b; --sg-scr-bg: #e0f0e7; --sg-his: #285591; --sg-his-bg: #e2ebf6; --sg-pla: #7a540b; --sg-pla-bg: #f5ead2;
+  --sg-inv: #55554e; --sg-inv-bg: #ebeae5; --sg-con: #a3332b; --sg-con-bg: #f8e1de;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --sg-scr: #7fcca7; --sg-scr-bg: #1d3a2d; --sg-his: #8db6ea; --sg-his-bg: #1d2c42; --sg-pla: #e2b55f; --sg-pla-bg: #3a2e14;
+  --sg-inv: #c4c3ba; --sg-inv-bg: #34342f; --sg-con: #f39a91; --sg-con-bg: #44211d; } }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.65 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0; }
+p { margin: 12px 0 0; }
+p.lede { font-size: 18px; margin-top: 16px; max-width: 62ch; }
+.intro { max-width: 62ch; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.beta { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; border: 2px dashed currentColor;
+  font-weight: 650; font-size: 15px; color: var(--ink); background: var(--sheet); }
+details:not([open]) > :not(summary) { display: none; }  /* closed: nothing but the summary takes space */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.works { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+.works button, .legend button, .eps button, select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule);
+  min-height: 44px; cursor: pointer; }
+.works button { font-weight: 650; font-size: 17px; padding: 6px 18px; border-radius: 12px; }
+.works button[aria-pressed="true"], .eps button[aria-current="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.worktitle { margin: 8px 0 0; font-size: 15px; color: var(--ink-2); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; }
+.legend button { font-size: 15px; padding: 4px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; }
+.legend button[aria-pressed="false"] { color: var(--ink-2); text-decoration: line-through; background: transparent; }
+.legend button[aria-pressed="false"] .dot { opacity: .35; }
+.legendhint { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+.picker { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin: 20px 0 0;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 8px; }
+.prow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.prow label { font-size: 15px; color: var(--ink-2); }
+select { font-size: 16px; padding: 6px 10px; border-radius: 10px; max-width: 100%; }
+.eps { display: flex; flex-wrap: wrap; gap: 6px; }
+.eps button { font-size: 16px; font-variant-numeric: tabular-nums; min-width: 44px; padding: 0 10px; border-radius: 10px; }
+.ephead { margin: 20px 0 12px; scroll-margin-top: var(--pick, 120px); }
+.ephead h2 { font-size: 22px !important; margin: 0; line-height: 1.35; }
+.ephead h2:focus { outline: none; }
+.ephead h2:focus-visible { outline: 3px solid var(--focus); }
+.ephead .en { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+.status { font-size: 15px; margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--sheet); border: 1px solid var(--rule); }
+.status.draft { border-style: dashed; }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 12px 0 6px; background: var(--rule); }
+.bar span { display: block; height: 100%; }
+.counts { font-size: 14px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 14px; font-variant-numeric: tabular-nums; margin: 0; padding: 0; list-style: none; }
+.box { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; margin: 12px 0 0; font-size: 15px; }
+.box summary { font-weight: 650; cursor: pointer; min-height: 32px; }
+.box h3 { font-size: 15px; margin: 12px 0 2px; color: var(--accent); }
+.box p { margin: 0; }
+.box ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.scenes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.scene { background: var(--sheet); border: 1px solid var(--rule); border-left: 6px solid var(--c, var(--rule)); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.tagrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tag { font-size: 14px; font-weight: 700; border-radius: 6px; padding: 1px 8px; }
+.sub { font-size: 14px; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 6px; padding: 0 6px; }
+.num { font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-left: auto; }
+.stitle { margin: 0; font-weight: 650; }
+.desc { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.refs { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
+.note { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.chrono { font-size: 14px; color: var(--ink-2); margin: 0; }
+.chrono b { color: var(--sg-con); font-weight: 600; }
+.jwh { font-size: 14px; color: var(--ink-2); margin: 4px 0 0; font-weight: 600; }
+.jw { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 15px; }
+.jw li > * { margin-right: 6px; }
+.jw .k { font-size: 14px; border-radius: 5px; padding: 0 6px; border: 1px solid var(--rule); color: var(--ink-2); }
+.jw .k.inv { color: var(--sg-inv); background: var(--sg-inv-bg); border-color: transparent; }
+.jw a { white-space: nowrap; }
+.scene details { font-size: 14px; color: var(--ink-2); }
+.scene summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
+.scene details ul { margin: 4px 0 0; padding-left: 1.2em; }
+.scene details a { color: var(--ink-2); overflow-wrap: anywhere; }
+.empty { color: var(--ink-2); }
+.about { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 15px; max-width: 62ch; }
+.about h2 { font-size: 20px !important; margin: 24px 0 0; }
+.about h2:first-child { margin-top: 0; }
+.about ul { padding-left: 1.2em; display: grid; gap: 4px; margin: 8px 0 0; }
+.t-scripture { color: var(--sg-scr); background: var(--sg-scr-bg); } .d-scripture { background: var(--sg-scr); } .c-scripture { --c: var(--sg-scr); }
+.t-transposed { color: var(--sg-his); background: var(--sg-his-bg); } .d-transposed { background: repeating-linear-gradient(135deg, var(--sg-scr) 0 3px, var(--sg-his) 3px 6px); } .c-transposed { --c: var(--sg-scr); }
+.t-historical { color: var(--sg-his); background: var(--sg-his-bg); } .d-historical { background: var(--sg-his); } .c-historical { --c: var(--sg-his); }
+.t-plausible { color: var(--sg-pla); background: var(--sg-pla-bg); } .d-plausible { background: var(--sg-pla); } .c-plausible { --c: var(--sg-pla); }
+.t-invented { color: var(--sg-inv); background: var(--sg-inv-bg); } .d-invented { background: var(--sg-inv); } .c-invented { --c: var(--sg-inv); }
+.t-conflicts { color: var(--sg-con); background: var(--sg-con-bg); } .d-conflicts { background: var(--sg-con); } .c-conflicts { --c: var(--sg-con); }
+@media (min-width: 1100px) { .wrap { max-width: 860px; } }
+</style>
+
+<div class="wrap">
+  <p class="beta">Under construction, beta</p>
+  <h1>Screen Guide</h1>
+  <div class="intro">
+    <p class="lede">Series about Jesus and the apostles mix what the Bible says with what the makers imagined. This guide marks each scene: what comes from the Bible, what history supports, and what was invented.</p>
+    <p>Use it on your phone while you watch. Each scene lists its Bible passage and the sources behind its label.</p>
+    <p class="status draft"><b>Draft.</b> The labels come from published reviews and summaries, not from watching the episodes, and they are still being checked. The makers of these series have not reviewed or endorsed this guide.</p>
+  </div>
+
+  <div class="works" id="works" role="group"></div>
+  <p class="worktitle" id="worktitle"></p>
+  <ul class="legend" id="legend"></ul>
+  <p class="legendhint" id="legendhint"></p>
+
+  <div class="picker" id="picker">
+    <div class="prow"><label for="season" id="seasonlabel"></label><select id="season"></select></div>
+    <div class="eps" id="eps" role="group"></div>
+  </div>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+  <section id="episode"><p class="empty" id="loading">Loading the scenes.</p></section>
+  <div id="seasonnote"></div>
+  <div class="about" id="about"></div>
+  <noscript><p>This guide needs JavaScript turned on. このガイドには JavaScript が必要です。</p></noscript>
+</div>
+
+<script>
+(function () {
+  var JA = document.documentElement.classList.contains('owsja');
+  function L(en, ja) { return JA ? ja : en; }
+  var HOME = '../../';
+  var LABELS = {
+    scripture: [['Scripture', 'Shows a Bible passage'], ['聖書の場面', '聖書の箇所を描いた場面']],
+    transposed: [['Scripture, new setting', 'A Bible event moved to another time, language or place'], ['聖書を置き換え', '聖書の出来事を別の時代や言葉、場所に置き換えた場面']],
+    historical: [['Supported by history', 'Not in the Bible, but supported by sources of the time or by research'], ['史実の裏付けあり', '聖書にはないが、当時の資料や研究で裏付けがある']],
+    plausible: [['Invented, fits the time', 'Invented, but fits the period and the way the Bible tells it'], ['創作・時代に合う', '創作だが、時代や聖書の描き方に合っている']],
+    invented: [['Invented', 'Added by the makers; not in the Bible or in sources of the time'], ['創作', '聖書にも歴史資料にもない、作り手の追加']],
+    conflicts: [['Differs from the Bible or history', 'Goes against what the Bible says or what historians hold'], ['聖書・定説と違う', '聖書の記述や研究の定説と食い違う']]
+  };
+  function lab(l) { return LABELS[l][JA ? 1 : 0][0]; }
+  function hint(l) { return LABELS[l][JA ? 1 : 0][1]; }
+  var CLOSE = { close: L('Close to the text', 'ほぼ聖書どおり'), paraphrase: L('Paraphrased', '言い換え・まとめ'), loose: L('Loosely', '大まかに') };
+  var CONF = { high: L('Confidence: high', '確かさ：高'), medium: L('Confidence: medium', '確かさ：中'), low: L('Confidence: low', '確かさ：低') };
+  var KIND = { verbatim: L('As written', '聖書どおり'), paraphrase: L('Paraphrased', '言い換え'), merged: L('Combined', '複数を合成'), invented: L('Added line', '創作の台詞'), unknown: L('Not checked', '未確認') };
+  var BOOK = {  // STEPBible code -> [English, Japanese]
+    Gen: ['Genesis', '創世記'], Lev: ['Leviticus', 'レビ記'], Num: ['Numbers', '民数記'], Deu: ['Deuteronomy', '申命記'], Rut: ['Ruth', 'ルツ記'],
+    '1Sa': ['1 Samuel', 'サムエル記第一'], '2Sa': ['2 Samuel', 'サムエル記第二'], '1Ch': ['1 Chronicles', '歴代誌第一'], Psa: ['Psalm', '詩篇'],
+    Isa: ['Isaiah', 'イザヤ書'], Ezk: ['Ezekiel', 'エゼキエル書'], Dan: ['Daniel', 'ダニエル書'], Hos: ['Hosea', 'ホセア書'], Zec: ['Zechariah', 'ゼカリヤ書'],
+    Mat: ['Matthew', 'マタイ'], Mrk: ['Mark', 'マルコ'], Luk: ['Luke', 'ルカ'], Jhn: ['John', 'ヨハネ'], Act: ['Acts', '使徒の働き'],
+    '1Co': ['1 Corinthians', 'コリント人への手紙第一'], '2Co': ['2 Corinthians', 'コリント人への手紙第二'], Gal: ['Galatians', 'ガラテヤ']
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function ext(a) { a.target = '_blank'; a.rel = 'noopener'; return a; }
+  function refLink(r) {
+    var m = r && r.match(/^(\w+)\.(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$/);
+    if (!m || !BOOK[m[1]]) return el('span', null, r || '');
+    var name = BOOK[m[1]][JA ? 1 : 0], text = name + ' ' + m[2] + ':' + m[3] + (m[5] ? '-' + (m[4] ? m[4] + ':' : '') + m[5] : '');
+    var a = el('a', null, text);
+    if (JA) {  // the Freedom Bible (public domain, eBible.org)
+      var b = m[1].toUpperCase(), ch = b === 'PSA' ? ('00' + m[2]).slice(-3) : ('0' + m[2]).slice(-2);
+      a.href = 'https://ebible.org/jpnm/' + b + ch + '.htm#V' + m[3]; ext(a);
+    } else {  // this site's Reader (Berean Standard Bible with the Greek or Hebrew)
+      a.href = HOME + 'reader/#' + m[1] + '.' + m[2] + '.' + m[3];
+    }
+    return a;
+  }
+
+  var IDX, cur = { w: 0, season: 1, episode: -1 }, active = {}, cache = {}, token = 0;
+  function work() { return IDX.works[cur.w]; }
+  function seasonInfo() { return work().seasons.filter(function (s) { return s.season === cur.season; })[0]; }
+  function parseHash() {
+    var m = (location.hash || '').match(/^#([a-z0-9-]+)-s(\d+)(?:e(\d+))?$/);
+    if (!m) return false;
+    for (var i = 0; i < IDX.works.length; i++) if (IDX.works[i].id === m[1]) { cur.w = i; cur.season = +m[2]; cur.episode = m[3] != null ? +m[3] : -1; return true; }
+    return false;
+  }
+  function setHash() { try { history.replaceState(null, '', '#' + work().id + '-s' + cur.season + 'e' + cur.episode); } catch (e) {} }
+  function load(file) {
+    if (cache[file]) return Promise.resolve(cache[file]);
+    return fetch('./data/' + file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { cache[file] = d; return d; });
+  }
+
+  function renderWorks() {
+    var box = $('works'); box.innerHTML = ''; box.setAttribute('aria-label', L('Choose a series', '作品を選ぶ'));
+    IDX.works.forEach(function (w, i) {
+      var b = el('button', null, JA ? w.title_ja : w.title); b.type = 'button'; b.setAttribute('aria-pressed', String(i === cur.w));
+      if (JA) b.lang = 'ja';
+      b.addEventListener('click', function () { if (i === cur.w) return; cur.w = i; cur.season = w.seasons[0].season; cur.episode = -1; show(false); });
+      box.appendChild(b);
+    });
+    var w = work();
+    $('worktitle').textContent = (JA ? w.title_ja + '（' + w.title + '）' : w.title) + L('. Made by ', '。制作：') + w.makers + L('.', '');
+  }
+  function renderLegend() {
+    var box = $('legend'); box.innerHTML = ''; box.setAttribute('aria-label', L('Show or hide scenes by color', '色ごとに場面を表示・非表示'));
+    var used = {}; work().seasons.forEach(function (s) { Object.keys(s.counts).forEach(function (l) { used[l] = true; }); });
+    IDX.labels.forEach(function (l) {
+      if (!used[l]) return;
+      var li = el('li'), b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(active[l] !== false));
+      b.appendChild(el('span', 'dot d-' + l)); b.appendChild(document.createTextNode(lab(l)));
+      b.setAttribute('aria-describedby', 'h-' + l);
+      var hd = el('span', 'sr', hint(l)); hd.id = 'h-' + l;
+      b.addEventListener('click', function () { active[l] = active[l] === false; b.setAttribute('aria-pressed', String(active[l] !== false)); renderEpisode(false); });
+      li.appendChild(b); li.appendChild(hd); box.appendChild(li);
+    });
+    $('legendhint').textContent = L('Tap a color to hide or show those scenes.', '色のボタンを押すと、その場面を隠したり表示したりできます。');
+  }
+  function renderSeasons() {
+    var w = work(), sel = $('season');
+    $('seasonlabel').textContent = L('Season', 'シーズン');
+    var have = {}; w.seasons.forEach(function (s) { have[s.season] = s; });
+    if (!have[cur.season]) cur.season = w.seasons[0].season;
+    sel.innerHTML = '';
+    for (var n = 1; n <= Math.max(w.planned_seasons, w.seasons.length); n++) {
+      var o = el('option', null, L('Season ', 'シーズン ') + n + (have[n] ? '' : L(' (not ready yet)', '（準備中）')));
+      o.value = n; if (!have[n]) o.disabled = true; sel.appendChild(o);
+    }
+    sel.value = cur.season;
+  }
+  function renderEps() {
+    var s = seasonInfo(), box = $('eps'); box.innerHTML = ''; box.setAttribute('aria-label', L('Choose an episode', '話を選ぶ'));
+    if (!s.episodes.some(function (e) { return e.episode === cur.episode; })) cur.episode = (s.episodes.filter(function (e) { return e.episode > 0; })[0] || s.episodes[0]).episode;
+    s.episodes.forEach(function (e) {
+      var whole = e.episode === 0, b = el('button', null, whole ? L('Whole season', '全体') : String(e.episode)); b.type = 'button';
+      b.setAttribute('aria-label', whole ? L('The whole season', 'シーズン全体') : L('Episode ', '第') + e.episode + L('', '話') + L(', ', '、') + (JA && e.title_ja ? e.title_ja : e.title));
+      b.setAttribute('aria-current', String(e.episode === cur.episode));
+      b.dataset.ep = e.episode;
+      b.addEventListener('click', function () { cur.episode = e.episode; [].forEach.call(box.children, function (x) { x.setAttribute('aria-current', String(+x.dataset.ep === cur.episode)); }); renderEpisode(true); });
+      box.appendChild(b);
+    });
+  }
+  function seasonStatus(s) {
+    var p = el('p', 'status' + (s.confirmed ? '' : ' draft'));
+    var base = L('No one from Open Scripture Systems has watched these episodes for this guide yet. The labels come from published reviews, plot summaries and scripture indexes. ',
+      'このガイドのために、Open Scripture Systems の者はまだ番組を見ていません。ラベルは、公開されているレビュー、あらすじ、聖書索引から付けました。');
+    if (s.confirmed) p.textContent = base + L(s.confirmed + ' of ' + s.scenes + ' scenes match a review by a critic who watched the episode; ' + (s.scenes - s.confirmed) + ' are still to check.',
+      s.scenes + ' 場面のうち ' + s.confirmed + ' 場面は、番組を見た評論家のレビューと一致することを確かめました。残り ' + (s.scenes - s.confirmed) + ' 場面は要確認です。');
+    else if (s.to_check === s.scenes) p.textContent = base + L('This season is a draft: no scene has been checked yet against a review by someone who watched it. Read the labels as a first guess.',
+      'このシーズンは下書きです。番組を見た人のレビューとの照らし合わせも、まだしていません。最初の見立てとして読んでください。');
+    else p.textContent = base + L('This season is a draft: no scene has been checked against the episode itself, and ' + s.to_check + ' of ' + s.scenes + ' are marked as the first to check.',
+      'このシーズンは下書きです。どの場面も番組そのものとはまだ照らし合わせておらず、' + s.scenes + ' 場面のうち ' + s.to_check + ' 場面を、まず確かめる場面としています。');
+    return p;
+  }
+  function checklist(es) {
+    var items = [];
+    es.forEach(function (s) {
+      if (s.check) items.push(L('Scene ', '場面 ') + s.order + L(': ', '：') + (JA ? s.description_ja : s.description));
+      (s.jesus || []).forEach(function (j) { if (j.kind === 'unknown' && j.ref) items.push(L('Scene ' + s.order + ': how Jesus\'s words in ', '場面 ' + s.order + '：') + refLink(j.ref).textContent + L(' are spoken', ' のイエスの言葉がどう話されるか')); });
+    });
+    if (!items.length) return null;
+    var d = el('details', 'box'); d.appendChild(el('summary', null, L('What to check while you watch (', '見ながら確かめること（') + items.length + L(')', '）')));
+    var ul = el('ul'); items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); d.appendChild(ul);
+    return d;
+  }
+  function scene(s) {
+    var li = el('li', 'scene c-' + s.label), tr = el('div', 'tagrow');
+    var tag = el('span', 'tag t-' + s.label, lab(s.label)); tag.title = hint(s.label); tr.appendChild(tag);
+    if (s.closeness && CLOSE[s.closeness]) tr.appendChild(el('span', 'sub', CLOSE[s.closeness]));
+    if (s.arranged) tr.appendChild(el('span', 'sub', L('Order or place changed', '順序や場所を変更')));
+    if (CONF[s.confidence]) tr.appendChild(el('span', 'sub', CONF[s.confidence]));
+    if (s.check) tr.appendChild(el('span', 'sub', L('To check', '要確認')));
+    else if (s.confirmed) { var cb = el('span', 'sub', L('Confirmed by a review', 'レビューで確認済み')); cb.title = s.confirmed.source; tr.appendChild(cb); }
+    var ts = s.timestamp ? String(s.timestamp).replace(/ \(.*\)$/, '') : '';
+    if (ts && JA) ts = ts.replace(/^about /, '約');
+    tr.appendChild(el('span', 'num', L('Scene ', '場面 ') + s.order + (ts ? L(', ', '・') + ts : '')));
+    li.appendChild(tr);
+    if (s.title && !JA) li.appendChild(el('p', 'stitle', s.title));
+    li.appendChild(el('p', 'desc', JA ? s.description_ja : s.description));
+    if (s.refs) { var rf = el('div', 'refs'); s.refs.forEach(function (r) { rf.appendChild(refLink(r)); }); li.appendChild(rf); }
+    var c = s.chrono;
+    if (c) {
+      var p = el('p', 'chrono', L('Gospel order: Robertson\'s harmony, section ', '福音書の時系列：調和表 §') + c.harmony_section + (c.flashback ? L(' (flashback)', '（回想）') : ''));
+      if (c.out_of_order) { p.appendChild(document.createTextNode(L('. ', '　'))); p.appendChild(el('b', null, L('The series tells it in a different order.', 'ドラマでは順番が前後しています'))); }
+      li.appendChild(p);
+    }
+    var note = JA ? s.note_ja : s.note;
+    if (note) li.appendChild(el('p', 'note', note));
+    if (s.jesus) {
+      li.appendChild(el('p', 'jwh', L('Jesus\'s words (Gospel text: Berean Standard Bible)', 'イエスの言葉（聖書本文：フリーダム・バイブル）')));
+      var ul = el('ul', 'jw');
+      s.jesus.forEach(function (j) {
+        var it = el('li');
+        it.appendChild(el('span', 'k' + (j.kind === 'invented' ? ' inv' : ''), KIND[j.kind] || j.kind));
+        it.appendChild(el('span', null, JA ? (j.saying_ja || j.saying) : j.saying));
+        if (j.ref) it.appendChild(refLink(j.ref));
+        ul.appendChild(it);
+      });
+      li.appendChild(ul);
+    }
+    if (s.sources && s.sources.length) {
+      var d = el('details'); d.appendChild(el('summary', null, L('Sources (', '出典（') + s.sources.length + L(')', '）')));
+      var su = el('ul');
+      s.sources.forEach(function (x) { var it = el('li'), a = ext(el('a', null, x.note)); a.href = x.url; a.lang = 'en'; it.appendChild(a); su.appendChild(it); });
+      d.appendChild(su); li.appendChild(d);
+    }
+    return li;
+  }
+
+  function renderEpisode(moved) {
+    var s = seasonInfo(), mine = ++token, sec = $('episode');
+    setHash();
+    load(s.file).then(function (data) {
+      if (mine !== token) return;
+      var ep = data.episodes.filter(function (e) { return e.episode === cur.episode; })[0];
+      sec.innerHTML = '';
+      if (!ep) { sec.appendChild(el('p', 'empty', L('This episode is not ready yet.', 'この話はまだ準備中です。'))); return; }
+      var es = ep.scenes.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+      var head = el('div', 'ephead'), whole = ep.episode === 0;
+      var h2 = el('h2', null, whole ? L('Season ' + cur.season + ': the whole season', 'シーズン' + cur.season + '：シーズン全体') :
+        L('Season ' + cur.season + ', episode ' + ep.episode + ': ' + ep.title, 'シーズン' + cur.season + ' 第' + ep.episode + '話' + (ep.title_ja ? '　' + ep.title_ja : '')));
+      h2.tabIndex = -1; head.appendChild(h2);
+      if (whole) head.appendChild(el('div', 'en', L('Not one episode: what is true across the season.', '特定の話ではなく、シーズンを通しての特徴です。')));
+      else if (JA) { var en = el('div', 'en', ep.title + (ep.year ? '（' + ep.year + '年）' : '')); en.lang = 'en'; if (ep.title_ja || ep.year) head.appendChild(en); }
+      else if (ep.year) head.appendChild(el('div', 'en', ep.year));
+      head.appendChild(seasonStatus(s));
+      var bar = el('div', 'bar'); bar.setAttribute('aria-hidden', 'true');
+      var counts = el('ul', 'counts'); counts.setAttribute('aria-label', L('Scenes by color', '色ごとの場面の数'));
+      IDX.labels.forEach(function (l) {
+        var n = es.filter(function (x) { return x.label === l; }).length;
+        if (!n) return;
+        var sp = el('span', 'd-' + l); sp.style.width = (100 * n / es.length) + '%'; bar.appendChild(sp);
+        var ci = el('li'); ci.appendChild(el('span', 'dot d-' + l)); ci.appendChild(document.createTextNode(' ' + lab(l) + ' ' + n)); counts.appendChild(ci);
+      });
+      head.appendChild(bar); head.appendChild(counts); sec.appendChild(head);
+      var cl = checklist(es); if (cl) sec.appendChild(cl);
+      var list = el('ol', 'scenes'), shown = 0;
+      list.setAttribute('aria-label', L('Scenes', '場面'));
+      es.forEach(function (x) { if (active[x.label] === false) return; shown++; list.appendChild(scene(x)); });
+      sec.appendChild(list);
+      if (!shown) sec.appendChild(el('p', 'empty', L('No scene in this episode has the colors you chose. Use the color buttons above to show them.', '選んだ色の場面はこの話にはありません。上の色のボタンで表示を切り替えられます。')));
+      $('live').textContent = h2.textContent + L(', ' + shown + ' scenes shown.', '、' + shown + ' 場面を表示。');
+      renderSeasonNote(data);
+      if (moved) {
+        document.documentElement.style.setProperty('--pick', ($('picker').offsetHeight + 8) + 'px');
+        if (head.getBoundingClientRect().top < $('picker').offsetHeight) head.scrollIntoView({ block: 'start' });
+      }
+    }).catch(function (e) {
+      if (mine !== token) return;
+      sec.innerHTML = ''; var p = el('p', 'empty', L('The scenes could not be loaded. ', '場面を読み込めませんでした。'));
+      var a = el('a', null, L('Reload the page', 'ページを再読み込み')); a.href = ''; p.appendChild(a); sec.appendChild(p);
+    });
+  }
+  function renderSeasonNote(data) {
+    var box = $('seasonnote'); box.innerHTML = '';
+    var n = data.season_note; if (!n) return;
+    var d = el('details', 'box');
+    d.appendChild(el('summary', null, L('Jesus in season ' + cur.season + ': how close to the Gospels', 'シーズン' + cur.season + 'のイエス像：どこまで福音書どおりか')));
+    d.appendChild(el('h3', null, L('Where it follows the Gospels', '福音書に沿うところ'))); d.appendChild(el('p', null, JA ? n.follows_ja : n.follows_en.replace(/^Where it follows the Gospels' picture: /, '')));
+    d.appendChild(el('h3', null, L('What it adds', '加えられているところ'))); d.appendChild(el('p', null, JA ? n.adds_ja : n.adds_en.replace(/^What it adds: /, '')));
+    box.appendChild(d);
+  }
+  function renderAbout() {
+    var w = work(), box = $('about'); box.innerHTML = '';
+    box.appendChild(el('h2', null, L('How this guide was made', 'このガイドの作り方')));
+    (JA ? w.about_ja : w.about_en).forEach(function (t) { box.appendChild(el('p', null, t)); });
+    box.appendChild(el('p', null, L('"Confidence" is how sure the label is. Bible references open this site\'s Reader (Berean Standard Bible, public domain). In Japanese they open the Freedom Bible (フリーダム・バイブル, eBible.org, public domain).',
+      '「確かさ」は、ラベルを付けた時の自信の度合いです。聖書の引用は、パブリックドメインの日本語訳「フリーダム・バイブル」（eBible.org）にリンクしています。')));
+    box.appendChild(el('p', null, L('An invented scene is not a mistake. It is where the makers imagined what the Bible does not say. If what you see on screen differs from this guide, the screen is right: please tell us with the feedback button.',
+      '創作の場面は、間違いという意味ではありません。聖書に書かれていない部分を、作り手が想像で補ったところです。見ていて違うところがあれば、画面の方が正しい情報です。フィードバックのボタンから教えてください。')));
+    box.appendChild(el('p', null, L('The scene descriptions are written in our own words. This page has no dialogue transcripts, images or video from the series. Jesus\'s words from the Gospels are given in the Berean Standard Bible (public domain), not in the words the series uses. A line Jesus says that the Gospels do not have is summarized in a few words, with the review that reports it in its sources.',
+      '場面の説明は、私たちが自分の言葉で書いたものです。番組の台詞の書き起こし、画像、映像は載せていません。福音書のイエスの言葉は、番組の言い回しではなく、パブリックドメインの「フリーダム・バイブル」の本文で示しています。福音書にないイエスの台詞は短くまとめ、それを伝えるレビューを出典に挙げています。')));
+    box.appendChild(el('p', null, L('Open Scripture Systems is not connected with the makers or distributors of these series, and they have not reviewed or endorsed this guide. The series names are used only to say which series a scene belongs to.',
+      'Open Scripture Systems は、これらの作品の制作者や配給会社とは関係がなく、このガイドは制作者の確認や推薦を受けたものではありません。作品名は、どの作品の場面かを示すためだけに使っています。')));
+    box.appendChild(el('h2', null, L('Sources and thanks', '出典と謝辞')));
+    var ul = el('ul');
+    w.credits.forEach(function (c) { var li = el('li'), a = ext(el('a', null, c.what)); a.href = c.url; a.lang = 'en'; li.appendChild(a); ul.appendChild(li); });
+    var fb = el('li'), fa = ext(el('a', null, L('Freedom Bible (Japanese, public domain, eBible.org): the Japanese verse links', 'フリーダム・バイブル（パブリックドメイン、eBible.org）：日本語の聖書箇所へのリンク')));
+    fa.href = 'https://ebible.org/jpnm/'; fb.appendChild(fa); ul.appendChild(fb);
+    ul.appendChild(el('li', null, L('Each scene\'s own historical sources (Josephus, the Mishnah, excavation reports and others) are listed under "Sources" on the scene.', '場面ごとの歴史の資料（ヨセフス、ミシュナ、発掘報告など）は、各場面の「出典」に載せています。')));
+    box.appendChild(ul);
+    var p = el('p', null, L('This guide is part of the ', 'このガイドは、'));
+    var a = el('a', null, L('Translation Benchmark', '翻訳ベンチマーク')); a.href = '../translation-benchmark/'; p.appendChild(a);
+    p.appendChild(document.createTextNode(L(' (BB-Screen), which is still being designed.', '（BB-Screen）の一部で、まだ設計中です。')));
+    box.appendChild(p);
+  }
+
+  $('season').addEventListener('change', function () { cur.season = +$('season').value; cur.episode = -1; show(false); });
+  addEventListener('hashchange', function () { if (parseHash()) show(true); });
+  function show(moved) {
+    var focusEp = document.activeElement && $('picker').contains(document.activeElement) && document.activeElement.tagName === 'BUTTON';
+    renderWorks(); renderLegend(); renderSeasons(); renderEps(); renderAbout(); renderEpisode(moved);
+    if (focusEp) { var b = $('eps').querySelector('[aria-current="true"]'); if (b) b.focus(); }
+  }
+  fetch('./data/index.json').then(function (r) { return r.json(); }).then(function (d) {
+    IDX = d; parseHash(); show(false);
+  }).catch(function () { $('loading').textContent = L('The guide could not be loaded. Reload the page, or try a newer browser.', 'ガイドを読み込めませんでした。ページを再読み込みするか、新しいブラウザでお試しください。'); });
+  $('loading').textContent = L('Loading the scenes.', '場面を読み込んでいます。');
+})();
+</script>

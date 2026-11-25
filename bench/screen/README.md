@@ -1,7 +1,14 @@
 # BB-Screen (planned)
 
 Rates screen adaptations of Scripture (The Chosen; Angel Studios' The Book of Acts / Testament) scene by scene.
-Nothing is implemented here yet.
+No rating is implemented here yet. The scene data is here and is shown, as a draft, by the Lab's Screen Guide
+(`lab/screen-guide/`, page `frontends/home/lab-screen-guide.html`).
+
+`data/`: one file per work and season (`the-chosen-s1.json` to `-s6.json`, `testament-s1.json`), copied from the hub
+with `python3 scripts/export_screen_guide.py --sync <hub>/docs/research/oss-bb` (the hub's working notes are left out).
+The hub stays the place they are edited; run the sync again after a change there. `build_site.py` turns them into
+the small files the page fetches (`scripts/export_screen_guide.py`), and `tests/test_screen_guide.py` checks that every
+season and scene is kept.
 
 Measures named so far (Kentaro's decision, 2026-11-25): scripture share, invented share, conflicts with the text,
 chronology, and the share of Jesus's speech that is Gospel text.

@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-11-25",
+  "en": "A Screen Guide in the Lab, marked under construction: scene by scene through The Chosen (six seasons) and Testament (Season 1), it shows what comes from the Bible, what history supports and what was invented, with sources. It is made for a phone held while you watch. No one from the group has watched these episodes for the guide yet: the labels come from published reviews and summaries, and Seasons 2 to 6 of The Chosen and Testament are drafts.",
+  "ja": "ラボに「聖書ドラマ視聴ガイド」を加えました（準備中）。「チョーズン」（6シーズン）と「テスタメント」（シーズン1）の場面ごとに、聖書に書かれていること、歴史の裏付けがあること、創作されたことを、出典とともに示します。見ながらスマートフォンで使えるように作りました。このガイドのために、私たちはまだ番組を見ていません。ラベルは公開されているレビューとあらすじから付けたもので、チョーズンのシーズン2から6とテスタメントは下書きです。"
+ },
+ {
+  "date": "2026-11-25",
   "en": "The Study Workspace now opens with the Freedom Bible (フリーダム・バイブル) as its Japanese text: a public domain translation from eBible.org that is still a draft, in all 66 books. Its words have no links to the Greek or Hebrew. The Kougo-yaku is one tab behind it, and a layout you already arranged stays as it was.",
   "ja": "ワークスペースは、日本語本文としてフリーダム・バイブルを最初に開くようになりました。eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。全66書があります。語とギリシア語・ヘブライ語の対応はありません。口語訳はそのすぐ後ろのタブにあります。すでに並べた配置はそのままです。"
  },
