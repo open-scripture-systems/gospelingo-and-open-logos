@@ -20,14 +20,16 @@
     <span id="chLabel" aria-live="polite"></span>
     <button id="nextCh" class="icon" aria-label="次の章">›</button>
   </div>
-  <div class="seg" role="group" aria-label="表示言語" id="langSeg">
-    <button data-lang="ja">日本語</button><button data-lang="en">EN</button><button data-lang="both">日英</button>
-  </div>
   <label class="lay"><span id="layLabel"></span>
     <select id="layoutPick" aria-label="レイアウト"></select>
   </label>
-  <button id="bigText" class="bigbtn" type="button" aria-pressed="false"><span class="glyph" aria-hidden="true">Aa</span><span class="lbl"></span></button>
   <label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"> <span id="flagLabel"></span></label>
+  <div class="wsctl" data-ows-controls>
+    <div class="seg" role="group" aria-label="表示言語" id="langSeg">
+      <button data-lang="ja" data-ows-control="lang">日本語</button><button data-lang="en" data-ows-control="lang">EN</button><button data-lang="both" data-ows-control="lang">日英</button>
+    </div>
+    <button id="bigText" class="bigbtn" type="button" aria-pressed="false" data-ows-control="big"><span class="glyph" aria-hidden="true">Aa</span><span class="lbl"></span></button>
+  </div>
 </header>
 <div role="region" id="notices" aria-label="お知らせ">
   <div id="draftBanner" class="banner" hidden></div>

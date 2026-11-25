@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system</title>
+<!-- The live examples of the Open Scripture Systems design system. scripts/build_site.py publishes this page at /design/
+     with the real header, header controls and footer, the tokens (design/tokens.css) and the components (design/components.css).
+     Opened straight from the repo it has no header and no tokens: build the site (make preview) to see it as it is. -->
+<style>
+/* Layout of this page only: swatch grid and the specimen boxes. Colors come from the tokens. */
+.sw { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.sw li { border: 1px solid var(--rule); border-radius: var(--r-md); overflow: hidden; background: var(--sheet); font-size: 14px; }
+.sw i { display: block; height: 48px; border-bottom: 1px solid var(--rule); }
+.sw code { display: block; padding: 6px 10px; font: 500 14px var(--mono); }
+.spec { margin: 16px 0 0; display: grid; gap: 14px; }
+.spec > * { margin: 0; }
+.spec .greek { font: 400 24px/1.4 var(--greek); }
+.spec .hebrew { font: 400 28px/1.4 var(--hebrew); direction: rtl; text-align: left; }
+.spec .jaserif { font: 400 22px/1.6 var(--ja-serif); }
+.spec .jasans { font: 400 18px/1.6 var(--ja-sans); }
+.spec .mono { font: 400 15px var(--mono); }
+.spec small { display: block; font: 500 14px var(--font-ui); color: var(--ink-2); }
+.demo-bar { margin: 16px 0 0; padding: 12px; border: 1px dashed var(--rule); border-radius: var(--r-md); background: var(--sheet); }
+.demo-bar .a2bar { margin: 0; padding: 0; max-width: none; }
+</style>
+</head>
+<body class="ows-page">
+<div class="wrap">
+  <p><span class="ows-label ows-label-beta">For contributors</span></p>
+  <h1>Design system</h1>
+  <p class="ows-lede">How every page of Open Scripture Systems looks and behaves. Use these parts as they are; do not invent new colors or controls.</p>
+  <p>The rules are in the repository, in the design folder: README.md for when to use what, tokens.css for every color, size and font, components.md for each part below.</p>
+
+  <h2 id="controls">Header controls</h2>
+  <p>Every page built from the source repository has the same three controls in the top right corner: English, Japanese, and larger text (the Study Workspace has its own language switch, with English and Japanese side by side, in the same place). They are in this page's own header above. A copy:</p>
+  <div class="demo-bar"><div class="a2bar a2bar-home">__CONTROLS__</div></div>
+  <ul>
+    <li>The language buttons open the same page in the other language and remember the choice on this device.</li>
+    <li>Larger text makes everything on the page a quarter bigger, in English and in Japanese, and is remembered on this device.</li>
+    <li>On a phone the larger text button shows Aa only; screen readers still hear its full name.</li>
+  </ul>
+
+  <h2 id="color">Color</h2>
+  <p>Every color has a name. Light and dark mode change the values, never the names.</p>
+  <ul class="sw">
+    <li><i style="background: var(--paper)"></i><code>--paper</code></li>
+    <li><i style="background: var(--sheet)"></i><code>--sheet</code></li>
+    <li><i style="background: var(--ink)"></i><code>--ink</code></li>
+    <li><i style="background: var(--ink-2)"></i><code>--ink-2</code></li>
+    <li><i style="background: var(--accent)"></i><code>--accent</code></li>
+    <li><i style="background: var(--focus)"></i><code>--focus</code></li>
+    <li><i style="background: var(--brand)"></i><code>--brand</code></li>
+    <li><i style="background: var(--scripture)"></i><code>--scripture</code></li>
+    <li><i style="background: var(--added)"></i><code>--added</code></li>
+    <li><i style="background: var(--conflict)"></i><code>--conflict</code></li>
+    <li><i style="background: var(--draft-bg)"></i><code>--draft-bg</code></li>
+    <li><i style="background: var(--feature-bg)"></i><code>--feature-bg</code></li>
+  </ul>
+
+  <h2 id="type">Type and fonts</h2>
+  <div class="spec">
+    <p style="font: 650 var(--fs-display)/var(--lh-tight) var(--display)">Heading one<small>--display, --fs-display</small></p>
+    <p style="font: 650 var(--fs-lg) var(--display)">Heading two<small>--display, --fs-lg</small></p>
+    <p class="ows-lede">A lede paragraph says what the page is for in one or two sentences.<small>--body, --fs-md</small></p>
+    <p>Body text is 16 pixels with a line height of 1.6, and lines stop at about 62 characters.<small>--body, --fs-base</small></p>
+    <p class="greek" lang="grc">Ἐν ἀρχῇ ἦν ὁ λόγος<small>--greek</small></p>
+    <p class="hebrew" lang="hbo">בְּרֵאשִׁית בָּרָא אֱלֹהִים<small>--hebrew</small></p>
+    <p class="jaserif" lang="ja">初めに言があった。<small>--ja-serif</small></p>
+    <p class="jasans" lang="ja">みことば工房へようこそ。<small>--ja-sans</small></p>
+    <p class="mono">G3056 H1697<small>--mono</small></p>
+  </div>
+
+  <h2 id="buttons">Buttons</h2>
+  <div class="ows-row">
+    <a class="ows-btn ows-btn-main" href="#buttons">Main action</a>
+    <a class="ows-btn" href="#buttons">Other action</a>
+    <button class="ows-btn" type="button" disabled>Not available</button>
+  </div>
+  <p>One main action per screen at most. Every button is at least 44 pixels tall.</p>
+
+  <h2 id="cards">Cards</h2>
+  <ul class="ows-cards">
+    <li><a class="ows-card" href="#cards"><b>Word Study</b><span>A card that is a link: the name on the left, what it helps you do on the right.</span></a></li>
+    <li class="ows-card"><b>A plain card</b><p class="ows-muted">For a group of facts that belong together.</p></li>
+  </ul>
+
+  <h2 id="verse">Verse block</h2>
+  <blockquote class="ows-verse">
+    <p lang="ja">初めに言があった。言は神と共にあった。言は神であった。</p>
+    <cite>John 1:1, Kougo-yaku (1955)</cite>
+  </blockquote>
+  <blockquote class="ows-verse">
+    <p>In the beginning was the Word, and the Word was with God, and the Word <span class="ows-added">was</span> God.</p>
+    <cite>John 1:1, a demonstration: the word in italics is marked as added</cite>
+  </blockquote>
+
+  <h2 id="chips">Original-language words</h2>
+  <ul class="ows-chips">
+    <li><a class="ows-chip" href="#chips"><span class="w" lang="grc">λόγος</span><span class="g">word</span><span class="n">G3056</span></a></li>
+    <li><a class="ows-chip" href="#chips"><span class="w" lang="grc">ἀγάπη</span><span class="g">love</span><span class="n">G26</span></a></li>
+    <li><a class="ows-chip" href="#chips"><span class="w" lang="hbo">דָּבָר</span><span class="g">word</span><span class="n">H1697</span></a></li>
+  </ul>
+
+  <h2 id="labels">Labels</h2>
+  <p class="ows-row" style="margin-top: 16px">
+    <span class="ows-label ows-label-scripture">Scripture</span>
+    <span class="ows-label ows-label-added">Added</span>
+    <span class="ows-label ows-label-conflict">Conflicts</span>
+    <span class="ows-label ows-label-draft">Draft</span>
+    <span class="ows-label ows-label-beta">Under construction</span>
+  </p>
+  <p>A label says what a piece of text is. Color is never the only sign: every label has a word, and added text also has a dashed border.</p>
+
+  <h2 id="tables">Tables</h2>
+  <div class="ows-table-wrap">
+    <table class="ows-table">
+      <caption>Open texts used on this site</caption>
+      <thead><tr><th scope="col">Text</th><th scope="col">Language</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><td>SBLGNT</td><td>Greek</td><td>CC BY 4.0</td></tr>
+        <tr><td>Bungo-yaku (1917)</td><td>Japanese</td><td>Public domain</td></tr>
+        <tr><td>World English Bible</td><td>English</td><td>Public domain</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="notes">Notes</h2>
+  <div class="ows-note"><p>A note gives context the reader may need, such as where a text comes from.</p></div>
+  <p class="ows-note-small">A small note is for a line under a section, such as when it was last checked.</p>
+
+  <h2 id="draft">Draft banner</h2>
+  <div class="ows-draft" role="note"><p>Draft. This is machine work that a person has not checked yet.</p></div>
+  <p>Anything machine-made or not yet checked carries this banner at its top.</p>
+
+  <h2 id="feature">Feature panel</h2>
+  <div class="ows-feature">
+    <h3>Study Workspace</h3>
+    <p>One thing shown as an app, so it reads as a different kind of thing from the cards around it.</p>
+    <div class="ows-row" style="margin-top: 12px"><a class="ows-btn" href="#feature">Open it</a></div>
+  </div>
+
+  <h2 id="footer">Footer</h2>
+  <p>The footer at the bottom of this page is the same on every page: sources and licences, no data collected, updates, and the group's name.</p>
+</div>
+</body>
+</html>

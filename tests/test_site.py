@@ -55,7 +55,7 @@ class SiteTests(unittest.TestCase):
         for folder in LAB:
             s = page(folder)
             self.assertIn('Under construction, beta', s, folder)
-            self.assertIn('class="owslang-btn" lang="ja">日本語</button>', s, folder)
+            self.assertIn('data-lang="ja" lang="ja" aria-pressed="false">日本語</button>', s, folder)  # the header controls (design/)
             self.assertIn('<link rel="canonical" href="https://open-scripture-systems.github.io/%s/">' % folder, s)
             self.assertTrue(os.path.exists(os.path.join(SITE, 'ja', folder, 'index.html')), folder)
             flat = re.sub(r'<[^>]+>', ' ', s.split('<div class="wrap"', 1)[1])
@@ -248,7 +248,7 @@ class SiteTests(unittest.TestCase):
     def test_every_page_has_the_larger_text_button_and_no_maker_credit(self):
         for folder in GROUP + TOOLS + ['sources']:
             s = page(folder)
-            self.assertEqual(s.count('<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button>'), 1, folder)
+            self.assertEqual(s.count('class="owsbig-btn" data-ows-control="big" aria-pressed="false">'), 1, folder)  # design/components.md
             self.assertIn("localStorage.getItem('ows-text')", s, folder)
             for credit in ('Made by', 'Acts 2 Network', 'Acts2 Network', 'Compiled by', 'Kentaro'):
                 self.assertNotIn(credit, s, (folder, credit))
@@ -257,7 +257,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates'])
+        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:
@@ -274,7 +274,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('\u2013', text)
         for folder in GROUP + TOOLS + ['sources']:
             s = page(folder)
-            self.assertEqual(s.count('class="owslang-btn" lang="ja">日本語</button>'), 1, folder)
+            self.assertEqual(s.count('data-lang="ja" lang="ja" aria-pressed="false">日本語</button>'), 1, folder)
             self.assertTrue(os.path.exists(os.path.join(SITE, 'ja', folder, 'index.html')), folder)
 
     def test_every_static_link_and_asset_resolves(self):

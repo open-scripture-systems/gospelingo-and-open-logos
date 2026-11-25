@@ -6,15 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: a short shelf of tools. A plain statement of what this is, then one row per tool with what it helps you see. */
-:root {
-  --paper: #f3f5f7; --sheet: #ffffff; --ink: #1c2430; --ink-2: #4a5566; --rule: #d9dee5; --focus: #2f5fb3; --accent: #2f62ad;
-  --greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
-  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff; --accent: #8fb3ff; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --paper: #12161c; --sheet: #1a2028; --ink: #e6eaf0; --ink-2: #a4aebb; --rule: #2c3540; --focus: #8fb3ff; --accent: #8fb3ff; color-scheme: dark; }
+/* Colors, fonts and sizes come from design/tokens.css, which the build puts in every page. */
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 56px;
@@ -43,25 +35,25 @@ h2 + ul { margin-top: 12px; }
 .sub { margin: 4px 0 0; color: var(--ink-2); max-width: 62ch; }
 /* The all-in-one workspace is shown as an app on purpose, so it reads as a different kind of thing from the single tools. */
 .allin { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 18px; align-items: center; margin: 26px 0 0;
-  padding: 20px; border-radius: 16px; background: #13263d; color: #eef4fb; }
-.allin .kicker { margin: 0; font: 600 13px var(--body); letter-spacing: .06em; color: #a9c7e8; }
-.allin h2 { margin: 2px 0 6px; font-size: 24px; color: #fff; }
-.allin p { margin: 0; color: #d6e2ef; max-width: 56ch; }
-.allin p.allin-lead { color: #fff; font-weight: 600; margin-bottom: 6px; }
-.allin-go { display: inline-block; margin-top: 14px; padding: 12px 20px; border-radius: 999px; background: #ffd166; color: #13263d;
+  padding: 20px; border-radius: 16px; background: var(--feature-bg); color: var(--feature-ink); }
+.allin .kicker { margin: 0; font: 600 13px var(--body); letter-spacing: .06em; color: var(--feature-kicker); }
+.allin h2 { margin: 2px 0 6px; font-size: 24px; color: var(--on-brand); }
+.allin p { margin: 0; color: var(--feature-muted); max-width: 56ch; }
+.allin p.allin-lead { color: var(--on-brand); font-weight: 600; margin-bottom: 6px; }
+.allin-go { display: inline-block; margin-top: 14px; padding: 12px 20px; border-radius: 999px; background: var(--feature-cta); color: var(--feature-cta-ink);
   font-weight: 700; text-decoration: none; }
-.allin-go:hover { background: #ffe08f; }
-.allin-go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.allin-go:hover { background: var(--feature-cta-hover); }
+.allin-go:focus-visible { outline: 3px solid var(--on-brand); outline-offset: 3px; }
 .allin-pic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 110px; }
-.allin-pic i { border-radius: 6px; background: #2a4a6e; border: 1px solid #4a7099; }
-.allin-pic i:first-child { grid-row: span 2; background: #34597f; }
+.allin-pic i { border-radius: 6px; background: var(--feature-tile); border: 1px solid var(--feature-tile-line); }
+.allin-pic i:first-child { grid-row: span 2; background: var(--feature-tile-2); }
 @media (max-width: 560px) { .allin { grid-template-columns: minmax(0, 1fr); } .allin-pic { display: none; } }
 .homelogo { margin: 8px 0 4px; } .homelogo img { display: block; }
 .note { margin-top: 24px; font-size: 13px; color: var(--ink-2); }
 /* The demo video: the one in the reader's language shows, the other is a link. Nothing downloads until Play (preload none). */
 .demo { margin: 26px 0 0; }
 .demo h2 { margin: 0 0 10px; }
-.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; border: 1px solid var(--rule); }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ows-video-bg); border-radius: 12px; border: 1px solid var(--rule); }
 .demo figcaption { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); max-width: 62ch; }
 .demo figcaption a { color: var(--accent); }
 html[lang="ja"] .demo-en { display: none; }
