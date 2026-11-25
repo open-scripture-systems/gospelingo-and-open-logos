@@ -25,7 +25,7 @@ def jpnm(path):
         m = re.match(r"\\v (\d+)\s*(.*)", line)
         if m:
             v = int(m.group(1)); line = m.group(2); out[(ch, v)] = ""
-        elif v is None or re.match(r"\\(id|ide|h|toc\d|mt\d|s\d?|r)\b", line):
+        elif v is None or re.match(r"\\(id|ide|h|toc\d|mt\d|s\d?|r|ms\d?|mr|sp|d|cl|cp)\b", line):  # headings, speaker labels, psalm titles
             continue
         for f in re.findall(r"\\f \+ (.*?)\\f\*", line):
             f = re.sub(r"\\fr [\d:\-, ]+", "", f)

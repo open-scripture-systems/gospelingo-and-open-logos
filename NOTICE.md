@@ -12,6 +12,7 @@ Word of God Workshop (みことば工房), by Open Scripture Systems, formerly O
 | Berean Standard Bible and Berean interlinear tables, https://berean.bible | English renderings aligned to Greek | Public domain |
 | unfoldingWord Literal Text (ULT), https://git.door43.org/unfoldingWord/en_ult | English renderings aligned to Greek | CC BY-SA 4.0 |
 | unfoldingWord Simplified Text (UST), https://git.door43.org/unfoldingWord/en_ust | English renderings aligned to Greek | CC BY-SA 4.0 |
+| Freedom Bible (フリーダム・バイブル, eBible.org jpnm), https://ebible.org/details.php?id=jpnm | Japanese text in the Study Workspace (all 66 books, a draft translation, no word alignment) and in Freedom Bible Review | Public domain (https://ebible.org/jpnm/copyright.htm, read 2026-11-25) |
 
 Anything derived from the ULT or UST is shared under CC BY-SA 4.0. Copyrighted translations (ESV, NIV
 and others) are not used. No data, text or interface from Logos Bible Software is used.

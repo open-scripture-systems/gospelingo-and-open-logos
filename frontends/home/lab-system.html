@@ -1,0 +1,73 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Translation System</title>
+<style>
+/* Layout: one beta project page. The "under construction" box says what exists today before anything else,
+   then what the project is for, the five stages, the guardrails, the open questions and who decides. */
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: 0; }
+h2 { font-size: 22px; margin: 40px 0 0; }
+h3 { font-size: 17px; margin: 0; }
+p { max-width: 62ch; margin: 12px 0 0; }
+p.lede { font-size: 18px; margin-top: 16px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.crumb { margin: 0 0 12px; font-size: 15px; }
+.status { margin: 20px 0 0; padding: 16px 20px; border-radius: 16px; border: 2px dashed var(--ink-2); background: var(--sheet); max-width: 62ch; }
+.status p { margin: 6px 0 0; }
+.status p:first-child { margin-top: 0; font-weight: 650; }
+ol.stages { list-style: none; counter-reset: st; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+ol.stages li { counter-increment: st; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+ol.stages h3::before { content: counter(st) ". "; }
+ol.stages p { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+ul.list { margin: 12px 0 0; padding-left: 1.3em; max-width: 62ch; display: grid; gap: 6px; }
+.note { margin-top: 32px; font-size: 14px; color: var(--ink-2); }
+</style>
+
+<div class="wrap">
+  <p class="crumb"><a href="../">Lab</a></p>
+  <h1>Translation System</h1>
+  <p class="lede">A proposal for a method of translating the Bible for a reader's own language and culture, while keeping the history and making the original context visible.</p>
+  <p>Working name: Master Translation System (MTS).</p>
+
+  <div class="status" role="note">
+    <p>Under construction, beta.</p>
+    <p>What exists today: this proposal, the five stages below, and the open questions. No text made with it is published here.</p>
+  </div>
+
+  <h2>What it is for</h2>
+  <p>Many readers meet barriers of language and culture before they meet the message itself. The system aims to lower those barriers, so that people can hear the Bible in words they understand.</p>
+  <p>It does not aim to lower the offense of the cross. Sin, repentance, the cross, and salvation in Christ alone stay as the text says them.</p>
+
+  <h2>Five stages</h2>
+  <ol class="stages">
+    <li><h3>Source text and variants</h3><p>Start from the Greek and Hebrew. List every place where the editions differ, so no reading is chosen silently.</p></li>
+    <li><h3>Make the context visible</h3><p>Set out what each word means and the world the text was first said in: who, where, when, and the Jewish setting. The history stays in the text. What the first readers knew is shown in notes beside it.</p></li>
+    <li><h3>Reader profile</h3><p>Decide who a rendering is for: their language, background and way of speaking. People make this decision, because it decides how far the rendering moves toward the reader.</p></li>
+    <li><h3>Rendering for the reader</h3><p>Render the passage for that reader. Every word added for clarity is marked as added, and every word traces back to the source.</p></li>
+    <li><h3>People review</h3><p>A named reviewer accepts, changes or rejects each verse. The editors of each translation, and the churches, decide. Each output can be rated with the <a href="../translation-benchmark/">Translation Benchmark</a> so its trade-offs can be seen.</p></li>
+  </ol>
+
+  <h2>Guardrails</h2>
+  <ul class="list">
+    <li>Add nothing to the word and take nothing away.</li>
+    <li>Scripture in its original languages is the final authority. The Apostles' Creed and the Nicene Creed serve as guardrails.</li>
+    <li>Nothing a computer drafts is presented as Scripture. It is labelled as a draft until people have checked it.</li>
+    <li>God draws people to himself. The system is a tool that serves people's hearing of the word.</li>
+  </ul>
+
+  <h2>Open questions</h2>
+  <ul class="list">
+    <li>How much context belongs in the text and how much in notes beside it.</li>
+    <li>Which readers to begin with. Japanese is the first language the group works in.</li>
+    <li>How reviewers are found, trained and kept accountable.</li>
+    <li>How a computer's part in a draft is shown to readers.</li>
+  </ul>
+
+  <h2>Who decides</h2>
+  <p>The system drafts and people decide. The editors of each translation, and the churches, have the final word.</p>
+  <p class="note">Part of the <a href="../">Lab</a> of Open Scripture Systems. Everyone who helps agrees to the statement of faith on the <a href="../../join/#faith">Join us page</a>.</p>
+</div>

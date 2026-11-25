@@ -115,15 +115,24 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(co["lab"], {"12": "13:12-13", "13": "13:14"})
         self.assertTrue(co["v"]["13"].startswith("The grace of the Lord Jesus Christ"))
         self.assertEqual(self.manifest["books"]["2Co"]["verses"]["13"], 13)
-        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14", "kjv": "1:14", "web": "1:14"})
+        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14", "kjv": "1:14", "web": "1:14", "jpnm": "1:14"})
         # the WEB prints the doxology of Romans after 14:23; every text points at where the other has it
-        self.assertEqual(notes["Rom.16.25"], {"web": "14:24"})
+        self.assertEqual(notes["Rom.16.25"], {"web": "14:24", "jpnm": "14:24"})  # the Freedom Bible is numbered like the WEB
         self.assertEqual(notes["Rom.14.24"]["kjv"], "16:25")
         self.assertTrue(load("t/web/Rom/14.json")["v"]["24"].startswith("Now to him who is able"))
         self.assertEqual(self.manifest["books"]["Rom"]["verses"]["14"], 26)
 
     def test_five_versions_for_the_parallel_panel(self):
-        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "hbo"])
+        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "jpnm", "hbo"])
+        # フリーダム・バイブル: all 66 books (no book list), labelled a draft with no word alignment; notes and headings cut out
+        jpnm = self.manifest["texts"]["jpnm"]
+        self.assertNotIn("books", jpnm)
+        self.assertIn("no links to the Greek or Hebrew", jpnm["note"]["en"])
+        self.assertTrue(load("t/jpnm/Jhn/1.json")["v"]["1"].startswith("初めに言葉があった。"))
+        self.assertNotIn("κατέλαβεν", load("t/jpnm/Jhn/1.json")["v"]["5"])   # its footnote is not shown
+        self.assertNotIn("25", load("t/jpnm/Rom/16.json")["v"])               # a verse holding only a footnote is dropped
+        self.assertTrue(load("t/jpnm/Gen/1.json")["v"]["1"])
+        self.assertEqual(load("t/jpnm/2Co/13.json")["lab"], {"12": "13:12-13", "13": "13:14"})
         # 電網聖書 is a 13-book draft: the manifest says which books, and John 3:16 reads as the draft does
         self.assertEqual(len(self.manifest["texts"]["denmo"]["books"]), 13)
         self.assertNotIn("Rom", self.manifest["texts"]["denmo"]["books"])
@@ -138,7 +147,7 @@ class DataLayer(unittest.TestCase):
         self.assertIn("prayer and fasting", load("t/kjv/Mat/17.json")["v"]["21"])
         for tid, n in self.manifest["stats"]["texts"].items():
             if tid != "grc":
-                self.assertGreater(n, 5500 if tid == 'denmo' else 7900, tid)  # a whole New Testament each; 電網聖書 is 13 books
+                self.assertGreater(n, 5500 if tid == 'denmo' else 7900, tid)  # a whole New Testament each (the OT adds more); 電網聖書 is 13 books
         for tid in ("bungo", "web", "kjv"):                      # 2 Corinthians 13 lines up with the Greek numbers
             self.assertEqual(load(f"t/{tid}/2Co/13.json")["lab"], {"12": "13:12-13", "13": "13:14"}, tid)
 

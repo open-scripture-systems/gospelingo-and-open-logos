@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-11-25",
+  "en": "The Study Workspace now has the Freedom Bible (フリーダム・バイブル) as another Japanese text: a public domain translation from eBible.org that is still a draft, in all 66 books. Its words have no links to the Greek or Hebrew.",
+  "ja": "ワークスペースの日本語本文に、フリーダム・バイブルを加えました。eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。全66書があります。語とギリシア語・ヘブライ語の対応はありません。"
+ },
+ {
+  "date": "2026-11-25",
+  "en": "A Lab for projects that are still being designed, with two pages marked under construction: a Translation Benchmark for rating Bible translations in the open, and a Translation System for translating with the context made visible. Each page says what exists today.",
+  "ja": "まだ設計中の取り組みを置く「ラボ」を作りました。「準備中」と表示した二つのページがあります。聖書の翻訳を公開の方法で評価する「翻訳ベンチマーク」と、文脈を見えるようにして訳す「翻訳システム」です。どのページにも、いまあるものを書いています。"
+ },
+ {
   "date": "2026-11-23",
   "en": "The home page is now the home of Open Scripture Systems, the volunteer group behind this site, with a Join us page for people who read Japanese, people who read Greek, and designers. The list of tools, Word of God Workshop, has its own page; every earlier link still works.",
   "ja": "ホームが、このサイトを作っているボランティアの集まり Open Scripture Systems の紹介になりました。日本語が読める方、ギリシア語が読める方、デザイナーの方に向けた「参加する」ページもあります。道具の一覧（みことば工房）は専用のページに移りました。これまでのリンクはすべてそのまま使えます。"

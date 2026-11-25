@@ -4,6 +4,7 @@ import json, os, re, shutil, subprocess, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 GROUP = ['', 'workshop', 'join']  # the group home at the site root, the workshop's list of tools, and Join us
+LAB = ['lab', 'lab/translation-benchmark', 'lab/translation-system']  # beta projects, each marked under construction
 TOOLS = ['compare', 'reader', 'word-study', 'hebrew', 'wheel', 'companion', 'workbench', 'lens', 'finder', 'factbook']
 
 
@@ -46,6 +47,27 @@ class SiteTests(unittest.TestCase):
             self.assertIn('<a class="formgo form-en" href="%s">Open the form</a>' % en, join)
             self.assertIn('<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % ja, join)
             self.assertIn('html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }', join)
+
+    def test_lab_pages_say_under_construction_and_promise_nothing(self):
+        home, shelf = page(), page('workshop')
+        self.assertIn('href="./lab/"', home)
+        self.assertIn('href="../lab/"', shelf)
+        for folder in LAB:
+            s = page(folder)
+            self.assertIn('Under construction, beta', s, folder)
+            self.assertIn('class="owslang-btn" lang="ja">日本語</button>', s, folder)
+            self.assertIn('<link rel="canonical" href="https://open-scripture-systems.github.io/%s/">' % folder, s)
+            self.assertTrue(os.path.exists(os.path.join(SITE, 'ja', folder, 'index.html')), folder)
+            flat = re.sub(r'<[^>]+>', ' ', s.split('<div class="wrap"', 1)[1])
+            for word in ('coming soon', 'Coming soon', 'will be released', 'next month', 'next year', 'roadmap', 'Kentaro', '\u2014'):
+                self.assertNotIn(word, flat, (folder, word))
+        for folder in LAB[1:]:  # the project pages say what exists today before anything else
+            s = page(folder)
+            self.assertIn('What exists today', s)
+            self.assertLess(s.index('What exists today'), s.index('<h2>'))
+        # the /ja/ redirects of the nested pages point back at the right folder
+        self.assertIn('../../../lab/translation-benchmark/', open(os.path.join(SITE, 'ja', 'lab', 'translation-benchmark', 'index.html'), encoding='utf8').read())
+        self.assertIn('../../lab/', open(os.path.join(SITE, 'ja', 'lab', 'index.html'), encoding='utf8').read())
 
     def test_demo_videos_are_off_the_site_while_held(self):
         import sys
@@ -235,7 +257,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in GROUP + TOOLS + ['sources', 'updates'])
+        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:
