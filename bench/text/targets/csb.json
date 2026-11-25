@@ -1,0 +1,14 @@
+{
+ "id": "csb",
+ "name": "Christian Standard Bible",
+ "language": "en",
+ "year": 2017,
+ "publisher": "Holman Bible Publishers",
+ "licence": "Copyright Holman; no AI clause read.",
+ "can_publish_text": false,
+ "kind": "translation",
+ "source_url": "https://scripture.api.bible/",
+ "base_text": "",
+ "notes": "needs permission. Metadata copied from the hub targets.json (bench-targets), 2026-11-25; licence line relayed, not checked by this session. Text not yet delivered.",
+ "text_source": "API.Bible via hub tools/oss_bb (bench-targets session); private folder outside the repo; scores only, per API.Bible terms"
+}
