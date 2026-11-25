@@ -1,3 +1,5 @@
+Word of God Workshop (みことば工房), by Open Scripture Systems, formerly Open Word Study: https://open-scripture-systems.github.io/ (earlier at https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/, which redirect)
+
 # Data sources and licences
 
 | Source | Used for | Licence |
@@ -33,3 +35,9 @@ check the Bible references in the few OSS-written notes (mts/oss_notes.json).
 
 Anything derived from the ULT or UST is shared under CC BY-SA 4.0. Copyrighted translations (ESV, NIV
 and others) are not used. From Logos Bible Software only the SBLGNT text (CC BY 4.0) is used, as above; no other data, text or interface.
+
+## Code licence
+
+The code in this repository is under the MIT licence (see LICENSE). The data above keeps its own terms;
+the MIT licence does not cover it. The tools are free to use: no charge, no ads, no login.
+The study workspace has its own fuller list in SOURCES.md.

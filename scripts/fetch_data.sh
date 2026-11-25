@@ -44,3 +44,26 @@ curl -sSL -o data/raw/jpnm/jpnm_usfm.zip https://ebible.org/Scriptures/jpnm_usfm
 for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/csv-unicode/strongs/with-parsing/$b.csv; done
 curl -sSL -o data/raw/jpn-kougo/jpn-kougo.osis.xml https://raw.githubusercontent.com/seven1m/open-bibles/master/jpn-kougo.osis.xml
 mkdir -p data/raw/engwebp && curl -sSL -o data/raw/engwebp/engwebp_vpl.zip https://ebible.org/Scriptures/engwebp_vpl.zip && unzip -o -q data/raw/engwebp/engwebp_vpl.zip -d data/raw/engwebp/vpl
+
+# Study workspace (scripts/build_workspace.py): the Bungo-yaku and the KJV, both listed as public domain upstream.
+mkdir -p data/raw/open-bibles
+for f in jpn-bungo.osis.xml eng-kjv.osis.xml; do curl -sSL -o data/raw/open-bibles/$f https://raw.githubusercontent.com/seven1m/open-bibles/master/$f; done
+# Lexicon panel: Abbott-Smith (1922, public domain TEI) and the STEPBible brief lexicon (CC BY 4.0).
+mkdir -p data/raw/lexicon
+curl -sSL -o data/raw/lexicon/abbott-smith.tei.xml https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/master/abbott-smith.tei.xml
+curl -sSL -o data/raw/lexicon/tbesg.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt"
+# 電網聖書 (Denmo Bible), 2002 draft, public domain by its makers' statement: 13 books, one Shift_JIS file per book.
+mkdir -p data/raw/denmo && curl -sSL -o data/raw/denmo/den_olb.zip https://www.cozoh.org/denmo/20020303/den_olb.zip && unzip -o -q data/raw/denmo/den_olb.zip -d data/raw/denmo/olb
+# MACULA Greek (CC BY 4.0): syntax data for the Word use panel. The semantic domain fields are not used.
+mkdir -p data/raw/macula && curl -sSL -o data/raw/macula/macula-greek-SBLGNT.tsv https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv
+# MACULA Greek syntax trees (lowfat XML, CC BY 4.0): the clause lines of the Structure panel
+mkdir -p data/raw/macula/lowfat
+for f in 01-matthew 02-mark 03-luke 04-john 05-acts 06-romans 07-1corinthians 08-2corinthians 09-galatians 10-ephesians \
+         11-philippians 12-colossians 13-1thessalonians 14-2thessalonians 15-1timothy 16-2timothy 17-titus 18-philemon \
+         19-hebrews 20-james 21-1peter 22-2peter 23-1john 24-2john 25-3john 26-jude 27-revelation; do
+  [ -s "data/raw/macula/lowfat/$f.xml" ] || curl -sSL -o "data/raw/macula/lowfat/$f.xml" "https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/lowfat/$f.xml"
+done
+# Hebrew side of the same brief lexicon (CC BY 4.0). Fetched for root families and related words; no page reads it yet.
+curl -sSL -o data/raw/lexicon/tbesh.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt"
+# Commentary panel: Jamieson-Fausset-Brown and Adam Clarke, New Testament (about 500 small files).
+python3 scripts/fetch_commentary.py

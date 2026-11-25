@@ -82,7 +82,9 @@ def parse_usfm_aligned(path):
     text = open(path, encoding='utf8').read()
     ch = vs = 0
     stack = []  # open alignments: list of [strong, words]
-    tok = re.compile(r'\\c (\d+)|\\v (\d+)|\\zaln-s \|([^\\]*?)\\\*|\\zaln-e\\\*|\\w ([^|\\]+)\|')
+    # the last alternative is an apostrophe standing between two words (bridegroom + ’ + s), which belongs to both
+    tok = re.compile(r'\\c (\d+)|\\v (\d+)|\\zaln-s \|([^\\]*?)\\\*|\\zaln-e\\\*|\\w ([^|\\]+)\||(?<=\\w\*)([\u2019\'])(?=\\w )')
+    glue = False
     for m in tok.finditer(text):
         if m.group(1):
             ch, vs = int(m.group(1)), 0
@@ -91,9 +93,18 @@ def parse_usfm_aligned(path):
         elif m.group(3) is not None:
             attrs = dict(ATTR.findall(m.group(3)))
             stack.append([strong_key(attrs.get('strong', ''), uw=True), [], ch, vs])
+        elif m.group(5):
+            glue = True
+            for a in stack:
+                if a[1]:
+                    a[1][-1] += m.group(5)
         elif m.group(4):
             for a in stack:
-                a[1].append(m.group(4).strip())
+                if glue and a[1] and a[1][-1][-1] in "\u2019'":
+                    a[1][-1] += m.group(4).strip()   # God’s, not God s
+                else:
+                    a[1].append(m.group(4).strip())
+            glue = False
         else:
             if stack:
                 s, words, c, v = stack.pop()
@@ -174,7 +185,10 @@ def bsb_verses():
             eng = p[18].strip()
             if eng in ('-', 'vvv', '. . .'):
                 eng = ''
-            piece = (p[17].strip() + eng.replace('[', '').replace(']', '').replace('{', '').replace('}', '') + p[19].strip() + p[20].strip()).strip()
+            eng = re.sub(r'\bvvv\b', '', eng)  # the table's marker for "no English word here" also sits inside brackets: ( vvv
+            # The End text column closes a quotation or sets a dash after the word. The dash is written as a comma here.
+            end = re.sub(r'<[^>]*>|[\[\]]', '', p[22]).strip().replace('\u2014', ',')
+            piece = (p[17].strip() + eng.replace('[', '').replace(']', '').replace('{', '').replace('}', '') + p[19].strip() + p[20].strip() + end).strip()
             if piece:
                 verses.setdefault((book, ch, vs), []).append((int(p[2]), piece))
     out = []
@@ -183,6 +197,7 @@ def bsb_verses():
         text = re.sub(r'<span class=\|reftext\|>.*?</span>|<[^>]*>', '', text)  # the tables carry display markup
         text = re.sub(r'\s+([,.;:!?\u2019\u201d)])', r'\1', text)
         text = re.sub(r'([\u2018\u201c(])\s+', r'\1', text)
+        text = re.sub(r'\s*\u2014\s*', ', ', text).rstrip()  # any other dash in the table: a comma, as above
         out.append((b, BOOKS.index(b), c, v, re.sub(r'\s+', ' ', text).strip()))
     return out
 

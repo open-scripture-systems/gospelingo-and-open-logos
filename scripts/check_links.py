@@ -1,0 +1,72 @@
+"""Check that every permanent link still answers. See links.json and docs/LINKS.md.
+
+    python3 scripts/check_links.py            the live site and the shared artifact links
+    python3 scripts/check_links.py --dir DIR  a built site folder instead (no network)
+    python3 scripts/check_links.py --all      also the paths marked not_live_yet (use after they are published)
+
+Exit code 1 if any link fails. A path that was moved must answer through its redirect page.
+"""
+import time
+import os, sys, urllib.request, urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_parts
+
+UA = {'User-Agent': 'Mozilla/5.0 (link check)'}
+
+
+def get(url, tries=3):
+    # a single 503 or dropped connection from the host is retried; a lasting failure is still reported
+    for n in range(tries):
+        code, body = _get(url)
+        if code == 200 or 400 <= code < 500 or n == tries - 1:
+            return code, body
+        time.sleep(5 * (n + 1))
+
+
+def _get(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            return r.status, r.read(400000).decode('utf8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, ''
+    except Exception as e:  # no network, DNS, timeout
+        return 0, str(e)
+
+
+def main():
+    L = site_parts.links()
+    if '--dir' in sys.argv:
+        d = sys.argv[sys.argv.index('--dir') + 1]
+        missing = site_parts.check_permanent(d)
+        skip = [] if '--all' in sys.argv else L['not_live_yet']
+        missing = [m for m in missing if m not in skip]
+        print('%s: %d permanent paths, %d missing %s' % (d, len(L['permanent']), len(missing), missing or ''))
+        return 1 if missing else 0
+    bad = 0
+    live_extra = [x for x in ('sitemap.xml', 'llms.txt', 'ja/jpnm-review/') if '--after' in sys.argv]  # new with the release just made
+    for p in L['permanent']:
+        if p in L['not_live_yet'] and '--all' not in sys.argv and p not in live_extra:
+            print('wait  %s (not published yet)' % p)
+            continue
+        code, body = get(L['site'] + p)
+        ok = code == 200 and (not p.endswith('/') and '?' not in p and p != '' or ('Word of God Workshop' in body or 'みことば工房' in body or 'Open Word Study' in body) or 'Freedom Bible' in body)
+        if ok and p == '' and '--after' in sys.argv:
+            ok = 'ows-seo' in body  # the page being served is the new build, not a cached older one
+        if p.startswith('ja/') and ok:
+            ok = '?lang=ja' in body  # the /ja/ paths are redirect pages into the Japanese view
+        if p == '?lang=ja' and ok:
+            ok = 'owsja' in body and get(L['site'] + 'i18n/ja.json')[0] == 200
+        bad += not ok
+        print('%s %s %s' % ('ok   ' if ok else 'FAIL ', code, L['site'] + p))
+    for a in L['artifacts']:
+        code, _ = get(a['url'])
+        ok = code == 200
+        bad += not ok
+        print('%s %s %s (answers only: an artifact page cannot be read from outside a browser)' % ('ok   ' if ok else 'FAIL ', code, a['url']))
+    print('%d failed' % bad)
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

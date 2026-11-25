@@ -1,0 +1,464 @@
+"""Parts of the public site shared by the full build (build_site.py) and the overlay on the live site (site_overlay.py).
+
+- the Study Workspace as a folder of the site (workspace/), with the same navigation as the single tools
+- the feedback button that every page carries
+- the list of permanent links (links.json): a path listed there is never removed; if it moves, the old path redirects
+"""
+import json, os, re, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+F = os.path.join(ROOT, 'frontends')
+WS = os.path.join(F, 'workspace')
+WS_CODE = ['app.css', 'app.js', 'panels.js', 'kana.js', 'wordstudy.js', 'resources.js', 'search.js', 'guide.js', 'wordmenu.js', 'wordtable.js', 'xrefs.js', 'gsearch.js', 'usage.js', 'hover.js', 'struct.js', 'hebrew.js', 'hword.js', 'hsearch.js', 'grammar.js', 'readplan.js']
+# folder, English name, Japanese name (the Japanese names are the ones in frontends/i18n/ja.json)
+TOOLS = [
+    ['reader', 'Interlinear Reader', '逐語対訳リーダー'], ['compare', 'Compare Translations', '翻訳の比較'],
+    ['word-study', 'Word Study', '語句研究'], ['hebrew', 'Hebrew Word Study', 'ヘブライ語の語句研究'],
+    ['wheel', 'Word Wheel', 'ワードホイール（訳語の輪）'], ['workbench', 'Passage Workbench', '本文ワークベンチ'],
+    ['companion', 'Passage Companion', '聖書箇所コンパニオン'], ['lens', 'Grammar Lens', '文法レンズ'],
+    ['finder', 'Verse Finder', '節の検索'], ['factbook', 'People and Places', '人名・地名事典'],
+    ['sources', 'Sources and licences', '出典とライセンス'], ['updates', 'Updates', '更新情報'],
+]
+HOUSE = '<svg class="a2ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>'
+# The home button: the same icon and word in the same corner of every page (the workspace menu uses the same icon)
+# The demo videos (2026-11-20) are off the public site until the professor shown them has seen them (Kentaro, 2026-11-23).
+# True puts the two figures, the files and the structured data back.
+SHOW_DEMO = False
+
+# The Open Scripture Systems ring logo (frontends/brand, chosen 2026-11-23). Icons and the link-preview image sit at the
+# site root, where browsers and link previews look for them; the marks are in brand/. Dark mode swaps the mark.
+BRAND_FILES_ROOT = ('favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png',
+                    'og-image.png', 'site.webmanifest')
+BRAND_HEAD = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n'
+              '<meta name="theme-color" content="#1f3a5f">\n')
+
+
+def brand_mark(home, size, cls='osslogo', alt=''):
+    """The ring logo as a picture that follows the reader's light or dark mode."""
+    return ('<picture class="%s" style="display:inline-flex;flex:none;vertical-align:middle">'
+            '<source srcset="%sbrand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)">'
+            '<img src="%sbrand/oss-mark.svg" width="%d" height="%d" alt="%s" style="display:block"></picture>' % (cls, home, home, size, size, alt))
+
+
+def copy_brand(site):
+    src = os.path.join(F, 'brand')
+    os.makedirs(os.path.join(site, 'brand'), exist_ok=True)
+    for name in BRAND_FILES_ROOT:
+        shutil.copyfile(os.path.join(src, name), os.path.join(site, name))
+    for name in ('oss-mark.svg', 'oss-mark-dark.svg'):
+        shutil.copyfile(os.path.join(src, name), os.path.join(site, 'brand', name))
+
+
+HOME_BTN = ('<style>.a2home{{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}}'
+            '.a2home .a2ico{{flex:none}}.a2name{{font-weight:600}}</style><a class="a2home" href="{home}">' + HOUSE + '<span>Home</span></a>')
+WS_LINK = '<a class="a2ws" href="{home}workspace/">Study Workspace</a>'
+WS_LINK_CSS = '<style>.a2bar .a2ws { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }</style>\n'
+
+
+def links():
+    with open(os.path.join(ROOT, 'links.json'), encoding='utf8') as f:
+        return json.load(f)
+
+
+def join_form():
+    """The addresses of the two volunteer forms on the Join us page (frontends/join.json): (English, Japanese). Empty until approved."""
+    with open(os.path.join(F, 'join.json'), encoding='utf8') as f:
+        j = json.load(f)
+    return j['form_en'], j['form_ja']
+
+
+def feedback_config():
+    with open(os.path.join(F, 'feedback.json'), encoding='utf8') as f:
+        return json.load(f)
+
+
+FEEDBACK = """<!-- ows-feedback -->
+<style>
+.owsfb-btn { position: fixed; z-index: 50; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  font: 600 14px system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color: #fff; background: #1c1917; border: 2px solid #fff;
+  border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.owsfb-btn:focus-visible, .owsfb button:focus-visible, .owsfb textarea:focus-visible, .owsfb input:focus-visible { outline: 3px solid #ffb800; outline-offset: 2px; }
+.owsfb { position: fixed; z-index: 51; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; box-sizing: border-box; padding: 16px;
+  font: 15px/1.6 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; color: #1c1917; background: #fff; border: 1px solid #a8a29e;
+  border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+.owsfb h2 { font: 650 17px/1.3 system-ui, -apple-system, "Hiragino Sans", sans-serif !important; margin: 0 0 6px; letter-spacing: 0; }
+.owsfb p { margin: 0 0 10px; font-size: 14px; color: #44403c; }
+.owsfb label { display: block; font-size: 14px; font-weight: 600; margin: 8px 0 4px; }
+.owsfb textarea, .owsfb input { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: #fff; border: 1px solid #78716c; border-radius: 8px; padding: 8px; }
+.owsfb textarea { min-height: 110px; resize: vertical; }
+.owsfb .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.owsfb button { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid #1c1917; background: #fff; color: #1c1917; cursor: pointer; }
+.owsfb button.send { background: #1c1917; color: #fff; }
+.owsfb .msg { font-weight: 600; color: #1c1917; }
+@media (prefers-color-scheme: dark) {
+  .owsfb { color: #e7e5e4; background: #292524; border-color: #57534e; } .owsfb p { color: #d6d3d1; } .owsfb .msg { color: #e7e5e4; }
+  .owsfb textarea, .owsfb input { background: #1c1917; border-color: #a8a29e; }
+  .owsfb button { background: #292524; color: #e7e5e4; border-color: #e7e5e4; } .owsfb button.send { background: #e7e5e4; color: #1c1917; }
+}
+</style>
+<script>
+(function () {
+  var CFG = __CONFIG__, root = document.documentElement;
+  var S = {
+    btn: ['Feedback', 'ご意見'], title: ['Tell us what you think', 'ご意見をお聞かせください'],
+    lead: ['What helped, what did not, what is missing? A mistake in the data is useful too.', '役に立った点、使いにくい点、足りないもの。データの誤りの指摘も助かります。'],
+    msg: ['Your note', 'ご意見'], contact: ['Email, only if you would like a reply (optional)', 'メールアドレス（返信が必要な場合のみ・任意）'],
+    priv: ['Your note goes to a Google Form, so Google receives it, as it does any web request. Sent with it: the name of this page and its language, and your email only if you write one. No account and no tracking on this site. Your words are read privately and are not published.',
+           'ご意見は Google フォームに送られるため、通常のウェブの通信と同じく Google が受け取ります。一緒に送られるのは、このページの名前と表示言語だけです（メールアドレスは書いた場合のみ）。このサイトにはアカウントも追跡もありません。いただいた文面は非公開で読み、公開しません。'],
+    send: ['Send', '送信'], close: ['Close', '閉じる'], empty: ['Please write a few words first.', '先にひとことお書きください。'],
+    ok: ['Sent. Thank you.', '送信しました。ありがとうございます。'],
+    fail: ['Could not send. Your note is still here; please check your connection and try again.', '送信できませんでした。文面は残っています。接続を確認して、もう一度お試しください。'],
+    preview: ['Preview only: the form is not connected yet, so nothing was sent.', 'プレビューです。フォームがまだつながっていないため、送信されていません。']
+  };
+  function ja() { return window.WS && WS.state ? WS.state.lang !== 'en' : root.classList.contains('owsja'); }
+  function s(k) { return S[k][ja() ? 1 : 0]; }
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'owsfb-btn'; btn.setAttribute('aria-haspopup', 'dialog');
+  function label() { btn.textContent = s('btn'); }
+  label(); setTimeout(label, 3000);
+  document.body.appendChild(btn);
+  var box = null;
+  function close() { if (box) { box.remove(); box = null; btn.hidden = false; btn.focus(); } }
+  function esc(x) { return x.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  btn.addEventListener('click', function () {
+    label();
+    box = document.createElement('div');
+    box.className = 'owsfb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'owsfb-t'); box.lang = ja() ? 'ja' : 'en';
+    box.innerHTML = '<h2 id="owsfb-t">' + esc(s('title')) + '</h2><p>' + esc(s('lead')) + '</p>' +
+      '<label for="owsfb-m">' + esc(s('msg')) + '</label><textarea id="owsfb-m" maxlength="4000"></textarea>' +
+      '<label for="owsfb-c">' + esc(s('contact')) + '</label><input id="owsfb-c" type="email" autocomplete="off" maxlength="200">' +
+      '<p style="margin-top:10px">' + esc(s('priv')) + '</p><p class="msg" role="status" aria-live="polite"></p>' +
+      '<div class="row"><button type="button" class="x">' + esc(s('close')) + '</button><button type="button" class="send">' + esc(s('send')) + '</button></div>';
+    document.body.appendChild(box); btn.hidden = true;
+    var m = box.querySelector('#owsfb-m'), c = box.querySelector('#owsfb-c'), out = box.querySelector('.msg');
+    m.focus();
+    box.querySelector('.x').addEventListener('click', close);
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    box.querySelector('.send').addEventListener('click', function () {
+      var text = m.value.trim();
+      if (!text) { out.textContent = s('empty'); m.focus(); return; }
+      if (!CFG.endpoint) { out.textContent = s('preview'); return; }
+      var body = new URLSearchParams(), f = CFG.fields;
+      body.set(f.message, text); body.set(f.page, CFG.page); body.set(f.lang, ja() ? 'ja' : 'en');
+      if (c.value.trim()) body.set(f.contact, c.value.trim());
+      // no-cors: the browser sends the note and tells the page nothing back, so "Sent" means the request left without a network error
+      fetch(CFG.endpoint, { method: 'POST', mode: 'no-cors', body: body, credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function () {
+        out.textContent = s('ok'); m.value = ''; c.value = ''; box.querySelector('.send').hidden = true;
+      }, function () { out.textContent = s('fail'); });
+    });
+  });
+})();
+</script>
+"""
+
+
+def feedback(page_name, preview=False):
+    """The feedback button for one page. Nothing is emitted while no form is connected, unless this is a preview build."""
+    cfg = feedback_config()
+    if not cfg['endpoint'] and not preview:
+        return ''
+    conf = {'endpoint': cfg['endpoint'], 'fields': cfg['fields'], 'page': page_name}
+    return FEEDBACK.replace('__CONFIG__', json.dumps(conf, ensure_ascii=False).replace('</', '<\\/'))
+
+
+WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__, house: __HOUSE__};\n"
+           "// One language choice for the whole site: ?lang= wins, then the choice made on any page (ows-lang), then Japanese.\n"
+           "(function () { try { var m = /[?&]lang=(ja|en)\\b/.exec(location.search), o = localStorage.getItem('ows-lang'), w = localStorage.getItem('ws.lang');\n"
+           "  if (m) { window.WS_LANG_FORCE = m[1]; localStorage.setItem('ows-lang', m[1]); }\n"
+           "  else if (o && !(o === 'ja' && w === '\"both\"')) window.WS_LANG_FORCE = o;\n"
+           "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
+KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
+KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
+HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる)
+WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']
+WS_DESCRIBE = ''  # set by variant(): what the workspace holds depends on the build
+
+
+def variant(draft, ja):
+    """The sentences that say what is in the workspace, for this build: which Japanese text, and the draft links or not."""
+    global WS_DESCRIBE
+    both = ja == 'kougo'
+    WS_DESCRIBE = ('A free study workspace for the New Testament: Japanese (%s), Greek with grammar, English, a lexicon and '
+                   'word study, side by side in tiles you can drag.' % (('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917') + (', the Denmo Bible draft in modern Japanese' if 'denmo' not in HELD_TEXTS else '')))
+    DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
+                                % (('口語訳・文語訳' if both else '文語訳（大正改訳 1917）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '')))
+    en = ('The texts side by side in tiles you can drag: Japanese (%s), the Greek with grammar under each word, '
+          'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', and the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '')))
+    jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
+          % (('口語訳と文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '')))
+    if draft:
+        en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
+        jp += '日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。'
+    section = ('  <section class="allin" aria-labelledby="allin-h"><div><p class="kicker">All-in-one study</p>'
+               '<h2 id="allin-h">Study Workspace</h2><p class="allin-lead">Everything in one screen. To use one thing at a time, the single tools are below.</p><p>%s</p><a class="allin-go" href="./workspace/">Open the Study Workspace</a></div>'
+               '<div class="allin-pic" aria-hidden="true"><i></i><i></i><i></i></div></section>\n' % en)
+    return {'en': en, 'ja': jp, 'section': section}
+
+
+def build_workspace(site, draft, preview=False, ja='kougo'):
+    """Write site/workspace/ from frontends/workspace and its built data.
+
+    Left out of every public build: the commentary texts (their printing is not traced yet, see SOURCES.md).
+    The Japanese to Greek alignment is machine work: it goes in only with draft=True, and the page then starts with
+    the "draft, unverified" banner and the review counts showing.
+    """
+    data = os.path.join(WS, 'data')
+    with open(os.path.join(data, 'manifest.json'), encoding='utf8') as f:
+        m = json.load(f)
+    has = bool(m['alignment'].get('present'))
+    if draft:
+        assert has, 'the workspace data has no draft alignment: run scripts/build_workspace.py --review-sheet --draft-alignment'
+        assert ja == 'kougo', 'the draft alignment is made on the Kougo-yaku: it cannot be shown without that text'
+    assert ja in m['texts'] and m['texts'][ja]['lang'] == 'ja', ja
+    # What a build leaves out is dropped here, by folder: the alignment lives only in align/, ws-align/ and lex.align.json,
+    # and each text only in t/<id>/, so the Japanese text can be swapped without rebuilding the data.
+    skip_top = ['c'] + ([] if draft else ['align', 'ws-align', 'lex.align.json'])
+    skip_text = [] if ja == 'kougo' else ['kougo']
+    # Texts that are built but not yet approved for the public site (new public content needs Kentaro's tap).
+    # 電網聖書: card k20-1118-bible-23. A build includes it only with --with denmo.
+    skip_text += [t for t in HELD_TEXTS if t not in WITH]
+    out = os.path.join(site, 'workspace')
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    os.makedirs(os.path.join(out, 'vendor'))
+    for f in WS_CODE:
+        shutil.copy(os.path.join(WS, f), os.path.join(out, f))
+    shutil.copytree(os.path.join(WS, 'vendor', 'dockview'), os.path.join(out, 'vendor', 'dockview'))
+    # The Kougo-yaku's Old Testament (1955) ships like its New Testament, with the same risk note (card k20-1118-bible-29,
+    # decided 2026-11-19 on the same terms Kentaro set for the New Testament). --with kougo-ot-hold leaves it out again,
+    # by folder (t/kougo/<OT book>), with the manifest listing only the books shipped: the takedown takes one release.
+    ot = [c for c, b in m['books'].items() if b.get('ot')]
+    hold_ot = 'kougo-ot-hold' in WITH
+    def ignore(d, names):
+        if os.path.samefile(d, data):
+            return skip_top
+        if os.path.samefile(d, os.path.join(data, 't')):
+            return skip_text
+        if hold_ot and os.path.isdir(os.path.join(data, 't', 'kougo')) and os.path.samefile(d, os.path.join(data, 't', 'kougo')):
+            return [n for n in names if n in ot]
+        return []
+    shutil.copytree(data, os.path.join(out, 'data'), ignore=ignore)
+    if hold_ot and 'kougo' in m['texts']:
+        m['texts']['kougo']['books'] = [c for c in m['order'] if c not in ot]
+    left = {v['source'] for v in m['commentaries'].values()} | (set() if draft else {'kougo-align'})
+    m['commentaries'] = {}
+    m['sources'] = [s for s in m['sources'] if s['id'] not in left]
+    m['alignment'] = {'status': 'unverified', 'present': draft, 'default': 'on' if draft else 'off'}
+    m['ja'] = ja
+    for src in m['sources']:
+        if src['id'] == 'kougo':  # the open question is stated wherever the text is shown
+            src['license'] = KOUGO_RISK_EN + ' ' + KOUGO_RISK_JA
+    if not draft:
+        m['rings']['draft'] = ''
+    for t in skip_text:
+        left.add(m['texts'].pop(t)['source'])
+    m['sources'] = [s for s in m['sources'] if s['id'] not in left]
+    with open(os.path.join(out, 'data', 'manifest.json'), 'w', encoding='utf8') as f:
+        json.dump(m, f, ensure_ascii=False, separators=(',', ':'))
+    page = open(os.path.join(WS, 'index.html'), encoding='utf8').read()
+
+    def rep(a, b):
+        nonlocal page
+        assert page.count(a) == 1, a
+        page = page.replace(a, b)
+    rep('<title>Study Workspace (local draft)</title>\n<meta name="robots" content="noindex">',
+        '<title>%s</title>\n<meta name="description" content="%s">\n<meta property="og:title" content="%s">\n'
+        '<meta property="og:description" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:url" content="%sworkspace/">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n<script>try{if(/[?&]lang=ja\\b/.test(location.search)||(!/[?&]lang=en\\b/.test(location.search)&&localStorage.getItem("ows-lang")!=="en"))'
+        'document.documentElement.classList.add("owsja")}catch(e){}</script>\n%s'
+        % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
+    rep('<meta name="twitter:card" content="summary_large_image">\n', '<meta name="twitter:card" content="summary_large_image">\n' + BRAND_HEAD)
+    rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../" class="wsbrand" style="display:inline-flex;align-items:center;gap:8px">' + brand_mark('../', 26, 'osslogo osslogo-ws') + '<span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
+    rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<script src="app.js"></script>')
+    rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)
+    blob = page + ''.join(open(os.path.join(out, f), encoding='utf8').read() for f in WS_CODE)
+    assert 'claude.ai' not in blob
+    for root_, _, files in os.walk(os.path.join(out, 'data')):
+        assert os.sep + 'c' + os.sep not in root_ + os.sep, root_
+    n = sum(len(fs) for _, _, fs in os.walk(out))
+    size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(out) for f in fs)
+    print('workspace    %8d files, %.1f MB, Japanese text %s%s, draft alignment %s, commentaries left out' %
+          (n, size / 1e6, ja, '' if ja == 'kougo' else ' (Kougo-yaku left out)', 'IN (labelled)' if draft else 'out'))
+
+
+def check_permanent(site):
+    """Every permanent path must exist in the built site. Returns the missing ones."""
+    missing = []
+    for p in links()['permanent']:
+        path = p.split('?')[0].split('#')[0]
+        target = os.path.join(site, path, 'index.html') if (path == '' or path.endswith('/')) else os.path.join(site, path)
+        if not os.path.exists(target):
+            missing.append(p)
+    return missing
+
+
+# ---------- Search and AI answer engines (no tracking involved) ----------
+SITE_URL = 'https://open-scripture-systems.github.io/'
+NAME_JA = {f: ja for f, _, ja in TOOLS}
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review'})
+TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
+    '': ('Open Scripture Systems | Volunteers for open Bible translations and study tools', 'Open Scripture Systems | 自由に使える聖書と学びの道具を整えるボランティア'),
+    'workshop': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
+    'join': ('Join us | Open Scripture Systems', '参加する | Open Scripture Systems'),
+    'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
+}
+DESCRIBE_JA = {
+    '': '自由に使える聖書の翻訳と学びの道具を、ていねいに確かめ、使いやすくするクリスチャンのボランティアの集まりです。まず日本語から始めています。',
+    'workshop': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
+    'join': '日本語が読める方、ギリシア語が読める方、デザイナーの方を探しています。自由に使える聖書の翻訳と学びの道具を、信頼でき、使いやすいものにする手伝いです。ボランティアは提案し、各翻訳の編集者が決めます。',
+    'workspace': '新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。',
+    'word-study': '新約聖書のギリシア語の語を一つ選び、出てくる箇所、語形、公開されている英訳での訳され方を調べます。',
+    'hebrew': '旧約聖書のヘブライ語の語を一つ選び、出てくる箇所、語形、英語での訳され方を調べます。',
+    'wheel': 'ギリシア語またはヘブライ語の語一つについて、すべての用例を、翻訳ごとの輪にして見比べます。',
+    'companion': '聖書のどの章でも、相互参照と、新約では難しい表現・人名・地名の注を横に置いて読めます。',
+    'workbench': '新約聖書の章を単語ごとに見ます。まれな語、くり返される語、ギリシア語本文の版による違いが分かります。',
+    'lens': '命令形、分詞、または一つの語に色を付けて、章の形をギリシア語・ヘブライ語で見ます。',
+    'finder': '語、人物、場所、文法など、いくつかの条件を同時に満たす新約聖書の節を探します。',
+    'reader': '英語の本文を、単語ごとにギリシア語・ヘブライ語を添えて読めます。原語を読めなくても使えます。',
+    'compare': '公開されている三つの英訳が同じ節をどう訳しているかを比べ、違いをギリシア語までたどります。',
+    'factbook': '新約聖書に出てくる人物・場所・事物と、その名前が出てくるすべての箇所。',
+    'updates': 'みことば工房に加えたこと、変えたことの記録です。新しい順に並べています。',
+    'sources': 'みことば工房が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
+}
+NO_DATA = 'This site collects no data about you: no accounts, no cookies, no analytics.'
+NO_DATA_JA = 'このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。'
+NO_DATA_P = '<p class="a2foot ows-nodata">' + NO_DATA + '</p>\n'
+
+
+def titles(folder, page_title):
+    en, ja = TITLE.get(folder, (page_title + ' | Word of God Workshop', NAME_JA.get(folder, page_title) + ' | みことば工房'))
+    return en, ja
+
+
+PUBLISHER = {'@type': 'Organization', 'name': 'Open Scripture Systems', 'url': SITE_URL, 'logo': SITE_URL + 'icon-512.png'}
+
+
+def seo(folder, page_title, describe_en):
+    """Canonical address, the two language versions, structured data, and the Japanese title and description for ?lang=ja.
+
+    The Japanese view is the same page with ?lang=ja, so the canonical address of each view is itself: the static tag
+    names the plain address and the script swaps it, the title and the description when the page opens in Japanese.
+    """
+    url = SITE_URL + (folder + '/' if folder else '')
+    en, ja = titles(folder, page_title)
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join') else 'WebApplication'
+    ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
+          'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
+          'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
+          'publisher': PUBLISHER}
+    if kind == 'WebApplication':
+        ld.update({'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any (web browser)',
+                   'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+                   'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student, teacher, pastor'},
+                   'isPartOf': {'@type': 'WebSite', 'name': 'Word of God Workshop', 'alternateName': ['みことば工房'], 'url': SITE_URL}})
+    ld['disambiguatingDescription'] = DESCRIBE_JA[folder]  # the Japanese description, for readers and engines that do not run scripts
+    swap = {'t': ja, 'd': DESCRIBE_JA[folder], 'u': url + '?lang=ja'}
+    videos = ''
+    if folder == '' and SHOW_DEMO:  # the two demo videos on the home page (2026-11-20), for engines that read structured data
+        vids = [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': n, 'description': d, 'inLanguage': l, 'duration': dur,
+                 'uploadDate': '2026-11-20', 'thumbnailUrl': SITE_URL + 'demo/demo-%s-poster.jpg' % l, 'contentUrl': SITE_URL + 'demo/demo-%s.mp4' % l,
+                 'isFamilyFriendly': True, 'publisher': PUBLISHER}
+                for l, n, d, dur in (('en', 'Word of God Workshop demo (English)', 'About 5 minutes: a walk through the Study Workspace, with John 3 in Japanese beside the Greek and English, and a tap on a word to see where it is used.', 'PT4M52S'),
+                                     ('ja', 'みことば工房 デモ動画（日本語）', '約5分の案内です。ヨハネ3章を口語訳で読み、ギリシア語と英語を並べて、語をタップして用例を調べます。', 'PT5M6S'))]
+        videos = ''.join('<script type="application/ld+json">' + json.dumps(v, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' for v in vids)
+    return ('<!-- ows-seo -->\n<link rel="canonical" href="%s">\n' % url +
+            '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="ja" href="%s?lang=ja">\n' % (url, url) +
+            '<link rel="alternate" hreflang="x-default" href="%s">\n' % url +
+            '<meta property="og:site_name" content="Word of God Workshop">\n<meta property="og:locale" content="en_US">\n'
+            '<meta property="og:locale:alternate" content="ja_JP">\n'
+            '<meta property="og:image" content="%sog-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">\n' % SITE_URL +
+            '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' + videos +
+            '<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J=' +
+            json.dumps(swap, ensure_ascii=False).replace('</', '<\\/') +
+            ';function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q(\'link[rel="canonical"]\');if(c)c.href=J.u;'
+            '["meta[name=\\"description\\"]","meta[property=\\"og:description\\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});'
+            'var o=q(\'meta[property="og:title"]\');if(o)o.content=J.t;o=q(\'meta[property="og:url"]\');if(o)o.content=J.u;'
+            '}A();addEventListener("DOMContentLoaded",A)})();</script>\n<!-- /ows-seo -->\n')
+
+
+def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='kougo'):
+    """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
+    root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
+    open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
+    folders = ['', 'workshop', 'join'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    rows = []
+    for f in folders:
+        u = SITE_URL + (f + '/' if f else '')
+        alts = ''.join('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>\n' % (h, u + q) for h, q in (('en', ''), ('ja', '?lang=ja'), ('x-default', '')))
+        rows.append('  <url>\n    <loc>%s</loc>\n%s  </url>\n' % (u, alts))
+        rows.append('  <url>\n    <loc>%s?lang=ja</loc>\n%s  </url>\n' % (u, alts))
+    open(os.path.join(site, 'sitemap.xml'), 'w', encoding='utf8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
+    en = {f: e for f, e, _ in TOOLS}
+    en['workspace'] = 'Study Workspace (prototype)'
+    en['workshop'], en['join'] = 'Word of God Workshop, the list of tools', 'Join us, for volunteers'
+    lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems, a group of Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese. Volunteers check and suggest; the editors of each translation decide. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
+             '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese. Every source and its licence is listed on the sources page. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
+             'みことば工房（Word of God Workshop、旧名 Open Word Study）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。使っている資料とライセンスはすべて出典ページに載せています。アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
+             'Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew and Strong\'s numbers are data and stay as they are.', '',
+             '## Tools', '']
+    for f in folders[1:]:
+        if f in ('sources', 'updates'):
+            continue
+        lines.append('- [%s](%s%s/): %s 日本語（%s）：%s' % (en[f], SITE_URL, f, describe_en[f], NAME_JA[f], DESCRIBE_JA[f]))
+    lines += ['', '## What to know before citing it', '',
+              '- Texts and data: SBLGNT and STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0), Berean Standard Bible, World English Bible, King James Version' + (', 口語訳 (1954)' if ja == 'kougo' and with_workspace else '') + ' and 文語訳 (1917) (public domain), unfoldingWord ULT, UST and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0), Abbott-Smith lexicon (1922).',
+              '- No copyrighted translation is used (no ESV, NIV, 新改訳, 新共同訳 or 聖書協会共同訳).']
+    if with_workspace and draft:
+        lines.append('- In the Study Workspace, the links from Japanese words to Greek words are a machine draft. A person has checked only a small sample, and the page marks them as a draft. Do not cite them as a checked concordance.')
+    lines += ['- It is a study aid and a work in progress, not a replacement for a full Bible software library, and it is not affiliated with any Bible software company.', '',
+              '## More', '', '- [Sources and licences](%ssources/)' % SITE_URL, '- [Updates, newest first](%supdates/)' % SITE_URL, '- [Sitemap](%ssitemap.xml)' % SITE_URL, '']
+    open(os.path.join(site, 'llms.txt'), 'w', encoding='utf8').write('\n'.join(lines))
+
+
+# ---------- Update log and its banner ----------
+def updates():
+    with open(os.path.join(F, 'updates.json'), encoding='utf8') as f:
+        return json.load(f)
+
+
+UPDATES_JS = """<!-- ows-updates -->
+<style>
+.owsup { display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0; box-sizing: border-box;
+  padding: 6px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px));
+  font: 500 14px/1.4 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; background: #e8f1f8; color: #12324a; border-bottom: 1px solid #b9d3e6; }
+.owsup a { color: inherit; font-weight: 700; }
+.owsup button { font: inherit; line-height: 1; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 999px;
+  min-width: 32px; min-height: 32px; padding: 0 8px; cursor: pointer; }
+.owsup a:focus-visible, .owsup button:focus-visible { outline: 3px solid #0069a8; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .owsup { background: #12324a; color: #e3f0fa; border-bottom-color: #2b5677; } }
+</style>
+<script>
+(function () {
+  var LATEST = __LATEST__, KEY = 'ows-updates-seen', HOME = document.currentScript.getAttribute('data-home') || './', root = document.documentElement;
+  var seen = null;
+  try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (/\\/updates\\/?(index\\.html)?$/.test(location.pathname)) { try { localStorage.setItem(KEY, LATEST); } catch (e) {} return; }
+  if (seen && seen >= LATEST) return;
+  function ja() { return window.WS && WS.state ? WS.state.lang !== 'en' : root.classList.contains('owsja'); }
+  function put() {
+    var bar = document.createElement('div'), j = ja();
+    bar.className = 'owsup'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', j ? '更新情報' : 'Updates');
+    bar.setAttribute('data-ja', '1'); bar.lang = j ? 'ja' : 'en';
+    var a = document.createElement('a'); a.href = HOME + 'updates/' + (j ? '?lang=ja' : ''); a.textContent = j ? '更新情報があります' : 'New updates';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '\\u00d7'; x.setAttribute('aria-label', j ? '閉じる' : 'Close');
+    x.addEventListener('click', function () { try { localStorage.setItem(KEY, LATEST); } catch (e) {} bar.remove(); });
+    bar.appendChild(a); bar.appendChild(x);
+    var spot = document.getElementById('notices');
+    if (spot) spot.insertBefore(bar, spot.firstChild); else document.body.insertBefore(bar, document.body.firstChild);
+  }
+  if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+})();
+</script>
+"""
+
+
+def updates_banner(home):
+    u = updates()
+    latest = u[0]['date'] + '#' + str(len(u))  # a new entry, even on the same day, shows the banner again
+    return UPDATES_JS.replace('__LATEST__', json.dumps(latest)).replace('<script>\n(function', '<script data-home="%s">\n(function' % home, 1)
+

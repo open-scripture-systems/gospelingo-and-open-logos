@@ -1,0 +1,721 @@
+"""Study workspace: the shared data layer and the page itself.
+
+Needs the built data (python3 scripts/build_workspace.py). The browser test needs Python Playwright with
+Chromium; it is skipped when either is missing. Set WORKSPACE_SHOT to a path to save a screenshot.
+"""
+import functools
+import http.server
+import json
+import os
+import threading
+import unicodedata
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "frontends" / "workspace"
+DATA = SITE / "data"
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # pragma: no cover
+    sync_playwright = None
+
+
+def nfc(s):
+    return unicodedata.normalize("NFC", s)
+
+
+def load(rel):
+    return json.loads((DATA / rel).read_text(encoding="utf-8"))
+
+
+def draft_built():
+    """True when the data was built with --draft-alignment (scripts/workspace.sh does that)."""
+    return (DATA / "manifest.json").exists() and load("manifest.json")["alignment"]["present"]
+
+
+needs_draft = unittest.skipUnless(draft_built(), "built without --draft-alignment: no draft to test")
+
+
+@unittest.skipUnless((DATA / "manifest.json").exists(), "run scripts/build_workspace.py first")
+class DataLayer(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest = load("manifest.json")
+        cls.lex = load("lex.json")
+
+    def greek(self, book, ch, v):
+        return [x for x in load(f"t/grc/{book}/{ch}.json")["verses"] if x["v"] == v][0]
+
+    def test_john_1_has_every_text(self):
+        v1 = self.greek("Jhn", 1, 1)
+        self.assertEqual(len(load("t/grc/Jhn/1.json")["verses"]), 51)
+        self.assertEqual(" ".join(w["t"] for w in v1["w"]),
+                         "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.")
+        ja = load("t/kougo/Jhn/1.json")["v"]["1"]
+        self.assertEqual("".join(s[0] for s in ja), "初めに言があった。言は神と共にあった。言は神であった。")
+        self.assertIn(["言", "ことば"], ja)  # furigana kept
+        self.assertTrue(load("t/bsb/Jhn/1.json")["v"]["1"].startswith("In the beginning was the Word"))
+        self.assertEqual((v1["w"][4]["s"], v1["w"][4]["m"]), ("G3056", "N-NSM"))
+
+    def test_all_27_books_are_built(self):
+        m = self.manifest
+        nt = [c for c in m["order"] if not m["books"][c].get("ot")]
+        self.assertEqual(len(nt), 27)
+        self.assertEqual(len(m["order"]), 66)  # the 39 Old Testament books come first (Logos build list item 11)
+        self.assertEqual((nt[0], nt[-1], m["order"][0]), ("Mat", "Rev", "Gen"))
+        self.assertEqual(sum(m["books"][c]["chapters"] for c in nt), 260)
+        self.assertEqual(m["texts"]["grc"]["books"], nt)
+        self.assertEqual(m["books"]["Rev"]["chapters"], 22)
+        for code, b in m["books"].items():
+            for text, info in m["texts"].items():
+                if info.get("books") and code not in info["books"]:
+                    continue  # a text that lists its books has only those (Greek: NT, Hebrew: OT, Denmo: 13)
+                for ch in (1, b["chapters"]):
+                    self.assertTrue((DATA / "t" / text / code / f"{ch}.json").exists(), f"{text} {code} {ch}")
+            if not b.get("ot"):
+                self.assertTrue((DATA / "refs" / f"{code}.json").exists())
+        rom = self.greek("Rom", 8, 28)
+        self.assertIn("G0025", [w.get("s") for w in rom["w"]])  # ἀγαπάω
+        self.assertIn("万事を益", "".join(s[0] for s in load("t/kougo/Rom/8.json")["v"]["28"]))
+        self.assertTrue(load("t/bsb/Rev/22.json")["v"]["21"].startswith("The grace of the Lord Jesus"))
+
+    def test_sblgnt_words_carry_tagnt_data(self):
+        s = self.manifest["stats"]
+        self.assertGreater(s["sblgnt_matched"] / s["sblgnt_tokens"], 0.998)
+        self.assertEqual(s["ja_mismatch"], 0)
+        for code, b in s["books"].items():
+            self.assertGreater(b["matched"] / b["tokens"], 0.99, code)
+        # the long ending of Mark carries no SBL mark in TAGNT and is still matched
+        self.assertTrue(all("s" in w for w in self.greek("Mrk", 16, 17)["w"]))
+        # no apparatus mark is left in a word
+        for code in ("Mat", "Rom"):
+            blob = (DATA / "t" / "grc" / code / "1.json").read_text(encoding="utf-8")
+            self.assertFalse(any(c in blob for c in "⸀⸁⸂⸃⸄⸅"))
+
+    def test_verse_numbers_that_differ_are_said_not_hidden(self):
+        notes = self.manifest["notes"]
+        # Acts 19:41 of the translations is inside 19:40 in the SBLGNT; its words come from TAGNT's next verse
+        self.assertEqual(notes["Act.19.41"], {"grc": "19:40"})
+        tail = self.greek("Act", 19, 40)["w"][-6:]
+        self.assertTrue(all(w.get("x") == "19:41" and w["i"] > 1000 for w in tail))
+        # Romans 16:25-27 and Matthew 17:21 are not printed by the SBLGNT: the Greek is TAGNT's, and marked
+        dox = self.greek("Rom", 16, 25)
+        self.assertEqual(dox["src"], "tagnt")
+        self.assertIn("NA28", dox["ed"])
+        self.assertEqual(self.greek("Mat", 17, 21)["src"], "tagnt")
+        self.assertNotIn("NA28", self.greek("Mat", 17, 21)["ed"])
+        self.assertNotIn("21", load("t/bsb/Mat/17.json")["v"])   # the BSB leaves it out too
+        self.assertIn("21", load("t/kougo/Mat/17.json")["v"])
+        # the Kougo-yaku prints Romans 1:9-10 together
+        self.assertEqual(notes["Rom.1.10"], {"kougo": "1:9"})
+        # 2 Corinthians 13: the English 13:14 is the Greek 13:13 and keeps its own number as a label
+        co = load("t/bsb/2Co/13.json")
+        self.assertEqual(co["lab"], {"12": "13:12-13", "13": "13:14"})
+        self.assertTrue(co["v"]["13"].startswith("The grace of the Lord Jesus Christ"))
+        self.assertEqual(self.manifest["books"]["2Co"]["verses"]["13"], 13)
+        self.assertEqual(notes["3Jn.1.15"], {"bsb": "1:14", "kjv": "1:14", "web": "1:14"})
+        # the WEB prints the doxology of Romans after 14:23; every text points at where the other has it
+        self.assertEqual(notes["Rom.16.25"], {"web": "14:24"})
+        self.assertEqual(notes["Rom.14.24"]["kjv"], "16:25")
+        self.assertTrue(load("t/web/Rom/14.json")["v"]["24"].startswith("Now to him who is able"))
+        self.assertEqual(self.manifest["books"]["Rom"]["verses"]["14"], 26)
+
+    def test_five_versions_for_the_parallel_panel(self):
+        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "hbo"])
+        # 電網聖書 is a 13-book draft: the manifest says which books, and John 3:16 reads as the draft does
+        self.assertEqual(len(self.manifest["texts"]["denmo"]["books"]), 13)
+        self.assertNotIn("Rom", self.manifest["texts"]["denmo"]["books"])
+        self.assertTrue(load("t/denmo/Jhn/3.json")["v"]["16"].startswith("神はご自分のひとり子を与えるほどに世を愛された"))
+        bungo = load("t/bungo/Jhn/3.json")["v"]["16"]
+        self.assertTrue("".join(s[0] for s in bungo).startswith("それ神はその獨子を賜ふほどに世を愛し給へり"))  # old forms kept
+        self.assertIn(["獨子", "ひとりご"], bungo)
+        self.assertEqual(load("t/kjv/Jhn/3.json")["v"]["16"],
+                         "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him "
+                         "should not perish, but have everlasting life.")
+        self.assertIn("only born Son", load("t/web/Jhn/3.json")["v"]["16"])
+        self.assertIn("prayer and fasting", load("t/kjv/Mat/17.json")["v"]["21"])
+        for tid, n in self.manifest["stats"]["texts"].items():
+            if tid != "grc":
+                self.assertGreater(n, 5500 if tid == 'denmo' else 7900, tid)  # a whole New Testament each; 電網聖書 is 13 books
+        for tid in ("bungo", "web", "kjv"):                      # 2 Corinthians 13 lines up with the Greek numbers
+            self.assertEqual(load(f"t/{tid}/2Co/13.json")["lab"], {"12": "13:12-13", "13": "13:14"}, tid)
+
+    def test_book_names_a_reader_types(self):
+        alias = self.manifest["alias"]
+        for name, code in (("john", "Jhn"), ("ヨハネ", "Jhn"), ("1cor", "1Co"), ("icorinthians", "1Co"), ("第一コリント", "1Co"),
+                           ("コリント人へ第一手紙", "1Co"), ("1ヨハネ", "1Jn"), ("ヨハネ手紙一", "1Jn"), ("ヨハネ第一", "1Jn"),
+                           ("使徒", "Act"), ("使徒行伝", "Act"), ("黙示録", "Rev"), ("ローマ", "Rom"), ("phlm", "Phm"), ("mt", "Mat")):
+            self.assertEqual(alias.get(name), code, name)
+
+    @needs_draft
+    def test_alignment_stays_in_its_own_files(self):
+        for path in (DATA / "t").rglob("*.json"):
+            self.assertNotIn('"sp"', path.read_text(encoding="utf-8"), path)
+        self.assertEqual(load("align/Jhn/1.json")["status"], "unverified")
+        self.assertEqual(load("lex.align.json")["status"], "unverified")
+        e = self.lex["G3056"]
+        self.assertEqual(nfc(e["l"]), nfc("λόγος"))
+        self.assertEqual((e["n"], e["na"]), (329, 329))  # words shown here; NA words in TAGNT (330 with Byz-only words)
+        self.assertEqual(sum(e["bk"].values()), e["n"])
+        self.assertEqual(e["bk"]["Jhn"], 40)
+        self.assertEqual(len(load("refs/Jhn.json")["G3056"]), 40)
+        self.assertNotIn("r", e)
+        self.assertEqual(self.manifest["alignment"], {"status": "unverified", "present": True, "default": "off"})
+        # a link whose Japanese is in the next verse carries its text and marks nothing in this verse
+        far = [l for l in load("align/Jhn/5.json")["verses"]["28"] if l.get("in")]
+        self.assertEqual((far[0]["in"], far[0]["t"], far[0]["sp"]), ("5:29", "来るであろう", []))
+
+    @needs_draft
+    def test_articles_and_particles_are_shown_unlinked(self):
+        a = load("align/Jhn/1.json")
+        # John 1:1: ἐν (word 1) was drafted as に, a particle alone; ὁ (word 4) has no link. Neither is shown.
+        self.assertEqual(a["u"]["1"]["1"], "p")
+        linked = {i for l in a["verses"]["1"] for i in l["g"]}
+        self.assertNotIn(1, linked)
+        strongs = {s for ch in (DATA / "align").rglob("*.json") for ls in json.loads(ch.read_text(encoding="utf-8"))["verses"].values()
+                   for l in ls for s in l["s"]}
+        self.assertNotIn("G3588", strongs)                       # no article is linked anywhere
+        la = load("lex.align.json")
+        self.assertEqual(la["strongs"]["G3588"]["r"], [])
+        self.assertGreater(la["strongs"]["G3588"]["held"], 2000)
+        kai = [r["ja"] for r in la["strongs"]["G2532"]["r"]]     # καί: また, そして stay; と alone does not
+        self.assertIn("また", kai)
+        self.assertNotIn("と", kai)
+        for word in ("もの", "しかし", "もし", "として", "により"):  # words, not particles
+            self.assertNotIn(word, la["particles"])
+        review = self.manifest["stats"]["review"]
+        self.assertEqual(sum(a["count"].values()), sum(len(v) for v in a["verses"].values()) + sum(len(v) for v in a["u"].values()))
+        self.assertGreater(review["m"], 80000)
+        self.assertEqual(review["ok"], 0)                        # no person has signed anything off yet
+
+    def test_a_named_verdict_changes_a_links_state(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_workspace as bw
+        import tempfile
+        a = {"ja": "初めに言があった。", "links": [
+            {"g": [2], "s": ["G0746"], "ja": ["初め"], "spans": [[0, 2]]},
+            {"g": [4, 5], "s": ["G3588", "G3056"], "ja": ["言"], "spans": [[3, 4]]},
+            {"g": [3], "s": ["G1510"], "ja": ["あった"], "spans": [[5, 8]]},
+            {"g": [1], "s": ["G1722"], "ja": ["に"], "spans": [[2, 3]]}]}
+        with tempfile.TemporaryDirectory() as d:
+            sheet = Path(d) / "sheet.csv"
+            sheet.write_text("ref,strongs,japanese_linked,verdict (ok / wrong / unsure),reviewer_name,date\n"
+                             "Jhn.1.1,G0746,初め,ok,Test Reader,2026-11-20\n"
+                             "Jhn.1.1,G1510,あった,wrong,Test Reader,2026-11-20\n"
+                             "Jhn.1.1,G3588 G3056,言,ok,,\n", encoding="utf-8")
+            verdicts = bw.read_verdicts(Path(d))
+        links, un = bw.shown_links("Jhn.1.1", a, set(), verdicts)
+        self.assertEqual(un, {4: "a", 3: "w", 1: "p"})           # the article leaves its shared link; wrong is unlinked
+        by_word = {l["g"][0]: l for l in links}
+        self.assertEqual((by_word[2]["st"], by_word[2]["by"]), ("ok", "Test Reader 2026-11-20"))
+        self.assertEqual(by_word[5]["g"], [5])
+        self.assertNotIn("st", by_word[5])                       # a verdict with no name on it does not count
+
+    def test_word_study_rings_data(self):
+        e = self.lex["G4637"]                                    # σκηνόω, the README's demo word
+        w = load(f"ws/{e['w']}.json")["G4637"]
+        self.assertEqual(len(w["o"]), 5)
+        self.assertEqual(w["o"][0], [3, 1, 14, 7])               # John 1:14, word 7
+        bsb = w["r"]["BSB"]
+        labels = [bsb["l"][bsb["k"][x]] for x in bsb["x"]]
+        self.assertEqual(labels.count("dwell"), 3)               # "dwell" is how the BSB mostly says it
+        self.assertEqual(bsb["t"][bsb["x"][0]], "made His dwelling")
+        self.assertEqual(w["same"][0], "dwell")
+        self.assertNotIn("ULT", w["r"])                          # share-alike renderings stay in their own file
+        sa = load(f"ws-sa/{e['w']}.json")
+        self.assertEqual(sa["license"], "CC BY-SA 4.0")
+        self.assertEqual(sorted(sa["words"]["G4637"]), ["ULT", "UST"])
+        if not self.manifest["alignment"]["present"]:
+            self.assertFalse((DATA / "ws-align").exists())
+            return
+        draft = load(f"ws-align/{e['w']}.json")
+        self.assertEqual(draft["status"], "unverified")
+        self.assertEqual(draft["words"]["G4637"]["t"][draft["words"]["G4637"]["x"][0]], "宿った")
+        big = self.lex["G3588"]                                  # the article: a file of its own, every word unlinked
+        self.assertEqual(big["w"], "G3588")
+        art = load("ws-align/G3588.json")["words"]["G3588"]
+        self.assertEqual(art["t"], [])
+        self.assertTrue(set(art["x"]) <= {-1, -2})
+        for path in (DATA / "ws").glob("*.json"):
+            self.assertNotIn("宿った", path.read_text(encoding="utf-8"))
+
+    def test_lexicon_and_commentary_data(self):
+        m = self.manifest
+        self.assertEqual(list(m["lexicons"]), ["as", "tb"])
+        self.assertEqual(m["stats"]["lexicon"]["none"], 0)       # every word of the New Testament has an entry
+        self.assertGreater(m["stats"]["lexicon"]["as"], 5000)
+        entry = load("lx/G30.json")["G3056"]["as"]               # λόγος in Abbott-Smith
+        self.assertIn('<b lang="grc">λόγος</b>', entry)
+        self.assertIn("<b>a word</b>", entry)
+        self.assertIn('<button class="lx-ref" data-ref="Jhn.1.1">', entry)
+        self.assertNotIn("occurrencesNT", entry)
+        self.assertNotIn("<script", entry)
+        self.assertNotIn('data-ref="Gen.', json.dumps(load("lx/G00.json")))   # only books that are built are linked
+        self.assertIn("as", load("lx/G24.json")["G2424G"])       # an extended number finds its base entry
+        self.assertEqual(sorted(m["commentaries"]), ["adam-clarke", "jamieson-fausset-brown"])
+        jfb = load("c/jamieson-fausset-brown/Jhn/3.json")
+        verses = dict((n, " ".join(p)) for n, p in jfb["v"])
+        self.assertIn("God so loved", verses[16])
+        clarke = load("c/adam-clarke/Rom/8.json")
+        self.assertIn(28, [n for n, _ in clarke["v"]])
+        self.assertEqual(m["stats"]["commentary"], {"jamieson-fausset-brown": 259, "adam-clarke": 260})
+        self.assertEqual(load("c/jamieson-fausset-brown/Mrk/15.json"), {"intro": [], "v": []})   # the one chapter the source lacks
+        ids = [x["id"] for x in m["sources"]]
+        for needed in ("abbott-smith", "tbesg", "jfb", "clarke"):
+            self.assertIn(needed, ids)
+        for x in m["sources"]:
+            if x["id"] in ("abbott-smith", "jfb", "clarke"):
+                self.assertIn("Public domain", x["license"])
+                self.assertTrue(x["url"].startswith("https://"))
+
+    def test_a_plain_build_holds_no_alignment(self):
+        """Without --draft-alignment nothing of the draft is written, so the folder can be served anywhere."""
+        if self.manifest["alignment"]["present"]:
+            self.skipTest("this build was made with --draft-alignment")
+        for name in ("align", "ws-align", "lex.align.json"):
+            self.assertFalse((DATA / name).exists(), name)
+        self.assertEqual(self.manifest["rings"]["draft"], "")
+        self.assertNotIn("kougo-align", [x["id"] for x in self.manifest["sources"]])
+
+    def test_only_spellings_of_one_form_are_paired(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_workspace as bw
+        self.assertTrue(bw.close(bw.norm("πᾶσι"), bw.norm("πᾶσιν")))      # movable nu
+        self.assertTrue(bw.close(bw.norm("ἀλλʼ"), bw.norm("ἀλλά")))       # elision
+        self.assertFalse(bw.close(bw.norm("εἶπον"), bw.norm("εἶπε")))     # another form: left unmatched
+        self.assertFalse(bw.close(bw.norm("ἑαυτῶν"), bw.norm("αὐτῶν")))
+
+    def test_review_page_results_come_back_as_sheet_rows(self):
+        import subprocess
+        import sys
+        import tempfile
+        sheet = ROOT / "data" / "kougo-align" / "review" / "alignment-review-sample-50.csv"
+        if not sheet.exists():
+            self.skipTest("no review sheet on this checkout")
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_workspace as bw
+        import import_review_results as imp
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.txt").write_text("hello\nOWS-REVIEW|1|Test Reader|greek|2026-11-20\n1|ok||\n2|wrong|兄弟|a note\n", encoding="utf-8")
+            (Path(d) / "b.txt").write_text("OWS-REVIEW|1|Lay Reader|gloss|2026-11-21\n1|wrong||\n", encoding="utf-8")
+            old = imp.REVIEW
+            imp.REVIEW = Path(d)
+            try:
+                sys.argv = ["x", str(Path(d) / "a.txt"), str(Path(d) / "b.txt")]
+                imp.main()
+            finally:
+                imp.REVIEW = old
+            verdicts = bw.read_verdicts(Path(d))
+        self.assertEqual(sorted(v for v, _ in verdicts.values()), ["ok", "wrong"])   # the gloss-mode answer does not count
+        self.assertTrue(all(by == "Test Reader 2026-11-20" for _, by in verdicts.values()))
+        template = (ROOT / "frontends" / "kougo-volunteer" / "template.html").read_text(encoding="utf-8")
+        self.assertIn("機械（AI）が作った下書き", template)
+        self.assertIn("/*DATA*/null", template)                 # the sample is not in the committed file
+
+    def test_no_restricted_text_is_listed(self):
+        blob = json.dumps(self.manifest["sources"], ensure_ascii=False)
+        for bad in ("NET", "新改訳", "Rahlfs", "ESV"):
+            self.assertNotIn(bad, blob)
+        for src in self.manifest["sources"]:
+            self.assertTrue(src["license"], src["id"])
+        for text in self.manifest["texts"].values():
+            self.assertIn(text["source"], [s["id"] for s in self.manifest["sources"]])
+
+
+@unittest.skipUnless(sync_playwright and (DATA / "manifest.json").exists(), "needs Playwright and built data")
+class Page(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+        handler = functools.partial(Quiet, directory=str(SITE))
+        cls.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
+        cls.url = f"http://127.0.0.1:{cls.httpd.server_address[1]}/index.html"
+        cls.pw = sync_playwright().start()
+        try:
+            cls.browser = cls.pw.chromium.launch()
+        except Exception:  # no Chromium for this Playwright version: use any cached headless shell
+            cache = Path.home() / "Library" / "Caches" / "ms-playwright"
+            shells = sorted(cache.glob("chromium_headless_shell-*/*/chrome-headless-shell"))
+            if not shells:
+                cls.pw.stop()
+                cls.httpd.shutdown()
+                raise unittest.SkipTest("no Chromium found; run: playwright install chromium")
+            cls.browser = cls.pw.chromium.launch(executable_path=str(shells[-1]))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.pw.stop()
+        cls.httpd.shutdown()
+
+    def open(self, width=1440, wait=".il .iw", **ctx):
+        page = self.browser.new_page(viewport={"width": width, "height": 900 if width > 900 else 740}, **ctx)
+        self.errors = []
+        self.requests = []
+        page.on("pageerror", lambda e: self.errors.append(str(e)))
+        page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+        page.on("request", lambda r: self.requests.append(r.url))
+        page.goto(self.url)
+        page.wait_for_selector(wait, state="attached")
+        return page
+
+    def lemma(self, page, want):
+        """Wait for Word Study to show this lemma (its data loads on demand)."""
+        page.wait_for_function("w => { const h = document.querySelector('.ws h2'); return h && h.textContent.normalize('NFC') === w; }",
+                               arg=nfc(want))
+
+    def test_phone_width_is_tabs_in_two_tiles(self):
+        for width in (320, 414):
+            page = self.open(width, wait=".vs")
+            box = page.evaluate("""() => ({
+                wide: document.documentElement.scrollWidth, dock: document.getElementById('dock').getBoundingClientRect().width,
+                rail: document.getElementById('rail').hidden, top: document.querySelector('.top').getBoundingClientRect().height,
+                cmd: document.getElementById('cmdBox').getBoundingClientRect().width,
+                tiles: [...document.querySelectorAll('.dv-groupview')].map(g => Math.round(g.getBoundingClientRect().width))})""")
+            self.assertEqual(box["wide"], width)        # no sideways scroll
+            self.assertEqual(box["dock"], width)        # the workspace has the whole width
+            self.assertTrue(box["rail"])                # the rail is a closed drawer
+            self.assertLess(box["top"], 160)
+            self.assertGreater(box["cmd"], 200)
+            self.assertEqual(box["tiles"], [width, width])
+            page.click("#railToggle")
+            page.click('#rail [data-open="greek"]')     # opens the panel and closes the drawer
+            page.wait_for_selector(".il .iw")
+            self.assertTrue(page.evaluate("document.getElementById('rail').hidden"))
+            self.assertEqual(self.errors, [])
+            page.close()
+
+    def test_larger_text_grows_the_reading_text_and_is_remembered(self):
+        """The same switch as the other pages (class owsbig, key ows-text): text in the panes grows by a quarter,
+        nothing scrolls sideways at desktop or phone width, and the choice is there after a reload."""
+        for width in (1440, 375):
+            page = self.open(width, wait=".vs")
+            line = ("() => { const w = document.createTreeWalker(document.querySelector('.pane .vs'), NodeFilter.SHOW_TEXT); let n;"
+                    " while ((n = w.nextNode())) if (n.textContent.trim().length > 3) break;"
+                    " const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1); return r.getBoundingClientRect().height; }")
+            before = page.evaluate(line)
+            self.assertEqual(page.get_attribute("#bigText", "aria-pressed"), "false")
+            if width < 900:
+                self.assertTrue(page.is_visible("#bigText"))
+            page.click("#bigText")
+            self.assertEqual(page.get_attribute("#bigText", "aria-pressed"), "true")
+            after = page.evaluate(line)
+            self.assertAlmostEqual(after / before, 1.25, delta=0.08)
+            self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+            self.assertEqual(page.evaluate("localStorage.getItem('ows-text')"), "large")
+            page.reload()
+            page.wait_for_selector(".vs")
+            self.assertEqual(page.get_attribute("#bigText", "aria-pressed"), "true")
+            self.assertAlmostEqual(page.evaluate(line) / before, 1.25, delta=0.08)
+            page.click("#bigText")
+            self.assertEqual(page.evaluate("localStorage.getItem('ows-text')"), "normal")
+            self.assertAlmostEqual(page.evaluate(line), before, delta=0.5)
+            self.assertEqual(self.errors, [])
+            page.close()
+
+    def test_japanese_comes_first(self):
+        """A first visit is in Japanese: labels, book names, grammar terms. Short book names as Japanese Bibles print
+        them reach the right place, furigana can be turned off, and a Japanese word (or its reading) searches the text."""
+        page = self.open()
+        self.assertEqual(page.evaluate("document.documentElement.lang"), "ja")
+        self.assertEqual(page.get_attribute('#langSeg [data-lang="ja"]', "aria-pressed"), "true")
+        self.assertEqual(page.inner_text("#chLabel"), "ヨハネによる福音書 1:1")
+        self.assertEqual(page.get_attribute("#cmdBox", "aria-label"), "聖書箇所へ移動、ストロング番号、または語を検索")
+        for typed, want in (("ロマ8章28節", ["Rom", 8, 28]), ("Ⅰコリ 13:4", ["1Co", 13, 4]), ("マタ5:3", ["Mat", 5, 3]),
+                            ("コリント後書 5:17", ["2Co", 5, 17]), ("ヨハ 3:16", ["Jhn", 3, 16])):
+            page.fill("#cmdBox", typed)
+            page.press("#cmdBox", "Enter")
+            page.wait_for_function("w => { const s = WS.state; return s.book === w[0] && s.ch === w[1] && s.v === w[2]; }", arg=want)
+        page.wait_for_selector('.t-ja[data-verse="16"] rt')
+        # grammar terms in Japanese
+        page.click('.iw[data-g="3:16"]')
+        page.wait_for_selector(".ws .rend, .ws .draft, .ws h2")
+        self.assertRegex(page.inner_text(".ws"), "動詞|名詞|接続詞|副詞|冠詞|代名詞|前置詞|小辞|形容詞")
+        # furigana off and on
+        self.assertTrue(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display !== 'none'"))
+        page.click("#rail [data-ruby]")
+        self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display"), "none")
+        self.assertEqual(page.get_attribute("#rail [data-ruby]", "aria-pressed"), "false")
+        page.click("#rail [data-ruby]")
+        # a Japanese word is looked for in the 口語訳 of the book in view, as written or as read
+        page.fill("#cmdBox", "栄光")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector(".srch .sres mark")
+        refs = page.locator(".srch .sres .ref").all_inner_texts()
+        self.assertIn("ヨハネ 1:14", refs)
+        written = len(refs)
+        page.fill(".srch input", "えいこう")
+        page.press(".srch input", "Enter")
+        page.wait_for_function("n => document.querySelectorAll('.srch .sres').length >= n && !document.querySelector('.srch .count').textContent.includes('検索中')", arg=written)
+        self.assertIn("ヨハネ 1:14", page.locator(".srch .sres .ref").all_inner_texts())
+        self.assertEqual(page.locator(".srch .sres mark").first.inner_text(), "栄光")   # found by its reading, marked in the text
+        page.fill(".srch input", "めぐみとまこと")                                       # the 口語訳 writes this one in kana
+        page.press(".srch input", "Enter")
+        page.wait_for_selector('.srch .sres mark:text-is("めぐみとまこと")')
+        page.fill(".srch input", "えいこう")
+        page.press(".srch input", "Enter")
+        page.select_option('.srch select[data-k="scope"]', "nt")
+        page.wait_for_function("document.querySelectorAll('.srch .sres').length > 50 && !document.querySelector('.srch .count').textContent.includes('検索中')")
+        page.click('.srch .sres >> nth=0')
+        self.assertEqual(self.errors, [])
+        page.close()
+
+    def test_dark_mode_and_keyboard(self):
+        page = self.open(color_scheme="dark")
+        dark = page.evaluate("getComputedStyle(document.querySelector('.pane')).backgroundColor")
+        self.assertEqual(dark, "rgb(28, 31, 35)")
+        # a tab holds no nested control; Delete closes it; the rail brings it back
+        self.assertEqual(page.locator(".dv-tab [role=button], .dv-tab button").count(), 0)
+        page.focus('.dv-tab[data-tab-panel-id="bsb"]')
+        page.keyboard.press("Delete")
+        self.assertEqual(page.locator('.dv-tab[data-tab-panel-id="bsb"]').count(), 0)
+        page.click('#rail [data-open="bsb"]')
+        page.wait_for_selector('.dv-tab[data-tab-panel-id="bsb"]')
+        self.assertEqual(page.locator("h1").count(), 1)
+        self.assertEqual(self.errors, [])
+
+    @needs_draft
+    def test_axe_finds_nothing(self):
+        """WCAG A and AA plus best practice, light and dark, flag on. Needs axe-core (AXE_JS or the layout-check skill)."""
+        axe = Path(os.environ.get("AXE_JS") or Path.home() / ".claude/skills/layout-check/node_modules/axe-core/axe.min.js")
+        if not axe.exists():
+            self.skipTest("axe-core not found; set AXE_JS to axe.min.js")
+        for scheme, width in (("light", 1440), ("dark", 1440), ("light", 375)):
+            page = self.open(width, wait=".vs", color_scheme=scheme)
+            page.check("#alignFlag")
+            page.wait_for_selector(".jl")
+            if width > 900:
+                page.click(".iw[data-i]")
+                page.wait_for_selector(".ws .rend, .ws .draft")
+                page.click('#rail [data-open="parallel"]')
+                page.wait_for_selector(".par mark.df")
+                page.click('#rail [data-open="lexicon"]')
+                page.wait_for_selector(".lexi .lx")
+                page.click('#rail [data-open="commentary"]')
+                page.wait_for_selector(".comm .cm")
+            page.add_script_tag(path=str(axe))
+            found = page.evaluate("axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']})")
+            self.assertEqual([(v["id"], len(v["nodes"])) for v in found["violations"]], [], f"{scheme} {width}")
+            page.close()
+
+    def test_parallel_marks_differences(self):
+        page = self.open()
+        page.click('#langSeg [data-lang="both"]')               # Japanese alone compares the Japanese versions and the Greek
+        page.evaluate("WS.go('Jhn', 3, 16)")
+        page.click('#rail [data-open="parallel"]')
+        page.wait_for_selector('.par .t-en[data-verse="16"] mark.df')
+        heads = page.eval_on_selector_all(".par .hd", "ns => ns.map(n => n.textContent)")
+        self.assertEqual(len(heads), 5)                          # 口語訳, 文語訳, BSB, WEB, KJV
+        cell = lambda n: page.locator('.par [data-verse="16"]').nth(n)
+        self.assertEqual(cell(0).locator("mark.df").count(), 0)  # the base of each language is left clean
+        self.assertEqual(cell(2).locator("mark.df").count(), 0)
+        kjv = cell(4).locator("mark.df").all_inner_texts()
+        self.assertIn("begotten", kjv)
+        self.assertIn("whosoever believeth", kjv)
+        self.assertNotIn("For", " ".join(kjv).split())           # words the BSB also has are not marked
+        self.assertIn("獨子", "".join(cell(1).locator("mark.df").all_inner_texts()).replace("ひとりご", ""))
+        # switch the marks off, then drop a version and add the Greek
+        page.uncheck('input[name="pardiff"]')
+        page.wait_for_function("document.querySelectorAll('.par mark.df').length === 0")
+        page.click('.parbar [data-col="web"]')
+        page.click('.parbar [data-col="grc"]')
+        page.wait_for_selector('.par .gw[data-s="G0025"]')       # ἠγάπησεν
+        self.assertEqual(page.locator(".par .hd").count(), 5)
+        self.assertEqual(self.errors, [])
+        page.close()
+        # a narrow tile stacks the versions under each verse
+        page = self.open(420, wait=".vs")
+        page.click("#railToggle")
+        page.click('#rail [data-open="parallel"]')
+        page.wait_for_selector('.par [data-verse="1"] .tl')
+        self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.par')).display"), "block")
+        self.assertTrue(page.is_visible('.par [data-verse="1"] .tl'))
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 420)
+        self.assertEqual(self.errors, [])
+
+    def test_lexicon_and_commentary_follow_the_study(self):
+        page = self.open()
+        page.click('#langSeg [data-lang="both"]')
+        page.select_option("#layoutPick", "word")                # Word study: Bible, Word Study, lexicon
+        page.wait_for_selector(".lexi")
+        page.click('.iw[data-g="1:5"]')
+        page.wait_for_selector(".lexi .lx .lx-sense")
+        self.assertEqual(nfc(page.inner_text(".lexi .lemma")), nfc("λόγος"))
+        self.assertIn("Abbott-Smith", page.inner_text(".lexi .srcline"))
+        self.assertIn("Public domain", page.inner_text(".lexi .srcline"))
+        page.click('.lexi .lx-ref[data-ref="Rev.19.13"]')        # a reference in the entry is followed
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('19:13')")
+        self.assertEqual(page.evaluate("WS.state.book"), "Rev")
+        page.select_option("#layoutPick", "passage")             # Passage study: Bible, commentary, details
+        page.wait_for_selector(".comm .cm")
+        page.fill("#cmdBox", "John 3:16")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.comm .cm.cur[data-verse="16"]')
+        self.assertIn("God so loved", page.inner_text(".comm .cm.cur"))
+        self.assertIn("1871", page.inner_text(".comm .small"))
+        page.click('.comm [data-work="adam-clarke"]')
+        page.wait_for_selector('.comm .cm.cur:has-text("Such a love")')
+        page.click('.comm .cm[data-verse="14"]')                 # a note selects its verse everywhere
+        page.wait_for_selector('.t-en.cur[data-verse="14"]')
+        page.click('.comm [data-work="jamieson-fausset-brown"]')
+        page.fill("#cmdBox", "Mark 15:1")                       # the one chapter this source lacks: it says so
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.comm:has-text("has nothing on this chapter")')
+        self.assertEqual(self.errors, [])
+
+    def test_the_bsb_words_of_the_greek_word_are_marked(self):
+        page = self.open()
+        page.evaluate("WS.go('Jhn', 1, 14)")
+        page.wait_for_selector('.iw[data-g="14:7"]')
+        page.click('.iw[data-g="14:7"]')                         # ἐσκήνωσεν: the Berean tables say "made His dwelling"
+        page.wait_for_selector('.t-en[data-verse="14"] mark.enhit')
+        self.assertEqual(page.inner_text('.t-en[data-verse="14"] mark.enhit'), "made His dwelling")
+        page.click('.iw[data-g="14:3"]')                         # λόγος: "Word" is there once
+        page.wait_for_function("/^(the )?Word$/i.test((document.querySelector('.t-en mark.enhit') || {}).textContent || '')")
+        page.evaluate("WS.go('Jhn', 1, 1)")
+        page.wait_for_selector('.iw[data-g="1:5"]')
+        page.click('.iw[data-g="1:5"]')                          # in 1:1 "the Word" stands three times: no mark at all
+        page.wait_for_selector(".ws svg.rings path")
+        page.wait_for_timeout(300)
+        self.assertEqual(page.locator("mark.enhit").count(), 0)
+        self.assertEqual(self.errors, [])
+
+    def test_notes_export(self):
+        page = self.open()
+        page.evaluate("window.workspace.go('Jhn', 2, 1)")
+        page.click('#rail [data-open="notes"]')
+        page.wait_for_selector(".notes textarea")
+        page.fill(".notes textarea", "カナの婚礼 note")   # a note on John 2:1, the verse in view
+        page.click('.notes button[data-c="y"]')
+        self.assertEqual(page.locator('p.vs.hl-y[data-verse="1"]').count() > 0, True)   # the verse is highlighted
+        with page.expect_download() as got:
+            page.click("[data-md]")
+        text = Path(got.value.path()).read_text(encoding="utf-8")
+        self.assertEqual(got.value.suggested_filename, "study-notes.md")
+        self.assertIn("2:1", text)
+        self.assertIn("カナの婚礼 note", text)
+        with page.expect_download() as got:
+            page.click("[data-backup]")
+        data = json.loads(Path(got.value.path()).read_text(encoding="utf-8"))
+        self.assertEqual(data["notes"]["Jhn.2.1"]["text"], "カナの婚礼 note")
+
+    @needs_draft
+    def test_slice_end_to_end(self):
+        page = self.open()
+        # three texts side by side, alignment off and not even fetched
+        self.assertIn("初", page.inner_text('.t-ja[data-verse="1"]'))
+        self.assertIn("In the beginning was the Word", page.inner_text('.t-en[data-verse="1"]'))
+        self.assertEqual(page.locator(".jl").count(), 0)
+        self.assertFalse(page.is_checked("#alignFlag"))
+        self.assertFalse(any("align" in u for u in self.requests))
+        # click λόγος in John 1:1: the word study tile fills, same lemma is marked
+        page.click('.iw[data-g="1:5"]')
+        page.wait_for_selector(".ws h2")
+        self.assertEqual(nfc(page.inner_text(".ws h2")), nfc("λόγος"))
+        self.assertIn("G3056", page.inner_text(".ws .meta"))
+        self.assertIn("329", page.inner_text(".ws .meta"))
+        self.assertEqual(page.locator(".ws .rend").count(), 0)  # renderings hidden while the flag is off
+        page.wait_for_selector("svg.rings path.slice")
+        self.assertNotIn("口語訳", page.text_content("svg.rings"))  # and no Kougo-yaku ring or column
+        self.assertNotIn("口語訳", page.inner_text("table.occ thead"))
+        self.assertFalse(any("ws-align" in u for u in self.requests))
+        self.assertGreaterEqual(page.locator('.iw.same[data-s="G3056"]').count(), 4)
+        # flag on: draft banner, Japanese links, concordance renderings
+        page.check("#alignFlag")
+        page.wait_for_selector(".ws .rend")
+        self.assertTrue(page.is_visible("#draftBanner"))
+        self.assertIn("言", page.inner_text(".ws .rend"))
+        self.assertEqual(page.inner_text('.jl.hit'), "言")
+        # review state: every link here is a machine draft; the article and a lone particle show as unlinked
+        self.assertIn("st-m", page.get_attribute(".jl.hit", "class"))
+        self.assertIn("未確認", page.get_attribute(".jl.hit", "title"))
+        self.assertEqual(page.inner_text('.iw[data-g="1:4"] .j'), "未リンク")       # ὁ
+        self.assertIn("冠詞", page.get_attribute('.iw[data-g="1:4"] .j', "title"))
+        self.assertIn("助詞", page.get_attribute('.iw[data-g="1:1"] .j', "title"))  # ἐν, drafted as に
+        self.assertEqual(page.locator('.jl[data-s="G3588"]').count(), 0)
+        self.assertTrue(page.is_visible("#alignLegend"))
+        self.assertRegex(page.inner_text("#alignLegend"), r"機械の下書き.*576")
+        self.assertIn("未確認", page.inner_text(".ws .here"))
+        if os.environ.get("WORKSPACE_SHOT"):
+            page.screenshot(path=os.environ["WORKSPACE_SHOT"])
+        # the rings: four translations, and the Kougo-yaku ring only while the flag is on
+        page.wait_for_selector("svg.rings path.slice")
+        self.assertEqual(page.eval_on_selector_all("svg.rings .ringname", "ns => ns.map(n => n.textContent)"),
+                         ["TAGNT", "UST", "ULT", "BSB", "口語訳"])
+        self.assertIn("329", page.text_content("svg.rings .center-n"))
+        page.click('.wlg button[data-label="message"]')         # pick a rendering: the ledger narrows to it
+        page.wait_for_selector("svg.rings.dim")
+        self.assertIn("message", page.inner_text("table.occ tbody tr >> nth=0"))
+        page.click('.ws [data-scope="Jhn"]')                     # the Word Wheel's scope: one book
+        self.assertIn("40", page.text_content("svg.rings .center-n"))
+        page.click("[data-clear]")
+        self.assertEqual(page.locator("table.occ tbody tr").count(), 40)
+        self.assertIn("言", page.inner_text("table.occ tbody tr >> nth=0"))   # the Kougo-yaku column
+        page.click('.ws [data-scope="Rev"]')
+        page.click("table.occ tbody tr >> nth=0 >> .reflink")    # jump to the occurrence, in another book
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('1:2')")
+        self.assertEqual(page.evaluate("WS.state.book"), "Rev")
+        page.wait_for_selector('.iw.hit[data-s="G3056"]')
+        page.fill("#cmdBox", "John 1:14")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.t-ja[data-verse="14"] .jl[data-s="G4637"]')
+        # a Japanese word selects its Greek word
+        page.click('.t-ja[data-verse="14"] .jl[data-s="G4637"]')
+        self.lemma(page, "σκηνόω")
+        # command box: Japanese reference, then a Strong's number
+        page.fill("#cmdBox", "ヨハネ 3:16")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('3:16')")
+        page.wait_for_selector('.t-ja[data-verse="16"]:has-text("ひとり")')
+        page.fill("#cmdBox", "G26")
+        page.press("#cmdBox", "Enter")
+        self.lemma(page, "ἀγάπη")
+        # another book: by its Japanese name, by an English abbreviation, and across a book boundary
+        page.fill("#cmdBox", "第一コリント 13:4")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.t-ja[data-verse="4"]:has-text("寛容")')
+        self.assertIn("Love is patient", page.inner_text('.t-en[data-verse="4"]'))
+        self.assertIn("13:4", page.inner_text("#chLabel"))
+        page.fill("#cmdBox", "Rev 22:21")
+        page.press("#cmdBox", "Enter")
+        page.wait_for_selector('.il[data-verse="21"] .iw[data-s="G5485"]')   # χάρις
+        page.click("#nextCh")                                               # the last chapter: nothing after it
+        self.assertIn("22", page.inner_text("#chLabel"))
+        page.fill("#cmdBox", "Jude 5")                                      # a one chapter book: 5 is the verse
+        page.press("#cmdBox", "Enter")
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('1:5')")
+        page.click("#prevCh")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("The elder")')  # 3 John
+        page.select_option("#bookPick", "Rom")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("Paul, a servant")')
+        page.fill("#cmdBox", "Nahum 1:1")                                    # the Old Testament is built now
+        page.press("#cmdBox", "Enter")
+        page.wait_for_function("/Nahum|ナホム/.test(document.querySelector('#chLabel').textContent)")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("Nineveh")')
+        page.select_option("#bookPick", "Rom")
+        page.wait_for_selector('.t-en[data-verse="1"]:has-text("Paul, a servant")')
+        # layouts and language
+        page.select_option("#layoutPick", "word")
+        page.wait_for_selector(".lexi")
+        page.click('#langSeg [data-lang="en"]')
+        self.assertIn("Word Study", page.inner_text("#rail"))
+        # reload: flag is off again, layout and place are remembered
+        page.reload()
+        page.wait_for_selector(".il .iw")
+        self.assertIn("Romans 1", page.inner_text("#chLabel"))
+        self.assertFalse(page.is_checked("#alignFlag"))
+        self.assertEqual(page.locator(".jl").count(), 0)
+        self.assertEqual(page.input_value("#layoutPick"), "word")
+        self.assertEqual(self.errors, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
