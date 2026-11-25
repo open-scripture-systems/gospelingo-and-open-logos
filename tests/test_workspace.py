@@ -343,8 +343,13 @@ class Page(unittest.TestCase):
             def log_message(self, *args):
                 pass
 
+        class Server(http.server.ThreadingHTTPServer):
+            # The default listen backlog is 5; a Japanese search fetches about 30 data files at once, and on a busy
+            # machine the extra connections were reset (ERR_CONNECTION_RESET), failing the test, not the page.
+            request_queue_size = 128
+
         handler = functools.partial(Quiet, directory=str(SITE))
-        cls.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.httpd = Server(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.httpd.serve_forever, daemon=True).start()
         cls.url = f"http://127.0.0.1:{cls.httpd.server_address[1]}/index.html"
         cls.pw = sync_playwright().start()
