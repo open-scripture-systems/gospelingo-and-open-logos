@@ -4,13 +4,16 @@ Each tool gets its own folder with an index.html, and links between pages become
 ministry design studies of the wheel stay out of the public site (they are for private conversations only).
 Run after build_pages.py and build_variants.py.
 """
-import gzip, json, os, re, shutil
+import gzip, html, json, os, re, shutil, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_parts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
 SITE = os.path.join(ROOT, 'site')
 PAGES = {  # artifact id -> (source file, site folder)
-    'DZQMQSyLy6Uje84AqijuJT': ('home/index.html', ''),
+    'DZQMQSyLy6Uje84AqijuJT': ('home/index.html', 'workshop'),  # the tool shelf; the site root is the group home (home/group.html)
     'XTrBBYGzKywuQwd5xshDU4': ('study/dist/index.html', 'word-study'),
     'N7yjH4Rbx35e9ZV1sufgv2': ('hstudy/dist/index.html', 'hebrew'),
     'XR9MCnaRK3GbQa27DxU6c5': ('wheel/dist/index.html', 'wheel'),
@@ -32,8 +35,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
          '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?'
          'family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&'
          'family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">\n')
-ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-        "%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%230069a8' stroke-width='6'/%3E%3C/svg%3E\">\n")
+ICON = site_parts.BRAND_HEAD
 ACTS2 = """
 <style>
 :root {
@@ -65,13 +67,259 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2bar span { color: var(--ink-2); }
 .a2foot { max-width: 1180px; margin: 0 auto 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   font: 13px/1.5 var(--a2-ui); color: var(--ink-2); }
+.osslogo { display: inline-flex; flex: none; } .osslogo img { display: block; }
+.a2name { display: inline-flex; align-items: center; gap: 8px; }
+.a2by { display: flex; align-items: center; gap: 10px; }
 .owsload { max-width: 1180px; margin: 8px auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font: 14px/1.5 var(--a2-ui); color: var(--ink-2); }
 .owsload a { color: inherit; }
 </style>
 """
-BAR = '<nav class="a2bar" aria-label="Site"><a href="{home}">Open Word Study</a><span>Free Bible study tools from open data</span></nav>\n'
-FOOT = ('<footer><p class="a2foot">Made by a member of Acts 2 Network Berkeley. It is not an official Acts2 Network resource. '
-        'Built from open data; see <a href="{home}sources/">sources and licences</a>.</p></footer>\n')
+TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button>'
+               '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span>')
+# One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
+BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Word of God Workshop</span>' + site_parts.WS_LINK +
+       '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
+HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
+# The group's own pages (the home page is the site root, Join us is join/): the group's name, not the workshop's
+GROUP_BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) +
+             'Open Scripture Systems</span>' + TEXT_BUTTON + '</nav>\n')
+
+# Larger text: one button at the top right of every page, for readers who find small print hard. The choice is kept
+# in localStorage on this device only; ?text=large opens a page in the mode without storing it (a link to share).
+# Text under 14px is raised to 14px in both modes (SVG chart labels included), so the mode is a boost, not a repair.
+TEXT_EARLY = ("<script>try{if(/[?&]text=large\\b/.test(location.search)||localStorage.getItem('ows-text')==='large')"
+              "document.documentElement.classList.add('owsbig')}catch(e){}</script>\n")
+TEXT_CSS = """<style>
+.owsctl { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.owsbig-btn, .owslang-btn { font: 600 15px var(--a2-ui, system-ui, sans-serif); color: var(--ink, #1c1917); background: var(--sheet, #fff);
+  border: 2px solid currentColor; border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+.owsbig-btn:hover, .owslang-btn:hover { background: var(--paper, #f3f1f1); }
+.owsbig-btn:focus-visible, .owslang-btn:focus-visible { outline: 3px solid var(--focus, #0069a8); outline-offset: 2px; }
+.owsbig-btn[aria-pressed="true"] { background: var(--ink, #1c1917); color: var(--sheet, #fff); }
+.a2bar-home { justify-content: flex-end; }
+html.owsbig body { zoom: 1.25; }
+html.owsbig { --ink-2: var(--ink); --muted: var(--fg, var(--ink)); }
+html.owsbig .owsctl { zoom: 0.8; }
+html.owsbig .owsctl button { font-size: 19px; min-height: 55px; }
+html.owsbig :is(p, li, td, dd, blockquote) { line-height: 1.7; }
+html.owsbig a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html.owsbig :is(button, select, input, [role="button"], [role="tab"], [role="option"]) { min-height: 44px; }
+html.owsbig :is([lang="grc"], [lang="el"], [lang="he"], [lang="hbo"], .gk, .grk, .greek, .heb, .hebrew, .orig) { font-size: 112%; }
+</style>
+"""
+# Japanese interface (phase 1): the same pages, with every interface string swapped from one strings file,
+# frontends/i18n/ja.json, when the reader picks 日本語. English stays the default. The choice is kept in localStorage;
+# ?lang=ja (or the /ja/ paths, which redirect to it) opens a page in Japanese. Greek, Hebrew, Strong's numbers and the
+# English translations and glosses are data and stay as they are.
+LANG_EARLY = ("<script>try{var m=/[?&]lang=(ja|en)\\b/.exec(location.search),l=m?m[1]:localStorage.getItem('ows-lang');"
+              "if(m)localStorage.setItem('ows-lang',l);if(l==='ja'){document.documentElement.classList.add('owsja');"
+              "document.documentElement.lang='ja';setTimeout(function(){document.documentElement.classList.add('owsja-ready')},2500)}}"
+              "catch(e){}</script>\n"
+              "<style>html.owsja:not(.owsja-ready) body{visibility:hidden}"
+              ".owsja-note{max-width:1180px;margin:6px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));"
+              "font:14px/1.6 var(--a2-ui,system-ui,sans-serif);color:var(--ink-2,#473c39)}"
+              "html.owsja body{font-family:var(--body,system-ui),\"Hiragino Sans\",\"Yu Gothic\",\"Noto Sans JP\",sans-serif;line-break:strict}</style>\n")
+LANG_JS = """<script data-home="__HOME__">
+(function () {
+  var root = document.documentElement, home = document.currentScript.getAttribute('data-home'), ja = root.classList.contains('owsja');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.owslang-btn');
+    if (!b) return;
+    var to = ja ? 'en' : 'ja', u = new URL(location.href);
+    try { localStorage.setItem('ows-lang', to); } catch (err) {}
+    u.searchParams.set('lang', to);
+    location.href = u.toString();
+  });
+  if (!ja) return;
+  function ready() { root.classList.add('owsja-ready'); }
+  fetch(home + 'i18n/ja.json').then(function (r) { return r.json(); }).then(start).catch(function (e) { window.owsLangError = String(e && e.stack || e); ready(); });
+  function start(D) {
+    var norm = function (s) { return s.replace(/\\s+/g, ' ').trim(); };
+    var pats = D.patterns.map(function (p) { return [new RegExp(p[0]), p[1]]; });
+    var esc = function (s) { return s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&'); };
+    var refRe = new RegExp('^(' + Object.keys(D.books).sort(function (a, b) { return b.length - a.length; }).map(esc).join('|') + ') (\\\\d+)(?::(\\\\d+(?:[-,]\\\\d+)*))?$');
+    var abbrRe = new RegExp('^(' + Object.keys(D.bookAbbr).join('|') + ') (\\\\d+):(\\\\d+)$');
+    var OT = Object.keys(D.bookAbbr).slice(0, 39), page = (location.pathname.replace(/\\/(index\\.html)?$/, '').split('/').pop() || '');
+    /* Hebrew or Greek? The Hebrew word study, a Hebrew word (#H...) or an Old Testament chapter (#Gen.1) is Hebrew. */
+    function hebrew() { var h = location.hash.slice(1); return page === 'hebrew' || /^H\\d/.test(h) || OT.indexOf(h.split(/[.\\/]/)[0]) >= 0; }
+    var phrases = (D.grammarPhrases || []).map(function (p) { return [new RegExp(p[0], 'gi'), p[1]]; });
+    var tidy = (D.grammarTidy || []).map(function (p) { return [new RegExp(p[0], 'g'), p[1]]; });
+    function gram(s) {
+      phrases.forEach(function (p) { s = s.replace(p[0], p[1]); });
+      var parts = s.split(/(\\s+|[·|,\\/-]+)/), hit = false, out = [], heb = hebrew();
+      for (var i = 0; i < parts.length; i++) {
+        var w = parts[i];
+        if (!/[A-Za-z0-9]/.test(w)) { out.push(w); continue; }
+        var g = (!heb && D.grammarGreek && D.grammarGreek[w.toLowerCase()]) || D.grammar[w.toLowerCase()];
+        if (g === undefined) return null;
+        hit = true; out.push(g);
+      }
+      if (!hit) return null;
+      var r = out.join('').replace(/ +/g, ' ').trim();
+      tidy.forEach(function (p) { r = r.replace(p[0], p[1]); });
+      return r;
+    }
+    function tr(s) {
+      if (D.text[s] !== undefined) return D.text[s];
+      var m = refRe.exec(s);
+      if (m) return D.books[m[1]] + ' ' + m[2] + (m[3] ? ':' + m[3] : '章');
+      m = abbrRe.exec(s);
+      if (m) return D.bookAbbr[m[1]] + ' ' + m[2] + ':' + m[3];
+      for (var i = 0; i < pats.length; i++) {
+        m = pats[i][0].exec(s);
+        if (m) return pats[i][1].replace(/\\{g:\\$(\\d)\\}/g, function (_, n) { return gram(m[n]) || m[n]; })
+          .replace(/\\{l:\\$(\\d)\\}/g, function (_, n) {  // a list of names with notes in brackets, set in Japanese punctuation
+            var x = m[n].replace(/ \\(([^)]*)\\)/g, '（$1）').replace(/, /g, '、');
+            (D.listTerms || []).forEach(function (t) { x = x.split(t[0]).join(t[1]); });
+            return x; })
+          .replace(/\\{\\$(\\d)\\}/g, function (_, n) { return tr(m[n]) || D.books[m[n]] || m[n]; })
+          .replace(/\\$(\\d)/g, function (_, n) { return m[n]; });
+      }
+      return null;
+    }
+    var oneWordIn = D.oneWordIn, gramIn = D.grammarIn.join(','), abbrIn = D.abbrIn.join(',');
+    function text(n) {
+      var p = n.parentNode;
+      if (!p || p.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) return;
+      var raw = n.nodeValue, k = norm(raw);
+      if (!k || !/[A-Za-z]/.test(k)) return;
+      var r = null;
+      if (k.indexOf(' ') < 0 && D.text[k] !== undefined && !p.matches(oneWordIn)) r = null;
+      else r = tr(k);
+      if (p.tagName === 'OPTION' && D.grammarMenu && D.grammarMenu[k.toLowerCase()]) r = D.grammarMenu[k.toLowerCase()];
+      if (r === null && p.matches(gramIn)) r = gram(k);
+      if (r === null && p.closest(abbrIn) && D.bookAbbr[k]) r = D.bookAbbr[k];
+      if (r === null && p.tagName === 'OPTION' && D.books[k]) r = D.books[k];
+      if (r !== null && r !== k) n.nodeValue = raw.replace(/\\S[\\s\\S]*\\S|\\S/, function () { return r; });
+    }
+    function block(el) {
+      if (!el.children.length || el.hasAttribute('data-ja')) return;
+      var t = el.textContent;
+      if (t.length > 1600) return;
+      var j = D.blocks[norm(t)];
+      if (j === undefined) return;
+      var kids = [].slice.call(el.children), frag = document.createDocumentFragment(), re = /<(\\d+)>([\\s\\S]*?)<\\/\\1>/g, at = 0, m;
+      while ((m = re.exec(j))) {
+        if (m.index > at) frag.appendChild(document.createTextNode(j.slice(at, m.index)));
+        var c = kids[m[1] - 1] ? kids[m[1] - 1].cloneNode(false) : document.createElement('span');
+        c.textContent = m[2]; frag.appendChild(c); at = re.lastIndex;
+      }
+      if (at < j.length) frag.appendChild(document.createTextNode(j.slice(at)));
+      el.textContent = ''; el.appendChild(frag); el.setAttribute('data-ja', '1');
+    }
+    var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+    /* A label that is a list of books with a number ("John 1, Revelation 4"), as the charts give screen readers. */
+    function list(v) {
+      var parts = v.split(/, */), out = [];
+      for (var i = 0; i < parts.length; i++) {
+        var m = /^(.+?) (\\d+)$/.exec(parts[i]);
+        if (!m || !D.books[m[1]]) return null;
+        out.push(D.books[m[1]] + ' ' + m[2]);
+      }
+      return out.length > 1 ? out.join('、') : null;
+    }
+    function attrs(el) {
+      for (var i = 0; i < ATTRS.length; i++) {
+        var v = el.getAttribute(ATTRS[i]);
+        if (v && /[A-Za-z]/.test(v)) { var r = tr(norm(v)); if (r === null) r = list(norm(v)); if (r !== null && r !== v) el.setAttribute(ATTRS[i], r); }
+      }
+    }
+    function sweep(top) {
+      if (top.nodeType === 3) { text(top); return; }
+      if (top.nodeType !== 1) return;
+      var up = top.closest('p,li');
+      if (up) block(up);
+      [].forEach.call(top.querySelectorAll('p,li'), block);
+      attrs(top);
+      [].forEach.call(top.querySelectorAll('[placeholder],[aria-label],[title],[alt]'), attrs);
+      var w = document.createTreeWalker(top, NodeFilter.SHOW_TEXT), n, all = [];
+      while ((n = w.nextNode())) all.push(n);
+      all.forEach(text);
+    }
+    var t0 = tr(norm(document.title)); if (t0) document.title = t0;
+    var bar = document.querySelector('.a2bar');
+    if (bar && D.note && page !== 'join' && page !== '') {  /* the group home and Join us have no English data on them */
+      var note = document.createElement('p'); note.className = 'owsja-note';
+      note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
+      bar.parentNode.insertBefore(note, bar.nextSibling);
+    }
+    sweep(document.body);
+    [].forEach.call(document.querySelectorAll('.owslang-btn'), function (b) { b.textContent = D.switch.toEn; b.lang = 'en'; });
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'attributes') attrs(m.target);
+        else if (m.type === 'characterData') text(m.target);
+        else [].forEach.call(m.addedNodes, sweep);
+      });
+    }).observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
+    ready();
+  }
+})();
+</script>
+"""
+JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>みことば工房（日本語）</title>\n'
+               '<meta name="robots" content="noindex">\n<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}?lang=ja">\n'
+               '<script>location.replace("{to}?lang=ja" + location.hash)</script>\n</head>\n'
+               '<body><p><a href="{to}?lang=ja">日本語で開く</a></p></body>\n</html>\n')
+
+
+TEXT_JS = """<script>
+(function () {
+  var root = document.documentElement, KEY = 'ows-text', MIN = 14;
+  function floor(el) {
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) {
+      var z = parseFloat(getComputedStyle(el).fontSize);
+      if (z && z < MIN) el.style.fontSize = MIN + 'px';
+      return;
+    }
+  }
+  function sweep(top) {
+    if (top.nodeType === 3) top = top.parentNode;
+    if (!top || top.nodeType !== 1) return;
+    if (top.closest('details:not([open])') && top.tagName !== 'DETAILS') return;
+    floor(top);
+    var all = top.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.tagName === 'DETAILS' && !el.open) {  // closed: only its summary is drawn; the rest is swept when it opens
+        var sum = el.querySelector('summary');
+        if (sum) { floor(sum); [].forEach.call(sum.getElementsByTagName('*'), floor); }
+        i += el.getElementsByTagName('*').length;
+        continue;
+      }
+      floor(el);
+    }
+  }
+  var pending = [];
+  function later(nodes) {
+    if (!pending.length) requestAnimationFrame(function () { var p = pending; pending = []; p.forEach(sweep); });
+    pending.push.apply(pending, nodes);
+  }
+  sweep(document.body);
+  document.addEventListener('toggle', function (e) { if (e.target.open) later([e.target]); }, true);
+  new MutationObserver(function (ms) { ms.forEach(function (m) { later([].slice.call(m.addedNodes)); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  function show() {
+    var on = root.classList.contains('owsbig');
+    document.querySelectorAll('.owsbig-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? 'Normal text' : 'Larger text';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.owsbig-btn');
+    if (!b) return;
+    var on = root.classList.toggle('owsbig');
+    try { localStorage.setItem(KEY, on ? 'large' : 'normal'); } catch (err) {}
+    show();
+  });
+  show();
+})();
+</script>
+"""
+FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
+        + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
+        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>\n')
 
 
 def landmark(body):
@@ -79,9 +327,11 @@ def landmark(body):
     return body.replace('<div class="wrap">', '<div class="wrap" role="main">', 1)
 
 
-SITE_URL = 'https://vadneyk.github.io/open-word-study-site/'
+SITE_URL = 'https://open-scripture-systems.github.io/'
 DESCRIBE = {  # folder -> what the page says when the link is shared
-    '': 'Free Bible word study tools for Greek and Hebrew, built only from open data. No account, no cost.',
+    '': 'Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.',
+    'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
+    'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
     'hebrew': 'Any Hebrew Old Testament word: where it appears, its forms, and how open English renderings carry it.',
     'wheel': 'One Greek or Hebrew word, every occurrence, one ring per open English translation.',
@@ -92,7 +342,8 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'reader': 'Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed.',
     'compare': 'See how three open English translations say the same New Testament verse, and trace differences back to the Greek.',
     'factbook': 'The people, places and things the New Testament names, with every mention.',
-    'sources': 'Every dataset behind Open Word Study, with its licence and how it was changed.',
+    'updates': 'What has been added or changed on Word of God Workshop, newest first.',
+    'sources': 'Every dataset behind Word of God Workshop, with its licence and how it was changed.',
 }
 ERROR = """<script>
 addEventListener('error', function (e) {
@@ -109,9 +360,10 @@ FAILSAFE = "<script>if(!window.owsFailed){var l=document.getElementById('ows-loa
 def meta(folder, title):
     d = DESCRIBE[folder]
     url = SITE_URL + (folder + '/' if folder else '')
-    return (f'<meta name="description" content="{d}">\n<meta property="og:title" content="{title}">\n'
+    full = site_parts.titles(folder, title)[0]
+    return (site_parts.seo(folder, title, d) + f'<meta name="description" content="{d}">\n<meta property="og:title" content="{full}">\n'
             f'<meta property="og:description" content="{d}">\n<meta property="og:type" content="website">\n'
-            f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary">\n')
+            f'<meta property="og:url" content="{url}">\n<meta name="twitter:card" content="summary_large_image">\n')
 
 
 SPLIT = ('word-study', 'hebrew')
@@ -167,14 +419,27 @@ def rel(from_dir, to_dir):
 
 
 def main():
+    draft, preview = '--draft' in sys.argv, '--preview' in sys.argv
+    ja = sys.argv[sys.argv.index('--ja') + 1] if '--ja' in sys.argv else 'kougo'  # the workspace's Japanese text
+    ws_text = site_parts.variant(draft, ja)
+    with_ws = '--no-workspace' not in sys.argv  # a release of fixes only leaves the workspace, and every link to it, out
+    bar = BAR if with_ws else BAR.replace(site_parts.WS_LINK, '')
     if os.path.exists(SITE):
         shutil.rmtree(SITE)
     os.makedirs(SITE)
     for aid, (src, folder) in PAGES.items():
         s = open(os.path.join(F, src), encoding='utf8').read()
+        if folder == 'workshop':  # the workspace comes first in the list of tools, described as this build holds it
+            assert s.count('  <!-- ows-allinone -->\n') == 1
+            s = s.replace('  <!-- ows-allinone -->\n', ws_text['section'] if with_ws else '')
+            if not site_parts.SHOW_DEMO:  # demo videos held back (site_parts.SHOW_DEMO)
+                s, n = re.subn(r'  <figure class="demo demo-(?:en|ja)".*?</figure>\n', '', s, flags=re.S)
+                assert n == 2, n
         for other, (_, ofolder) in PAGES.items():
             s = s.replace('https://claude.ai/artifact/' + other, rel(folder, ofolder))
-        s = s.replace(' target="_blank" rel="noopener"', '') if folder == '' else s
+        if folder == 'workshop':  # the shelf was written for the site root: its links to the other pages go up one folder
+            s = s.replace(' target="_blank" rel="noopener"', '').replace('href="./?', 'href="?')
+            s = re.sub(r'(href|src|srcset|poster)="\./', r'\1="../', s)
         assert 'claude.ai/artifact' not in s, (src, re.findall(r'claude\.ai/artifact/\w+', s)[:3])
         if folder in SPLIT:
             s = split_lexicon(s, folder)
@@ -186,31 +451,93 @@ def main():
         head = re.sub(r'<link\b[^>]*fonts\.googleapis\.com[^>]*>\n?', '', s[:i])
         head = re.sub(r'<meta name="claude:viewport-fit-sides"[^>]*>\n?', '', head)
         title = re.search(r'<title>(.*?)</title>', head).group(1)
+        head = head.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
         size = len(gzip.compress(s.encode()))
         weight = f' About {size / 1e6:.1f} MB to download the first time.' if size > 300000 else ''
         loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
-                   '<noscript><p class="owsload">This tool needs JavaScript turned on.</p></noscript>\n')
+                   '<noscript><p class="owsload">This tool needs JavaScript turned on. このツールには JavaScript が必要です。</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
-        s = (HEAD + meta(folder, title) + ICON + FONTS + head + ACTS2 + (ERROR + BAR.format(home=home) + loading if folder else '') +
-             landmark(s[i:]) + FOOT.format(home=home) + (FAILSAFE if folder else '') + '\n</html>\n')
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + ACTS2 + TEXT_CSS +
+             (bar.format(home=home) if folder == 'workshop' else ERROR + bar.format(home=home) + loading) +
+             landmark(s[i:]) + FOOT.format(home=home) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + LANG_JS.replace('__HOME__', home) +
+             site_parts.feedback(folder, preview) + site_parts.updates_banner(home) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, 'w', encoding='utf8').write(s)
-        print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+        print('%-12s %8d bytes' % (folder, len(s.encode())))
+    # The demo videos on the home page: posters are in git, the two mp4 files are not (gitignored, 60 MB); a build copies what is there
+    if site_parts.SHOW_DEMO:
+        shutil.copytree(os.path.join(F, 'home', 'demo'), os.path.join(SITE, 'demo'))
     shutil.copytree(os.path.join(F, 'reader', 'data'), os.path.join(SITE, 'reader', 'data'))
     shutil.copytree(os.path.join(F, 'compare', 'data'), os.path.join(SITE, 'compare', 'data'))
     shutil.copytree(os.path.join(F, 'highlight', 'data'), os.path.join(SITE, 'lens', 'data'))
     shutil.copytree(os.path.join(F, 'guide', 'data'), os.path.join(SITE, 'workbench', 'data'))
     shutil.copytree(os.path.join(F, 'passage', 'data'), os.path.join(SITE, 'companion', 'data'))
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
-    # The sources page is plain HTML with no data, built with the same head and footer
-    s = open(os.path.join(F, 'home', 'sources.html'), encoding='utf8').read()
-    i = s.index('<div class="wrap">')
-    title = re.search(r'<title>(.*?)</title>', s).group(1)
-    s = (HEAD + meta('sources', title) + ICON + FONTS + s[:i] + ACTS2 + BAR.format(home='../') + landmark(s[i:]) + FOOT.format(home='../') + '\n</html>\n')
-    os.makedirs(os.path.join(SITE, 'sources'), exist_ok=True)
-    open(os.path.join(SITE, 'sources', 'index.html'), 'w', encoding='utf8').write(s)
+    # The group's pages: the home page at the site root and Join us. Plain HTML, the same head and footer as the tools.
+    form = site_parts.join_form()
+    for plain, folder in (('group', ''), ('join', 'join')):
+        s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+        title = re.search(r'<title>(.*?)</title>', s).group(1)
+        s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
+        if plain == 'group':  # the Strong's links are shown in the workspace; a build without it sends the reader to Join us
+            assert s.count('__STRONGS__') == 1
+            s = s.replace('__STRONGS__', './workspace/' if with_ws else './join/')
+        else:  # the form's address is in frontends/join.json; until it is there the page says the form is not open yet
+            assert s.count('__FORM__') == 1
+            # two forms, one per language: the page shows the one that matches the language it is read in (html.owsja)
+            s = s.replace('__FORM__', ('<a class="formgo form-en" href="%s">Open the form</a>'
+                                       '<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % tuple(html.escape(u) for u in form)) if all(form) else
+                          '<p class="soon">The form is not open yet. Please come back soon.</p>')
+        home = rel(folder, '')
+        i = s.index('<div class="wrap">')
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS +
+             (GROUP_BAR.format(home=home) if folder else HOME_BAR) + landmark(s[i:]) +
+             FOOT.format(home=home) + TEXT_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
+             site_parts.updates_banner(home) + '\n</html>\n')
+        os.makedirs(os.path.join(SITE, folder), exist_ok=True)
+        open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
+        print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+    # The sources and updates pages are plain HTML with no data, built with the same head and footer
+    for plain in ('sources', 'updates'):
+        s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+        title = re.search(r'<title>(.*?)</title>', s).group(1)
+        s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(plain, title)[0])
+        i = s.index('<div class="wrap">')
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + ACTS2 + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
+             FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
+             site_parts.updates_banner('../') + '\n</html>\n')
+        os.makedirs(os.path.join(SITE, plain), exist_ok=True)
+        open(os.path.join(SITE, plain, 'index.html'), 'w', encoding='utf8').write(s)
+    # The page the claude.ai review page sends its answers through (it cannot reach Google itself): no index, no chrome
+    cfg = site_parts.feedback_config()
+    if cfg['endpoint']:
+        s = open(os.path.join(F, 'home', 'review-send.html'), encoding='utf8').read()
+        conf = {'endpoint': cfg['endpoint'], 'fields': cfg['fields']}
+        s = s.replace('__FBCONF__', json.dumps(conf, ensure_ascii=False).replace('</', '<\\/'))
+        os.makedirs(os.path.join(SITE, 'review-send'), exist_ok=True)
+        open(os.path.join(SITE, 'review-send', 'index.html'), 'w', encoding='utf8').write(s)
+    # Japanese: the strings file, and /ja/ paths that open each page in Japanese
+    os.makedirs(os.path.join(SITE, 'i18n'), exist_ok=True)
+    with open(os.path.join(F, 'i18n', 'ja.json'), encoding='utf8') as f:
+        strings = json.load(f)
+    if with_ws:
+        strings['text']['Study Workspace'] = 'スタディ・ワークスペース'
+        strings['text'][ws_text['en']] = ws_text['ja']
+    with open(os.path.join(SITE, 'i18n', 'ja.json'), 'w', encoding='utf8') as f:
+        json.dump(strings, f, ensure_ascii=False, indent=1)
+    # jpnm-review is built apart (build_public_review.py) and lives on the live site; its /ja/ path is made here
+    for folder in sorted({f for _, f in PAGES.values()} | {'', 'join', 'sources', 'updates', 'jpnm-review'} | ({'workspace'} if with_ws else set())):
+        out = os.path.join(SITE, 'ja', folder, 'index.html')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        to = '../../' + folder + '/' if folder else '../'
+        open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else ''), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'みことば工房：無料の聖書の学びの道具（日本語と英語）。'))))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
+    # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
+    if with_ws:
+        site_parts.build_workspace(SITE, draft, preview, ja)
+    site_parts.copy_brand(SITE)
+    site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE), with_ws, draft, ja)
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 
 

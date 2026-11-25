@@ -16,6 +16,17 @@ frontends/compare/data/
 frontends/highlight/data/
 frontends/guide/data/
 frontends/passage/data/
+data/kougo-align/input/
+data/kougo-align/batches/
+frontends/kougo-concordance/data.json
+frontends/workspace/data/
+data/kougo-align/review/
+preview/
+data/kougo-align/kougo-nt-alignment.jsonl
+data/kougo-align/concordance/
+review-page/
+data/review-backup-*/
+frontends/home/demo/*.mp4
 
 # Biblical Benchmark: texts of targets (copyrighted texts must never be committed)
 data/bench-texts/

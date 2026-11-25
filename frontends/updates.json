@@ -1,0 +1,192 @@
+[
+ {
+  "date": "2026-11-23",
+  "en": "The home page is now the home of Open Scripture Systems, the volunteer group behind this site, with a Join us page for people who read Japanese, people who read Greek, and designers. The list of tools, Word of God Workshop, has its own page; every earlier link still works.",
+  "ja": "ホームが、このサイトを作っているボランティアの集まり Open Scripture Systems の紹介になりました。日本語が読める方、ギリシア語が読める方、デザイナーの方に向けた「参加する」ページもあります。道具の一覧（みことば工房）は専用のページに移りました。これまでのリンクはすべてそのまま使えます。"
+ },
+ {
+  "date": "2026-11-20",
+  "en": "Study Workspace: in an Old Testament chapter the Hebrew now comes to the front where the Greek was (on a phone it is a tab next to the Japanese), and the Greek comes back in the New Testament. The New Testament review counts and the hint to click a Greek word no longer show on Old Testament chapters.",
+  "ja": "ワークスペース：旧約の章では、ギリシア語の欄の代わりにヘブライ語が前に出るようにしました（スマホでは口語訳の隣のタブです）。新約に戻るとギリシア語に戻ります。新約用の確認の集計と、ギリシア語の語をクリックするよう促す案内は、旧約の章では表示しません。"
+ },
+ {
+  "date": "2026-11-20",
+  "en": "The home page now has the demo video, about 5 minutes, in English and in Japanese (the one in your language shows, the other is a link under it). Nothing plays until you press play.",
+  "ja": "ホームに約5分のデモ動画を載せました（英語版と日本語版。見ている言語の動画が表示され、もう一方は下のリンクから開けます）。再生ボタンを押すまで何も再生されません。"
+ },
+ {
+  "date": "2026-11-19",
+  "en": "Clearer Japanese names, to match the demo videos: 逐語対訳リーダー (was 行間対訳リーダー), 語句研究 (was 語の研究), and the home page box スタディ・ワークスペース (was 総合スタディ). Addresses stay the same.",
+  "ja": "日本語の名前をわかりやすくしました（紹介動画と同じ名前です）：逐語対訳リーダー（旧：行間対訳リーダー）、語句研究（旧：語の研究）、ホームの「スタディ・ワークスペース」（旧：総合スタディ）。アドレスは変わりません。"
+ },
+ {
+  "date": "2026-11-19",
+  "en": "In the Study Workspace's Greek interlinear, each word now shows its reading in katakana with the Latin letters in brackets, for example ロゴス (logos), on Japanese screens (a seminary professor asked for this). It follows the Erasmian reading many Japanese seminaries teach beginners and is a reading aid, not the authority on pronunciation; a button hides it.",
+  "ja": "スタディ・ワークスペースのギリシア語逐語で、各語の読みをカタカナで表示し、かっこ内にローマ字を添えるようにしました（例：ロゴス (logos)）。日本語の画面だけです（神学校の先生からのご提案です）。日本の神学校で初めに教えることの多いエラスムス式の読みによる、読み上げの助けで、正しい発音を決めるものではありません。ボタンで隠せます。"
+ },
+ {
+  "date": "2026-11-19",
+  "en": "Plain names: the tool called Factbook is now People and Places in English (人名・地名事典 in Japanese, as before). Its address stays the same.",
+  "ja": "名前をわかりやすくしました。英語で Factbook と呼んでいた道具は、People and Places になりました（日本語は今までどおり人名・地名事典）。アドレスは変わりません。"
+ },
+ {
+  "date": "2026-11-19",
+  "en": "The Kougo-yaku Old Testament (1955) is now in the Study Workspace too, with the same note as its New Testament: public domain in Japan, possibly still protected in the United States, and removed if the rights holder asks.",
+  "ja": "スタディ・ワークスペースに口語訳の旧約（1955年）も入れました。新約と同じ注意書きを付けています。日本では保護期間が終わっていますが、米国ではまだ保護されている可能性があり、権利者から求めがあれば取り下げます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Hebrew search in the Study Workspace: find an Old Testament word by its Hebrew (vowel points not needed), its transliteration, an English meaning or its Strong's number, see how often it is used, and open it in Hebrew Word Study.",
+  "ja": "スタディ・ワークスペースに「ヘブライ語検索」を加えました。旧約の語を、ヘブライ語（母音記号は不要）、読み（ローマ字）、英語の意味、ストロング番号で探せます。使われる回数が出て、押すとヘブライ語の語の研究で開きます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Hebrew Word Study in the Study Workspace: click a word in the Hebrew panel to see its lemma, transliteration, gloss, the STEPBible brief lexicon entry (from the abridged BDB), how often it is used, the books that use it most, and every place it occurs in the Old Testament, with the same word marked in the passage.",
+  "ja": "スタディ・ワークスペースに「ヘブライ語の語の研究」を加えました。ヘブライ語のパネルで語を押すと、見出し語、読み、語釈、STEPBible の簡易辞書（簡約 BDB にもとづく）、使われる回数、多く使われている書、旧約で出てくる箇所すべてが出ます。本文の中の同じ語にも印が付きます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "The Old Testament is in the Study Workspace: all 39 books in the Hebrew (STEPBible TAHOT, CC BY 4.0, right to left with transliteration and glosses), the Bungo-yaku (Meiji translation, 1887), BSB, WEB and KJV. Pick a book from the menu or type a reference such as Psalm 23. The Kougo-yaku Old Testament is not on the site yet. Word Study and the other Greek tools stay New Testament only for now.",
+  "ja": "スタディ・ワークスペースで旧約が読めるようになりました。39書すべてを、ヘブライ語（STEPBible TAHOT、CC BY 4.0、右から左へ、読みと語釈付き）、文語訳（明治元訳 1887）、BSB、WEB、KJV で表示します。書の一覧から選ぶか、「詩篇 23」のように入力してください。口語訳の旧約は、まだこのサイトに載せていません。語の研究などギリシア語の道具は、今は新約だけです。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Reading aid and a caution in the Study Workspace: the word card and Word Study show each Greek word in katakana and Latin letters (the Erasmian way many Japanese seminaries teach, marked as a guide only), and Word Study lists three mistakes to avoid: meaning from a word's parts, all meanings at once, and later meanings read back. The word card's Greek also uses the Greek font now.",
+  "ja": "スタディ・ワークスペースに読みの助けと注意を加えました。単語カードと語の研究に、ギリシア語の語をカタカナとローマ字で表示します（日本の神学校でよく教えられるエラスムス式で、目安として表示）。語の研究には、避けたい三つの誤り（成り立ちから意味を決めること、全部の意味を一度に読み込むこと、後の意味を読み込むこと）を載せました。単語カードのギリシア語も、ギリシア語の書体で表示するようにしました。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "New panel in the Study Workspace: Structure. The Greek of the chapter is laid out in clause lines, in text order, with a clause that does a job inside another set one step in, from MACULA Greek's syntax trees (CC BY 4.0). Move any line in or out to make your own outline, kept on your device, and save it as a file.",
+  "ja": "スタディ・ワークスペースに「文の構造」パネルを加えました。章のギリシア語を、節（クローズ）ごとの行に分けて本文の順に並べ、ほかの節の中で働く節は一段下げて表示します（MACULA Greek の構文解析、CC BY 4.0）。行を左右に動かして自分のアウトラインを作り、端末に残したり、ファイルに保存したりできます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "New panel in the Study Workspace: Reading plan. A teacher lists chapters, with dates if wanted, and shares the plan as a file or a link; each student ticks off what they have read on their own device, and a click opens the chapter. A range like John 2-3 becomes two readings. Nothing is sent to this site, and a teacher does not see who read what.",
+  "ja": "スタディ・ワークスペースに「通読計画」パネルを加えました。先生が章を並べ（日付も付けられます）、ファイルかリンクで渡します。学生は自分の端末で読んだ所に印を付け、押すとその章が開きます。「ヨハネ 2-3」のような範囲は二つに分かれます。このサイトには何も送られず、誰が何を読んだかを先生が見ることもありません。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "New panel in the Study Workspace: Grammar terms. Every Greek grammar label the workspace shows (for example imperfect, middle voice, participle) with a one-line plain explanation in Japanese and English, and the places in the chapter in view that carry it; click one to select that word. The explanations are a draft until a teacher checks them.",
+  "ja": "スタディ・ワークスペースに「文法用語」パネルを加えました。ワークスペースに出てくるギリシア語の文法の表示（未完了過去、中動態、分詞など）に、日本語と英語の短い説明を付け、今開いている章でその形を持つ語を並べます。押すとその語を選べます。説明は、先生が確認するまでは下書きです。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Guided study for classes: three more studies (word study in the original language, passage exegesis, a short reading and prayer), all marked as drafts until a pastor or teacher checks them. A teacher can now write a study in the browser, save it as a file or copy a link that carries it; a student who opens the link gets the study and the passage on their own device. Students can print their answers or save a hand-in file, which the teacher opens read only. Nothing is sent to this site.",
+  "ja": "学びの手引きを授業で使えるようにしました。新しく三つの学び（原語の語句研究、聖書箇所の釈義、短いみことばの黙想）を加えました。どれも牧師や先生が確認するまでは下書きと表示します。先生はブラウザで学びを作り、ファイルに保存したり、学びを含むリンクをコピーしたりできます。リンクを開いた学生の端末に、その学びと箇所が入ります。学生は答えを印刷したり、提出用ファイルに保存したりでき、先生はそれを読むだけの画面で開けます。このサイトには何も送られません。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "The volunteer review of the draft Kougo-yaku links now has a Send button at the end: the answers reach the site's private Google Form directly, so nobody has to copy and paste them into an email.",
+  "ja": "口語訳の対応づけの確認ページの最後に「回答を送る」ボタンを付けました。回答はみことば工房の Google フォームに直接届くので、コピーしてメールで送る必要はなくなりました。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Link sets in the Study Workspace: a Bible text or the Greek panel can now follow set B or C instead of A, so two or three passages stay open side by side. Click the letter on a panel's tab to change its set, or type \"set B\" in the command box. The top bar moves the set of the panel used last. Word Study, notes and the other study panels stay with set A.",
+  "ja": "スタディ・ワークスペースにリンクセットを加えました。聖書本文とギリシア語のパネルは、A のほかにセット B や C に従えるので、二つ三つの箇所を並べて開いておけます。タブの文字を押すとセットが替わります（コマンド欄に「set B」と入力しても替わります）。上のバーは、最後に使ったパネルのセットを動かします。語の研究、ノートなど、ほかのパネルはセット A のままです。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "New panel in the Study Workspace: Word details. Rest the mouse on a Greek word (or move the keyboard focus to it) and the panel shows its lemma, parsing, gloss, New Testament count, the books that use it most, its part in the sentence and the start of the lexicon entry, without a click. A button keeps one word in view.",
+  "ja": "スタディ・ワークスペースに「語の詳細」パネルを加えました。ギリシア語の語にマウスを合わせる（またはキーボードで移動する）だけで、見出し語、解析、語釈、新約での回数、よく使う書、文の成分、辞書の冒頭が出ます。ボタンで一つの語に止めておけます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "In the Study Workspace's Greek interlinear, a new switch shows the parts of each sentence under the words: subject, verb, object, indirect object and predicate, from MACULA Greek (CC BY 4.0).",
+  "ja": "スタディ・ワークスペースのギリシア語逐語に、文の成分を表示する切り替えを加えました。語の下に、主語、動詞、目的語、間接目的語、補語が出ます。MACULA Greek（CC BY 4.0）の構文データからです。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added Word use to the Study Workspace: for a Greek verb, the words most often its subject and its object across the New Testament, counted from MACULA Greek (CC BY 4.0). Open it from the word card or the left menu.",
+  "ja": "スタディ・ワークスペースに「語の使われ方」を加えました。ギリシア語の動詞について、新約全体で主語・目的語になることが多い語を、MACULA Greek（CC BY 4.0）から数えて並べます。語のカードか、左のメニューから開けます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added a fourth layout to the Study Workspace, Guided study: the guide beside the Bible text and the Greek, with cross references and notes below. Pick it from the Layout menu at the top.",
+  "ja": "スタディ・ワークスペースに4つ目のレイアウト「学びの手引き」を加えました。手引きの横に本文とギリシア語、下に関連箇所とメモが並びます。上の「レイアウト」から選べます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added Greek search to the Study Workspace: find verses by a Greek word in dictionary form or a Strong's number, with an optional grammar filter (for example aorist or imperative), and a second word joined by AND, OR, NOT or NEAR, in one book or the whole New Testament. The list can be saved as a file.",
+  "ja": "スタディ・ワークスペースに「原語検索」を加えました。ギリシア語の見出し語かストロング番号で節を探せます。文法（アオリスト、命令法など）でしぼることができ、2つ目の語を「かつ」「または」「除く」「近接」でつなげます。範囲はこの書か新約全体です。結果の一覧はファイルに保存できます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added Cross references to the Study Workspace: for the verse you click, the other passages readers linked to it (OpenBible.info, most votes first), with the English text. New Testament passages open in the workspace. The Guided study's step 6 now opens it.",
+  "ja": "スタディ・ワークスペースに「関連箇所」を加えました。押した節につながる箇所を、読者の投票の多い順に（OpenBible.info）、英語の本文つきで並べます。新約の箇所はワークスペースで開きます。学びの手引きの6番目の段階からも開けます。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added Word by word to the Study Workspace: every Greek word of the chapter in a table with its lemma, Strong's number, parsing in Japanese, gloss and how often it occurs in the New Testament, with the chapter's repeated and rare words listed above.",
+  "ja": "スタディ・ワークスペースに「語ごとの表」を加えました。章のギリシア語を1語1行の表にし、見出し語、ストロング番号、日本語の解析、語釈、新約での回数を並べます。上に、その章でくり返される語と、まれな語の一覧も出します。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Click a Greek word in the Study Workspace to see a small card with its form, lemma, Strong's number and parsing spelled out, and buttons for Word Study, the lexicon, a note on the verse, and copy. Right-click shows the card without opening Word Study.",
+  "ja": "スタディ・ワークスペースでギリシア語の語を押すと、語形、見出し語、ストロング番号、解析を書いた小さなカードが出ます。語の研究、辞書、この節にメモ、コピーのボタンがあります。右クリックでは、語の研究を開かずにカードだけ出します。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Notes in the Study Workspace now belong to a verse: write a note on the verse you clicked, give it one of five highlight colours, see all your notes in a list, save them as a file or a backup and load a backup again. Notes you wrote before stay, as chapter notes.",
+  "ja": "スタディ・ワークスペースのメモを、節ごとに書けるようにしました。押した節にメモを書き、5色から色を付けられます。メモは一覧で見られ、ファイルやバックアップに保存し、バックアップを読み込むこともできます。前に書いたメモは、章のメモとして残っています。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added Guided study to the Study Workspace: nine steps through one passage, with a note box for each, saved on your device and exportable as a file. It is a draft that a pastor or teacher has not checked yet, and the panel says so.",
+  "ja": "スタディ・ワークスペースに「学びの手引き」を加えました。1つの箇所を9つの段階で学び、段階ごとにメモを書けます。メモはこの端末に保存され、ファイルにも書き出せます。まだ牧師や先生の確認を受けていない下書きで、パネルにもそう表示しています。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "The site is now called Word of God Workshop (みことば工房 in Japanese). It was called Open Word Study. The web address is the same.",
+  "ja": "サイトの名前を「みことば工房」（英語は Word of God Workshop）にしました。旧名は Open Word Study です。サイトの住所は変わりません。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added the Denmo Bible, a modern Japanese translation its makers placed in the public domain (a 2002 draft of 13 books), to the Study Workspace.",
+  "ja": "スタディ・ワークスペースに、電網聖書を加えました。作った人たちがパブリックドメインにした現代語訳で、13書の草稿（2002年）です。"
+ },
+ {
+  "date": "2026-11-18",
+  "en": "Added a Feedback button to every page. It sends your note, the name of the page and its language, and your email only if you write one.",
+  "ja": "すべてのページに「ご意見」ボタンを付けました。送られるのは、ご意見とページの名前と表示言語だけです（メールアドレスは書いた場合のみ）。"
+ },
+ {
+  "date": "2026-11-17",
+  "en": "Published the Study Workspace: the Kougo-yaku, the Bungo-yaku, the Greek text with grammar, English translations, lexicons and word study, side by side in tiles you can drag. The links from Japanese words to Greek words are a machine draft and are marked as one.",
+  "ja": "スタディ・ワークスペースを公開しました。口語訳、文語訳、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。日本語の語とギリシア語の語の対応は機械による下書きで、画面にもそう表示しています。"
+ },
+ {
+  "date": "2026-11-17",
+  "en": "Improved the Japanese wording and the Greek grammar terms (for example 未完了過去 and 能動態), and fixed closing quotation marks that were missing in the English verse text.",
+  "ja": "日本語の言い回しとギリシア語の文法用語（未完了過去、能動態など）を直しました。英語の本文で閉じかぎが抜けていた所も直しました。"
+ },
+ {
+  "date": "2026-11-13",
+  "en": "Every tool can now be used in Japanese: press 日本語 at the top of any page.",
+  "ja": "すべてのツールを日本語で使えるようにしました。各ページ上の「日本語」で切り替えます。"
+ },
+ {
+  "date": "2026-11-13",
+  "en": "Added a Larger text button to every page.",
+  "ja": "すべてのページに「文字を大きく」ボタンを付けました。"
+ },
+ {
+  "date": "2026-11-11",
+  "en": "Published Freedom Bible Review, an English page of suggested improvements to the Japanese Freedom Bible, checked against the Greek.",
+  "ja": "Freedom Bible Review を公開しました。日本語の Freedom Bible への改善案を、ギリシア語と照らして載せた英語のページです。"
+ },
+ {
+  "date": "2026-11-09",
+  "en": "Added Compare Translations for the New Testament. Grammar Lens and Passage Companion now work on the Old Testament too.",
+  "ja": "新約聖書の「翻訳の比較」を加えました。文法レンズと聖書箇所コンパニオンが、旧約聖書でも使えるようになりました。"
+ },
+ {
+  "date": "2026-11-09",
+  "en": "The Interlinear Reader covers all 66 books of the Bible.",
+  "ja": "行間対訳リーダーで、聖書66巻すべてを読めるようにしました。"
+ },
+ {
+  "date": "2026-11-07",
+  "en": "First published, under the name Open Word Study.",
+  "ja": "最初の公開です（当時の名前は Open Word Study）。"
+ }
+]

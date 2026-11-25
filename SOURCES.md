@@ -1,0 +1,93 @@
+# Study workspace: sources and licences
+
+This file covers the study workspace (frontends/workspace, built by scripts/build_workspace.py).
+The other tools in this repository are covered by NOTICE.md. Checked 2026-11-17. This is not legal advice.
+
+The same rows are written into frontends/workspace/data/manifest.json at build time and shown in the
+workspace under "Sources and licences", so the page and this file cannot drift far apart.
+
+## Decisions (Kentaro, 2026-11-17)
+
+- The study system is always free. No charge, no ads, no login. STEPBible data is used on its free terms (CC BY 4.0), so no commercial licence request is needed.
+- The code is under the MIT licence (LICENSE). Data keeps the terms listed here and in NOTICE.md; the MIT licence does not cover it.
+- The two share-alike rings (ULT, UST) stay, in their own files with their own notice (frontends/workspace/data/ws-sa/). Nothing else in the build takes a share-alike condition.
+- The two commentaries (Jamieson-Fausset-Brown, Adam Clarke) are used while the workspace is private. Before the commentary panel goes on any public page, the printing or digitization behind the API text is traced and named here. Until then no public build may include the commentary panel (pack_preview.py packs it for the private preview only).
+- Machine-made content that no person has checked (the 口語訳 alignment, the translation kit) is not published. NET, 新改訳1965 and the Rahlfs LXX are never bundled.
+
+## In the build
+
+| Source | Used for | Licence | Where it comes from | Credit and changes |
+|---|---|---|---|---|
+| SBL Greek New Testament (SBLGNT) v1.2, all 27 books | The Greek text as read | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (read in the repository's README and LICENSE on 2026-11-17) | https://github.com/Faithlife/SBLGNT, data/sblgnt/text/*.txt at commit d7f35adca9ec410e1d1499c63b4dd989d76c8d4d (2026-10-25), fetched by scripts/fetch_sblgnt.sh and kept in data/sources/sblgnt/ with the LICENSE file | Copyright 2010 by the Society of Biblical Literature and Logos Bible Software. Changes: split into words, each word matched to its TAGNT row; the apparatus marks (⸀ ⸁ ⸂ ⸃ ⸄ ⸅) are not shown because the apparatus is not carried. The files themselves are unaltered. |
+| STEPBible TAGNT | Lemma, Strong's number, morphology and gloss per Greek word; the Greek of the 18 verses the SBLGNT does not print (Rom 16:25-27, Matt 17:21 and the like), shown marked "not in SBLGNT" with the editions that carry them | CC BY 4.0 | https://github.com/STEPBible/STEPBible-Data (fetched by scripts/fetch_data.sh into data/raw, not committed) | STEP Bible, Tyndale House Cambridge, STEPBible.org. Changes: reduced to the fields shown; words counted per Strong's number. |
+| 口語訳聖書 (Kougo-yaku), New Testament 1954 | Japanese text with furigana | Public domain in Japan since 2006-01-01 (corporate work, 50 years). The Japan Bible Society says so itself: "1955年発行の『口語訳聖書』については、著作権法に基づき、その著作権の保護期間が終了しています。" (https://www.bible.or.jp/read/bible_copyright.html, quoted in the hub research file japan-bible-tools-and-reach-2026-11-13). Moral rights remain, so the 1954/1955 wording is shown unaltered, and nothing is taken from a current JBS printing. United States status is an open question (read 2026-11-17): Japanese Wikisource has proposed deleting this text since 2023 because United States law may have restored its copyright until 2049 (New Testament) and 2050 (Old Testament); undecided, and not a legal ruling. The Society also says its later corrections (1975, 1984, 2002) are still protected, and it is not checked whether this file has them. Kentaro decided on 2026-11-17 (board comment, 18:20 PT) to keep the text, state the risk on the page, ask the Japan Bible Society and look for a lawyer's read; the statement is KOUGO_RISK_EN and KOUGO_RISK_JA in scripts/site_parts.py and on the sources page. The file is titled 1954/1955年版 and still has the wording later printings replaced (らい病 67 times, 重い皮膚病 never), which fits the original text but is not proof against the Society's correction list. If the Society or a lawyer says no, a public build can leave this text out: `--ja bungo` (OWS_JA=bungo for a release) drops t/kougo and the alignment made on it, and the workspace starts from the Bungo-yaku. | https://github.com/seven1m/open-bibles (jpn-kougo.osis.xml, fetched by scripts/fetch_data.sh, not committed) | 日本聖書協会 1954/1955 text. Changes: none to the wording; furigana kept as ruby; the text's own full-width spaces kept; line breaks of the file dropped. |
+| Berean Standard Bible (BSB) | English text | Public domain since 2023-04-30, https://berean.bible/terms.htm | BSB.json from https://github.com/scrollmapper/bible_databases, read from the chapter-and-verse project's sources folder (not committed here) | The Holy Bible, Berean Standard Bible, BSB. Changes: none. |
+| 文語訳聖書 (Bungo-yaku), New Testament: 大正改訳 1917 | Japanese text with furigana: parallel panel and its own panel | Public domain: published 1917 by the Bible societies, so the term in Japan has run out (corporate work, 50 years, and the 2018 extension revived nothing). Listed as "Public Domain" in the source repository's README (read 2026-11-17). The file does not name the printing it was keyed from. | https://github.com/seven1m/open-bibles (jpn-bungo.osis.xml, fetched by scripts/fetch_data.sh, not committed) | 大正改訳 新約聖書 1917. Changes: none to the wording; furigana kept as ruby; old character forms kept. |
+| 電網聖書 (Denmo Bible), draft of 2002-03-03 | Modern Japanese text in the workspace, 13 books (Matthew to Acts, Hebrews to Jude); a panel for another book says the book is not in this text | Public domain by its makers: 「電網聖書はパブリック・ドメインに置かれます。」 (readme.txt in the zip) and 「以下のすべてのコンテンツは，注記のない限りパブリック・ドメインに置かれます。」 (https://www.cozoh.org/denmo/, read 2026-11-18) | https://www.cozoh.org/denmo/20020303/den_olb.zip (fetched by scripts/fetch_data.sh, not committed) | Translated from the World English Bible; its foreword says other Japanese translations were consulted. Changes: none to the wording; read from Shift_JIS. |
+| MACULA Greek Linguistic Datasets (SBLGNT) | Sentence parts under the Greek words (subject, verb, object, indirect object, predicate) the Word use panel (usual subjects and objects of each verb), and the Structure panel clause lines (from the lowfat syntax trees), from the syntax frames, roles and trees | CC BY 4.0 (LICENSE.md in the repository) | https://github.com/Clear-Bible/macula-greek, SBLGNT/tsv (fetched into data/raw/macula, not committed) | "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/". The semantic domain fields (domain, ln: United Bible Societies MARBLE, used with permission) are not read. Changes: subjects (A0) and objects (A1) counted per verb lemma. |
+| World English Bible (WEB) | English text: parallel panel and its own panel | Public domain. "World English Bible" is a trademark of eBible.org: the name may be used only on the unchanged text (stated in the archive's own about file, read 2026-11-17) | https://ebible.org/Scriptures/engwebp_vpl.zip (fetched by scripts/fetch_data.sh, not committed) | World English Bible, eBible.org. Changes: none. It prints the doxology of Romans after 14:23; the page points to it from 16:25-27. |
+| King James Version (KJV) | English text: parallel panel and its own panel | Public domain outside the United Kingdom (in the UK, Crown letters patent cover printing). Listed as "Public Domain" in the source repository's README (read 2026-11-17) | https://github.com/seven1m/open-bibles (eng-kjv.osis.xml, made from eBible.org's file; fetched by scripts/fetch_data.sh, not committed) | King James Version. Changes: none to the wording; translators' notes and the markup of added words are not shown. |
+| Berean translation tables (bsb_tables.xlsx) | Word Study rings and ledger: the BSB words that render each Greek word. Also the mark on the BSB verse for the Greek word in view, in the workspace and on the volunteer review page (only where those words stand once in the verse; the review page marks an uncertain place with a dashed line and says so) | Public domain since 2023-04-30, https://berean.bible/terms.htm ("The Berean Bible and Majority Bible texts are officially dedicated to the public domain", read 2026-11-17) | https://bereanbible.com/bsb_tables.xlsx, fetched by scripts/fetch_data.sh into data/raw and read through data/ows.sqlite (not committed) | Berean Bible. Changes: reduced to the English words aligned to each Greek word; renderings grouped by their main word. |
+| unfoldingWord Literal Text and Simplified Text (ULT, UST) | Word Study rings and ledger only | CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ | https://git.door43.org/unfoldingWord/en_ult and en_ust, fetched by scripts/fetch_data.sh (not committed) | unfoldingWord. Share-alike: what is derived from them is written to its own files (frontends/workspace/data/ws-sa/, each carrying the licence and credit) and to nothing else, so the rest of the build takes no share-alike condition. Leaving them out is one line (RING_SA in scripts/build_workspace.py); the page then draws two rings instead of four. Not an unfoldingWord product. |
+| G. Abbott-Smith, A Manual Greek Lexicon of the New Testament (New York: Scribner's, 1922) | Lexicon panel: the entry of the word in view (5,464 of the 5,557 Strong's numbers in the New Testament) | Public domain, the text and its TEI markup: "The lexicon (abbott-smith.tei.xml), including the marked up version in this repository, is in the public domain" (README, read 2026-11-17). Published 1922, so also out of copyright by age in the US. The scanned PDF in the same repository carries its own restrictions and is not used. | https://github.com/translatable-exegetical-tools/Abbott-Smith (abbott-smith.tei.xml, fetched by scripts/fetch_data.sh into data/raw/lexicon, not committed) | Abbott-Smith project, translatable-exegetical-tools. Changes: entries reduced to simple HTML; page breaks and occurrence counts left out; verse references inside the New Testament made into links. |
+| STEPBible TBESG (Translators Brief lexicon of Extended Strongs for Greek) | Lexicon panel: the entry for the 93 Strong's numbers where the Abbott-Smith file has none | CC BY 4.0 (stated in the file's header) | https://github.com/STEPBible/STEPBible-Data, Lexicons folder (fetched by scripts/fetch_data.sh, not committed) | Data created by www.STEPBible.org based on work at Tyndale House Cambridge; source STEPBible.github.io/STEPBible-Data. Its header says the brief lexicon is based on the Abbott-Smith definitions. Changes: reduced to the entry text; references made into links. |
+| STEPBible TBESH (Translators Brief lexicon of Extended Strongs for Hebrew) | Fetched 2026-11-17 for root families and related words (Word Study). No page reads it yet | CC BY 4.0 (stated in the file's header) | https://github.com/STEPBible/STEPBible-Data, Lexicons folder (fetched by scripts/fetch_data.sh, not committed) | Data created by www.STEPBible.org based on work at Tyndale House Cambridge. Its header says the brief lexicon is based on the Abridged BDB by Online Bible, edited to the extended Strong's numbers. Changes: none yet. |
+| Jamieson, Fausset and Brown, Commentary Critical and Explanatory on the Whole Bible (1871) | Commentary panel, New Testament (259 of 260 chapters; the source has no file for one) | Public domain by age (1871). Served under the Creative Commons Public Domain Mark 1.0, https://creativecommons.org/publicdomain/mark/1.0/ (the API's licenseUrl for this work, read 2026-11-17) | https://bible.helloao.org/api/c/jamieson-fausset-brown/books.json, the Free Use Bible API (code MIT); fetched by scripts/fetch_commentary.py into data/raw/commentary, not committed | The API does not name the printing or the earlier digitization its text was keyed from; that was not traced further. Changes: none to the wording; split into paragraphs by verse. |
+| Adam Clarke, The Holy Bible with a Commentary and Critical Notes (1810 to 1826) | Commentary panel, New Testament (all 260 chapters) | Public domain by age (1826). Served under the Creative Commons Public Domain Mark 1.0 (the API's licenseUrl for this work, read 2026-11-17) | https://bible.helloao.org/api/c/adam-clarke/books.json, the Free Use Bible API; fetched by scripts/fetch_commentary.py, not committed | As for Jamieson, Fausset and Brown: the keying source is not named. Changes: none to the wording; split into paragraphs by verse. |
+| dockview-core 8.9.0 | Tiles, tabs, saved layouts (code) | MIT | https://github.com/mathuo/dockview, vendored in frontends/workspace/vendor/dockview with its licence file | Copyright (c) 2021 mathuo. Changes: none. |
+
+## In the build only behind the "unverified alignment" flag
+
+| Source | Status |
+|---|---|
+| Kougo-yaku to Greek word alignment and the Japanese Strong's concordance (data/kougo-align) | A machine draft: an AI first pass and a second AI read. No person has checked it. It is not released under any licence and must not be published, deployed or shared until a person has worked through the review sheet (data/kougo-align/review/alignment-review-sample-50.csv) and Kentaro says so. What is in git, in this private repository: the per-batch draft files (data/kougo-align/out, flags.json) and the 20 verse check page's data (frontends/kougo-review/verses.json). What is not: the combined file, the concordance, the review sheet and everything under frontends/workspace/data (all in .gitignore). The build writes no alignment file unless it is run with --draft-alignment, which only scripts/workspace.sh does, for this machine; a plain build and the preview pack hold none. In the page the draft loads only after the reader ticks "Unverified alignment"; the flag is off on every page load and is never saved. |
+
+How the draft is shown when the flag is on (rule in scripts/build_workspace.py, checked by tests/test_workspace.py):
+
+- Every link carries a review state, visible in its underline and in a count for the chapter: machine draft (not
+  checked), in the hand-check queue, checked by a named person, reviewer unsure. A verdict is read from the review
+  sheets in data/kougo-align/review/ and counts only with a reviewer's name on it. Today every link is a machine draft.
+- Articles and particles are shown as unlinked instead of guessed at. A draft link whose Greek side is only the
+  article is withheld (2,370), the article is taken out of a link it shares with other words, and a draft link
+  whose Japanese side is only a particle from a closed, hand-picked list (に, と, から, も, で, は, が, の and their
+  compounds; 5,391) is withheld. A link a reviewer marks wrong is shown as unlinked too. 89,106 links remain shown.
+- The renderings in Word Study are counted from the links shown, so the article has none.
+
+## Commentaries and lexicons not taken
+
+| Work | Why not yet |
+|---|---|
+| Calvin's Commentaries, as served by the same API | The API names CCEL as its source. CCEL's edited files are not freely licensed, so this copy is left out until a clean digitization is found. |
+| Matthew Henry, as served by the same API | The copy is incomplete (Matthew has 18 of 28 chapters). |
+| John Gill | Public domain and complete in the API, but about 25 MB for the New Testament; easy to add (one line in scripts/fetch_commentary.py and scripts/workspace_resources.py). |
+| Thayer, Strong's dictionary, LSJ | Not needed while Abbott-Smith covers every word; LSJ (Perseus) is share-alike. |
+| A Japanese lexicon or commentary | No openly licensed one was found. The panels say that the works shown are in English. |
+
+## Left out on purpose
+
+| Text | Why | Found in his projects? |
+|---|---|---|
+| NET Bible | Custom terms, not open | No copy found |
+| 新改訳 1965 | Public-domain claim rests on one site; the publisher may contest it | No copy found |
+| Rahlfs LXX, CATSS morphology | Copyrighted edition, non-commercial terms | No copy found |
+| ESV | Crossway API terms; in verse-memory (data/passages.js, data/translations.js) for one church's use | Yes, in verse-memory. Not read, not copied. |
+| scripture-mastery question bank | Upstream has no licence (all rights reserved) | Yes. Not read, not copied. |
+| unfoldingWord Translation Notes | CC BY-SA 4.0, fine to ship with share-alike, not needed yet | Used by the older tools only (NOTICE.md). The ULT and UST are now in the build, in their own files (above). |
+
+## Verse numbers
+
+Every text keeps its own verse numbers. Where they differ the page says so instead of shifting words silently:
+a verse a text does not have shows a pointer to the verse that holds its words (Acts 19:41 is inside 19:40 in the
+SBLGNT; the Kougo-yaku prints Rom 1:9-10 together; the BSB has 3 John 15 inside 14 and Rev 12:18 inside 13:1),
+and in 2 Corinthians 13 the English 13:13 and 13:14 are filed under the Greek 13:12 and 13:13 with their own
+numbers kept as labels. The list is written into manifest.json as "notes" at build time.
+
+## Differences in the parallel panel
+
+The marks are computed in the browser and are a reading aid, not a collation. A version is compared only with the
+first version of its own language in view (口語訳 for Japanese, BSB for English): English word by word, ignoring
+case and punctuation; Japanese character by character, ignoring punctuation, where an old character form (獨, 靈)
+counts as a different character from the new one. Greek is never marked.
+
+Rule for adding a text: one row here and one row in SOURCES in scripts/build_workspace.py, with the
+licence read at its own source. The build stops if a source row names one of the left-out texts (NET, 新改訳, Rahlfs, ESV, NIV); that is a check of the names in the source list only, so a restricted text added under another name would not be caught by it. The rule is kept by reading the licence, not by the check.

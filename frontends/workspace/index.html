@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Workspace (local draft)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="app.css">
+<script>try{if(/[?&]text=large\b/.test(location.search)||localStorage.getItem('ows-text')==='large')document.documentElement.classList.add('owsbig')}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <button id="railToggle" class="icon" aria-label="メニュー" aria-expanded="true">☰</button>
+  <h1 class="brand"><span id="brandName">Word of God Workshop</span> <span>workspace</span></h1>
+  <form id="cmd" role="search">
+    <input id="cmdBox" type="search" autocomplete="off" spellcheck="false" aria-label="聖書箇所へ移動、ストロング番号、または語を検索">
+  </form>
+  <div class="chap">
+    <button id="prevCh" class="icon" aria-label="前の章">‹</button>
+    <span id="chLabel" aria-live="polite"></span>
+    <button id="nextCh" class="icon" aria-label="次の章">›</button>
+  </div>
+  <div class="seg" role="group" aria-label="表示言語" id="langSeg">
+    <button data-lang="ja">日本語</button><button data-lang="en">EN</button><button data-lang="both">日英</button>
+  </div>
+  <label class="lay"><span id="layLabel"></span>
+    <select id="layoutPick" aria-label="レイアウト"></select>
+  </label>
+  <button id="bigText" class="bigbtn" type="button" aria-pressed="false"><span class="glyph" aria-hidden="true">Aa</span><span class="lbl"></span></button>
+  <label class="flag" id="flagWrap"><input type="checkbox" id="alignFlag"> <span id="flagLabel"></span></label>
+</header>
+<div role="region" id="notices" aria-label="お知らせ">
+  <div id="draftBanner" class="banner" hidden></div>
+  <div id="alignLegend" class="legend" hidden></div>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+</div>
+<div class="body">
+  <nav id="rail" class="rail" aria-label="ライブラリとレイアウト"></nav>
+  <main id="dock" class="dock"></main>
+</div>
+<script src="vendor/dockview/dockview-core.min.js"></script>
+<script src="app.js"></script>
+<script src="panels.js"></script>
+<script src="kana.js"></script>
+<script src="wordstudy.js"></script>
+<script src="resources.js"></script>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+<script src="wordmenu.js"></script>
+<script src="wordtable.js"></script>
+<script src="xrefs.js"></script>
+<script src="gsearch.js"></script>
+<script src="usage.js"></script>
+<script src="hover.js"></script>
+<script src="struct.js"></script>
+<script src="hebrew.js"></script>
+<script src="hword.js"></script>
+<script src="hsearch.js"></script>
+<script src="grammar.js"></script>
+<script src="readplan.js"></script>
+<script>WS.start();</script>
+</body>
+</html>

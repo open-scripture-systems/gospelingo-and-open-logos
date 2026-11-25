@@ -1,5 +1,7 @@
 # open-word-study
 
+The source of Word of God Workshop (みことば工房), https://open-scripture-systems.github.io/ . The site was called Open Word Study until 2026-11-18; the repository and the web address keep that name so every link keeps working.
+
 Free, open tools for the Greek New Testament: word study, translation wheel, grammar highlighting, passage guide, verse finder and factbook. It started as a word study with a translation wheel
 that shows how each occurrence of a word is rendered across several open English translations.
 
@@ -25,13 +27,37 @@ Counts are NA28 words as tagged in STEPBible TAGNT. Some words are not aligned i
 (the ULT and UST follow the UGNT text, and Strong's numbering differs in places); the wheel reports
 those as "unaligned" instead of hiding them.
 
+## Study workspace (local draft, not published)
+
+A Logos-style workspace over one shared data layer: tiles of tabs, a left rail, a command box, and Japanese and
+English side by side. It covers all 27 New Testament books: the SBLGNT with STEPBible lemma, Strong's number and
+morphology under each word, the 1954 Kougo-yaku with furigana, and the BSB. Click a Greek word to open Word Study.
+The command box takes "John 3:16", "ヨハネ 3:16", "第一コリント 13:4", a Strong's number or a word.
+Word Study docks the rings (one ring a translation: TAGNT gloss, UST, ULT, BSB) and the Word Wheel's ledger of every
+occurrence, for the whole New Testament or one book; it needs data/ows.sqlite (scripts/fetch_data.sh) for the rings.
+The parallel panel sets 口語訳, 文語訳, BSB, WEB and KJV side by side with differences marked. The lexicon panel shows
+Abbott-Smith (1922) for the word in view, and the commentary panel Jamieson-Fausset-Brown (1871) or Adam Clarke for
+the verse in view. All of it needs scripts/fetch_data.sh once.
+
+    python3 scripts/pack_preview.py   # a private preview: John only, four data packs, no alignment data at all (preview/)
+
+    scripts/workspace.sh        # builds frontends/workspace/data, serves http://127.0.0.1:8777/
+    python3 -m unittest tests.test_workspace
+
+The page is checked at phone widths (tabs in two stacked tiles, the rail as a drawer), in dark mode and with axe-core.
+The older tests in tests/ need `scripts/fetch_data.sh` first (it builds data/ows.sqlite); without it they fail, not skip.
+
+The Kougo-yaku alignment and Japanese concordance are a machine draft that no person has checked. They load only
+behind the "Unverified alignment" switch, which is off on every page load. Do not publish or deploy this folder
+with frontends/workspace/data in it. Sources and licences: SOURCES.md.
+
 ## Data and licences
 
 See NOTICE.md. The downloaded data and the built database are not committed.
 
 ## The tools
 
-Public site since 2026-11-07: https://vadneyk.github.io/open-word-study-site/ (built by scripts/build_site.py into site/, published from the VadneyK/open-word-study-site repo). On the site, Grammar Lens and Passage Workbench open any New Testament chapter, Passage Companion any chapter of the Bible, and every verse reference opens the Interlinear Reader. The claude.ai pages below are the earlier private single-file builds.
+Public site since 2026-11-07: https://open-scripture-systems.github.io/ (built by scripts/build_site.py into site/, published from the open-scripture-systems/open-scripture-systems.github.io repo; the earlier addresses under vadneyk.github.io only redirect). On the site, Grammar Lens and Passage Workbench open any New Testament chapter, Passage Companion any chapter of the Bible, and every verse reference opens the Interlinear Reader. The claude.ai pages below are the earlier private single-file builds.
 
 | Tool | What it helps you see | Page |
 |---|---|---|
@@ -39,8 +65,8 @@ Public site since 2026-11-07: https://vadneyk.github.io/open-word-study-site/ (b
 | Greek Word Study | Any NT word: where, forms, renderings, words translated the same way | https://claude.ai/artifact/XTrBBYGzKywuQwd5xshDU4 |
 | Hebrew Word Study | The same for every OT word (TAHOT, BSB) | https://claude.ai/artifact/N7yjH4Rbx35e9ZV1sufgv2 |
 | Word Wheel | One word, every occurrence, a ring per translation (plus 8 design studies) | https://claude.ai/artifact/XR9MCnaRK3GbQa27DxU6c5 |
-| Compare Translations | BSB, ULT and UST side by side for a New Testament verse, differences traced through the Greek (site only) | https://vadneyk.github.io/open-word-study-site/compare/ |
-| Interlinear Reader | English first, the Greek or Hebrew word under each word, all 66 books (site only) | https://vadneyk.github.io/open-word-study-site/reader/ |
+| Compare Translations | BSB, ULT and UST side by side for a New Testament verse, differences traced through the Greek (site only) | https://open-scripture-systems.github.io/compare/ |
+| Interlinear Reader | English first, the Greek or Hebrew word under each word, all 66 books (site only) | https://open-scripture-systems.github.io/reader/ |
 | Passage Companion | Cross references, translation notes, people and places for a passage | https://claude.ai/artifact/3FA5TqMvivFDkB7iEaAiFD |
 | Passage Workbench | Word by word: rare and repeated words, where Greek editions differ | https://claude.ai/artifact/Sa7v75WN1EfVS7wZkeCEVp |
 | Grammar Lens | Color commands, aorists or one word through a passage | https://claude.ai/artifact/SUmSbQ8Egvny9JbwyHwNck |
@@ -61,5 +87,18 @@ time out); the Hebrew lexicon uses a compact encoding for that reason.
 
 ## Checks
 
-- `python3 -m unittest discover -s tests`: 90 tests, counts checked against STEPBible TAGNT and TAHOT.
+- `python3 -m unittest discover -s tests`: 92 tests, counts checked against STEPBible TAGNT and TAHOT.
 - Every page was checked at 375 px and in dark mode, and with axe (WCAG 2 A and AA): 0 violations on 2026-11-07.
+
+## The public site, one navigation, and links that never die
+
+    make check      tests, then every permanent link on the live site (links.json, docs/LINKS.md)
+    make preview    the whole site on this Mac at http://127.0.0.1:8778/ (workspace included, feedback button in preview mode)
+    make ship-dry   rehearse a release: build, test, lay the new parts over a fresh copy of the live site, push nothing
+    make ship       the only way to release; refuses without OWS_SHIP=yes
+
+The Study Workspace is a folder of the same site (workspace/). Every tool page links to it and its rail lists every
+tool. A release lays the new parts over the live site (scripts/site_overlay.py) and leaves the live tool pages and
+their data as they are. The commentaries are left out of the public workspace until their printing is traced, and the
+machine alignment goes in only with OWS_DRAFT=1, where the page starts with the draft banner showing.
+

@@ -1,0 +1,365 @@
+<meta charset="utf-8">
+<title>口語訳ストロング対照</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Gentium+Book+Plus:ital@0;1&display=swap">
+<style>
+/* Layout: a search bar over two panes, word list left and the chosen word right; one column on phones. */
+:root {
+  --paper: #f6f7f9;
+  --sheet: #ffffff;
+  --ink: #1b2230;
+  --muted: #5d6677;
+  --rule: #dfe3ea;
+  --ai: #2c4a7c;        /* 藍 indigo, the one accent */
+  --ai-soft: #e3e9f4;
+  --mark: #fbe7a6;      /* highlighter for the chosen word */
+  --mark-ink: #3a2c00;
+  --warn: #8a4b00;
+  --warn-bg: #fff3df;
+  --f-text: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --f-verse: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #11151c; --sheet: #181d26; --ink: #e6e9ef; --muted: #9aa3b4; --rule: #2a313d;
+  --ai: #8fb0e8; --ai-soft: #22304a; --mark: #5a4a12; --mark-ink: #fff4c9; --warn: #f1b46a; --warn-bg: #2e2416;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #11151c; --sheet: #181d26; --ink: #e6e9ef; --muted: #9aa3b4; --rule: #2a313d;
+  --ai: #8fb0e8; --ai-soft: #22304a; --mark: #5a4a12; --mark-ink: #fff4c9; --warn: #f1b46a; --warn-bg: #2e2416;
+  color-scheme: dark }
+
+body { background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+h1 { font-family: var(--f-verse); font-weight: 600; font-size: 1.6rem; margin: 0; letter-spacing: .04em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: .9rem; }
+.draft { margin: 12px 0 16px; padding: 10px 14px; background: var(--warn-bg); color: var(--warn); border-radius: 6px; font-size: .88rem; }
+.draft b { font-weight: 700; }
+.search { display: flex; gap: 8px; }
+.search input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--sheet); color: var(--ink); }
+.search input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: .82rem; margin: 6px 0 16px; }
+.hint button { font: inherit; color: var(--ai); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+.panes { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .panes { grid-template-columns: 1fr; } }
+.list, .detail { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; min-width: 0; }
+.list { max-height: 72vh; overflow-y: auto; }
+@media (max-width: 760px) { .list { max-height: 40vh; } }
+.list h2, .detail h2 { font-size: .78rem; letter-spacing: .08em; color: var(--muted); font-weight: 500; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 8px 14px; cursor: pointer; }
+.item:hover { background: var(--ai-soft); }
+.item[aria-current="true"] { background: var(--ai-soft); box-shadow: inset 3px 0 0 var(--ai); }
+.item .gk { font-family: var(--f-greek); font-size: 1.08rem; }
+.item .num { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.item .why { grid-column: 1 / -1; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+.empty { padding: 14px; color: var(--muted); }
+
+.detail { padding-bottom: 8px; }
+.head { padding: 16px 18px 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.head .gk { font-family: var(--f-greek); font-size: 2rem; line-height: 1.2; }
+.head .sn { font-variant-numeric: tabular-nums; color: var(--ai); font-weight: 500; }
+.head .gl { color: var(--muted); font-style: italic; font-family: var(--f-greek); font-size: 1.05rem; }
+.stats { padding: 0 18px 12px; color: var(--muted); font-size: .86rem; }
+.rend { padding: 4px 18px 12px; display: grid; gap: 4px; }
+.rbtn { display: grid; grid-template-columns: minmax(6em, 14em) 1fr 3.5em; align-items: center; gap: 10px; font: inherit; color: inherit;
+  background: none; border: 0; padding: 3px 4px; border-radius: 4px; cursor: pointer; text-align: left; }
+.rbtn:hover { background: var(--ai-soft); }
+.rbtn[aria-pressed="true"] { background: var(--ai-soft); outline: 1px solid var(--ai); }
+.rbtn .ja { font-family: var(--f-verse); font-size: 1.02rem; overflow-wrap: anywhere; }
+.rbtn .bar { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.rbtn .bar i { display: block; height: 100%; background: var(--ai); border-radius: 4px; }
+.rbtn .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .86rem; }
+.more-r { font: inherit; font-size: .85rem; color: var(--ai); background: none; border: 0; cursor: pointer; justify-self: start; padding: 2px 4px; }
+.filter { padding: 6px 18px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.filter button { font: inherit; color: var(--ai); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+.verses { list-style: none; margin: 0; padding: 0 18px; }
+.verses li { padding: 10px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; }
+@media (max-width: 480px) { .verses li { grid-template-columns: 1fr; gap: 2px; } }
+.ref { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; padding-top: 3px; }
+.ref a { color: inherit; }
+.vt { font-family: var(--f-verse); font-size: 1.08rem; line-height: 1.95; min-width: 0; overflow-wrap: anywhere; }
+.vt .w { cursor: pointer; border-bottom: 1px dotted var(--muted); }
+.vt .w:hover { background: var(--ai-soft); }
+.vt mark { background: var(--mark); color: var(--mark-ink); border-radius: 2px; padding: 0 1px; border-bottom: 0; }
+.gform { display: block; font-family: var(--f-greek); font-size: .85rem; color: var(--muted); }
+.loadmore { display: block; margin: 12px 18px; font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--rule);
+  background: var(--sheet); color: var(--ai); cursor: pointer; }
+
+/* verse view: every Greek word under its Japanese */
+.inter { padding: 6px 18px 16px; }
+.inter .vt { font-size: 1.2rem; margin-bottom: 12px; }
+.pairs { display: flex; flex-wrap: wrap; gap: 8px; }
+.pair { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; cursor: pointer; text-align: left; }
+.pair:hover { border-color: var(--ai); }
+.pair .g { font-family: var(--f-greek); font-size: 1.05rem; display: block; }
+.pair .j { font-family: var(--f-verse); display: block; }
+.pair .s { font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pair.none { opacity: .6; }
+
+footer { margin-top: 28px; color: var(--muted); font-size: .8rem; line-height: 1.8; max-width: 70ch; }
+footer a { color: var(--ai); }
+.gki { font-family: var(--f-greek); }
+.loading { padding: 30px 18px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>口語訳ストロング対照</h1>
+    <span class="sub">新約聖書　ギリシア語 ⇄ 口語訳（1954年）</span>
+  </header>
+  <p class="draft"><b>下書きです。</b>ギリシア語の各語と口語訳の語の対応は、AIが一節ずつ読んで付けたもので、まだ人による確認を受けていません。学びの手がかりとして使い、結論は原典と注解で確かめてください。</p>
+
+  <form class="search" id="f" role="search">
+    <input id="q" type="search" autocomplete="off" placeholder="例：恵み　G5485　χάρις　grace　ヨハネ 1:14" aria-label="語、番号、節を検索">
+  </form>
+  <p class="hint">試す：<button type="button" data-q="G4637"><span class="gki">σκηνόω</span>（宿る）</button>　<button type="button" data-q="愛">愛</button>　<button type="button" data-q="G1343"><span class="gki">δικαιοσύνη</span>（義）</button>　<button type="button" data-q="ヨハネ 1:14">ヨハネ 1:14</button>　<button type="button" data-q="ピリピ 2:7">ピリピ 2:7</button></p>
+
+  <div class="panes">
+    <section class="list" aria-label="検索結果">
+      <h2 id="lh">語の一覧</h2>
+      <div id="list"><div class="loading" id="loading">データを読み込んでいます（約1.5 MB）…</div></div>
+    </section>
+    <section class="detail" aria-live="polite" id="detail"></section>
+  </div>
+
+  <footer>
+    <p><b>本文：</b>口語訳聖書 新約（1954年）。日本聖書協会によれば、1955年発行の口語訳は著作権の保護期間が終了しています。本文は一字も変えずに表示しています（ふりがなは省略）。データ：<a href="https://github.com/seven1m/open-bibles" target="_blank" rel="noopener">open-bibles</a>。</p>
+    <p><b>ギリシア語：</b>STEPBible TAGNT（Tyndale House, Cambridge）、<a href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noopener">CC BY 4.0</a>。番号は STEPBible の拡張ストロング番号です。</p>
+    <p><b>対応づけ：</b>AIによる下書き（一節ずつ読んで付け、全節を別のAIが読み直したもの。人による確認はまだです）。冠詞や、日本語で語として表れない小辞は多くが「対応なし」です。数は表記の形ごと（活用形のまま）に数えています。</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var BOOKS = { Mat: "マタイ", Mrk: "マルコ", Luk: "ルカ", Jhn: "ヨハネ", Act: "使徒", Rom: "ローマ", "1Co": "Ⅰコリント", "2Co": "Ⅱコリント",
+    Gal: "ガラテヤ", Eph: "エペソ", Php: "ピリピ", Col: "コロサイ", "1Th": "Ⅰテサロニケ", "2Th": "Ⅱテサロニケ", "1Ti": "Ⅰテモテ", "2Ti": "Ⅱテモテ",
+    Tit: "テトス", Phm: "ピレモン", Heb: "ヘブル", Jas: "ヤコブ", "1Pe": "Ⅰペテロ", "2Pe": "Ⅱペテロ", "1Jn": "Ⅰヨハネ", "2Jn": "Ⅱヨハネ",
+    "3Jn": "Ⅲヨハネ", Jud: "ユダ", Rev: "黙示録" };
+  var EN = { matthew: "Mat", matt: "Mat", mt: "Mat", mark: "Mrk", mk: "Mrk", luke: "Luk", lk: "Luk", john: "Jhn", jn: "Jhn", acts: "Act",
+    romans: "Rom", rom: "Rom", gal: "Gal", galatians: "Gal", eph: "Eph", ephesians: "Eph", phil: "Php", philippians: "Php", col: "Col",
+    colossians: "Col", titus: "Tit", philemon: "Phm", heb: "Heb", hebrews: "Heb", james: "Jas", jude: "Jud", rev: "Rev", revelation: "Rev" };
+  var JA_ALIAS = { "使徒行伝": "Act", "使徒の働き": "Act", "黙示": "Rev", "ヨハネの黙示録": "Rev", "エフェソ": "Eph", "フィリピ": "Php", "ヘブライ": "Heb", "ペトロ": "1Pe" };
+  var D, byS = {}, rendIdx = {}, verseIdx = {}, cur = null, curR = null, shown = 0, PAGE = 40;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function plain(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function refJa(ref) { var p = ref.split("."); return (BOOKS[p[0]] || p[0]) + " " + p[1] + ":" + p[2]; }
+  function refHash(ref) { return ref.replace(/\./g, "-"); }
+
+  function index() {
+    D.v.forEach(function (v, i) {
+      verseIdx[v[0]] = i;
+      v[2].forEach(function (l) {
+        var s = l[0], t = v[1].slice(l[1], l[2]);
+        (byS[s] = byS[s] || []);
+        if (byS[s][byS[s].length - 1] !== i) byS[s].push(i);
+        var r = (rendIdx[t] = rendIdx[t] || {});
+        r[s] = (r[s] || 0) + 1;
+      });
+    });
+    Object.keys(D.l).forEach(function (s) { D.l[s].push(plain(D.l[s][0]), D.l[s][1].toLowerCase()); });
+  }
+
+  function renderings(s) {
+    var c = {};
+    (byS[s] || []).forEach(function (i) {
+      var v = D.v[i];
+      v[2].forEach(function (l) { if (l[0] === s) { var t = v[1].slice(l[1], l[2]); c[t] = (c[t] || 0) + 1; } });
+    });
+    return Object.keys(c).map(function (k) { return [k, c[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
+  }
+
+  function parseRef(q) {
+    var m = q.trim().match(/^(.+?)\s*(\d+)\s*[:：章.]\s*(\d+)\s*節?$/);
+    if (!m) return null;
+    var name = m[1].replace(/[\s.]/g, ""), code = null, low = name.toLowerCase();
+    var num = { "1": "Ⅰ", "Ⅰ": "Ⅰ", "2": "Ⅱ", "Ⅱ": "Ⅱ", "3": "Ⅲ", "Ⅲ": "Ⅲ" };
+    if (D && D.v.length && verseIdx[name + "." + +m[2] + "." + +m[3]] !== undefined) code = name;
+    Object.keys(BOOKS).forEach(function (k) {
+      var ja = BOOKS[k];
+      if (code) return;
+      if (name === ja || name === k || low === k.toLowerCase()) code = k;
+      else if (/^[123ⅠⅡⅢ]/.test(name) && num[name[0]] + name.slice(1) === ja) code = k;
+    });
+    if (!code && EN[low]) code = EN[low];
+    if (!code && JA_ALIAS[name]) code = JA_ALIAS[name];
+    if (!code) Object.keys(BOOKS).forEach(function (k) { if (!code && BOOKS[k].indexOf(name) === 0 && name.length >= 2) code = k; });
+    return code ? code + "." + +m[2] + "." + +m[3] : null;
+  }
+
+  function search(q) {
+    q = q.trim();
+    var out = [], seen = {};
+    function add(s, why) { if (!seen[s] && D.l[s]) { seen[s] = 1; out.push([s, why]); } }
+    if (!q) return out;
+    var sm = q.match(/^[gG]?\s*0*(\d{1,4})([a-zA-Z]?)$/);
+    if (sm) {
+      var base = "G" + ("0000" + sm[1]).slice(-4);
+      Object.keys(D.l).forEach(function (s) { if (s.indexOf(base) === 0) add(s, ""); });
+      return out;
+    }
+    var p = plain(q);
+    if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)) {
+      Object.keys(D.l).forEach(function (s) { if (D.l[s][4].indexOf(p) === 0) add(s, ""); });
+      Object.keys(D.l).forEach(function (s) { if (D.l[s][4].indexOf(p) > 0) add(s, ""); });
+      return out.sort(function (a, b) { return D.l[b[0]][2] - D.l[a[0]][2]; });
+    }
+    if (/[\u3040-\u30ff\u3400-\u9fff]/.test(q)) {
+      var tally = {};
+      Object.keys(rendIdx).forEach(function (t) {
+        if (t.indexOf(q) < 0) return;
+        Object.keys(rendIdx[t]).forEach(function (s) {
+          var e = (tally[s] = tally[s] || { n: 0, forms: {} });
+          e.n += rendIdx[t][s]; e.forms[t] = (e.forms[t] || 0) + rendIdx[t][s];
+        });
+      });
+      Object.keys(tally).sort(function (a, b) { return tally[b].n - tally[a].n; }).forEach(function (s) {
+        var forms = Object.keys(tally[s].forms).sort(function (a, b) { return tally[s].forms[b] - tally[s].forms[a]; }).slice(0, 4);
+        add(s, forms.map(function (f) { return f + " " + tally[s].forms[f]; }).join("、") + "（計" + tally[s].n + "）");
+      });
+      return out;
+    }
+    Object.keys(D.l).forEach(function (s) { var g = D.l[s][5]; if (g === p || g.indexOf(p + "/") === 0 || g.indexOf("/" + p) >= 0) add(s, ""); });
+    Object.keys(D.l).forEach(function (s) { if (D.l[s][5].indexOf(p) >= 0) add(s, ""); });
+    return out.slice(0, 300);
+  }
+
+  function drawList(items, label) {
+    $("lh").textContent = label;
+    if (!items.length) { $("list").innerHTML = '<div class="empty">見つかりませんでした。日本語の語、ギリシア語、英語の意味、番号（例 G3056）、節（例 ヨハネ 3:16）で探せます。</div>'; return; }
+    $("list").innerHTML = items.map(function (it) {
+      var L = D.l[it[0]];
+      return '<button class="item" type="button" data-s="' + it[0] + '"' + (it[0] === cur ? ' aria-current="true"' : "") + '>' +
+        '<span class="gk">' + esc(L[0]) + '</span><span class="num">' + it[0] + '・' + L[2] + '回</span>' +
+        '<span class="why">' + esc(it[1] || L[1]) + '</span></button>';
+    }).join("");
+  }
+
+  function verseHTML(v, focus, focusText) {
+    var t = v[1], parts = [], pos = 0, links = v[2].slice().sort(function (a, b) { return a[1] - b[1] || b[2] - a[2]; });
+    links.forEach(function (l) {
+      if (l[1] < pos) return;
+      if (l[1] > pos) parts.push(esc(t.slice(pos, l[1])));
+      var seg = t.slice(l[1], l[2]);
+      var hit = l[0] === focus && (!focusText || seg === focusText);
+      var hitAny = !hit && focus && v[2].some(function (o) { return o[0] === focus && o[1] === l[1] && o[2] === l[2] && (!focusText || seg === focusText); });
+      if (hit || hitAny) parts.push('<mark title="' + esc(D.l[focus][0] + " " + focus) + '">' + esc(seg) + "</mark>");
+      else parts.push('<span class="w" role="button" tabindex="0" data-s="' + l[0] + '" title="' + esc((D.l[l[0]] || [""])[0] + " " + l[0]) + '">' + esc(seg) + "</span>");
+      pos = l[2];
+    });
+    parts.push(esc(t.slice(pos)));
+    return parts.join("");
+  }
+
+  function showWord(s, push) {
+    cur = s; curR = null; shown = 0;
+    var L = D.l[s], R = renderings(s), max = R.length ? R[0][1] : 1;
+    var rows = R.map(function (r, i) {
+      return '<button class="rbtn" type="button" data-r="' + esc(r[0]) + '" aria-pressed="false"' + (i >= 12 ? " hidden" : "") + '>' +
+        '<span class="ja">' + esc(r[0]) + '</span><span class="bar"><i style="width:' + Math.max(3, Math.round(100 * r[1] / max)) + '%"></i></span>' +
+        '<span class="n">' + r[1] + '</span></button>';
+    }).join("");
+    var un = L[2] - L[3];
+    $("detail").innerHTML =
+      '<h2>選んだ語</h2><div class="head"><span class="gk">' + esc(L[0]) + '</span><span class="sn">' + s + '</span><span class="gl">' + esc(L[1]) + '</span></div>' +
+      '<div class="stats">新約に ' + L[2] + ' 回。そのうち口語訳の語と対応 ' + L[3] + ' 回' + (un > 0 ? '、対応なし ' + un + ' 回' : '') + '。訳し方 ' + R.length + ' 通り。</div>' +
+      '<div class="rend" id="rend">' + (rows || '<div class="empty">対応する日本語の語はありません。</div>') +
+      (R.length > 12 ? '<button class="more-r" type="button" id="morer">ほかの訳し方 ' + (R.length - 12) + ' 通りを表示</button>' : "") + '</div>' +
+      '<div class="filter" id="filt"></div><ul class="verses" id="vl"></ul><button class="loadmore" type="button" id="lm" hidden>続きを表示</button>';
+    drawVerses();
+    document.querySelectorAll('.item').forEach(function (b) { b.setAttribute("aria-current", b.dataset.s === s ? "true" : "false"); });
+    if (push !== false) setHash(s);
+  }
+
+  function versesFor() {
+    var all = byS[cur] || [];
+    if (!curR) return all;
+    return all.filter(function (i) { var v = D.v[i]; return v[2].some(function (l) { return l[0] === cur && v[1].slice(l[1], l[2]) === curR; }); });
+  }
+
+  function drawVerses(more) {
+    var list = versesFor();
+    if (!more) { shown = 0; $("vl").innerHTML = ""; }
+    $("filt").innerHTML = (curR ? '「' + esc(curR) + '」と訳された節 ' + list.length + ' 件　<button type="button" id="clr">すべての節に戻す</button>' : '対応のある節 ' + list.length + ' 件（訳し方を押すと絞り込めます）');
+    var html = list.slice(shown, shown + PAGE).map(function (i) {
+      var v = D.v[i], g = v[2].filter(function (l) { return l[0] === cur; }).map(function (l) { return l[3]; }).filter(function (x, k, a) { return x && a.indexOf(x) === k; }).join("・");
+      return '<li><span class="ref"><a href="#' + refHash(v[0]) + '">' + refJa(v[0]) + '</a></span><span class="vt">' + verseHTML(v, cur, curR) +
+        (g ? '<span class="gform">' + esc(g) + '</span>' : '') + '</span></li>';
+    }).join("");
+    $("vl").insertAdjacentHTML("beforeend", html);
+    shown = Math.min(list.length, shown + PAGE);
+    $("lm").hidden = shown >= list.length;
+    $("lm").textContent = "続きを表示（残り " + (list.length - shown) + " 件）";
+  }
+
+  function showVerse(ref, push) {
+    var i = verseIdx[ref];
+    if (i === undefined) { $("detail").innerHTML = '<h2>節</h2><div class="empty">' + esc(refJa(ref)) + ' は見つかりませんでした。</div>'; return; }
+    cur = null;
+    var v = D.v[i];
+    var pairs = v[2].map(function (l) {
+      return '<button class="pair" type="button" data-s="' + l[0] + '"><span class="j">' + esc(v[1].slice(l[1], l[2])) + '</span><span class="g">' + esc(l[3] || D.l[l[0]][0]) +
+        '</span><span class="s">' + l[0] + '・' + esc(D.l[l[0]][1]) + '</span></button>';
+    }).join("");
+    var nav = '<div class="filter">' + (i > 0 ? '<a href="#' + refHash(D.v[i - 1][0]) + '">← ' + refJa(D.v[i - 1][0]) + '</a>' : '') +
+      (i < D.v.length - 1 ? '<a href="#' + refHash(D.v[i + 1][0]) + '">' + refJa(D.v[i + 1][0]) + ' →</a>' : '') + '</div>';
+    $("detail").innerHTML = '<h2>節</h2><div class="head"><span class="gk" style="font-family:var(--f-verse)">' + refJa(ref) + '</span></div>' +
+      '<div class="inter"><div class="vt">' + verseHTML(v, null) + '</div><div class="pairs">' + (pairs || '<span class="empty">この節には対応がありません。</span>') + '</div></div>' + nav;
+    if (push !== false) setHash(refHash(ref));
+  }
+
+  function setHash(h) { if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } } }
+
+  function run(q, push) {
+    var ref = parseRef(q);
+    if (ref) { drawList([], "語の一覧"); showVerse(ref, push); return; }
+    var r = search(q);
+    drawList(r, r.length ? "「" + q + "」の結果 " + r.length + " 件" : "語の一覧");
+    if (r.length) showWord(r[0][0], push);
+  }
+
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (/^G\d{4}[A-Z]?$/.test(h) && D.l[h]) { $("q").value = h; drawList(search(h), "「" + h + "」の結果"); showWord(h, false); return true; }
+    var m = h.match(/^([1-3]?[A-Za-z]{2,3})-(\d+)-(\d+)$/);
+    if (m) { var ref = m[1] + "." + m[2] + "." + m[3]; $("q").value = refJa(ref); showVerse(ref, false); return true; }
+    return false;
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-s],[data-r],[data-q],#clr,#lm,#morer");
+    if (!t || !D) return;
+    if (t.dataset.q) { $("q").value = t.dataset.q; run(t.dataset.q); return; }
+    if (t.id === "lm") { drawVerses(true); return; }
+    if (t.id === "morer") { document.querySelectorAll(".rbtn[hidden]").forEach(function (b) { b.hidden = false; }); t.remove(); return; }
+    if (t.id === "clr") { curR = null; document.querySelectorAll(".rbtn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); drawVerses(); return; }
+    if (t.dataset.r !== undefined && t.classList.contains("rbtn")) {
+      curR = curR === t.dataset.r ? null : t.dataset.r;
+      document.querySelectorAll(".rbtn").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.r === curR ? "true" : "false"); });
+      drawVerses(); return;
+    }
+    if (t.dataset.s) { e.preventDefault(); if (!t.classList.contains("item")) drawList(search(t.dataset.s), "「" + t.dataset.s + "」の結果"); showWord(t.dataset.s); window.scrollTo({ top: $("detail").offsetTop - 12 }); }
+  });
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("w")) { e.preventDefault(); e.target.click(); } });
+  var timer;
+  $("q").addEventListener("input", function () { clearTimeout(timer); var q = this.value; timer = setTimeout(function () { if (D && q.trim()) run(q); }, 250); });
+  $("f").addEventListener("submit", function (e) { e.preventDefault(); if (D) run($("q").value); });
+  window.addEventListener("hashchange", function () { if (D) route(); });
+
+  fetch("data.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    D = d; index();
+    if (!route()) { $("q").value = "恵み"; run("恵み", false); }
+  }).catch(function () {
+    $("list").innerHTML = '<div class="empty">データを読み込めませんでした。ページを再読み込みしてください。</div>';
+  });
+})();
+</script>

@@ -1,0 +1,212 @@
+<title>口語訳 対応チェック20節</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Gentium+Book+Plus&display=swap">
+<style>
+/* Layout: one column of verse cards, a sticky progress bar on top. */
+:root {
+  --paper: #f6f7f9; --sheet: #ffffff; --ink: #1b2230; --muted: #5d6677; --rule: #dfe3ea;
+  --ai: #2c4a7c; --ai-soft: #e3e9f4; --ok: #2f6b3f; --ok-soft: #e2f1e5; --bad: #a3311f; --bad-soft: #fbe4df;
+  --f-text: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --f-verse: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-greek: "Gentium Book Plus", "Gentium Plus", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #11151c; --sheet: #181d26; --ink: #e6e9ef; --muted: #9aa3b4; --rule: #2a313d;
+  --ai: #8fb0e8; --ai-soft: #22304a; --ok: #8fd19e; --ok-soft: #1c3324; --bad: #f19a88; --bad-soft: #3a1f1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #11151c; --sheet: #181d26; --ink: #e6e9ef; --muted: #9aa3b4; --rule: #2a313d;
+  --ai: #8fb0e8; --ai-soft: #22304a; --ok: #8fd19e; --ok-soft: #1c3324; --bad: #f19a88; --bad-soft: #3a1f1a; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-text); font-size: 15px; line-height: 1.7; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sheet); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--sheet); border-bottom: 1px solid var(--rule);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar-in { max-width: 820px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.bar h1 { font-family: var(--f-verse); font-size: 1.2rem; margin: 0; font-weight: 600; }
+.prog { flex: 1; min-width: 140px; height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .2s; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .88rem; }
+.save { font-size: .8rem; color: var(--muted); }
+.wrap { max-width: 820px; margin: 0 auto; padding-block: 16px 60px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.how { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px; font-size: .9rem; }
+.how ol { margin: 4px 0 0; padding-left: 1.4em; }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; margin-top: 16px; }
+.card.done { border-color: var(--ok); }
+.ch { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--rule); }
+.ch b { font-family: var(--f-verse); font-size: 1.05rem; }
+.st { font-size: .8rem; color: var(--muted); }
+.card.done .st { color: var(--ok); }
+.vt { font-family: var(--f-verse); font-size: 1.2rem; line-height: 2; padding: 12px 16px 4px; overflow-wrap: anywhere; }
+.vt span { border-bottom: 2px solid var(--ai-soft); }
+.vt span.bad { background: var(--bad-soft); border-bottom-color: var(--bad); }
+.rows { padding: 4px 16px 8px; display: grid; gap: 4px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 4px 6px; border-radius: 6px; }
+.row.bad { background: var(--bad-soft); }
+.row .g { font-family: var(--f-greek); font-size: 1.05rem; min-width: 0; overflow-wrap: anywhere; }
+.row .g small { display: block; font-family: var(--f-text); font-size: .74rem; color: var(--muted); }
+.row .j { font-family: var(--f-verse); font-size: 1.05rem; min-width: 0; overflow-wrap: anywhere; }
+.tg { font: inherit; font-size: .85rem; border: 1px solid var(--rule); background: var(--sheet); color: var(--ok); border-radius: 999px; padding: 3px 12px; cursor: pointer; min-width: 4.8em; }
+.row.bad .tg { color: var(--bad); border-color: var(--bad); }
+.tg:focus-visible, .chip:focus-visible, .donebtn:focus-visible, textarea:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
+.un { padding: 4px 16px 8px; font-size: .85rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip { font: inherit; font-family: var(--f-greek); font-size: .95rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.chip small { font-family: var(--f-text); color: var(--muted); font-size: .72rem; margin-left: 4px; }
+.chip[aria-pressed="true"] { border-color: var(--bad); background: var(--bad-soft); }
+.foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 8px 16px 14px; }
+.foot label { flex: 1; min-width: 200px; font-size: .82rem; color: var(--muted); display: grid; gap: 4px; }
+textarea { font: inherit; font-size: .95rem; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; background: var(--paper); color: var(--ink); min-height: 2.6em; resize: vertical; }
+.donebtn { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--ok); background: var(--ok-soft); color: var(--ok); cursor: pointer; }
+.card.done .donebtn { background: var(--sheet); color: var(--muted); border-color: var(--rule); }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr auto; } .row .j { grid-column: 1; } .row .tg { grid-row: 1 / span 2; grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .prog i { transition: none; } }
+</style>
+
+<div class="bar"><div class="bar-in">
+  <h1>口語訳 対応チェック</h1>
+  <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+  <span class="count" id="cnt">0 / 20 節</span>
+  <span class="save" id="sv">保存の準備中…</span>
+</div></div>
+
+<div class="wrap">
+  <div class="how">
+    ネイティブの目で、AIが付けた対応を確かめてください。すべて最初は「正しい」です。
+    <ol>
+      <li>違うと思う対応は、右のボタンを押して「違う」にします。</li>
+      <li>日本語にちゃんと訳されているのに「対応なし」に入っているギリシア語があれば、そのチップを押します。</li>
+      <li>気づいたことがあれば一言書いて、「この節は確認済み」を押します。</li>
+    </ol>
+    押すたびに自動で保存され、あとでClaudeが読み取って直します。
+  </div>
+  <div id="cards"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var V = /*DATA*/[];
+  var BOOKS = { Mat: "マタイ", Mrk: "マルコ", Luk: "ルカ", Jhn: "ヨハネ", Act: "使徒", Rom: "ローマ", "1Co": "Ⅰコリント", "2Co": "Ⅱコリント",
+    Gal: "ガラテヤ", Eph: "エペソ", Php: "ピリピ", Heb: "ヘブル", Jas: "ヤコブ", "1Jn": "Ⅰヨハネ", Rev: "黙示録" };
+  var state = {}, db = null, timers = {}, LS = "kougo-review-v1";
+  function key(ref) { return ref.replace(/\./g, "-"); }
+  function refJa(ref) { var p = ref.split("."); return (BOOKS[p[0]] || p[0]) + " " + p[1] + ":" + p[2]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function blank(ref) { return { ref: ref, bad: [], missed: [], note: "", done: false }; }
+  function st(ref) { return state[key(ref)] || (state[key(ref)] = blank(ref)); }
+  try { var saved = JSON.parse(localStorage.getItem(LS) || "{}"); Object.keys(saved).forEach(function (k) { state[k] = saved[k]; }); } catch (e) {}
+
+  function verseHTML(v, s) {
+    var marks = [];
+    v.l.forEach(function (l, li) { if (l[2]) return; l[1].forEach(function (sp) { marks.push([sp[0], sp[1], li]); }); });
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var out = "", pos = 0;
+    marks.forEach(function (m) {
+      if (m[0] < pos) return;
+      out += esc(v.ja.slice(pos, m[0]));
+      out += '<span class="' + (s.bad.indexOf(m[2]) >= 0 ? "bad" : "") + '">' + esc(v.ja.slice(m[0], m[1])) + "</span>";
+      pos = m[1];
+    });
+    return out + esc(v.ja.slice(pos));
+  }
+
+  function card(v) {
+    var s = st(v.ref), byI = {};
+    v.g.forEach(function (g) { byI[g[0]] = g; });
+    var linked = {};
+    var rows = v.l.map(function (l, li) {
+      l[0].forEach(function (n) { linked[n] = 1; });
+      var gs = l[0].map(function (n) { return byI[n]; });
+      var bad = s.bad.indexOf(li) >= 0;
+      var ja = l[1].map(function (sp) { return v.ja.slice(sp[0], sp[1]); }).join("…");
+      return '<div class="row' + (bad ? " bad" : "") + '"><span class="g">' + gs.map(function (g) { return esc(g[1]); }).join(" ") +
+        '<small>' + gs.map(function (g) { return esc(g[3]) + "・" + g[2]; }).join("　") + '</small></span>' +
+        '<span class="j">' + esc(ja) + (l[2] ? '<small>（' + esc(refJa(l[2])) + '）</small>' : '') + '</span>' +
+        '<button class="tg" type="button" data-ref="' + v.ref + '" data-li="' + li + '" aria-pressed="' + bad + '">' + (bad ? "違う" : "正しい") + '</button></div>';
+    }).join("");
+    var un = v.g.filter(function (g) { return !linked[g[0]]; }).map(function (g) {
+      var on = s.missed.indexOf(g[0]) >= 0;
+      return '<button class="chip" type="button" data-ref="' + v.ref + '" data-gi="' + g[0] + '" aria-pressed="' + on + '" title="' + esc(g[3]) + '">' + esc(g[1]) + '<small>' + esc(g[3]) + '</small></button>';
+    }).join("");
+    return '<section class="card' + (s.done ? " done" : "") + '" id="c-' + key(v.ref) + '">' +
+      '<div class="ch"><b>' + refJa(v.ref) + '</b><span class="st">' + (s.done ? "確認済み" : "未確認") + (s.bad.length || s.missed.length ? "・指摘 " + (s.bad.length + s.missed.length) : "") + '</span></div>' +
+      '<div class="vt">' + verseHTML(v, s) + '</div><div class="rows">' + rows + '</div>' +
+      (un ? '<div class="un">対応なし（日本語に訳されているものがあれば押してください）<div class="chips">' + un + '</div></div>' : '') +
+      '<div class="foot"><label for="n-' + key(v.ref) + '">気づいたこと（任意）<textarea id="n-' + key(v.ref) + '" data-ref="' + v.ref + '" rows="2">' + esc(s.note) + '</textarea></label>' +
+      '<button class="donebtn" type="button" data-done="' + v.ref + '">' + (s.done ? "確認済みを取り消す" : "この節は確認済み") + '</button></div></section>';
+  }
+
+  function drawAll() {
+    document.getElementById("cards").innerHTML = V.map(card).join("");
+    progress();
+  }
+  function redraw(ref) {
+    var v = V.filter(function (x) { return x.ref === ref; })[0], el = document.getElementById("c-" + key(ref));
+    var note = el && el.querySelector("textarea"), focused = note && document.activeElement === note;
+    if (focused) return;
+    if (el) el.outerHTML = card(v);
+    progress();
+  }
+  function progress() {
+    var n = V.filter(function (v) { return st(v.ref).done; }).length;
+    document.getElementById("pg").style.width = (100 * n / V.length) + "%";
+    document.getElementById("cnt").textContent = n + " / " + V.length + " 節";
+  }
+  function sv(t) { document.getElementById("sv").textContent = t; }
+
+  function save(ref, wait) {
+    var k = key(ref);
+    try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+    if (!db) return;
+    clearTimeout(timers[k]);
+    timers[k] = setTimeout(function () {
+      var s = st(ref);
+      sv("保存中…");
+      db.doc("marks/" + k).set({ ref: s.ref, bad: s.bad.slice(), missed: s.missed.slice(), note: s.note, done: s.done, at: new Date().toISOString() })
+        .then(function () { sv("保存しました"); }, function () { sv("保存できませんでした（この端末にだけ残っています）"); });
+    }, wait || 0);
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button");
+    if (!t) return;
+    if (t.dataset.li !== undefined) {
+      var s = st(t.dataset.ref), li = +t.dataset.li, i = s.bad.indexOf(li);
+      if (i >= 0) s.bad.splice(i, 1); else s.bad.push(li);
+      redraw(t.dataset.ref); save(t.dataset.ref);
+    } else if (t.dataset.gi !== undefined) {
+      var s2 = st(t.dataset.ref), gi = +t.dataset.gi, j = s2.missed.indexOf(gi);
+      if (j >= 0) s2.missed.splice(j, 1); else s2.missed.push(gi);
+      redraw(t.dataset.ref); save(t.dataset.ref);
+    } else if (t.dataset.done) {
+      var s3 = st(t.dataset.done); s3.done = !s3.done;
+      var ta = document.getElementById("n-" + key(t.dataset.done)); if (ta) s3.note = ta.value;
+      redraw(t.dataset.done); save(t.dataset.done);
+      if (s3.done) { var nx = V.filter(function (v) { return !st(v.ref).done; })[0]; if (nx) { var c = document.getElementById("c-" + key(nx.ref)); if (c) c.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } }
+    }
+  });
+  document.addEventListener("input", function (e) {
+    if (e.target.tagName === "TEXTAREA" && e.target.dataset.ref) { st(e.target.dataset.ref).note = e.target.value; save(e.target.dataset.ref, 800); }
+  });
+
+  drawAll();
+  var timer = setTimeout(function () { if (!db) sv("この端末にだけ保存しています"); }, 10000);
+  if (window.claude && window.claude.use) {
+    window.claude.use("db").then(function (d) {
+      if (!d) { clearTimeout(timer); sv("この端末にだけ保存しています"); return; }
+      db = d;
+      d.collection("marks").onSnapshot(function (snap) {
+        clearTimeout(timer);
+        snap.docChanges().forEach(function (ch) {
+          if (ch.type === "removed") return;
+          var x = ch.doc.data(); if (!x || !x.ref) return;
+          if (snap.metadata.hasPendingWrites) return;
+          state[ch.doc.id] = { ref: x.ref, bad: (x.bad || []).slice(), missed: (x.missed || []).slice(), note: x.note || "", done: !!x.done };
+          redraw(x.ref);
+        });
+        sv("保存できます");
+      }, function () { clearTimeout(timer); sv("保存先に届きません（この端末にだけ保存しています）"); });
+    });
+  } else { clearTimeout(timer); sv("この端末にだけ保存しています"); }
+})();
+</script>
