@@ -328,8 +328,8 @@ DESCRIBE_JA = {
     'reader': '英語の本文を、単語ごとにギリシア語・ヘブライ語を添えて読めます。原語を読めなくても使えます。',
     'compare': '公開されている三つの英訳が同じ節をどう訳しているかを比べ、違いをギリシア語までたどります。',
     'factbook': '新約聖書に出てくる人物・場所・事物と、その名前が出てくるすべての箇所。',
-    'updates': 'みことば工房に加えたこと、変えたことの記録です。新しい順に並べています。',
-    'sources': 'みことば工房が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
+    'updates': 'Open Scripture Systems のサイトに加えたこと、変えたことの記録です。新しい順に並べています。',
+    'sources': 'Open Scripture Systems のサイトが使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
 }
 NO_DATA = 'This site collects no data about you: no accounts, no cookies, no analytics.'
 NO_DATA_JA = 'このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。'
@@ -337,7 +337,7 @@ NO_DATA_P = '<p class="a2foot ows-nodata">' + NO_DATA + '</p>\n'
 
 
 def titles(folder, page_title):
-    en, ja = TITLE.get(folder, (page_title + ' | Word of God Workshop', NAME_JA.get(folder, page_title) + ' | みことば工房'))
+    en, ja = TITLE.get(folder, (page_title + ' | Open Scripture Systems', NAME_JA.get(folder, page_title) + ' | Open Scripture Systems'))
     return en, ja
 
 
@@ -354,14 +354,14 @@ def seo(folder, page_title, describe_en):
     en, ja = titles(folder, page_title)
     kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join') or folder.startswith('lab') else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
-          'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
+          'alternateName': ('オープン・スクリプチャー・システムズ' if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
           'publisher': PUBLISHER}
     if kind == 'WebApplication':
         ld.update({'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any (web browser)',
                    'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
                    'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student, teacher, pastor'},
-                   'isPartOf': {'@type': 'WebSite', 'name': 'Word of God Workshop', 'alternateName': ['みことば工房'], 'url': SITE_URL}})
+                   'isPartOf': {'@type': 'WebSite', 'name': 'Open Scripture Systems', 'url': SITE_URL}})
     ld['disambiguatingDescription'] = DESCRIBE_JA[folder]  # the Japanese description, for readers and engines that do not run scripts
     swap = {'t': ja, 'd': DESCRIBE_JA[folder], 'u': url + '?lang=ja'}
     videos = ''
@@ -375,7 +375,7 @@ def seo(folder, page_title, describe_en):
     return ('<!-- ows-seo -->\n<link rel="canonical" href="%s">\n' % url +
             '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="ja" href="%s?lang=ja">\n' % (url, url) +
             '<link rel="alternate" hreflang="x-default" href="%s">\n' % url +
-            '<meta property="og:site_name" content="Word of God Workshop">\n<meta property="og:locale" content="en_US">\n'
+            '<meta property="og:site_name" content="Open Scripture Systems">\n<meta property="og:locale" content="en_US">\n'
             '<meta property="og:locale:alternate" content="ja_JP">\n'
             '<meta property="og:image" content="%sog-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">\n' % SITE_URL +
@@ -405,7 +405,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     en['workspace'] = 'Study Workspace (prototype)'
     en['workshop'], en['join'] = 'Word of God Workshop, the list of tools', 'Join us, for volunteers'
     en['lab'], en['lab/translation-benchmark'], en['lab/translation-system'] = 'Lab (beta, under construction)', 'Translation Benchmark (beta, under construction)', 'Translation System (beta, under construction)'
-    lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems, a group of Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese. Volunteers check and suggest; the editors of each translation decide. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
+    lines = ['# Open Scripture Systems', '', 'Open Scripture Systems is a group of Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese. Volunteers check and suggest; the editors of each translation decide. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
              '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese. Every source and its licence is listed on the sources page. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
              'みことば工房（Word of God Workshop、旧名 Open Word Study）は、ギリシア語の新約聖書とヘブライ語の旧約聖書を学ぶための無料ツール集です。日本語と英語で使えます。使っている資料とライセンスはすべて出典ページに載せています。アカウントも費用も広告もなく、利用者のデータを集めません。神学生、教師、牧師など、聖書を原語から丁寧に学びたい人のためのものです。', '',
              'Every page opens in Japanese with ?lang=ja added to its address. Greek, Hebrew and Strong\'s numbers are data and stay as they are.', '',

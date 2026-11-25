@@ -411,7 +411,7 @@ class LatinSearchTests(unittest.TestCase):
             self.assertEqual(s.count('<link rel="canonical" href="%s">' % url), 1, folder)
             self.assertIn('hreflang="ja" href="%s?lang=ja"' % url, s, folder)
             self.assertIn('application/ld+json', s, folder)
-            self.assertIn({'': 'Open Scripture Systems | ', 'workshop': 'Word of God Workshop | ', 'join': ' | Open Scripture Systems'}.get(folder, ' | Word of God Workshop'), re.search(r'<title>(.*?)</title>', s).group(1), folder)
+            self.assertIn({'': 'Open Scripture Systems | ', 'workshop': 'Word of God Workshop | ', 'join': ' | Open Scripture Systems'}.get(folder, ' | Open Scripture Systems'), re.search(r'<title>(.*?)</title>', s).group(1), folder)
             if folder != 'workspace':  # its description depends on the build (which Japanese text, draft links or not)
                 self.assertIn(site_parts.DESCRIBE_JA[folder], s, folder)
             self.assertNotIn('noindex', s, folder)

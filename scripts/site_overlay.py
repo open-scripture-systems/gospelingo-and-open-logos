@@ -58,7 +58,7 @@ def main():
     page = read(rp)
     assert len(layer.findall(page)) == 1, 'review page: translation layer not as expected'
     page = page.replace('https://vadneyk.github.io/open-word-study-site/', 'https://open-scripture-systems.github.io/')  # 2026-11-19 move
-    new_nav = site_parts.HOME_BTN.format(home='../') + '<span class="a2name">Word of God Workshop</span>'  # home button and name, 2026-11-18
+    new_nav = site_parts.HOME_BTN.format(home='../') + '<span class="a2name">Open Scripture Systems</span>'  # home button and group name (Kentaro, 2026-11-25: the group is Open Scripture Systems; Word of God Workshop is one product)
     for old in ('<a href="../">Open Word Study</a>', '<a href="../">Word of God Workshop</a>'):
         page = page.replace(old, new_nav)
     with open(rp, 'w', encoding='utf8') as f:
@@ -71,7 +71,7 @@ def main():
     with open(os.path.join(live, 'README.md'), 'w', encoding='utf8') as f:
         f.write(r)
     if r.startswith('# Open Word Study\n'):  # the site's name since 2026-11-18; the address and the repository keep the old name
-        r = '# Word of God Workshop (みことば工房)\n\nFormerly Open Word Study. The web address and this repository keep the old name so that every link keeps working.\n' + r[len('# Open Word Study\n'):]
+        r = '# Open Scripture Systems\n\nIts study tools are Word of God Workshop (みことば工房), formerly Open Word Study. The web address and this repository keep the old name so that every link keeps working.\n' + r[len('# Open Word Study\n'):]
         with open(os.path.join(live, 'README.md'), 'w', encoding='utf8') as f:
             f.write(r)
     if '## Permanent links' not in r:

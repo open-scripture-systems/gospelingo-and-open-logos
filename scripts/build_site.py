@@ -77,7 +77,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 TEXT_BUTTON = ('<span class="owsctl"><button type="button" class="owslang-btn" lang="ja">日本語</button>'
                '<button type="button" class="owsbig-btn" aria-pressed="false">Larger text</button></span>')
 # One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
-BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Word of God Workshop</span>' + site_parts.WS_LINK +
+BAR = ('<nav class="a2bar" aria-label="Site">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Open Scripture Systems</span>' + site_parts.WS_LINK +
        '<span>Free Bible study tools from open data</span>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 # The group's own pages (the home page is the site root, Join us is join/): the group's name, not the workshop's
@@ -257,7 +257,7 @@ LANG_JS = """<script data-home="__HOME__">
 })();
 </script>
 """
-JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>みことば工房（日本語）</title>\n'
+JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>Open Scripture Systems（日本語）</title>\n'
                '<meta name="robots" content="noindex">\n<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}?lang=ja">\n'
                '<script>location.replace("{to}?lang=ja" + location.hash)</script>\n</head>\n'
                '<body><p><a href="{to}?lang=ja">日本語で開く</a></p></body>\n</html>\n')
@@ -319,7 +319,7 @@ TEXT_JS = """<script>
 """
 FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
-        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>\n')
+        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Open Scripture Systems</span></p></footer>\n')
 
 
 def landmark(body):
@@ -347,8 +347,8 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'reader': 'Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed.',
     'compare': 'See how three open English translations say the same New Testament verse, and trace differences back to the Greek.',
     'factbook': 'The people, places and things the New Testament names, with every mention.',
-    'updates': 'What has been added or changed on Word of God Workshop, newest first.',
-    'sources': 'Every dataset behind Word of God Workshop, with its licence and how it was changed.',
+    'updates': 'What has been added or changed on the Open Scripture Systems site, newest first.',
+    'sources': 'Every dataset behind the Open Scripture Systems site, with its licence and how it was changed.',
 }
 ERROR = """<script>
 addEventListener('error', function (e) {
@@ -538,7 +538,7 @@ def main():
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../' * (folder.count('/') + 2) + folder + '/' if folder else '../'
-        open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else ''), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'みことば工房：無料の聖書の学びの道具（日本語と英語）。'))))
+        open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else ''), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'Open Scripture Systems：無料の聖書の学びの道具（日本語と英語）。'))))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
     if with_ws:

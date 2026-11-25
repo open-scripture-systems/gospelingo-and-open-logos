@@ -176,8 +176,8 @@ def part_page(page, part):
              ("{ name: state.name, mode: state.mode, updated:", f"{{ sheet: '{part}', name: state.name, mode: state.mode, updated:"),
              ("<h1>口語訳とギリシア語の対応づけを確認する</h1>",
               f"<h1>口語訳とギリシア語の対応づけを確認する（第{n}部 / 全{len(rs.PARTS)}部）</h1>"),
-             ("<title>口語訳 対応づけの確認 | みことば工房</title>",
-              f"<title>口語訳 対応づけの確認 第{n}部 | みことば工房</title>")]
+             ("<title>口語訳 対応づけの確認 | Open Scripture Systems</title>",
+              f"<title>口語訳 対応づけの確認 第{n}部 | Open Scripture Systems</title>")]
     for old, new in swaps:
         assert page.count(old) == 1, old
         page = page.replace(old, new)
