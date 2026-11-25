@@ -217,7 +217,8 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     skip_top = ['c'] + ([] if draft else ['align', 'ws-align', 'lex.align.json'])
     skip_text = [] if ja == 'kougo' else ['kougo']
     # Texts that are built but not yet approved for the public site (new public content needs Kentaro's tap).
-    # 電網聖書: card k20-1118-bible-23. A build includes it only with --with denmo.
+    # Held texts are left out unless a build names them with --with. None is held now (電網聖書 approved 2026-11-18, card
+    # k20-1118-bible-23; the Freedom Bible, jpnm, approved as the first Japanese text 2026-11-25).
     skip_text += [t for t in HELD_TEXTS if t not in WITH]
     out = os.path.join(site, 'workspace')
     if os.path.exists(out):

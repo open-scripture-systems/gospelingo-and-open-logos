@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-11-25",
-  "en": "The Study Workspace now has the Freedom Bible (フリーダム・バイブル) as another Japanese text: a public domain translation from eBible.org that is still a draft, in all 66 books. Its words have no links to the Greek or Hebrew.",
-  "ja": "ワークスペースの日本語本文に、フリーダム・バイブルを加えました。eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。全66書があります。語とギリシア語・ヘブライ語の対応はありません。"
+  "en": "The Study Workspace now opens with the Freedom Bible (フリーダム・バイブル) as its Japanese text: a public domain translation from eBible.org that is still a draft, in all 66 books. Its words have no links to the Greek or Hebrew. The Kougo-yaku is one tab behind it, and a layout you already arranged stays as it was.",
+  "ja": "ワークスペースは、日本語本文としてフリーダム・バイブルを最初に開くようになりました。eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。全66書があります。語とギリシア語・ヘブライ語の対応はありません。口語訳はそのすぐ後ろのタブにあります。すでに並べた配置はそのままです。"
  },
  {
   "date": "2026-11-25",
