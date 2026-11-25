@@ -127,13 +127,9 @@
     "method": "automatic lexical check; a person reads each miss",
     "set_version": "2026-11-25",
     "checked": 20,
-    "kept": 17,
-    "share_kept": 0.85,
-    "missed_refs": [
-     "Jhn.7.2",
-     "Jhn.4.9",
-     "Jhn.2.6"
-    ],
+    "kept": 20,
+    "share_kept": 1.0,
+    "missed_refs": [],
     "absent_refs": [
      "Exo.12.11",
      "Gen.17.10",
@@ -238,6 +234,7 @@
      "verses_with_text": 7956,
      "share": 0.9999
     },
+    "missing_known_text_critical": [],
     "missing_count": 1,
     "missing_refs": [
      "2Co.13.14"

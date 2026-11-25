@@ -9,8 +9,8 @@
  "engine_version": "0.1.0",
  "run_date": "2026-11-25",
  "input": {
-  "verses": 31080,
-  "sha256": "a62f6c7d78c4eecaaa2c46a5be4e8ce2c1408dbc51cc9b708d4a3614ebba08e4"
+  "verses": 31104,
+  "sha256": "31f2c1e19b33dc40b71f0c426f971d5c72115b597ed31105ab420aecb7aac44f"
  },
  "dimensions": {
   "readability": {
@@ -148,8 +148,8 @@
   },
   "usability": {
    "automatic": {
-    "verse_numbering_complete_NT": 0.999,
-    "verse_numbering_complete_OT": 0.9993,
+    "verse_numbering_complete_NT": 1.0,
+    "verse_numbering_complete_OT": 1.0,
     "marks_added_words": false,
     "open_text_licence": true,
     "machine_readable_source": true
@@ -165,12 +165,9 @@
     "method": "automatic lexical check; a person reads each miss",
     "set_version": "2026-11-25",
     "checked": 25,
-    "kept": 23,
-    "share_kept": 0.92,
-    "missed_refs": [
-     "Exo.12.11",
-     "Jhn.7.2"
-    ],
+    "kept": 25,
+    "share_kept": 1.0,
+    "missed_refs": [],
     "absent_refs": []
    },
    "human": {
@@ -299,17 +296,20 @@
     "OT": {
      "books": 39,
      "expected_verses": 23145,
-     "verses_with_text": 23129,
-     "share": 0.9993
+     "verses_with_text": 23145,
+     "share": 1.0
     },
     "NT": {
      "books": 27,
      "expected_verses": 7957,
-     "verses_with_text": 7949,
-     "share": 0.999
+     "verses_with_text": 7957,
+     "share": 1.0
     },
-    "missing_count": 24,
-    "missing_refs": [
+    "missing_known_text_critical": [],
+    "missing_count": 0,
+    "missing_refs": [],
+    "omitted_refs": [],
+    "merged_refs": [
      "Num.15.5",
      "1Ch.16.13",
      "Psa.49.2",
@@ -335,8 +335,6 @@
      "Heb.7.16",
      "1Pe.3.2"
     ],
-    "omitted_refs": [],
-    "merged_refs": [],
     "extra_refs": [
      "3Jn.1.15",
      "Rev.12.18"

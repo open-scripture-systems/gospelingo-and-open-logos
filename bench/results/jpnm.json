@@ -305,12 +305,14 @@
      "verses_with_text": 7950,
      "share": 0.9991
     },
-    "missing_count": 7,
-    "missing_refs": [
+    "missing_known_text_critical": [
      "Luk.17.36",
      "Act.8.37",
      "Act.15.34",
-     "Act.24.7",
+     "Act.24.7"
+    ],
+    "missing_count": 3,
+    "missing_refs": [
      "Rom.16.25",
      "Rom.16.26",
      "Rom.16.27"

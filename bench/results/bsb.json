@@ -191,11 +191,9 @@
     "method": "automatic lexical check; a person reads each miss",
     "set_version": "2026-11-25",
     "checked": 25,
-    "kept": 24,
-    "share_kept": 0.96,
-    "missed_refs": [
-     "Jhn.4.9"
-    ],
+    "kept": 25,
+    "share_kept": 1.0,
+    "missed_refs": [],
     "absent_refs": []
    },
    "human": {
@@ -333,8 +331,7 @@
      "verses_with_text": 7941,
      "share": 0.998
     },
-    "missing_count": 16,
-    "missing_refs": [
+    "missing_known_text_critical": [
      "Mat.17.21",
      "Mat.18.11",
      "Mat.23.14",
@@ -352,6 +349,8 @@
      "Act.28.29",
      "Rom.16.24"
     ],
+    "missing_count": 0,
+    "missing_refs": [],
     "omitted_refs": [],
     "merged_refs": [],
     "extra_refs": []

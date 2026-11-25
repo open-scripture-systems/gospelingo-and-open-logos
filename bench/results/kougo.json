@@ -9,8 +9,8 @@
  "engine_version": "0.1.0",
  "run_date": "2026-11-25",
  "input": {
-  "verses": 31086,
-  "sha256": "f82cd324b9be2d9abb11b087f55f7b0c79800bf51c3c17807053d9922e4d7105"
+  "verses": 31103,
+  "sha256": "a52a2e02930c94d8450070e112798338e0eca7a70b8906849c1846c5f02d8f16"
  },
  "dimensions": {
   "readability": {
@@ -148,8 +148,8 @@
   },
   "usability": {
    "automatic": {
-    "verse_numbering_complete_NT": 0.9995,
-    "verse_numbering_complete_OT": 0.9994,
+    "verse_numbering_complete_NT": 0.9999,
+    "verse_numbering_complete_OT": 1.0,
     "marks_added_words": false,
     "open_text_licence": false,
     "machine_readable_source": true
@@ -296,18 +296,23 @@
     "OT": {
      "books": 39,
      "expected_verses": 23145,
-     "verses_with_text": 23130,
-     "share": 0.9994
+     "verses_with_text": 23144,
+     "share": 1.0
     },
     "NT": {
      "books": 27,
      "expected_verses": 7957,
-     "verses_with_text": 7953,
-     "share": 0.9995
+     "verses_with_text": 7956,
+     "share": 0.9999
     },
-    "missing_count": 19,
+    "missing_known_text_critical": [],
+    "missing_count": 2,
     "missing_refs": [
      "Exo.22.3",
+     "2Co.13.14"
+    ],
+    "omitted_refs": [],
+    "merged_refs": [
      "Num.15.5",
      "1Ch.16.13",
      "Psa.49.9",
@@ -324,11 +329,8 @@
      "Isa.4.4",
      "Rom.1.10",
      "Rom.2.20",
-     "Rom.16.26",
-     "2Co.13.14"
+     "Rom.16.26"
     ],
-    "omitted_refs": [],
-    "merged_refs": [],
     "extra_refs": [
      "Psa.47.10",
      "3Jn.1.15",

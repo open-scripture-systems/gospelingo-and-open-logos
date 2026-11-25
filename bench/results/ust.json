@@ -9,8 +9,8 @@
  "engine_version": "0.1.0",
  "run_date": "2026-11-25",
  "input": {
-  "verses": 7921,
-  "sha256": "4f68156b9d3f6104ce925c2b0c0aef82e2a48f7b2418342431a2abc19deaa62b"
+  "verses": 7958,
+  "sha256": "30cfe0db3a0f1c707846d0acd4eb6d62ab1fd0aef77d77c284bfb99df0d9c919"
  },
  "dimensions": {
   "readability": {
@@ -110,7 +110,7 @@
   },
   "usability": {
    "automatic": {
-    "verse_numbering_complete_NT": 0.9952,
+    "verse_numbering_complete_NT": 0.9999,
     "verse_numbering_complete_OT": null,
     "marks_added_words": true,
     "open_text_licence": true,
@@ -127,13 +127,12 @@
     "method": "automatic lexical check; a person reads each miss",
     "set_version": "2026-11-25",
     "checked": 20,
-    "kept": 16,
-    "share_kept": 0.8,
+    "kept": 17,
+    "share_kept": 0.85,
     "missed_refs": [
      "Mat.22.19",
      "Mrk.2.27",
-     "Mat.6.2",
-     "Jhn.2.6"
+     "Mat.6.2"
     ],
     "absent_refs": [
      "Exo.12.11",
@@ -236,11 +235,16 @@
     "NT": {
      "books": 27,
      "expected_verses": 7957,
-     "verses_with_text": 7919,
-     "share": 0.9952
+     "verses_with_text": 7956,
+     "share": 0.9999
     },
-    "missing_count": 38,
+    "missing_known_text_critical": [],
+    "missing_count": 1,
     "missing_refs": [
+     "2Co.13.14"
+    ],
+    "omitted_refs": [],
+    "merged_refs": [
      "Mat.7.14",
      "Mat.9.21",
      "Mat.14.4",
@@ -266,7 +270,6 @@
      "Act.7.50",
      "Act.8.2",
      "2Co.1.16",
-     "2Co.13.14",
      "Eph.5.23",
      "Eph.5.30",
      "Php.1.16",
@@ -280,8 +283,6 @@
      "Rev.4.10",
      "Rev.18.13"
     ],
-    "omitted_refs": [],
-    "merged_refs": [],
     "extra_refs": [
      "3Jn.1.15",
      "Rev.12.18"
