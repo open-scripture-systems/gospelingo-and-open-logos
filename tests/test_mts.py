@@ -1,0 +1,167 @@
+"""MTS pilot: stage (a)+(b) builder on a small TAGNT fixture, the render prompt and validator, and the pilot files.
+
+No test calls the Claude API. The fixture (tests/fixtures/tagnt-mini.txt) is a few verses of STEPBible TAGNT,
+Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data
+"""
+import glob, json, os, re, sys, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'mts'))
+import meaning, render  # noqa: E402
+
+FIXTURE = os.path.join(ROOT, 'tests', 'fixtures')
+PILOT = os.path.join(ROOT, 'mts', 'pilot')
+
+
+class Passage(unittest.TestCase):
+    def test_parse(self):
+        self.assertEqual(meaning.parse_passage('Mrk.1.1-15'), ('Mrk', (1, 1), (1, 15)))
+        self.assertEqual(meaning.parse_passage('Jhn.1.18'), ('Jhn', (1, 18), (1, 18)))
+        self.assertEqual(meaning.parse_passage('Mat.4.23-5.2'), ('Mat', (4, 23), (5, 2)))
+        for bad in ('Mark 1:1', 'Xyz.1.1', 'Mrk.1.5-3'):
+            with self.assertRaises(ValueError):
+                meaning.parse_passage(bad)
+
+    def test_morph(self):
+        self.assertEqual(meaning.describe_morph('V-AAI-3P'), 'verb, aorist active indicative, third person plural')
+        self.assertEqual(meaning.describe_morph('V-PAM-2P'), 'verb, present active imperative, second person plural')
+        self.assertEqual(meaning.describe_morph('N-GSM-P'), 'noun, genitive singular masculine, name of a person')
+        self.assertEqual(meaning.describe_morph('PRT-N'), 'particle, negative')
+        self.assertIn('participle, nominative singular masculine', meaning.describe_morph('V-PAP-NSM'))
+
+
+class StageB(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.mrk = meaning.build('Mrk.1.1-13', FIXTURE)
+        cls.jhn = meaning.build('Jhn.1.18', FIXTURE)
+        cls.byz = meaning.build('Jhn.1.18', FIXTURE, base='Byz')
+
+    def verse(self, data, ref):
+        return next(v for v in data['verses'] if v['ref'] == ref)
+
+    def test_labels_and_source(self):
+        self.assertIn('DRAFT, NOT SCRIPTURE', self.mrk['label'])
+        self.assertIn('CC BY 4.0', self.mrk['source'])
+        self.assertTrue(self.mrk['base_text'].startswith('NA28'))
+
+    def test_only_fixture_verses(self):
+        self.assertEqual([v['ref'] for v in self.mrk['verses']], ['Mrk.1.1', 'Mrk.1.2', 'Mrk.1.13'])
+
+    def test_word_order_marker_does_not_drop_words(self):
+        # TAGNT writes 'NA28»1+...' where word order differs; 'forty' must stay in the base text
+        self.assertIn('τεσσεράκοντα', self.verse(self.mrk, 'Mrk.1.13')['stage_a']['base_text'])
+
+    def test_variants(self):
+        v = self.verse(self.mrk, 'Mrk.1.1')['stage_a']['variants']
+        son = next(x for x in v if x['greek'] == 'υἱοῦ')
+        self.assertEqual(son['missing_from'], ['SBL', 'WH'])
+        v2 = self.verse(self.mrk, 'Mrk.1.2')['stage_a']
+        self.assertIn('Ἠσαΐᾳ', v2['base_text'])
+        self.assertNotIn('ἔμπροσθέν', v2['base_text'])  # TR/Byz only
+        self.assertTrue(any('προφήταις' in x.get('alternative_reading', '') for x in v2['variants']))
+
+    def test_john_1_18_variant_and_base_switch(self):
+        na = self.jhn['verses'][0]['stage_a']
+        self.assertIn('μονογενὴς θεὸς', na['base_text'])
+        self.assertTrue(any('υἱός' in x.get('alternative_reading', '') for x in na['variants']))
+        self.assertIn('ὁ μονογενὴς', self.byz['verses'][0]['stage_a']['base_text'])  # article only in Tyn/TR/Byz
+
+    def test_words_carry_sense_grammar_and_origin(self):
+        w = self.verse(self.mrk, 'Mrk.1.1')['stage_b']['clauses'][0]['words'][4]
+        self.assertEqual((w['lemma'], w['strong'], w['origin']), ('Χριστός', 'G5547', 'auto'))
+        self.assertTrue(w['sense'] and w['grammar'])
+
+    def test_clauses_split_at_greek_punctuation(self):
+        self.assertEqual(len(self.verse(self.mrk, 'Mrk.1.2')['stage_b']['clauses']), 2)
+
+    def test_checkpoints_and_notes(self):
+        b = self.verse(self.mrk, 'Mrk.1.1')['stage_b']
+        ids = {c['id'] for c in b['checkpoints']}
+        self.assertTrue({'ADD-NOTHING', 'MESSIAH-SON', 'NIC-SON-IS-GOD', 'GOSPEL-KINGDOM'} <= ids)
+        self.assertTrue(any('mashiach' in n['note'] for n in b['context_notes']))
+        self.assertTrue(all(n['status'] == 'unreviewed' for n in b['context_notes']))
+        jb = self.jhn['verses'][0]['stage_b']
+        self.assertIn('NIC-SON-IS-GOD', {c['id'] for c in jb['checkpoints']})
+        self.assertEqual(self.jhn['verses'][0]['human_review']['status'], 'pending')
+
+    def test_missing_data_is_a_clear_error(self):
+        with self.assertRaises(FileNotFoundError):
+            meaning.build('Mrk.1.1', os.path.join(FIXTURE, 'nowhere'))
+
+
+class Render(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.stage_b = meaning.build('Jhn.1.18', FIXTURE)
+        cls.profile = json.load(open(os.path.join(ROOT, 'mts', 'profiles', 'en-general.json')))
+
+    def test_prompt_assembly(self):
+        system, messages = render.build_messages(self.stage_b, self.profile)
+        self.assertIn('Add nothing and take nothing away', system)
+        self.assertIn('must never be presented as Scripture', system)
+        self.assertTrue(system.startswith('You draft'))
+        self.assertNotIn('{{', messages[0]['content'])
+        self.assertIn('μονογενὴς', messages[0]['content'])
+        self.assertIn('en-general', messages[0]['content'])
+        self.assertEqual(render.MODEL, 'claude-opus-5-5')
+
+    def draft(self, text, added, answers=None):
+        cps = [c['id'] for c in self.stage_b['verses'][0]['stage_b']['checkpoints']]
+        return {'verses': [{'ref': 'Jhn.1.18', 'text': text, 'added': added,
+                            'checkpoint_answers': [{'id': c, 'answer': 'x', 'concern': ''} for c in (answers or cps)]}]}
+
+    def test_validate_ok(self):
+        self.assertEqual(render.validate(self.draft('He has made [him] known.', ['[him]']), self.stage_b), [])
+
+    def test_validate_catches_unlisted_brackets(self):
+        self.assertTrue(render.validate(self.draft('He has made [him] known.', []), self.stage_b))
+        self.assertTrue(render.validate(self.draft('神を［明らかに］', []), self.stage_b))
+
+    def test_validate_catches_unanswered_checkpoint_and_dash(self):
+        self.assertTrue(render.validate(self.draft('x', [], answers=['ADD-NOTHING']), self.stage_b))
+        self.assertTrue(render.validate(self.draft('a — b', []), self.stage_b))
+
+    def test_parse_json_reply(self):
+        self.assertEqual(render.parse_json_reply('```json\n{"a": 1}\n```'), {'a': 1})
+
+
+class PilotFiles(unittest.TestCase):
+    PROFILES = ('en-general', 'ja-seeker')
+
+    def test_jsonl_shape_and_coverage(self):
+        for pid in self.PROFILES:
+            rows = [json.loads(l) for l in open(os.path.join(PILOT, 'mts-%s.jsonl' % pid), encoding='utf-8')]
+            self.assertEqual(len(rows), 37)
+            self.assertTrue(all(set(r) == {'ref', 'text'} and r['text'].strip() for r in rows))
+            refs = [r['ref'] for r in rows]
+            self.assertEqual(refs[0], 'Luk.1.1')
+            self.assertIn('Jhn.1.18', refs)
+            self.assertEqual(refs[-1], 'Mrk.1.15')
+            plain = [json.loads(l) for l in open(os.path.join(PILOT, 'mts-%s.plain.jsonl' % pid), encoding='utf-8')]
+            self.assertFalse(any(re.search(r'[\[\]［］]', r['text']) for r in plain))
+
+    def test_drafts_validate_against_stage_b(self):
+        for path in glob.glob(os.path.join(PILOT, 'drafts', '*.json')):
+            d = json.load(open(path, encoding='utf-8'))
+            sb = json.load(open(os.path.join(PILOT, 'stage_b', d['passage'] + '.json'), encoding='utf-8'))
+            self.assertEqual(render.validate(d, sb), [], path)
+            self.assertIn('DRAFT, NOT SCRIPTURE', d['label'])
+            self.assertEqual(d['generated_by']['human_review'], 'pending')
+
+    def test_labels_on_human_facing_files(self):
+        for name in ('README.md', 'SIDE-BY-SIDE.md', 'CHECKS.md'):
+            text = open(os.path.join(PILOT, name), encoding='utf-8').read()
+            self.assertIn('DRAFT, NOT SCRIPTURE', text, name)
+        self.assertIn('No Claude API credentials', open(os.path.join(PILOT, 'README.md'), encoding='utf-8').read())
+
+    def test_no_em_or_en_dash_anywhere_in_mts(self):
+        for path in glob.glob(os.path.join(ROOT, 'mts', '**', '*'), recursive=True):
+            if os.path.isfile(path) and path.endswith(('.py', '.md', '.json', '.jsonl')):
+                text = open(path, encoding='utf-8').read()
+                self.assertNotIn('—', text, path)
+                self.assertNotIn('–', text, path)
+
+
+if __name__ == '__main__':
+    unittest.main()

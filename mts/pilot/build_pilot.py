@@ -1,0 +1,133 @@
+"""Assemble the MTS pilot outputs from stage (b) JSON and stage (d) drafts.
+
+  python3 -I mts/pilot/build_pilot.py
+
+Reads   mts/pilot/stage_b/<passage>.json and mts/pilot/drafts/<passage>.<profile>.json
+Writes  mts/pilot/mts-<profile>.jsonl          BB input, {"ref", "text"}, added words kept in brackets
+        mts/pilot/mts-<profile>.plain.jsonl    the same with the bracket marks removed (words kept)
+        mts/pilot/SIDE-BY-SIDE.md              every stage of every verse
+        mts/pilot/CHECKS.md                    every creed and cross checkpoint, answered per output
+"""
+import json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PASSAGES = ['Luk.1.1-4', 'Jhn.1.1-18', 'Mrk.1.1-15']
+PROFILES = ['en-general', 'ja-seeker']
+TITLES = {'Luk.1.1-4': 'Luke 1:1-4', 'Jhn.1.1-18': 'John 1:1-18', 'Mrk.1.1-15': 'Mark 1:1-15'}
+MARKS = re.compile(r'[\[\]［］]')
+LABEL = ('**DRAFT, NOT SCRIPTURE.** These renderings are a pilot of a method, drafted by a model and not reviewed '
+         'by any human editor or church. They are not a Bible translation and must not be quoted as Scripture.')
+PROVENANCE = ('No Claude API credentials were available in the pilot session, so render.py was not called. The stage (d) '
+              'drafts were written by hand in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md, '
+              'with the same inputs (stage b) and output shape. Stage (a) and (b) are built by mts/meaning.py from TAGNT.')
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def plain(text):
+    return MARKS.sub('', text)
+
+
+def write_jsonl(drafts):
+    for pid in PROFILES:
+        rows = [v for p in PASSAGES for v in drafts[p][pid]['verses']]
+        for suffix, fn in (('', lambda t: t), ('.plain', plain)):
+            with open(os.path.join(HERE, 'mts-%s%s.jsonl' % (pid, suffix)), 'w', encoding='utf-8') as f:
+                for v in rows:
+                    f.write(json.dumps({'ref': v['ref'], 'text': fn(v['text'])}, ensure_ascii=False) + '\n')
+
+
+def side_by_side(stage_b, drafts):
+    out = ['# MTS pilot: side by side, every stage', '', LABEL, '', PROVENANCE, '',
+           'Stages: (a) base text and variants, (b) source meaning layer (words, notes, checkpoints), '
+           '(d) recontextualized drafts for two readers, (e) human review (pending for every verse). '
+           'Stage (c), the reader profiles, is in mts/profiles/. Added words are in [brackets] (English) and '
+           '［full-width brackets］ (Japanese). Base text: ' + stage_b[PASSAGES[0]]['base_text'], '',
+           'Source of Greek data: ' + stage_b[PASSAGES[0]]['source'], '']
+    for p in PASSAGES:
+        out += ['## ' + TITLES[p], '']
+        dv = {pid: {v['ref']: v for v in drafts[p][pid]['verses']} for pid in PROFILES}
+        for v in stage_b[p]['verses']:
+            ref = v['ref']
+            out += ['### ' + ref, '', '**(a) Base text:** ' + v['stage_a']['base_text'].replace('¶', ''), '']
+            for x in v['stage_a']['variants']:
+                if not x['in_base'] or x.get('alternative_reading'):
+                    desc = 'in %s' % '+'.join(x['editions']) if not x['in_base'] else 'base word; other reading: ' + x['alternative_reading']
+                    out.append('- variant: %s (%s)' % (x['greek'], desc))
+            out += ['', '**(b) Words** (Greek, lemma, Strong\'s, sense, grammar):', '',
+                    '| Greek | Lemma | Strong\'s | Sense | Grammar |', '|---|---|---|---|---|']
+            for c in v['stage_b']['clauses']:
+                for w in c['words']:
+                    out.append('| %s | %s | %s | %s | %s |' % (w['greek'], w['lemma'], w['strong'], w['sense'], w['grammar']))
+            out.append('')
+            if v['stage_b']['context_notes']:
+                out.append('**(b) Context notes** (curated, unreviewed):')
+                out += ['- %s: %s' % (n['about'], n['note']) for n in v['stage_b']['context_notes']]
+                out.append('')
+            out.append('**(b) Checkpoints:** ' + ', '.join(c['id'] for c in v['stage_b']['checkpoints']))
+            out.append('')
+            for pid in PROFILES:
+                d = dv[pid][ref]
+                out.append('**(d) %s:** %s' % (pid, d['text']))
+                for n in d['notes']:
+                    out.append('- note: ' + n)
+                for u in d['uncertain']:
+                    out.append('- for a human to decide: ' + u)
+                out.append('')
+            out += ['**(e) Human review:** pending', '']
+    return '\n'.join(out) + '\n'
+
+
+def checks(stage_b, drafts):
+    out = ['# MTS pilot: creed and cross checkpoints, answered by hand', '', LABEL, '',
+           'Each checkpoint below was shown for the verse by mts/meaning.py (from mts/checkpoints.json) and answered '
+           'for each draft during drafting. An answer is the drafter\'s own check, not a verdict. Nothing here claims '
+           'the drafts are faithful; the list at the top is what a human reviewer must confirm.', '']
+    must = []
+    for p in PASSAGES:
+        for pid in PROFILES:
+            for v in drafts[p][pid]['verses']:
+                for a in v['checkpoint_answers']:
+                    if a['concern']:
+                        must.append('- %s (%s, %s): %s' % (v['ref'], pid, a['id'], a['concern']))
+                for u in v['uncertain']:
+                    must.append('- %s (%s, choice): %s' % (v['ref'], pid, u))
+    out += ['## What a human reviewer must look at', '',
+            'Pilot-level decisions (base text, Japanese register and key terms, who owns the checkpoints, the name) '
+            'are listed in mts/pilot/README.md. Verse-level items:', ''] + must + ['']
+    cps = load(os.path.join(os.path.dirname(HERE), 'checkpoints.json'))['checkpoints']
+    out += ['## The checkpoints', ''] + ['- **%s**, %s: %s (%s)' % (c['id'], c['name'], c['question'], c['source']) for c in cps] + ['']
+    for p in PASSAGES:
+        out += ['## ' + TITLES[p], '']
+        dv = {pid: {v['ref']: v for v in drafts[p][pid]['verses']} for pid in PROFILES}
+        for v in stage_b[p]['verses']:
+            out += ['### ' + v['ref'], '', '| Checkpoint | Why shown | ' + ' | '.join(PROFILES) + ' |',
+                    '|---|---|' + '---|' * len(PROFILES)]
+            for c in v['stage_b']['checkpoints']:
+                cells = []
+                for pid in PROFILES:
+                    a = {x['id']: x for x in dv[pid][v['ref']]['checkpoint_answers']}.get(c['id'])
+                    cell = a['answer'] if a else 'NOT ANSWERED'
+                    if a and a['concern']:
+                        cell += ' **Check:** ' + a['concern']
+                    cells.append(cell.replace('|', '/'))
+                out.append('| %s | %s | %s |' % (c['id'], c['why_triggered'], ' | '.join(cells)))
+            out.append('')
+    return '\n'.join(out) + '\n'
+
+
+def main():
+    stage_b = {p: load(os.path.join(HERE, 'stage_b', p + '.json')) for p in PASSAGES}
+    drafts = {p: {pid: load(os.path.join(HERE, 'drafts', '%s.%s.json' % (p, pid))) for pid in PROFILES} for p in PASSAGES}
+    write_jsonl(drafts)
+    with open(os.path.join(HERE, 'SIDE-BY-SIDE.md'), 'w', encoding='utf-8') as f:
+        f.write(side_by_side(stage_b, drafts))
+    with open(os.path.join(HERE, 'CHECKS.md'), 'w', encoding='utf-8') as f:
+        f.write(checks(stage_b, drafts))
+
+
+if __name__ == '__main__':
+    main()

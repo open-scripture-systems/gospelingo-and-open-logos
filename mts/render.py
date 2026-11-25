@@ -14,13 +14,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROMPT = os.path.join(HERE, 'prompts', 'render_v1.md')
 MODEL = 'claude-opus-5-5'
 BRACKETS = re.compile(r'\[[^\[\]]*\]|［[^［］]*］')
-FORBIDDEN = ('—',)  # em dash
+FORBIDDEN = ('\u2014',)  # em dash
 
 
 def load_prompt(path=PROMPT):
     text = open(path, encoding='utf-8').read()
-    body = text.split('=== SYSTEM ===', 1)[1]
-    system, user = body.split('=== USER ===', 1)
+    body = text.split('\n=== SYSTEM ===\n', 1)[1]
+    system, user = body.split('\n=== USER ===\n', 1)
     return system.strip(), user.strip()
 
 
