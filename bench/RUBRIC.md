@@ -53,14 +53,20 @@ Built new, and why: the scorers are short stdlib Python because this repo uses n
 textstat, SudachiPy or sacrebleu). sacrebleu's BLEU/chrF need a reference translation and score closeness to it,
 which does not rate a finished Bible on its own terms; SudachiPy would allow Japanese word-level rarity and is the
 first candidate if the stdlib rule is relaxed. jReadability (Lee and Hasebe) is the established Japanese readability
-formula, but its terms are research and education only, so it is not built in. Next reuse to add: Clear Bible
-MACULA and Clear Alignments (CC BY 4.0) for faithfulness on texts with no alignment in this repo.
+formula, but its terms are research and education only, so it is not built in. Next reuse to add, instead of writing
+new code: Clear Bible MACULA and Clear Alignments (CC BY 4.0) and SIL's aligners (sil-machine: IBM 1-4, HMM,
+FastAlign; MIT) for faithfulness on texts with no alignment here (WEB, KJV, JPNM); and the creed and cross checks
+imported as Scripture Forge community-checking questions, so answers come back as Paratext notes (hub
+`docs/research/oss-bb/paratext-scripture-forge-2026-11-25.md`). Both need the stdlib-only rule relaxed or a separate
+optional step, which is Kentaro's call.
 
 Why people, not a metric, decide at the top end: in a study of expert ratings of machine translations of Ancient
 Greek prose, no automatic metric told apart the high-quality translations (arXiv 2602.24119). BB's numbers point;
 human validators judge.
 
-Mapping to the agency quality terms:
+Mapping to the agency quality terms (provisional: the full mapping onto FOBAI 2017, UBS COTP 2023 and Biblica's 2026
+AI policy is being written in the hub, `docs/research/oss-bb/quality-vocabulary-2026-11-25.md`; this table will take
+its terms when it lands):
 
 | FOBAI / UBS term | BB dimension |
 |---|---|
@@ -76,8 +82,8 @@ Mapping to the agency quality terms:
 2. `python3 -m bench.text.engine.importers` turns them into `data/bench-texts/<id>.jsonl` (format: `bench/FORMAT.md`).
    Any other text, including a copyrighted one you own, can be put in the same format by hand.
 3. `python3 -m bench.run <id> ...` writes `bench/text/results/<id>.json`, `summary.json` and `summary.md`.
-4. Each result records `input.sha256`, the hash of the JSONL that was scored, and `engine_version`. Same hash, same
-   engine version, same ground-truth versions: same numbers. Tests: `python3 -m unittest discover -s tests`.
+4. Each result records `input.sha256` (the JSONL that was scored), `input.text_source` (which pipeline made it),
+   `groundtruth_sha256` (every ground-truth file) and `engine_version`. Same hashes and engine version: same numbers. Tests: `python3 -m unittest discover -s tests`.
 
 Reference lists shipped with the engine (`bench/text/data/`):
 
@@ -146,7 +152,8 @@ parties and words of Israel and the first-century church. MTS rule: keep the his
 
 Automatic: `groundtruth/context-markers.json`, 25 verses where the Greek or Hebrew names such a thing (denarius,
 Passover, Pharisees, Talitha koum, Gabbatha, corban, circumcision, atonement ...). For each, a case-insensitive
-pattern of the usual English and Japanese forms is matched against the verse. Reported: share kept, the refs that
+pattern of the standard English and Japanese names is matched against the verse. Rule (in the file): kept means
+the standard name or a transliteration, old spellings included; a description or a modern equivalent is a miss. Reported: share kept, the refs that
 missed, the refs absent from the target. A miss is not an error by itself: "a day's wage" for denarius may serve a
 new reader; BB shows the choice so the trade-off is seen, and a person reads each miss.
 

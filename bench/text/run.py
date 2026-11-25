@@ -163,7 +163,9 @@ def run_one(tid, db, texts_dir):
         'can_publish_text': meta['can_publish_text'],
         'engine_version': ENGINE_VERSION,
         'run_date': datetime.date.today().isoformat(),
-        'input': {'verses': len(text), 'sha256': sha256(path)},
+        'input': {'verses': len(text), 'sha256': sha256(path), 'text_source': meta.get('text_source')},
+        'groundtruth_sha256': {os.path.basename(g): sha256(g)
+                               for g in sorted(glob.glob(os.path.join(textio.GROUNDTRUTH, '*.json')))},
         'dimensions': {
             'readability': read,
             'usability': {
@@ -220,6 +222,8 @@ def summary_row(r):
     row = {
         'id': r['id'], 'name': r['name'], 'language': r['language'], 'kind': r['kind'],
         'can_publish_text': r['can_publish_text'],
+        'scope': 'full' if cov.get('scope') in (None, 'every book present') else 'partial (%d verses)' % (
+            cov['OT']['expected_verses'] + cov['NT']['expected_verses']),
         'coverage_NT': cov['NT']['share'], 'coverage_OT': cov['OT']['share'],
         'sample_verses': '%d/%d' % (rd['sample_coverage']['verses_present'], rd['sample_coverage']['verses_in_sample']),
         'context_markers_kept': _g(d, 'original_context', 'context_markers', 'share_kept'),
@@ -276,7 +280,8 @@ def write_summary(results_dir):
         'generated': datetime.date.today().isoformat(),
         'note': ('Scores are shown side by side, never added into one number: each dimension is a trade-off a reader '
                  'or a church weighs. Compare readability only within one language and one testament, on the '
-                 'fixed passage sample. Human-rated parts are marked unrated until people answer them.'),
+                 'fixed passage sample. Human-rated parts are marked unrated until people answer them. Coverage of a partial text is '
+                 'counted against its declared scope.'),
         'targets': rows,
     }
     with open(os.path.join(results_dir, 'summary.json'), 'w', encoding='utf8') as f:
@@ -291,7 +296,7 @@ def write_summary(results_dir):
         rs = [r for r in rows if r['language'].split('-')[0] == lang]
         if not rs:
             continue
-        head = ['id', 'coverage_NT', 'coverage_OT', 'sample_verses'] + cols + [
+        head = ['id', 'scope', 'coverage_NT', 'coverage_OT', 'sample_verses'] + cols + [
             'context_markers_kept', 'marked_additions_share', 'alignment_coverage', 'creed_checks', 'cross_checks']
         lines += ['## %s' % {'en': 'English', 'ja': 'Japanese'}[lang], '',
                   '| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]

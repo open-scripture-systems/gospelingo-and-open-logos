@@ -2,26 +2,27 @@
 
 Engine 0.1.0, generated 2026-11-25. Scores and references only; see bench/RUBRIC.md for every method.
 
-Scores are shown side by side, never added into one number: each dimension is a trade-off a reader or a church weighs. Compare readability only within one language and one testament, on the fixed passage sample. Human-rated parts are marked unrated until people answer them.
+Scores are shown side by side, never added into one number: each dimension is a trade-off a reader or a church weighs. Compare readability only within one language and one testament, on the fixed passage sample. Human-rated parts are marked unrated until people answer them. Coverage of a partial text is counted against its declared scope.
 
 ## English
 
-| id | coverage_NT | coverage_OT | sample_verses | fk_grade_NT | words_per_sentence_NT | rare_word_share_NT | archaic_share_NT | fk_grade_OT | rare_word_share_OT | context_markers_kept | marked_additions_share | alignment_coverage | creed_checks | cross_checks |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| asv | 99.8% | 100.0% | 223/223 | 9.6 | 26.7 | 12.9% | 3.5% | 8.9 | 16.6% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
-| bsb | 99.8% | 100.0% | 223/223 | 6.0 | 17.5 | 8.7% | 0.0% | 6.1 | 9.1% | 100.0% | n/a | 81.4% | unrated (0/43 answered) | unrated (0/30 answered) |
-| kjv | 100.0% | 100.0% | 223/223 | 8.7 | 24.5 | 13.3% | 3.7% | 8.4 | 16.8% | 100.0% | 2.4% | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
-| mts-pilot-en-general | 100.0% | n/a | 14/223 | 5.3 | 18.1 | 3.6% | 0.0% | n/a | n/a | n/a | 0.7% | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
-| net | 99.8% | 100.0% | 223/223 | 7.0 | 19.6 | 9.1% | 0.0% | 5.9 | 8.7% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
-| ult | 100.0% | n/a | 101/223 | 7.5 | 21.1 | 8.2% | 0.0% | n/a | n/a | 100.0% | 1.0% | 95.6% | unrated (0/43 answered) | unrated (0/30 answered) |
-| ust | 100.0% | n/a | 101/223 | 5.8 | 15.2 | 6.3% | 0.0% | n/a | n/a | 85.0% | 10.1% | 91.8% | unrated (0/43 answered) | unrated (0/30 answered) |
-| web | 99.9% | 100.0% | 223/223 | 6.5 | 19.0 | 8.5% | 0.0% | 5.0 | 7.7% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| id | scope | coverage_NT | coverage_OT | sample_verses | fk_grade_NT | words_per_sentence_NT | rare_word_share_NT | archaic_share_NT | fk_grade_OT | rare_word_share_OT | context_markers_kept | marked_additions_share | alignment_coverage | creed_checks | cross_checks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| asv | full | 99.8% | 100.0% | 223/223 | 9.6 | 26.7 | 12.9% | 3.5% | 8.9 | 16.6% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| bsb | full | 99.8% | 100.0% | 223/223 | 6.0 | 17.5 | 8.7% | 0.0% | 6.1 | 9.1% | 100.0% | n/a | 81.4% | unrated (0/43 answered) | unrated (0/30 answered) |
+| kjv | full | 100.0% | 100.0% | 223/223 | 8.7 | 24.5 | 13.3% | 3.7% | 8.4 | 16.8% | 96.0% | 2.4% | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| mts-pilot-en-general | partial (37 verses) | 100.0% | n/a | 14/223 | 5.3 | 18.1 | 3.6% | 0.0% | n/a | n/a | n/a | 0.7% | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| net | full | 99.8% | 100.0% | 223/223 | 7.0 | 19.6 | 9.1% | 0.0% | 5.9 | 8.7% | 92.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| ult | full | 100.0% | n/a | 101/223 | 7.5 | 21.1 | 8.2% | 0.0% | n/a | n/a | 95.0% | 1.0% | 95.6% | unrated (0/43 answered) | unrated (0/30 answered) |
+| ust | full | 100.0% | n/a | 101/223 | 5.8 | 15.2 | 6.3% | 0.0% | n/a | n/a | 75.0% | 10.1% | 91.8% | unrated (0/43 answered) | unrated (0/30 answered) |
+| web | full | 99.9% | 100.0% | 223/223 | 6.5 | 19.0 | 8.5% | 0.0% | 5.0 | 7.7% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 
 ## Japanese
 
-| id | coverage_NT | coverage_OT | sample_verses | kanji_ratio_NT | chars_per_sentence_NT | non_joyo_share_NT | classical_per_100_NT | kanji_ratio_OT | non_joyo_share_OT | context_markers_kept | marked_additions_share | alignment_coverage | creed_checks | cross_checks |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bungo | 100.0% | 100.0% | 223/223 | 32.7% | 36.2 | 16.7% | 54.5 | 27.3% | 23.9% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
-| jpnm | 99.9% | 100.0% | 223/223 | 24.7% | 25.7 | 0.7% | 0.0 | 27.2% | 1.1% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
-| kougo | 100.0% | 100.0% | 223/223 | 20.5% | 34.4 | 0.3% | 0.0 | 20.0% | 0.7% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
-| mts-pilot-ja-seeker | 100.0% | n/a | 14/223 | 15.6% | 21.5 | 0.0% | 0.0 | n/a | n/a | n/a | 1.0% | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| id | scope | coverage_NT | coverage_OT | sample_verses | kanji_ratio_NT | chars_per_sentence_NT | non_joyo_share_NT | classical_per_100_NT | kanji_ratio_OT | non_joyo_share_OT | context_markers_kept | marked_additions_share | alignment_coverage | creed_checks | cross_checks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bungo | full | 100.0% | 100.0% | 223/223 | 32.7% | 36.2 | 16.7% | 54.5 | 27.3% | 23.9% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| jpnm | full | 99.9% | 100.0% | 223/223 | 24.7% | 25.7 | 0.7% | 0.0 | 27.2% | 1.1% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| kougo | full | 100.0% | 100.0% | 223/223 | 20.5% | 34.4 | 0.3% | 0.0 | 20.0% | 0.7% | 96.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| mts-pilot-ja-seeker | partial (37 verses) | 100.0% | n/a | 14/223 | 15.6% | 21.5 | 0.0% | 0.0 | n/a | n/a | n/a | 1.0% | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| stepano | partial (3078 verses) | 100.0% | 100.0% | 37/223 | n/a | n/a | n/a | n/a | 30.1% | 1.0% | 100.0% | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |

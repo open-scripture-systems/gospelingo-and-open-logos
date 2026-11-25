@@ -50,6 +50,8 @@ verses present.
   and review sheets for publication carry references and scores only, never verse text. A private review sheet with
   text may be generated locally with `--private`, into `data/bench-texts/review/`, which is also gitignored.
 - `kind`: `translation`, `screen-adaptation` (bb-chosen, bb-angel-acts) or `mts-draft`.
+- `text_source`: which pipeline produced the JSONL (the repo importer, a hub tool, an MTS branch). One id has one
+  source; the result records it with the text's sha256.
 - `base_text`: optional, the Greek/Hebrew text the translation follows, when known.
 - `scope`: optional list of ranges within one chapter each (`["Jhn.1.1-18", "Mrk.1.1-15"]`) for a partial text such
   as an MTS pilot. Verse coverage is then counted against the scope, not against every book the text touches.

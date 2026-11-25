@@ -12,5 +12,6 @@
  "alignment": {
   "ows_version": "ULT"
  },
- "notes": "Living text, master branch fetched by scripts/fetch_data.sh; year is the fetch year. Only the New Testament is fetched. Words supplied by the translators are in {braces} in the source and become \"added\" spans."
+ "notes": "Living text, master branch fetched by scripts/fetch_data.sh; year is the fetch year. Only the New Testament is fetched. Words supplied by the translators are in {braces} in the source and become \"added\" spans.",
+ "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
 }

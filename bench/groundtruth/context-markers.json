@@ -1,34 +1,185 @@
 {
-  "set": "context-markers",
-  "version": "2026-11-25",
-  "status": "draft: written by an AI tool for human maintainers to correct",
-  "purpose": "Preservation of original context, automatic part. Each item is a verse whose Greek or Hebrew names a historical, cultural or religious thing of its world (a coin, a feast, a party, an Aramaic word). The check is lexical: does the rendering still name the thing (in the language's usual form), or has it been replaced by a modern equivalent? A miss is listed for a person to read; a modern equivalent with a note can still be a good translation for its readers (that trade-off is what BB makes visible).",
-  "source": "Items chosen by the drafter from the Greek (TAGNT) and Hebrew (TAHOT) words named in 'term'. Patterns are case-insensitive regular expressions matched against the verse text.",
-  "items": [
-    {"id": "cm-mat-22-19", "ref": "Mat.22.19", "term": "denarion (Roman coin)", "en": "denari|penny", "ja": "デナリ"},
-    {"id": "cm-mrk-2-27", "ref": "Mrk.2.27", "term": "sabbaton (Sabbath)", "en": "sabbath", "ja": "安息日|安息"},
-    {"id": "cm-luk-2-41", "ref": "Luk.2.41", "term": "pascha (Passover)", "en": "passover", "ja": "過越|過ぎ越|逾越"},
-    {"id": "cm-exo-12-11", "ref": "Exo.12.11", "term": "pesach (Passover)", "en": "passover", "ja": "過越|過ぎ越|すぎこし|逾越"},
-    {"id": "cm-mrk-14-12", "ref": "Mrk.14.12", "term": "azyma (Unleavened Bread)", "en": "unleavened", "ja": "種入れぬ|種なし|種を入れない|除酵|種いれぬ"},
-    {"id": "cm-jhn-7-2", "ref": "Jhn.7.2", "term": "skenopegia (Feast of Tabernacles / Booths)", "en": "tabernacle|booth|shelter", "ja": "仮庵|仮小屋|結茅|假庵|假廬|仮廬|仮いお"},
-    {"id": "cm-act-2-1", "ref": "Act.2.1", "term": "pentekoste (Pentecost)", "en": "pentecost", "ja": "ペンテコステ|五旬節|五旬"},
-    {"id": "cm-mat-23-13", "ref": "Mat.23.13", "term": "Pharisaioi (Pharisees)", "en": "pharisee", "ja": "パリサイ|ファリサイ"},
-    {"id": "cm-mrk-12-18", "ref": "Mrk.12.18", "term": "Saddoukaioi (Sadducees)", "en": "sadducee", "ja": "サドカイ"},
-    {"id": "cm-mat-6-2", "ref": "Mat.6.2", "term": "synagoge (synagogue)", "en": "synagogue", "ja": "会堂|會堂"},
-    {"id": "cm-jhn-4-9", "ref": "Jhn.4.9", "term": "Samarites (Samaritan)", "en": "samarit|samaria", "ja": "サマリ|サマリヤ|サマリア"},
-    {"id": "cm-jhn-1-29", "ref": "Jhn.1.29", "term": "amnos (lamb, the sacrificial animal)", "en": "lamb", "ja": "小羊|子羊|羔|こひつじ"},
-    {"id": "cm-jhn-1-41", "ref": "Jhn.1.41", "term": "Messias (Messiah, Aramaic loanword)", "en": "messiah|messias", "ja": "メシヤ|メシア"},
-    {"id": "cm-mrk-5-41", "ref": "Mrk.5.41", "term": "talitha koum (Aramaic)", "en": "talitha", "ja": "タリタ"},
-    {"id": "cm-mrk-15-34", "ref": "Mrk.15.34", "term": "Eloi Eloi lema sabachthani (Aramaic)", "en": "eloi|eloï", "ja": "エロイ"},
-    {"id": "cm-jhn-19-13", "ref": "Jhn.19.13", "term": "Gabbatha (Aramaic place name)", "en": "gabbatha", "ja": "ガバタ"},
-    {"id": "cm-mrk-7-11", "ref": "Mrk.7.11", "term": "korban (offering, Aramaic)", "en": "corban|korban", "ja": "コルバン"},
-    {"id": "cm-jhn-2-6", "ref": "Jhn.2.6", "term": "katharismos (Jewish purification rites)", "en": "purif|ceremonial wash|cleansing", "ja": "きよめ|清め|潔|きよめる"},
-    {"id": "cm-mat-27-2", "ref": "Mat.27.2", "term": "Pilatos hegemon (Pilate the governor)", "en": "pilate", "ja": "ピラト"},
-    {"id": "cm-luk-2-1", "ref": "Luk.2.1", "term": "Kaisar Augoustos (Caesar Augustus)", "en": "augustus|caesar", "ja": "アウグスト|カイザル|カエサル|皇帝|カイサル"},
-    {"id": "cm-gen-17-10", "ref": "Gen.17.10", "term": "mul (circumcision)", "en": "circumcis", "ja": "割礼|割禮"},
-    {"id": "cm-lev-16-30", "ref": "Lev.16.30", "term": "kipper (atonement)", "en": "atonement", "ja": "贖|あがない|あがな"},
-    {"id": "cm-psa-23-1", "ref": "Psa.23.1", "term": "ro'eh (shepherd)", "en": "shepherd", "ja": "牧者|羊飼|牧"},
-    {"id": "cm-rut-4-7", "ref": "Rut.4.7", "term": "na'al (sandal, the custom of redemption)", "en": "sandal|shoe", "ja": "くつ|靴|履|鞋|はきもの"},
-    {"id": "cm-mat-5-22", "ref": "Mat.5.22", "term": "rhaka (Aramaic insult) and Gehenna", "en": "raca|gehenna|hell", "ja": "ラカ|ゲヘナ|地獄"}
-  ]
+ "set": "context-markers",
+ "version": "2026-11-25.2",
+ "status": "draft: written by an AI tool for human maintainers to correct",
+ "purpose": "Preservation of original context, automatic part. Each item is a verse whose Greek or Hebrew names a historical, cultural or religious thing of its world (a coin, a feast, a party, an Aramaic word). The check is lexical: does the rendering still name the thing (in the language's usual form), or has it been replaced by a modern equivalent? A miss is listed for a person to read; a modern equivalent with a note can still be a good translation for its readers (that trade-off is what BB makes visible).",
+ "source": "Items chosen by the drafter from the Greek (TAGNT) and Hebrew (TAHOT) words named in 'term'. Patterns are case-insensitive regular expressions matched against the verse text.",
+ "items": [
+  {
+   "id": "cm-mat-22-19",
+   "ref": "Mat.22.19",
+   "term": "denarion (Roman coin)",
+   "en": "denari",
+   "ja": "デナリ"
+  },
+  {
+   "id": "cm-mrk-2-27",
+   "ref": "Mrk.2.27",
+   "term": "sabbaton (Sabbath)",
+   "en": "sabbath",
+   "ja": "安息日|安息"
+  },
+  {
+   "id": "cm-luk-2-41",
+   "ref": "Luk.2.41",
+   "term": "pascha (Passover)",
+   "en": "passover",
+   "ja": "過越|過ぎ越|逾越"
+  },
+  {
+   "id": "cm-exo-12-11",
+   "ref": "Exo.12.11",
+   "term": "pesach (Passover)",
+   "en": "passover",
+   "ja": "過越|過ぎ越|すぎこし|逾越"
+  },
+  {
+   "id": "cm-mrk-14-12",
+   "ref": "Mrk.14.12",
+   "term": "azyma (Unleavened Bread)",
+   "en": "unleavened",
+   "ja": "種入れぬ|種なし|種を入れない|除酵|種いれぬ"
+  },
+  {
+   "id": "cm-jhn-7-2",
+   "ref": "Jhn.7.2",
+   "term": "skenopegia (Feast of Tabernacles / Booths)",
+   "en": "tabernacle|booth|shelter",
+   "ja": "仮庵|仮小屋|結茅|假庵|假廬|仮廬|仮いお"
+  },
+  {
+   "id": "cm-act-2-1",
+   "ref": "Act.2.1",
+   "term": "pentekoste (Pentecost)",
+   "en": "pentecost",
+   "ja": "ペンテコステ|五旬節|五旬"
+  },
+  {
+   "id": "cm-mat-23-13",
+   "ref": "Mat.23.13",
+   "term": "Pharisaioi (Pharisees)",
+   "en": "pharisee",
+   "ja": "パリサイ|ファリサイ"
+  },
+  {
+   "id": "cm-mrk-12-18",
+   "ref": "Mrk.12.18",
+   "term": "Saddoukaioi (Sadducees)",
+   "en": "sadducee",
+   "ja": "サドカイ"
+  },
+  {
+   "id": "cm-mat-6-2",
+   "ref": "Mat.6.2",
+   "term": "synagoge (synagogue)",
+   "en": "synagogue",
+   "ja": "会堂|會堂"
+  },
+  {
+   "id": "cm-jhn-4-9",
+   "ref": "Jhn.4.9",
+   "term": "Samarites (Samaritan)",
+   "en": "samarit|samaria",
+   "ja": "サマリ|サマリヤ|サマリア"
+  },
+  {
+   "id": "cm-jhn-1-29",
+   "ref": "Jhn.1.29",
+   "term": "amnos (lamb, the sacrificial animal)",
+   "en": "lamb",
+   "ja": "小羊|子羊|羔|こひつじ"
+  },
+  {
+   "id": "cm-jhn-1-41",
+   "ref": "Jhn.1.41",
+   "term": "Messias (Messiah, Aramaic loanword)",
+   "en": "messiah|messias",
+   "ja": "メシヤ|メシア"
+  },
+  {
+   "id": "cm-mrk-5-41",
+   "ref": "Mrk.5.41",
+   "term": "talitha koum (Aramaic)",
+   "en": "talitha",
+   "ja": "タリタ"
+  },
+  {
+   "id": "cm-mrk-15-34",
+   "ref": "Mrk.15.34",
+   "term": "Eloi Eloi lema sabachthani (Aramaic)",
+   "en": "eloi|eloï",
+   "ja": "エロイ"
+  },
+  {
+   "id": "cm-jhn-19-13",
+   "ref": "Jhn.19.13",
+   "term": "Gabbatha (Aramaic place name)",
+   "en": "gabbatha",
+   "ja": "ガバタ"
+  },
+  {
+   "id": "cm-mrk-7-11",
+   "ref": "Mrk.7.11",
+   "term": "korban (offering, Aramaic)",
+   "en": "corban|korban",
+   "ja": "コルバン"
+  },
+  {
+   "id": "cm-jhn-2-6",
+   "ref": "Jhn.2.6",
+   "term": "katharismos (Jewish purification rites)",
+   "en": "purif",
+   "ja": "きよめ|清め|潔|きよめる"
+  },
+  {
+   "id": "cm-mat-27-2",
+   "ref": "Mat.27.2",
+   "term": "Pilatos hegemon (Pilate the governor)",
+   "en": "pilate",
+   "ja": "ピラト"
+  },
+  {
+   "id": "cm-luk-2-1",
+   "ref": "Luk.2.1",
+   "term": "Kaisar Augoustos (Caesar Augustus)",
+   "en": "augustus|caesar",
+   "ja": "アウグスト|カイザル|カエサル|カイサル"
+  },
+  {
+   "id": "cm-gen-17-10",
+   "ref": "Gen.17.10",
+   "term": "mul (circumcision)",
+   "en": "circumcis",
+   "ja": "割礼|割禮"
+  },
+  {
+   "id": "cm-lev-16-30",
+   "ref": "Lev.16.30",
+   "term": "kipper (atonement)",
+   "en": "atonement",
+   "ja": "贖|あがない|あがな"
+  },
+  {
+   "id": "cm-psa-23-1",
+   "ref": "Psa.23.1",
+   "term": "ro'eh (shepherd)",
+   "en": "shepherd",
+   "ja": "牧者|羊飼"
+  },
+  {
+   "id": "cm-rut-4-7",
+   "ref": "Rut.4.7",
+   "term": "na'al (sandal, the custom of redemption)",
+   "en": "sandal|shoe",
+   "ja": "くつ|靴|履|鞋|はきもの"
+  },
+  {
+   "id": "cm-mat-5-22",
+   "ref": "Mat.5.22",
+   "term": "rhaka (Aramaic insult) and Gehenna (valley of Hinnom)",
+   "en": "raca|gehenna",
+   "ja": "ラカ|ゲヘナ"
+  }
+ ],
+ "rule": "Kept = the verse names the thing by its standard name or a transliteration of the original word, in any established form of the language, old spellings and old character forms included (逾越, 假廬). A description (\"Jewish day of rest\", \"ceremonial washing\") or a modern equivalent (\"penny\", \"hell\", 皇帝) is a miss, listed for a person to read; a miss is a visible trade-off, not an error."
 }

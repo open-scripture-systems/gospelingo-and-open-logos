@@ -12,5 +12,6 @@
  "alignment": {
   "ows_version": "BSB"
  },
- "notes": "Text read from data/ows.sqlite table bsb (built by scripts/fetch_data.sh). The BSB tables mark supplied words with brackets, but the assembled verse text drops them, so marked additions are not measured here."
+ "notes": "Text read from data/ows.sqlite table bsb (built by scripts/fetch_data.sh). The BSB tables mark supplied words with brackets, but the assembled verse text drops them, so marked additions are not measured here.",
+ "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
 }

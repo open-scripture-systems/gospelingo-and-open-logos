@@ -10,7 +10,15 @@
  "run_date": "2026-11-25",
  "input": {
   "verses": 31103,
-  "sha256": "a52a2e02930c94d8450070e112798338e0eca7a70b8906849c1846c5f02d8f16"
+  "sha256": "a52a2e02930c94d8450070e112798338e0eca7a70b8906849c1846c5f02d8f16",
+  "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+ },
+ "groundtruth_sha256": {
+  "context-markers.json": "c961963ae63275cf3aae32a24a7635605e25864f67be8ba167545ec87e0e0d17",
+  "creeds.json": "209e816540b1deb6ef56c22d1f912323d95b3bb928c75425ddef41d566283268",
+  "cross.json": "26dc3ba9f0b11959b4aa5ee2d22ac1e1226f54869f1b63e6cb960e78d1235dee",
+  "sample.json": "7cfe91006585343826ebb5c9d13037ae6961931a409fd807342f829832d9636d",
+  "versification-kjv.json": "476066a386f8e8ce8b45a132e65e9ad0ba33d2e080ce9ece6d43c8f709b6773b"
  },
  "dimensions": {
   "readability": {
@@ -163,11 +171,13 @@
   "original_context": {
    "context_markers": {
     "method": "automatic lexical check; a person reads each miss",
-    "set_version": "2026-11-25",
+    "set_version": "2026-11-25.2",
     "checked": 25,
-    "kept": 25,
-    "share_kept": 1.0,
-    "missed_refs": [],
+    "kept": 24,
+    "share_kept": 0.96,
+    "missed_refs": [
+     "Mat.5.22"
+    ],
     "absent_refs": []
    },
    "human": {
@@ -190,7 +200,7 @@
   "possible_heresy": {
    "creeds": {
     "method": "human review only; no automatic verdict exists for this dimension",
-    "set_version": "2026-11-25",
+    "set_version": "2026-11-25.2",
     "items": 43,
     "answered": 0,
     "unrated": 43,
@@ -206,7 +216,7 @@
    },
    "offense_of_the_cross": {
     "method": "human review only; no automatic verdict exists for this dimension",
-    "set_version": "2026-11-25",
+    "set_version": "2026-11-25.2",
     "items": 30,
     "answered": 0,
     "unrated": 30,

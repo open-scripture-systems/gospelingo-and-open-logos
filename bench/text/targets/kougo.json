@@ -9,5 +9,6 @@
  "kind": "translation",
  "source_url": "https://github.com/seven1m/open-bibles (jpn-kougo.osis.xml)",
  "base_text": "Nestle Greek NT (1954 NT); Masoretic Text OT",
- "notes": "Kept text-unpublished by the benchmark until the US question is settled; results carry scores only. NT 1954, OT 1955. Furigana dropped for scoring. The repo has a word alignment of this text to the Greek, but it is an unreviewed machine draft that must not be published, so the benchmark does not use it."
+ "notes": "Kept text-unpublished by the benchmark until the US question is settled; results carry scores only. NT 1954, OT 1955. Furigana dropped for scoring. The repo has a word alignment of this text to the Greek, but it is an unreviewed machine draft that must not be published, so the benchmark does not use it.",
+ "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
 }

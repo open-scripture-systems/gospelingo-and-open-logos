@@ -9,5 +9,6 @@
  "kind": "translation",
  "source_url": "https://ebible.org/Scriptures/engwebp_vpl.zip",
  "base_text": "Byzantine Majority Text NT; Biblia Hebraica Stuttgartensia OT",
- "notes": "2020 stable text edition (engwebp, Protestant canon)."
+ "notes": "2020 stable text edition (engwebp, Protestant canon).",
+ "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
 }

@@ -32,5 +32,11 @@ The importer reads `data/raw` and `data/ows.sqlite` by default; `--raw`, `--db` 
 (read only). The runner reads texts from `data/bench-texts/`, or from `--texts DIR` / `BB_TEXTS=DIR` (for example
 the private folder outside the repo where copyrighted texts are kept).
 
+Which text each id is scored from (`text_source` in its metadata): bsb, ult, ust, web, kjv, kougo, bungo and jpnm
+from this repo's importer (canonical: reproducible from `scripts/fetch_data.sh`); asv, net and stepano from the hub's
+`tools/oss_bb/fetch.py` private folder; the MTS pilot ids from the mts-pilot branch. The hub folder also holds its own
+copies of the importer ids with different versification handling; do not point `data/bench-texts` at it for those
+ids, or the same id scores a different text.
+
 Texts of targets never enter git: `data/bench-texts/` is gitignored, and results carry no verse text (a test checks
 this).

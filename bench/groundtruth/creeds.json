@@ -1,6 +1,6 @@
 {
  "set": "creed-checkpoints",
- "version": "2026-11-25",
+ "version": "2026-11-25.2",
  "status": "draft: written by an AI tool for human maintainers to correct; no item has been reviewed by a person yet",
  "purpose": "For each article of the Apostles' and Nicene Creeds, the verses the article rests on and what a faithful rendering of each verse must keep. A person answers each check; nothing here is an automatic verdict.",
  "creed_sources": {
