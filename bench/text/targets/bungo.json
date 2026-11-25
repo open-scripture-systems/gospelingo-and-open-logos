@@ -1,0 +1,14 @@
+{
+ "id": "bungo",
+ "name": "文語訳聖書 (Bungo-yaku)",
+ "language": "ja",
+ "year": 1917,
+ "publisher": "Bible societies in Japan (OT 明治元訳 1887, NT 大正改訳 1917)",
+ "licence": "Public Domain",
+ "can_publish_text": true,
+ "kind": "translation",
+ "source_url": "https://github.com/seven1m/open-bibles (jpn-bungo.osis.xml)",
+ "base_text": "Textus Receptus-type Greek (1917 revision consulted the Revised Version); Masoretic Text OT",
+ "notes": "Classical Japanese with old character forms (旧字体); its non-常用 share is high partly for that reason. Furigana dropped for scoring.",
+ "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+}
