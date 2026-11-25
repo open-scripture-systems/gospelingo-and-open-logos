@@ -1,0 +1,13 @@
+{
+  "id": "mts-pilot-ja-seeker",
+  "name": "MTS pilot draft, Japanese seeker reader",
+  "language": "ja",
+  "year": 2026,
+  "publisher": "Open Scripture Systems (unreleased pilot)",
+  "licence": "Unreleased draft; licence not decided (Kentaro's call)",
+  "can_publish_text": false,
+  "kind": "mts-draft",
+  "source_url": "https://github.com/open-scripture-systems/open-word-study/pull/10",
+  "base_text": "NA28 as tagged in STEPBible TAGNT",
+  "notes": "DRAFT, NOT SCRIPTURE. Luke 1:1-4, John 1:1-18, Mark 1:1-15 only (37 verses). Stage (d) hand-drafted in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md; render.py not run (no API credentials). No human review yet. Mark 1:2 omits 'idou' following a TAGNT edition tag that looks wrong. 'added' spans are [start, end) Python code-point offsets."
+}

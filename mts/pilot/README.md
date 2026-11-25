@@ -20,8 +20,9 @@ quote them as Scripture.
 
 | File | What it is |
 |---|---|
-| `mts-en-general.jsonl`, `mts-ja-seeker.jsonl` | BB input, one `{"ref", "text"}` per verse; added words kept in brackets |
-| `mts-en-general.plain.jsonl`, `mts-ja-seeker.plain.jsonl` | The same text with the bracket marks removed (the added words stay) |
+| `mts-en-general.jsonl`, `mts-ja-seeker.jsonl` | BB input in the bench/FORMAT.md shape: `{"ref", "text", "added"}`, plain text, `added` = character spans [start, end) of every word added for clarity |
+| `mts-en-general.marked.jsonl`, `mts-ja-seeker.marked.jsonl` | The same verses with added words shown in brackets, for people |
+| `bench-targets/` | BB metadata (`kind: mts-draft`, `can_publish_text: false` until Kentaro decides) |
 | `SIDE-BY-SIDE.md` | Every stage for every verse: Greek, variants, word table, notes, checkpoints, both drafts |
 | `CHECKS.md` | Every creed and cross checkpoint answered per draft; at the top, everything a human must confirm |
 | `drafts/` | Stage (d) as JSON, in the prompt's output shape |

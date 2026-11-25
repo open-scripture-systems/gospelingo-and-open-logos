@@ -133,13 +133,27 @@ class PilotFiles(unittest.TestCase):
         for pid in self.PROFILES:
             rows = [json.loads(l) for l in open(os.path.join(PILOT, 'mts-%s.jsonl' % pid), encoding='utf-8')]
             self.assertEqual(len(rows), 37)
-            self.assertTrue(all(set(r) == {'ref', 'text'} and r['text'].strip() for r in rows))
+            self.assertTrue(all(set(r) <= {'ref', 'text', 'added'} and r['text'].strip() for r in rows))
+            self.assertFalse(any(re.search(r'[\[\]［］]', r['text']) for r in rows))
             refs = [r['ref'] for r in rows]
             self.assertEqual(refs[0], 'Luk.1.1')
             self.assertIn('Jhn.1.18', refs)
             self.assertEqual(refs[-1], 'Mrk.1.15')
-            plain = [json.loads(l) for l in open(os.path.join(PILOT, 'mts-%s.plain.jsonl' % pid), encoding='utf-8')]
-            self.assertFalse(any(re.search(r'[\[\]［］]', r['text']) for r in plain))
+            marked = [json.loads(l) for l in open(os.path.join(PILOT, 'mts-%s.marked.jsonl' % pid), encoding='utf-8')]
+            for r, m in zip(rows, marked):
+                inner = [x[1:-1] for x in render.BRACKETS.findall(m['text'])]
+                self.assertEqual([r['text'][s:e] for s, e in r.get('added', [])], inner, r['ref'])
+            meta = json.load(open(os.path.join(PILOT, 'bench-targets', 'mts-pilot-%s.json' % pid), encoding='utf-8'))
+            self.assertEqual((meta['kind'], meta['can_publish_text']), ('mts-draft', False))
+            self.assertIn('DRAFT, NOT SCRIPTURE', meta['notes'])
+
+    def test_bb_row_spans(self):
+        sys.path.insert(0, PILOT)
+        import build_pilot
+        self.assertEqual(build_pilot.bb_row('Jhn.1.8', 'not the light, but [he came] to testify'),
+                         {'ref': 'Jhn.1.8', 'text': 'not the light, but he came to testify', 'added': [[19, 26]]})
+        self.assertEqual(build_pilot.bb_row('Mrk.1.10', '［神の］霊が'), {'ref': 'Mrk.1.10', 'text': '神の霊が', 'added': [[0, 2]]})
+        self.assertEqual(build_pilot.bb_row('Jhn.1.1', 'In the beginning'), {'ref': 'Jhn.1.1', 'text': 'In the beginning'})
 
     def test_drafts_validate_against_stage_b(self):
         for path in glob.glob(os.path.join(PILOT, 'drafts', '*.json')):

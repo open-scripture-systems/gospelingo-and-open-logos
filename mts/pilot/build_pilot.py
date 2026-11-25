@@ -3,8 +3,8 @@
   python3 -I mts/pilot/build_pilot.py
 
 Reads   mts/pilot/stage_b/<passage>.json and mts/pilot/drafts/<passage>.<profile>.json
-Writes  mts/pilot/mts-<profile>.jsonl          BB input, {"ref", "text"}, added words kept in brackets
-        mts/pilot/mts-<profile>.plain.jsonl    the same with the bracket marks removed (words kept)
+Writes  mts/pilot/mts-<profile>.jsonl          BB input (bench/FORMAT.md): plain text, "added" = [start, end) spans
+        mts/pilot/mts-<profile>.marked.jsonl   the same verses with added words shown in brackets, for people
         mts/pilot/SIDE-BY-SIDE.md              every stage of every verse
         mts/pilot/CHECKS.md                    every creed and cross checkpoint, answered per output
 """
@@ -14,7 +14,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PASSAGES = ['Luk.1.1-4', 'Jhn.1.1-18', 'Mrk.1.1-15']
 PROFILES = ['en-general', 'ja-seeker']
 TITLES = {'Luk.1.1-4': 'Luke 1:1-4', 'Jhn.1.1-18': 'John 1:1-18', 'Mrk.1.1-15': 'Mark 1:1-15'}
-MARKS = re.compile(r'[\[\]［］]')
 LABEL = ('**DRAFT, NOT SCRIPTURE.** These renderings are a pilot of a method, drafted by a model and not reviewed '
          'by any human editor or church. They are not a Bible translation and must not be quoted as Scripture.')
 PROVENANCE = ('No Claude API credentials were available in the pilot session, so render.py was not called. The stage (d) '
@@ -27,17 +26,35 @@ def load(path):
         return json.load(f)
 
 
-def plain(text):
-    return MARKS.sub('', text)
+SPAN = re.compile(r'\[([^\[\]]*)\]|［([^［］]*)］')
+
+
+def bb_row(ref, marked):
+    """BB input row: plain text plus 'added' character spans [start, end) (Python code-point offsets into 'text')."""
+    out, added, pos = [], [], 0
+    for m in SPAN.finditer(marked):
+        out.append(marked[pos:m.start()])
+        start = sum(len(x) for x in out)
+        inner = m.group(1) if m.group(1) is not None else m.group(2)
+        out.append(inner)
+        added.append([start, start + len(inner)])
+        pos = m.end()
+    out.append(marked[pos:])
+    row = {'ref': ref, 'text': ''.join(out)}
+    if added:
+        row['added'] = added
+    return row
 
 
 def write_jsonl(drafts):
     for pid in PROFILES:
         rows = [v for p in PASSAGES for v in drafts[p][pid]['verses']]
-        for suffix, fn in (('', lambda t: t), ('.plain', plain)):
-            with open(os.path.join(HERE, 'mts-%s%s.jsonl' % (pid, suffix)), 'w', encoding='utf-8') as f:
-                for v in rows:
-                    f.write(json.dumps({'ref': v['ref'], 'text': fn(v['text'])}, ensure_ascii=False) + '\n')
+        with open(os.path.join(HERE, 'mts-%s.jsonl' % pid), 'w', encoding='utf-8') as f:
+            for v in rows:
+                f.write(json.dumps(bb_row(v['ref'], v['text']), ensure_ascii=False) + '\n')
+        with open(os.path.join(HERE, 'mts-%s.marked.jsonl' % pid), 'w', encoding='utf-8') as f:
+            for v in rows:
+                f.write(json.dumps({'ref': v['ref'], 'text': v['text']}, ensure_ascii=False) + '\n')
 
 
 def side_by_side(stage_b, drafts):
