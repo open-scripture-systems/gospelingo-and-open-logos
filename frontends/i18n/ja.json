@@ -492,7 +492,8 @@
   "Both parts share the same ground truths: the verse references, the creed checkpoints, the same labels, and review by people.": "二つの部分は同じ基準を共有します。節の参照、信条に照らす確認点、同じ印、そして人による見直しです。",
   "Also called the Biblical Benchmark (BB) or the Translation Rating System.": "Biblical Benchmark（BB）、または翻訳評価システム（Translation Rating System）とも呼んでいます。",
   "Related work": "関連する取り組み",
-  "Others have done careful work this proposal learns from. It does not try to replace any of it.": "この提案は、ほかの人々の丁寧な取り組みから学んでいます。そのどれかに取って代わろうとするものではありません。"
+  "Others have done careful work this proposal learns from. It does not try to replace any of it.": "この提案は、ほかの人々の丁寧な取り組みから学んでいます。そのどれかに取って代わろうとするものではありません。",
+  "Tools exist that help translators check their own drafts, and benchmarks exist that rate AI chat answers. This proposal compares finished translations, in Japanese as well as English, with the creed checks done by people.": "翻訳者が自分の下書きを確かめるための道具や、AI の答えを評価するベンチマークはすでにあります。この提案は、できあがった翻訳を、英語だけでなく日本語でも比べ、信条に照らす確認は人が行います。"
  },
  "patterns": [
   [

@@ -14,7 +14,7 @@ reader          45309 bytes
 (home)          34911 bytes
 join            37770 bytes
 lab             34092 bytes
-lab/translation-benchmark    37848 bytes
+lab/translation-benchmark    38079 bytes
 lab/translation-system    36917 bytes
 workspace       10054 files, 117.4 MB, Japanese text kougo, draft alignment IN (labelled), commentaries left out
 + /Users/kentarovadney/.pyenv/versions/3.11.9/bin/python3 -m unittest discover -s tests
@@ -41,17 +41,17 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 .................s.........s.............
 ----------------------------------------------------------------------
-Ran 152 tests in 30.116s
+Ran 152 tests in 30.519s
 
 OK (skipped=3)
 review sheets: 1 verdicts have no reviewer_name and were not counted
-sys:1: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=0, laddr=('127.0.0.1', 60209)>
-sys:1: ResourceWarning: unclosed <socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 60584)>
+sys:1: ResourceWarning: unclosed <socket.socket fd=8, family=2, type=1, proto=0, laddr=('127.0.0.1', 64939)>
+sys:1: ResourceWarning: unclosed <socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 65298)>
 + git -c http.postBuffer=524288000 -c credential.helper= -c
-+ /Users/kentarovadney/.pyenv/versions/3.11.9/bin/python3 scripts/site_overlay.py /var/folders/8v/ptkslr1x3vsdj91rhc2thzdm0000gn/T/ows-ship-r7aktu_d/site
++ /Users/kentarovadney/.pyenv/versions/3.11.9/bin/python3 scripts/site_overlay.py /var/folders/8v/ptkslr1x3vsdj91rhc2thzdm0000gn/T/ows-ship-i_ktqx9n/site
 ja.json: 0 strings reworded, 2 dropped ['The Japanese text under review. Used in ', 'The texts side by side in tiles you can ']
 overlay ok: 13191 files before, 14386 after, 1195 new; workspace in; every permanent path present
 + git add -A
 + git --no-pager diff --cached --shortstat
- 1220 files changed, 2850 insertions(+), 49 deletions(-)
-dry run: nothing pushed. Checkout with the changes staged: /var/folders/8v/ptkslr1x3vsdj91rhc2thzdm0000gn/T/ows-ship-r7aktu_d/site
+ 1220 files changed, 2852 insertions(+), 49 deletions(-)
+dry run: nothing pushed. Checkout with the changes staged: /var/folders/8v/ptkslr1x3vsdj91rhc2thzdm0000gn/T/ows-ship-i_ktqx9n/site
