@@ -182,8 +182,8 @@ def variant(draft, ja):
     both = ja == 'kougo'
     WS_DESCRIBE = ('A free study workspace for the New Testament: Japanese (%s), Greek with grammar, English, a lexicon and '
                    'word study, side by side in tiles you can drag.' % (('Kougo-yaku, Bungo-yaku' if both else 'Bungo-yaku, 1917') + (', the Denmo Bible draft in modern Japanese' if 'denmo' not in HELD_TEXTS else '') + (', the Freedom Bible draft' if 'jpnm' not in HELD_TEXTS else '')))
-    DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
-                                % (('口語訳・文語訳' if both else '文語訳（大正改訳 1917）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '') + ('・フリーダム・バイブル（草案）' if 'jpnm' not in HELD_TEXTS else '')))
+    DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
+                                % (('口語訳・文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '') + ('・フリーダム・バイブル（草案）' if 'jpnm' not in HELD_TEXTS else '')))
     en = ('The texts side by side in tiles you can drag: Japanese (%s), the Greek with grammar under each word, '
           'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '') + (', and the Freedom Bible, a public domain draft from eBible.org' if 'jpnm' not in HELD_TEXTS else '')))
     jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
