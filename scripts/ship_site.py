@@ -102,9 +102,22 @@ def mark_staging(top):
     print('staging marks on', n, 'pages')
 
 
+def keep_previews(live):
+    """Carry staging's preview/ folder (unlisted, password-protected previews sent to people) into the new push,
+    since every stage push replaces the whole staging repo."""
+    tmp = tempfile.mkdtemp()
+    if subprocess.run(['git', *CRED, 'clone', '-q', '--depth', '1', STAGE_REPO, tmp]).returncode == 0:
+        src = os.path.join(tmp, 'preview')
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(live, 'preview'), dirs_exist_ok=True)
+            print('kept staging previews:', ', '.join(sorted(os.listdir(src))))
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
 def push_stage(live, head):
     """One fresh commit with the whole overlaid site, force-pushed, so the staging repo never grows a history."""
     shutil.rmtree(os.path.join(live, '.git'))
+    keep_previews(live)
     mark_staging(live)
     run('git', 'init', '-q', '-b', 'main', cwd=live)
     run('git', 'add', '-A', cwd=live)
