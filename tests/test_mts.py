@@ -7,7 +7,7 @@ import glob, json, os, re, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'mts'))
-import meaning, render  # noqa: E402
+import meaning, render, review  # noqa: E402
 
 FIXTURE = os.path.join(ROOT, 'tests', 'fixtures')
 PILOT = os.path.join(ROOT, 'mts', 'pilot')
@@ -161,6 +161,109 @@ class WordOrder(unittest.TestCase):
         for ed, floor in (('SBL', 0.995), ('Byz', 0.98)):
             self.assertGreater(r[ed]['same_words'], 2000)
             self.assertGreaterEqual(r[ed]['order_matches'] / r[ed]['same_words'], floor, ed)
+
+
+class Review(unittest.TestCase):
+    """Stage (e): the review sheet, the importer and the rule that a reviewer's name is theirs to write."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp()
+        self.decisions = os.path.join(self.tmp, 'decisions.jsonl')
+        self.sheet = review.write_sheet('Luk.1.1-4', 'ja-seeker', os.path.join(self.tmp, 'sheet.csv'))
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp)
+
+    def rows(self):
+        import csv
+        with open(self.sheet, encoding='utf-8-sig', newline='') as f:
+            return list(csv.DictReader(f))
+
+    def fill(self, changes):
+        import csv
+        rows = self.rows()
+        for i, ch in changes.items():
+            rows[i].update(ch)
+        with open(self.sheet, 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=review.COLUMNS)
+            w.writeheader()
+            w.writerows(rows)
+
+    def test_sheet_is_labelled_and_leaves_every_reviewer_column_empty(self):
+        rows = self.rows()
+        self.assertEqual([r['ref'] for r in rows], ['Luk.1.1', 'Luk.1.2', 'Luk.1.3', 'Luk.1.4'])
+        self.assertTrue(all(r['label'] == 'DRAFT, NOT SCRIPTURE' for r in rows))
+        self.assertTrue(all(r[c] == '' for r in rows for c in review.REVIEWER_COLUMNS))
+        self.assertTrue(all(r['greek_base'] and r['draft_marked'] and r['draft_sha'] for r in rows))
+
+    def test_committed_sheets_have_no_names_and_no_decisions_exist(self):
+        import csv
+        sheets = glob.glob(os.path.join(PILOT, 'review', 'sheet-*.csv'))
+        self.assertEqual(len(sheets), 6)
+        for path in sheets:
+            with open(path, encoding='utf-8-sig', newline='') as f:
+                self.assertTrue(all(r['reviewer_name'] == '' and r['decision'] == '' for r in csv.DictReader(f)), path)
+        self.assertFalse(os.path.exists(review.DECISIONS))
+        self.assertTrue(all(not v['reviewers'] for v in review.status().values()))
+
+    def test_cli_has_no_way_to_supply_a_name(self):
+        import inspect
+        src = inspect.getsource(review.main)
+        self.assertNotIn('--reviewer', src)
+        self.assertNotIn('--name', src)
+        self.assertNotIn('userName', inspect.getsource(review.write_sheet))
+
+    def test_import_accept_change_reject(self):
+        draft = self.rows()[1]['draft_marked']
+        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
+                   1: {'decision': 'change', 'verse_after': draft + 'X', 'reason': 'more natural',
+                       'date': '2026-12-01', 'reviewer_name': 'Hanako Sato', 'checking_level': '1'},
+                   2: {'decision': 'reject', 'reason': 'misreads the participle', 'date': '2026-12-02',
+                       'reviewer_name': '佐藤 花子'}})
+        added, refused = review.import_sheet(self.sheet, self.decisions)
+        self.assertEqual(refused, [])
+        self.assertEqual([r['decision'] for r in added], ['accept', 'change', 'reject'])
+        r = added[1]
+        self.assertEqual((r['userName'], r['verseBefore'], r['verseAfter'], r['checkingLevel'], r['origin']),
+                         ('Hanako Sato', draft, draft + 'X', 1, 'human'))
+        self.assertEqual(r['contextId']['reference'], {'bookId': 'luk', 'chapter': 1, 'verse': 2})
+        again, _ = review.import_sheet(self.sheet, self.decisions)  # idempotent
+        self.assertEqual(again, [])
+        st = review.status(self.decisions)
+        self.assertEqual(st[('Luk.1.3', 'ja-seeker')], {'reviewers': ['佐藤 花子'], 'latest': 'reject'})
+        self.assertEqual(st[('Luk.1.4', 'ja-seeker')], {'reviewers': [], 'latest': None})
+
+    def test_names_that_are_not_a_persons_are_refused(self):
+        for bad in ('', ' ', 'Claude', 'K5 M1 Air', 'AI reviewer', 'TBD', '12345', 'model draft'):
+            self.assertFalse(review.is_person_name(bad), bad)
+        for good in ('Hanako Sato', 'バドニー賢太郎', 'J. Smith'):
+            self.assertTrue(review.is_person_name(good), good)
+        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Claude'}})
+        added, refused = review.import_sheet(self.sheet, self.decisions)
+        self.assertEqual(added, [])
+        self.assertIn('reviewer_name', refused[0][1][0])
+        self.assertFalse(os.path.exists(self.decisions))
+
+    def test_bad_rows_are_refused_with_reasons(self):
+        self.fill({0: {'decision': 'maybe', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
+                   1: {'decision': 'change', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
+                   2: {'decision': 'reject', 'date': '12/1', 'reviewer_name': 'Hanako Sato'},
+                   3: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato',
+                       'draft_sha': '0000000000000000'}})
+        added, refused = review.import_sheet(self.sheet, self.decisions)
+        self.assertEqual(added, [])
+        text = ' '.join(p for _, ps in refused for p in ps)
+        for want in ('accept, change or reject', 'verse_after', 'needs a reason', 'YYYY-MM-DD', 'stale'):
+            self.assertIn(want, text)
+
+    def test_decision_on_an_older_draft_does_not_count(self):
+        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'}})
+        review.import_sheet(self.sheet, self.decisions)
+        cur = review.current_shas()
+        cur[('Luk.1.1', 'ja-seeker')] = 'ffffffffffffffff'
+        self.assertEqual(review.status(self.decisions, cur)[('Luk.1.1', 'ja-seeker')]['reviewers'], [])
 
 
 class ContextNotes(unittest.TestCase):
