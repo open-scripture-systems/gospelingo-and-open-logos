@@ -8,6 +8,7 @@ import gzip, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_parts
+import mts_preview  # one MTS passage on the Translation System page; off unless mts_preview.SHOW
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
@@ -476,6 +477,8 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
+            if folder == 'lab/translation-system':
+                s = mts_preview.insert(s)
         elif plain == 'group':  # the Strong's draft is shown in the workspace; a build without it sends the reader to Join us
             assert s.count('__STRONGS__') == 1
             s = s.replace('__STRONGS__', './workspace/?word=G746#kougo-draft' if with_ws else './join/')  # one word's draft renderings in Word Study

@@ -41,12 +41,24 @@ it carries with its id and licence), `curated` (from a list in this folder writt
 
 `mts/meaning.py` reads STEPBible TAGNT (CC BY 4.0, Tyndale House), which tags every word of eight Greek editions
 (NA28, NA27, Tyndale House, SBL, Westcott-Hort, Tregelles, Textus Receptus, Byzantine). The base text is the words
-present in the chosen edition (default NA28, `--base Byz` for the Byzantine text). Every word missing from some
-editions, every alternative reading, and every word-order difference is listed under `variants` with the editions
-that have it. Word order follows TAGNT line order (the NA28 order); where another edition orders words
-differently (for example the Byzantine text in Mark 1:5), its positions are listed and not yet applied, so a
-`--base Byz` text can be out of order in those places. Variants are never silently chosen: the rendering follows the base text and the notes name the
-other reading where it changes meaning (for example John 1:18 "only God" or "only Son").
+present in the chosen edition (default NA28, `--base Byz` for the Byzantine text). Where an edition reads a different
+word, TAGNT gives it in its alternative-reading column; that reading replaces the word for that edition (so `--base Byz`
+reads Mark 1:2 "Ὡς γέγραπται ἐν τοῖς προφήταις"). Every word missing from some editions, every alternative reading,
+and every word-order difference is listed under `variants` with the editions that have it. Variants are never
+silently chosen: the rendering follows the base text and the notes name the other reading where it changes meaning
+(for example John 1:18 "only God" or "only Son").
+
+**Word order.** TAGNT lists words in one line order and marks a word that an edition places elsewhere with a
+displacement (`»2`, `«4`). `meaning.edition_words()` applies them by a rule measured on 2026-11-28 against printed
+texts for every verse of Mark, Luke and John whose words match (`mts/check_word_order.py`): a word marked `»N` passes
+N words, one marked `«N` passes N-1, and a mark that is the same on every edition is ignored (Mark 1:13 "forty days"
+carries `»1` on all eight, yet SBLGNT reads τεσσεράκοντα ἡμέρας). The SBL order then matches SBLGNT in 2,230 of 2,231
+such verses and the Byz order matches Robinson-Pierpont 2005 (the edition TAGNT's Byz is based on, public domain) in
+2,181 of 2,213. Because the misses are real, `--base Byz` takes the order from Robinson-Pierpont 2005 itself wherever
+the words match, allowing spelling-only differences (εὐθὺς and εὐθέως), which it lists. Each verse says how its order
+was found in `stage_a.word_order` (`checked` true, false, or null when no edition is marked). In the pilot passages
+every Byz verse matches Robinson-Pierpont 2005, three of them with one spelling difference each (Mark 1:10, 1:13, John
+1:17). The NA28 order has no printed open text to check against; NA28 base texts of the pilot did not change.
 
 ### (b) Source meaning layer (the "decontextualize" step, done by making context visible)
 
@@ -76,6 +88,9 @@ number, lexical sense, its gloss in context and its grammar in plain English, al
      "dwelt", Elijah's clothing, the Old Testament echoes in Mark 1:10-11, the forty days). The Bible references
      they point to are checked against OpenBible.info cross references and the vote count, or "not linked", is
      recorded beside the note.
+  The file records the passages it covers and the upstream commits it was built from (`upstream`: en_tn, en_twl,
+  en_tw, macula-greek); a rebuild from those commits reproduced the pilot notes exactly on 2026-11-28. John 3:16-21
+  was added for the Japanese seeker profile (63 notes, all sourced, no OSS notes); it has stage (a) and (b) only.
   Lexical senses already come from TAGNT, so a hand note that only restated a word's sense was dropped rather than
   kept. Where a sourced note reads a verse differently from the hand note it replaced, the difference goes to the
   reviewer list in `pilot/CHECKS.md` (John 1:17).
@@ -106,9 +121,47 @@ check faithfulness, and the output says so.
 
 ### (e) Human review
 
-Pending for every verse in the pilot. A reviewer works from `pilot/SIDE-BY-SIDE.md` (all stages per verse) and
-`pilot/CHECKS.md` (every checkpoint answer, with the list of what must be confirmed at the top). A future version
-records each decision with the reviewer's own name, by the reviewer's own action.
+`mts/review.py sheet <passage> <profile>` writes a CSV sheet (any spreadsheet app opens it) with one row per verse:
+the Greek, the draft with added words in brackets, the words added, the checkpoints answered and the choices left
+open, then empty columns for the reviewer: `decision` (accept, change, reject), `verse_after`, `reason` (needed for
+change and reject), `checking_level` (optional, 1 team, 2 community, 3 church leaders, as in unfoldingWord's
+Translation Academy), `date` and `reviewer_name`. `mts/review.py import <sheet>` appends each valid row to
+`pilot/review/decisions.jsonl` (append-only) and lists every refused row with its reasons. Field names follow
+translationCore's checkData records (`contextId`, `userName`, `modifiedTimestamp`, `verseBefore`, `verseAfter`); only
+the names are used, not its GPL code. Each decision carries the sha of the draft it was made on, so a sheet made for
+an older draft is refused and a decision on an older draft does not count for a newer one.
+
+**A reviewer's name is written only by their own hand.** Sheets are written with the name empty, the tool has no
+option to supply a name, and the importer refuses an empty name or one that names a tool or a machine. Six blank
+sheets for the pilot are in `pilot/review/`; no decision exists yet (`mts/review.py status`: 0 of 74 draft verses).
+
+## Where the pilot stands (2026-11-28)
+
+| Stage | State | What is open |
+|---|---|---|
+| (a) Source text and variants | Built by script for Luke 1:1-4, John 1:1-18, Mark 1:1-15 and John 3:16-21; alternative readings and word order per edition, checked against SBLGNT and Robinson-Pierpont 2005 where possible | Which edition is the base text (a person decides); the Mark 1:2 ἰδοὺ tag (TAGNT marks it absent from NA28 only) is checked against a printed NA28 by a person |
+| (b) Source meaning layer | Built by script: 325 context notes for 43 verses, each with source, id and licence; 10 OSS notes labelled; checkpoints fired per verse | Every note and checkpoint is unreviewed; two trigger gaps found (Mark 1:11 Son, and judgment in John 3:16-21, below) |
+| (c) Reader profile | Two profiles, model drafts | A person approves each profile, including the Japanese register |
+| (d) Rendering | 74 verse drafts (37 per reader), written by hand in a session because no API credentials were available; shape-checked by `render.validate()`; `render.py` has not been run | Run `render.py` when credentials exist and compare; no draft for John 3:16-21 was written |
+| (e) Human review | Sheets, importer and record format exist and are tested | No reviewer is named and no verse is reviewed; `can_publish_text` stays false |
+
+Open questions for people (none is answered by MTS):
+
+1. Base text: NA28 (the pilot) or the Byzantine text (the repo's JPNM review uses it as master). `--base Byz` now
+   gives the Byzantine words in Robinson-Pierpont 2005 order; the drafts would change at Mark 1:2, 1:10-11, 1:14,
+   John 1:16, 1:18 and elsewhere.
+2. Mark 1:2: does NA28 read ἰδοὺ? TAGNT says no while NA27 and every other edition say yes.
+3. Japanese register for the seeker profile: です・ます (the pilot) or the plain である style of most Bibles.
+4. Japanese key terms: 神 with a note, ことば or 言, 人となって or a bodily word in John 1:14, よい知らせ or 福音,
+   洗礼 or バプテスマ, ［神の］霊 or 御霊.
+5. Checkpoints: who owns them, and whether the Apostles' and Nicene Creeds are the right shared ground truths. Two
+   gaps for a person to decide: Mark 1:11 "my beloved Son" does not fire NIC-SON-IS-GOD; and in John 3:16-21 no
+   checkpoint fires on judgment (κρίνω G2919, κρίσις G2920) or "perish" (ἀπόλλυμι G0622), though commitment 1 names
+   judgment. Adding those words to CROSS-SIN-REPENT, or a new checkpoint, is a doctrinal list change for people.
+6. Who reviews (a named Japanese reader and a reader of Greek), at what checking level, and with which church's
+   leaders before any use in a church.
+7. Whether to show one pilot passage on the Translation System page (`scripts/mts_preview.py`, switch off).
+8. The name "Master Translation System".
 
 ## Prior work: reused and new
 
@@ -158,6 +211,40 @@ draft scored next to the Scripture Forge draft. Stage (e) moves to Paratext note
 checking, and any alignment work uses SIL's `sil-machine` library. That decision belongs to the project, and this
 section will link the evaluation once it is published.
 
+**Checked again on 2026-11-28, stage by stage.** A research pass read the primary pages and repositories below (all
+read 2026-11-28; the full notes with every URL are in the OSS hub). What MTS takes from each:
+
+- **Paratext** ([paratext.org](https://paratext.org)): proprietary, free with registration (licence page not read). Its
+  project notes (threads on a verse and selected text, with user, date, status and tags) are the place a Paratext team
+  keeps review; the XML is documented by Scripture Forge's open code
+  ([NotesFormatter.cs](https://github.com/sillsdev/web-xforge/blob/master/src/SIL.XForge.Scripture/Services/NotesFormatter.cs)).
+  There is no accept, change or reject field. Not built yet: an export of MTS decisions to that XML.
+- **Scripture Forge** ([sillsdev/web-xforge](https://github.com/sillsdev/web-xforge), MIT): drafting through Serval and
+  community checking with questions and answers that can be exported to Paratext as notes. Its question and answer
+  model is the pattern for a later comprehension pass.
+- **SIL Serval and Machine** ([serval](https://github.com/sillsdev/serval), [machine](https://github.com/sillsdev/machine),
+  MIT): pretranslation trained on a team's own text, and word alignment. Alignment could flag Greek words a draft left
+  out; not used yet.
+- **unfoldingWord** (Translation Notes, Words, Words Links, Questions, Academy; CC BY-SA 4.0): Notes and Words are
+  already stage (b). Translation Questions (per-verse comprehension questions) and the Academy's three checking levels
+  are reused by name in stage (e) (`checking_level`); the questions themselves are not imported yet.
+- **translationCore** ([unfoldingWord/translationCore](https://github.com/unfoldingWord/translationCore), GPL-2.0-or-later):
+  per-check JSON records with `contextId`, `userName`, `modifiedTimestamp`, and `verseEdits` with `verseBefore` and
+  `verseAfter`. MTS uses these field names for its review record (names only, no code). No published schema was
+  found, only the repository's fixtures.
+- **Door43** ([git.door43.org](https://git.door43.org)): Gitea and a catalog API that host the unfoldingWord resources;
+  the context-note build pins its upstream commits there. Door43 has no Japanese resources (0 entries for `ja`).
+- **Greek Room** ([BibleNLP/greek-room](https://github.com/BibleNLP/greek-room), BSD-3; Wildebeest MIT): offline checks
+  of the target text (characters, repeated words, quotation marks). A candidate for stage (d) shape checks on Japanese
+  drafts; not used yet.
+- **Codex editor** ([genesis-ai-dev/codex-editor](https://github.com/genesis-ai-dev/codex-editor), MIT): keeps model text
+  and human edits apart per cell, with who validated it. MTS keeps the same separation with `origin` and `draftModel`.
+
+No open schema was found for a per-verse accept, change or reject decision with a reason, so `mts/review.py` builds
+that record, on translationCore's field names. Robinson-Pierpont 2005 ([byztxt](https://github.com/byztxt/byzantine-majority-text),
+public domain) and SBLGNT ([LogosBible/SBLGNT](https://github.com/LogosBible/SBLGNT), CC BY 4.0) are reused to order and
+check stage (a).
+
 **Per stage**
 
 | Stage | Reused | New in MTS, and why |
@@ -166,7 +253,7 @@ section will link the evaluation once it is published.
 | (b) Source meaning layer | TAGNT senses and grammar; unfoldingWord Translation Notes and Translation Words (via TWL) for context notes; MACULA syntax and referents; OpenBible cross references to check OSS notes; Creeds.json for creed lines; unfoldingWord key terms to cross-check checkpoint triggers. BibleProject's word-for-word consistency is the same aim as the per-word layer. | Checkpoints keyed to the Apostles' and Nicene Creeds and to the cross, fired per verse and answered by humans per rendering. No tool found applies creed-keyed questions to translation text verse by verse; the nearest precedent is Biblica's Nicene Creed clause for AI output in general. The few OSS notes are new only because no source covers those points; they are labelled. |
 | (c) Reader profile | The translation brief of skopos theory (audience and purpose set first); UST as a text made for one kind of reader; ETEN's "understandable, appropriate, and appealing" | A machine-readable profile handed to the drafting model, which decides how far to move toward one reader while context stays in notes. A project brief is not new; using it per reader on a model draft is. |
 | (d) Recontextualized rendering | Model drafting itself (Scripture Forge, Biblica, Codex); marking translator-added words (USFM `\add`, the BSB bracket convention) | Every added word marked as a span on a model draft written for one reader, with an answer to every checkpoint and the open choices listed. Marking added words is not new; MTS should map its spans to `\add` when it exports USFM. |
-| (e) Human review | SIL (a designated person responsible; communities decide), ETEN (the church leads every stage), Wycliffe Associates (humans check all AI content), Biblica (native speakers, consultants, community review) | Nothing new in the principle. MTS adds only the record: a per-verse, per-checkpoint answer that a named reviewer accepts or changes by their own hand. |
+| (e) Human review | SIL (a designated person responsible; communities decide), ETEN (the church leads every stage), Wycliffe Associates (humans check all AI content), Biblica (native speakers, consultants, community review); translationCore's checkData field names; unfoldingWord's checking levels | Nothing new in the principle. MTS adds only the record (`mts/review.py`): a per-verse accept, change or reject with a reason, tied to the exact draft, that a named reviewer writes by their own hand. No open format for that decision was found. |
 
 ## What the Biblical Benchmark (BB) will measure, and the trade-offs
 
@@ -199,7 +286,9 @@ python3 -I mts/meaning.py Mrk.1.1-15 --out mts/pilot/stage_b/Mrk.1.1-15.json
 python3 mts/render.py mts/pilot/stage_b/Mrk.1.1-15.json mts/profiles/en-general.json --dry-run
 python3 mts/render.py mts/pilot/stage_b/Mrk.1.1-15.json mts/profiles/en-general.json --out draft.json   # needs the anthropic SDK and credentials
 python3 -I mts/pilot/build_pilot.py                      # JSONL for BB, SIDE-BY-SIDE.md, CHECKS.md
-python3 -m unittest tests.test_mts
+python3 -I mts/check_word_order.py                       # word order against SBLGNT and Robinson-Pierpont 2005
+python3 -I mts/review.py sheet Luk.1.1-4 ja-seeker       # a blank review sheet; then: review.py import <sheet>, review.py status
+python3 -m unittest tests.test_mts tests.test_mts_preview
 ```
 
 `meaning.py` reads `--raw`, then `$MTS_TAGNT_DIR`, then `data/raw`; `build_context_notes.py` reads `--raw`, then
