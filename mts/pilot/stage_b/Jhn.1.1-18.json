@@ -3,7 +3,7 @@
  "stage": "a+b: source text, variants, source meaning layer",
  "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
  "passage": "Jhn.1.1-18",
- "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.",
+ "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Words are in the order of NA28: where TAGNT marks a word as displaced in that edition, the displacement is applied; for the Byzantine text the order follows the Robinson-Pierpont 2005 text where its words match. Each verse says how its order was found (stage_a.word_order), and every edition's displacements stay listed under variants (word_order_by_edition).",
  "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
  "context_notes_license": "Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear glosses (public domain). This file is shared under CC BY-SA 4.0.",
  "provenance_key": {
@@ -18,6 +18,11 @@
    "ref": "Jhn.1.1",
    "stage_a": {
     "base_text": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -346,6 +351,11 @@
    "ref": "Jhn.1.2",
    "stage_a": {
     "base_text": "οὗτος ἦν ἐν ἀρχῇ πρὸς τὸν θεόν.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -510,6 +520,11 @@
    "ref": "Jhn.1.3",
    "stage_a": {
     "base_text": "πάντα δι᾽ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἓν ὃ γέγονεν.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -707,6 +722,11 @@
    "ref": "Jhn.1.4",
    "stage_a": {
     "base_text": "ἐν αὐτῷ ζωὴ ἦν, καὶ ἡ ζωὴ ἦν τὸ φῶς τῶν ἀνθρώπων,",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -947,6 +967,11 @@
    "ref": "Jhn.1.5",
    "stage_a": {
     "base_text": "καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -1179,6 +1204,11 @@
    "ref": "Jhn.1.6",
    "stage_a": {
     "base_text": "Ἐγένετο ἄνθρωπος ἀπεσταλμένος παρὰ θεοῦ, ὄνομα αὐτῷ Ἰωάννης.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -1375,6 +1405,11 @@
    "ref": "Jhn.1.7",
    "stage_a": {
     "base_text": "οὗτος ἦλθεν εἰς μαρτυρίαν ἵνα μαρτυρήσῃ περὶ τοῦ φωτός, ἵνα πάντες πιστεύσωσιν δι᾽ αὐτοῦ.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -1629,6 +1664,11 @@
    "ref": "Jhn.1.8",
    "stage_a": {
     "base_text": "οὐκ ἦν ἐκεῖνος τὸ φῶς, ἀλλ᾽ ἵνα μαρτυρήσῃ περὶ τοῦ φωτός.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -1837,6 +1877,11 @@
    "ref": "Jhn.1.9",
    "stage_a": {
     "base_text": "ἦν τὸ φῶς τὸ ἀληθινὸν ὃ φωτίζει πάντα ἄνθρωπον ἐρχόμενον εἰς τὸν κόσμον.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -2088,6 +2133,11 @@
    "ref": "Jhn.1.10",
    "stage_a": {
     "base_text": "ἐν τῷ κόσμῳ ἦν, καὶ ὁ κόσμος δι᾽ αὐτοῦ ἐγένετο, καὶ ὁ κόσμος αὐτὸν οὐκ ἔγνω.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -2403,6 +2453,11 @@
    "ref": "Jhn.1.11",
    "stage_a": {
     "base_text": "εἰς τὰ ἴδια ἦλθεν, καὶ οἱ ἴδιοι αὐτὸν οὐ παρέλαβον.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -2609,6 +2664,11 @@
    "ref": "Jhn.1.12",
    "stage_a": {
     "base_text": "ὅσοι δὲ ἔλαβον αὐτόν, ἔδωκεν αὐτοῖς ἐξουσίαν τέκνα θεοῦ γενέσθαι, τοῖς πιστεύουσιν εἰς τὸ ὄνομα αὐτοῦ,",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -2951,6 +3011,11 @@
    "ref": "Jhn.1.13",
    "stage_a": {
     "base_text": "οἳ οὐκ ἐξ αἱμάτων οὐδὲ ἐκ θελήματος σαρκὸς οὐδὲ ἐκ θελήματος ἀνδρὸς ἀλλ᾽ ἐκ θεοῦ ἐγεννήθησαν.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -3313,6 +3378,11 @@
    "ref": "Jhn.1.14",
    "stage_a": {
     "base_text": "καὶ ὁ λόγος σὰρξ ἐγένετο καὶ ἐσκήνωσεν ἐν ἡμῖν, καὶ ἐθεασάμεθα τὴν δόξαν αὐτοῦ, δόξαν ὡς μονογενοῦς παρὰ πατρός, πλήρης χάριτος καὶ ἀληθείας.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -3804,6 +3874,11 @@
    "ref": "Jhn.1.15",
    "stage_a": {
     "base_text": "Ἰωάννης μαρτυρεῖ περὶ αὐτοῦ καὶ κέκραγεν λέγων· οὗτος ἦν ὃν εἶπον· ὁ ὀπίσω μου ἐρχόμενος ἔμπροσθέν μου γέγονεν, ὅτι πρῶτός μου ἦν.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 10,
@@ -4258,6 +4333,11 @@
    "ref": "Jhn.1.16",
    "stage_a": {
     "base_text": "ὅτι ἐκ τοῦ πληρώματος αὐτοῦ ἡμεῖς πάντες ἐλάβομεν καὶ χάριν ἀντὶ χάριτος.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 1,
@@ -4519,6 +4599,11 @@
    "ref": "Jhn.1.17",
    "stage_a": {
     "base_text": "ὅτι ὁ νόμος διὰ Μωϋσέως ἐδόθη, ἡ χάρις καὶ ἡ ἀλήθεια διὰ Ἰησοῦ Χριστοῦ ἐγένετο.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -4823,6 +4908,11 @@
    "ref": "Jhn.1.18",
    "stage_a": {
     "base_text": "Θεὸν οὐδεὶς ἑώρακεν πώποτε· μονογενὴς θεὸς ὁ ὢν εἰς τὸν κόλπον τοῦ πατρός, ἐκεῖνος ἐξηγήσατο.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 5,

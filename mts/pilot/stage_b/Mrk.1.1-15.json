@@ -3,7 +3,7 @@
  "stage": "a+b: source text, variants, source meaning layer",
  "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
  "passage": "Mrk.1.1-15",
- "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order follows TAGNT line order; where an edition orders words differently, its positions are listed under variants (word_order_by_edition) and not applied.",
+ "base_text": "NA28, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Words are in the order of NA28: where TAGNT marks a word as displaced in that edition, the displacement is applied; for the Byzantine text the order follows the Robinson-Pierpont 2005 text where its words match. Each verse says how its order was found (stage_a.word_order), and every edition's displacements stay listed under variants (word_order_by_edition).",
  "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
  "context_notes_license": "Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear glosses (public domain). This file is shared under CC BY-SA 4.0.",
  "provenance_key": {
@@ -18,6 +18,11 @@
    "ref": "Mrk.1.1",
    "stage_a": {
     "base_text": "Ἀρχὴ τοῦ εὐαγγελίου Ἰησοῦ Χριστοῦ υἱοῦ τοῦ θεοῦ·",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 6,
@@ -313,6 +318,11 @@
    "ref": "Mrk.1.2",
    "stage_a": {
     "base_text": "καθὼς γέγραπται ἐν τῷ Ἠσαΐᾳ τῷ προφήτῃ· ἐγὼ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου, ὃς κατασκευάσει τὴν ὁδόν σου",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 1,
@@ -866,6 +876,11 @@
    "ref": "Mrk.1.3",
    "stage_a": {
     "base_text": "φωνὴ βοῶντος ἐν τῇ ἐρήμῳ ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -1150,6 +1165,11 @@
    "ref": "Mrk.1.4",
    "stage_a": {
     "base_text": "Ἐγένετο Ἰωάννης βαπτίζων ἐν τῇ ἐρήμῳ καὶ κηρύσσων βάπτισμα μετανοίας εἰς ἄφεσιν ἁμαρτιῶν.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 3,
@@ -1505,6 +1525,11 @@
    "ref": "Mrk.1.5",
    "stage_a": {
     "base_text": "καὶ ἐξεπορεύετο πρὸς αὐτὸν πᾶσα ἡ Ἰουδαία χώρα καὶ οἱ Ἱεροσολυμῖται πάντες, καὶ ἐβαπτίζοντο ὑπ᾽ αὐτοῦ ἐν τῷ Ἰορδάνῃ ποταμῷ ἐξομολογούμενοι τὰς ἁμαρτίας αὐτῶν.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 12,
@@ -2010,6 +2035,11 @@
    "ref": "Mrk.1.6",
    "stage_a": {
     "base_text": "καὶ ἦν ὁ Ἰωάννης ἐνδεδυμένος τρίχας καμήλου καὶ ζώνην δερματίνην περὶ τὴν ὀσφὺν αὐτοῦ καὶ ἐσθίων ἀκρίδας καὶ μέλι ἄγριον.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 1,
@@ -2465,6 +2495,11 @@
    "ref": "Mrk.1.7",
    "stage_a": {
     "base_text": "καὶ ἐκήρυσσεν λέγων· ἔρχεται ὁ ἰσχυρότερός μου ὀπίσω μου, οὗ οὐκ εἰμὶ ἱκανὸς κύψας λῦσαι τὸν ἱμάντα τῶν ὑποδημάτων αὐτοῦ.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -2829,6 +2864,11 @@
    "ref": "Mrk.1.8",
    "stage_a": {
     "base_text": "ἐγὼ ἐβάπτισα ὑμᾶς ὕδατι, αὐτὸς δὲ βαπτίσει ὑμᾶς ἐν πνεύματι ἁγίῳ.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 2,
@@ -3112,6 +3152,11 @@
    "ref": "Mrk.1.9",
    "stage_a": {
     "base_text": "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ ἐβαπτίσθη εἰς τὸν Ἰορδάνην ὑπὸ Ἰωάννου.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 18,
@@ -3518,6 +3563,11 @@
    "ref": "Mrk.1.10",
    "stage_a": {
     "base_text": "καὶ εὐθὺς ἀναβαίνων ἐκ τοῦ ὕδατος εἶδεν σχιζομένους τοὺς οὐρανοὺς καὶ τὸ πνεῦμα ὡς περιστερὰν καταβαῖνον εἰς αὐτόν·",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 4,
@@ -3953,6 +4003,11 @@
    "ref": "Mrk.1.11",
    "stage_a": {
     "base_text": "καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν· σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός, ἐν σοὶ εὐδόκησα.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 15,
@@ -4323,6 +4378,11 @@
    "ref": "Mrk.1.12",
    "stage_a": {
     "base_text": "Καὶ εὐθὺς τὸ πνεῦμα αὐτὸν ἐκβάλλει εἰς τὴν ἔρημον.",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },
@@ -4514,6 +4574,11 @@
    "ref": "Mrk.1.13",
    "stage_a": {
     "base_text": "καὶ ἦν ἐν τῇ ἐρήμῳ τεσσεράκοντα ἡμέρας πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων· καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 3,
@@ -4973,6 +5038,11 @@
    "ref": "Mrk.1.14",
    "stage_a": {
     "base_text": "μετὰ δὲ τὸ παραδοθῆναι τὸν Ἰωάννην ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν κηρύσσων τὸ εὐαγγέλιον τοῦ θεοῦ",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [
      {
       "n": 1,
@@ -5401,6 +5471,11 @@
    "ref": "Mrk.1.15",
    "stage_a": {
     "base_text": "καὶ λέγων ὅτι πεπλήρωται ὁ καιρὸς καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ· μετανοεῖτε καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ.¶",
+    "word_order": {
+     "method": "TAGNT line order; TAGNT marks no displacement for NA28 in this verse",
+     "checked": null,
+     "origin": "auto"
+    },
     "variants": [],
     "origin": "auto"
    },

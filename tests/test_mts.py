@@ -58,7 +58,7 @@ class StageB(unittest.TestCase):
         byz = meaning.build('Mrk.1.9', FIXTURE, base='Byz')['verses'][0]['stage_a']
         self.assertIn('ὑπὸ Ἰωάννου', byz['base_text'])
         by = next(x for x in byz['variants'] if x['greek'] == 'ὑπὸ')
-        self.assertEqual(by['word_order_by_edition'], {'TR': '4', 'Byz': '4'})
+        self.assertEqual(by['word_order_by_edition'], {'TR': '4', 'Byz': '4'})  # as TAGNT writes it
         ho = next(x for x in self.verse(self.mrk, 'Mrk.1.6')['stage_a']['variants'] if x['greek'] == 'ὁ')
         self.assertEqual(ho['missing_from'], ['TR'])
         self.assertNotIn('KJV', ho['editions'])
@@ -104,6 +104,63 @@ class StageB(unittest.TestCase):
     def test_missing_data_is_a_clear_error(self):
         with self.assertRaises(FileNotFoundError):
             meaning.build('Mrk.1.1', os.path.join(FIXTURE, 'nowhere'))
+
+
+class WordOrder(unittest.TestCase):
+    """Each edition's own words in its own order (fixture: tests/fixtures/byz-rp2005, Robinson-Pierpont 2005, public
+    domain, Mark 1:2 and 1:13 only)."""
+
+    def test_alternative_readings_replace_words_for_that_edition(self):
+        byz = meaning.build('Mrk.1.2', FIXTURE, base='Byz')['verses'][0]['stage_a']
+        self.assertTrue(byz['base_text'].startswith('Ὡς γέγραπται ἐν τοῖς προφήταις'), byz['base_text'])
+        self.assertNotIn('καθὼς', byz['base_text'])
+        na = meaning.build('Mrk.1.2', FIXTURE)['verses'][0]['stage_a']
+        self.assertTrue(na['base_text'].startswith('καθὼς γέγραπται ἐν τῷ Ἠσαΐᾳ'))
+        words = meaning.build('Mrk.1.2', FIXTURE, base='Byz')['verses'][0]['stage_b']['clauses'][0]['words']
+        hos = words[0]
+        self.assertEqual((hos['greek'], hos['strong'], hos['morph']), ('Ὡς', 'G5613', 'PRT'))
+
+    def test_parse_alternatives(self):
+        alts = meaning.parse_alternatives('Ἃ (t=A) x - G0001=PRT in: TR ¦ Β (o=B) y z - G0002=N-NSM in: WH+Byz+KJV')
+        self.assertEqual([(a['greek'], a['strong'], a['editions']) for a in alts],
+                         [('Ἃ', 'G0001', ['TR']), ('Β', 'G0002', ['WH', 'Byz'])])
+        self.assertEqual(meaning.parse_alternatives(''), [])
+
+    def test_byz_order_follows_robinson_pierpont_and_reports_spelling(self):
+        v = meaning.build('Mrk.1.13', FIXTURE, base='Byz')['verses'][0]['stage_a']
+        self.assertIn('ἡμέρας τεσσεράκοντα', v['base_text'])
+        self.assertTrue(v['word_order']['checked'])
+        self.assertIn('Robinson-Pierpont 2005', v['word_order']['method'])
+        self.assertEqual(v['word_order']['spelling_differences'], [{'tagnt': 'τεσσερακοντα', 'rp2005': 'τεσσαρακοντα'}])
+
+    def test_same_mark_on_every_edition_is_ignored(self):
+        # SBLGNT and NA28 read τεσσεράκοντα ἡμέρας; TAGNT marks »1 on all eight editions
+        v = meaning.build('Mrk.1.13', FIXTURE)['verses'][0]['stage_a']
+        self.assertIn('τεσσεράκοντα ἡμέρας', v['base_text'])
+        self.assertIsNone(v['word_order']['checked'])
+
+    def test_displacement_rule(self):
+        def w(form, shift=None):
+            return {'greek': form, 'editions': ['Byz'], 'edition_shift': {'Byz': shift} if shift else {}}
+        # Mark 1:5 shape: '»2' passes two words; '«3' passes two words
+        got = meaning.edition_words([w('a'), w('b', 2), w('c'), w('d')], 'Byz')
+        self.assertEqual([x['greek'] for x in got], ['a', 'c', 'd', 'b'])
+        got = meaning.edition_words([w('a'), w('b'), w('c'), w('d', -3)], 'Byz')
+        self.assertEqual([x['greek'] for x in got], ['a', 'd', 'b', 'c'])
+
+    def test_unchecked_order_is_said(self):
+        v = meaning.build('Mrk.1.9', FIXTURE, base='Byz')['verses'][0]['stage_a']
+        self.assertIs(v['word_order']['checked'], False)
+
+    @unittest.skipUnless(os.path.exists(os.path.join(ROOT, 'data', 'raw', 'byz-rp2005', 'MAR.csv'))
+                         and os.path.exists(os.path.join(ROOT, 'data', 'raw', 'sblgnt', 'Mark.txt')),
+                         'needs scripts/fetch_data.sh (TAGNT, RP2005, SBLGNT)')
+    def test_measured_against_printed_texts(self):
+        import check_word_order
+        r = check_word_order.measure(os.path.join(ROOT, 'data', 'raw'))
+        for ed, floor in (('SBL', 0.995), ('Byz', 0.98)):
+            self.assertGreater(r[ed]['same_words'], 2000)
+            self.assertGreaterEqual(r[ed]['order_matches'] / r[ed]['same_words'], floor, ed)
 
 
 class ContextNotes(unittest.TestCase):
