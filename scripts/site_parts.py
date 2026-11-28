@@ -233,8 +233,10 @@ def variant(draft, ja):
     if draft:
         en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
         jp += '日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。'
+    # The quoted tagline says what kind of tool this is by comparison only (Kentaro, 2026-11-28); the line under the card says so.
     section = ('  <section class="allin" aria-labelledby="allin-h"><div><p class="kicker">All-in-one study</p>'
-               '<h2 id="allin-h">Study Workspace</h2><p class="allin-lead">Everything in one screen. To use one thing at a time, the single tools are below.</p><p>%s</p><a class="allin-go" href="./workspace/">Open the Study Workspace</a></div>'
+               '<h2 id="allin-h">Study Workspace</h2><p class="allin-tag">“Logos for Japan”</p><p class="allin-lead">Everything in one screen. To use one thing at a time, the single tools are below.</p><p>%s</p><a class="allin-go" href="./workspace/">Open the Study Workspace</a>'
+               '<p class="allin-tm">“Logos for Japan” is only a comparison, to say what kind of tool this is. Logos is a trademark of its owner. We are not affiliated with Logos Bible Software and use none of its content.</p></div>'
                '<div class="allin-pic" aria-hidden="true"><i></i><i></i><i></i></div></section>\n' % en)
     return {'en': en, 'ja': jp, 'section': section}
 
@@ -345,7 +347,7 @@ NAME_JA = {f: ja for f, _, ja in TOOLS}
 NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
-    '': ('Open Scripture Systems | Volunteers for open Bible translations and study tools', 'Open Scripture Systems | 自由に使える聖書と学びの道具を整えるボランティア'),
+    '': ('Open Scripture Systems | Free software tools that bring people closer to Jesus, starting with Japan', 'Open Scripture Systems | 人々がイエスに近づくための無料のソフトウェア、まずは日本から'),
     'workshop': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
     'join': ('Join us | Open Scripture Systems', '参加する | Open Scripture Systems'),
     'design': ('Design system | Open Scripture Systems', 'デザインシステム | Open Scripture Systems'),
@@ -355,11 +357,11 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
-    '': '自由に使える聖書の翻訳と学びの道具を、ていねいに確かめ、使いやすくするクリスチャンのボランティアの集まりです。まず日本語から始めています。',
+    '': '人々がイエスにもっと近づくための、無料のソフトウェアを作っています。まずは日本から。オープンライセンスで、ボランティアが作る、日本語と英語の聖書の学びの道具です。',
     'design': 'Open Scripture Systems のデザインシステム。色、文字、ヘッダーの切り替えボタン、すべてのページに使う部品をまとめています。',
     'workshop': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
     'join': '日本語が読める方、ギリシア語が読める方、デザイナーの方を探しています。自由に使える聖書の翻訳と学びの道具を、信頼でき、使いやすいものにする手伝いです。ボランティアは提案し、各翻訳の編集者が決めます。',
-    'lab': 'Open Scripture Systems の、まだ設計中の取り組みです。それぞれ提案と方法だけで、「準備中」と表示しています。',
+    'lab': 'Open Scripture Systems の下書き段階の取り組みは、ホームのほかの取り組みと一緒に、「下書き」と表示して載せています。',
     'lab/translation-benchmark': '準備中：聖書の翻訳と、聖書を題材にした映画・テレビ作品を、読みやすさ、文脈、忠実さ、教理の面から、公開された確かめられる方法で評価し、それぞれの翻訳の得失を見えるようにする提案です。',
     'lab/translation-system': '準備中：歴史をそのまま保ち、もとの文脈を見えるようにしながら、読み手の言葉と文化に向けて聖書を訳す方法の提案です。決めるのは人です。',
     'workspace': '新約聖書の無料の学習用ワークスペース。口語訳・文語訳（ふりがな付き）、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。',
