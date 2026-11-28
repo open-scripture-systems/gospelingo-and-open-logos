@@ -8,6 +8,30 @@
   "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0, Biblica, Inc). Its syntax trees and participant referents are used; the Louw-Nida domain fields (UBS MARBLE, used with permission) are not. The Greek words quoted are the SBLGNT (SBL Greek New Testament, https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) as carried in the trees; the glosses are the Berean interlinear (public domain)."
  ],
  "changes": "Translation Notes filtered (support references in tn_dropped_support_refs are dropped as grammar-form advice unless the note points to another chapter or book); Markdown links and bold removed; line breaks joined; Translation Words definitions shortened to the first paragraph and first three points; en dashes replaced with hyphens and em dashes with commas; MACULA data restated in OSS sentences.",
+ "passages": [
+  "Luk.1.1-4",
+  "Jhn.1.1-18",
+  "Mrk.1.1-15",
+  "Jhn.3.16-21"
+ ],
+ "upstream": {
+  "en_tn": {
+   "commit": "efca024fa70f00dbaefefad9b82ef2e2255f77f2",
+   "date": "2026-11-26"
+  },
+  "en_twl": {
+   "commit": "e202dc0d39c770fd5fc3d15679025fc2431a5191",
+   "date": "2026-11-26"
+  },
+  "en_tw": {
+   "commit": "10bdb978fda3a60236993e28e8de647180b8bb71",
+   "date": "2026-11-24"
+  },
+  "macula-greek": {
+   "commit": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+   "date": "2026-07-07"
+  }
+ },
  "tn_dropped_support_refs": [
   "figs-abstractnouns",
   "figs-activepassive",
@@ -172,6 +196,26 @@
    "rhom",
    "quab",
    "gtpl"
+  ],
+  "Jhn.3.16": [],
+  "Jhn.3.17": [
+   "f5o9",
+   "kuow"
+  ],
+  "Jhn.3.18": [
+   "x14j",
+   "tmz7",
+   "t21p"
+  ],
+  "Jhn.3.19": [
+   "fvvg"
+  ],
+  "Jhn.3.20": [
+   "u25p"
+  ],
+  "Jhn.3.21": [
+   "kpb9",
+   "l7ax"
   ]
  },
  "macula_not_aligned": [
@@ -2729,6 +2773,601 @@
     "source_id": "tw bible/kt/goodnews; twl MRK 1:15 he2j",
     "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/goodnews.md",
     "license": "CC BY-SA 4.0"
+   }
+  ],
+  "Jhn.3.16": [
+   {
+    "about": "grammar connect logic result: γὰρ",
+    "note": "For here indicates that Jesus is giving a reason why the statement in the previous two verses is true. If it would be helpful in your language, you could express the meaning explicitly. Alternate translation: [This is true because]",
+    "greek": "γὰρ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:16 vg6z",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "note: οὕτως ... ἠγάπησεν ὁ Θεὸς τὸν κόσμον",
+    "note": "Here, so could refer to: (1) the manner in which God loved the world. Alternate translation, as in the UST: [God loved the world in this way]; or (2) the degree to which God loved the world. Alternate translation: [God loved the world so much]; or (3) both the manner in which and the degree to which God loved the world. For this interpretation, see the discussion of John’s use of double meaning in Part 3 of the Introduction to this book. Alternate translation: [in this way God loved the world so much]",
+    "greek": "οὕτως & ἠγάπησεν ὁ Θεὸς τὸν κόσμον",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:16 h4ht",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs metonymy: τὸν κόσμον",
+    "note": "Here, world refers to the people who live in it. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the people in the world]",
+    "greek": "τὸν κόσμον",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:16 uxc2",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "grammar connect logic result: ὥστε",
+    "note": "Here, that introduces the result of what the previous clause stated. If it would be helpful in your language, you could express the meaning explicitly. Alternate translation: [as a result]",
+    "greek": "ὥστε",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:16 jen2",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs explicit: τὸν Υἱὸν τὸν μονογενῆ",
+    "note": "Here, One and Only Son refers to Jesus. If this might confuse your readers, you could express the meaning explicitly. Alternate translation: [his One and Only Son, Jesus]",
+    "greek": "τὸν Υἱὸν τὸν μονογενῆ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:16 fqk7",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "guidelines sonofgodprinciples: τὸν Υἱὸν τὸν μονογενῆ",
+    "note": "Here and throughout John’s Gospel, the phrase One and Only is a title for Jesus that could refer to: (1) Jesus being unique as the only member of his kind. Alternate translation: [his Unique Son]; or (2) Jesus being the only child of his Father. Alternate translation: [his Only Begotten Son]",
+    "greek": "τὸν Υἱὸν τὸν μονογενῆ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:16 z8at",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "guidelines sonofgodprinciples: τὸν Υἱὸν τὸν μονογενῆ",
+    "note": "One and Only Son is an important title for Jesus.",
+    "greek": "τὸν Υἱὸν τὸν μονογενῆ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:16 qpc9",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "God (ὁ Θεὸς)",
+    "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+    "greek": "ὁ Θεὸς",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/god; twl JHN 3:16 az74",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "love, beloved (ἠγάπησεν)",
+    "note": "To love another person is to care for that person and do things that will benefit him. There are different meanings for “love” some languages may express using different words: Jesus showed this kind of love by sacrificing his life in order to rescue us from sin and death. He also taught his followers to love others sacrificially. This term refers to natural human love between friends or relatives.",
+    "greek": "ἠγάπησεν",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/love; twl JHN 3:16 jmsc",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/love.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "world, worldly (κόσμον)",
+    "note": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+    "greek": "κόσμον",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/world; twl JHN 3:16 m557",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/world.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "Son of God, the Son (Υἱὸν)",
+    "note": "The term “Son of God” refers to Jesus, the Word of God, who came into the world as a human being. He is also often referred to as “the Son.” The Son of God has the same nature as God the Father, and is fully God. God the Father, God the Son, and God the Holy Spirit are all of one essence. Unlike human sons, the Son of God has always existed.",
+    "greek": "Υἱὸν",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/sonofgod; twl JHN 3:16 tsqg",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/sonofgod.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "believe, believer, belief, unbeliever, unbelief (πιστεύων)",
+    "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+    "greek": "πιστεύων",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/believe; twl JHN 3:16 hv4h",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "in Christ, in Jesus, in the Lord, in him (εἰς αὐτὸν)",
+    "note": "The phrase “in Christ” and related terms refer to the state or condition of being in relationship with Jesus Christ through faith in him. Other related terms include “in Christ Jesus, in Jesus Christ, in the Lord Jesus, in the Lord Jesus Christ.” Possible meanings for the term “in Christ” could include “because you belong to Christ” or “through the relationship you have with Christ” or “based on your faith in Christ.” These related terms all have the same meaning of being in a state of believing in Jesus and being his disciple.",
+    "greek": "εἰς αὐτὸν",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/inchrist; twl JHN 3:16 euqc",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/inchrist.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "perish (ἀπόληται)",
+    "note": "The term “perish” means to die or be destroyed, usually as the result of violence or disaster. In the New Testament, it often has the spiritual meaning of being lost or separated from the people of God. People who are “perishing” are those who have refused to trust in Jesus for their salvation. Those who “perish” will not live eternally with God in heaven. Instead, they will live eternally in hell under God’s punishment. Everyone will die physically, but only those who do not trust in Jesus for their salvation will perish eternally.",
+    "greek": "ἀπόληται",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/perish; twl JHN 3:16 u4h9",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/perish.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "eternity, everlasting, eternal, forever (αἰώνιον)",
+    "note": "The terms “everlasting” and “eternal” have very similar meanings and refer to something that will always exist or that lasts forever. The term “eternity” refers to a state of being that has no beginning or end. It can also refer to life that never ends. After this present life on earth, humans will spend eternity either in heaven with God or in hell apart from God. The terms “eternal life” and “everlasting life” are used in the New Testament to refer to living forever with God in heaven.",
+    "greek": "αἰώνιον",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/eternity; twl JHN 3:16 fvqv",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/eternity.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "who the pronouns refer to",
+    "note": "MACULA participant referents: αὐτὸν (Him) = υἱὸν.",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.16 referent",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "Jhn.3.17": [
+   {
+    "about": "grammar connect logic result: γὰρ",
+    "note": "For here indicates that Jesus is giving a reason why the statement in the previous verse is true. If it would be helpful in your language, you could express the meaning explicitly. Alternate translation: [God gave his One and Only Son because]",
+    "greek": "γὰρ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 k8rf",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs parallelism: οὐ γὰρ ἀπέστειλεν ὁ Θεὸς τὸν Υἱὸν εἰς τὸν κόσμον, ἵνα κρίνῃ τὸν κόσμον, ἀλλ’ ἵνα σωθῇ ὁ κόσμος δι’ αὐτοῦ",
+    "note": "These two clauses mean nearly the same thing, said twice for emphasis, first in the negative and then in the positive. Use whatever form your language uses for emphasis. Alternate translation: [For God truly sent his Son into the world so that he might save it]",
+    "greek": "οὐ γὰρ ἀπέστειλεν ὁ Θεὸς τὸν Υἱὸν εἰς τὸν κόσμον, ἵνα κρίνῃ τὸν κόσμον, ἀλλ’ ἵνα σωθῇ ὁ κόσμος δι’ αὐτοῦ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 b7vf",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "guidelines sonofgodprinciples: τὸν Υἱὸν",
+    "note": "Son is an important title for Jesus.",
+    "greek": "τὸν Υἱὸν",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 haut",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs 123person: τὸν Υἱὸν ... δι’ αὐτοῦ",
+    "note": "Jesus is speaking about himself in the third person. If this is confusing in your language, you can use the first person. Alternate translation: [me … through me]",
+    "greek": "τὸν Υἱὸν & δι’ αὐτοῦ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 mjjg",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs explicit: τὸν κόσμον",
+    "note": "Here, world refers to the universe God created. It does not refer only to the people in the world or only to the earth. If this might confuse your readers, you could express the meaning explicitly. Alternate translation: [the universe]",
+    "greek": "τὸν κόσμον",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 amqn",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "note: ἵνα κρίνῃ τὸν κόσμον",
+    "note": "The word translated as condemn means to judge someone to be guilty and deserving of punishment. Alternate translation: [so that he might judge the world as guilty]",
+    "greek": "ἵνα κρίνῃ τὸν κόσμον",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 zv1i",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs metonymy: τὸν κόσμον ... τὸν κόσμον",
+    "note": "Here, world refers to the people who live in it. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the people in the world … the people in the world]",
+    "greek": "τὸν κόσμον & τὸν κόσμον",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 ynyh",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "note: δι’ αὐτοῦ",
+    "note": "This phrase indicates the means by which God would save the world. Alternate translation: [by means of him]",
+    "greek": "δι’ αὐτοῦ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:17 exd0",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "God (ὁ Θεὸς)",
+    "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+    "greek": "ὁ Θεὸς",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/god; twl JHN 3:17 w674",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "Son of God, the Son (Υἱὸν)",
+    "note": "The term “Son of God” refers to Jesus, the Word of God, who came into the world as a human being. He is also often referred to as “the Son.” The Son of God has the same nature as God the Father, and is fully God. God the Father, God the Son, and God the Holy Spirit are all of one essence. Unlike human sons, the Son of God has always existed.",
+    "greek": "Υἱὸν",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/sonofgod; twl JHN 3:17 rhk9",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/sonofgod.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "world, worldly (κόσμον)",
+    "note": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+    "greek": "κόσμον",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/world; twl JHN 3:17 g3r3",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/world.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "condemn, condemned, condemnation (κρίνῃ)",
+    "note": "The terms “condemn” and “condemnation” refer to judging someone for doing something wrong. Often the word “condemn” includes punishing that person for what they did wrong. Sometimes “condemn” means to falsely accuse someone or to judge someone harshly. The term “condemnation” refers to the act of condemning or accusing someone.",
+    "greek": "κρίνῃ",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/condemn; twl JHN 3:17 knrs",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/condemn.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "save, saved, safe, salvation, rescue (σωθῇ)",
+    "note": "The term “save” refers to keeping someone from experiencing something bad or harmful. To “be safe” means to be protected from harm or danger. In a physical sense, people can be saved or rescued from harm, danger, or death. In a spiritual sense, if a person has been “saved,” then God, through Jesus’ death on the cross, has forgiven him and rescued him from being punished in hell for his sin. People can save or rescue people from danger, but only God can save people from being punished eternally for their sins.",
+    "greek": "σωθῇ",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/save; twl JHN 3:17 b6fv",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/save.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "who the pronouns refer to",
+    "note": "MACULA participant referents: αὐτοῦ (Him) = υἱὸν.",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.17 referent",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "Jhn.3.18": [
+   {
+    "about": "note: οὐ κρίνεται ... ἤδη κέκριται",
+    "note": "The word translated as condemn means to judge someone to be guilty and deserving of punishment. See how you translated this term in the previous verse. Alternate translation: [is not judged as guilty … has already been judged as guilty]",
+    "greek": "οὐ κρίνεται & ἤδη κέκριται",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:18 zl5p",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs metonymy: μὴ πεπίστευκεν εἰς τὸ ὄνομα τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ",
+    "note": "Here, name represents Jesus’ identity and everything about him. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [he has not believed in the One and Only Son of God]",
+    "greek": "μὴ πεπίστευκεν εἰς τὸ ὄνομα τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:18 ps4n",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "guidelines sonofgodprinciples: τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ",
+    "note": "Here and throughout John’s Gospel, the phrase One and Only is a title for Jesus that could refer to: (1) Jesus being unique as the only member of his kind. Alternate translation: [of the Unique Son of God]; or (2) Jesus being the only child of his Father. Alternate translation: [of the Only Begotten Son of God]",
+    "greek": "τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:18 q8ku",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "guidelines sonofgodprinciples: Υἱοῦ τοῦ Θεοῦ",
+    "note": "Son of God is an important title for Jesus.",
+    "greek": "Υἱοῦ τοῦ Θεοῦ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:18 eb54",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "believe, believer, belief, unbeliever, unbelief (πιστεύων)",
+    "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+    "greek": "πιστεύων",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/believe; twl JHN 3:18 ythk",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "in Christ, in Jesus, in the Lord, in him (εἰς αὐτὸν)",
+    "note": "The phrase “in Christ” and related terms refer to the state or condition of being in relationship with Jesus Christ through faith in him. Other related terms include “in Christ Jesus, in Jesus Christ, in the Lord Jesus, in the Lord Jesus Christ.” Possible meanings for the term “in Christ” could include “because you belong to Christ” or “through the relationship you have with Christ” or “based on your faith in Christ.” These related terms all have the same meaning of being in a state of believing in Jesus and being his disciple.",
+    "greek": "εἰς αὐτὸν",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/inchrist; twl JHN 3:18 bet2",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/inchrist.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "condemn, condemned, condemnation (κρίνεται)",
+    "note": "The terms “condemn” and “condemnation” refer to judging someone for doing something wrong. Often the word “condemn” includes punishing that person for what they did wrong. Sometimes “condemn” means to falsely accuse someone or to judge someone harshly. The term “condemnation” refers to the act of condemning or accusing someone.",
+    "greek": "κρίνεται",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/condemn; twl JHN 3:18 y6rx",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/condemn.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "Son of God, the Son (Υἱοῦ τοῦ Θεοῦ)",
+    "note": "The term “Son of God” refers to Jesus, the Word of God, who came into the world as a human being. He is also often referred to as “the Son.” The Son of God has the same nature as God the Father, and is fully God. God the Father, God the Son, and God the Holy Spirit are all of one essence. Unlike human sons, the Son of God has always existed.",
+    "greek": "Υἱοῦ τοῦ Θεοῦ",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/sonofgod; twl JHN 3:18 jpbe",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/sonofgod.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "who the pronouns refer to",
+    "note": "MACULA participant referents: αὐτὸν (Him) = υἱὸν (3:17).",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.18 referent",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "Jhn.3.19": [
+   {
+    "about": "note: ἡ κρίσις",
+    "note": "Here, judgment could refer to: (1) a verdict a judge pronounces in a court trial. Alternate translation: [the verdict]; or (2) the reason for a condemning judgment. Alternate translation: [the basis for condemnation]",
+    "greek": "ἡ κρίσις",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:19 z9d2",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs metaphor: τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον ... ἢ τὸ φῶς",
+    "note": "Jesus uses light to refer to the revelation of God’s truth and goodness in Jesus. If it would be helpful in your language, you could express this plainly. See how you translated this term in those places where the light also refers to Jesus in the 1:7-9. Alternate translation: [Jesus, who revealed the true and good things of God, has come into the world … than Jesus]",
+    "greek": "τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον & ἢ τὸ φῶς",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:19 t9z5",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs 123person: τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον ... ἢ τὸ φῶς",
+    "note": "Jesus is speaking about himself in the third person. If your language does not allow people to speak of themselves in the third person, you may need to specify who the light is. Alternate translation: [I, the light, have come into the world … than me]",
+    "greek": "τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον & ἢ τὸ φῶς",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:19 gh4i",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs metaphor: ἠγάπησαν οἱ ἄνθρωποι ... τὸ σκότος",
+    "note": "Jesus uses darkness to refer to what is false and evil. If it would be helpful in your language, you could express the meaning plainly. See the discussion of light and darkness in the introduction for Chapter 1. Alternate translation: [men loved evil]",
+    "greek": "ἠγάπησαν οἱ ἄνθρωποι & τὸ σκότος",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:19 h4nk",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "judge, judgment (κρίσις)",
+    "note": "The terms “judge” and “judgment” often refer to making a decision about whether or not something is good, wise, or right. However, these terms can also refer to actions performed by a person as the result of a decision, usually in the context of deciding that something is bad, wrong, or evil. The terms “judge” and “judgment” can also mean “to cause harm to” (usually because God has decided a person or nation’s actions are wicked). The “judgment of God” often refers to his decision to condemn something or someone as sinful. God’s judgment usually includes punishing people for their sin.",
+    "greek": "κρίσις",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/judge; twl JHN 3:19 mu38",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/judge.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "world, worldly (κόσμον)",
+    "note": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+    "greek": "κόσμον",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/world; twl JHN 3:19 pdbc",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/world.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "love, beloved (ἠγάπησαν)",
+    "note": "To love another person is to care for that person and do things that will benefit him. There are different meanings for “love” some languages may express using different words: Jesus showed this kind of love by sacrificing his life in order to rescue us from sin and death. He also taught his followers to love others sacrificially. This term refers to natural human love between friends or relatives.",
+    "greek": "ἠγάπησαν",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/love; twl JHN 3:19 zarg",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/love.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "evil, wicked, wickedness, unpleasant (πονηρὰ)",
+    "note": "In the Bible, the term “evil” can refer either to the concept of moral wickedness or emotional unpleasantness. The context will usually make it clear which meaning is intended in the specific instance of the term. While “evil” may describe a person’s character, “wicked” may refer more to a person’s behavior. However, both terms are very similar in meaning. The term “wickedness” refers to the state of being that exists when people do wicked things. The results of evil are clearly shown in how people mistreat others by killing, stealing, slandering and being cruel and unkind.",
+    "greek": "πονηρὰ",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/evil; twl JHN 3:19 y394",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/evil.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "syntax: predicate (πονηρὰ)",
+    "note": "MACULA marks \"πονηρὰ\" (evil) as the predicate and \"αὐτῶν τὰ ἔργα\" (of them the deeds) as the subject.",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.19 role=p rule=VC-P-S",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   },
+   {
+    "about": "who the pronouns refer to",
+    "note": "MACULA participant referents: αὕτη (This) = ἐλήλυθεν and ἠγάπησαν; αὐτῶν (of them) = ἄνθρωποι.",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.19 referent",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "Jhn.3.20": [
+   {
+    "about": "grammar connect logic result: γὰρ",
+    "note": "For here indicates another reason why men love the darkness, as stated in the previous verse. People who do evil things hate the light. If it would be helpful in your language, you could express the meaning explicitly. Alternate translation: [This is because]",
+    "greek": "γὰρ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:20 velv",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "note: πᾶς ... ὁ φαῦλα πράσσων",
+    "note": "This phrase refers to someone who habitually does evil things. If it would be helpful in your language, you could state this explicitly. Alternate translation: [everyone who habitually does evil]",
+    "greek": "πᾶς & ὁ φαῦλα πράσσων",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:20 bus8",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs metaphor: τὸ φῶς, καὶ ... πρὸς τὸ φῶς",
+    "note": "See how you translated the light in the previous verse. Alternate translation: [Jesus, who revealed the true and good things of God, and … to Jesus]",
+    "greek": "τὸ φῶς, καὶ & πρὸς τὸ φῶς",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:20 cg3i",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs 123person: τὸ φῶς, καὶ ... πρὸς τὸ φῶς",
+    "note": "Jesus is speaking about himself in the third person. If your language does not allow people to speak of themselves in the third person, you may need to specify who the light is. Alternate translation: [me, the light, and … to me]",
+    "greek": "τὸ φῶς, καὶ & πρὸς τὸ φῶς",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:20 s49o",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "evil, wicked, wickedness, unpleasant (φαῦλα)",
+    "note": "In the Bible, the term “evil” can refer either to the concept of moral wickedness or emotional unpleasantness. The context will usually make it clear which meaning is intended in the specific instance of the term. While “evil” may describe a person’s character, “wicked” may refer more to a person’s behavior. However, both terms are very similar in meaning. The term “wickedness” refers to the state of being that exists when people do wicked things. The results of evil are clearly shown in how people mistreat others by killing, stealing, slandering and being cruel and unkind.",
+    "greek": "φαῦλα",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/evil; twl JHN 3:20 baj3",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/evil.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "who the pronouns refer to",
+    "note": "MACULA participant referents: αὐτοῦ (of him) = πράσσων.",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.20 referent",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "Jhn.3.21": [
+   {
+    "about": "note: ὁ ... ποιῶν τὴν ἀλήθειαν",
+    "note": "This phrase refers to someone who habitually does true things. If it would be helpful in your language, you could state this explicitly. Alternate translation: [everyone who habitually does the truth]",
+    "greek": "ὁ & ποιῶν τὴν ἀλήθειαν",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:21 q77t",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs metaphor: ἔρχεται πρὸς τὸ φῶς",
+    "note": "See how you translated the light in the previous two verses. Alternate translation: [comes to Jesus, who revealed the true and good things of God]",
+    "greek": "ἔρχεται πρὸς τὸ φῶς",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:21 ud15",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs 123person: ἔρχεται πρὸς τὸ φῶς",
+    "note": "Jesus is speaking about himself in the third person. If your language does not allow people to speak of themselves in the third person, you may need to specify who the light is. See how you translated this expression in the previous two verses.",
+    "greek": "ἔρχεται πρὸς τὸ φῶς",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:21 k8wr",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "note: ὅτι ἐν Θεῷ ἐστιν εἰργασμένα",
+    "note": "This clause indicates what the light will reveal about the deeds of those who come to the light. The phrase in God indicates that the works these people have done were done with God’s help and not by their own strength or effort. If it would be helpful in your language, you could state this explicitly. Alternate translation: [that they have been done with God’s help]",
+    "greek": "ὅτι ἐν Θεῷ ἐστιν εἰργασμένα",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:21 de2j",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "labor, labors, labored, laboring, laborer, work, hard work (ἐστιν εἰργασμένα)",
+    "note": "The term “labor” refers to doing hard work of any kind. In general, labor is any task which uses energy. It is often implied that the task is difficult. A laborer is a person who does any type of labor. Ways to translate “labor” could include “work” or “toil” or “hard work” or “difficult work” or to “work hard.”",
+    "greek": "ἐστιν εἰργασμένα",
+    "tags": "",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/other/labor; twl JHN 3:21 p5fr",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/labor.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "God (Θεῷ)",
+    "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+    "greek": "Θεῷ",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/god; twl JHN 3:21 zgb5",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "syntax: verb phrase (ἐστιν εἰργασμένα)",
+    "note": "MACULA reads \"ἐστιν εἰργασμένα\" (have been done) as one verb phrase.",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.21 rule=BeVerb",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   },
+   {
+    "about": "who the pronouns refer to",
+    "note": "MACULA participant referents: αὐτοῦ (his) = ποιῶν.",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.21 referent",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
    }
   ]
  }

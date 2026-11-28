@@ -185,6 +185,23 @@ class ContextNotes(unittest.TestCase):
             self.assertIn(n['license'], ('CC BY-SA 4.0', 'CC BY 4.0'))
             self.assertTrue(n['source_id'] and n['note'])
 
+    def test_upstream_commits_and_passages_recorded(self):
+        self.assertIn('Jhn.3.16-21', self.data['passages'])
+        for name in ('en_tn', 'en_twl', 'en_tw', 'macula-greek'):
+            self.assertRegex(self.data['upstream'][name]['commit'], r'^[0-9a-f]{40}$')
+
+    def test_seeker_passage_is_sourced_only(self):
+        # John 3:16-21 was added for the Japanese seeker profile from open sources only: no OSS hand notes
+        refs = ['Jhn.3.%d' % i for i in range(16, 22)]
+        for ref in refs:
+            notes = self.data['by_ref'][ref]
+            self.assertTrue(notes, ref)
+            self.assertNotIn('OSS note, not sourced', {n['source'] for n in notes})
+            self.assertTrue(all(n['license'] in ('CC BY-SA 4.0', 'CC BY 4.0') and n['source_id'] for n in notes))
+        b = json.load(open(os.path.join(PILOT, 'stage_b', 'Jhn.3.16-21.json'), encoding='utf-8'))
+        self.assertEqual([v['ref'] for v in b['verses']], refs)
+        self.assertTrue(all(v['human_review']['status'] == 'pending' for v in b['verses']))
+
     def test_hand_notes_are_labelled_and_few(self):
         oss = [n for n in self.notes if n['source'] == 'OSS note, not sourced']
         self.assertEqual(len(oss), sum(len(v) for v in self.oss['by_ref'].values()))
