@@ -6,8 +6,8 @@
  "year": 2026,
  "licence": "Public Domain",
  "can_publish_text": true,
- "engine_version": "0.1.0",
- "run_date": "2026-11-25",
+ "engine_version": "0.2.0",
+ "run_date": "2026-11-28",
  "input": {
   "verses": 31103,
   "sha256": "d5bb445647829e263b39ca54b98fc5b28145767d0a86f5c1850816af39694ce3",
@@ -37,7 +37,15 @@
      "kanji_ratio": 0.2607,
      "kanji": 2608,
      "non_joyo_kanji_share": 0.0092,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.21,
+      "mean_hiragana_run": 2.7,
+      "mean_katakana_run": 3.59,
+      "tooten_per_sentence": 1.07,
+      "letters_per_sentence": 23.7,
+      "tateisi_rs_relative": 80.5
+     }
     },
     "OT": {
      "characters": 5407,
@@ -46,7 +54,15 @@
      "kanji_ratio": 0.2721,
      "kanji": 1471,
      "non_joyo_kanji_share": 0.0109,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.19,
+      "mean_hiragana_run": 2.5,
+      "mean_katakana_run": 3.67,
+      "tooten_per_sentence": 0.98,
+      "letters_per_sentence": 22.3,
+      "tateisi_rs_relative": 79.7
+     }
     },
     "NT": {
      "characters": 4597,
@@ -55,7 +71,15 @@
      "kanji_ratio": 0.2473,
      "kanji": 1137,
      "non_joyo_kanji_share": 0.007,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.24,
+      "mean_hiragana_run": 2.96,
+      "mean_katakana_run": 3.47,
+      "tooten_per_sentence": 1.18,
+      "letters_per_sentence": 25.6,
+      "tateisi_rs_relative": 81.6
+     }
     }
    },
    "sample_by_genre": {
@@ -66,7 +90,15 @@
      "kanji_ratio": 0.2487,
      "kanji": 97,
      "non_joyo_kanji_share": 0.0,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.13,
+      "mean_hiragana_run": 2.69,
+      "mean_katakana_run": 4.0,
+      "tooten_per_sentence": 1.05,
+      "letters_per_sentence": 20.5,
+      "tateisi_rs_relative": 80.6
+     }
     },
     "epistle": {
      "characters": 2153,
@@ -75,7 +107,15 @@
      "kanji_ratio": 0.2378,
      "kanji": 512,
      "non_joyo_kanji_share": 0.0098,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.28,
+      "mean_hiragana_run": 3.22,
+      "mean_katakana_run": 3.57,
+      "tooten_per_sentence": 1.68,
+      "letters_per_sentence": 32.5,
+      "tateisi_rs_relative": 79.0
+     }
     },
     "gospel": {
      "characters": 1709,
@@ -84,7 +124,15 @@
      "kanji_ratio": 0.2668,
      "kanji": 456,
      "non_joyo_kanji_share": 0.0066,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.2,
+      "mean_hiragana_run": 2.71,
+      "mean_katakana_run": 3.0,
+      "tooten_per_sentence": 0.77,
+      "letters_per_sentence": 20.6,
+      "tateisi_rs_relative": 85.6
+     }
     },
     "law": {
      "characters": 774,
@@ -93,7 +141,15 @@
      "kanji_ratio": 0.2649,
      "kanji": 205,
      "non_joyo_kanji_share": 0.0098,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.32,
+      "mean_hiragana_run": 3.03,
+      "mean_katakana_run": 4.5,
+      "tooten_per_sentence": 1.34,
+      "letters_per_sentence": 22.1,
+      "tateisi_rs_relative": 74.4
+     }
     },
     "narrative": {
      "characters": 2410,
@@ -102,7 +158,15 @@
      "kanji_ratio": 0.2668,
      "kanji": 643,
      "non_joyo_kanji_share": 0.014,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.23,
+      "mean_hiragana_run": 2.32,
+      "mean_katakana_run": 3.67,
+      "tooten_per_sentence": 0.86,
+      "letters_per_sentence": 21.9,
+      "tateisi_rs_relative": 77.9
+     }
     },
     "poetry": {
      "characters": 685,
@@ -111,7 +175,15 @@
      "kanji_ratio": 0.2803,
      "kanji": 192,
      "non_joyo_kanji_share": 0.0052,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.08,
+      "mean_hiragana_run": 2.46,
+      "mean_katakana_run": 3.0,
+      "tooten_per_sentence": 0.74,
+      "letters_per_sentence": 20.1,
+      "tateisi_rs_relative": 86.8
+     }
     },
     "prophecy": {
      "characters": 1279,
@@ -120,7 +192,15 @@
      "kanji_ratio": 0.2651,
      "kanji": 339,
      "non_joyo_kanji_share": 0.0118,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.14,
+      "mean_hiragana_run": 2.61,
+      "mean_katakana_run": 4.0,
+      "tooten_per_sentence": 1.33,
+      "letters_per_sentence": 27.8,
+      "tateisi_rs_relative": 77.5
+     }
     },
     "wisdom": {
      "characters": 604,
@@ -129,7 +209,15 @@
      "kanji_ratio": 0.2715,
      "kanji": 164,
      "non_joyo_kanji_share": 0.0,
-     "classical_markers_per_100_sentences": 0.0
+     "classical_markers_per_100_sentences": 0.0,
+     "run_features": {
+      "mean_kanji_run": 1.17,
+      "mean_hiragana_run": 2.64,
+      "mean_katakana_run": 2.0,
+      "tooten_per_sentence": 0.93,
+      "letters_per_sentence": 20.8,
+      "tateisi_rs_relative": 90.6
+     }
     }
    },
    "whole_text": {
@@ -140,7 +228,15 @@
      "kanji_ratio": 0.2674,
      "kanji": 307131,
      "non_joyo_kanji_share": 0.0084,
-     "classical_markers_per_100_sentences": 0.3
+     "classical_markers_per_100_sentences": 0.3,
+     "run_features": {
+      "mean_kanji_run": 1.25,
+      "mean_hiragana_run": 2.47,
+      "mean_katakana_run": 3.65,
+      "tooten_per_sentence": 1.18,
+      "letters_per_sentence": 25.8,
+      "tateisi_rs_relative": 76.8
+     }
     },
     "NT": {
      "characters": 387484,
@@ -149,7 +245,15 @@
      "kanji_ratio": 0.2499,
      "kanji": 96845,
      "non_joyo_kanji_share": 0.0046,
-     "classical_markers_per_100_sentences": 0.3
+     "classical_markers_per_100_sentences": 0.3,
+     "run_features": {
+      "mean_kanji_run": 1.28,
+      "mean_hiragana_run": 2.88,
+      "mean_katakana_run": 3.45,
+      "tooten_per_sentence": 1.26,
+      "letters_per_sentence": 27.2,
+      "tateisi_rs_relative": 79.6
+     }
     }
    },
    "status": "measured"
@@ -343,6 +447,206 @@
     "status": "not measured",
     "share": null,
     "reason": "no open word-level alignment of this text to the Greek is available to the benchmark"
+   },
+   "omission_pointers": {
+    "status": "not measured",
+    "reason": "needs an open word alignment to the Greek"
+   },
+   "bracketed_additions": {
+    "status": "not measured",
+    "share": null
+   },
+   "length_ratio_pointers": {
+    "status": "measured",
+    "unit": "characters",
+    "verses_compared": 7910,
+    "median_per_greek_word": 2.81,
+    "verses_below_z_minus3": 18,
+    "verses_above_z_3": 25,
+    "shortest": [
+     {
+      "ref": "Mat.25.33",
+      "z": -4.8,
+      "size": 11,
+      "greek_words": 13
+     },
+     {
+      "ref": "2Pe.1.6",
+      "z": -4.1,
+      "size": 18,
+      "greek_words": 18
+     },
+     {
+      "ref": "Mrk.10.7",
+      "z": -3.9,
+      "size": 17,
+      "greek_words": 16
+     },
+     {
+      "ref": "Rev.9.21",
+      "z": -3.8,
+      "size": 24,
+      "greek_words": 22
+     },
+     {
+      "ref": "Mrk.16.8",
+      "z": -3.8,
+      "size": 57,
+      "greek_words": 52
+     },
+     {
+      "ref": "Mat.13.38",
+      "z": -3.5,
+      "size": 28,
+      "greek_words": 24
+     },
+     {
+      "ref": "Luk.13.29",
+      "z": -3.5,
+      "size": 21,
+      "greek_words": 18
+     },
+     {
+      "ref": "Luk.22.69",
+      "z": -3.4,
+      "size": 19,
+      "greek_words": 16
+     },
+     {
+      "ref": "Luk.1.23",
+      "z": -3.4,
+      "size": 17,
+      "greek_words": 14
+     },
+     {
+      "ref": "1Co.15.56",
+      "z": -3.4,
+      "size": 17,
+      "greek_words": 14
+     },
+     {
+      "ref": "Mat.6.22",
+      "z": -3.2,
+      "size": 25,
+      "greek_words": 20
+     },
+     {
+      "ref": "Rev.14.9",
+      "z": -3.2,
+      "size": 39,
+      "greek_words": 31
+     },
+     {
+      "ref": "Rev.10.5",
+      "z": -3.2,
+      "size": 28,
+      "greek_words": 22
+     },
+     {
+      "ref": "2Ti.3.10",
+      "z": -3.1,
+      "size": 23,
+      "greek_words": 18
+     },
+     {
+      "ref": "Mrk.13.25",
+      "z": -3.0,
+      "size": 21,
+      "greek_words": 16
+     }
+    ],
+    "longest": [
+     {
+      "ref": "3Jn.1.14",
+      "z": 5.1,
+      "size": 102,
+      "greek_words": 10
+     },
+     {
+      "ref": "Act.13.39",
+      "z": 4.6,
+      "size": 54,
+      "greek_words": 6
+     },
+     {
+      "ref": "Rom.11.6",
+      "z": 4.5,
+      "size": 103,
+      "greek_words": 12
+     },
+     {
+      "ref": "Luk.9.56",
+      "z": 4.3,
+      "size": 41,
+      "greek_words": 5
+     },
+     {
+      "ref": "1Jn.2.13",
+      "z": 3.9,
+      "size": 112,
+      "greek_words": 15
+     },
+     {
+      "ref": "1Ti.6.21",
+      "z": 3.8,
+      "size": 51,
+      "greek_words": 7
+     },
+     {
+      "ref": "2Co.5.13",
+      "z": 3.6,
+      "size": 48,
+      "greek_words": 7
+     },
+     {
+      "ref": "Mrk.3.30",
+      "z": 3.5,
+      "size": 34,
+      "greek_words": 5
+     },
+     {
+      "ref": "Gal.3.1",
+      "z": 3.5,
+      "size": 88,
+      "greek_words": 13
+     },
+     {
+      "ref": "Gal.3.4",
+      "z": 3.5,
+      "size": 47,
+      "greek_words": 7
+     },
+     {
+      "ref": "Mrk.13.23",
+      "z": 3.4,
+      "size": 40,
+      "greek_words": 6
+     },
+     {
+      "ref": "2Co.7.2",
+      "z": 3.4,
+      "size": 53,
+      "greek_words": 8
+     },
+     {
+      "ref": "Mrk.13.36",
+      "z": 3.3,
+      "size": 39,
+      "greek_words": 6
+     },
+     {
+      "ref": "1Co.10.23",
+      "z": 3.3,
+      "size": 78,
+      "greek_words": 12
+     },
+     {
+      "ref": "Eph.5.13",
+      "z": 3.3,
+      "size": 52,
+      "greek_words": 8
+     }
+    ]
    },
    "human": {
     "status": "unrated",

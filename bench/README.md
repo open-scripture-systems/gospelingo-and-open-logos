@@ -27,6 +27,7 @@ Run BB-Text:
     python3 -m bench.text.engine.importers                    # data/bench-texts/<id>.jsonl (gitignored)
     python3 -m bench.run --all                                # bench/text/results/
     python3 -m bench.text.engine.review kjv web bsb --set creeds   # review sheet for people to answer
+    python3 -m bench.text.engine.review --import filled.csv --dry-run   # check a filled sheet, then without --dry-run to record it
 
 The importer reads `data/raw` and `data/ows.sqlite` by default; `--raw`, `--db` and `--jpnm` point it elsewhere
 (read only). The runner reads texts from `data/bench-texts/`, or from `--texts DIR` / `BB_TEXTS=DIR` (for example
@@ -40,3 +41,9 @@ ids, or the same id scores a different text.
 
 Texts of targets never enter git: `data/bench-texts/` is gitignored, and results carry no verse text (a test checks
 this).
+
+Engine 0.2.0 (2026-11-28) adds: Japanese run features (Tateisi, Ono and Yamada 1988), Greek-side pointers for
+faithfulness (unlinked content words, bracketed additions, length outliers), the review-sheet import, and
+`scripts/bench_section.py`, a draft-numbers section for the Translation Benchmark page that is switched off
+(`SHOW_BENCH_RESULTS = False`). `RUBRIC.md` lists what each dimension measures today, what is human only, and what was
+searched and reused.

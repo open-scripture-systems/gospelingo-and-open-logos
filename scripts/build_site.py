@@ -7,6 +7,7 @@ Run after build_pages.py and build_variants.py.
 import gzip, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bench_section
 import site_parts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -476,6 +477,8 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
+            if folder == 'lab/translation-benchmark':  # draft numbers for open texts, off until Kentaro says yes (bench_section.SHOW_BENCH_RESULTS)
+                s = bench_section.apply(s)
         elif plain == 'group':  # the Strong's links are shown in the workspace; a build without it sends the reader to Join us
             assert s.count('__STRONGS__') == 1
             s = s.replace('__STRONGS__', './workspace/' if with_ws else './join/')
@@ -517,6 +520,7 @@ def main():
     os.makedirs(os.path.join(SITE, 'i18n'), exist_ok=True)
     with open(os.path.join(F, 'i18n', 'ja.json'), encoding='utf8') as f:
         strings = json.load(f)
+    strings['text'].update(bench_section.ja_strings())
     if with_ws:
         strings['text']['Study Workspace'] = 'スタディ・ワークスペース'
         strings['text'][ws_text['en']] = ws_text['ja']

@@ -1,6 +1,6 @@
 # Biblical Benchmark (BB): rubric
 
-Version 0.1, 2026-11-25. Draft written by an AI tool for the people who keep OSS; every method and every ground-truth
+Version 0.2, 2026-11-28 (0.1 was 2026-11-25). Draft written by an AI tool for the people who keep OSS; every method and every ground-truth
 item is open to correction by them.
 
 BB is one family with two benchmarks (Kentaro's decision, 2026-11-25) on one shared ground-truth layer
@@ -75,6 +75,34 @@ its terms when it lands):
 | natural | 4 target context |
 | acceptable / appropriate (community use) | 2 usability, and the human parts of 4 and 5 |
 
+## What BB-Text measures today (engine 0.2.0, 2026-11-28)
+
+Automatic means the engine computes it from the text with no person; human means a person answers; not built means
+there is no measure yet. A dash in the results table is "not measured", never zero.
+
+| Dimension | Automatic today | Human | Not built |
+|---|---|---|---|
+| 1 Readability | English: Flesch-Kincaid grade, words per sentence, rare-word share (NGSL). Japanese: kanji ratio, characters per sentence, non-joyo share, **new in 0.2:** mean run length per script (kanji, hiragana, katakana), tooten per sentence, and the Tateisi RS index (relative only) | read-aloud tests with real readers | a Japanese word-frequency rarity share (no shippable open list); a measure fitted to Bible texts |
+| 2 Usability | verse numbering complete, marks added words, open licence, source known | layout, notes, study helps, print and app | any use of the text in practice |
+| 3 Original context | 25 context markers (standard name kept or not) | whether history is kept and explained | a larger marker set (25 verses is small) |
+| 4 Target context | archaic-form share (English), classical-form markers (Japanese) | naturalness ratings by native readers | any measure of idiom or register |
+| 5 Possible doctrinal error | none, by design | 43 creed and 30 cross checks: **every answer is unrated**; sheet flow and import built in 0.2 | the checks are themselves an AI draft that no person has reviewed |
+| 6 Faithfulness | verse coverage, marked additions, alignment coverage (BSB, ULT, UST); **new in 0.2:** unlinked Greek content words (BSB, ULT, UST), bracketed additions (BSB), length outliers per Greek word (every NT text) | verse by verse against Greek and Hebrew | omission and addition counts for WEB, KJV and the Japanese texts (no open alignment); the OT; the Kougo-yaku draft alignment is not used |
+
+Weak points to know: all human parts are unrated for every text; the six dimensions have different strengths (1, 3, 4
+and 6 have only proxies); texts with no open alignment (WEB, KJV, Japanese) have no omission signal beyond the length
+outliers; ASV, NET, STEPANO and the MTS pilots were last run under engine 0.1.0 because their text is not in this
+repo's importer (hub private folder or another branch), so the 0.2 measures are blank for them.
+
+### Searched and reused (2026-11-28)
+
+| Looked for | Found | Decision |
+|---|---|---|
+| A Japanese readability measure that is open and checkable | Tateisi, Ono, Yamada, "A Computer Readability Formula of Japanese Texts for Machine Scoring", COLING 1988 (aclanthology.org/C88-2135): surface features only (run lengths per script, sentence length, tooten ratio), no dictionary. jReadability (Lee and Hasebe, jreadability.net; an unofficial pip port exists): needs a morphological analyser and, per this rubric's 0.1 note, research and education terms. Obi-style models need MeCab or SudachiPy. | Reused the 1988 paper's features, which need only the text (no new dependency). Not used: jReadability (terms, and dependency on a tokeniser). The paper prints RS with coefficients that do not give a mean of 50 on any text here; the coefficients quoted in later Japanese work were not checked against the primary source, so RS is reported as a relative index only (see `readability.script_runs`). |
+| Faithfulness tools | SIL AQuA (private beta, account by request; word alignment between draft and source, not published as a library), Greek Room, Clear Bible MACULA and Clear Alignments, SIL sil-machine aligners (MIT), unfoldingWord and BSB alignment tables | Reused the BSB, ULT and UST alignments already in `data/ows.sqlite` (licences in the table above). sil-machine and MACULA would give an omission signal for WEB, KJV and the Japanese texts but need a heavier step (3rd party package, training on the 8 GB Air is not realistic): next step, not done. |
+| Length-ratio check against the Greek | A standard sanity check in translation quality estimation (length ratio outliers) | Built as `length_ratio_pointers`: robust z-score on log(length per Greek word); pointers only, never an error count. |
+| Review flow | Scripture Forge community checking questions (Paratext notes) | Not built in 0.2 (needs the optional step noted above); the CSV sheet now has an import path so answers are recorded the same way whatever the tool. |
+
 ## How anyone re-runs and verifies it
 
 1. `scripts/fetch_data.sh` downloads the open sources (STEPBible TAGNT/TAHOT, BSB tables, ULT, UST, WEB, KJV,
@@ -130,6 +158,13 @@ Japanese (automatic):
 - Non-常用 kanji share: kanji outside the 2010 常用漢字表 / all kanji. The 4 common variants Unihan maps to a 常用
   character (剥, 𠮟 and so on) count as 常用. Bias to know: 文語訳 is keyed in old character forms (旧字体: 萬, 禮),
   which are outside the list even when the word is easy, so its share is high partly for that reason.
+- Run features (0.2): a run is a maximal string of one script (kanji with 々, hiragana, katakana with the long-vowel
+  mark, Latin letters). Reported: mean run length in kanji, hiragana and katakana, tooten (、) per sentence, letters per
+  sentence, and `tateisi_rs_relative`, the RS index of Tateisi, Ono and Yamada (COLING 1988) with the coefficients
+  `-0.12 ls -1.37 la +7.4 lh -23.18 lc -5.4 lk -4.67 cp +115.79` (higher is easier). Those coefficients are as quoted in
+  later Japanese work and were not checked against the primary source in this build; the COLING print gives different
+  ones that do not reproduce a mean of 50. So RS only orders texts. Long kanji runs and many tooten are the checked
+  facts behind it. It was fitted on technical prose of 1988, not on scripture or on children.
 - No Japanese word-frequency list is used: there is no public-domain list that can be shipped and checked, so a
   rare-word share for Japanese is not reported.
 
@@ -193,7 +228,12 @@ There is no automatic score, by design. The engine builds review sheets; people 
   with a keyword hint (does a word the check is about appear at all). The hint only points; it is never an answer. A
   target whose text may not be published shows its reference only; `--private` puts full text in
   `data/bench-texts/review/` (gitignored) for a reviewer on this machine.
-- Recording answers: `bench/text/reviews/<id>.json`:
+- Sheet to record, in order: write the sheet, a reviewer answers in a spreadsheet (answer, note, initials), then
+  `python3 -m bench.text.engine.review --import filled.csv --dry-run` checks every row and
+  `--import filled.csv` records it. A `no` or `ambiguous` needs a note, a row with an unknown item or answer rejects the
+  whole sheet, and importing the same sheet twice records nothing twice. Each sheet has a `groundtruth_status` column
+  saying the checks are an AI draft no person has yet reviewed.
+- Recording answers by hand: `bench/text/reviews/<id>.json`:
 
       {"target": "kjv",
        "reviews": [{"item": "cr-jhn-1-1", "answer": "yes", "note": "", "reviewer": "initials", "date": "2026-11-30"}]}
@@ -221,6 +261,14 @@ Automatic:
   word-by-word alignment links to some English word, with the 25 lowest verses listed. This is **not an omission
   count**: ULT and UST follow the UGNT, not NA28, Strong's numbering differs in places, and a meaning-based text
   (UST) renders some words through a phrase linked elsewhere. Low verses are pointers for a person.
+- Unlinked content words (0.2, BSB, ULT, UST): Greek nouns, verbs, adjectives and adverbs of the NA28 text (TAGNT)
+  that the alignment links to no English word, as a share and with the 25 verses holding most. A pointer, with the same
+  cautions as alignment coverage; a person reads the verse.
+- Bracketed additions (0.2, BSB): share of the alignment's English that BSB brackets as supplied for clarity.
+- Length outliers (0.2, every text with NT verses): per verse, size (English words, Japanese characters) per Greek word,
+  as a robust z-score against the same text's own median; verses at |z| above 3 are counted and the 15 shortest and 15
+  longest are listed. A short verse may leave something out, a long one may explain; Greek editions also differ in
+  length at some verses (Mark 16:8 always comes up). It shows where to look, nothing more.
 - Not measured where no open alignment exists (WEB, KJV, JPNM, 文語訳). The 口語訳 alignment in this repo is an
   unreviewed machine draft that must not be published, so BB does not use it.
 
@@ -237,7 +285,15 @@ index already exists and is cited and linked, not rebuilt; BB-Screen adds only t
 BB-Screen shares this rubric's ground truth (creed and cross checkpoints, verse references, labels, review design)
 and will live in `bench/screen/` (README only for now).
 
-## What is unrated in 0.1
+## Publishing the numbers (off by default)
+
+`scripts/bench_section.py` builds a "Draft numbers so far" section for the Translation Benchmark page: one card per
+text, six dimensions side by side, never added, no ranking and no verdict words, only texts whose licence allows
+publishing, only numbers (no verse text, no human answers). The switch `SHOW_BENCH_RESULTS` is False: publishing numbers
+about named translations is Kentaro's decision. When it is True the build adds the section before "Who decides",
+rewords the two lines that say no rating is published, and merges the section's Japanese strings into `i18n/ja.json`.
+
+## What is unrated (0.1 and 0.2)
 
 BB-Screen is not built. In BB-Text: all human parts of all six dimensions, all 43 creed checks and all 30 cross checks for every target. Every ground-truth
 item is itself a draft until a person reviews it.

@@ -7,16 +7,28 @@ A keyword hint says whether a word the check is about appears; it only points th
 a verdict. Without --private, a target whose licence does not allow publishing its text shows its reference only.
 With --private the full text goes to data/bench-texts/review/ (gitignored), for a reviewer on this machine.
 
-Answers are recorded in bench/text/reviews/<id>.json (see bench/RUBRIC.md); bench.run summarises them.
+Answers are recorded in bench/text/reviews/<id>.json (see bench/RUBRIC.md); bench.run summarises them. A reviewer
+fills the CSV in a spreadsheet (answer, note, reviewer initials) and the filled sheet is read back with
+
+    python3 -m bench.text.engine.review --import filled.csv [--reviewer AB] [--date 2026-12-01] [--dry-run]
+
+which checks every row (known item, known answer, a note for every `no` and `ambiguous`, a reviewer) and writes the
+answers into reviews/<id>.json; a sheet with any bad row is rejected whole, so nothing half-recorded is left behind.
+Every sheet carries the column `groundtruth_status`: the 43 creed and 30 cross checks are an AI draft that no person
+has yet reviewed, and answers to them are answers to a draft until a person confirms the checks themselves.
 """
 import argparse
 import csv
+import datetime
+import json
 import os
 import sys
 
 from . import textio
 
 SETS = {'creeds': 'creeds.json', 'cross': 'cross.json'}
+ANSWERS = ('yes', 'no', 'ambiguous', 'na')
+DRAFT_LABEL = 'AI draft: no person has reviewed this check yet'
 
 
 def hint_found(item, language, text):
@@ -49,7 +61,7 @@ def build_rows(targets, texts, which=('creeds', 'cross')):
 
 def write_sheet(rows, path, private):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    cols = ['set', 'item', 'ref', 'target', 'keep', 'allowed_ambiguity', 'text', 'keyword_hint', 'answer', 'note',
+    cols = ['set', 'item', 'ref', 'target', 'groundtruth_status', 'keep', 'allowed_ambiguity', 'text', 'keyword_hint', 'answer', 'note',
             'reviewer', 'date']
     with open(path, 'w', encoding='utf8', newline='') as f:
         w = csv.writer(f)
@@ -61,18 +73,84 @@ def write_sheet(rows, path, private):
                 text, answer = r['text'], ''
             else:
                 text, answer = '[text not published: licence; open it in your own copy at %s]' % r['ref'], ''
-            w.writerow([r['set'], r['item'], r['ref'], r['target'], r['keep'], r['allowed_ambiguity'], text,
+            w.writerow([r['set'], r['item'], r['ref'], r['target'], DRAFT_LABEL, r['keep'], r['allowed_ambiguity'], text,
                         r['keyword_hint'] if (private or r['can_publish_text']) else '', answer, '', '', ''])
     return path
 
 
+def import_sheet(path, reviews_dir=None, reviewer=None, date=None, dry_run=False):
+    """Read a filled sheet. Returns (accepted_count, problems). Writes nothing if there is any problem or dry_run."""
+    reviews_dir = reviews_dir or textio.REVIEWS
+    date = date or datetime.date.today().isoformat()
+    known = {}
+    for s_, fn in SETS.items():
+        for item in textio.load_json(fn)['items']:
+            known[item['id']] = item
+    problems, per_target = [], {}
+    with open(path, encoding='utf8', newline='') as f:
+        for n, row in enumerate(csv.DictReader(f), 2):
+            ans = (row.get('answer') or '').strip().lower()
+            who = (row.get('reviewer') or reviewer or '').strip()
+            if not ans:
+                continue
+            if ans == 'na' and not who:
+                continue  # pre-filled by the sheet for a verse the target does not have
+            item, target = (row.get('item') or '').strip(), (row.get('target') or '').strip()
+            if item not in known:
+                problems.append('row %d: unknown item %r' % (n, item))
+            elif row.get('ref') and row['ref'] != known[item]['ref']:
+                problems.append('row %d: item %s is %s, the sheet says %s' % (n, item, known[item]['ref'], row['ref']))
+            if not target or not all(c.isalnum() or c == '-' for c in target):
+                problems.append('row %d: no target id' % n)
+            if ans not in ANSWERS:
+                problems.append('row %d: answer %r is not one of %s' % (n, ans, ', '.join(ANSWERS)))
+            if not who:
+                problems.append('row %d: no reviewer initials (column reviewer, or --reviewer)' % n)
+            note = (row.get('note') or '').strip()
+            if ans in ('no', 'ambiguous') and not note:
+                problems.append('row %d: a %r answer needs a note saying what was lost or why' % (n, ans))
+            per_target.setdefault(target, []).append({'item': item, 'answer': ans, 'note': note, 'reviewer': who,
+                                                      'date': (row.get('date') or '').strip() or date})
+    count = sum(len(v) for v in per_target.values())
+    if problems or dry_run:
+        return count, problems
+    os.makedirs(reviews_dir, exist_ok=True)
+    for target, new in per_target.items():
+        p = os.path.join(reviews_dir, target + '.json')
+        cur = {'target': target, 'reviews': []}
+        if os.path.exists(p):
+            with open(p, encoding='utf8') as f:
+                cur = json.load(f)
+        have = {(r.get('item'), r.get('reviewer'), r.get('answer'), r.get('note'), r.get('date')) for r in cur['reviews']}
+        for r in new:
+            if (r['item'], r['reviewer'], r['answer'], r['note'], r['date']) not in have:
+                cur['reviews'].append(r)
+        with open(p, 'w', encoding='utf8') as f:
+            json.dump(cur, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+    return count, problems
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Write a human review sheet (CSV) for creed and cross checks.')
-    ap.add_argument('ids', nargs='+')
+    ap.add_argument('ids', nargs='*')
+    ap.add_argument('--import', dest='import_path', help='read a filled sheet into bench/text/reviews/')
+    ap.add_argument('--reviewer', default=None)
+    ap.add_argument('--date', default=None)
+    ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--set', default='all', choices=['creeds', 'cross', 'all'])
     ap.add_argument('--private', action='store_true', help='include all text; writes under data/bench-texts/review/')
     ap.add_argument('--out', default=None)
     a = ap.parse_args(argv)
+    if a.import_path:
+        n, problems = import_sheet(a.import_path, reviewer=a.reviewer, date=a.date, dry_run=a.dry_run)
+        for p in problems:
+            print('problem:', p)
+        print('%d answers %s' % (n, 'rejected (fix the rows above, nothing written)' if problems else
+                                 ('checked, not written (--dry-run)' if a.dry_run else 'recorded')))
+        return 1 if problems else 0
+    if not a.ids:
+        ap.error('give target ids, or --import FILE')
     targets = [textio.load_target(t) for t in a.ids]
     texts = {}
     for m in targets:
