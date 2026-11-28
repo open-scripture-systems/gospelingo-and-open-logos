@@ -715,7 +715,7 @@ window.WS = (function () {
     $('layLabel').textContent = t('layout');
     var big = document.documentElement.classList.contains('owsbig');
     $('bigText').querySelector('.lbl').textContent = t(big ? 'bigOff' : 'big');
-    $('bigText').setAttribute('aria-label', t(big ? 'bigOff' : 'big')); $('bigText').setAttribute('aria-pressed', String(big));
+    $('bigText').setAttribute('aria-pressed', String(big));   /* its name is its own text; the Aa glyph is hidden from screen readers */
     $('draftBanner').hidden = !state.align || !covers('grc');  /* the draft alignment is New Testament only: no banner on an Old Testament chapter */ $('draftBanner').textContent = t(window.WS_SITE ? 'bannerSite' : 'banner');
     document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)); });
     var pick = $('layoutPick');

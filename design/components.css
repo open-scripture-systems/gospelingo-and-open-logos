@@ -97,6 +97,7 @@ a.ows-chip:hover { border-color: var(--accent); }
 .ows-more > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-sm);
   cursor: pointer; list-style: none; color: var(--ink); font: 650 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); }
 .ows-more > summary::-webkit-details-marker { display: none; }
+.ows-more:not([open]) > :not(summary) { display: none; }  /* closed means gone, in every browser */
 .ows-more > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin-right: 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
   transform: rotate(-45deg); transition: transform .15s ease; }
 .ows-more[open] > summary::before { transform: rotate(45deg); }
