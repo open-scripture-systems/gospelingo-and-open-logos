@@ -6,7 +6,7 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
 | File | What it is |
 |---|---|
 | `tokens.css` | The one source of truth: every color (light and dark), font, type size, space, radius, focus ring and touch size. |
-| `components.css` | Shared classes (`ows-` prefix) for hand-written pages: buttons, cards, verse blocks, word chips, labels, tables, notes, draft banner, feature panel. |
+| `components.css` | Shared classes (`ows-` prefix) for hand-written pages and the Study Workspace: buttons, cards, verse blocks, word chips, labels, tables, select, menu, notes, draft banner, feature panel. |
 | `components.md` | Each component: when to use it, its markup, its accessibility rules. |
 | `gallery.html` | Live examples of everything. Published at `/design/` with the real header and footer. |
 | `color-baseline.json` | Colors outside the tokens still left in older tool files. The numbers may only go down. |
@@ -37,6 +37,10 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
   script swaps them). A page written first in Japanese, or text the strings file cannot hold, puts both languages in the
   page: `<div class="ows-en">...</div><div class="ows-ja" lang="ja">...</div>`; the switch shows one.
 - **Color:** only `var(--token)`. Meaning colors: `--scripture`, `--added`, `--conflict`, `--draft-*`. Main buttons: `--brand`.
+  Study marks (the verse in view, the word picked, differences, note highlights): `--mark-*`, `--hl-*`, `--accent-soft`;
+  checked by a person: `--ok`; the border of an input, select or button: `--field-line`.
+- **Many choices:** show the current one and keep the rest one step away: `ows-select` for one choice from a list,
+  `ows-more` for a named group that opens in place (see `components.md`). Search first, then one level of menus.
 - **Type:** `--body` for text, `--display` for headings, `--font-ui` for controls and labels, `--greek`, `--hebrew`,
   `--ja-serif` (Japanese Bible text), `--ja-sans` (Japanese interface), `--mono` (Strong's numbers, codes).
   Sizes: `--fs-sm` 14 (the floor), `--fs-base` 16, `--fs-md` 18, `--fs-lg` 22, `--fs-xl` 28, `--fs-display` 30 to 46.
@@ -56,7 +60,7 @@ English, Japanese and larger text sit together at the top right of the header of
 - Below 480 pixels (600 in larger text) the header stacks: the controls stay on the first row at the right, the home
   button and name go below them.
 - The Study Workspace keeps its own three-way language switch (日本語, EN, 日英) and its own larger text rules, in the
-  same top right place.
+  same top right place, drawn like the shared controls (ink outline, pill shape, the current choice filled with ink).
 
 **Decision (2026-11-25):** "fixed in the top right corner" means a fixed place, not `position: fixed`. A floating cluster
 would cover reading text on a 320 pixel phone and fight the workspace's full-height layout and the updates notice. The
@@ -82,8 +86,8 @@ What the site did before this folder existed, and what changed:
 1. **Three palettes.** The shared chrome (`build_site.py`) set paper `#f3f1f1` and accent `#0069a8`; the tool shelf and the
    tool templates set their own (`#f3f5f7`, `#2f62ad`); the Study Workspace sets a third (`#f6f4ee`, `#1d5fa8`). The chrome's
    came last, so it is what rendered on the tool pages and the group pages. Those rendered values are now `tokens.css`.
-   The template palettes are dead code under the tokens and stay counted in the baseline; the workspace keeps its own
-   palette for the app (its chrome uses the tokens).
+   The template palettes are dead code under the tokens and stay counted in the baseline; the workspace kept its own
+   palette for the app until 2026-11-28 (see the update below).
 2. **Hard-coded colors** on the group pages (navy `#1f3a5f` buttons), the tool shelf's workspace card, the feedback button
    and the updates notice. All now come from tokens (`--brand`, `--feature-*`, `--ows-*`).
 3. **Controls in different places.** On tool pages the language and text buttons wrapped below the home link on phones;
@@ -96,7 +100,15 @@ What the site did before this folder existed, and what changed:
 8. **The updates notice's focus ring** was dark blue on dark navy in dark mode; it is now amber there.
 9. **Radius** varied (12, 16, 24 pixels) without a rule. The rule is above (Shape).
 
-Known gaps, left as they are: the tool templates' own styles (counted in the baseline), the workspace palette, and the
+**Update, 2026-11-28: the Study Workspace joined the system.** Its own palette (warm paper `#f6f4ee`, accent `#1d5fa8`, its
+own slice and draft colors) is gone: `frontends/workspace/app.css` sets no color value, only aliases of the tokens, in
+light and dark, and is no longer in the baseline. The colors it needed that had no token (the study marks, `--ok`,
+`--accent-soft`, `--field-line`) were added to `tokens.css` with their contrast tested. Its tiles (dockview) take paper,
+sheet, ink and rules from the tokens. Its type floor is 14 pixels except furigana, which is half the size of the text
+it reads. Its many buttons became a version picker in each text tile, four menus in the rail and one options menu a
+tile (`ows-select`, `ows-more`). Still its own: the tile and tab geometry, and the Word Study rings.
+
+Known gaps, left as they are: the tool templates' own styles (counted in the baseline), and the
 Freedom Bible review page (`jpnm-review/`), which is built apart and lives only on the live site with the older single
 language button (the shared language script still runs it).
 

@@ -19,6 +19,11 @@ PAIRS = [
     ('--ows-notice-ink', '--ows-notice-bg', 4.5),
     ('--focus', '--paper', 3), ('--focus', '--sheet', 3), ('--ows-notice-focus', '--ows-notice-bg', 3), ('--ows-fab-focus', '--ows-fab-bg', 3),
     ('--sheet', '--ink', 4.5),  # a pressed header control: sheet-colored text on ink
+    # study marks (the Study Workspace): full-ink text on each tint, the accent on its soft tint, control borders
+    ('--ink', '--accent-soft', 4.5), ('--ink-2', '--accent-soft', 4.5), ('--accent', '--accent-soft', 4.5), ('--on-accent', '--accent', 4.5),
+    ('--ink', '--mark-verse', 4.5), ('--ink-2', '--mark-verse', 4.5), ('--accent', '--mark-verse', 4.5), ('--ink', '--mark-same', 4.5),
+    ('--ink', '--mark-hit', 4.5), ('--ink', '--mark-diff', 4.5), ('--ok', '--sheet', 4.5), ('--ok', '--paper', 4.5),
+    ('--draft-ink', '--sheet', 4.5), ('--draft-ink', '--paper', 4.5), ('--field-line', '--sheet', 3), ('--field-line', '--paper', 3),
 ]
 
 
@@ -79,6 +84,30 @@ class DesignTests(unittest.TestCase):
 
     def test_lint_passes_on_the_repository(self):
         self.assertEqual(check_design.check_colors(), [])
+
+    def test_the_workspace_has_no_palette_of_its_own(self):
+        with open(os.path.join(ROOT, 'frontends', 'workspace', 'app.css'), encoding='utf8') as f:
+            css = f.read()
+        self.assertEqual(check_design.literal_colors(css), [])          # every color is a token
+        for own in ('--ink:', '--accent:', '--s1:', '--paper:', '--sheet:'):
+            self.assertNotIn(own, css)                                   # and no token is given another value
+        with open(os.path.join(ROOT, 'design', 'color-baseline.json'), encoding='utf8') as f:
+            self.assertNotIn('frontends/workspace/app.css', f.read())
+        with open(os.path.join(ROOT, 'frontends', 'workspace', 'index.html'), encoding='utf8') as f:
+            page = f.read()
+        self.assertLess(page.index('href="tokens.css"'), page.index('href="app.css"'))
+
+    def test_select_and_menu_components_are_in_the_system(self):
+        with open(os.path.join(ROOT, 'design', 'components.css'), encoding='utf8') as f:
+            css = f.read()
+        with open(os.path.join(ROOT, 'design', 'gallery.html'), encoding='utf8') as f:
+            gallery = f.read()
+        with open(os.path.join(ROOT, 'design', 'components.md'), encoding='utf8') as f:
+            doc = f.read()
+        for cls in ('ows-select', 'ows-more'):
+            self.assertIn('.' + cls, css)
+            self.assertIn('class="' + cls, gallery)
+            self.assertIn(cls, doc)
 
     def test_shared_controls_have_both_languages_and_larger_text(self):
         import site_parts
