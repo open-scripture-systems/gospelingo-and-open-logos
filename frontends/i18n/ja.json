@@ -536,7 +536,6 @@
   "Type and fonts": "文字と書体",
   "We build free software tools that bring people closer to Jesus, starting with Japan.": "人々がイエスにもっと近づくための、無料のソフトウェアを作っています。まずは日本から。",
   "Bible study software in English is far ahead of what exists in Japanese. We are working to close that gap.": "聖書を学ぶためのソフトウェアは、英語のものに比べて、日本語のものがずっと少ないのが現状です。私たちはその差を埋めるために働いています。",
-  "Everything here is free and under open licences, and it is built by volunteers. We use AI together with each person's skills in language, software and design, to build a digital ministry that first serves Japanese churches in the U.S. and churches in Japan. We hope it can serve other churches after that.": "ここにあるものはすべて無料で、オープンライセンスで公開しています。作っているのはボランティアです。AI と、一人ひとりの言語・ソフトウェア・デザインの力を合わせて、まずアメリカにある日本語教会と日本の教会に仕えるデジタル宣教の働きを作っています。その先で、ほかの教会にも役立つことを願っています。",
   "In one phrase: “Logos for Japan”. A free study workspace and single tools for reading the Bible beside the Greek and Hebrew, in Japanese and English. A prototype, with a demo video of about 5 minutes.": "ひとことで言えば「日本のための Logos」。聖書をギリシア語・ヘブライ語と並べて読むための、無料のスタディ・ワークスペースと個別の道具です。日本語と英語で使えます。試作段階で、約5分のデモ動画があります。",
   "A review of the Japanese Freedom Bible (eBible.org id jpnm), a public domain translation that is still a draft, against the Byzantine Greek text. AI drafted each row, and a person checks each row before it goes to the publisher, eBible.org.": "日本語のフリーダム・バイブル（eBible.org の ID は jpnm）を、ビザンチン型のギリシア語本文と照らして見直す取り組みです。フリーダム・バイブルはパブリックドメインの翻訳で、まだ草案です。各行は AI が下書きし、発行元の eBible.org に送る前に、人が一行ずつ確かめます。",
   "Source: the Japanese Freedom Bible on eBible.org": "出典：eBible.org のフリーダム・バイブル",
@@ -548,7 +547,6 @@
   "“Logos for Japan” is only a comparison, to say what kind of tool this is. Logos is a trademark of its owner. We are not affiliated with Logos Bible Software and use none of its content.": "「日本のための Logos」は、どのような道具かを伝えるためのたとえにすぎません。Logos は権利者の商標です。私たちは Logos Bible Software とは関係がなく、その内容も一切使っていません。",
   "“Logos for Japan”": "「日本のための Logos」",
   "Working with other teams": "ほかのチームとの協力",
-  "We share what we find and what we make with Bible software teams in the U.S.": "見つけたことと作ったものは、アメリカの聖書ソフトウェアのチームと分かち合います。",
   "Collaborate with us": "私たちと協力する",
   "The projects that were in the Lab are now listed with our other projects on the home page, marked as drafts.": "ラボにあった取り組みは、ホームのほかの取り組みと一緒に、「下書き」と表示して載せています。",
   "See all our projects": "取り組みをすべて見る",
@@ -566,7 +564,20 @@
   "A project that is a draft": "下書き段階の取り組み",
   "One or two sentences on what it is.": "それが何かを一、二文で。",
   "Source: where the text comes from": "出典：本文の出どころ",
-  "The home page is shorter and starts with what we are for: free software tools that bring people closer to Jesus, starting with Japan. The projects that were in the Lab are now in the one list of projects, marked as drafts, and each of their pages lists the work made so far. The Japanese Strong's concordance card opens its draft for one word in Word Study.": "ホームを短くし、最初に目的を書きました。人々がイエスにもっと近づくための無料のソフトウェアを、まず日本から作ります。ラボにあった取り組みは、取り組みの一覧に「下書き」と表示してまとめ、それぞれのページに、これまでに作ったものを載せました。日本語のストロング・コンコルダンスのカードからは、語句研究で一語の下書きを開けます。"
+  "The home page is shorter and starts with what we are for: free software tools that bring people closer to Jesus, starting with Japan. The projects that were in the Lab are now in the one list of projects, marked as drafts, and each of their pages lists the work made so far. The Japanese Strong's concordance card opens its draft for one word in Word Study.": "ホームを短くし、最初に目的を書きました。人々がイエスにもっと近づくための無料のソフトウェアを、まず日本から作ります。ラボにあった取り組みは、取り組みの一覧に「下書き」と表示してまとめ、それぞれのページに、これまでに作ったものを載せました。日本語のストロング・コンコルダンスのカードからは、語句研究で一語の下書きを開けます。",
+  "Our vision: to bring to Japan, through software, the depth of Bible study that exists in English: the original languages, the culture and the history. We want to connect those who build Bible software in the U.S. with churches in Japan and Japanese churches in the U.S., so that these churches can reach the people of Japan.": "私たちのビジョン：英語圏にある聖書の学びの深さ（原語、文化、歴史）を、ソフトウェアを通して日本に届けること。アメリカで聖書ソフトウェアを作る人たちと、日本の教会、アメリカにある日本語教会をつなぎ、教会が日本の人々に届くための力になりたいと願っています。",
+  "Everything here is free and under open licences. Today it is built by volunteers, using AI together with each person's skills in language, software and design. In time we hope to be supported by donations, so that this can be a long-term mission: a digital ministry.": "ここにあるものはすべて無料で、オープンライセンスで公開しています。いまはボランティアが、AI と、一人ひとりの言語・ソフトウェア・デザインの力を合わせて作っています。いずれは献金で支えられる形にして、長く続く宣教の働き（デジタル宣教）にしたいと願っています。",
+  "We share what we find and what we make with those who build Bible software in the U.S., and we want to connect them with churches in Japan and Japanese churches in the U.S.": "見つけたことと作ったものは、アメリカで聖書ソフトウェアを作る人たちと分かち合います。そして、その人たちと、日本の教会、アメリカにある日本語教会をつなぎたいと願っています。",
+  "See our projects": "取り組みを見る",
+  "Other ways to help": "ほかの関わり方",
+  "Own a project": "取り組みの責任者になる",
+  "Each of these projects needs an owner, a person who carries it week to week: the study tools of the Word of God Workshop, the Japanese Strong's concordance, the Translation Benchmark, and the Translation System.": "次の取り組みには、それぞれ責任者（毎週その取り組みを担う人）が必要です。みことば工房の学びの道具、日本語のストロング・コンコルダンス、翻訳ベンチマーク、翻訳システム。",
+  "For the study tools we are looking for a full stack engineer who would lead the engineering, and a designer who works with AI coding tools.": "学びの道具については、開発全体を率いるフルスタックのエンジニアと、AI のコーディングツールを使って仕事をするデザイナーを探しています。",
+  "Advise or partner": "助言する・協力する",
+  "If you have built Bible software, led a translation project, or serve a church in Japan or a Japanese church in the U.S., your advice would help us build the right things.": "聖書ソフトウェアを作ったことのある方、翻訳の取り組みを率いたことのある方、日本の教会やアメリカにある日本語教会で仕えている方。みなさんの助言は、正しいものを作る助けになります。",
+  "Connect us": "人や団体を紹介する",
+  "Introduce us to people who build Bible software, or help us understand the licence of a text or a tool, so that what we use is used rightly.": "聖書ソフトウェアを作っている人たちを紹介してくださる方、また本文や道具のライセンスを理解する手助けをしてくださる方。使うものを正しく使うためです。",
+  "For any of these, choose Something else on the form, and tell us which one and about how much time you can give.": "どれかに当てはまる方は、フォームで「その他」を選び、どれに当たるかと、使えるおおよその時間をお書きください。"
  },
  "patterns": [
   [
