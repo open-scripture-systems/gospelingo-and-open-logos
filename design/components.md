@@ -117,6 +117,30 @@ section (when it was last checked, a licence).
 At the top of anything machine-made or unchecked, before the content it describes. Say what is a draft and who has not
 checked it yet; promise nothing about when.
 
+## Statement box
+
+```html
+<div class="ows-statement">
+  <p class="ows-statement-main">We build free software tools that bring people closer to Jesus, starting with Japan.</p>
+  <p>One or two plain sentences that say why.</p>
+</div>
+```
+
+The one sentence a page or the group is for, first on the page, before any button. At most one per page, one main
+sentence, and no more than two supporting sentences. It is text, not a link.
+
+## A card with a label
+
+```html
+<li class="ows-card"><h3><a href="...">Translation Benchmark</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+  <p>One or two sentences.</p>
+  <p class="ows-card-src"><a href="...">Source: where the text comes from</a></p></li>
+```
+
+When a card needs a label (Draft, Being built) or a second link (a source), the card is not itself a link: the name in
+the heading is the link, the label sits beside it as a word, and the rest is text. Use it for a whole list, not for one
+card among link cards.
+
 ## Feature panel
 
 `<div class="ows-feature">` with a heading, a sentence and one `ows-btn`: one thing shown as an app (the Study Workspace

@@ -662,6 +662,9 @@ class Page(unittest.TestCase):
         self.assertNotIn("口語訳", page.text_content("svg.rings"))  # and no Kougo-yaku ring or column
         self.assertNotIn("口語訳", page.inner_text("table.occ thead"))
         self.assertFalse(any("ws-align" in u for u in self.requests))
+        # two diagrams: English drawn, Japanese says it is hidden and offers the switch
+        self.assertEqual(page.eval_on_selector_all(".ringpair svg.rings", "ns => ns.map(n => n.dataset.ring)"), ["en"])
+        self.assertEqual(page.locator('.ringcol.off[data-ring="ja"] [data-flag-on]').count(), 1)
         self.assertGreaterEqual(page.locator('.iw.same[data-s="G3056"]').count(), 4)
         # flag on: draft banner, Japanese links, concordance renderings
         page.check("#alignFlag")
@@ -685,6 +688,11 @@ class Page(unittest.TestCase):
         page.wait_for_selector("svg.rings path.slice")
         self.assertEqual(page.eval_on_selector_all("svg.rings .ringname", "ns => ns.map(n => n.textContent)"),
                          ["TAGNT", "UST", "ULT", "BSB", "口語訳"])
+        # the English diagram and the Japanese diagram, each with its legend; the Japanese one in the draft box
+        self.assertEqual(page.eval_on_selector_all(".ringpair svg.rings", "ns => ns.map(n => n.dataset.ring)"), ["en", "ja"])
+        self.assertEqual(page.eval_on_selector_all(".ringpair .ringcol", "ns => ns.map(n => n.querySelectorAll('.wlg').length)"), [1, 1])
+        self.assertIn("口語訳", page.inner_text('.ringcol.draft[data-ring="ja"] .tag'))
+        self.assertEqual(page.eval_on_selector_all('svg.rings[data-ring="ja"] .ringname', "ns => ns.map(n => n.textContent)"), ["口語訳"])
         self.assertIn("329", page.text_content("svg.rings .center-n"))
         page.click('.wlg button[data-label="message"]')         # pick a rendering: the ledger narrows to it
         page.wait_for_selector("svg.rings.dim")
