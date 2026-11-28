@@ -14,7 +14,10 @@ quote them as Scripture.
   The drafts in `drafts/` were written by hand in a Claude Code session (Claude Opus 5.5) following
   `mts/prompts/render_v1.md` with the same inputs and output shape, then checked with `render.validate()`.
   Running `render.py` on the same inputs later will give different wording; compare them.
-- Stage (e): pending.
+- Stage (e): blank review sheets in `review/` (one per passage and reader); no reviewer is named and no verse is
+  reviewed yet (`python3 -I mts/review.py status`).
+- John 3:16-21 was added at stage (a) and (b) only (`stage_b/Jhn.3.16-21.json`), for the Japanese seeker profile;
+  no draft was written for it.
 
 ## Files
 
@@ -27,12 +30,13 @@ quote them as Scripture.
 | `CHECKS.md` | Every creed and cross checkpoint answered per draft; at the top, everything a human must confirm |
 | `drafts/` | Stage (d) as JSON, in the prompt's output shape |
 | `stage_b/` | Stage (a)+(b) as JSON |
+| `review/` | Stage (e): blank review sheets, how to fill them in, and (once a reviewer imports one) `decisions.jsonl` |
 | `build_pilot.py` | Rebuilds the JSONL and markdown from `stage_b/` and `drafts/` |
 
 ## Questions for Kentaro and the reviewers (pilot level)
 
 1. Base text: NA28 (used here) or the Byzantine text (used as master in the repo's JPNM review)? `meaning.py --base Byz`
-   switches the words (not yet the word order, see METHOD.md); the drafts would change at Mark 1:2, 1:10-11, 1:14, John 1:16, 1:18 and others.
+   switches the words and follows the Robinson-Pierpont 2005 word order (see METHOD.md); the drafts would change at Mark 1:2, 1:10-11, 1:14, John 1:16, 1:18 and others.
 2. Mark 1:2: TAGNT tags ἰδοὺ ("look") as absent from NA28 but present in NA27 and every other edition. NA27 and NA28
    normally agree in Mark, so this tag looks wrong. Not rendered here; check a printed NA28.
 3. Japanese register: です・ます for a seeker (used here) or the plain である style of most Bibles?
