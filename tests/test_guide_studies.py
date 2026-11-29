@@ -146,7 +146,7 @@ class GuideStudies(unittest.TestCase):
 
     def test_grammar_terms_panel(self):
         page = self.guided()
-        page.click('#rail [data-open="grammar"]')
+        tw.rail_open(page, "grammar")
         page.wait_for_selector(".gram .gterm")
         text = page.inner_text(".gram")
         self.assertIn("未完了過去", text)
@@ -163,7 +163,7 @@ class GuideStudies(unittest.TestCase):
 
     def test_reading_plan_shared_by_link(self):
         page = self.guided()
-        page.click('#rail [data-open="readplan"]')
+        tw.rail_open(page, "readplan")
         page.wait_for_selector(".rplan")
         page.click(".rplan .gteach summary")
         page.click('.rplan button[data-r="new"]')
@@ -201,7 +201,7 @@ class GuideStudies(unittest.TestCase):
         cases = page.evaluate("""() => ['λόγος','ἀγάπη','Ἰησοῦς','ἐκκλησία','ὕδωρ','ἄγγελος','πνεῦμα','ψυχή'].map(w => WS.kana(w).ja + '|' + WS.kana(w).en)""")
         self.assertEqual(cases, ["ロゴス|logos", "アガペー|agapē", "イエースース|iēsous", "エックレーシア|ekklēsia", "ヒュドール|hydōr",
                                  "アンゲロス|angelos", "プネウマ|pneuma", "プシュケー|psychē"])
-        page.click('#rail [data-open="greek"]')
+        tw.rail_open(page, "greek")
         page.wait_for_selector(".il .iw")
         page.locator('.iw[data-s="G3056"]').first.click()               # logos in John 1:1
         page.wait_for_selector(".wmenu")
@@ -209,7 +209,7 @@ class GuideStudies(unittest.TestCase):
         self.assertIn("ロゴス", card)
         self.assertIn("エラスムス式の目安", card)
         page.keyboard.press("Escape")
-        page.click('#rail [data-open="word"]')
+        tw.rail_open(page, "word")
         page.wait_for_selector(".ws .wfall")
         self.assertIn("ロゴス", page.inner_text(".ws .wsay"))
         self.assertIn("成り立ちから意味を決めること", page.inner_text(".ws .wfall"))
@@ -221,12 +221,12 @@ class GuideStudies(unittest.TestCase):
         page.evaluate("window.workspace.go('Gen', 1, 1)")
         page.click('.guide button[data-g="go"][data-i="4"]')               # the original-language step
         self.assertIn("ヘブライ語", page.inner_text(".guide .gact"))
-        page.click('#rail [data-open="grammar"]')
+        tw.rail_open(page, "grammar")
         page.wait_for_selector(".gram")
         text = page.inner_text(".gram")
         self.assertIn("新約だけ", text)
         self.assertNotIn("この章にはありません", text)
-        page.click('#rail [data-open="readplan"]')
+        tw.rail_open(page, "readplan")
         page.wait_for_selector(".rplan")
         page.click(".rplan .gteach summary")
         page.click('.rplan button[data-r="new"]')

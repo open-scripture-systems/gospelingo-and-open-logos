@@ -316,7 +316,10 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
     rep('<meta name="twitter:card" content="summary_large_image">\n', '<meta name="twitter:card" content="summary_large_image">\n' + BRAND_HEAD)
     rep('<span id="brandName">Word of God Workshop</span> <span>workspace</span>', '<a href="../" class="wsbrand" style="display:inline-flex;align-items:center;gap:8px">' + brand_mark('../', 26, 'osslogo osslogo-ws') + '<span id="brandName">Word of God Workshop</span></a> <span id="brandSub">ワークスペース（試作）</span>')
-    rep('<link rel="stylesheet" href="app.css">', TOKENS_STYLE + '<link rel="stylesheet" href="app.css">')
+    # A local run loads the design system through two links (frontends/workspace/tokens.css and components.css point at
+    # design/); the site carries both inline, like every other page.
+    rep('<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="app.css">',
+        TOKENS_STYLE + COMPONENTS_STYLE + '<link rel="stylesheet" href="app.css">')
     rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<script src="app.js"></script>')
     rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)

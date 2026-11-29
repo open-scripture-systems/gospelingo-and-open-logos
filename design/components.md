@@ -103,6 +103,34 @@ not yet checked by a person, Under construction for Lab pages.
 A caption always; `scope` on header cells. A wide table scrolls inside its box, never the page. On phones prefer cards
 (sources page) when there are more than three columns.
 
+## Select
+
+```html
+<select class="ows-select" aria-label="Bible version">
+  <optgroup label="Japanese"><option>Kougo-yaku (1954)</option>...</optgroup>
+  <optgroup label="English"><option>BSB</option>...</optgroup>
+</select>
+```
+
+One choice from a list too long to show: a Bible version, a book, a chapter, a layout. Always the native `<select>`
+(44 pixels high, a name from a `<label>` or `aria-label`), with `<optgroup>` when the list has kinds (versions by
+language). The closed control shows the current choice, so nothing else needs to say it. Not for several choices at
+once (use toggle buttons or checkboxes inside a menu) and not for commands (use buttons).
+
+## Menu that opens in place
+
+```html
+<details class="ows-more">
+  <summary>More tools<span class="ows-count">9</span></summary>
+  ...buttons or links...
+</details>
+```
+
+A named group of choices that stays closed until asked for: the native `<details>` and `<summary>`. The summary says
+what is inside in plain words, with a count (`ows-count`) when that helps. Keep the few things most readers use out in
+the open and put the rest behind one menu; one level only, never a menu inside a menu. If a page draws its menus again,
+it keeps each one open or closed as the reader left it and puts the keyboard focus back.
+
 ## Notes
 
 `<div class="ows-note"><p>...</p></div>` for context a reader may need; `<p class="ows-note-small">` for a line under a
