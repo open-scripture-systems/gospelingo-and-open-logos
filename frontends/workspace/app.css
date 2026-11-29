@@ -175,6 +175,15 @@ a { color: var(--accent); }
   --dv-tabs-and-actions-container-height: var(--tap); --dv-tabs-and-actions-container-font-size: var(--fs-sm);
 }
 .dv-tab.dv-active-tab .tab { box-shadow: inset 0 -3px 0 var(--accent); }
+/* Tab strips scroll sideways by touch, wheel or keyboard (dockview's native scrollbars option); the scrollbar itself is
+   hidden and a fade at an edge (.more-l, .more-r, set by app.js) shows that more tabs are there. The count button at
+   the right end (dockview's overflow list) still lists the tabs that are out of view. The chapter's counts row uses
+   the same cue on a phone. A mask only reads opacity, so the colour in the gradients is any opaque token. */
+.dv-tabs-container { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.dv-tabs-container::-webkit-scrollbar { display: none; }
+.dv-tabs-container.more-r, .legend.more-r { -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - 32px), transparent); mask-image: linear-gradient(to right, var(--ink) calc(100% - 32px), transparent); }
+.dv-tabs-container.more-l, .legend.more-l { -webkit-mask-image: linear-gradient(to left, var(--ink) calc(100% - 32px), transparent); mask-image: linear-gradient(to left, var(--ink) calc(100% - 32px), transparent); }
+.dv-tabs-container.more-l.more-r, .legend.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, var(--ink) 32px, var(--ink) calc(100% - 32px), transparent); mask-image: linear-gradient(to right, transparent, var(--ink) 32px, var(--ink) calc(100% - 32px), transparent); }
 .tabx { padding: 2px 6px; border-radius: 4px; color: var(--mute); cursor: pointer; font-size: var(--fs-base); }
 /* On a touch screen the tab strip is one touch target high and the x of a tab is a full-height target. (The theme
    above names the same height, but dockview's own theme rule comes later at the same weight, hence the longer name.) */
