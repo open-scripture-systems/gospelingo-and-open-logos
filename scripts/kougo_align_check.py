@@ -4,6 +4,7 @@ Usage:
   python3 -I scripts/kougo_align_check.py Jhn-01 [Jhn-02 ...]   check these batches
   python3 -I scripts/kougo_align_check.py --all                 check every batch that has an out file
   python3 -I scripts/kougo_align_check.py --all --build         also write data/kougo-align/kougo-nt-alignment.jsonl
+  add --text jpnm to check the Freedom Bible batches in data/jpnm-align (built into jpnm-nt-alignment.jsonl)
 
 A batch passes when every verse of the batch is present once, in order, every Greek number exists and is used
 at most once, and every Japanese run is found in the unaltered verse text.
@@ -15,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data" / "kougo-align"
+BUILT = "kougo-nt-alignment.jsonl"
 
 
 def load_batch(name):
@@ -134,8 +136,14 @@ def check(name):
 
 
 def main(argv):
+    global D, BUILT
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import kougo_align_prep
+    tid, D = kougo_align_prep.text_arg(argv)
+    BUILT = kougo_align_prep.ALIGN_TEXTS[tid]["built"]
+    _BOOK.clear()
     build = "--build" in argv
-    names = [a for a in argv if not a.startswith("--")]
+    names = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] != "--text")]
     if "--all" in argv:
         names = sorted(p.stem for p in (D / "out").glob("*.tsv"))
     all_rows, bad = [], 0
@@ -155,7 +163,7 @@ def main(argv):
         manifest = json.loads((D / "manifest.json").read_text(encoding="utf-8"))
         order = {m["batch"]: i for i, m in enumerate(manifest)}
         done = set(names)
-        with open(D / "kougo-nt-alignment.jsonl", "w", encoding="utf-8") as f:
+        with open(D / BUILT, "w", encoding="utf-8") as f:
             for r in all_rows:
                 f.write(json.dumps({k: r[k] for k in ("ref", "ja", "links")}, ensure_ascii=False) + "\n")
         print(f"wrote {len(all_rows)} verses from {len(done)} of {len(order)} batches")

@@ -1,11 +1,17 @@
-"""Prepare per-verse input for the draft word alignment of the 1954 Kougo-yaku New Testament to Greek.
+"""Prepare per-verse input for the draft word alignment of a Japanese New Testament to Greek.
+
+    python3 -I scripts/kougo_align_prep.py               the 1954 Kougo-yaku (data/kougo-align, as before)
+    python3 -I scripts/kougo_align_prep.py --text jpnm   the Freedom Bible (data/jpnm-align), same files and format
 
 Reads   data/raw/tagnt-*.txt (STEPBible TAGNT, CC BY 4.0) and data/raw/jpn-kougo/jpn-kougo.osis.xml
-        (Kougo-yaku 1954/1955, public domain, from seven1m/open-bibles).
-Writes  data/kougo-align/input/<BOOK>.jsonl, one verse per line:
+        (Kougo-yaku 1954/1955, public domain, from seven1m/open-bibles), or for --text jpnm
+        data/raw/jpnm/usfm/*jpnm.usfm (Freedom Bible, eBible.org jpnm, public domain, a draft translation).
+Writes  data/<text>-align/input/<BOOK>.jsonl (data/kougo-align for the Kougo-yaku), one verse per line:
         {"ref": "Jhn.1.14", "ja": "<verse text, unaltered, furigana markup removed>",
          "greek": [{"i": 1, "w": "Καὶ", "s": "G2532", "g": "and", "t": "NKO"}, ...]}
-        data/kougo-align/batches/<BOOK>-<nn>.txt, the same verses in a compact form for the aligner.
+        data/<text>-align/batches/<BOOK>-<nn>.txt, the same verses in a compact form for the aligner.
+The aligner follows research/kougo-alignment-guidelines.md for either text, and scripts/kougo_align_check.py
+checks its output (with the same --text).
 
 The Japanese text is never changed. Only markup is removed (ruby readings, line and paragraph tags).
 """
@@ -17,6 +23,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "kougo-align"
+# Each Japanese text that can be aligned: its data folder and the file the checked alignment is built into.
+ALIGN_TEXTS = {
+    "kougo": {"dir": "kougo-align", "built": "kougo-nt-alignment.jsonl"},
+    "jpnm": {"dir": "jpnm-align", "built": "jpnm-nt-alignment.jsonl"},
+}
+
+
+def text_arg(argv):
+    """--text <id> from the arguments (default kougo) -> (id, data folder). Unknown ids stop the script."""
+    tid = argv[argv.index("--text") + 1] if "--text" in argv else "kougo"
+    if tid not in ALIGN_TEXTS:
+        raise SystemExit(f"unknown text {tid!r}; one of {sorted(ALIGN_TEXTS)}")
+    return tid, ROOT / "data" / ALIGN_TEXTS[tid]["dir"]
 
 # TAGNT book code -> OSIS book code used by the Kougo-yaku file
 BOOKS = [
@@ -91,6 +110,32 @@ def read_kougo():
     return out, joined
 
 
+# The Freedom Bible numbers a few verses like the KJV and WEB (scripts/build_workspace.py RENUMBER and POINTERS).
+# Its own ref -> the Greek (TAGNT) ref its words belong to; JPNM_JOIN: Greek refs whose words it prints inside
+# another verse (that verse first, then the refs folded into it).
+JPNM_RENUMBER = {"2Co.13.13": "2Co.13.12", "2Co.13.14": "2Co.13.13",
+                 "Rom.14.24": "Rom.16.25", "Rom.14.25": "Rom.16.26", "Rom.14.26": "Rom.16.27"}
+JPNM_JOIN = {"3Jn.1.14": ["3Jn.1.15"], "Rev.13.1": ["Rev.12.18"]}
+
+
+def read_jpnm():
+    """The Freedom Bible NT in the shape read_kougo returns: ({OSIS ref: verse}, {first OSIS ref: [folded refs]}).
+    Read with the Study Workspace's reader (footnotes, cross references and headings cut out, text not changed)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_workspace
+    nt, _ot = build_workspace.read_jpnm(RAW / "jpnm" / "usfm" / "73-JHNjpnm.usfm")
+    osis = lambda ref: OSIS_OF[ref.split(".")[0]] + ref[3:]
+    out, joined = {}, {}
+    for ref, text in nt.items():
+        if ref.split(".")[0] not in OSIS_OF:
+            continue
+        key = osis(JPNM_RENUMBER.get(ref, ref))
+        out[key] = out.get(key, "") + text   # 2Co 13:12 and 13:13 of the KJV numbering are one Greek verse
+    for first, rest in JPNM_JOIN.items():
+        joined[osis(first)] = [osis(r) for r in rest]
+    return out, joined
+
+
 def compact(v):
     lines = [f"## {v['ref']}", f"JA: {v['ja']}"]
     for g in v["greek"]:
@@ -99,9 +144,11 @@ def compact(v):
     return "\n".join(lines)
 
 
-def main():
+def main(argv=()):
+    global OUT
+    tid, OUT = text_arg(list(argv))
     greek, order = read_greek()
-    ja, joined = read_kougo()
+    ja, joined = read_kougo() if tid == "kougo" else read_jpnm()
     back = {o: t for t, o in BOOKS}
     skip = set()
     for first, rest in joined.items():
@@ -155,9 +202,9 @@ def main():
     nt_osis = {o for _, o in BOOKS}
     extra_ja = sorted(k for k in ja if k.split(".")[0] in nt_osis and k not in used and ja[k])
     print(f"verses with both texts: {total}; Greek words: {words}; batches: {len(manifest)}")
-    print(f"Greek verses with no Kougo-yaku text ({len(missing_ja)}): {missing_ja}")
-    print(f"Kougo-yaku NT verses with no Greek verse ({len(extra_ja)}): {extra_ja}")
+    print(f"Greek verses with no {tid} text ({len(missing_ja)}): {missing_ja}")
+    print(f"{tid} NT verses with no Greek verse ({len(extra_ja)}): {extra_ja}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
