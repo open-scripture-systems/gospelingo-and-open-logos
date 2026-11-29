@@ -195,3 +195,17 @@ their last visit, until read; a first visit only remembers the latest entry). Th
   standalone claude.ai artifact would need `design/tokens.css` pasted into its head.
 - A new page that needs a helper from the build: the page list in `scripts/build_site.py` (`OTHER_PAGES`) gives it the
   whole chrome; there is nothing to copy.
+
+## Notice a reader can close
+
+```html
+<div class="ows-notice ows-draft"><p>Draft: ...</p><button type="button" class="ows-notice-x" aria-label="Close">×</button></div>
+<button type="button" class="ows-label ows-label-draft" hidden>Draft</button>
+```
+
+- For a warning or a note a reader has read and wants out of the way (the workspace's draft banner, a text's note).
+- Closed is kept on the device (`localStorage`, wrapped in try/catch) per notice, as a fingerprint of its text: a notice
+  whose text changes shows again.
+- A closed draft notice is never gone: its `ows-label-draft` chip stays in view, and pressing it opens the notice again.
+- The close button is drawn `--ctl` and touches as `--tap`; focus moves to the chip on close and back to the close
+  button on reopen.
