@@ -761,6 +761,14 @@ window.WS = (function () {
     var back = keep && rail.querySelector(keep);
     if (back) back.focus();
   }
+  /* Sideways strips (the tabs of a tile, the chapter's counts): a class on each edge that has more beyond it. */
+  var CUE = '.dv-tabs-container, #alignLegend';
+  function cue(el) {
+    var max = el.scrollWidth - el.clientWidth;
+    el.classList.toggle('more-l', max > 1 && el.scrollLeft > 1);
+    el.classList.toggle('more-r', max > 1 && el.scrollLeft < max - 1);
+  }
+  function cueAll() { requestAnimationFrame(function () { document.querySelectorAll(CUE).forEach(cue); }); }
   /* The review states of the chapter in view, counted, so the reader sees how much of it a person has checked. */
   function legend() {
     var box = $('alignLegend'), a = state.align && cache['align/' + here() + '.json'];
@@ -770,6 +778,7 @@ window.WS = (function () {
     var part = function (cls, key, n) { return '<span class="lg ' + cls + '"><span class="jl st-' + cls + '">' + esc(t(key)) + '</span> ' + n + '</span>'; };
     box.innerHTML = '<b>' + esc(t('legend')) + '</b> ' + part('m', 'lg_m', c.m || 0) + part('q', 'lg_q', c.q || 0) +
       part('ok', 'lg_ok', c.ok || 0) + (c.un ? part('un', 'lg_un', c.un) : '') + '<span class="lg">' + esc(t('lg_u')) + ' ' + held + '</span>';
+    cue(box);
   }
   function setAlign(onNow) {
     state.align = onNow;
@@ -864,7 +873,8 @@ window.WS = (function () {
       theme: dark ? DV.themeDark : DV.themeLight,
       createComponent: function (o) { return COMPONENTS[o.name](); },
       defaultTabComponent: 'tab',
-      createTabComponent: function () { return makeTab(); }
+      createTabComponent: function () { return makeTab(); },
+      scrollbars: 'native'   /* the tab strip is the browser's own scroller, so a finger can swipe it sideways */
     });
     api.dock = dock;
     /* Delete on a focused tab closes it (the x in the tab is for the mouse; the rail reopens anything). */
@@ -877,7 +887,15 @@ window.WS = (function () {
     var setRail = function () { $('rail').hidden = narrow(); $('railToggle').setAttribute('aria-expanded', String(!narrow())); };
     setRail();
     narrowQ.addEventListener('change', function () { setRail(); applyLayout(currentLayout); syncChrome(); });
-    dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); });
+    dock.onDidLayoutChange(function () { if (!applying) store.set(layoutKey(currentLayout), dock.toJSON()); cueAll(); });
+    /* a strip that scrolls sideways fades at the edge where more is hidden (.more-l, .more-r) */
+    document.addEventListener('scroll', function (ev) { if (ev.target.matches && ev.target.matches(CUE)) cue(ev.target); }, true);
+    window.addEventListener('resize', cueAll);
+    dock.onDidActivePanelChange(function (p) {
+      var tab = p && document.querySelector('.dv-tab [data-panel="' + p.id + '"]');
+      if (tab && tab.scrollIntoView) tab.closest('.dv-tab').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      cueAll();
+    });
     syncChrome();
     applyLayout(currentLayout);
 
