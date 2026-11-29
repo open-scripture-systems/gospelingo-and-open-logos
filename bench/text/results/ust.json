@@ -6,8 +6,8 @@
  "year": 2026,
  "licence": "CC BY-SA 4.0",
  "can_publish_text": true,
- "engine_version": "0.1.0",
- "run_date": "2026-11-25",
+ "engine_version": "0.2.0",
+ "run_date": "2026-11-28",
  "input": {
   "verses": 7958,
   "sha256": "30cfe0db3a0f1c707846d0acd4eb6d62ab1fd0aef77d77c284bfb99df0d9c919",
@@ -440,6 +440,338 @@
      }
     ],
     "sample_share": 0.9285
+   },
+   "omission_pointers": {
+    "status": "measured",
+    "version": "UST",
+    "greek_content_words": 67393,
+    "unlinked_content_words": 3317,
+    "unlinked_share": 0.0492,
+    "verses_with_unlinked": 2496,
+    "verses": 7932,
+    "most_unlinked_verses": [
+     {
+      "ref": "Rev.18.13",
+      "unlinked": 16,
+      "greek_content_words": 16
+     },
+     {
+      "ref": "Mrk.16.8",
+      "unlinked": 15,
+      "greek_content_words": 24
+     },
+     {
+      "ref": "Mrk.15.43",
+      "unlinked": 15,
+      "greek_content_words": 15
+     },
+     {
+      "ref": "Rev.4.10",
+      "unlinked": 14,
+      "greek_content_words": 14
+     },
+     {
+      "ref": "Mrk.6.20",
+      "unlinked": 13,
+      "greek_content_words": 13
+     },
+     {
+      "ref": "1Th.2.15",
+      "unlinked": 10,
+      "greek_content_words": 10
+     },
+     {
+      "ref": "Mat.24.24",
+      "unlinked": 10,
+      "greek_content_words": 10
+     },
+     {
+      "ref": "Mat.24.39",
+      "unlinked": 10,
+      "greek_content_words": 10
+     },
+     {
+      "ref": "Mrk.13.19",
+      "unlinked": 10,
+      "greek_content_words": 10
+     },
+     {
+      "ref": "Act.1.25",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "Eph.5.23",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "Luk.2.7",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "Luk.22.53",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "Mat.7.14",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "Mrk.12.44",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "Mrk.13.22",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "Mrk.6.50",
+      "unlinked": 9,
+      "greek_content_words": 9
+     },
+     {
+      "ref": "1Jn.3.20",
+      "unlinked": 8,
+      "greek_content_words": 8
+     },
+     {
+      "ref": "2Co.1.16",
+      "unlinked": 7,
+      "greek_content_words": 7
+     },
+     {
+      "ref": "2Th.2.17",
+      "unlinked": 7,
+      "greek_content_words": 7
+     },
+     {
+      "ref": "Act.8.2",
+      "unlinked": 7,
+      "greek_content_words": 7
+     },
+     {
+      "ref": "Heb.7.21",
+      "unlinked": 7,
+      "greek_content_words": 7
+     },
+     {
+      "ref": "Luk.7.19",
+      "unlinked": 7,
+      "greek_content_words": 7
+     },
+     {
+      "ref": "Mrk.6.18",
+      "unlinked": 7,
+      "greek_content_words": 7
+     },
+     {
+      "ref": "Luk.23.34",
+      "unlinked": 6,
+      "greek_content_words": 10
+     }
+    ]
+   },
+   "bracketed_additions": {
+    "status": "not measured",
+    "share": null
+   },
+   "length_ratio_pointers": {
+    "status": "measured",
+    "unit": "words",
+    "verses_compared": 7875,
+    "median_per_greek_word": 1.91,
+    "verses_below_z_minus3": 12,
+    "verses_above_z_3": 63,
+    "shortest": [
+     {
+      "ref": "Act.2.35",
+      "z": -3.8,
+      "size": 6,
+      "greek_words": 10
+     },
+     {
+      "ref": "Jhn.11.5",
+      "z": -3.7,
+      "size": 8,
+      "greek_words": 13
+     },
+     {
+      "ref": "Mrk.16.8",
+      "z": -3.6,
+      "size": 33,
+      "greek_words": 52
+     },
+     {
+      "ref": "Rom.9.2",
+      "z": -3.6,
+      "size": 7,
+      "greek_words": 11
+     },
+     {
+      "ref": "Mat.22.27",
+      "z": -3.4,
+      "size": 4,
+      "greek_words": 6
+     },
+     {
+      "ref": "Jhn.3.27",
+      "z": -3.4,
+      "size": 12,
+      "greek_words": 18
+     },
+     {
+      "ref": "Jhn.8.6",
+      "z": -3.4,
+      "size": 13,
+      "greek_words": 19
+     },
+     {
+      "ref": "Mat.24.4",
+      "z": -3.2,
+      "size": 8,
+      "greek_words": 11
+     },
+     {
+      "ref": "Act.27.37",
+      "z": -3.2,
+      "size": 8,
+      "greek_words": 11
+     },
+     {
+      "ref": "Rev.6.15",
+      "z": -3.2,
+      "size": 24,
+      "greek_words": 33
+     },
+     {
+      "ref": "Luk.15.3",
+      "z": -3.1,
+      "size": 6,
+      "greek_words": 8
+     },
+     {
+      "ref": "Jhn.20.28",
+      "z": -3.1,
+      "size": 9,
+      "greek_words": 12
+     },
+     {
+      "ref": "Jhn.14.1",
+      "z": -3.0,
+      "size": 10,
+      "greek_words": 13
+     },
+     {
+      "ref": "Jhn.3.9",
+      "z": -2.9,
+      "size": 7,
+      "greek_words": 9
+     },
+     {
+      "ref": "Mrk.16.2",
+      "z": -2.9,
+      "size": 11,
+      "greek_words": 14
+     }
+    ],
+    "longest": [
+     {
+      "ref": "Heb.7.20",
+      "z": 6.5,
+      "size": 85,
+      "greek_words": 6
+     },
+     {
+      "ref": "Mrk.13.18",
+      "z": 4.9,
+      "size": 52,
+      "greek_words": 6
+     },
+     {
+      "ref": "1Co.3.6",
+      "z": 4.9,
+      "size": 69,
+      "greek_words": 8
+     },
+     {
+      "ref": "Mrk.15.42",
+      "z": 4.8,
+      "size": 83,
+      "greek_words": 10
+     },
+     {
+      "ref": "Gal.2.19",
+      "z": 4.7,
+      "size": 73,
+      "greek_words": 9
+     },
+     {
+      "ref": "Gal.4.31",
+      "z": 4.7,
+      "size": 72,
+      "greek_words": 9
+     },
+     {
+      "ref": "Tit.1.8",
+      "z": 4.5,
+      "size": 53,
+      "greek_words": 7
+     },
+     {
+      "ref": "2Ti.2.3",
+      "z": 4.2,
+      "size": 42,
+      "greek_words": 6
+     },
+     {
+      "ref": "Act.21.22",
+      "z": 4.2,
+      "size": 48,
+      "greek_words": 7
+     },
+     {
+      "ref": "Gal.3.4",
+      "z": 4.2,
+      "size": 48,
+      "greek_words": 7
+     },
+     {
+      "ref": "Rom.11.19",
+      "z": 4.1,
+      "size": 47,
+      "greek_words": 7
+     },
+     {
+      "ref": "Luk.1.54",
+      "z": 4.1,
+      "size": 40,
+      "greek_words": 6
+     },
+     {
+      "ref": "Eph.5.13",
+      "z": 4.1,
+      "size": 53,
+      "greek_words": 8
+     },
+     {
+      "ref": "1Co.3.7",
+      "z": 4.0,
+      "size": 86,
+      "greek_words": 13
+     },
+     {
+      "ref": "Php.1.15",
+      "z": 4.0,
+      "size": 99,
+      "greek_words": 15
+     }
+    ]
    },
    "human": {
     "status": "unrated",

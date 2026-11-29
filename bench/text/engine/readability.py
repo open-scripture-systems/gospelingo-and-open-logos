@@ -164,6 +164,7 @@ def japanese(passages):
                     kana += 1
     if not chars:
         return None
+    runs = script_runs(passages)
     return {
         'characters': chars,
         'sentences': sents,
@@ -172,7 +173,65 @@ def japanese(passages):
         'kanji': kanji,
         'non_joyo_kanji_share': _r(non_joyo / kanji, 4) if kanji else None,
         'classical_markers_per_100_sentences': _r(100.0 * classical / sents, 1),
+        'run_features': runs,
     }
+
+
+def _script(c):
+    """h hiragana, k katakana (with the long-vowel mark), c kanji (with 々), a Latin letters; None for the rest."""
+    o = ord(c)
+    if 0x3041 <= o <= 0x309F:
+        return 'h'
+    if 0x30A0 <= o <= 0x30FF and c != '\u30fb' or 0x31F0 <= o <= 0x31FF:
+        return 'k'
+    if is_kanji(c) or c == '々':
+        return 'c'
+    if c.isascii() and c.isalpha() or 0xFF21 <= o <= 0xFF5A:
+        return 'a'
+    return None
+
+
+def script_runs(passages):
+    """The surface features of Tateisi, Ono and Yamada (COLING 1988): a run is a maximal string of one script.
+    Reported: mean run length per script, tooten (、) per kuten (。), letters per sentence, and RS, the paper's readability
+    score. The coefficients are the ones widely quoted from the Japanese version of the paper (IPSJ SIG-HI 25, 1988):
+    RS = -0.12 ls - 1.37 la + 7.4 lh - 23.18 lc - 5.4 lk - 4.67 cp + 115.79 (higher is easier; 50 was the mean of their
+    77 technical texts). They were NOT checked against that primary source here, and the 1988 English print gives other
+    coefficients that do not reproduce a mean of 50 on any text in this repo. So RS is a relative index that orders texts,
+    never a grade level, and the run lengths and tooten ratio are the checked facts."""
+    runs = {'a': [], 'h': [], 'c': [], 'k': []}
+    sents = toten = letters = 0
+    for verses in passages:
+        text = ''.join(t for t in verses if t)
+        if not text:
+            continue
+        cur, n = None, 0
+        for c in text:
+            t = _script(c)
+            if t is not None and t == cur:
+                n += 1
+                continue
+            if cur is not None:
+                runs[cur].append(n)
+            cur, n = t, (1 if t else 0)
+        if cur is not None:
+            runs[cur].append(n)
+        n_s = len(JA_SENT_END.findall(text))
+        if not re.search(r'[。！？!?][」』）)]*$', text):
+            n_s += 1
+        sents += max(n_s, 1)
+        toten += text.count('、')
+        letters += sum(1 for c in text if _script(c) or c.isdigit())
+    total = sum(len(v) for v in runs.values())
+    if not total or not sents:
+        return None
+    mean = {k: (sum(v) / len(v) if v else 0.0) for k, v in runs.items()}
+    ls = letters / sents
+    cp = toten / sents
+    rs = (-0.12 * ls - 1.37 * mean['a'] + 7.4 * mean['h'] - 23.18 * mean['c'] - 5.4 * mean['k'] - 4.67 * cp + 115.79)
+    return {'mean_kanji_run': _r(mean['c']), 'mean_hiragana_run': _r(mean['h']), 'mean_katakana_run': _r(mean['k']),
+            'tooten_per_sentence': _r(cp), 'letters_per_sentence': _r(ls, 1),
+            'tateisi_rs_relative': _r(rs, 1)}
 
 
 def score(language, passages):

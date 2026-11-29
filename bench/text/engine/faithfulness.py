@@ -6,7 +6,9 @@ Three parts, each reported separately (never blended into one number):
   alignment_coverage  share of Greek words (TAGNT, NA28 edition) that the translation's word alignment links to some
                       English word; only for translations with an open word alignment in data/ows.sqlite
 """
+import math
 import os
+import re
 import sqlite3
 
 from . import refs, textio
@@ -121,3 +123,109 @@ def alignment_coverage(version, db, only=None, worst=25):
         'verses_below_80pct': sum(1 for s, _, _ in per if s < 0.8),
         'lowest_verses': [{'ref': r, 'coverage': round(s, 3), 'greek_words': n} for s, n, r in per[:worst]],
     }
+
+
+# ---- Pointers from the Greek (added 0.2). None of these is an error count; each lists verses for a person to read.
+
+CONTENT_CLASSES = frozenset(['N', 'V', 'A', 'ADV'])  # TAGNT morph class: noun, verb, adjective, adverb
+
+
+def _greek_rows(db):
+    key = (os.path.abspath(db), 'GREEK-ROWS')
+    if key not in _ALIGN_CACHE:
+        con = sqlite3.connect('file:%s?mode=ro' % db, uri=True)
+        _ALIGN_CACHE[key] = con.execute(
+            "SELECT id, book, ch, vs, morph FROM word WHERE editions LIKE '%NA28%'").fetchall()
+        con.close()
+    return _ALIGN_CACHE[key]
+
+
+def greek_word_counts(db):
+    """{ref: number of NA28 Greek words} for every NT verse in data/ows.sqlite."""
+    out = {}
+    for _id, b, c, v, _m in _greek_rows(db):
+        r = refs.fmt(b, c, v)
+        out[r] = out.get(r, 0) + 1
+    return out
+
+
+def omission_pointers(version, db, worst=25):
+    """Greek content words (noun, verb, adjective, adverb) that the open word alignment of BSB, ULT or UST links to no
+    English word. A pointer for a person, not an omission count: the alignments are partly machine made, the Greek
+    base (NA28) differs from the one ULT/UST follow (UGNT), and a meaning-based text can carry a word inside a phrase
+    linked to its neighbour."""
+    if not db or not os.path.exists(db) or os.path.getsize(db) == 0:
+        return {'status': 'not measured', 'reason': 'data/ows.sqlite not built (scripts/fetch_data.sh)'}
+    con = sqlite3.connect('file:%s?mode=ro' % db, uri=True)
+    linked = {r[0] for r in con.execute('SELECT DISTINCT word_id FROM rendering WHERE version = ?', (version,))}
+    con.close()
+    if not linked:
+        return {'status': 'not measured', 'reason': 'no aligned words for %s in ows.sqlite' % version}
+    per = {}
+    for wid, b, c, v, morph in _greek_rows(db):
+        if (morph or '').split('-')[0].strip() not in CONTENT_CLASSES:
+            continue
+        rec = per.setdefault(refs.fmt(b, c, v), [0, 0])
+        rec[0] += 1
+        if wid not in linked:
+            rec[1] += 1
+    total = sum(n for n, _ in per.values())
+    unlinked = sum(u for _, u in per.values())
+    worst_rows = sorted(((u, n, r) for r, (n, u) in per.items() if u), key=lambda x: (-x[0], -x[1], x[2]))[:worst]
+    return {'status': 'measured', 'version': version, 'greek_content_words': total,
+            'unlinked_content_words': unlinked, 'unlinked_share': round(unlinked / total, 4) if total else None,
+            'verses_with_unlinked': sum(1 for _, u in per.values() if u), 'verses': len(per),
+            'most_unlinked_verses': [{'ref': r, 'unlinked': u, 'greek_content_words': n} for u, n, r in worst_rows]}
+
+
+def bracketed_additions(version, db):
+    """Share of the English a word alignment marks as supplied. BSB's alignment table brackets words it added for
+    clarity ([This is the] record); ULT and UST carry no marks in the alignment, so they are not measured this way."""
+    if version != 'BSB' or not db or not os.path.exists(db) or os.path.getsize(db) == 0:
+        return {'status': 'not measured', 'share': None}
+    con = sqlite3.connect('file:%s?mode=ro' % db, uri=True)
+    total = bracketed = verses = 0
+    seen = set()
+    for wid, eng in con.execute("SELECT word_id, english FROM rendering WHERE version = 'BSB'"):
+        total += len(eng)
+        inside = sum(len(m) for m in re.findall(r'\[[^\]]*\]', eng))
+        bracketed += inside
+    con.close()
+    return {'status': 'measured', 'version': version, 'share': round(bracketed / total, 4) if total else None}
+
+
+def length_ratio_pointers(text, language, db, worst=15, min_greek=5):
+    """Verses whose length, per Greek word, sits far from the rest of the same text: a very short verse may leave
+    something out, a very long one may add explanation. Needs no alignment, so it covers every NT text. A pointer for
+    a person to read, never a finding: a translation may be tighter or looser for good reason, and a few verses differ
+    in length between the Greek editions. Robust z-score on log(length / Greek words): (x - median) / (1.4826 MAD)."""
+    if not db or not os.path.exists(db) or os.path.getsize(db) == 0:
+        return {'status': 'not measured', 'reason': 'data/ows.sqlite not built'}
+    greek = greek_word_counts(db)
+    lang = (language or '').split('-')[0]
+    rows = []
+    for r, rec in text.items():
+        t = rec.get('text') or ''
+        n = greek.get(r, 0)
+        if not t or n < min_greek:
+            continue
+        if lang == 'ja':
+            size = sum(1 for c in t if c.isalnum())
+        else:
+            size = len(re.findall(r"[A-Za-z]+(?:['\u2019][A-Za-z]+)*", t))
+        if size:
+            rows.append((r, math.log(size / n), size, n))
+    if len(rows) < 50:
+        return {'status': 'not measured', 'reason': 'fewer than 50 New Testament verses with a Greek count'}
+    vals = sorted(x[1] for x in rows)
+    med = vals[len(vals) // 2]
+    mad = sorted(abs(v - med) for v in vals)[len(vals) // 2] or 1e-9
+    z = [(r, (v - med) / (1.4826 * mad), size, n) for r, v, size, n in rows]
+    unit = 'characters' if lang == 'ja' else 'words'
+    short = sorted(z, key=lambda x: x[1])[:worst]
+    long_ = sorted(z, key=lambda x: -x[1])[:worst]
+    return {'status': 'measured', 'unit': unit, 'verses_compared': len(rows),
+            'median_per_greek_word': round(math.exp(med), 2),
+            'verses_below_z_minus3': sum(1 for x in z if x[1] < -3), 'verses_above_z_3': sum(1 for x in z if x[1] > 3),
+            'shortest': [{'ref': r, 'z': round(v, 1), 'size': s, 'greek_words': n} for r, v, s, n in short],
+            'longest': [{'ref': r, 'z': round(v, 1), 'size': s, 'greek_words': n} for r, v, s, n in long_]}

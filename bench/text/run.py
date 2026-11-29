@@ -17,7 +17,7 @@ import sys
 
 from .engine import faithfulness, readability, refs, textio
 
-ENGINE_VERSION = '0.1.0'
+ENGINE_VERSION = '0.2.0'
 DIMENSIONS = ['readability', 'usability', 'original_context', 'target_context', 'possible_heresy', 'faithfulness']
 
 
@@ -156,6 +156,13 @@ def run_one(tid, db, texts_dir):
     else:
         align = {'status': 'not measured', 'share': None,
                  'reason': 'no open word-level alignment of this text to the Greek is available to the benchmark'}
+    if align_v:
+        omit = faithfulness.omission_pointers(align_v, db)
+        bracket = faithfulness.bracketed_additions(align_v, db)
+    else:
+        omit = {'status': 'not measured', 'reason': 'needs an open word alignment to the Greek'}
+        bracket = {'status': 'not measured', 'share': None}
+    lengths = faithfulness.length_ratio_pointers(text, meta['language'], db)
     lang_scores = read['sample'].get('all') or {}
     result = {
         'id': tid,
@@ -202,6 +209,9 @@ def run_one(tid, db, texts_dir):
                 'verse_coverage': cov,
                 'marked_additions': adds,
                 'alignment_coverage': align,
+                'omission_pointers': omit,
+                'bracketed_additions': bracket,
+                'length_ratio_pointers': lengths,
                 'human': unrated('nothing added and nothing left out against the Greek and Hebrew, verse by verse'),
             },
         },
@@ -215,6 +225,12 @@ def _g(d, *path):
             return None
         d = d.get(p)
     return d
+
+
+def _length_outliers(lr):
+    if not isinstance(lr, dict) or lr.get('status') != 'measured':
+        return None
+    return lr['verses_below_z_minus3'] + lr['verses_above_z_3']
 
 
 def summary_row(r):
@@ -233,6 +249,8 @@ def summary_row(r):
         'context_markers_kept': _g(d, 'original_context', 'context_markers', 'share_kept'),
         'marked_additions_share': d['faithfulness']['marked_additions']['share'],
         'alignment_coverage': d['faithfulness']['alignment_coverage'].get('share'),
+        'unlinked_content_share': _g(d, 'faithfulness', 'omission_pointers', 'unlinked_share'),
+        'length_outlier_verses': _length_outliers(d['faithfulness'].get('length_ratio_pointers')),
         'creed_checks': '%s (%d/%d answered)' % (d['possible_heresy']['creeds']['status'],
                                                  d['possible_heresy']['creeds']['answered'],
                                                  d['possible_heresy']['creeds']['items']),
@@ -253,6 +271,10 @@ def summary_row(r):
             row['chars_per_sentence_%s' % k] = src.get('chars_per_sentence')
             row['non_joyo_share_%s' % k] = src.get('non_joyo_kanji_share')
             row['classical_per_100_%s' % k] = src.get('classical_markers_per_100_sentences')
+            rf = src.get('run_features') or {}
+            row['kanji_run_%s' % k] = rf.get('mean_kanji_run')
+            row['tooten_per_sentence_%s' % k] = rf.get('tooten_per_sentence')
+            row['tateisi_rs_%s' % k] = rf.get('tateisi_rs_relative')
     return row
 
 
@@ -296,12 +318,14 @@ def write_summary(results_dir):
     for lang, cols in (('en', ['fk_grade_NT', 'words_per_sentence_NT', 'rare_word_share_NT', 'archaic_share_NT',
                                 'fk_grade_OT', 'rare_word_share_OT']),
                        ('ja', ['kanji_ratio_NT', 'chars_per_sentence_NT', 'non_joyo_share_NT', 'classical_per_100_NT',
-                                'kanji_ratio_OT', 'non_joyo_share_OT'])):
+                                'kanji_ratio_OT', 'non_joyo_share_OT', 'kanji_run_NT', 'tooten_per_sentence_NT',
+                                'tateisi_rs_NT'])):
         rs = [r for r in rows if r['language'].split('-')[0] == lang]
         if not rs:
             continue
         head = ['id', 'scope', 'coverage_NT', 'coverage_OT', 'sample_verses'] + cols + [
-            'context_markers_kept', 'marked_additions_share', 'alignment_coverage', 'creed_checks', 'cross_checks']
+            'context_markers_kept', 'marked_additions_share', 'alignment_coverage', 'unlinked_content_share',
+            'length_outlier_verses', 'creed_checks', 'cross_checks']
         lines += ['## %s' % {'en': 'English', 'ja': 'Japanese'}[lang], '',
                   '| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
         for r in rs:
