@@ -7,7 +7,7 @@ import glob, json, os, re, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'mts'))
-import meaning, render  # noqa: E402
+import meaning, render, review  # noqa: E402
 
 FIXTURE = os.path.join(ROOT, 'tests', 'fixtures')
 PILOT = os.path.join(ROOT, 'mts', 'pilot')
@@ -58,7 +58,7 @@ class StageB(unittest.TestCase):
         byz = meaning.build('Mrk.1.9', FIXTURE, base='Byz')['verses'][0]['stage_a']
         self.assertIn('ὑπὸ Ἰωάννου', byz['base_text'])
         by = next(x for x in byz['variants'] if x['greek'] == 'ὑπὸ')
-        self.assertEqual(by['word_order_by_edition'], {'TR': '4', 'Byz': '4'})
+        self.assertEqual(by['word_order_by_edition'], {'TR': '4', 'Byz': '4'})  # as TAGNT writes it
         ho = next(x for x in self.verse(self.mrk, 'Mrk.1.6')['stage_a']['variants'] if x['greek'] == 'ὁ')
         self.assertEqual(ho['missing_from'], ['TR'])
         self.assertNotIn('KJV', ho['editions'])
@@ -106,6 +106,166 @@ class StageB(unittest.TestCase):
             meaning.build('Mrk.1.1', os.path.join(FIXTURE, 'nowhere'))
 
 
+class WordOrder(unittest.TestCase):
+    """Each edition's own words in its own order (fixture: tests/fixtures/byz-rp2005, Robinson-Pierpont 2005, public
+    domain, Mark 1:2 and 1:13 only)."""
+
+    def test_alternative_readings_replace_words_for_that_edition(self):
+        byz = meaning.build('Mrk.1.2', FIXTURE, base='Byz')['verses'][0]['stage_a']
+        self.assertTrue(byz['base_text'].startswith('Ὡς γέγραπται ἐν τοῖς προφήταις'), byz['base_text'])
+        self.assertNotIn('καθὼς', byz['base_text'])
+        na = meaning.build('Mrk.1.2', FIXTURE)['verses'][0]['stage_a']
+        self.assertTrue(na['base_text'].startswith('καθὼς γέγραπται ἐν τῷ Ἠσαΐᾳ'))
+        words = meaning.build('Mrk.1.2', FIXTURE, base='Byz')['verses'][0]['stage_b']['clauses'][0]['words']
+        hos = words[0]
+        self.assertEqual((hos['greek'], hos['strong'], hos['morph']), ('Ὡς', 'G5613', 'PRT'))
+
+    def test_parse_alternatives(self):
+        alts = meaning.parse_alternatives('Ἃ (t=A) x - G0001=PRT in: TR ¦ Β (o=B) y z - G0002=N-NSM in: WH+Byz+KJV')
+        self.assertEqual([(a['greek'], a['strong'], a['editions']) for a in alts],
+                         [('Ἃ', 'G0001', ['TR']), ('Β', 'G0002', ['WH', 'Byz'])])
+        self.assertEqual(meaning.parse_alternatives(''), [])
+
+    def test_byz_order_follows_robinson_pierpont_and_reports_spelling(self):
+        v = meaning.build('Mrk.1.13', FIXTURE, base='Byz')['verses'][0]['stage_a']
+        self.assertIn('ἡμέρας τεσσεράκοντα', v['base_text'])
+        self.assertTrue(v['word_order']['checked'])
+        self.assertIn('Robinson-Pierpont 2005', v['word_order']['method'])
+        self.assertEqual(v['word_order']['spelling_differences'], [{'tagnt': 'τεσσερακοντα', 'rp2005': 'τεσσαρακοντα'}])
+
+    def test_same_mark_on_every_edition_is_ignored(self):
+        # SBLGNT and NA28 read τεσσεράκοντα ἡμέρας; TAGNT marks »1 on all eight editions
+        v = meaning.build('Mrk.1.13', FIXTURE)['verses'][0]['stage_a']
+        self.assertIn('τεσσεράκοντα ἡμέρας', v['base_text'])
+        self.assertIsNone(v['word_order']['checked'])
+
+    def test_displacement_rule(self):
+        def w(form, shift=None):
+            return {'greek': form, 'editions': ['Byz'], 'edition_shift': {'Byz': shift} if shift else {}}
+        # Mark 1:5 shape: '»2' passes two words; '«3' passes two words
+        got = meaning.edition_words([w('a'), w('b', 2), w('c'), w('d')], 'Byz')
+        self.assertEqual([x['greek'] for x in got], ['a', 'c', 'd', 'b'])
+        got = meaning.edition_words([w('a'), w('b'), w('c'), w('d', -3)], 'Byz')
+        self.assertEqual([x['greek'] for x in got], ['a', 'd', 'b', 'c'])
+
+    def test_unchecked_order_is_said(self):
+        v = meaning.build('Mrk.1.9', FIXTURE, base='Byz')['verses'][0]['stage_a']
+        self.assertIs(v['word_order']['checked'], False)
+
+    @unittest.skipUnless(os.path.exists(os.path.join(ROOT, 'data', 'raw', 'byz-rp2005', 'MAR.csv'))
+                         and os.path.exists(os.path.join(ROOT, 'data', 'raw', 'sblgnt', 'Mark.txt')),
+                         'needs scripts/fetch_data.sh (TAGNT, RP2005, SBLGNT)')
+    def test_measured_against_printed_texts(self):
+        import check_word_order
+        r = check_word_order.measure(os.path.join(ROOT, 'data', 'raw'))
+        for ed, floor in (('SBL', 0.995), ('Byz', 0.98)):
+            self.assertGreater(r[ed]['same_words'], 2000)
+            self.assertGreaterEqual(r[ed]['order_matches'] / r[ed]['same_words'], floor, ed)
+
+
+class Review(unittest.TestCase):
+    """Stage (e): the review sheet, the importer and the rule that a reviewer's name is theirs to write."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp()
+        self.decisions = os.path.join(self.tmp, 'decisions.jsonl')
+        self.sheet = review.write_sheet('Luk.1.1-4', 'ja-seeker', os.path.join(self.tmp, 'sheet.csv'))
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp)
+
+    def rows(self):
+        import csv
+        with open(self.sheet, encoding='utf-8-sig', newline='') as f:
+            return list(csv.DictReader(f))
+
+    def fill(self, changes):
+        import csv
+        rows = self.rows()
+        for i, ch in changes.items():
+            rows[i].update(ch)
+        with open(self.sheet, 'w', encoding='utf-8-sig', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=review.COLUMNS)
+            w.writeheader()
+            w.writerows(rows)
+
+    def test_sheet_is_labelled_and_leaves_every_reviewer_column_empty(self):
+        rows = self.rows()
+        self.assertEqual([r['ref'] for r in rows], ['Luk.1.1', 'Luk.1.2', 'Luk.1.3', 'Luk.1.4'])
+        self.assertTrue(all(r['label'] == 'DRAFT, NOT SCRIPTURE' for r in rows))
+        self.assertTrue(all(r[c] == '' for r in rows for c in review.REVIEWER_COLUMNS))
+        self.assertTrue(all(r['greek_base'] and r['draft_marked'] and r['draft_sha'] for r in rows))
+
+    def test_committed_sheets_have_no_names_and_no_decisions_exist(self):
+        import csv
+        sheets = glob.glob(os.path.join(PILOT, 'review', 'sheet-*.csv'))
+        self.assertEqual(len(sheets), 6)
+        for path in sheets:
+            with open(path, encoding='utf-8-sig', newline='') as f:
+                self.assertTrue(all(r['reviewer_name'] == '' and r['decision'] == '' for r in csv.DictReader(f)), path)
+        self.assertFalse(os.path.exists(review.DECISIONS))
+        self.assertTrue(all(not v['reviewers'] for v in review.status().values()))
+
+    def test_cli_has_no_way_to_supply_a_name(self):
+        import inspect
+        src = inspect.getsource(review.main)
+        self.assertNotIn('--reviewer', src)
+        self.assertNotIn('--name', src)
+        self.assertNotIn('userName', inspect.getsource(review.write_sheet))
+
+    def test_import_accept_change_reject(self):
+        draft = self.rows()[1]['draft_marked']
+        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
+                   1: {'decision': 'change', 'verse_after': draft + 'X', 'reason': 'more natural',
+                       'date': '2026-12-01', 'reviewer_name': 'Hanako Sato', 'checking_level': '1'},
+                   2: {'decision': 'reject', 'reason': 'misreads the participle', 'date': '2026-12-02',
+                       'reviewer_name': '佐藤 花子'}})
+        added, refused = review.import_sheet(self.sheet, self.decisions)
+        self.assertEqual(refused, [])
+        self.assertEqual([r['decision'] for r in added], ['accept', 'change', 'reject'])
+        r = added[1]
+        self.assertEqual((r['userName'], r['verseBefore'], r['verseAfter'], r['checkingLevel'], r['origin']),
+                         ('Hanako Sato', draft, draft + 'X', 1, 'human'))
+        self.assertEqual(r['contextId']['reference'], {'bookId': 'luk', 'chapter': 1, 'verse': 2})
+        again, _ = review.import_sheet(self.sheet, self.decisions)  # idempotent
+        self.assertEqual(again, [])
+        st = review.status(self.decisions)
+        self.assertEqual(st[('Luk.1.3', 'ja-seeker')], {'reviewers': ['佐藤 花子'], 'latest': 'reject'})
+        self.assertEqual(st[('Luk.1.4', 'ja-seeker')], {'reviewers': [], 'latest': None})
+
+    def test_names_that_are_not_a_persons_are_refused(self):
+        for bad in ('', ' ', 'Claude', 'K5 M1 Air', 'AI reviewer', 'TBD', '12345', 'model draft'):
+            self.assertFalse(review.is_person_name(bad), bad)
+        for good in ('Hanako Sato', 'バドニー賢太郎', 'J. Smith'):
+            self.assertTrue(review.is_person_name(good), good)
+        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Claude'}})
+        added, refused = review.import_sheet(self.sheet, self.decisions)
+        self.assertEqual(added, [])
+        self.assertIn('reviewer_name', refused[0][1][0])
+        self.assertFalse(os.path.exists(self.decisions))
+
+    def test_bad_rows_are_refused_with_reasons(self):
+        self.fill({0: {'decision': 'maybe', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
+                   1: {'decision': 'change', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
+                   2: {'decision': 'reject', 'date': '12/1', 'reviewer_name': 'Hanako Sato'},
+                   3: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato',
+                       'draft_sha': '0000000000000000'}})
+        added, refused = review.import_sheet(self.sheet, self.decisions)
+        self.assertEqual(added, [])
+        text = ' '.join(p for _, ps in refused for p in ps)
+        for want in ('accept, change or reject', 'verse_after', 'needs a reason', 'YYYY-MM-DD', 'stale'):
+            self.assertIn(want, text)
+
+    def test_decision_on_an_older_draft_does_not_count(self):
+        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'}})
+        review.import_sheet(self.sheet, self.decisions)
+        cur = review.current_shas()
+        cur[('Luk.1.1', 'ja-seeker')] = 'ffffffffffffffff'
+        self.assertEqual(review.status(self.decisions, cur)[('Luk.1.1', 'ja-seeker')]['reviewers'], [])
+
+
 class ContextNotes(unittest.TestCase):
     """mts/context_notes.json is built from unfoldingWord TN/TW and MACULA; hand notes are labelled."""
     @classmethod
@@ -127,6 +287,23 @@ class ContextNotes(unittest.TestCase):
             self.assertIn(n['source'], sources)
             self.assertIn(n['license'], ('CC BY-SA 4.0', 'CC BY 4.0'))
             self.assertTrue(n['source_id'] and n['note'])
+
+    def test_upstream_commits_and_passages_recorded(self):
+        self.assertIn('Jhn.3.16-21', self.data['passages'])
+        for name in ('en_tn', 'en_twl', 'en_tw', 'macula-greek'):
+            self.assertRegex(self.data['upstream'][name]['commit'], r'^[0-9a-f]{40}$')
+
+    def test_seeker_passage_is_sourced_only(self):
+        # John 3:16-21 was added for the Japanese seeker profile from open sources only: no OSS hand notes
+        refs = ['Jhn.3.%d' % i for i in range(16, 22)]
+        for ref in refs:
+            notes = self.data['by_ref'][ref]
+            self.assertTrue(notes, ref)
+            self.assertNotIn('OSS note, not sourced', {n['source'] for n in notes})
+            self.assertTrue(all(n['license'] in ('CC BY-SA 4.0', 'CC BY 4.0') and n['source_id'] for n in notes))
+        b = json.load(open(os.path.join(PILOT, 'stage_b', 'Jhn.3.16-21.json'), encoding='utf-8'))
+        self.assertEqual([v['ref'] for v in b['verses']], refs)
+        self.assertTrue(all(v['human_review']['status'] == 'pending' for v in b['verses']))
 
     def test_hand_notes_are_labelled_and_few(self):
         oss = [n for n in self.notes if n['source'] == 'OSS note, not sourced']

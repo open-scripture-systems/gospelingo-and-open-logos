@@ -149,9 +149,24 @@ def tagnt_files(raw_dir):
     return files
 
 
+ALT_RE = re.compile(r'^(.*?)\s*\(\w=([^)]*)\)\s*(.*?)\s+-\s+(G\d+\w*)=(\S+)\s+in:\s*(\S+)\s*$')
+
+
+def parse_alternatives(text):
+    """TAGNT's alternative-reading column, e.g. 'Ὡς (t=Hōs) As - G5613=PRT in: TR+Byz', several joined by ' ¦ '."""
+    out = []
+    for part in (text or '').split('¦'):
+        m = ALT_RE.match(part.strip())
+        if m:
+            out.append({'greek': nfc(m.group(1).strip()), 'translit': m.group(2).strip(), 'gloss': m.group(3).strip(),
+                        'strong': strong_key(m.group(4)), 'morph': m.group(5).strip(),
+                        'editions': [e for e in m.group(6).split('+') if e in EDITIONS]})
+    return out
+
+
 def read_words(raw_dir, book, start, end):
     """Every TAGNT word (all editions) in the passage, in verse and word order."""
-    words = []
+    words, lemmas = [], {}
     for path in tagnt_files(raw_dir):
         with open(path, encoding='utf-8-sig') as f:
             for line in f:
@@ -159,9 +174,12 @@ def read_words(raw_dir, book, start, end):
                 if not m or m.group(1) != book:
                     continue
                 ch, vs = int(m.group(2)), int(m.group(3))
-                if not in_range(ch, vs, start, end):
-                    continue
                 p = line.rstrip('\n').split('\t') + [''] * 14
+                if not in_range(ch, vs, start, end):
+                    sk = strong_key(p[3].partition('=')[0])
+                    if sk and sk not in lemmas and '=' in p[4]:
+                        lemmas[sk] = p[4].partition('=')
+                    continue
                 strongs, _, morph = p[3].partition('=')
                 morph = re.sub(r'\s*G\d+\w*=', ' ', morph).strip()  # crasis: 'P-1DS + G2532=CONJ'
                 lemma, _, lemma_gloss = p[4].partition('=')
@@ -169,23 +187,149 @@ def read_words(raw_dir, book, start, end):
                 greek, translit = (gm.group(1), gm.group(2)) if gm else (p[1], '')
                 # '+'-joined editions; a '»N' or '«N' suffix gives the word's position in that edition where word order
                 # differs. Only the editions in EDITIONS count (TAGNT also writes a 'KJV' token on some words).
-                eds, order = [], {}
+                # The number is a displacement in words: '»2' forward by two words, '«4' back by four (TAGNT header).
+                eds, order, shift = [], {}, {}
                 for e in p[5].strip().split('+'):
-                    name, pos = re.match(r'([^»«]*)[»«]?(.*)', e.strip()).groups()
+                    name, arrow, pos = re.match(r'([^»«]*)([»«]?)(.*)', e.strip()).groups()
                     if name in EDITIONS and name not in eds:
                         eds.append(name)
                         if pos:
                             order[name] = pos
+                            if pos.isdigit():
+                                shift[name] = int(pos) if arrow == '»' else -int(pos)
+                if len(shift) == len(eds) and len(set(shift.values())) == 1:
+                    shift = {}  # the same mark on every edition is not a difference between editions
                 words.append({
                     'ref': '%s.%d.%d' % (book, ch, vs), 'ch': ch, 'vs': vs, 'n': int(m.group(4)),
                     'word_type': m.group(5), 'greek': nfc(greek.strip()), 'translit': translit.strip(),
                     'tagnt_gloss': p[2].strip(), 'strong': strong_key(strongs), 'strongs_raw': strongs.strip(),
                     'morph': morph.strip(), 'lemma': nfc(lemma.strip()), 'lemma_gloss': lemma_gloss.strip(),
-                    'editions': eds, 'edition_order': order, 'alt_reading': nfc(p[6].strip()), 'spelling_variants': nfc(p[7].strip()),
-                    'note': p[13].strip(),
+                    'editions': eds, 'edition_order': order, 'edition_shift': shift, 'alt_reading': nfc(p[6].strip()), 'spelling_variants': nfc(p[7].strip()),
+                    'alternatives': parse_alternatives(p[6]), 'note': p[13].strip(),
                 })
+                if words[-1]['strong'] and words[-1]['strong'] not in lemmas:
+                    lemmas[words[-1]['strong']] = (lemma, '=', lemma_gloss)
+    for w in words:  # TAGNT gives no lemma for an alternative reading; take it from the same Strong's number
+        for a in w['alternatives']:
+            lem = lemmas.get(a['strong'])
+            a['lemma'], a['lemma_gloss'] = (nfc(lem[0].strip()), lem[2].strip()) if lem else ('', '')
     words.sort(key=lambda w: (w['ch'], w['vs'], w['n']))
     return words
+
+
+def reading_in(w, edition):
+    """The word as it stands in one edition: the TAGNT word itself, its alternative reading for that edition (a
+    copy carrying the alternative's form, gloss, Strong's number and grammar), or None when the edition lacks it."""
+    if edition in w['editions']:
+        return w
+    for a in w.get('alternatives', []):
+        if edition in a['editions']:
+            alt = dict(w, greek=a['greek'], translit=a['translit'], tagnt_gloss=a['gloss'], strong=a['strong'],
+                       morph=a['morph'], lemma=a['lemma'], lemma_gloss=a['lemma_gloss'], editions=a['editions'],
+                       from_alternative_reading=True)
+            return alt
+    return None
+
+
+def edition_words(verse_words, edition):
+    """The words of one edition in that edition's own order.
+
+    Words an edition reads differently come from TAGNT's alternative-reading column (reading_in). TAGNT lists words
+    in one line order and marks each word an edition places elsewhere with a displacement ('»2' later, '«4'
+    earlier). Measured on 2026-11-28 against printed texts for every verse of Mark, Luke and John whose words
+    match: a word marked »N passes N words, one marked «N passes N-1 words, words moved to the same place keep
+    their TAGNT order, and a mark that is the same on every edition is ignored (it is not a difference between
+    editions: Mark 1:13 'forty days' carries »1 on all eight, yet SBLGNT has τεσσεράκοντα ἡμέρας). With that rule
+    the SBL order matches SBLGNT in 2,230 of 2,231 such verses and the Byz order matches Robinson-Pierpont 2005 in
+    2,181 of 2,213; most misses have several neighbouring words moving at once. So for --base Byz, base_order()
+    uses the Robinson-Pierpont order itself wherever the words match, and every verse says how its order was found.
+    """
+    ws = [r for r in (reading_in(w, edition) for w in verse_words) if r is not None]
+    def key(item):
+        i, w = item
+        d = w.get('edition_shift', {}).get(edition, 0)
+        return (i + d + (d < 0), (d > 0) - (d < 0), i)
+    return [w for _, w in sorted(enumerate(ws), key=key)]
+
+
+# Robinson-Pierpont 2005, the edition TAGNT's 'Byz' is based on (TAGNT header), public domain,
+# https://github.com/byztxt/byzantine-majority-text (editions/rp2005/csv/accented/no-variants), fetched by
+# scripts/fetch_data.sh into data/raw/byz-rp2005. Used only to order the words of a --base Byz text.
+RP_BOOK = dict(zip(BOOKS, ['MAT', 'MAR', 'LUK', 'JOH', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH',
+                           '2TH', '1TI', '2TI', 'TIT', 'PHM', 'HEB', 'JAM', '1PE', '2PE', '1JO', '2JO', '3JO', 'JUD',
+                           'REV']))
+RP_NAME = 'Robinson-Pierpont 2005 Byzantine text (public domain)'
+
+
+def bare(form):
+    """Accent-, breathing- and punctuation-free lower-case form, final sigma folded, for matching word to word."""
+    s = ''.join(c for c in unicodedata.normalize('NFD', form) if not unicodedata.combining(c))
+    return re.sub(r'[^\w]', '', s).lower().replace('ς', 'σ')
+
+
+def read_rp2005(raw_dir, book):
+    """{(chapter, verse): [bare word, ...]} from data/raw/byz-rp2005/<BOOK>.csv, or {} when the file is absent."""
+    import csv
+    path = os.path.join(raw_dir, 'byz-rp2005', '%s.csv' % RP_BOOK.get(book, ''))
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    with open(path, encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            out[(int(r['chapter']), int(r['verse']))] = [t for t in (bare(x) for x in r['text'].split()) if t]
+    return out
+
+
+def order_like(words, reference):
+    """Reorder TAGNT words to follow a reference list of bare forms of the same words.
+
+    Returns (ordered words, spelling pairs) or (None, []) when the words are not the same. Forms that differ only in
+    spelling (TAGNT and the printed text disagree on, say, εὐθὺς and εὐθέως, or τεσσεράκοντα and τεσσαράκοντα) are
+    paired in order when the counts agree and the forms are close (difflib ratio at least 0.6); each pair is reported
+    so a person can see it."""
+    import difflib
+    from collections import Counter
+    mine = [bare(w['greek']) for w in words]
+    extra_m, extra_r = Counter(mine) - Counter(reference), Counter(reference) - Counter(mine)
+    if sum(extra_m.values()) != sum(extra_r.values()):
+        return None, []
+    left_m = [f for f in mine if extra_m[f] and not extra_m.subtract([f])]
+    left_r = [f for f in reference if extra_r[f] and not extra_r.subtract([f])]
+    pairs = list(zip(left_m, left_r))
+    if any(difflib.SequenceMatcher(None, a, b).ratio() < 0.6 for a, b in pairs):
+        return None, []
+    swap = {b: a for a, b in pairs}  # reference spelling -> TAGNT spelling
+    left, out = list(words), []
+    for form in reference:
+        want = swap.pop(form, form)
+        i = next(i for i, w in enumerate(left) if bare(w['greek']) == want)
+        out.append(left.pop(i))
+    return out, [{'tagnt': a, 'rp2005': b} for a, b in pairs]
+
+
+def base_order(verse_words, base, rp_verse):
+    """(words of the base edition in its order, how that order was found)."""
+    words = edition_words(verse_words, base)
+    moved = any(base in w.get('edition_shift', {}) for w in verse_words)
+    if base == 'Byz' and rp_verse:
+        rp, spelling = order_like(words, rp_verse)
+        if rp is not None:
+            how = {'method': 'follows the word order of the %s' % RP_NAME, 'checked': True, 'origin': 'auto'}
+            if spelling:
+                how['spelling_differences'] = spelling
+            return rp, how
+        from collections import Counter
+        mine, theirs = Counter(bare(w['greek']) for w in words), Counter(rp_verse)
+        how = ('TAGNT displacement marks applied; the words differ from the %s, so the order could not be checked '
+               'against it' % RP_NAME)
+        return words, {'method': how, 'checked': False, 'origin': 'auto',
+                       'forms_only_in_tagnt': sorted((mine - theirs).elements()),
+                       'forms_only_in_rp2005': sorted((theirs - mine).elements())}
+    if moved:
+        return words, {'method': 'TAGNT displacement marks applied for %s; not checked against a printed text' % base,
+                       'checked': False, 'origin': 'auto'}
+    return words, {'method': 'TAGNT line order; TAGNT marks no displacement for %s in this verse' % base,
+                   'checked': None, 'origin': 'auto'}
 
 
 # ---------------------------------------------------------------- curated data
@@ -286,14 +430,16 @@ def build(passage, raw_dir=None, base='NA28'):
             verses[w['ref']] = []
             order.append(w['ref'])
         verses[w['ref']].append(w)
+    rp = read_rp2005(raw_dir, book) if base == 'Byz' else {}
     out = []
     for ref in order:
         vw = verses[ref]
-        base_words = [w for w in vw if base in w['editions']]
+        base_words, how = base_order(vw, base, rp.get((vw[0]['ch'], vw[0]['vs'])))
         out.append({
             'ref': ref,
             'stage_a': {
                 'base_text': ' '.join(w['greek'] for w in base_words),
+                'word_order': how,
                 'variants': [variant_entry(w, base) for w in vw
                              if set(EDITIONS) - set(w['editions']) or w['alt_reading'] or w['edition_order']],
                 'origin': 'auto',
@@ -310,9 +456,11 @@ def build(passage, raw_dir=None, base='NA28'):
         'stage': 'a+b: source text, variants, source meaning layer',
         'label': 'DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.',
         'passage': passage,
-        'base_text': ('%s, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Word order '
-                      'follows TAGNT line order; where an edition orders words differently, its positions are listed under '
-                      'variants (word_order_by_edition) and not applied.' % base),
+        'base_text': ('%s, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Words are in '
+                      'the order of %s: where TAGNT marks a word as displaced in that edition, the displacement is applied; '
+                      'for the Byzantine text the order follows the Robinson-Pierpont 2005 text where its words match. '
+                      'Each verse says how its order was found (stage_a.word_order), and every edition\'s displacements '
+                      'stay listed under variants (word_order_by_edition).' % (base, base)),
         'source': SOURCE_NOTE,
         'context_notes_license': ('Context notes are a modified derivative of unfoldingWord Translation Notes and '
                                   'Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from '

@@ -48,10 +48,45 @@ class SiteTests(unittest.TestCase):
             self.assertIn('<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % ja, join)
             self.assertIn('html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }', join)
 
-    def test_lab_pages_say_under_construction_and_promise_nothing(self):
+    def test_group_home_starts_with_the_statement_and_cards_say_what_they_are(self):
         home, shelf = page(), page('workshop')
-        self.assertIn('href="./lab/"', home)
-        self.assertIn('href="../lab/"', shelf)
+        body = home.split('<div class="wrap"', 1)[1]
+        first = 'We build free software tools that bring people closer to Jesus, starting with Japan.'
+        self.assertIn('<p class="ows-statement-main">%s</p>' % first, body)
+        self.assertLess(body.index(first), body.index('class="ows-btn'))  # the statement comes before any button
+        self.assertEqual(body.count('class="ows-statement"'), 1)
+        self.assertEqual(body.count('<li class="ows-card">'), 5)
+        # Freedom Bible Review: its proper name, what it is reviewed against, who checks, and the source
+        for part in ('Japanese Freedom Bible (eBible.org id jpnm)', 'Byzantine Greek text', 'a person checks each row',
+                     'href="https://ebible.org/find/details.php?id=jpnm"'):
+            self.assertIn(part, body)
+        # the Japanese Strong's concordance says it is being built and keeps the draft, unverified wording
+        self.assertIn('<span class="ows-label ows-label-draft">Being built</span>', body)
+        self.assertIn('“draft, unverified”', body)
+        # one line for other teams, and a button to a contact path that already exists (no address, no promise)
+        self.assertIn('<a class="ows-btn" href="./join/#form">Collaborate with us</a>', body)
+        self.assertIn('id="form"', page('join'))
+        for word in ('partner', 'Advised by', 'advisor', 'Michael'):
+            self.assertNotIn(word, body, word)
+        # "Logos for Japan" is quoted and said to be a comparison, on the home page and on the Study Workspace card
+        for s in (home, shelf):
+            self.assertIn('“Logos for Japan”', s)
+            self.assertIn('is only a comparison', s)
+            self.assertIn('We are not affiliated with Logos Bible Software', s)
+
+    def test_lab_pages_say_under_construction_and_promise_nothing(self):
+        home, shelf, lab = page(), page('workshop'), page('lab')
+        # the Lab has no page of its own (2026-11-28): its projects are in the home page's list, each marked as a draft,
+        # and the old address, which is permanent, forwards there
+        for name, href in (('Translation Benchmark', './lab/translation-benchmark/'), ('Translation System', './lab/translation-system/')):
+            self.assertIn('<a href="%s">%s</a> <span class="ows-label ows-label-draft">Draft</span>' % (href, name), home)
+        self.assertIn('id="projects"', home)
+        self.assertNotIn('href="./lab/"', home)
+        self.assertIn('href="../#projects"', shelf)
+        self.assertIn("location.replace('../' + location.search + '#projects')", lab)
+        for folder in LAB[1:]:  # each draft project page lists the work that exists, with links that are on the site
+            self.assertIn('id="so-far"', page(folder), folder)
+            self.assertIn('href="../../#projects"', page(folder), folder)
         for folder in LAB:
             s = page(folder)
             self.assertIn('Under construction, beta', s, folder)
@@ -370,7 +405,7 @@ class LatinSearchTests(unittest.TestCase):
             self.assertIn('"%s"' % folder, ws)  # the rail lists every tool
             self.assertIn('href="../workspace/"', page(folder), folder)  # and every tool links to the workspace
         self.assertIn('href="../workspace/"', page('workshop'))
-        self.assertIn('href="./workspace/"', page())
+        self.assertIn('href="./workspace/?word=G746#kougo-draft"', page())  # the Japanese Strong's card opens its draft for one word
         self.assertNotIn('claude.ai', ws)
         self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'c')))  # commentaries: printing not traced
         with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
@@ -435,7 +470,7 @@ class LatinSearchTests(unittest.TestCase):
         self.assertEqual('workspace/' in ll, has_ws)
         self.assertEqual('href="../workspace/"' in page('reader'), has_ws)  # no link to a page that is not there
         self.assertEqual('href="../workspace/"' in page('workshop'), has_ws)
-        self.assertEqual('href="./workspace/"' in page(), has_ws)
+        self.assertEqual('href="./workspace/?word=G746#kougo-draft"' in page(), has_ws)
         for church in ('Acts 2', 'Acts2', 'Gracepoint'):
             self.assertNotIn(church, ll + page() + page('workshop') + page('join'))
         if has_ws:

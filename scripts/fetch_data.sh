@@ -41,7 +41,12 @@ PYTHONPATH=src python3 -m ows.build
 # Japanese Freedom Bible review (scripts/jpnm_review_table.py). Each source in its own directory.
 mkdir -p data/raw/jpnm data/raw/byz-rp data/raw/jpn-kougo
 curl -sSL -o data/raw/jpnm/jpnm_usfm.zip https://ebible.org/Scriptures/jpnm_usfm.zip && unzip -o -q data/raw/jpnm/jpnm_usfm.zip -d data/raw/jpnm/usfm
-for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/csv-unicode/strongs/with-parsing/$b.csv; done
+for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/editions/rp2018-2023/csv/strongs/with-parsing/$b.csv; done
+# MTS word order (mts/meaning.py --base Byz, mts/check_word_order.py): Robinson-Pierpont 2005, the edition TAGNT's Byz
+# is based on (public domain), and SBLGNT (CC BY 4.0, Society of Biblical Literature and Logos Bible Software).
+mkdir -p data/raw/byz-rp2005 data/raw/sblgnt
+for b in MAT MAR LUK JOH ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAM 1PE 2PE 1JO 2JO 3JO JUD REV; do curl -sSL -o data/raw/byz-rp2005/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/editions/rp2005/csv/accented/no-variants/$b.csv; done
+for b in Mark Luke John; do curl -sSL -o data/raw/sblgnt/$b.txt https://raw.githubusercontent.com/LogosBible/SBLGNT/master/data/sblgnt/text/$b.txt; done
 curl -sSL -o data/raw/jpn-kougo/jpn-kougo.osis.xml https://raw.githubusercontent.com/seven1m/open-bibles/master/jpn-kougo.osis.xml
 mkdir -p data/raw/engwebp && curl -sSL -o data/raw/engwebp/engwebp_vpl.zip https://ebible.org/Scriptures/engwebp_vpl.zip && unzip -o -q data/raw/engwebp/engwebp_vpl.zip -d data/raw/engwebp/vpl
 

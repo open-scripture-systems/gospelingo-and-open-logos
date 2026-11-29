@@ -8,6 +8,7 @@ import gzip, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_parts
+import mts_preview  # one MTS passage on the Translation System page; off unless mts_preview.SHOW
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
@@ -317,11 +318,11 @@ LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-sys
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'),)
 DESCRIBE = {  # folder -> what the page says when the link is shared
-    '': 'Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese.',
+    '': 'We build free software tools that bring people closer to Jesus, starting with Japan. Open licences, built by volunteers: Bible study tools in Japanese and English.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
-    'lab': 'Projects of Open Scripture Systems that are still being designed: a proposal and a method each, marked under construction.',
+    'lab': 'The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.',
     'lab/translation-benchmark': 'Under construction: a proposal for a public, checkable way to rate Bible translations (BB-Text) and film and TV adaptations (BB-Screen) on readability, context, faithfulness and doctrine, so their trade-offs can be seen.',
     'lab/translation-system': 'Under construction: a proposal for translating the Bible for a reader\'s language and culture that keeps the history, makes the context visible, and leaves decisions to people.',
     'word-study': 'Any Greek New Testament word: where it appears, its forms, and how open English translations render it.',
@@ -476,9 +477,11 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
-        elif plain == 'group':  # the Strong's links are shown in the workspace; a build without it sends the reader to Join us
+            if folder == 'lab/translation-system':
+                s = mts_preview.insert(s)
+        elif plain == 'group':  # the Strong's draft is shown in the workspace; a build without it sends the reader to Join us
             assert s.count('__STRONGS__') == 1
-            s = s.replace('__STRONGS__', './workspace/' if with_ws else './join/')
+            s = s.replace('__STRONGS__', './workspace/?word=G746#kougo-draft' if with_ws else './join/')  # one word's draft renderings in Word Study
         else:  # the form's address is in frontends/join.json; until it is there the page says the form is not open yet
             assert s.count('__FORM__') == 1
             # two forms, one per language: the page shows the one that matches the language it is read in (html.owsja)
