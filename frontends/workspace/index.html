@@ -33,8 +33,12 @@
   </div>
 </header>
 <div role="region" id="notices" aria-label="お知らせ">
-  <div id="draftBanner" class="banner" hidden></div>
-  <div id="alignLegend" class="legend" tabindex="0" hidden></div>
+  <div id="draftBanner" class="banner ows-notice" hidden><p id="draftText"></p><button type="button" id="draftClose" class="ows-notice-x" aria-label="閉じる">×</button></div>
+  <div id="nrow" class="nrow" hidden>
+    <button type="button" id="draftChip" class="ows-label ows-label-draft ows-hit" aria-controls="draftBanner" hidden></button>
+    <button type="button" id="legendToggle" class="ltoggle ows-hit" aria-controls="alignLegend" aria-expanded="true"></button>
+    <div id="alignLegend" class="legend" tabindex="0" hidden></div>
+  </div>
   <div id="status" class="status" role="status" aria-live="polite"></div>
 </div>
 <div class="body">
