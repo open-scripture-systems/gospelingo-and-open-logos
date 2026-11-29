@@ -32,3 +32,6 @@ frontends/home/demo/*.mp4
 data/bench-texts/
 # BB-Text review sheets are generated on demand (python3 -m bench.text.engine.review), not committed
 bench/text/review-sheets/
+data/jpnm-align/input/
+data/jpnm-align/batches/
+data/jpnm-align/jpnm-nt-alignment.jsonl

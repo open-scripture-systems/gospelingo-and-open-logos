@@ -2,6 +2,9 @@
 
 Status: machine draft. Not reviewed by a person. Not published on the site.
 
+The same rules apply to the Freedom Bible (eBible.org jpnm): its batches are in `data/jpnm-align/batches/`, its
+output goes in `data/jpnm-align/out/`, and the scripts take `--text jpnm`. Read `JA:` as that text's verse.
+
 ## What a batch file holds
 
 `data/kougo-align/batches/<BOOK>-<nn>.txt`. For each verse:
