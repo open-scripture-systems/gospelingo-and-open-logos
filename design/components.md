@@ -182,7 +182,8 @@ strings file (`frontends/i18n/ja.json`) cannot hold the text, such as a page wri
 ## Footer, feedback button, updates notice (built in)
 
 The build adds the footer (sources and licences, no data collected, updates, the group's name), the feedback button
-(bottom right) and the updates notice (top, until read). They use the `--ows-*` tokens. Do not add another footer.
+(bottom right) and the updates notice (top, shown only to a returning visitor when an entry was added since
+their last visit, until read; a first visit only remembers the latest entry). They use the `--ows-*` tokens. Do not add another footer.
 
 ## Notes for maintainers
 

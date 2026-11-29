@@ -420,6 +420,25 @@ class Page(unittest.TestCase):
             self.assertEqual(self.errors, [])
             page.close()
 
+    def test_phone_word_study_hint_opens_the_greek_tab(self):
+        """On a phone the Start here layout opens on a Japanese text with the Greek interlinear behind it in the same
+        tile, so the Word Study hint names that tab and has a button that brings it to the front."""
+        page = self.open(375, wait=".vs", layout=None)
+        page.wait_for_selector(".ws [data-open-alt=greek]")
+        self.assertFalse(page.is_visible(".il .iw"))          # no Greek word on screen yet
+        self.assertEqual(page.text_content(".ws p"), page.evaluate("WS.t('pickWordPhone')"))
+        page.click(".ws [data-open-alt=greek]")
+        page.wait_for_selector(".il .iw", state="visible")   # the Greek tab is in front and the Word Study tile stays
+        self.assertTrue(page.is_visible(".ws"))
+        self.assertEqual(self.errors, [])
+        page.close()
+        page = self.open(1440, wait=".vs", layout=None)       # side by side the Greek is on screen: the plain hint, no button
+        page.wait_for_selector(".ws p")
+        self.assertEqual(page.text_content(".ws p"), page.evaluate("WS.t('pickWord')"))
+        self.assertEqual(page.locator(".ws [data-open-alt=greek]").count(), 0)
+        self.assertEqual(self.errors, [])
+        page.close()
+
     def test_larger_text_grows_the_reading_text_and_is_remembered(self):
         """The same switch as the other pages (class owsbig, key ows-text): text in the panes grows by a quarter,
         nothing scrolls sideways at desktop or phone width, and the choice is there after a reload."""
