@@ -514,6 +514,7 @@ class LatinSearchTests(unittest.TestCase):
         for folder in GROUP + TOOLS + ['sources', 'updates', 'workspace']:
             self.assertIn('ows-updates', page(folder), folder)
             self.assertIn(json.dumps(latest), page(folder), folder)
+            self.assertIn("if (!seen) { try { localStorage.setItem(KEY, LATEST); }", page(folder), folder)  # a first visit shows no notice
         self.assertIn('href="../updates/"', page('reader'))
         with open(os.path.join(SITE, 'sitemap.xml'), encoding='utf8') as f:
             self.assertIn('updates/', f.read())
