@@ -49,6 +49,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2bar { gap: 8px 16px; align-items: start; max-width: var(--page-max); margin: 12px auto 0;
   padding-block: 10px; padding-left: var(--gutter); padding-right: var(--gutter-r); font: 500 14px var(--font-ui); }
 .a2links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; flex: 1 1 auto; min-width: 0; min-height: var(--tap); }
+@media (max-width: 600px) { .a2bar { margin-top: 0; padding-block: var(--gap-ctl); gap: var(--gap-ctl) 12px; } }  /* phones: the bar takes less of the first screen */
 .a2home .a2ico { width: 18px; height: 18px; }
 .a2bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .a2bar a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

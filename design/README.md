@@ -45,6 +45,9 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
   `--ja-serif` (Japanese Bible text), `--ja-sans` (Japanese interface), `--mono` (Strong's numbers, codes).
   Sizes: `--fs-sm` 14 (the floor), `--fs-base` 16, `--fs-md` 18, `--fs-lg` 22, `--fs-xl` 28, `--fs-display` 30 to 46.
 - **Space:** `--sp-1` to `--sp-8` (4, 8, 12, 16, 24, 32, 40, 56). Widths: `--col-max` 760 for reading, `--page-max` 1180 for tools.
+- **Controls:** `--ctl` (drawn height of a button), `--ctl-pad` (its side padding), `--gap-ctl` (space between controls
+  and between the rows of a bar): 44, 14 and 8, and on phones up to 600 pixels 36, 8 and 4, so bars take less of a small
+  screen. The touch area never shrinks: `--tap` (44) through `.ows-hit` (components.md, Buttons).
 - **Shape:** `--r-md` 12 for cards, `--r-lg` 16 for boxes, `--r-xl` 24 for tool panels, `--r-pill` for buttons and chips.
 
 ## The header controls

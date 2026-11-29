@@ -69,10 +69,12 @@ CONTROLS_CSS = """<style>
 /* Header controls: one row, top right. Below 480px (600px in larger text) the bar stacks and the controls stay on top, right. */
 .a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .a2bar-home { grid-template-columns: minmax(0, 1fr); }
-.owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--sp-2); align-items: center; }
+.owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--gap-ctl); align-items: center; }
 .owsseg { display: inline-flex; }
-.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink);
-  min-height: var(--tap); min-width: var(--tap); padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+/* drawn --ctl high (36 on phones), touch area --tap (the invisible edge of .ows-hit in design/components.css) */
+.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
+  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
+.owslang-btn::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
 .owsseg .owslang-btn:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); border-right-width: 1px; }
 .owsseg .owslang-btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; border-left-width: 1px; }
 .owsbig-btn { border-radius: var(--r-pill); }
@@ -85,7 +87,6 @@ CONTROLS_CSS = """<style>
 .owsbig-btn[aria-pressed="false"] .owsbig-glyph::after { content: "+"; margin-left: 2px; }
 @media (max-width: 599px) {
   .owsbig-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .owslang-btn, .owsbig-btn { padding: 0 10px; }
   html.owsbig .a2bar { grid-template-columns: minmax(0, 1fr); }
   html.owsbig .owsctl { grid-column: 1; }
 }
