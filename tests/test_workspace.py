@@ -26,6 +26,17 @@ def nfc(s):
     return unicodedata.normalize("NFC", s)
 
 
+def rail_open(page, panel):
+    """Open a panel from the rail: its menu first if that menu is closed (the rail groups the panels in four menus)."""
+    page.evaluate("id => { const d = document.querySelector('#rail [data-open=\"' + id + '\"]').closest('details'); if (d) d.open = true; }", panel)
+    page.click('#rail [data-open="%s"]' % panel)
+
+
+# The tests below were written on the "Japanese and English" layout (two Japanese texts, the Greek, the BSB, Word Study).
+# A new reader now starts on the simpler "Start here" layout, so the tests name the layout they are about.
+CLASSIC = "try { if (!localStorage.getItem('ws.layoutName')) localStorage.setItem('ws.layoutName', '\"nichiei\"'); } catch (e) {}"
+
+
 def load(rel):
     return json.loads((DATA / rel).read_text(encoding="utf-8"))
 
@@ -370,8 +381,10 @@ class Page(unittest.TestCase):
         cls.pw.stop()
         cls.httpd.shutdown()
 
-    def open(self, width=1440, wait=".il .iw", **ctx):
+    def open(self, width=1440, wait=".il .iw", layout="nichiei", **ctx):
         page = self.browser.new_page(viewport={"width": width, "height": 900 if width > 900 else 740}, **ctx)
+        if layout == "nichiei":
+            page.add_init_script(CLASSIC)
         self.errors = []
         self.requests = []
         page.on("pageerror", lambda e: self.errors.append(str(e)))
@@ -401,7 +414,7 @@ class Page(unittest.TestCase):
             self.assertGreater(box["cmd"], 200)
             self.assertEqual(box["tiles"], [width, width])
             page.click("#railToggle")
-            page.click('#rail [data-open="greek"]')     # opens the panel and closes the drawer
+            rail_open(page, "greek")     # opens the panel and closes the drawer
             page.wait_for_selector(".il .iw")
             self.assertTrue(page.evaluate("document.getElementById('rail').hidden"))
             self.assertEqual(self.errors, [])
@@ -502,16 +515,111 @@ class Page(unittest.TestCase):
         self.assertEqual(self.errors, [])
         page.close()
 
+    def test_a_new_reader_starts_with_three_tiles(self):
+        """Start here: one Japanese text, the Greek, Word Study. The older layouts are one choice away and are kept."""
+        page = self.open(layout=None)
+        ja = page.evaluate("WS.manifest.texts.jpnm ? 'jpnm' : WS.ja()")
+        self.assertEqual(page.input_value("#layoutPick"), "start")
+        self.assertEqual(page.eval_on_selector_all(".dv-tab", "ns => ns.map(n => n.dataset.tabPanelId)"), [ja, "greek", "word"])
+        self.assertEqual(page.eval_on_selector_all("#layoutPick option", "ns => ns.map(n => n.value)"), ["start", "nichiei", "passage", "word", "guided"])
+        self.assertEqual(page.locator(".top button, .top select, .top input").count(), 9)
+        self.assertEqual(page.locator(".tab .tabset:visible").count(), 0)   # no link set letter until a tile leaves set A
+        page.select_option("#layoutPick", "nichiei")                       # the layout a returning reader may have
+        page.wait_for_selector('.dv-tab[data-tab-panel-id="bsb"]')
+        page.reload()
+        page.wait_for_selector('.dv-tab[data-tab-panel-id="bsb"]')
+        self.assertEqual(page.input_value("#layoutPick"), "nichiei")
+        page.evaluate("localStorage.setItem('ws.layoutName', '\"gone\"')")  # a layout name this build does not know
+        page.reload()
+        page.wait_for_selector(".il .iw")
+        self.assertEqual(page.input_value("#layoutPick"), "start")
+        self.assertEqual(self.errors, [])
+        page.close()
+        page = self.open(375, wait=".vs", layout=None)                     # phone: the same three, in two tiles
+        self.assertEqual(sorted(page.eval_on_selector_all(".dv-tab", "ns => ns.map(n => n.dataset.tabPanelId)")), sorted([ja, "greek", "word"]))
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 375)
+        self.assertLess(page.evaluate("document.querySelector('.top').getBoundingClientRect().height"), 160)
+        self.assertEqual(self.errors, [])
+
+    def test_version_picker_swaps_the_text_of_a_tile(self):
+        """One picker a text tile, grouped by language, instead of one tab a translation."""
+        page = self.open(wait=".vs", layout=None)
+        first = page.input_value(".pane [data-version]")
+        self.assertEqual(page.eval_on_selector_all(".pane [data-version] optgroup", "ns => ns.map(n => n.label)")[:2], ["日本語", "英語"])
+        self.assertEqual(page.get_attribute(".pane [data-version]", "aria-label"), "聖書の訳")
+        self.assertGreaterEqual(page.evaluate("document.querySelector('.pane [data-version]').getBoundingClientRect().height"), 44)
+        page.select_option(".pane [data-version]", "bsb")
+        page.wait_for_selector('.vs[data-text="bsb"]')
+        self.assertEqual(page.locator('.dv-tab[data-tab-panel-id="%s"]' % first).count(), 0)   # the tile's text changed; no tab was added
+        self.assertEqual(page.locator(".dv-tab").count(), 3)
+        self.assertEqual(page.eval_on_selector_all(".dv-tab", "ns => ns[0].dataset.tabPanelId"), "bsb")
+        self.assertEqual(page.input_value(".pane [data-version]"), "bsb")
+        self.assertTrue(page.evaluate("document.activeElement.matches('[data-version]')"))     # the keyboard stays on the picker
+        rail_open(page, "kjv")                                             # a second text, from the rail
+        page.wait_for_selector('.vs[data-text="kjv"]')
+        mine = '.pane:has(.vs[data-text="kjv"]) [data-version]'
+        page.select_option(mine, "bsb")                                    # already open: brought to the front, picker goes back
+        self.assertIn("BSB", page.inner_text("#status"))
+        self.assertEqual(page.locator(".dv-tab").count(), 4)
+        self.assertTrue(page.is_visible('.vs[data-text="bsb"]'))
+        page.click('.dv-tab[data-tab-panel-id="kjv"]')
+        self.assertEqual(page.input_value(mine), "kjv")
+        self.assertEqual(self.errors, [])
+
+    def test_rail_has_four_menus_and_a_chapter_picker(self):
+        page = self.open()
+        self.assertEqual(page.eval_on_selector_all("#rail details[data-menu]", "ns => ns.map(n => n.dataset.menu + ':' + n.open)"),
+                         ["study:true", "texts:false", "original:false", "more:false"])
+        shown = page.eval_on_selector_all("#rail [data-open]", "ns => ns.filter(n => n.checkVisibility()).map(n => n.dataset.open)")
+        self.assertEqual(shown, ["word", "lexicon", "xrefs", "parallel", "search", "notes", "guide"])
+        every = page.eval_on_selector_all("#rail [data-open]", "ns => ns.map(n => n.dataset.open)")
+        for panel in ("kougo", "bsb", "sblgnt", "greek", "hebrew", "grammar", "readplan", "sources", "commentary", "gsearch", "struct"):
+            self.assertIn(panel, every)                                    # nothing a reader could open is gone
+        self.assertEqual(len(every), len(set(every)))
+        page.focus('#rail details[data-menu="more"] > summary')            # a menu opens from the keyboard and stays open
+        page.keyboard.press("Enter")
+        self.assertTrue(page.is_visible('#rail [data-open="grammar"]'))
+        self.assertGreaterEqual(page.evaluate("document.querySelector('#rail details[data-menu=\"more\"] > summary').getBoundingClientRect().height"), 44)
+        page.focus("#chPick")
+        page.select_option("#chPick", "3")
+        page.wait_for_function("document.querySelector('#chLabel').textContent.includes('3:1')")
+        self.assertEqual(page.evaluate("document.activeElement.id"), "chPick")   # the rail is drawn again; focus is put back
+        self.assertTrue(page.evaluate("document.querySelector('#rail details[data-menu=\"more\"]').open"))
+        page.reload()
+        page.wait_for_selector(".il .iw")
+        self.assertTrue(page.evaluate("document.querySelector('#rail details[data-menu=\"more\"]').open"))
+        self.assertEqual(page.locator(".top #alignFlag").count(), 0)        # the draft switch moved out of the top bar
+        if draft_built():
+            self.assertIn("未検証", page.inner_text("#rail .flag"))          # and says what it is in words
+        self.assertEqual(self.errors, [])
+
+    def test_tile_options_hold_the_link_set_and_the_greek_switches(self):
+        page = self.open()
+        bsb = '.pane:has(.vs[data-text="bsb"])'
+        self.assertFalse(page.is_visible(bsb + " [data-setpick]"))          # behind the tile's own small menu
+        page.click(bsb + " .popt > summary")
+        page.select_option(bsb + " [data-setpick]", "B")
+        page.wait_for_function("WS.setOf('bsb') === 'B'")
+        self.assertTrue(page.is_visible('.tab[data-panel="bsb"] .tabset'))
+        self.assertFalse(page.is_visible('.tab[data-panel="greek"] .tabset'))
+        self.assertTrue(page.evaluate("document.querySelector('.pane:has(.vs[data-text=\"bsb\"]) .popt').open"))
+        greek = ".pane:has(.il)"
+        page.click(greek + " .popt > summary")
+        page.click(greek + " [data-parts]")
+        page.wait_for_selector(greek + ' [data-parts][aria-pressed="true"]')
+        self.assertTrue(page.is_visible(greek + " [data-kana]"))
+        self.assertEqual(self.errors, [])
+
     def test_dark_mode_and_keyboard(self):
         page = self.open(color_scheme="dark")
         dark = page.evaluate("getComputedStyle(document.querySelector('.pane')).backgroundColor")
-        self.assertEqual(dark, "rgb(28, 31, 35)")
+        self.assertEqual(dark, "rgb(36, 31, 29)")                 # --sheet in the dark theme (design/tokens.css)
         # a tab holds no nested control; Delete closes it; the rail brings it back
         self.assertEqual(page.locator(".dv-tab [role=button], .dv-tab button").count(), 0)
         page.focus('.dv-tab[data-tab-panel-id="bsb"]')
         page.keyboard.press("Delete")
         self.assertEqual(page.locator('.dv-tab[data-tab-panel-id="bsb"]').count(), 0)
-        page.click('#rail [data-open="bsb"]')
+        rail_open(page, "bsb")
         page.wait_for_selector('.dv-tab[data-tab-panel-id="bsb"]')
         self.assertEqual(page.locator("h1").count(), 1)
         self.assertEqual(self.errors, [])
@@ -524,16 +632,16 @@ class Page(unittest.TestCase):
             self.skipTest("axe-core not found; set AXE_JS to axe.min.js")
         for scheme, width in (("light", 1440), ("dark", 1440), ("light", 375)):
             page = self.open(width, wait=".vs", color_scheme=scheme)
-            page.check("#alignFlag")
+            page.evaluate("WS.setAlign(true)")                   # the switch is in the rail, a closed drawer on a phone
             page.wait_for_selector(".jl")
             if width > 900:
                 page.click(".iw[data-i]")
                 page.wait_for_selector(".ws .rend, .ws .draft")
-                page.click('#rail [data-open="parallel"]')
+                rail_open(page, "parallel")
                 page.wait_for_selector(".par mark.df")
-                page.click('#rail [data-open="lexicon"]')
+                rail_open(page, "lexicon")
                 page.wait_for_selector(".lexi .lx")
-                page.click('#rail [data-open="commentary"]')
+                rail_open(page, "commentary")
                 page.wait_for_selector(".comm .cm")
             page.add_script_tag(path=str(axe))
             found = page.evaluate("axe.run(document, {runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice']})")
@@ -544,7 +652,7 @@ class Page(unittest.TestCase):
         page = self.open()
         page.click('#langSeg [data-lang="both"]')               # Japanese alone compares the Japanese versions and the Greek
         page.evaluate("WS.go('Jhn', 3, 16)")
-        page.click('#rail [data-open="parallel"]')
+        rail_open(page, "parallel")
         page.wait_for_selector('.par .t-en[data-verse="16"] mark.df')
         heads = page.eval_on_selector_all(".par .hd", "ns => ns.map(n => n.textContent)")
         self.assertEqual(len(heads), 5)                          # 口語訳, 文語訳, BSB, WEB, KJV
@@ -559,6 +667,7 @@ class Page(unittest.TestCase):
         # switch the marks off, then drop a version and add the Greek
         page.uncheck('input[name="pardiff"]')
         page.wait_for_function("document.querySelectorAll('.par mark.df').length === 0")
+        page.click('.parbar summary')                            # the versions are in one menu, grouped by language
         page.click('.parbar [data-col="web"]')
         page.click('.parbar [data-col="grc"]')
         page.wait_for_selector('.par .gw[data-s="G0025"]')       # ἠγάπησεν
@@ -568,7 +677,7 @@ class Page(unittest.TestCase):
         # a narrow tile stacks the versions under each verse
         page = self.open(420, wait=".vs")
         page.click("#railToggle")
-        page.click('#rail [data-open="parallel"]')
+        rail_open(page, "parallel")
         page.wait_for_selector('.par [data-verse="1"] .tl')
         self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.par')).display"), "block")
         self.assertTrue(page.is_visible('.par [data-verse="1"] .tl'))
@@ -625,7 +734,7 @@ class Page(unittest.TestCase):
     def test_notes_export(self):
         page = self.open()
         page.evaluate("window.workspace.go('Jhn', 2, 1)")
-        page.click('#rail [data-open="notes"]')
+        rail_open(page, "notes")
         page.wait_for_selector(".notes textarea")
         page.fill(".notes textarea", "カナの婚礼 note")   # a note on John 2:1, the verse in view
         page.click('.notes button[data-c="y"]')
@@ -662,6 +771,9 @@ class Page(unittest.TestCase):
         self.assertNotIn("口語訳", page.text_content("svg.rings"))  # and no Kougo-yaku ring or column
         self.assertNotIn("口語訳", page.inner_text("table.occ thead"))
         self.assertFalse(any("ws-align" in u for u in self.requests))
+        # two diagrams: English drawn, Japanese says it is hidden and offers the switch
+        self.assertEqual(page.eval_on_selector_all(".ringpair svg.rings", "ns => ns.map(n => n.dataset.ring)"), ["en"])
+        self.assertEqual(page.locator('.ringcol.off[data-ring="ja"] [data-flag-on]').count(), 1)
         self.assertGreaterEqual(page.locator('.iw.same[data-s="G3056"]').count(), 4)
         # flag on: draft banner, Japanese links, concordance renderings
         page.check("#alignFlag")
@@ -685,6 +797,11 @@ class Page(unittest.TestCase):
         page.wait_for_selector("svg.rings path.slice")
         self.assertEqual(page.eval_on_selector_all("svg.rings .ringname", "ns => ns.map(n => n.textContent)"),
                          ["TAGNT", "UST", "ULT", "BSB", "口語訳"])
+        # the English diagram and the Japanese diagram, each with its legend; the Japanese one in the draft box
+        self.assertEqual(page.eval_on_selector_all(".ringpair svg.rings", "ns => ns.map(n => n.dataset.ring)"), ["en", "ja"])
+        self.assertEqual(page.eval_on_selector_all(".ringpair .ringcol", "ns => ns.map(n => n.querySelectorAll('.wlg').length)"), [1, 1])
+        self.assertIn("口語訳", page.inner_text('.ringcol.draft[data-ring="ja"] .tag'))
+        self.assertEqual(page.eval_on_selector_all('svg.rings[data-ring="ja"] .ringname', "ns => ns.map(n => n.textContent)"), ["口語訳"])
         self.assertIn("329", page.text_content("svg.rings .center-n"))
         page.click('.wlg button[data-label="message"]')         # pick a rendering: the ledger narrows to it
         page.wait_for_selector("svg.rings.dim")

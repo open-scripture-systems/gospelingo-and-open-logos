@@ -57,6 +57,21 @@
     <li><i style="background: var(--draft-bg)"></i><code>--draft-bg</code></li>
     <li><i style="background: var(--feature-bg)"></i><code>--feature-bg</code></li>
   </ul>
+  <p>Study marks, used by the Study Workspace: the verse in view, the word picked, where versions differ, and the note highlights. A mark is a tint behind full-ink text and is never the only sign.</p>
+  <ul class="sw">
+    <li><i style="background: var(--accent-soft)"></i><code>--accent-soft</code></li>
+    <li><i style="background: var(--mark-verse)"></i><code>--mark-verse</code></li>
+    <li><i style="background: var(--mark-same)"></i><code>--mark-same</code></li>
+    <li><i style="background: var(--mark-hit)"></i><code>--mark-hit</code></li>
+    <li><i style="background: var(--mark-diff)"></i><code>--mark-diff</code></li>
+    <li><i style="background: var(--ok)"></i><code>--ok</code></li>
+    <li><i style="background: var(--field-line)"></i><code>--field-line</code></li>
+    <li><i style="background: var(--hl-yellow)"></i><code>--hl-yellow</code></li>
+    <li><i style="background: var(--hl-green)"></i><code>--hl-green</code></li>
+    <li><i style="background: var(--hl-blue)"></i><code>--hl-blue</code></li>
+    <li><i style="background: var(--hl-pink)"></i><code>--hl-pink</code></li>
+    <li><i style="background: var(--hl-orange)"></i><code>--hl-orange</code></li>
+  </ul>
 
   <h2 id="type">Type and fonts</h2>
   <div class="spec">
@@ -83,6 +98,12 @@
   <ul class="ows-cards">
     <li><a class="ows-card" href="#cards"><b>Word Study</b><span>A card that is a link: the name on the left, what it helps you do on the right.</span></a></li>
     <li class="ows-card"><b>A plain card</b><p class="ows-muted">For a group of facts that belong together.</p></li>
+  </ul>
+  <p>A card that needs a label or a second link is not itself a link. The name in its heading is.</p>
+  <ul class="ows-cards">
+    <li class="ows-card"><h3><a href="#cards">A project that is a draft</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+      <p>One or two sentences on what it is.</p>
+      <p class="ows-card-src"><a href="#cards">Source: where the text comes from</a></p></li>
   </ul>
 
   <h2 id="verse">Verse block</h2>
@@ -112,6 +133,22 @@
   </p>
   <p>A label says what a piece of text is. Color is never the only sign: every label has a word, and added text also has a dashed border.</p>
 
+  <h2 id="menus">Select and menu</h2>
+  <p>When there are many choices, show the current one and keep the rest one step away. A select picks one from a list (a Bible version, a book, a layout). A menu opens a named group in place.</p>
+  <p class="ows-row" style="margin-top: 16px">
+    <select class="ows-select" aria-label="Bible version">
+      <optgroup label="Japanese"><option>Kougo-yaku (1954)</option><option>Bungo-yaku (1917)</option></optgroup>
+      <optgroup label="English"><option>BSB</option><option>WEB</option><option>KJV</option></optgroup>
+    </select>
+  </p>
+  <details class="ows-more" style="max-width: 320px; margin-top: 12px"><summary>More tools<span class="ows-count">3</span></summary>
+    <ul><li>Grammar terms</li><li>Reading plan</li><li>Sources and licences</li></ul>
+  </details>
+  <ul>
+    <li>Both are the browser's own controls (select with optgroup, details with summary), so the keyboard, screen readers and phones already know them.</li>
+    <li>Group a long list (versions by language). Put the few things most readers use in the open, and the rest behind one menu with a plain name. One level only.</li>
+  </ul>
+
   <h2 id="tables">Tables</h2>
   <div class="ows-table-wrap">
     <table class="ows-table">
@@ -132,6 +169,12 @@
   <h2 id="draft">Draft banner</h2>
   <div class="ows-draft" role="note"><p>Draft. This is machine work that a person has not checked yet.</p></div>
   <p>Anything machine-made or not yet checked carries this banner at its top.</p>
+
+  <h2 id="statement">Statement box</h2>
+  <div class="ows-statement">
+    <p class="ows-statement-main">The one sentence a page is for.</p>
+    <p>One or two plain sentences that say why. At most one statement box on a page.</p>
+  </div>
 
   <h2 id="feature">Feature panel</h2>
   <div class="ows-feature">

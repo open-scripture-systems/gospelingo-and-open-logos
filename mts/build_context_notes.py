@@ -51,6 +51,16 @@ def links_elsewhere(note, chapter):
             return True
     return False
 
+# The upstream commits this file was last built from (read from the Door43 and GitHub APIs on 2026-11-28). A
+# rebuild from these commits gives the same notes; fetch them with, for example,
+# https://git.door43.org/unfoldingWord/en_tn/raw/commit/<commit>/tn_JHN.tsv
+UPSTREAM = {
+    'en_tn': {'commit': 'efca024fa70f00dbaefefad9b82ef2e2255f77f2', 'date': '2026-11-26'},
+    'en_twl': {'commit': 'e202dc0d39c770fd5fc3d15679025fc2431a5191', 'date': '2026-11-26'},
+    'en_tw': {'commit': '10bdb978fda3a60236993e28e8de647180b8bb71', 'date': '2026-11-24'},
+    'macula-greek': {'commit': '8423afe47b9e8f24b7772e808af45c7159a6fe7e', 'date': '2026-07-07'},
+}
+
 LIC_SA = 'CC BY-SA 4.0'
 LIC_BY = 'CC BY 4.0'
 TN_URL = 'https://git.door43.org/unfoldingWord/en_tn'
@@ -329,6 +339,8 @@ def build(passages, raw):
                     'links and bold removed; line breaks joined; Translation Words definitions shortened to the '
                     'first paragraph and first three points; en dashes replaced with hyphens and em dashes with '
                     'commas; MACULA data restated in OSS sentences.'),
+        'passages': list(passages),
+        'upstream': UPSTREAM,
         'tn_dropped_support_refs': sorted(TN_DROP),
         'tn_dropped_ids': dropped,
         'macula_not_aligned': log,

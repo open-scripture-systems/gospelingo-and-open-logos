@@ -103,6 +103,34 @@ not yet checked by a person, Under construction for Lab pages.
 A caption always; `scope` on header cells. A wide table scrolls inside its box, never the page. On phones prefer cards
 (sources page) when there are more than three columns.
 
+## Select
+
+```html
+<select class="ows-select" aria-label="Bible version">
+  <optgroup label="Japanese"><option>Kougo-yaku (1954)</option>...</optgroup>
+  <optgroup label="English"><option>BSB</option>...</optgroup>
+</select>
+```
+
+One choice from a list too long to show: a Bible version, a book, a chapter, a layout. Always the native `<select>`
+(44 pixels high, a name from a `<label>` or `aria-label`), with `<optgroup>` when the list has kinds (versions by
+language). The closed control shows the current choice, so nothing else needs to say it. Not for several choices at
+once (use toggle buttons or checkboxes inside a menu) and not for commands (use buttons).
+
+## Menu that opens in place
+
+```html
+<details class="ows-more">
+  <summary>More tools<span class="ows-count">9</span></summary>
+  ...buttons or links...
+</details>
+```
+
+A named group of choices that stays closed until asked for: the native `<details>` and `<summary>`. The summary says
+what is inside in plain words, with a count (`ows-count`) when that helps. Keep the few things most readers use out in
+the open and put the rest behind one menu; one level only, never a menu inside a menu. If a page draws its menus again,
+it keeps each one open or closed as the reader left it and puts the keyboard focus back.
+
 ## Notes
 
 `<div class="ows-note"><p>...</p></div>` for context a reader may need; `<p class="ows-note-small">` for a line under a
@@ -116,6 +144,30 @@ section (when it was last checked, a licence).
 
 At the top of anything machine-made or unchecked, before the content it describes. Say what is a draft and who has not
 checked it yet; promise nothing about when.
+
+## Statement box
+
+```html
+<div class="ows-statement">
+  <p class="ows-statement-main">We build free software tools that bring people closer to Jesus, starting with Japan.</p>
+  <p>One or two plain sentences that say why.</p>
+</div>
+```
+
+The one sentence a page or the group is for, first on the page, before any button. At most one per page, one main
+sentence, and no more than two supporting sentences. It is text, not a link.
+
+## A card with a label
+
+```html
+<li class="ows-card"><h3><a href="...">Translation Benchmark</a> <span class="ows-label ows-label-draft">Draft</span></h3>
+  <p>One or two sentences.</p>
+  <p class="ows-card-src"><a href="...">Source: where the text comes from</a></p></li>
+```
+
+When a card needs a label (Draft, Being built) or a second link (a source), the card is not itself a link: the name in
+the heading is the link, the label sits beside it as a word, and the rest is text. Use it for a whole list, not for one
+card among link cards.
 
 ## Feature panel
 
