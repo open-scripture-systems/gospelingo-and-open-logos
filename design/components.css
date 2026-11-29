@@ -18,8 +18,15 @@ html:lang(ja) .ows-page, html.owsja .ows-page { font-family: var(--body), var(--
         the build's language switch sets html.owsja; the other language's block is hidden ---- */
 html.owsja .ows-en, html:not(.owsja) .ows-ja { display: none !important; }
 
+/* ---- Touch area: a control drawn smaller than --tap (on phones, --ctl is 36) keeps a 44 by 44 target through an
+        invisible edge around it. The edge is only as wide as the gap the drawn size leaves, so neighbours do not
+        overlap when they sit --gap-ctl apart. ---- */
+.ows-hit, .ows-btn, .ows-chip { position: relative; }
+.ows-hit::after, .ows-btn::after, .ows-chip::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap));
+  transform: translate(-50%, -50%); }
+
 /* ---- Buttons and button-like links ---- */
-.ows-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: var(--tap); padding: 10px 22px;
+.ows-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: var(--ctl); padding: 6px calc(var(--ctl-pad) + 8px);
   border-radius: var(--r-pill); border: 2px solid var(--accent); background: var(--sheet); color: var(--accent);
   font: 650 var(--fs-base)/1.2 var(--body); text-decoration: none; cursor: pointer; }
 .ows-page .wrap a.ows-btn { color: var(--accent); }
@@ -58,7 +65,7 @@ html:lang(ja) .ows-card h3, html.owsja .ows-card h3 { font-family: var(--display
 
 /* ---- Original-language word chip: the word, its gloss, its number ---- */
 .ows-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 0; padding: 0; list-style: none; }
-.ows-chip { display: inline-flex; align-items: baseline; gap: 6px; min-height: var(--tap); padding: 6px 14px; border-radius: var(--r-pill);
+.ows-chip { display: inline-flex; align-items: baseline; gap: 6px; min-height: var(--ctl); padding: 4px calc(var(--ctl-pad) + 2px); border-radius: var(--r-pill);
   border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); text-decoration: none; }
 a.ows-chip:hover { border-color: var(--accent); }
 .ows-chip .w { font: 600 var(--fs-md) var(--greek); }
@@ -102,7 +109,7 @@ a.ows-chip:hover { border-color: var(--accent); }
 
 /* ---- Menu that opens in place (native details and summary): a named group of choices, closed until asked for.
         The summary says what is inside, and how many when that helps (.ows-count). One level only. ---- */
-.ows-more > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--sp-3); border-radius: var(--r-sm);
+.ows-more > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 var(--ctl-pad); border-radius: var(--r-sm);
   cursor: pointer; list-style: none; color: var(--ink); font: 650 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); }
 .ows-more > summary::-webkit-details-marker { display: none; }
 .ows-more:not([open]) > :not(summary) { display: none; }  /* closed means gone, in every browser */

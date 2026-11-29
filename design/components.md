@@ -38,6 +38,10 @@ The build adds the header to every page; never copy it by hand. Markup (`site_pa
 - One `ows-btn-main` per screen at most. A link that goes somewhere is an `<a>`; an action on the page is a `<button>`.
 - Disabled: the `disabled` attribute (or `aria-disabled="true"` on a link), and say why nearby.
 - Group buttons in `<div class="ows-row">`.
+- Size: a button is drawn `--ctl` high (44, and 36 on phones up to 600 pixels) with `--ctl-pad` at its sides; its touch
+  area is always at least `--tap` (44 by 44). `ows-btn` and `ows-chip` carry the invisible edge that makes up the
+  difference; any other control drawn smaller than `--tap` adds the class `ows-hit`. Fields and selects stay `--tap` high,
+  because a native control cannot take the edge.
 
 ## Cards
 
