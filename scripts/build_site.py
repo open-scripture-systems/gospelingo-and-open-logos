@@ -320,7 +320,7 @@ LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-sys
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'),)
 DESCRIBE = {  # folder -> what the page says when the link is shared
-    '': 'We build free software tools that bring people closer to Jesus, starting with Japan. Open licences, built by volunteers: Bible study tools in Japanese and English.',
+    '': 'A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them. We build open-licensed software and data for Scripture and connect it with churches and seminaries in Japan.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',

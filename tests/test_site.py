@@ -51,8 +51,12 @@ class SiteTests(unittest.TestCase):
     def test_group_home_starts_with_the_statement_and_cards_say_what_they_are(self):
         home, shelf = page(), page('workshop')
         body = home.split('<div class="wrap"', 1)[1]
-        first = 'We build free software tools that bring people closer to Jesus, starting with Japan.'
-        self.assertIn('<p class="ows-statement-main">%s</p>' % first, body)
+        first = 'A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them.'
+        self.assertIn('<p class="ows-statement-main"><span class="ows-label">Vision</span> %s</p>' % first, body)
+        self.assertLess(body.index('>Vision<'), body.index('>Mission<'))  # vision first, then mission
+        self.assertIn('<a href="https://faithtech.com">FaithTech</a>', body)
+        self.assertNotIn('Our vision: to bring to Japan', body)  # that paragraph is the Workshop's intro now
+        self.assertIn('The Word of God Workshop is here to bring to Japan', shelf)
         self.assertLess(body.index(first), body.index('class="ows-btn'))  # the statement comes before any button
         self.assertEqual(body.count('class="ows-statement"'), 1)
         self.assertEqual(body.count('<li class="ows-card">'), 5)
