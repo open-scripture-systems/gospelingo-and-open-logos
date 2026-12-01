@@ -45,5 +45,58 @@ class Hebrew(unittest.TestCase):
         self.assertEqual(w[1]['key'], 'H1254A')  # bara, to create
 
 
+class Forms(unittest.TestCase):
+    """What a reader of Hebrew asked for on the word study page: one row per form, glosses in English order."""
+
+    def test_cantillation_and_maqqef_do_not_make_a_new_form(self):
+        munach, mahpach = 'וַיִּשְׁמַ\u05a3ע', 'וַיִּשְׁמַ\u05a4ע'
+        self.assertNotEqual(munach, mahpach)
+        self.assertEqual(hebrew.plain_form(munach), hebrew.plain_form(mahpach))
+        self.assertEqual(hebrew.plain_form('שִׁמְעוּ\u05be'), 'שִׁמְעוּ')
+        self.assertEqual(hebrew.plain_form('בְּ/אָזְנָ\u0591/י'), 'בְּאָזְנָי')  # vowel points and dagesh stay
+
+    def test_glosses_read_in_english_order(self):
+        self.assertEqual(hebrew.english_order('in/ ears/ their', 'HR/Ncfdc/Sp3mp'), 'in their ears')
+        self.assertEqual(hebrew.english_order('king/ the', 'ANcbsd/Ta'), 'the king')  # the Aramaic article is a suffix
+        self.assertEqual(hebrew.english_order('and/ he struck/ him', 'Hc/Vhw3ms/Sp3ms'), 'and he struck him')
+        self.assertEqual(hebrew.english_order('to/ them', 'HR/Sp3mp'), 'to them')
+        self.assertEqual(hebrew.english_order('in/ [the] ears of', 'HR/Ncfdc'), 'in [the] ears of')
+
+
+LEX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'frontends', 'hlexicon.json')
+
+
+@unittest.skipUnless(os.path.exists(LEX), 'run scripts/export_hlexicon.py first')
+class Lexicon(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import json
+        with open(LEX, encoding='utf8') as f:
+            cls.lem = json.load(f)['lemmas']
+
+    def test_forms_are_merged_and_unaccented(self):
+        forms = self.lem['H8085G'][4]
+        self.assertEqual(len({(g, h) for g, h, _ in forms}), len(forms))
+        for _, h, _ in forms:
+            self.assertNotRegex(h, '[\u0591-\u05af\u05bd\u05be]')
+        self.assertGreaterEqual(forms[0][2], 29)  # "and he heard" was split 17 and 12 by its accent
+
+    def test_a_sense_names_its_word(self):
+        e = self.lem['H0241H']  # STEPBible's "hearing" sense of the word for ear
+        self.assertEqual(e[1], 'ear: hearing')
+        self.assertEqual((e[7], e[8]), ('H:N-F', ['meaning', 'H0241G']))
+        self.assertIn('in their ears', [g for g, _, _ in e[4]])  # TAHOT writes it "in/ ears/ their"
+
+    def test_aramaic_is_marked_and_points_to_its_hebrew(self):
+        for k in ('H0772G', 'H0778'):  # two Aramaic forms of the Hebrew word for earth, both in Jeremiah 10:11
+            e = self.lem[k]
+            self.assertTrue(e[7].startswith('A:'), k)
+            self.assertEqual(e[8], ['aramaic', 'H0776H'], k)
+        self.assertIn(['H0778', 'A'], self.lem['H0776H'][9])
+        self.assertTrue(self.lem['H2617A'][7].startswith('H:N'))
+        self.assertEqual(self.lem['H2617A'][8], 0)
+        self.assertNotIn('H0430G', [k for k, _ in self.lem['H3068G'][9]])  # "a Name of" is not the same word
+
+
 if __name__ == '__main__':
     unittest.main()

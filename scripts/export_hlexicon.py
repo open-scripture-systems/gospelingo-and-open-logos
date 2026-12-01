@@ -1,9 +1,18 @@
-"""Export every Hebrew OT lemma (TAHOT, BSB renderings) for the Hebrew Word Study page, in the same shape as lexicon.json."""
+"""Export every Hebrew OT lemma (TAHOT, BSB renderings) for the Hebrew Word Study page, in the same shape as lexicon.json.
+
+After the seven fields the Greek page has, a Hebrew entry carries three more, from the STEPBible brief lexicon TBESH
+(CC BY 4.0; only its gloss, word class and word relations are used, never its "Meaning" text, which is from the
+Online Bible abridged BDB): the word class code ("H:N-F": Hebrew noun, feminine; "A:V": Aramaic verb), the relation
+STEPBible gives it ([kind, entry], for example ["meaning", "H0241G"] or ["aramaic", "H0776H"]; 0 when it has none),
+and up to six other entries STEPBible ties to the same word (senses, spellings, the Hebrew or Aramaic twin), each
+as [entry, language letter].
+"""
 import json, os, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
 from ows import api
-from ows.hebrew import OT, NAMES
+from ows.hebrew import OT, NAMES, english_order, plain_form
+from ows.build import RAW
 
 V = ('BSB', 'TAHOT')
 B36 = '0123456789abcdefghijklmnopqrstuvwxyz'
@@ -17,12 +26,36 @@ def base36(n):
         if not n:
             return s
 
+RELATION = {'a Meaning of': 'meaning', 'in Aramaic of': 'aramaic', 'in Hebrew of': 'hebrew', 'a Spelling of': 'spelling',
+            'a form of': 'form'}
+
+
+def tbesh():
+    """{entry: (relation text, the entry it points to, word class code, gloss)} from the brief lexicon."""
+    out = {}
+    path = os.path.join(RAW, 'lexicon', 'tbesh.txt')
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding='utf-8-sig') as f:
+        for line in f:
+            c = line.rstrip('\n').split('\t')
+            if len(c) < 7 or not c[0].startswith('H') or not c[0][1:5].isdigit():
+                continue
+            key, _, how = c[1].partition('=')
+            out[key.strip()] = (how.strip(), c[2].strip(), c[5].strip(), c[6].strip())
+    return out
+
+
 TOP = 9
+FORMS = 4
+TB = tbesh()
 con = api.connect()
 occ = defaultdict(list); forms = defaultdict(Counter); info = {}
-for r in con.execute('SELECT id, key, bookno, ch, vs, hebrew, gloss, lemma, lex_gloss FROM hword ORDER BY id'):
+for r in con.execute('SELECT id, key, bookno, ch, vs, hebrew, gloss, morph, lemma, lex_gloss FROM hword ORDER BY id'):
     occ[r['key']].append((r['id'], r['bookno'] * 1000000 + r['ch'] * 1000 + r['vs']))
-    forms[r['key']][(r['gloss'].replace('/', ' ').replace('<', '').replace('>', '').strip(), r['hebrew'].replace('/', '').replace('\\', ''))] += 1
+    # one row per written form: cantillation and a closing maqqef do not make a different form, and the gloss reads
+    # in English order ("in their ears", not "in ears their")
+    forms[r['key']][(english_order(r['gloss'], r['morph']), plain_form(r['hebrew']))] += 1
     info.setdefault(r['key'], Counter())[(r['lemma'], r['lex_gloss'])] += 1
 sense = {v: {} for v in V}
 for r in con.execute('SELECT word_id, version, norm FROM hrendering'):
@@ -35,8 +68,23 @@ for k, items in occ.items():
             bsb_by_label[lab][k] += 1
 out = {'lang': 'he', 'books': OT, 'names': NAMES, 'versions': V, 'ring': ['TAHOT', 'BSB'], 'start': 'H2617A',
        'chips': ['H2617A', 'H0539', 'H7965G', 'H6664', 'H0571', 'H3519', 'H7307G', 'H8085'], 'lemmas': {}}
+family = defaultdict(list)  # the entry a word points to (or itself) -> every entry of that word that occurs
+def root_of(k):
+    """The entry STEPBible ties this one to as the same word (a meaning, a spelling, its Aramaic), or itself."""
+    t = TB.get(k)
+    return t[1] if t and t[1] and t[0] in RELATION else k
+
+
+for k in occ:
+    family[root_of(k)].append(k)
 for k, items in occ.items():
     (lem, gloss), _ = info[k].most_common(1)[0]
+    how, root, cls, tgloss = TB.get(k, ('', '', '', ''))
+    if tgloss and not cls.startswith('N:'):  # "ear: hearing" says which word this is; TAHOT alone says "hearing"
+        gloss = tgloss
+    kind = RELATION.get(how)
+    relation = [kind, root] if kind and root != k and root in occ else 0
+    kin = [[x, TB.get(x, ('', '', '', ''))[2][:1]] for x in sorted((x for x in family[root_of(k)] if x != k), key=lambda x: -len(occ[x]))[:6]]
     by = [0] * len(OT)
     for _, ref in items:
         by[ref // 1000000] += 1
@@ -54,7 +102,8 @@ for k, items in occ.items():
     for v in V:
         rings[v][1] = ''.join('-' if i < 0 else str(i) for i in rings[v][1])
     out["lemmas"][k] = [lem or k, gloss, refs_s, 0,
-                        [[g, h, n] for (g, h), n in forms[k].most_common(3)], rings, same]
+                        [[g, h, n] for (g, h), n in forms[k].most_common(FORMS)], rings, same,
+                        cls, relation, kin]
 out['chips'] = [next((k for k in sorted(out['lemmas']) if k.startswith(c[:5])), None) if c not in out['lemmas'] else c for c in out['chips']]
 out['chips'] = [c for c in out['chips'] if c]
 json.dump(out, open('frontends/hlexicon.json', 'w'), ensure_ascii=False, separators=(',', ':'))
