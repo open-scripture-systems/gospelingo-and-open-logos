@@ -1,0 +1,451 @@
+{
+ "about": "Verse cards: one verse cut into pieces for a learner of Bible Japanese. Hand-made. The Japanese pieces are the Kougo-yaku wording, unchanged, and join back into the whole verse (tests/test_cards.py). yomi is the reading of the piece as it is read aloud, a field of its own; it differs from the source's furigana only where 'yomi_differs' says so. en is a plain gloss written for the card, not a published translation. o lists the words behind the piece by their number in the verse (Greek: SBLGNT with TAGNT numbers; Hebrew: TAHOT). A card with no name in checked_by is a draft and is shown with the draft notice.",
+ "cards": [
+  {
+   "ref": "Gen.1.1",
+   "checked_by": "Kentaro Vadney",
+   "pieces": [
+    {
+     "ja": "はじめに",
+     "yomi": "はじめに",
+     "en": "In the beginning",
+     "o": [
+      1
+     ]
+    },
+    {
+     "ja": "神は",
+     "yomi": "かみは",
+     "en": "God",
+     "o": [
+      3
+     ]
+    },
+    {
+     "ja": "天と",
+     "yomi": "てんと",
+     "en": "heaven and",
+     "o": [
+      5
+     ]
+    },
+    {
+     "ja": "地とを",
+     "yomi": "ちとを",
+     "en": "earth",
+     "o": [
+      7
+     ]
+    },
+    {
+     "ja": "創造された。",
+     "yomi": "そうぞうされた",
+     "en": "created.",
+     "o": [
+      2
+     ]
+    }
+   ],
+   "words": [
+    {
+     "ja": "神",
+     "yomi": "かみ",
+     "en": "God"
+    },
+    {
+     "ja": "天",
+     "yomi": "てん",
+     "en": "heaven, the heavens"
+    },
+    {
+     "ja": "地",
+     "yomi": "ち",
+     "en": "earth, the ground"
+    },
+    {
+     "ja": "創造",
+     "yomi": "そうぞう",
+     "en": "creation, to create"
+    },
+    {
+     "ja": "聖書",
+     "yomi": "せいしょ",
+     "en": "the Bible"
+    }
+   ],
+   "hear": {
+    "en": "In everyday Japanese, 神 (かみ) can be any god or spirit. The Bible uses the same word for the one God who made everything. Genesis 1:1 tells the reader which God is meant.",
+    "ja": "ふだんの日本語では、神（かみ）はどんな神や霊にも使われます。聖書は同じ言葉を、すべてを造られたただひとりの神に使います。創世記1章1節は、どの神のことかを読む人に伝えます。"
+   }
+  },
+  {
+   "ref": "Rom.6.23",
+   "checked_by": "Kentaro Vadney",
+   "pieces": [
+    {
+     "ja": "罪の",
+     "yomi": "つみの",
+     "en": "sin's",
+     "o": [
+      5
+     ]
+    },
+    {
+     "ja": "支払う",
+     "yomi": "しはらう",
+     "en": "that it pays",
+     "o": []
+    },
+    {
+     "ja": "報酬は",
+     "yomi": "ほうしゅうは",
+     "en": "wages",
+     "o": [
+      3
+     ]
+    },
+    {
+     "ja": "死である。",
+     "yomi": "しである",
+     "en": "is death.",
+     "o": [
+      6
+     ]
+    },
+    {
+     "ja": "しかし",
+     "yomi": "しかし",
+     "en": "But",
+     "o": [
+      8
+     ]
+    },
+    {
+     "ja": "神の",
+     "yomi": "かみの",
+     "en": "God's",
+     "o": [
+      11
+     ]
+    },
+    {
+     "ja": "賜物は、",
+     "yomi": "たまものは",
+     "en": "gift is",
+     "o": [
+      9
+     ]
+    },
+    {
+     "ja": "わたしたちの",
+     "yomi": "わたしたちの",
+     "en": "our",
+     "o": [
+      19
+     ]
+    },
+    {
+     "ja": "主",
+     "yomi": "しゅ",
+     "en": "Lord",
+     "o": [
+      18
+     ]
+    },
+    {
+     "ja": "キリスト・イエスにおける",
+     "yomi": "キリスト・イエスにおける",
+     "en": "in Christ Jesus",
+     "o": [
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "ja": "永遠の",
+     "yomi": "えいえんの",
+     "en": "eternal",
+     "o": [
+      13
+     ]
+    },
+    {
+     "ja": "いのちである。",
+     "yomi": "いのちである",
+     "en": "life.",
+     "o": [
+      12
+     ]
+    }
+   ],
+   "words": [
+    {
+     "ja": "罪",
+     "yomi": "つみ",
+     "en": "sin"
+    },
+    {
+     "ja": "死",
+     "yomi": "し",
+     "en": "death"
+    },
+    {
+     "ja": "賜物",
+     "yomi": "たまもの",
+     "en": "a gift, freely given"
+    },
+    {
+     "ja": "主",
+     "yomi": "しゅ",
+     "en": "the Lord"
+    },
+    {
+     "ja": "永遠",
+     "yomi": "えいえん",
+     "en": "eternal, forever"
+    }
+   ],
+   "hear": {
+    "en": "In everyday Japanese, 罪 (つみ) is the word for a crime. \"You are a sinner\" can sound like \"you are a criminal\". The Bible means more: turning away from the God who made us.",
+    "ja": "ふだんの日本語では、罪（つみ）は犯罪を指す言葉です。「あなたは罪人です」は「あなたは犯罪者です」と聞こえることがあります。聖書の言う罪はもっと広く、造り主である神から離れることです。"
+   }
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checked_by": "Kentaro Vadney",
+   "yomi_differs": [
+    {
+     "piece": 1,
+     "source": "そのひとりこを",
+     "why": "The source file gives 子 the reading こ on its own; the word ひとり子 is read ひとりご."
+    }
+   ],
+   "pieces": [
+    {
+     "ja": "神は",
+     "yomi": "かみは",
+     "en": "God",
+     "o": [
+      5
+     ]
+    },
+    {
+     "ja": "そのひとり子を",
+     "yomi": "そのひとりごを",
+     "en": "His only Son",
+     "o": [
+      13,
+      10
+     ]
+    },
+    {
+     "ja": "賜わったほどに、",
+     "yomi": "たまわったほどに",
+     "en": "gave, so much",
+     "o": [
+      14,
+      1
+     ]
+    },
+    {
+     "ja": "この世を",
+     "yomi": "このよを",
+     "en": "this world",
+     "o": [
+      7
+     ]
+    },
+    {
+     "ja": "愛して下さった。",
+     "yomi": "あいしてくださった",
+     "en": "He loved.",
+     "o": [
+      3
+     ]
+    },
+    {
+     "ja": "それは",
+     "yomi": "それは",
+     "en": "This is so that",
+     "o": [
+      15
+     ]
+    },
+    {
+     "ja": "御子を",
+     "yomi": "みこを",
+     "en": "in the Son",
+     "o": [
+      20
+     ]
+    },
+    {
+     "ja": "信じる者が",
+     "yomi": "しんじるものが",
+     "en": "those who believe",
+     "o": [
+      18
+     ]
+    },
+    {
+     "ja": "ひとりも",
+     "yomi": "ひとりも",
+     "en": "not even one",
+     "o": [
+      16
+     ]
+    },
+    {
+     "ja": "滅びないで、",
+     "yomi": "ほろびないで",
+     "en": "would perish, but",
+     "o": [
+      21,
+      22
+     ]
+    },
+    {
+     "ja": "永遠の命を",
+     "yomi": "えいえんのいのちを",
+     "en": "eternal life",
+     "o": [
+      26,
+      25
+     ]
+    },
+    {
+     "ja": "得るためである。",
+     "yomi": "えるためである",
+     "en": "would receive.",
+     "o": [
+      24
+     ]
+    }
+   ],
+   "words": [
+    {
+     "ja": "愛",
+     "yomi": "あい",
+     "en": "love"
+    },
+    {
+     "ja": "世",
+     "yomi": "よ",
+     "en": "the world"
+    },
+    {
+     "ja": "御子",
+     "yomi": "みこ",
+     "en": "the Son"
+    },
+    {
+     "ja": "信じる",
+     "yomi": "しんじる",
+     "en": "to believe"
+    },
+    {
+     "ja": "命",
+     "yomi": "いのち",
+     "en": "life"
+    }
+   ],
+   "hear": {
+    "en": "御 (み) is a mark of honor in front of a word. In the Bible it often marks what belongs to God: 御子 (みこ) His Son, 御名 (みな) His name, みことば His word.",
+    "ja": "御（み）は、言葉の前に付ける敬いのしるしです。聖書では、神のものを表すことがよくあります。御子（みこ）、御名（みな）、みことば。"
+   }
+  },
+  {
+   "ref": "Mat.6.9",
+   "checked_by": "Kentaro Vadney",
+   "pieces": [
+    {
+     "ja": "だから、あなたがたはこう祈りなさい、",
+     "yomi": "だから、あなたがたはこういのりなさい",
+     "en": "So then, pray like this:",
+     "o": [
+      2,
+      4,
+      1,
+      3
+     ]
+    },
+    {
+     "ja": "天に",
+     "yomi": "てんに",
+     "en": "in heaven",
+     "o": [
+      8,
+      10
+     ]
+    },
+    {
+     "ja": "います",
+     "yomi": "います",
+     "en": "who are",
+     "o": []
+    },
+    {
+     "ja": "われらの",
+     "yomi": "われらの",
+     "en": "our",
+     "o": [
+      6
+     ]
+    },
+    {
+     "ja": "父よ、",
+     "yomi": "ちちよ",
+     "en": "Father,",
+     "o": [
+      5
+     ]
+    },
+    {
+     "ja": "御名が",
+     "yomi": "みなが",
+     "en": "Your name",
+     "o": [
+      13,
+      14
+     ]
+    },
+    {
+     "ja": "あがめられますように。",
+     "yomi": "あがめられますように",
+     "en": "may it be honored.",
+     "o": [
+      11
+     ]
+    }
+   ],
+   "words": [
+    {
+     "ja": "祈る",
+     "yomi": "いのる",
+     "en": "to pray"
+    },
+    {
+     "ja": "父",
+     "yomi": "ちち",
+     "en": "Father"
+    },
+    {
+     "ja": "御名",
+     "yomi": "みな",
+     "en": "His name"
+    },
+    {
+     "ja": "教会",
+     "yomi": "きょうかい",
+     "en": "church"
+    },
+    {
+     "ja": "感謝",
+     "yomi": "かんしゃ",
+     "en": "thanks"
+    }
+   ]
+  }
+ ]
+}

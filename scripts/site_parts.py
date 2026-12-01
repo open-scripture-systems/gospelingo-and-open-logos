@@ -214,6 +214,7 @@ WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__, house: __HO
            "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
 KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
 KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
+HELD_VCARD = ['vcard.js', 'cards.json']  # the verse card for learners: not on the public site until approved (--with vcard)
 HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる). To hold the Freedom Bible back: ['jpnm']
 WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']
 WS_DESCRIBE = ''  # set by variant(): what the workspace holds depends on the build
@@ -309,6 +310,13 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         nonlocal page
         assert page.count(a) == 1, a
         page = page.replace(a, b)
+    # The verse card (vcard.js, cards.json) is hand-made learner content. It is held back from the public site until a
+    # person has checked the cards and Kentaro approves it; --with vcard ships it. Held, the page does not load the script.
+    if 'vcard' in WITH:
+        for f in HELD_VCARD:
+            shutil.copy(os.path.join(WS, f), os.path.join(out, f))
+    else:
+        rep('<script src="vcard.js"></script>\n', '')
     rep('<title>Study Workspace (local draft)</title>\n<meta name="robots" content="noindex">',
         '<title>%s</title>\n<meta name="description" content="%s">\n<meta property="og:title" content="%s">\n'
         '<meta property="og:description" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:url" content="%sworkspace/">\n'

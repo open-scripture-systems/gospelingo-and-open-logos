@@ -411,7 +411,7 @@ class Page(unittest.TestCase):
             self.assertEqual(box["dock"], width)        # the workspace has the whole width
             self.assertTrue(box["rail"])                # the rail is a closed drawer
             self.assertLess(box["top"], 160)
-            self.assertGreater(box["cmd"], 200)
+            self.assertGreater(box["cmd"], 140)          # the box shares the second row with the chapter arrows since 2026-11-29
             self.assertEqual(box["tiles"], [width, width])
             page.click("#railToggle")
             rail_open(page, "greek")     # opens the panel and closes the drawer
@@ -590,7 +590,7 @@ class Page(unittest.TestCase):
         self.assertEqual(page.eval_on_selector_all("#rail details[data-menu]", "ns => ns.map(n => n.dataset.menu + ':' + n.open)"),
                          ["study:true", "texts:false", "original:false", "more:false"])
         shown = page.eval_on_selector_all("#rail [data-open]", "ns => ns.filter(n => n.checkVisibility()).map(n => n.dataset.open)")
-        self.assertEqual(shown, ["word", "lexicon", "xrefs", "parallel", "search", "notes", "guide"])
+        self.assertEqual(shown, ["word", "lexicon", "xrefs", "parallel", "search", "notes", "guide", "vcard"])
         every = page.eval_on_selector_all("#rail [data-open]", "ns => ns.map(n => n.dataset.open)")
         for panel in ("kougo", "bsb", "sblgnt", "greek", "hebrew", "grammar", "readplan", "sources", "commentary", "gsearch", "struct"):
             self.assertIn(panel, every)                                    # nothing a reader could open is gone
