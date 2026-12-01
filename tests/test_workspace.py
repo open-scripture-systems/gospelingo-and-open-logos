@@ -411,7 +411,7 @@ class Page(unittest.TestCase):
             self.assertEqual(box["dock"], width)        # the workspace has the whole width
             self.assertTrue(box["rail"])                # the rail is a closed drawer
             self.assertLess(box["top"], 160)
-            self.assertGreater(box["cmd"], 200)
+            self.assertGreater(box["cmd"], 140)          # the box shares the second row with the chapter arrows since 2026-11-29
             self.assertEqual(box["tiles"], [width, width])
             page.click("#railToggle")
             rail_open(page, "greek")     # opens the panel and closes the drawer

@@ -434,6 +434,8 @@ window.WS = (function () {
             use(s, function () {
               if (want !== here() + '|' + state.align || s !== mine()) return;
               var keep = el.contains(document.activeElement) && document.activeElement.matches('[data-setpick], [data-popt] > summary, [data-popt] button') ? focusKey(document.activeElement) : '';
+              var was = el.querySelector('[data-popt]');   /* the same for a tile's options menu: its toggle event may not have arrived yet */
+              if (was) poptOpen[pid] = was.open;
               api.render();
               decorate();
               paint(el);
@@ -754,6 +756,9 @@ window.WS = (function () {
     pick.value = currentLayout;
     var b = manifest.books[state.book], chs = '';
     for (var c = 1; c <= b.chapters; c++) chs += '<option value="' + c + '"' + (c === state.ch ? ' selected' : '') + '>' + c + '</option>';
+    /* A menu's toggle event can arrive after a redraw has already begun (it is queued), so the menus on screen are
+     * read here: what the reader sees open stays open. */
+    document.querySelectorAll('#rail details[data-menu]').forEach(function (d) { railOpen[d.dataset.menu] = d.open; });
     var item = function (i) { return '<button class="item" data-open="' + i.id + '">' + esc(itemName(i.id)) + '</button>'; };
     var shown = ITEMS.filter(function (i) { return !i.text || manifest.texts[i.text]; });  // a text left out of this build has no entry
     var lib = MENUS.map(function (m, n) {
