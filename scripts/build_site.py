@@ -337,13 +337,15 @@ SITE_URL = 'https://open-scripture-systems.github.io/'
 LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-system', 'lab/translation-system'))
 # Hand-written pages outside frontends/home: (source file from the repo root, site folder). They get the same head, header
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
-OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'))
+OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'),
+               ('frontends/home/revival.html', 'revival'))
 DESCRIBE = {  # folder -> what the page says when the link is shared
-    '': 'A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them. We build open-licensed software and data for Scripture and connect it with churches and seminaries in Japan.',
+    '': 'A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them. We build free, open Scripture software and data so that ordinary believers in Japan can study the Bible together and pass it on.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
     'gospel-japanese': 'Short daily lessons for English speakers with no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend. Free, no account. A draft.',
+    'revival': 'What the history of fast-growing churches in Korea, China and Vietnam shows about ordinary believers learning Scripture, what it does not show, and how it shapes what we build for Japan. Every claim has a link to its source.',
     'lab': 'The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.',
     'lab/translation-benchmark': 'Under construction: a proposal for a public, checkable way to rate Bible translations (BB-Text) and film and TV adaptations (BB-Screen) on readability, context, faithfulness and doctrine, so their trade-offs can be seen.',
     'lab/translation-system': 'Under construction: a proposal for translating the Bible for a reader\'s language and culture that keeps the history, makes the context visible, and leaves decisions to people.',
@@ -499,6 +501,8 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
             s = gospel_japanese(s, ja == 'kougo')
+        elif folder == 'revival':  # plain text with links to its sources; nothing to fill in
+            pass
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
             if folder == 'lab/translation-benchmark':  # draft numbers for open texts, off until Kentaro says yes (bench_section.SHOW_BENCH_RESULTS)

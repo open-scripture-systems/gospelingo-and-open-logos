@@ -78,6 +78,19 @@ class SiteTests(unittest.TestCase):
             self.assertIn('is only a comparison', s)
             self.assertIn('We are not affiliated with Logos Bible Software', s)
 
+    def test_revival_page_gives_a_source_for_each_claim_and_says_its_limits(self):
+        s = page('revival')
+        body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
+        self.assertIn('href="./revival/"', page())
+        for part in ('It was not the only cause.', 'We found no study showing that Bible study alone caused this growth',
+                     'These are our aims, not results.', 'No historian has reviewed it.'):
+            self.assertIn(part, body)
+        history = body[body.index('<h2>What happened</h2>'):body.index('<h2>What we take from it</h2>')]
+        unsourced = [li for li in re.findall(r'<li>(.*?)</li>', history, re.S) if 'href="https://' not in li]
+        self.assertEqual(len(unsourced), 1, unsourced)  # only the sentence that says no such study was found
+        for word in ('Kentaro', 'Vadney', 'Saito', 'professor', 'Acts 2', 'Wikipedia', '\u2014'):
+            self.assertNotIn(word, body, word)
+
     def test_lab_pages_say_under_construction_and_promise_nothing(self):
         home, shelf, lab = page(), page('workshop'), page('lab')
         # the Lab has no page of its own (2026-11-28): its projects are in the home page's list, each marked as a draft,
@@ -303,7 +316,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design'])
+        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design', 'revival'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:

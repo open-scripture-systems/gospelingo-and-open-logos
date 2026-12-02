@@ -61,7 +61,9 @@
   "ja/lab/translation-benchmark/",
   "ja/lab/translation-system/",
   "design/",
-  "ja/design/"
+  "ja/design/",
+  "revival/",
+  "ja/revival/"
  ],
  "artifacts": [
   {
