@@ -1,7 +1,13 @@
 """Export the Interlinear Reader: one small JSON file per chapter, English first, from the Berean tables (public domain).
 
-Each file: {"p": [parsings], "h": {verse: section heading}, "v": [[verse, [[english, original, transliteration, parse index, key]]]]}.
-key is the Word Study entry for the word, or null when there is none. Words with no English of their own are left out.
+Each file: {"p": [parsings], "h": {verse: section heading}, "v": [[verse, [[english, original, transliteration, parse index, key]], order]]}.
+key is the Word Study entry for the word, or null when there is none. Words with no English of their own are left out
+of the English-order list. order is the verse in the order of the Greek or Hebrew (the tables' own sort columns): a
+number is a place in the English-order list, and [original, transliteration, parse index, key] is a word that has no
+English of its own.
+
+Hebrew and Aramaic pronunciation letters are made here from the pointed text, in the SBL academic style, with the
+open-source hebrew-transliteration library (scripts/translit); the tables' own letters are kept for Greek.
 """
 import json, os, re, sys
 from collections import defaultdict
@@ -10,6 +16,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 from ows.build import BOOKS, BSB_NAMES, RAW, strong_key  # noqa: E402
 from ows.hebrew import BSB_OT, OT  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'translit'))
+import translit  # noqa: E402
 
 OUT = os.path.join(ROOT, 'frontends', 'reader', 'data')
 NAME_TO_CODE = dict(zip(BSB_OT + BSB_NAMES, OT + BOOKS))
@@ -46,6 +54,7 @@ def main():
     with open(os.path.join(ROOT, 'frontends', 'lexicon.json'), encoding='utf8') as f:
         greek = set(json.load(f)['lemmas'])
     heb = hebrew_keys()
+    hebrew_letters = translit.load(os.path.join(RAW, 'bsb.tsv'))
     chapters = defaultdict(lambda: {'verses': defaultdict(list), 'heads': {}})
     order, langs = [], {}
     book = None
@@ -65,8 +74,6 @@ def main():
                         chapters[(book, ch)]['heads'][vs] = clean(p[13])
             if not book or p[4] not in ('Greek', 'Hebrew', 'Aramaic') or not p[2].strip().isdigit():
                 continue
-            if clean(p[18]) in NO_ENGLISH:
-                continue
             greek_word = p[4] == 'Greek'
             langs[book] = 'el' if greek_word else 'he'
             num = (p[11] if greek_word else p[10]).strip()
@@ -77,7 +84,11 @@ def main():
                     key = k if k in greek else None
                 else:
                     key = heb.get('H%04d' % int(num))
-            chapters[(book, ch)]['verses'][vs].append((int(p[2]), english(p), p[5].strip(), p[7].strip(), p[9].strip(), key))
+            own = (p[1] if greek_word else p[0]).strip()  # the word's place in the Greek or Hebrew text
+            eng = '' if clean(p[18]) in NO_ENGLISH else english(p)
+            orig = p[5].strip()
+            tr = p[7].strip() if greek_word else hebrew_letters.get((orig, translit.plain(p[9])), p[7].strip())
+            chapters[(book, ch)]['verses'][vs].append((int(p[2]), eng, orig, tr, p[9].strip(), key, int(own) if own.isdigit() else int(p[2])))
     os.makedirs(OUT, exist_ok=True)
     count, total = 0, 0
     index = []
@@ -86,13 +97,19 @@ def main():
         for (b, c), data in sorted((k, v) for k, v in chapters.items() if k[0] == book):
             parses, seen, verses = [], {}, []
             for v in sorted(data['verses']):
-                rows = []
-                for _, eng, orig, tr, parse, key in sorted(data['verses'][v]):
+                rows, place = [], []
+                for _, eng, orig, tr, parse, key, own in sorted(data['verses'][v]):
+                    if not orig:
+                        continue
                     if parse not in seen:
                         seen[parse] = len(parses)
                         parses.append(parse)
-                    rows.append([eng, orig, tr, seen[parse], key])
-                verses.append([v, rows])
+                    if eng:
+                        place.append((own, len(rows)))
+                        rows.append([eng, orig, tr, seen[parse], key])
+                    else:
+                        place.append((own, [orig, tr, seen[parse], key]))
+                verses.append([v, rows, [x for _, x in sorted(place, key=lambda t: t[0])]])
             path = os.path.join(OUT, '%s.%d.json' % (code, c))
             with open(path, 'w', encoding='utf8') as f:
                 json.dump({'p': parses, 'h': data['heads'], 'v': verses}, f, ensure_ascii=False, separators=(',', ':'))

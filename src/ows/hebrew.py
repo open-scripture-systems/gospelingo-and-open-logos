@@ -24,6 +24,33 @@ BSB_OT = ['Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua', 
 NAMES = dict(zip(OT, BSB_OT))
 
 
+# Cantillation accents (U+0591 to U+05AF), meteg, paseq, sof pasuq and the grapheme joiner. They mark chanting and
+# clause breaks, not a different word, so a list of a word's forms leaves them out. Vowel points and dagesh stay.
+ACCENTS = re.compile('[\u0591-\u05af\u05bd\u05c0\u05c3\u034f]')
+POSSESSIVE = {'my', 'your', 'his', 'her', 'its', 'our', 'their'}
+
+
+def plain_form(heb):
+    """A Hebrew form without cantillation, and without the maqqef that only ties it to the next word."""
+    return ACCENTS.sub('', heb).replace('/', '').replace('\\', '').rstrip('\u05be')
+
+
+def english_order(gloss, morph=''):
+    """A TAHOT gloss in English word order: 'in/ ears/ their' (noun, then its possessive suffix) reads 'in their ears'.
+
+    Only a possessive after a noun or adjective is moved, and only when the morphology code marks it as a suffix;
+    'he struck/ him' and 'to/ them' are already in English order. The Aramaic article is a suffix too: 'king/ the'
+    reads 'the king'."""
+    parts = [x.strip() for x in gloss.replace('\\', '/').split('/')]
+    segs = [x for x in re.sub(r'^[HA]', '', morph).replace('\\', '/').split('/')]
+    if len(parts) == len(segs):
+        for i in range(1, len(parts)):
+            suffix = (segs[i][:1] == 'S' and parts[i].lower() in POSSESSIVE) or (segs[i][:1] == 'T' and parts[i] == 'the')
+            if suffix and segs[i - 1][:1] in ('N', 'A'):
+                parts[i - 1], parts[i] = parts[i], parts[i - 1]
+    return re.sub(r'\s+', ' ', ' '.join(x for x in parts if x)).replace('<', '').replace('>', '').strip()
+
+
 def base(k):
     m = re.match(r'H0*(\d+)', k or '')
     return 'H%04d' % int(m.group(1)) if m else ''

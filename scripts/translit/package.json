@@ -1,0 +1,9 @@
+{
+  "name": "ows-translit",
+  "private": true,
+  "description": "Hebrew and Aramaic pronunciation letters for the Interlinear Reader, made at export time (scripts/export_reader.py).",
+  "type": "module",
+  "dependencies": {
+    "hebrew-transliteration": "2.11.0"
+  }
+}

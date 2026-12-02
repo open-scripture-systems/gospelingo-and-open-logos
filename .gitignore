@@ -12,6 +12,7 @@ frontends/hlexicon.json
 frontends/hstudy/
 site/
 frontends/reader/data/
+scripts/translit/node_modules/
 frontends/compare/data/
 frontends/highlight/data/
 frontends/guide/data/
