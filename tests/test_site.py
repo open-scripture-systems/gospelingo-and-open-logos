@@ -59,7 +59,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('The Word of God Workshop is here to bring to Japan', shelf)
         self.assertLess(body.index(first), body.index('class="ows-btn'))  # the statement comes before any button
         self.assertEqual(body.count('class="ows-statement"'), 1)
-        self.assertEqual(body.count('<li class="ows-card">'), 5)
+        self.assertEqual(body.count('<li class="ows-card">'), 6)  # with Gospel Japanese (2026-12-01)
         # Freedom Bible Review: its proper name, what it is reviewed against, who checks, and the source
         for part in ('Japanese Freedom Bible (eBible.org id jpnm)', 'Byzantine Greek text', 'a person checks each row',
                      'href="https://ebible.org/find/details.php?id=jpnm"'):

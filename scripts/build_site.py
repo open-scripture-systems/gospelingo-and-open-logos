@@ -308,6 +308,25 @@ FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{h
         + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>\n')
 
 
+def gospel_japanese(s, kougo=True):
+    """Gospel Japanese (frontends/gospel-japanese): the lessons, and the verse cards they name from the Study Workspace's
+    hand-checked cards (frontends/workspace/cards.json), so no Bible text is typed twice. The cards are Kougo-yaku, so a
+    build without that text (--ja bungo, see SOURCES.md) leaves the verses out and keeps the phrases."""
+    with open(os.path.join(F, 'gospel-japanese', 'lessons.json'), encoding='utf8') as f:
+        lessons = json.load(f)
+    with open(os.path.join(F, 'workspace', 'cards.json'), encoding='utf8') as f:
+        cards = json.load(f)['cards']
+    if not kougo:
+        for L in lessons['lessons']:
+            L['verses'] = []
+    refs = {r for L in lessons['lessons'] for r in L['verses']}
+    used = [c for c in cards if c['ref'] in refs]
+    assert {c['ref'] for c in used} == refs, refs
+    assert s.count('__LESSONS__') == 1 and s.count('__CARDS__') == 1
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return s.replace('__LESSONS__', dump({'lessons': lessons['lessons']})).replace('__CARDS__', dump({'cards': used}))
+
+
 def landmark(body):
     """Mark each page's content as the main landmark so screen-reader users can jump straight to it."""
     return body.replace('<div class="wrap">', '<div class="wrap" role="main">', 1)
@@ -318,12 +337,13 @@ SITE_URL = 'https://open-scripture-systems.github.io/'
 LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-system', 'lab/translation-system'))
 # Hand-written pages outside frontends/home: (source file from the repo root, site folder). They get the same head, header
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
-OTHER_PAGES = (('design/gallery.html', 'design'),)
+OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'))
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them. We build open-licensed software and data for Scripture and connect it with churches and seminaries in Japan.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
+    'gospel-japanese': 'Short daily lessons for English speakers with no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend. Free, no account. A draft.',
     'lab': 'The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.',
     'lab/translation-benchmark': 'Under construction: a proposal for a public, checkable way to rate Bible translations (BB-Text) and film and TV adaptations (BB-Screen) on readability, context, faithfulness and doctrine, so their trade-offs can be seen.',
     'lab/translation-system': 'Under construction: a proposal for translating the Bible for a reader\'s language and culture that keeps the history, makes the context visible, and leaves decisions to people.',
@@ -477,6 +497,8 @@ def main():
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
         if folder == 'design':  # the gallery shows a copy of the header controls next to its description
             s = s.replace('__CONTROLS__', CONTROLS)
+        elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
+            s = gospel_japanese(s, ja == 'kougo')
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
             if folder == 'lab/translation-benchmark':  # draft numbers for open texts, off until Kentaro says yes (bench_section.SHOW_BENCH_RESULTS)
@@ -501,6 +523,8 @@ def main():
         os.makedirs(os.path.join(SITE, folder), exist_ok=True)
         open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+        if folder == 'gospel-japanese':
+            shutil.copy(os.path.join(F, 'vendor', 'wanakana', 'wanakana.min.js'), os.path.join(SITE, folder, 'wanakana.min.js'))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer
     for plain in ('sources', 'updates'):
         s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()

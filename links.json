@@ -59,7 +59,9 @@
   "ja/lab/translation-benchmark/",
   "ja/lab/translation-system/",
   "design/",
-  "ja/design/"
+  "ja/design/",
+  "gospel-japanese/",
+  "ja/gospel-japanese/"
  ],
  "artifacts": [
   {
