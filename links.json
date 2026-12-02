@@ -51,7 +51,11 @@
   "design/",
   "ja/design/",
   "gospel-japanese/",
-  "ja/gospel-japanese/"
+  "ja/gospel-japanese/",
+  "revival/",
+  "ja/revival/",
+  "why/",
+  "ja/why/"
  ],
  "not_live_yet": [
   "lab/",
@@ -61,11 +65,7 @@
   "ja/lab/translation-benchmark/",
   "ja/lab/translation-system/",
   "design/",
-  "ja/design/",
-  "revival/",
-  "ja/revival/",
-  "why/",
-  "ja/why/"
+  "ja/design/"
  ],
  "artifacts": [
   {
