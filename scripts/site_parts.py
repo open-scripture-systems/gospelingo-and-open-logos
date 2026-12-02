@@ -356,7 +356,7 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Free software tools that bring people closer to Jesus, starting with Japan', 'Open Scripture Systems | 人々がイエスに近づくための無料のソフトウェア、まずは日本から'),
@@ -366,10 +366,12 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'lab': ('Lab (beta) | Open Scripture Systems', 'ラボ（ベータ） | Open Scripture Systems'),
     'lab/translation-benchmark': ('Translation Benchmark (beta) | Open Scripture Systems', '翻訳ベンチマーク（ベータ） | Open Scripture Systems'),
     'lab/translation-system': ('Translation System (beta) | Open Scripture Systems', '翻訳システム（ベータ） | Open Scripture Systems'),
+    'gospel-japanese': ('Gospel Japanese (beta) | Open Scripture Systems', '福音を伝える日本語（ベータ） | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
     '': '人々がイエスにもっと近づくための、無料のソフトウェアを作っています。まずは日本から。オープンライセンスで、ボランティアが作る、日本語と英語の聖書の学びの道具です。',
+    'gospel-japanese': '日本語をまだ知らない英語話者のための毎日の短いレッスン。日本人の友だちとイエスさまについて初めて話すときのフレーズ、聖句、質問を学びます。無料、アカウント不要。下書き。',
     'design': 'Open Scripture Systems のデザインシステム。色、文字、ヘッダーの切り替えボタン、すべてのページに使う部品をまとめています。',
     'workshop': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',
     'join': '日本語が読める方、ギリシア語が読める方、デザイナーの方を探しています。自由に使える聖書の翻訳と学びの道具を、信頼でき、使いやすいものにする手伝いです。ボランティアは提案し、各翻訳の編集者が決めます。',
@@ -451,7 +453,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
     root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
     open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
-    folders = ['', 'workshop', 'join', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    folders = ['', 'workshop', 'join', 'gospel-japanese', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
     rows = []
     for f in folders:
         u = SITE_URL + (f + '/' if f else '')
@@ -463,6 +465,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     en = {f: e for f, e, _ in TOOLS}
     en['workspace'] = 'Study Workspace (prototype)'
     en['workshop'], en['join'] = 'Word of God Workshop, the list of tools', 'Join us, for volunteers'
+    en['gospel-japanese'] = 'Gospel Japanese (beta): lessons for English speakers to talk about Jesus in Japanese'
     en['lab'], en['lab/translation-benchmark'], en['lab/translation-system'] = 'Lab (beta, under construction)', 'Translation Benchmark (beta, under construction)', 'Translation System (beta, under construction)'
     lines = ['# Word of God Workshop (みことば工房)', '', 'By Open Scripture Systems, a group of Christian volunteers who help open Bible translations and study tools become carefully checked and easy to use, beginning with Japanese. Volunteers check and suggest; the editors of each translation decide. Formerly Open Word Study (now the name of its word study tool only). Earlier addresses, https://vadneyk.github.io/open-word-study-site/ and https://vadneyk.github.io/open-scripture-systems/ , redirect here. The name comes from 2 Timothy 2:15, a workman who handles the word of truth rightly.', '',
              '> Free Bible study tools for the Greek New Testament and the Hebrew Old Testament, in English and Japanese. Every source and its licence is listed on the sources page. No account, no cost, no ads, and no data collected. Made for serious study by seminary students, teachers and pastors, including readers in Japan.', '',
