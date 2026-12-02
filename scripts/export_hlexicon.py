@@ -5,13 +5,15 @@ After the seven fields the Greek page has, a Hebrew entry carries three more, fr
 Online Bible abridged BDB): the word class code ("H:N-F": Hebrew noun, feminine; "A:V": Aramaic verb), the relation
 STEPBible gives it ([kind, entry], for example ["meaning", "H0241G"] or ["aramaic", "H0776H"]; 0 when it has none),
 and up to six other entries STEPBible ties to the same word (senses, spellings, the Hebrew or Aramaic twin), each
-as [entry, language letter].
+as [entry, language letter]. The eleventh field is the word's root family from the Open Scriptures Hebrew Bible
+lexical index (CC BY 4.0), which files every word under its BDB root: [root letters, [[entry, part of speech], ...]]
+with up to eight other words of that root that occur (names last), or 0.
 """
 import json, os, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
 from ows import api
-from ows.hebrew import OT, NAMES, english_order, plain_form
+from ows.hebrew import OT, NAMES, english_order, plain_form, root_families, base
 from ows.build import RAW
 
 V = ('BSB', 'TAHOT')
@@ -49,6 +51,7 @@ def tbesh():
 TOP = 9
 FORMS = 4
 TB = tbesh()
+ROOTS = root_families(os.path.join(RAW, 'lexicon', 'oshb-lexical-index.xml'))
 con = api.connect()
 occ = defaultdict(list); forms = defaultdict(Counter); info = {}
 for r in con.execute('SELECT id, key, bookno, ch, vs, hebrew, gloss, morph, lemma, lex_gloss FROM hword ORDER BY id'):
@@ -77,6 +80,21 @@ def root_of(k):
 
 for k in occ:
     family[root_of(k)].append(k)
+by_base = defaultdict(list)  # Strong's number -> its entries that occur, most used first
+for k in sorted(occ, key=lambda x: -len(occ[x])):
+    by_base[base(k)].append(k)
+
+
+def root_family(k):
+    """[root, [[entry, part of speech], ...]]: other words filed under the same BDB root, each by its most used entry."""
+    fam = ROOTS.get(base(k))
+    if not fam:
+        return 0
+    words = [[by_base[n][0], pos] for n, pos in fam[1] if n != base(k) and by_base.get(n)]
+    words.sort(key=lambda w: (w[1] == 'name', -len(occ[w[0]])))
+    return [fam[0], words[:8]] if words else 0
+
+
 for k, items in occ.items():
     (lem, gloss), _ = info[k].most_common(1)[0]
     how, root, cls, tgloss = TB.get(k, ('', '', '', ''))
@@ -103,7 +121,7 @@ for k, items in occ.items():
         rings[v][1] = ''.join('-' if i < 0 else str(i) for i in rings[v][1])
     out["lemmas"][k] = [lem or k, gloss, refs_s, 0,
                         [[g, h, n] for (g, h), n in forms[k].most_common(FORMS)], rings, same,
-                        cls, relation, kin]
+                        cls, relation, kin, root_family(k)]
 out['chips'] = [next((k for k in sorted(out['lemmas']) if k.startswith(c[:5])), None) if c not in out['lemmas'] else c for c in out['chips']]
 out['chips'] = [c for c in out['chips'] if c]
 json.dump(out, open('frontends/hlexicon.json', 'w'), ensure_ascii=False, separators=(',', ':'))
