@@ -91,6 +91,21 @@ class SiteTests(unittest.TestCase):
         for word in ('Kentaro', 'Vadney', 'Saito', 'professor', 'Acts 2', 'Wikipedia', '\u2014'):
             self.assertNotIn(word, body, word)
 
+    def test_why_page_has_the_same_four_parts_for_every_project(self):
+        s = page('why')
+        body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
+        ids = re.findall(r'<h2 id="([\w-]+)"><a ', body)
+        self.assertEqual(ids, ['workshop', 'strongs', 'freedom-bible', 'gospel-japanese', 'benchmark', 'system'])
+        for i in ids:
+            self.assertIn('href="./why/#%s"' % i, page(), i)
+        for part in ('Who needs it', 'So far', 'Against it, and what we do not know'):
+            self.assertEqual(body.count('<h3>%s</h3>' % part), 6, part)
+        for needs in re.findall(r'<h3>Who needs it</h3>(.*?)<h3>', body, re.S):  # no need is claimed without a source
+            for li in re.findall(r'<li>(.*?)</li>', needs, re.S):
+                self.assertIn('href="https://', li)
+        for word in ('Kentaro', 'Vadney', 'Saito', 'Michael', 'Wikipedia', 'coming soon', '\u2014'):
+            self.assertNotIn(word, body, word)
+
     def test_lab_pages_say_under_construction_and_promise_nothing(self):
         home, shelf, lab = page(), page('workshop'), page('lab')
         # the Lab has no page of its own (2026-11-28): its projects are in the home page's list, each marked as a draft,
@@ -316,7 +331,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design', 'revival'])
+        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design', 'revival', 'why'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:
