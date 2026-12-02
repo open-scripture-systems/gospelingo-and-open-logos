@@ -98,9 +98,9 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(ids, ['workshop', 'strongs', 'freedom-bible', 'gospel-japanese', 'benchmark', 'system'])
         for i in ids:
             self.assertIn('href="./why/#%s"' % i, page(), i)
-        for part in ('Who needs it', 'So far', 'Against it, and what we do not know'):
+        for part in ('Evidence of need', 'So far', 'Against it, and what we do not know'):
             self.assertEqual(body.count('<h3>%s</h3>' % part), 6, part)
-        for needs in re.findall(r'<h3>Who needs it</h3>(.*?)<h3>', body, re.S):  # no need is claimed without a source
+        for needs in re.findall(r'<h3>Evidence of need</h3>(.*?)<h3>', body, re.S):  # no need is claimed without a source
             for li in re.findall(r'<li>(.*?)</li>', needs, re.S):
                 self.assertIn('href="https://', li)
         for word in ('Kentaro', 'Vadney', 'Saito', 'Michael', 'Wikipedia', 'coming soon', '\u2014'):
