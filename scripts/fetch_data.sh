@@ -68,7 +68,10 @@ for f in 01-matthew 02-mark 03-luke 04-john 05-acts 06-romans 07-1corinthians 08
          19-hebrews 20-james 21-1peter 22-2peter 23-1john 24-2john 25-3john 26-jude 27-revelation; do
   [ -s "data/raw/macula/lowfat/$f.xml" ] || curl -sSL -o "data/raw/macula/lowfat/$f.xml" "https://raw.githubusercontent.com/Clear-Bible/macula-greek/main/SBLGNT/lowfat/$f.xml"
 done
-# Hebrew side of the same brief lexicon (CC BY 4.0). Fetched for root families and related words; no page reads it yet.
+# Hebrew side of the same brief lexicon (CC BY 4.0): word class, relations and glosses for the Hebrew Word Study.
 curl -sSL -o data/raw/lexicon/tbesh.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt"
+# Root families for the Hebrew Word Study: the Open Scriptures Hebrew Bible lexical index (CC BY 4.0), which files every
+# word under its BDB root. Pinned to the commit that last changed the file.
+curl -sSL -o data/raw/lexicon/oshb-lexical-index.xml https://raw.githubusercontent.com/openscriptures/HebrewLexicon/565ee98f9ca6721932ddff276d804d47f2e0cae1/LexicalIndex.xml
 # Commentary panel: Jamieson-Fausset-Brown and Adam Clarke, New Testament (about 500 small files).
 python3 scripts/fetch_commentary.py

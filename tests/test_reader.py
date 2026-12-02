@@ -94,5 +94,18 @@ class Reader(unittest.TestCase):
         self.assertTrue(keys <= set(lem), keys - set(lem))
 
 
+
+class ReaderPage(unittest.TestCase):
+    def test_original_order_lights_both_lines(self):
+        # Original word order puts the English sentence under the verse; a word and its English share data-r,
+        # the English-order row, so pointing at either lights both (rows map one to one, see the order test above)
+        with open(os.path.join(ROOT, 'frontends', 'reader', 'template.html'), encoding='utf8') as f:
+            s = f.read()
+        self.assertIn('class="eline"', s)
+        self.assertIn('data-r="${rowOf(i)}"', s)
+        self.assertIn('class="ew" data-v="${v}" data-r="${r}"', s)
+        for ev in ('mouseover', 'focusin', 'mouseout', 'focusout'):
+            self.assertIn("'%s'" % ev, s)
+
 if __name__ == '__main__':
     unittest.main()

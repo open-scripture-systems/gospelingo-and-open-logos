@@ -98,5 +98,22 @@ class Lexicon(unittest.TestCase):
         self.assertNotIn('H0430G', [k for k, _ in self.lem['H3068G'][9]])  # "a Name of" is not the same word
 
 
+    def test_root_family_links_noun_and_verb(self):
+        # shalom is filed under the root shin-lamed-mem with the verb shalem "be complete" (OSHB lexical index)
+        root, words = self.lem['H7965G'][10]
+        self.assertEqual(root, '\u05e9\u05c1\u05dc\u05dd')
+        self.assertEqual(words[0], ['H7999A', 'verb'])
+        self.assertLessEqual(len(words), 8)
+        self.assertEqual([p for _, p in words][-1], 'name')  # names come last
+        self.assertIn(['H0238', 'verb'], self.lem['H0241H'][10][1])  # ear and the verb "give ear"
+        self.assertNotIn('H0241', [k[:5] for k, _ in self.lem['H0241H'][10][1]])  # never the word itself
+
+    def test_root_families_from_the_index(self):
+        fam = hebrew.root_families(os.path.join(hebrew.RAW, 'lexicon', 'oshb-lexical-index.xml'))
+        self.assertEqual(fam['H7965'], fam['H7999'])
+        self.assertEqual(fam['H7999'][1][0], ('H7999', 'verb'))
+        self.assertEqual(len({n for n, _ in fam['H7999'][1]}), len(fam['H7999'][1]))
+        self.assertEqual(hebrew.root_families('/no/such/file.xml'), {})
+
 if __name__ == '__main__':
     unittest.main()

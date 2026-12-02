@@ -51,6 +51,44 @@ def english_order(gloss, morph=''):
     return re.sub(r'\s+', ' ', ' '.join(x for x in parts if x)).replace('<', '').replace('>', '').strip()
 
 
+# Part of speech codes of the OSHB lexical index, in the words the page shows.
+ROOT_POS = {'V': 'verb', 'N': 'noun', 'A': 'adjective', 'Ag': 'people name', 'Np': 'name', 'D': 'adverb'}
+
+
+def root_families(path):
+    """{'H7965': ('שׁלם', [('H7999', 'verb'), ('H7965', 'noun'), ...])} from the OSHB lexical index (CC BY 4.0).
+
+    The index files each word under the main entry of its BDB root (<etym type="main" root="...">a, b</etym> on the
+    main entry, <etym type="sub"> on the others). Every Strong's number in such a family maps to the whole family,
+    main entry first, each number once. Words the index lists on their own have no family."""
+    import xml.etree.ElementTree as ET
+    if not os.path.exists(path):
+        return {}
+    ns = '{http://openscriptures.github.com/morphhb/namespace}'
+    ents = {}
+    for e in ET.parse(path).getroot().iter(ns + 'entry'):
+        x, w, p, et = e.find(ns + 'xref'), e.find(ns + 'w'), e.find(ns + 'pos'), e.find(ns + 'etym')
+        num = x.get('strong') if x is not None else None
+        ents[e.get('id')] = ('H%04d' % int(num) if num and num.isdigit() else '', ROOT_POS.get(p.text.strip(), 'word') if p is not None and p.text else 'word',
+                             (w.text or '').strip() if w is not None else '', et)
+    out = {}
+    for eid, (num, pos, word, et) in ents.items():
+        if et is None or et.get('type') != 'main':
+            continue
+        ids = [eid] + [i.strip() for i in (et.text or '').split(',') if i.strip() in ents]
+        members, seen = [], set()
+        for i in ids:
+            n, ps = ents[i][0], ents[i][1]
+            if n and n not in seen:
+                seen.add(n); members.append((n, ps))
+        if len(members) < 2:
+            continue
+        label = et.get('root') or unicodedata.normalize('NFC', re.sub('[\u0591-\u05c7]', '', word))
+        for n, _ in members:
+            out.setdefault(n, (label, members))
+    return out
+
+
 def base(k):
     m = re.match(r'H0*(\d+)', k or '')
     return 'H%04d' % int(m.group(1)) if m else ''
