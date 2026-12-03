@@ -23,6 +23,12 @@ class TestSelBar(unittest.TestCase):
         # the bar lists library items whose text is in this build's manifest, like the version picker
         self.assertIn("i.component === 'bible' && i.text && manifest.texts[i.text] && manifest.texts[i.text].lang === l", APP)
 
+    def test_says_when_the_open_text_has_no_readings(self):
+        # the Freedom Bible opens first and has no furigana: the bar must not claim it does, and names the texts that have it
+        self.assertRegex(APP, r"sel_read: \{ en: '[^']+', ja: '[^']+' \}")
+        self.assertIn("if (ruby && read) summary.push(t('ruby'));", APP)
+        self.assertIn("if (rm && read) summary.push(t('romaji'));", APP)
+
     def test_built_manifest_has_a_licence_for_every_text(self):
         f = os.path.join(ROOT, 'site', 'workspace', 'data', 'manifest.json')
         if not os.path.exists(f):

@@ -357,7 +357,7 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': '歴史から学ぶリバイバル', 'why': 'それぞれの取り組みを作る理由',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みを作る理由',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Free software tools that bring people closer to Jesus, starting with Japan', 'Open Scripture Systems | 人々がイエスに近づくための無料のソフトウェア、まずは日本から'),
@@ -369,7 +369,7 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'lab/translation-system': ('Translation System (beta) | Open Scripture Systems', '翻訳システム（ベータ） | Open Scripture Systems'),
     'gospel-japanese': ('Gospel Japanese (beta) | Open Scripture Systems', '福音を伝える日本語（ベータ） | Open Scripture Systems'),
     'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みを作る理由 | Open Scripture Systems'),
-    'revival': ('What history shows about revival | Open Scripture Systems', '歴史から学ぶリバイバル | Open Scripture Systems'),
+    'revival': ('What history shows about revival | Open Scripture Systems', 'リバイバルの歴史から言えること | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
