@@ -273,6 +273,7 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     for f in WS_CODE:
         shutil.copy(os.path.join(WS, f), os.path.join(out, f))
     shutil.copytree(os.path.join(WS, 'vendor', 'dockview'), os.path.join(out, 'vendor', 'dockview'))
+    shutil.copytree(os.path.join(WS, 'vendor', 'wanakana'), os.path.join(out, 'vendor', 'wanakana'))  # romaji over the reading (MIT)
     # The Kougo-yaku's Old Testament (1955) ships like its New Testament, with the same risk note (card k20-1118-bible-29,
     # decided 2026-11-19 on the same terms Kentaro set for the New Testament). --with kougo-ot-hold leaves it out again,
     # by folder (t/kougo/<OT book>), with the manifest listing only the books shipped: the takedown takes one release.
