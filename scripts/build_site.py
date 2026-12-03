@@ -533,7 +533,7 @@ def main():
         open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
         if folder == 'gospel-japanese':
-            shutil.copy(os.path.join(F, 'vendor', 'wanakana', 'wanakana.min.js'), os.path.join(SITE, folder, 'wanakana.min.js'))
+            shutil.copy(os.path.join(F, 'workspace', 'vendor', 'wanakana', 'wanakana.min.js'), os.path.join(SITE, folder, 'wanakana.min.js'))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer
     for plain in ('sources', 'updates'):
         s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
