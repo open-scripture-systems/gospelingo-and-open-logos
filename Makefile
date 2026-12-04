@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: check site preview stage stage-layout ship ship-dry
+.PHONY: check site preview stage stage-layout ship ship-dry ui-check
 
 # Tests, the design system lint (design/README.md), then every permanent link (links.json) on the live site and the shared artifact links.
 check:
@@ -19,6 +19,14 @@ preview:
 
 ship-dry:
 	$(PY) scripts/ship_site.py --dry-run
+
+# The group's own pages (the ones people read first) in English and Japanese at nine widths, in dark mode: clipped or wrapped
+# labels, covered text, sideways scroll, English left on a Japanese page. Needs the site served at URL (make preview) and Chrome.
+# UI_PAGES= (empty) checks every page, tools too, which takes about 25 minutes.
+URL ?= http://127.0.0.1:8778
+UI_PAGES ?= /,/languages/,/join/,/why/,/revival/,/updates/,/lab/translation-system/,/lab/translation-benchmark/
+ui-check:
+	node --experimental-websocket scripts/ui_check.mjs $(URL) $(if $(UI_PAGES),--pages $(UI_PAGES)) --out $(or $(UI_OUT),preview/ui-check)
 
 # Staging: the same build and overlay as a release, pushed to https://open-scripture-systems.github.io/staging/,
 # then every permanent link and the layout check (nine widths, English and Japanese) against it. Needs no approval.

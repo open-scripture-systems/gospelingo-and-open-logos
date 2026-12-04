@@ -94,6 +94,7 @@ time out); the Hebrew lexicon uses a compact encoding for that reason.
 
     make check      tests, then every permanent link on the live site (links.json, docs/LINKS.md)
     make preview    the whole site on this Mac at http://127.0.0.1:8778/ (workspace included, feedback button in preview mode)
+    make ui-check   the group's pages on that preview, English and Japanese, nine widths: cut or wrapped labels, covered text
     make ship-dry   rehearse a release: build, test, lay the new parts over a fresh copy of the live site, push nothing
     make stage      the same build and overlay, pushed to staging, then every permanent link and the layout check there
     make ship       the only way to release; refuses without OWS_SHIP=yes, and unless this commit is what is on staging

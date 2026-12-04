@@ -2,8 +2,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Open Scripture Systems</title>
 <style>
-/* Layout: the group's front door. Vision and mission first (not recruiting), the tools, then one card per project
-   (finished and draft together), one line for other teams, and how decisions are made. Parts come from design/. */
+/* Layout: the group's front door. Vision and mission first, then what people could make or ask
+   for, then one card per project (finished and draft together), the newest updates, one line for other teams, and how
+   decisions are made. Parts come from design/. */
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
 .wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-6) var(--sp-8);
@@ -14,24 +15,38 @@ h2 { font-size: var(--fs-lg); margin: var(--sp-7) 0 0; scroll-margin-top: var(--
 p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
 a { color: var(--accent); }
 a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+ul.news, ul.kinds { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measure); display: grid; gap: var(--sp-2); }
+.news time { font-weight: 650; }
 .note { margin-top: var(--sp-6); font-size: var(--fs-sm); color: var(--ink-2); }
 </style>
 
 <div class="wrap">
   <p class="homelogo"><picture><source srcset="./brand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="./brand/oss-mark.svg" width="112" height="112" alt="Open Scripture Systems logo"></picture></p>
   <h1>Open Scripture Systems</h1>
+  <p class="ows-lede">Opening up Scripture, for any language.</p>
   <div class="ows-statement">
-    <p class="ows-statement-main"><span class="ows-label">Vision</span> A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them.</p>
-    <p><span class="ows-label">Mission</span> We build free, open Scripture software and data, together with groups like <a href="https://faithtech.com">FaithTech</a>, so that ordinary believers in Japan, with their churches and seminaries, can study the Bible together in their own language and pass it on.</p>
+    <p class="ows-statement-main"><span class="ows-label">Vision</span> People of every language meeting Jesus through His Word, and churches equipped to lead them. We began with Japan, and we still pray for a revival there.</p>
+    <p><span class="ows-label">Mission</span> Together with groups like <a href="https://faithtech.com">FaithTech</a>, we help everyday Christians open up Scripture for a language, a culture, a church or one person's ministry: checking translations, dialects, study software, gospel lessons, art, and websites. What we make is free and open, and it stands beside the translations that churches trust.</p>
   </div>
-  <p>Everything here is free and under open licences. Today it is built by volunteers, using AI together with each person's skills in language, software and design. In time we hope to be supported by donations, so that this can be a long-term mission: a digital ministry.</p>
-  <p class="ows-row"><a class="ows-btn ows-btn-main" href="./workshop/">Open the study tools</a><a class="ows-btn" href="#projects">See our projects</a></p>
+
+  <h2 id="make">What we could make together</h2>
+  <p>It can be any of these, in any language. We began with Japanese, so that is what you can try today.</p>
+  <ul class="kinds">
+    <li>Websites for churches, Christian groups, and people who are starting a digital ministry.</li>
+    <li>Art, media and other projects that bring Scripture into a culture.</li>
+    <li>Checking Bible translations, and Scripture in <a href="./languages/">local languages and dialects</a>.</li>
+    <li>Free Bible study software for languages that have little of it, like <a href="./workshop/">our study tools</a> in Japanese and English.</li>
+    <li>Short daily gospel lessons, like <a href="./gospel-japanese/">Gospel Japanese</a>.</li>
+  </ul>
+  <p>We are volunteers and do this on the side, so we start small. The answer may be no, or not now.</p>
+  <p class="ows-row"><a class="ows-btn ows-btn-main" href="./join/#propose">Propose a project or ask for help</a><a class="ows-btn" href="./workshop/">Open the study tools</a></p>
 
   <h2>Why we do this</h2>
   <p>In Korea and China, ordinary believers learned Scripture and passed it on, and this was one part of how the church grew. Revival is God's work, and no tool can cause it. We want to make it easier for people in Japan to open the Bible together.</p>
   <p class="ows-row"><a class="ows-btn" href="./revival/">See the history and its sources</a></p>
 
   <h2 id="projects">Our projects</h2>
+  <p>Everything here is free and under open licences. Today it is built by volunteers, using AI together with each person's skills in language, software and design. In time we hope to be supported by donations, so that this can be a long-term mission: a digital ministry.</p>
   <ul class="ows-cards">
     <li class="ows-card"><h3><a href="./workshop/">Word of God Workshop</a></h3>
       <p>In one phrase: “Logos for Japan”. A free study workspace and single tools for reading the Bible beside the Greek and Hebrew, in Japanese and English. A prototype, with a demo video of about 5 minutes.</p>
@@ -54,6 +69,9 @@ a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset
       <p class="ows-card-src"><a href="./why/#system">Why we build it, evidence and progress</a></p></li>
   </ul>
   <p class="note">“Logos for Japan” is only a comparison, to say what kind of tool this is. Logos is a trademark of its owner. We are not affiliated with Logos Bible Software and use none of its content.</p>
+
+  <h2>What is new</h2>
+__LATEST__
 
   <h2>Working with other teams</h2>
   <p>We share what we find and what we make with those who build Bible software in the U.S., and we want to connect them with churches in Japan and Japanese churches in the U.S.</p>

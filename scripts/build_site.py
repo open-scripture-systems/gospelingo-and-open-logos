@@ -77,7 +77,7 @@ BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 # The group's own pages (the home page is the site root, Join us is join/): the group's name, not the workshop's
 GROUP_BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) +
-             'Open Scripture Systems</span></div>' + TEXT_BUTTON + '</nav>\n')
+             'Open Scripture Systems</span><a class="a2ws" href="{home}languages/">Local languages</a></div>' + TEXT_BUTTON + '</nav>\n')
 
 # Larger text: one button at the top right of every page, for readers who find small print hard. The choice is kept
 # in localStorage on this device only; ?text=large opens a page in the mode without storing it (a link to share).
@@ -342,13 +342,14 @@ LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-sys
 # Hand-written pages outside frontends/home: (source file from the repo root, site folder). They get the same head, header
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'),
-               ('frontends/home/revival.html', 'revival'), ('frontends/home/why.html', 'why'))
+               ('frontends/home/revival.html', 'revival'), ('frontends/home/why.html', 'why'), ('frontends/home/languages.html', 'languages'))
 DESCRIBE = {  # folder -> what the page says when the link is shared
-    '': 'A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them. We build free, open Scripture software and data so that ordinary believers in Japan can study the Bible together and pass it on.',
+    '': 'Opening up Scripture, for any language. We help everyday Christians open it up for a language, a culture, a church or one person\'s ministry, beside the translations that churches trust. Free and open. We began with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
     'gospel-japanese': 'Short daily lessons for English speakers with no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend. Free, no account. A draft.',
+    'languages': 'Scripture in the words people speak at home: local languages and dialects, where each one stands, how a text is made and checked, and how to propose one. A beginning: every language is still an idea.',
     'why': 'Why each Open Scripture Systems project exists: public evidence that someone needs it, what has happened so far, the size of each group it could serve, and what speaks against it.',
     'revival': 'What the history of fast-growing churches in Korea, China and Vietnam shows about ordinary believers learning Scripture, what it does not show, and how it shapes what we build for Japan. Every claim has a link to its source.',
     'lab': 'The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.',
@@ -506,7 +507,7 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
             s = gospel_japanese(s, ja == 'kougo')
-        elif folder in ('revival', 'why'):  # plain text with links to its sources; nothing to fill in
+        elif folder in ('revival', 'why', 'languages'):  # plain text with links to its sources; nothing to fill in
             pass
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
@@ -515,7 +516,8 @@ def main():
             if folder == 'lab/translation-system':
                 s = mts_preview.insert(s)
         elif plain == 'group':  # the Strong's draft is shown in the workspace; a build without it sends the reader to Join us
-            assert s.count('__STRONGS__') == 1
+            assert s.count('__STRONGS__') == 1 and s.count('__LATEST__\n') == 1
+            s = s.replace('__LATEST__\n', site_parts.latest_updates())
             s = s.replace('__STRONGS__', './workspace/?word=G746#kougo-draft' if with_ws else './join/')  # one word's draft renderings in Word Study
         else:  # the form's address is in frontends/join.json; until it is there the page says the form is not open yet
             assert s.count('__FORM__') == 1

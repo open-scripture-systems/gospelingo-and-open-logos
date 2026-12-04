@@ -4,7 +4,7 @@
 - the feedback button that every page carries
 - the list of permanent links (links.json): a path listed there is never removed; if it moves, the old path redirects
 """
-import json, os, re, shutil
+import html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
@@ -357,10 +357,10 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みを作る理由',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みを作る理由', 'languages': '地域のことば',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
-    '': ('Open Scripture Systems | Free software tools that bring people closer to Jesus, starting with Japan', 'Open Scripture Systems | 人々がイエスに近づくための無料のソフトウェア、まずは日本から'),
+    '': ('Open Scripture Systems | Opening up Scripture, for any language', 'Open Scripture Systems | どの言語の人にも、聖書を開く'),
     'workshop': ('Word of God Workshop | Free Greek and Hebrew Bible study tools', 'みことば工房 | ギリシア語・ヘブライ語で学ぶ無料の聖書研究ツール'),
     'join': ('Join us | Open Scripture Systems', '参加する | Open Scripture Systems'),
     'design': ('Design system | Open Scripture Systems', 'デザインシステム | Open Scripture Systems'),
@@ -368,13 +368,15 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'lab/translation-benchmark': ('Translation Benchmark (beta) | Open Scripture Systems', '翻訳ベンチマーク（ベータ） | Open Scripture Systems'),
     'lab/translation-system': ('Translation System (beta) | Open Scripture Systems', '翻訳システム（ベータ） | Open Scripture Systems'),
     'gospel-japanese': ('Gospel Japanese (beta) | Open Scripture Systems', '福音を伝える日本語（ベータ） | Open Scripture Systems'),
+    'languages': ('Local languages and dialects | Open Scripture Systems', '地域のことばと方言 | Open Scripture Systems'),
     'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みを作る理由 | Open Scripture Systems'),
     'revival': ('What history shows about revival | Open Scripture Systems', 'リバイバルの歴史から言えること | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
-    '': '人々がイエスにもっと近づくための、無料のソフトウェアを作っています。まずは日本から。オープンライセンスで、ボランティアが作る、日本語と英語の聖書の学びの道具です。',
+    '': 'どの言語の人にも、聖書を開く。普通のクリスチャンが、言語、文化、教会、一人ひとりの働きのために聖書を開いていくのを手伝います。無料でオープンです。日本語から始めました。',
     'gospel-japanese': '日本語をまだ知らない英語話者のための毎日の短いレッスン。日本人の友だちとイエスさまについて初めて話すときのフレーズ、聖句、質問を学びます。無料、アカウント不要。下書き。',
+    'languages': '家で話すことばで聖書を。地域のことばや方言のいまの段階、本文の作り方と確かめ方、提案のしかたをまとめました。始まったばかりで、どのことばもまだ「案」です。',
     'why': 'Open Scripture Systems のそれぞれの取り組みを作る理由、必要とされている公開の根拠、これまでの歩み、役立つ可能性のある人の数、反対の証拠をまとめました。',
     'revival': '韓国、中国、ベトナムで教会が急に成長した歴史から、信徒が聖書を学ぶことについて言えること、言えないこと、日本のために作るものへの生かし方をまとめました。どの主張にも出典へのリンクがあります。',
     'design': 'Open Scripture Systems のデザインシステム。色、文字、ヘッダーの切り替えボタン、すべてのページに使う部品をまとめています。',
@@ -418,7 +420,7 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') else 'WebApplication'
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') or folder == 'languages' else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
           'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
@@ -458,7 +460,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
     root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
     open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
-    folders = ['', 'workshop', 'join', 'revival', 'why', 'gospel-japanese', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    folders = ['', 'languages', 'workshop', 'join', 'revival', 'why', 'gospel-japanese', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
     rows = []
     for f in folders:
         u = SITE_URL + (f + '/' if f else '')
@@ -470,6 +472,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     en = {f: e for f, e, _ in TOOLS}
     en['workspace'] = 'Study Workspace (prototype)'
     en['workshop'], en['join'] = 'Word of God Workshop, the list of tools', 'Join us, for volunteers'
+    en['languages'] = 'Local languages and dialects: where each one stands, and how to propose one'
     en['why'] = 'Why we build each project: evidence, progress and what speaks against it'
     en['revival'] = 'What history shows about revival, with sources'
     en['gospel-japanese'] = 'Gospel Japanese (beta): lessons for English speakers to talk about Jesus in Japanese'
@@ -535,6 +538,16 @@ UPDATES_JS = """<!-- ows-updates -->
 })();
 </script>
 """
+
+
+def latest_updates(n=3):
+    """The newest entries of the update log for the group home: the date and the first sentence, each linked to the whole log."""
+    rows = ''
+    for e in updates()[:n]:
+        day = e['date']
+        for lang, cls, text in (('en', 'ows-en', re.split(r'(?<=\.) ', e['en'])[0]), ('ja', 'ows-ja', e['ja'].split('。')[0] + '。')):
+            rows += '    <li class="%s"%s><time datetime="%s">%s</time> %s</li>\n' % (cls, ' lang="ja"' if lang == 'ja' else '', day, day, html.escape(text, quote=False))
+    return '  <ul class="news">\n' + rows + '  </ul>\n  <p class="ows-row"><a class="ows-btn" href="./updates/">All updates</a></p>\n'
 
 
 def updates_banner(home):

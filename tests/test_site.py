@@ -51,7 +51,7 @@ class SiteTests(unittest.TestCase):
     def test_group_home_starts_with_the_statement_and_cards_say_what_they_are(self):
         home, shelf = page(), page('workshop')
         body = home.split('<div class="wrap"', 1)[1]
-        first = 'A revival in Japan: many people in Japan meeting Jesus through His Word, and churches equipped to lead them.'
+        first = 'People of every language meeting Jesus through His Word, and churches equipped to lead them. We began with Japan, and we still pray for a revival there.'  # Kentaro chose option A, 2026-12-04
         self.assertIn('<p class="ows-statement-main"><span class="ows-label">Vision</span> %s</p>' % first, body)
         self.assertLess(body.index('>Vision<'), body.index('>Mission<'))  # vision first, then mission
         self.assertIn('<a href="https://faithtech.com">FaithTech</a>', body)
@@ -60,6 +60,14 @@ class SiteTests(unittest.TestCase):
         self.assertLess(body.index(first), body.index('class="ows-btn'))  # the statement comes before any button
         self.assertEqual(body.count('class="ows-statement"'), 1)
         self.assertEqual(body.count('<li class="ows-card">'), 6)  # with Gospel Japanese (2026-12-01)
+        # what people could make or ask for comes after the vision and mission and before the projects, and promises nothing
+        self.assertIn('it stands beside the translations that churches trust.', body)
+        self.assertLess(body.index('>Mission<'), body.index('id="make"'))
+        self.assertLess(body.index('id="make"'), body.index('id="projects"'))
+        self.assertIn('The answer may be no, or not now.', body)
+        self.assertIn('href="./languages/"', body)
+        self.assertIn('href="./join/#propose"', body)
+        self.assertIn('id="propose"', page('join'))
         # Freedom Bible Review: its proper name, what it is reviewed against, who checks, and the source
         for part in ('Japanese Freedom Bible (eBible.org id jpnm)', 'Byzantine Greek text', 'a person checks each row',
                      'href="https://ebible.org/find/details.php?id=jpnm"'):
@@ -89,6 +97,42 @@ class SiteTests(unittest.TestCase):
         unsourced = [li for li in re.findall(r'<li>(.*?)</li>', history, re.S) if 'href="https://' not in li]
         self.assertEqual(len(unsourced), 1, unsourced)  # only the sentence that says no such study was found
         for word in ('Kentaro', 'Vadney', 'Saito', 'professor', 'Acts 2', 'Wikipedia', '\u2014'):
+            self.assertNotIn(word, body, word)
+
+    def test_home_shows_the_newest_updates_from_the_log(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
+        body = page().split('<div class="wrap"', 1)[1]
+        news = body[body.index('<ul class="news">'):body.index('>All updates</a>')]
+        self.assertEqual(news.count('<li class="ows-en">'), 3)
+        self.assertEqual(news.count('<li class="ows-ja" lang="ja">'), 3)
+        self.assertIn('<time datetime="%s">' % site_parts.updates()[0]['date'], news)
+        self.assertIn('href="./updates/"', news)
+
+    def test_languages_page_claims_nothing_that_does_not_exist(self):
+        s = page('languages')
+        body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
+        self.assertIn('There is no Bible text in any dialect here, and nobody has checked one.', body)
+        self.assertIn('方言の聖書の本文はここにはなく、だれかが確かめたものもありません。', body)
+        # each language has exactly one stage, one of the five the page explains, in both languages
+        stages = [re.sub(r'^\d\. ', '', t) for t in re.findall(r'<h3>(\d\. .*?)</h3>', body)]
+        self.assertEqual(stages[:5], ['Idea', 'Draft', 'Looking for speakers', 'Under review', 'Checked'])
+        self.assertEqual(len(stages), 10)
+        now = re.findall(r'<li class="ows-card"(?: data-language="[\w-]+")?><h3>[^<]+ <span class="ows-label[^"]*">([^<]+)</span></h3>', body)
+        self.assertEqual(len(now) % 2, 0)
+        half = len(now) // 2
+        self.assertEqual([stages[:5].index(x) for x in now[:half]], [stages[5:].index(x) for x in now[half:]])
+        self.assertEqual(half, len(re.findall('data-language=', body)))
+        # the warning for people at risk comes before the form, in both languages, and the form is only a Google Form
+        for warn, form in (('could put you or anyone else in danger', 'The form is a Google Form'), ('危険があるかもしれない場合', 'フォームは Google フォーム')):
+            self.assertLess(body.index(warn), body.index(form))
+        join = page('join')
+        self.assertLess(join.index('could put you or anyone else in danger'), join.index('id="form"'))
+        self.assertIn('href="../join/#propose"', body)
+        self.assertEqual(body.count('class="ows-en"'), body.count('class="ows-ja" lang="ja"'))
+        self.assertIn('href="../languages/"', join)
+        for word in ('Kentaro', 'Vadney', '賢太郎', 'Michael', 'Serena', 'Urdu', 'ウルドゥー', 'partner', 'coming soon', 'mailto:', '\u2014', '\u2013'):
             self.assertNotIn(word, body, word)
 
     def test_why_page_has_the_same_four_parts_for_every_project(self):
@@ -331,7 +375,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design', 'revival', 'why'])
+        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design', 'revival', 'why', 'languages'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:
@@ -363,7 +407,7 @@ class SiteTests(unittest.TestCase):
             def handle_starttag(self, tag, attrs):
                 self.found += [v for k, v in attrs if k in ('href', 'src') and v is not None]
 
-        for folder in GROUP + TOOLS + ['sources']:
+        for folder in GROUP + TOOLS + ['sources', 'languages']:
             h = Links()
             h.feed(page(folder))
             for u in h.found:
