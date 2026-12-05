@@ -8,6 +8,13 @@ that shows how each occurrence of a word is rendered across several open English
 It is built only from open data and an original design. It is a study aid and a work in progress; it is
 not a replacement for paid tools such as Logos, and it does not try to copy them.
 
+## How it works: diagrams, code, a sample, research
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): three diagrams, the whole system, the translation system (MTS) and the benchmark (BB)
+- [docs/CODE-TOUR.md](docs/CODE-TOUR.md): which module does what, and where to start reading
+- [docs/SAMPLE-MACHINE-TRANSLATION.md](docs/SAMPLE-MACHINE-TRANSLATION.md): one machine draft, John 3:14-21 in Nagoya speech, labelled as a draft
+- [docs/RESEARCH.md](docs/RESEARCH.md): what was researched for MTS and BB, with links, and what is still open
+
 ## Run it
 
     scripts/fetch_data.sh                       # downloads the open sources (about 120 MB), builds data/ows.sqlite
