@@ -8,6 +8,7 @@ import gzip, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bench_section
+import dialect_pages
 import site_parts
 import lesson_pack
 import mts_preview  # one MTS passage on the Translation System page; off unless mts_preview.SHOW
@@ -331,15 +332,17 @@ LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-sys
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'),
                ('frontends/home/revival.html', 'revival'), ('frontends/home/why.html', 'why'), ('frontends/home/languages.html', 'languages'),
-               ('frontends/home/lessons.html', 'lessons'))
+               ('frontends/home/lessons.html', 'lessons')) + tuple((None, f) for f in dialect_pages.PAGES)  # made from the runs' hand-over files
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Opening up Scripture, for any language. We help everyday Christians open it up for a language, a culture, a church or one person\'s ministry, beside the translations that churches trust. Free and open. We began with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
     'gospel-japanese': 'Short daily lessons for English speakers with no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend. Free, no account. A draft.',
-    'languages': 'Scripture in the words people speak at home: local languages and dialects, where each one stands, how a text is made and checked, and how to propose one. A beginning: every language is still an idea.',
+    'languages': 'Scripture in the words people speak at home: local languages and dialects, where each one stands, how a text is made and checked, and how to propose one. A beginning: two machine drafts of one passage, which nobody has checked.',
     'lessons': 'How to write short gospel lessons in your language for English speakers: what to write, where Bible verses come from, who checks them, and how to propose them. No programming. Today there is one set, Gospel Japanese, a draft.',
+    'languages/nagoya': 'A first draft of John 3:14-21 in the Nagoya dialect of Japanese, made by a computer. No person has checked it, and it is not Scripture. Please tell us what is wrong.',
+    'languages/mikawa': 'A first draft of John 3:14-21 in the West Mikawa dialect of Japanese, made by a computer. No person has checked it, and it is not Scripture. Please tell us what is wrong.',
     'why': 'Why each Open Scripture Systems project exists: public evidence that someone needs it, what has happened so far, the size of each group it could serve, and what speaks against it.',
     'revival': 'What the history of fast-growing churches in Korea, China and Vietnam shows about ordinary believers learning Scripture, what it does not show, and how it shapes what we build for Japan. Every claim has a link to its source.',
     'lab': 'The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.',
@@ -490,7 +493,7 @@ def main():
     # The group's pages: the home page at the site root and Join us. Plain HTML, the same head and footer as the tools.
     form = site_parts.join_form()
     for plain, folder in (('group', ''), ('join', 'join')) + LAB + OTHER_PAGES:
-        s = open(os.path.join(ROOT, plain) if plain.endswith('.html') else os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+        s = dialect_pages.page(folder) if folder in dialect_pages.PAGES else open(os.path.join(ROOT, plain) if plain.endswith('.html') else os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
         if folder == 'gospel-japanese':
             s = s.replace('__TITLE__', lesson_pack.load(lesson_pack.JAPANESE)['title']['en'])  # the head is made from the title below
         title = re.search(r'<title>(.*?)</title>', s).group(1)
@@ -499,7 +502,7 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
             s = gospel_japanese(s, ja == 'kougo')
-        elif folder in ('revival', 'why', 'languages', 'lessons'):  # plain text with links to its sources; nothing to fill in
+        elif folder in ('revival', 'why', 'languages', 'lessons') or folder in dialect_pages.PAGES:  # plain text with links to its sources; nothing to fill in
             pass
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain

@@ -59,7 +59,11 @@
   "languages/",
   "ja/languages/",
   "lessons/",
-  "ja/lessons/"
+  "ja/lessons/",
+  "languages/nagoya/",
+  "languages/mikawa/",
+  "ja/languages/nagoya/",
+  "ja/languages/mikawa/"
  ],
  "not_live_yet": [
   "lab/",
@@ -71,7 +75,11 @@
   "design/",
   "ja/design/",
   "lessons/",
-  "ja/lessons/"
+  "ja/lessons/",
+  "languages/nagoya/",
+  "languages/mikawa/",
+  "ja/languages/nagoya/",
+  "ja/languages/mikawa/"
  ],
  "artifacts": [
   {

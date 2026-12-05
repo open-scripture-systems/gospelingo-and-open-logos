@@ -113,13 +113,13 @@ class SiteTests(unittest.TestCase):
     def test_languages_page_claims_nothing_that_does_not_exist(self):
         s = page('languages')
         body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
-        self.assertIn('There is no Bible text in any dialect here, and nobody has checked one.', body)
-        self.assertIn('方言の聖書の本文はここにはなく、だれかが確かめたものもありません。', body)
+        self.assertIn('Nobody has checked them, and they are not Scripture.', body)
+        self.assertIn('だれも確かめていません。下書きは聖書ではありません。', body)
         # each language has exactly one stage, one of the five the page explains, in both languages
         stages = [re.sub(r'^\d\. ', '', t) for t in re.findall(r'<h3>(\d\. .*?)</h3>', body)]
         self.assertEqual(stages[:5], ['Idea', 'Draft', 'Looking for speakers', 'Under review', 'Checked'])
         self.assertEqual(len(stages), 10)
-        now = re.findall(r'<li class="ows-card"(?: data-language="[\w-]+")?><h3>[^<]+ <span class="ows-label[^"]*">([^<]+)</span></h3>', body)
+        now = re.findall(r'<li class="ows-card"(?: data-language="[\w-]+")?><h3>(?:<a [^>]+>)?[^<]+(?:</a>)? <span class="ows-label[^"]*">([^<]+)</span></h3>', body)
         self.assertEqual(len(now) % 2, 0)
         half = len(now) // 2
         self.assertEqual([stages[:5].index(x) for x in now[:half]], [stages[5:].index(x) for x in now[half:]])
@@ -134,6 +134,31 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="../languages/"', join)
         for word in ('Kentaro', 'Vadney', '賢太郎', 'Michael', 'Serena', 'Pakistan', 'パキスタン', 'partner', 'coming soon', 'mailto:', '\u2014', '\u2013'):
             self.assertNotIn(word, body, word)
+
+    def test_dialect_drafts_are_the_files_as_they_are_with_the_label_beside_them(self):
+        import html, sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import dialect_pages
+        for folder, (run, _, _) in dialect_pages.PAGES.items():
+            d = dialect_pages.load(run)  # fails for a withheld run
+            body = page(folder).split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
+            first = body.index(d['verses'][0]['text_with_added_words_marked'])
+            for label in (d['label']['native'], d['label']['en']):
+                self.assertLess(body.index(label), first)
+            self.assertEqual(body.count('class="ows-card draft-verse"'), len(d['verses']))
+            for v in d['verses']:
+                self.assertIn('data-sha="%s"' % v['draft_sha'], body)
+                self.assertIn('<p class="draft-text" lang="ja">%s</p>' % html.escape(v['text_with_added_words_marked'], quote=False), body)
+                self.assertIn(v['standard_text'], body)
+            guide = body.index(d['local_guide']['label_ja'])  # local information stays apart from the text and its notes
+            self.assertGreater(guide, body.rindex('class="draft-text"'))
+            for n in d['local_guide']['notes']:
+                self.assertGreater(body.index(n['text']), guide)
+                self.assertEqual(body.count(n['text']), 1)
+            self.assertIn('Its licence is not decided yet.', body)
+            self.assertIn('href="./%s/"' % folder.split('/')[1], page('languages'))
+            for word in ('Kentaro', '賢太郎', 'Scripture</span>', '\u2014'):
+                self.assertNotIn(word, body)
 
     def test_lessons_page_says_what_exists_and_warns_before_it_asks(self):
         s = page('lessons')
