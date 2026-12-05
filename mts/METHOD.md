@@ -151,11 +151,16 @@ per verse: `text` (added words in `[ ]` for English, `［ ］` for Japanese; Jap
 not marked), `added`, `notes`, `checkpoint_answers`, `uncertain`. `render.validate()` checks the shape. It cannot
 check faithfulness, and the output says so.
 
+**Several roles instead of one prompt (2026-12-04).** Stage (d) can now be done by separate roles with written hand-offs:
+source reader, drafter, a consistency script, back-translator who sees only the draft, accuracy checker, doctrine reader, dialect
+checker, adversarial reader, an editor who writes down every disagreement, and a recheck. `mts/roles/README.md` says what each sees
+and when it stops; `mts/pipeline.py` enforces it and logs the run. `render.py` stays as the one-prompt way.
+
 ### (e) Human review
 
 `mts/review.py sheet <passage> <profile>` writes a CSV sheet (any spreadsheet app opens it) with one row per verse:
 the Greek, the draft with added words in brackets, the words added, the checkpoints answered and the choices left
-open, then empty columns for the reviewer: `decision` (accept, change, reject), `verse_after`, `reason` (needed for
+open, the name of the Greek edition the draft was made from, then empty columns for the reviewer: `judged` (how it sounds, what it means, doctrine or church use), `decision` (accept, change, reject), `verse_after`, `reason` (needed for
 change and reject), `checking_level` (optional, 1 team, 2 community, 3 church leaders, as in unfoldingWord's
 Translation Academy), `date` and `reviewer_name`. `mts/review.py import <sheet>` appends each valid row to
 `pilot/review/decisions.jsonl` (append-only) and lists every refused row with its reasons. Field names follow
@@ -164,8 +169,8 @@ the names are used, not its GPL code. Each decision carries the sha of the draft
 an older draft is refused and a decision on an older draft does not count for a newer one.
 
 **A reviewer's name is written only by their own hand.** Sheets are written with the name empty, the tool has no
-option to supply a name, and the importer refuses an empty name or one that names a tool or a machine. Six blank
-sheets for the pilot are in `pilot/review/`; no decision exists yet (`mts/review.py status`: 0 of 74 draft verses).
+option to supply a name, and the importer refuses an empty name. It also refuses a few names that are wholly a tool's, which catches slips and proves nothing. One blank
+sheet per draft is in `pilot/review/`; no decision exists yet (`mts/review.py status`: 0 of 74 draft verses).
 
 ## Where the pilot stands (2026-11-28)
 
@@ -174,7 +179,7 @@ sheets for the pilot are in `pilot/review/`; no decision exists yet (`mts/review
 | (a) Source text and variants | Built by script for Luke 1:1-4, John 1:1-18, Mark 1:1-15 and John 3:16-21; alternative readings and word order per edition, checked against SBLGNT and Robinson-Pierpont 2005 where possible | Which edition is the base text (a person decides); the Mark 1:2 ἰδοὺ tag (TAGNT marks it absent from NA28 only) is checked against a printed NA28 by a person |
 | (b) Source meaning layer | Built by script: 325 context notes for 43 verses, each with source, id and licence; 10 OSS notes labelled; checkpoints fired per verse | Every note and checkpoint is unreviewed; two trigger gaps found (Mark 1:11 Son, and judgment in John 3:16-21, below) |
 | (c) Reader profile | Two profiles, model drafts | A person approves each profile, including the Japanese register |
-| (d) Rendering | 74 verse drafts (37 per reader), written by hand in a session because no API credentials were available; shape-checked by `render.validate()`; `render.py` has not been run | Run `render.py` when credentials exist and compare; no draft for John 3:16-21 was written |
+| (d) Rendering (first pilot, 2026-11-28) | 74 verse drafts (37 per reader), written by hand in a session because no API credentials were available; shape-checked by `render.validate()`; `render.py` has not been run | Run `render.py` when credentials exist and compare; no draft for John 3:16-21 was written |
 | (e) Human review | Sheets, importer and record format exist and are tested | No reviewer is named and no verse is reviewed; `can_publish_text` stays false |
 
 Open questions for people (none is answered by MTS):
@@ -284,7 +289,7 @@ check stage (a).
 | (a) Source text and variants | STEPBible TAGNT (eight editions, every variant tagged); MACULA's SBLGNT trees in stage (b) | Nothing new. MTS only lists every variant beside the base text so none is chosen silently. |
 | (b) Source meaning layer | TAGNT senses and grammar; unfoldingWord Translation Notes and Translation Words (via TWL) for context notes; MACULA syntax and referents; OpenBible cross references to check OSS notes; Creeds.json for creed lines; unfoldingWord key terms to cross-check checkpoint triggers. BibleProject's word-for-word consistency is the same aim as the per-word layer. | Checkpoints keyed to the Apostles' and Nicene Creeds and to the cross, fired per verse and answered by humans per rendering. No tool found applies creed-keyed questions to translation text verse by verse; the nearest precedent is Biblica's Nicene Creed clause for AI output in general. The few OSS notes are new only because no source covers those points; they are labelled. |
 | (c) Reader profile | The translation brief of skopos theory (audience and purpose set first); UST as a text made for one kind of reader; ETEN's "understandable, appropriate, and appealing" | A machine-readable profile handed to the drafting model, which decides how far to move toward one reader while context stays in notes. A project brief is not new; using it per reader on a model draft is. |
-| (d) Recontextualized rendering | Model drafting itself (Scripture Forge, Biblica, Codex); marking translator-added words (USFM `\add`, the BSB bracket convention) | Every added word marked as a span on a model draft written for one reader, with an answer to every checkpoint and the open choices listed. Marking added words is not new; MTS should map its spans to `\add` when it exports USFM. |
+| (d) Recontextualized rendering | Model drafting itself (Scripture Forge, Biblica, Codex); marking translator-added words (USFM `\add`, the BSB bracket convention) | Every added word marked as a span on a model draft written for one reader, with an answer to every checkpoint and the open choices listed. Marking added words is not new; MTS should map its spans to `\add` when it exports USFM (in the pilot change). |
 | (e) Human review | SIL (a designated person responsible; communities decide), ETEN (the church leads every stage), Wycliffe Associates (humans check all AI content), Biblica (native speakers, consultants, community review); translationCore's checkData field names; unfoldingWord's checking levels | Nothing new in the principle. MTS adds only the record (`mts/review.py`): a per-verse accept, change or reject with a reason, tied to the exact draft, that a named reviewer writes by their own hand. No open format for that decision was found. |
 
 ## What the Biblical Benchmark (BB) will measure, and the trade-offs
@@ -321,7 +326,8 @@ python3 mts/render.py mts/pilot/stage_b/Mrk.1.1-15.json mts/profiles/en-general.
 python3 -I mts/pilot/build_pilot.py                      # JSONL for BB, SIDE-BY-SIDE.md, CHECKS.md
 python3 -I mts/check_word_order.py                       # word order against SBLGNT and Robinson-Pierpont 2005
 python3 -I mts/review.py sheet Luk.1.1-4 ja-seeker       # a blank review sheet; then: review.py import <sheet>, review.py status
-python3 -m unittest tests.test_mts tests.test_mts_preview
+python3 -I mts/pipeline.py status mts/pilot/runs/<run>     # the role pipeline, see mts/roles/README.md
+python3 -m unittest tests.test_mts tests.test_mts_context tests.test_mts_preface tests.test_mts_pipeline tests.test_mts_preview
 ```
 
 `meaning.py` reads `--raw`, then `$MTS_TAGNT_DIR`, then `data/raw`; `build_context_notes.py` reads `--raw`, then

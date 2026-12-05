@@ -1,0 +1,1419 @@
+{
+ "about": "The roles of the MTS pipeline: what each sees, what it must not see, what it writes and when it stops. mts/pipeline.py builds each prompt from this file and nothing else, so a role cannot be handed what it must not see. Output schemas are a small subset of JSON Schema.",
+ "weakness": "Every model role is played by models of one company (Claude). They share training data and can be wrong together. Their agreement is never approval.",
+ "roles": [
+  {
+   "id": "source-reader",
+   "version": 1,
+   "order": 1,
+   "kind": "model",
+   "does": "Reads the Greek and says, unit by unit, what any rendering must say.",
+   "sees": [
+    "stage_b_open",
+    "context_open"
+   ],
+   "must_not_see": [
+    "draft",
+    "open_standard_text",
+    "stage_b",
+    "context"
+   ],
+   "stop_rule": "Stops when every Greek content word of the passage belongs to a unit. If the Greek allows two readings, both are written down; it does not choose.",
+   "output": {
+    "type": "object",
+    "required": [
+     "units",
+     "ambiguities",
+     "easily_lost"
+    ],
+    "properties": {
+     "units": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "greek",
+        "meaning",
+        "must_keep"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "meaning": {
+         "type": "string"
+        },
+        "must_keep": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "ambiguities": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "greek",
+        "readings"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "readings": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "easily_lost": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "what"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "what": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "drafter",
+   "version": 1,
+   "order": 2,
+   "kind": "model",
+   "does": "Writes one draft for the reader profile, with every added word marked and every choice named.",
+   "sees": [
+    "preface",
+    "profile",
+    "keyterms",
+    "source_brief",
+    "stage_b_open",
+    "context_open",
+    "dialect_reference",
+    "human_decisions"
+   ],
+   "must_not_see": [
+    "open_standard_text",
+    "stage_b",
+    "context"
+   ],
+   "stop_rule": "One draft. It does not check its own naturalness. A dialect form with no source in the dialect reference is listed as unsure or not used.",
+   "output": {
+    "type": "object",
+    "required": [
+     "passage",
+     "profile",
+     "label",
+     "verses"
+    ],
+    "properties": {
+     "passage": {
+      "type": "string"
+     },
+     "profile": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "verses": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "text",
+        "added",
+        "notes",
+        "checkpoint_answers",
+        "uncertain",
+        "term_map",
+        "links",
+        "dialect_forms"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        },
+        "added": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "notes": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "checkpoint_answers": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "id",
+           "answer",
+           "concern"
+          ],
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "answer": {
+            "type": "string"
+           },
+           "concern": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "uncertain": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "term_map": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "strong",
+           "words_in_draft"
+          ],
+          "properties": {
+           "strong": {
+            "type": "string"
+           },
+           "words_in_draft": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        },
+        "links": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "greek",
+           "words_in_draft"
+          ],
+          "properties": {
+           "greek": {
+            "type": "string"
+           },
+           "words_in_draft": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "dialect_forms": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "form",
+           "standard",
+           "reference",
+           "sure"
+          ],
+          "properties": {
+           "form": {
+            "type": "string"
+           },
+           "standard": {
+            "type": "string"
+           },
+           "reference": {
+            "type": "string"
+           },
+           "sure": {
+            "type": "string",
+            "enum": [
+             "sourced",
+             "unsure"
+            ]
+           },
+           "respectful_alternative": {
+            "type": "string"
+           },
+           "why": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "shape-and-terms",
+   "version": 1,
+   "order": 3,
+   "kind": "script",
+   "does": "Key terms, repetition, links, brackets, undeclared dialect forms, forms listed for a neighboring dialect, human decisions kept. No model.",
+   "sees": [
+    "draft",
+    "stage_b",
+    "context",
+    "keyterms",
+    "dialect_markers",
+    "human_decisions"
+   ],
+   "must_not_see": [],
+   "stop_rule": "Deterministic: the same draft gives the same findings.",
+   "output": {
+    "type": "object",
+    "required": [
+     "findings",
+     "counts"
+    ],
+    "properties": {
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "category",
+        "severity",
+        "draft_words",
+        "problem",
+        "evidence"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        },
+        "severity": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "major",
+          "minor",
+          "question"
+         ]
+        },
+        "draft_words": {
+         "type": "string"
+        },
+        "problem": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "rule": {
+         "type": "string"
+        },
+        "suggestion": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "counts": {
+      "type": "object"
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "back-translator",
+   "version": 1,
+   "order": 4,
+   "kind": "model",
+   "does": "Translates the draft back into plain English without knowing the passage or the Greek.",
+   "sees": [
+    "draft_text_only"
+   ],
+   "must_not_see": [
+    "stage_b",
+    "context",
+    "source_brief",
+    "keyterms",
+    "profile",
+    "open_standard_text",
+    "draft"
+   ],
+   "stop_rule": "Writes only what the draft says. Where it cannot tell, it says so and does not repair the text from memory of a Bible.",
+   "output": {
+    "type": "object",
+    "required": [
+     "verses",
+     "recognized_the_text",
+     "recognition_note"
+    ],
+    "properties": {
+     "verses": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "n",
+        "back_translation",
+        "unclear_words"
+       ],
+       "properties": {
+        "n": {
+         "type": "string"
+        },
+        "back_translation": {
+         "type": "string"
+        },
+        "unclear_words": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "word",
+           "why"
+          ],
+          "properties": {
+           "word": {
+            "type": "string"
+           },
+           "why": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "recognized_the_text": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no"
+      ]
+     },
+     "recognition_note": {
+      "type": "string"
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "accuracy-checker",
+   "version": 1,
+   "order": 5,
+   "kind": "model",
+   "does": "Checks every meaning unit against the Greek, the draft and the back-translation.",
+   "sees": [
+    "source_brief",
+    "stage_b",
+    "context",
+    "preface",
+    "keyterms",
+    "draft_text_only",
+    "back_translation"
+   ],
+   "must_not_see": [
+    "open_standard_text"
+   ],
+   "stop_rule": "Stops when every unit has a status. It proposes no new wording beyond a few words.",
+   "output": {
+    "type": "object",
+    "required": [
+     "units",
+     "added_meaning",
+     "findings"
+    ],
+    "properties": {
+     "units": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "status",
+        "why"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "status": {
+         "type": "string",
+         "enum": [
+          "kept",
+          "changed",
+          "missing",
+          "unclear"
+         ]
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "added_meaning": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "words",
+        "why"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "words": {
+         "type": "string"
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "category",
+        "severity",
+        "draft_words",
+        "problem",
+        "evidence"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        },
+        "severity": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "major",
+          "minor",
+          "question"
+         ]
+        },
+        "draft_words": {
+         "type": "string"
+        },
+        "problem": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "rule": {
+         "type": "string"
+        },
+        "suggestion": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "doctrine-reader",
+   "version": 1,
+   "order": 6,
+   "kind": "model",
+   "does": "Reads the draft against the creed and cross checkpoints and points people to verses. It gives no verdict on a person or a church.",
+   "sees": [
+    "checkpoints",
+    "stage_b",
+    "draft_text_only",
+    "preface"
+   ],
+   "must_not_see": [
+    "open_standard_text",
+    "back_translation"
+   ],
+   "stop_rule": "Every checkpoint that fires gets kept, concern or cannot-tell. It also names a doctrine the passage teaches that no checkpoint covers.",
+   "output": {
+    "type": "object",
+    "required": [
+     "answers",
+     "not_covered_by_checkpoints",
+     "findings"
+    ],
+    "properties": {
+     "answers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "checkpoint",
+        "answer",
+        "why"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "checkpoint": {
+         "type": "string"
+        },
+        "answer": {
+         "type": "string",
+         "enum": [
+          "kept",
+          "concern",
+          "cannot-tell"
+         ]
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "not_covered_by_checkpoints": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "what"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "what": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "category",
+        "severity",
+        "draft_words",
+        "problem",
+        "evidence"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        },
+        "severity": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "major",
+          "minor",
+          "question"
+         ]
+        },
+        "draft_words": {
+         "type": "string"
+        },
+        "problem": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "rule": {
+         "type": "string"
+        },
+        "suggestion": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "dialect-checker",
+   "version": 1,
+   "order": 7,
+   "kind": "model",
+   "does": "Compares each dialect form with published descriptions: this place, a neighbor, shared, or no source. It does not rate naturalness.",
+   "sees": [
+    "profile",
+    "dialect_reference",
+    "draft_text_only"
+   ],
+   "must_not_see": [
+    "stage_b",
+    "open_standard_text",
+    "draft",
+    "context"
+   ],
+   "stop_rule": "Every form that is not standard Japanese has a status and a source id, or \"no source found\". It says whether the whole reads as a caricature risk, as a question for a speaker.",
+   "output": {
+    "type": "object",
+    "required": [
+     "forms",
+     "mixing",
+     "caricature_risk",
+     "left_standard"
+    ],
+    "properties": {
+     "forms": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "form",
+        "standard",
+        "status",
+        "source",
+        "question_for_a_speaker"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "form": {
+         "type": "string"
+        },
+        "standard": {
+         "type": "string"
+        },
+        "status": {
+         "type": "string",
+         "enum": [
+          "described-for-this-place",
+          "shared-with-neighbors",
+          "described-for-another-place",
+          "older-speech",
+          "no-source-found"
+         ]
+        },
+        "source": {
+         "type": "string"
+        },
+        "question_for_a_speaker": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "mixing": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "form",
+        "looks_like",
+        "source"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "form": {
+         "type": "string"
+        },
+        "looks_like": {
+         "type": "string"
+        },
+        "source": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "caricature_risk": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "what",
+        "why"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "what": {
+         "type": "string"
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "left_standard": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "words",
+        "question_for_a_speaker"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "words": {
+         "type": "string"
+        },
+        "question_for_a_speaker": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "adversarial-reader",
+   "version": 1,
+   "order": 8,
+   "kind": "model",
+   "does": "Reads the draft as the hardest listener: how can this be misheard, laughed at, softened or used against its meaning?",
+   "sees": [
+    "profile",
+    "draft_text_only"
+   ],
+   "must_not_see": [
+    "stage_b",
+    "source_brief",
+    "context",
+    "keyterms",
+    "checkpoints",
+    "open_standard_text",
+    "draft"
+   ],
+   "stop_rule": "At most 12 findings, the worst first. Each names the words and what a listener would hear.",
+   "output": {
+    "type": "object",
+    "required": [
+     "what_i_understood",
+     "findings"
+    ],
+    "properties": {
+     "what_i_understood": {
+      "type": "string"
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "category",
+        "severity",
+        "draft_words",
+        "problem",
+        "evidence"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        },
+        "severity": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "major",
+          "minor",
+          "question"
+         ]
+        },
+        "draft_words": {
+         "type": "string"
+        },
+        "problem": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "rule": {
+         "type": "string"
+        },
+        "suggestion": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "editor",
+   "version": 1,
+   "order": 9,
+   "kind": "model",
+   "does": "Goes through every finding. Corrects plain mistakes once, and writes down every disagreement with both reasons.",
+   "sees": [
+    "preface",
+    "profile",
+    "keyterms",
+    "source_brief",
+    "stage_b_open",
+    "dialect_reference",
+    "draft",
+    "back_translation",
+    "all_findings",
+    "human_decisions"
+   ],
+   "must_not_see": [
+    "open_standard_text",
+    "stage_b",
+    "context"
+   ],
+   "stop_rule": "One round. Each finding gets exactly one decision. Where two roles disagree, or a finding asks for taste, the editor keeps the draft as it is and records a disagreement for a person. It never looks for a middle wording.",
+   "output": {
+    "type": "object",
+    "required": [
+     "decisions",
+     "disagreements",
+     "edits",
+     "revised_verses"
+    ],
+    "properties": {
+     "decisions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "finding",
+        "decision",
+        "reason"
+       ],
+       "properties": {
+        "finding": {
+         "type": "string"
+        },
+        "decision": {
+         "type": "string",
+         "enum": [
+          "fixed",
+          "open-disagreement",
+          "not-a-problem"
+         ]
+        },
+        "reason": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "disagreements": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "about",
+        "sides",
+        "kept_in_draft",
+        "question_for_a_person"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "about": {
+         "type": "string"
+        },
+        "sides": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "role",
+           "says"
+          ],
+          "properties": {
+           "role": {
+            "type": "string"
+           },
+           "says": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "kept_in_draft": {
+         "type": "string"
+        },
+        "question_for_a_person": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "edits": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "before",
+        "after",
+        "because_of",
+        "rule"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "before": {
+         "type": "string"
+        },
+        "after": {
+         "type": "string"
+        },
+        "because_of": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "rule": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "revised_verses": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "recheck",
+   "version": 1,
+   "order": 10,
+   "kind": "model",
+   "does": "The accuracy check once more, only on what the editor changed, by a new reader.",
+   "sees": [
+    "source_brief",
+    "stage_b",
+    "preface",
+    "edits",
+    "revised_text_only"
+   ],
+   "must_not_see": [
+    "open_standard_text",
+    "all_findings"
+   ],
+   "stop_rule": "Each edit is better, same or worse. An edit that is worse goes to a person as an open disagreement; there is no second round.",
+   "output": {
+    "type": "object",
+    "required": [
+     "edits",
+     "findings"
+    ],
+    "properties": {
+     "edits": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "verdict",
+        "why"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "verdict": {
+         "type": "string",
+         "enum": [
+          "better",
+          "same",
+          "worse"
+         ]
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "category",
+        "severity",
+        "draft_words",
+        "problem",
+        "evidence"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        },
+        "severity": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "major",
+          "minor",
+          "question"
+         ]
+        },
+        "draft_words": {
+         "type": "string"
+        },
+        "problem": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "rule": {
+         "type": "string"
+        },
+        "suggestion": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
+  },
+  {
+   "id": "person",
+   "version": 1,
+   "order": 11,
+   "kind": "person",
+   "does": "A speaker of the language, and a reader of the Greek, answer the open points and accept, change or reject each verse.",
+   "sees": [
+    "everything"
+   ],
+   "must_not_see": [],
+   "stop_rule": "A person's decision outranks every role and binds later drafts (mts/review.py).",
+   "output": {
+    "type": "object"
+   },
+   "product": "translation"
+  },
+  {
+   "id": "commentator",
+   "version": 1,
+   "order": 12,
+   "kind": "model",
+   "product": "commentary",
+   "does": "Writes short notes for one reader beside an open Bible text, each with its source.",
+   "sees": [
+    "profile",
+    "open_standard_text",
+    "sourced_notes",
+    "local_facts",
+    "preface",
+    "stage_b_open"
+   ],
+   "must_not_see": [
+    "draft",
+    "dialect_reference"
+   ],
+   "stop_rule": "One to four notes for a verse, each at most 120 characters. A note with no source in its input is not written. Local information comes only from the local facts.",
+   "output": {
+    "type": "object",
+    "required": [
+     "passage",
+     "standard_text",
+     "verses"
+    ],
+    "properties": {
+     "passage": {
+      "type": "string"
+     },
+     "standard_text": {
+      "type": "string"
+     },
+     "verses": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "notes"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "notes": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "id",
+           "about",
+           "kind",
+           "says",
+           "sources"
+          ],
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "about": {
+            "type": "string"
+           },
+           "kind": {
+            "type": "string",
+            "enum": [
+             "word",
+             "setting",
+             "image",
+             "who-speaks",
+             "other-reading",
+             "local",
+             "to-talk-about"
+            ]
+           },
+           "says": {
+            "type": "string"
+           },
+           "sources": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "commentary-checker",
+   "version": 1,
+   "order": 13,
+   "kind": "model",
+   "product": "commentary",
+   "does": "Holds every note against its source and the Greek. A note that is not supported does not leave the run.",
+   "sees": [
+    "open_standard_text",
+    "commentary",
+    "sourced_notes",
+    "local_facts",
+    "stage_b_open",
+    "checkpoints"
+   ],
+   "must_not_see": [
+    "draft"
+   ],
+   "stop_rule": "Every note gets exactly one status. It writes no new note and no new wording.",
+   "output": {
+    "type": "object",
+    "required": [
+     "notes",
+     "missing"
+    ],
+    "properties": {
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "status",
+        "why"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "status": {
+         "type": "string",
+         "enum": [
+          "supported",
+          "says-more-than-its-source",
+          "wrong",
+          "takes-a-side",
+          "hard-to-follow",
+          "local-mixed-with-text"
+         ]
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "what"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "what": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "categories": {
+  "about": "Finding categories. Names follow the MQM typology (The MQM Council, https://themqm.org, CC BY 4.0) where it has one; \"own\" marks those it lacks. Severities critical, major and minor are MQM's; \"question\" is ours for what only a person can decide (MQM: neutral).",
+  "omission": "MQM accuracy / omission",
+  "addition": "MQM accuracy / addition",
+  "mistranslation": "MQM accuracy / mistranslation",
+  "softened": "MQM accuracy / undertranslation",
+  "hardened": "MQM accuracy / overtranslation",
+  "key-term": "MQM terminology / inconsistent with terminology resource",
+  "repetition-lost": "own (close to MQM terminology / inconsistent use of terminology)",
+  "link-lost": "own",
+  "image-lost": "own",
+  "ambiguity-closed": "own",
+  "creed, cross, judgment, one-god, son, jewish-setting": "own (doctrine)",
+  "mixing, caricature-risk, older-speech": "own (close to MQM style / language register)",
+  "misheard, unclear-who, tone-light, tone-harsh, laughable, religious-misreading, hard-word, unsayable": "own (listener)"
+ },
+ "licence": "The roles that write text (source reader, drafter, editor) get only CC BY and public domain data: STEPBible words and counts, the preface, the key terms and the dialect reference. The unfoldingWord notes (CC BY-SA 4.0) go to the accuracy checker only. Whether a draft can be CC0 is still a decision for people.",
+ "products": {
+  "translation": "A draft of the passage in the reader's language (roles 1 to 11).",
+  "commentary": "Short notes beside an open Bible that already exists (roles 12 and 13, then people). The Bible text is not changed."
+ }
+}

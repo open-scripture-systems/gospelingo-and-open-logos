@@ -6,13 +6,13 @@
 
 The sheet is a CSV file (it opens in any spreadsheet). One row per verse: the Greek base text, the draft with its
 added words marked, the checkpoints that fired and the choices the drafter left open, then the columns the
-reviewer fills in: decision (accept, change or reject), verse_after (the reviewer's wording, for change), reason
-(for change and reject), checking_level (optional: 1 team, 2 community, 3 church leaders, as in unfoldingWord's
+reviewer fills in: judged (sound, meaning, doctrine or church use: what this person judged), decision (accept, change or
+reject), verse_after (the reviewer's wording, for change), reason (for change and reject), checking_level (optional: 1 team, 2 community, 3 church leaders, as in unfoldingWord's
 Translation Academy), date (YYYY-MM-DD) and reviewer_name.
 
-The reviewer's name is written only by the reviewer's own hand. The sheet is always written with that column
-empty, this script has no option to supply a name, and the importer refuses a row without one or with a name that
-belongs to a tool or a machine (NOT_A_PERSON). Rows left without a decision are not reviewed and are skipped.
+The reviewer's name, or a code the reviewer chose where a name is not safe, is written only by the reviewer's own
+hand. The sheet is always written with that column empty, this script has no option to supply a name, and the importer refuses a row without one. It also refuses a few names that are wholly a tool's
+(NOT_A_PERSON); that catches slips and proves nothing about who typed a name. Rows left without a decision are not reviewed and are skipped.
 
 Each accepted row becomes one line in mts/pilot/review/decisions.jsonl, which is append-only. Field names follow
 translationCore's checkData records (contextId, userName, modifiedTimestamp, verseBefore, verseAfter) so the
@@ -30,15 +30,18 @@ REVIEW = os.path.join(PILOT, 'review')
 DECISIONS = os.path.join(REVIEW, 'decisions.jsonl')
 
 LABEL = 'DRAFT, NOT SCRIPTURE'
-INFO_COLUMNS = ['label', 'ref', 'profile', 'draft_sha', 'greek_base', 'draft_marked', 'added_words', 'checkpoints',
+INFO_COLUMNS = ['label', 'ref', 'profile', 'draft_sha', 'base_text', 'greek_base', 'draft_marked', 'added_words', 'checkpoints',
                 'open_choices']
-REVIEWER_COLUMNS = ['decision', 'verse_after', 'reason', 'checking_level', 'date', 'reviewer_name']
+REVIEWER_COLUMNS = ['judged', 'decision', 'verse_after', 'reason', 'checking_level', 'date', 'reviewer_name']
 COLUMNS = INFO_COLUMNS + REVIEWER_COLUMNS
 DECISIONS_ALLOWED = ('accept', 'change', 'reject')
-# Words that mark a name as a tool, a model or a machine rather than a person. Lower case, matched as whole words.
-NOT_A_PERSON = ('claude', 'anthropic', 'gpt', 'openai', 'gemini', 'llm', 'ai', 'model', 'bot', 'assistant',
-                'agent', 'k5', 'k20', 'm1', 'm4', 'air', 'pro', 'mts', 'oss', 'script', 'auto', 'test', 'reviewer',
-                'name', 'tbd', 'todo', 'none', 'n/a', 'unknown')
+# What the reviewer judged. A speaker's yes to how a verse sounds is not a yes to what it means, so each is said on its own.
+JUDGED = ('sound', 'meaning', 'doctrine', 'church use')
+# A name that IS one of these (the whole name, lower case) belongs to a tool or is a placeholder. Parts of names are never matched: Ai Suzuki and
+# Claude Martin are people. Nobody can tell from a name who typed it, so this only catches slips; the rule is that people write their own.
+NOT_A_PERSON = ('ai', 'ai reviewer', 'claude', 'claude code', 'claude opus', 'anthropic', 'chatgpt', 'gpt', 'openai', 'gemini', 'llm', 'model', 'model draft', 'bot',
+                'assistant', 'agent', 'script', 'auto', 'test', 'mts', 'oss', 'k5', 'k20', 'm1', 'm4', 'k5 m1 air', 'k20 m4 pro', 'reviewer', 'name',
+                'tbd', 'todo', 'none', 'n/a', 'unknown')
 BOOK_ID = {'Mat': 'mat', 'Mrk': 'mrk', 'Luk': 'luk', 'Jhn': 'jhn'}
 
 
@@ -58,14 +61,17 @@ def plain(text):
 
 
 def sheet_rows(passage, profile):
-    stage_b = load(os.path.join(PILOT, 'stage_b', passage + '.json'))
     draft = load(os.path.join(PILOT, 'drafts', '%s.%s.json' % (passage, profile)))
+    # The Greek the draft was made from. A draft that names no file is from the first pilot, which is NA28.
+    stage_b = load(os.path.join(HERE, draft.get('stage_b', 'pilot/stage_b/%s.json' % passage)))
+    base = stage_b['base_text'].split(',')[0]
+    base = {'Byz': 'Byzantine (Robinson-Pierpont 2005)'}.get(base, base)
     greek = {v['ref']: v['stage_a']['base_text'] for v in stage_b['verses']}
     rows = []
     for v in draft['verses']:
         concerns = ['%s: %s' % (a['id'], a['concern']) for a in v.get('checkpoint_answers', []) if a.get('concern')]
         row = {
-            'label': LABEL, 'ref': v['ref'], 'profile': profile, 'draft_sha': draft_sha(v), 'greek_base': greek.get(v['ref'], ''),
+            'label': LABEL, 'ref': v['ref'], 'profile': profile, 'draft_sha': draft_sha(v), 'base_text': base, 'greek_base': greek.get(v['ref'], ''),
             'draft_marked': v['text'], 'added_words': '; '.join(v.get('added', [])),
             'checkpoints': '; '.join(a['id'] for a in v.get('checkpoint_answers', [])),
             'open_choices': ' | '.join(list(v.get('uncertain', [])) + concerns),
@@ -87,11 +93,9 @@ def write_sheet(passage, profile, out=None):
 
 
 def is_person_name(name):
-    name = (name or '').strip()
-    if len(name) < 2 or not re.search(r'[^\W\d_]', name):
-        return False
-    words = set(re.findall(r'[a-z0-9/]+', name.lower()))
-    return not (words & set(NOT_A_PERSON))
+    """False for an empty name, a placeholder, or a name that is wholly a tool's. A code a person chose (for example "reader 7") counts as a name."""
+    name = re.sub(r'\s+', ' ', (name or '').strip())
+    return len(name) >= 2 and bool(re.search(r'[^\W\d_]', name)) and name.lower() not in NOT_A_PERSON
 
 
 def check_row(row, current):
@@ -100,6 +104,8 @@ def check_row(row, current):
     decision = (row.get('decision') or '').strip().lower()
     if decision not in DECISIONS_ALLOWED:
         problems.append('decision must be accept, change or reject, not %r' % row.get('decision'))
+    if (row.get('judged') or '').strip().lower() not in JUDGED:
+        problems.append('judged must say what you judged: %s (got %r)' % (', '.join(JUDGED), row.get('judged')))
     if not is_person_name(row.get('reviewer_name')):
         problems.append('reviewer_name must be the reviewer\'s own name, written by them (got %r)'
                         % row.get('reviewer_name'))
@@ -151,6 +157,8 @@ def record(row, sheet_sha):
                       'tool': 'mts-review', 'groupId': row['profile']},
         'userName': row['reviewer_name'].strip(),
         'modifiedTimestamp': row['date'].strip(),
+        'judged': row['judged'].strip().lower(),
+        'baseText': row['base_text'],
         'decision': decision,
         'reason': (row.get('reason') or '').strip(),
         'verseBefore': row['draft_marked'],

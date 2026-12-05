@@ -201,7 +201,7 @@ class Review(unittest.TestCase):
     def test_committed_sheets_have_no_names_and_no_decisions_exist(self):
         import csv
         sheets = glob.glob(os.path.join(PILOT, 'review', 'sheet-*.csv'))
-        self.assertEqual(len(sheets), 6)
+        self.assertEqual(len(sheets), len(glob.glob(os.path.join(PILOT, 'drafts', '*.json'))))  # one blank sheet per draft
         for path in sheets:
             with open(path, encoding='utf-8-sig', newline='') as f:
                 self.assertTrue(all(r['reviewer_name'] == '' and r['decision'] == '' for r in csv.DictReader(f)), path)
@@ -217,10 +217,10 @@ class Review(unittest.TestCase):
 
     def test_import_accept_change_reject(self):
         draft = self.rows()[1]['draft_marked']
-        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
-                   1: {'decision': 'change', 'verse_after': draft + 'X', 'reason': 'more natural',
+        self.fill({0: {'judged': 'sound', 'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'},
+                   1: {'judged': 'meaning', 'decision': 'change', 'verse_after': draft + 'X', 'reason': 'more natural',
                        'date': '2026-12-01', 'reviewer_name': 'Hanako Sato', 'checking_level': '1'},
-                   2: {'decision': 'reject', 'reason': 'misreads the participle', 'date': '2026-12-02',
+                   2: {'judged': 'meaning', 'decision': 'reject', 'reason': 'misreads the participle', 'date': '2026-12-02',
                        'reviewer_name': '佐藤 花子'}})
         added, refused = review.import_sheet(self.sheet, self.decisions)
         self.assertEqual(refused, [])
@@ -236,11 +236,11 @@ class Review(unittest.TestCase):
         self.assertEqual(st[('Luk.1.4', 'ja-seeker')], {'reviewers': [], 'latest': None})
 
     def test_names_that_are_not_a_persons_are_refused(self):
-        for bad in ('', ' ', 'Claude', 'K5 M1 Air', 'AI reviewer', 'TBD', '12345', 'model draft'):
+        for bad in ('', ' ', 'Claude', 'K5 M1 Air', 'AI reviewer', 'TBD', '12345', 'model draft', 'AI'):
             self.assertFalse(review.is_person_name(bad), bad)
-        for good in ('Hanako Sato', 'バドニー賢太郎', 'J. Smith'):
+        for good in ('Hanako Sato', 'バドニー賢太郎', 'J. Smith', 'Ai Suzuki', 'Claude Martin', 'reader 7'):
             self.assertTrue(review.is_person_name(good), good)
-        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Claude'}})
+        self.fill({0: {'judged': 'sound', 'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Claude'}})
         added, refused = review.import_sheet(self.sheet, self.decisions)
         self.assertEqual(added, [])
         self.assertIn('reviewer_name', refused[0][1][0])
@@ -255,11 +255,11 @@ class Review(unittest.TestCase):
         added, refused = review.import_sheet(self.sheet, self.decisions)
         self.assertEqual(added, [])
         text = ' '.join(p for _, ps in refused for p in ps)
-        for want in ('accept, change or reject', 'verse_after', 'needs a reason', 'YYYY-MM-DD', 'stale'):
+        for want in ('what you judged', 'accept, change or reject', 'verse_after', 'needs a reason', 'YYYY-MM-DD', 'stale'):
             self.assertIn(want, text)
 
     def test_decision_on_an_older_draft_does_not_count(self):
-        self.fill({0: {'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'}})
+        self.fill({0: {'judged': 'sound', 'decision': 'accept', 'date': '2026-12-01', 'reviewer_name': 'Hanako Sato'}})
         review.import_sheet(self.sheet, self.decisions)
         cur = review.current_shas()
         cur[('Luk.1.1', 'ja-seeker')] = 'ffffffffffffffff'

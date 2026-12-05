@@ -1,0 +1,120 @@
+# The roles: who drafts, who checks, and what they may not see
+
+**Everything the roles write is a machine draft. A person's decision stands above every role.**
+
+A good translation has several people who check each other from different sides. This folder does the same with separate runs of a
+language model, one script, and at the end people. Nobody sees everything. [roles.json](roles.json) is the rule book:
+`mts/pipeline.py` builds each prompt from it and from nothing else.
+
+| # | Role | Sees | Does not see | Writes | Stops when |
+|---|---|---|---|---|---|
+| 1 | Source reader | Greek, notes, passage context | any draft | meaning units, ambiguities, what is easily lost | every content word has a unit; it does not choose between readings |
+| 2 | Drafter | preface, reader profile, key terms, unit list, Greek, context, dialect reference, human decisions | any existing Japanese Bible | one draft with added words, choices, term map, links, dialect forms with sources | one draft |
+| 3 | Consistency and key terms (a script) | draft, Greek, key terms, dialect markers, human decisions | | term, repetition, link, marker and human-decision findings | same draft, same findings |
+| 4 | Back-translator | the numbered Japanese lines only | Greek, passage name, profile, preface | English of each line, words it could not be sure of | it does not repair from memory |
+| 5 | Accuracy checker | Greek, unit list, draft, back-translation, preface | any existing Japanese Bible | a status for every unit, added meaning, findings | every unit has a status |
+| 6 | Doctrine reader | creed and cross checkpoints, Greek, draft | back-translation | kept, concern or cannot tell per checkpoint; what no checkpoint covers | it points at verses and judges nobody |
+| 7 | Dialect checker | profile, dialect reference, draft | Greek | each form with its source or "no source found", mixing, caricature risk, questions for a speaker | no naturalness score, ever |
+| 8 | Adversarial reader | profile, draft | Greek, notes, checkpoints | what it understood, then how the text can be misheard, laughed at or misused | at most 12 findings |
+| 9 | Editor | everything but an existing Japanese Bible | | one decision per finding, small corrections, every disagreement with both sides | one round; it never averages |
+| 10 | Recheck | Greek, unit list, edits | the discussion | better, same or worse per edit | a worse edit goes to a person |
+| 11 | People | everything | | accept, change or reject per verse (`mts/review.py`) | binds every later draft |
+
+## Two products
+
+Which of the two a language needs is open for each language. Both come out as data with a label, and both can stand side by side.
+
+- **A draft translation** (roles 1 to 11): the passage in the reader's language. `HANDOVER.json` carries label, status, origin, model and date on every verse.
+  It withholds itself, without the text, while a person has said no, people differ, a form of another place or a famous ending stands in it, a piece of meaning is
+  missing, or the accuracy or doctrine reader has a serious point open. Whether the whole sounds like a caricature is asked of speakers.
+- **A commentary beside an open Bible that exists** (roles 12 and 13): the Bible text stays as it is, and short notes stand next to it. The commentator
+  sees the open text, the sourced notes and the local guide; every note names its source. The commentary checker gives each note one status,
+  and a note that is not "supported" is left out of `COMMENTARY.json` and listed with the reason. Local information comes only from `mts/guides/`,
+  stands in notes of its own, and is marked. `pipeline.py new RUN PASSAGE PROFILE --product commentary --open-text jpnm` starts one. Notes are in plain standard
+  language, and they are CC BY-SA 4.0 because they restate unfoldingWord material.
+
+## A run
+
+```
+python3 -I mts/pipeline.py new mts/pilot/runs/NAME Jhn.3.16-21 ja-nagoya --open-text jpnm
+python3 -I mts/pipeline.py prepare mts/pilot/runs/NAME source-reader     # writes the prompt file
+python3 -I mts/pipeline.py record  mts/pilot/runs/NAME source-reader answer.json --model MODEL
+...                                                                     # the same for each role, in order
+python3 -I mts/pipeline.py check   mts/pilot/runs/NAME                   # the script, after the drafter and after the editor
+python3 -I mts/pipeline.py verify  mts/pilot/runs/NAME
+```
+
+- **Written hand-offs.** Every prompt and every answer is a file in the run folder. A role gets nothing by word of mouth.
+- **Refused answers.** An answer with the wrong shape, a unit without a status, a finding without a decision or a checkpoint without an
+  answer is refused. Its text goes to `refused/`, the reasons go into the log, and the role is asked again.
+- **The log** (`log.jsonl`, append only) has the role, its version, the model, the time and the sha256 of prompt and answer.
+- **What can be repeated.** Prompts are rebuilt byte for byte as long as the inputs are the same, and `pipeline.py verify` says which have changed since. The script gives the
+  same findings for the same version of itself; it has been improved since the first run, so a new check can show more. A model will not give the same
+  words twice, so a second run is a second opinion and not a check that the first was right.
+- **A new attempt is a new run folder, and an answer is not overwritten.** That makes hidden redraws harder, not impossible: a folder can be deleted. It has happened
+  once, and was put right: the first start of the Nagoya run was stopped for a licence reason and its folder removed. It is back, with the reason in its `run.json` and the
+  draft that nobody had read (`runs/Jhn.3.16-21.ja-nagoya.stopped`). A stopped run stays.
+- **What each role may see is built in, what else it opens is only asked.** A script builds each prompt from the list in `roles.json`, and a test checks that the prompt of a
+  blind role has no Greek and no passage name. But in the first runs each role was an agent with file tools, asked to open nothing else. We read the transcripts afterwards:
+  every agent opened its own prompt file and nothing more (`audit.json` in each run). Plain model calls without tools would close this gap.
+- **A model has read Bibles in training**, so a blind role can still recognize the text. The back-translator is asked to say so, and it did.
+- **The gate protects the site, not the repository.** `HANDOVER.json` is empty of text while it is withheld. `REPORT.md`, `SHEET.html` and `DRAFT.usfm` in the same folder
+  hold the draft, so they become public if the repository does. To open the gate a person writes why, who and when (`run_report.py --judged`); the script cannot know who
+  typed it, and the entry goes into the hand-over for all to see.
+
+## What people decide, and what it does
+
+Each answer on a review sheet says **what** the person judged: how it sounds, what it means, doctrine, or use in a church. A cousin who says "yes, we talk like that" has not
+said that the meaning is right. So wording becomes fixed for later drafts only when somebody said yes to the sound and somebody said yes to the meaning, for the same words,
+and nobody's latest answer says no. When people differ, nothing is fixed, and the difference shows as a finding. Where a name is not safe a person uses a code of their own.
+
+## What the script role really catches
+
+`mts/planted_errors.py` breaks the finished Nagoya draft in 21 ways, ten of them from two reviews; an engineer found that the first script caught 4 of 11. The script now
+finds 15: a varied, dropped or softened key term, a lost repetition, a dropped link, a lost, added or turned negation, a famous ending, a form of Osaka. It misses six, and they are
+serious: light and darkness changed round, a whole added sentence, "some of those who" for "whoever", a dropped "already", an added local word, and who believes in whom turned
+round. **So the rule that every added word is marked has no code behind it yet.** We chose the breaks by hand, some after we knew the script, so 15 of 21 is not a rate.
+
+"42 of 42 key terms" means that the drafter's own list of words is true of its text and follows the key-term list. It does not show that the list itself is right.
+
+**The model roles on a broken draft** (`runs/Jhn.3.16-21.ja-nagoya.planted/RESULT.md`): with four gross errors planted, the accuracy checker and the doctrine reader, who
+have the Greek, found all four and raised nothing serious on the two clean verses. The blind back-translator put two of the four right from memory, so a text that translates
+back well proves nothing. One try, errors chosen by us, a verse every model knows.
+
+## For the family and other speakers
+
+`mts/family_pages.py` makes two pages for a phone: one to read the draft aloud and mark each line, and one with 30 everyday sentences and 24 words to say the home way
+(`mts/dialects/family-sentences.ja.json`). They send nothing. Recordings are made with the phone's own recorder and stay with the family. People give a code and no name. Each line
+of the sheet carries a short hash of the wording, so an answer never counts for a draft the speaker did not hear. Whether a narrator should speak the dialect too cannot be asked with
+this passage, which is all talk; it needs a story.
+
+## Weak points we know
+
+- All model roles are Claude models. They share training and can be wrong together. Using two of them (a different one for the blind
+  roles) lowers this a little and does not remove it.
+- The preface, key-term list, checkpoints and dialect reference are drafts that no person has approved.
+- The roles read one passage at a time. Consistency over a whole book rests on the key-term list.
+- **Outside evidence says that more roles add little by themselves.** In the tests we could find, a strong model that reviewed its own draft changed
+  nothing, being forced to revise made most drafts worse, and several judges of one family count as about two votes
+  (survey of 2026-12-04, kept in the project's research notes: eBible Benchmark Factory, Google's "Translating Step by Step", MITRA-Swarm and
+  others). So the roles here are kept apart by what they may see and not by name, the editor has no duty to change anything, and what counts is the
+  list of questions they leave for people. Whether this pipeline gives a better draft than one good prompt has **not** been measured.
+- A finding count is not a quality measure. A careful draft with a strict checker has more findings than a poor one with a lazy checker.
+
+## What was reused (read 2026-12-04, code opened, nothing installed)
+
+| Project | Licence | What we took |
+|---|---|---|
+| [MQM typology](https://themqm.org/the-mqm-typology/), The MQM Council | CC BY 4.0 | names of accuracy categories and the severities critical, major, minor (`categories` in roles.json) |
+| [SIL AQuA](https://github.com/sil-ai/aqua-api) | MIT | the idea of an issue record with draft words, source words, evidence and suggestion. Its `agent-critique` runner is not public, so its prompts could not be read |
+| [Codex editor](https://github.com/genesis-ai-dev/codex-editor) | MIT | log field names `type` (`llm-generation`), `author`, `timestamp` |
+| [translationCore](https://github.com/unfoldingWord/translationCore) | GPL-2.0-or-later | field names of the human decision record (already in `mts/review.py`), no code |
+| [Wildebeest](https://github.com/uhermjakob/wildebeest) | MIT | an outside character check that can be run on a draft (`wb-ana`); it is not a dependency |
+| [Greek Room](https://github.com/BibleNLP/greek-room) | BSD-3-Clause | not used: its repeated-word check counts an unspaced Japanese run as one word |
+| [Serval and Machine](https://github.com/sillsdev/serval) | MIT | not used: they need a team's own translated text to learn from, and their quality labels need engine scores |
+| [Aquilla](https://github.com/genesis-ai-dev/aquilla) (Frontier R&D) | MIT; its data pack is CC BY and CC BY-SA | not used yet, best next reuse: almost 30 checks by code against the Greek (numbers, negation, names, "you" singular or plural). Found by a sister session after this part was written. Our script now counts negatives too (the idea is theirs); numbers, names and who "you" is are still theirs to reuse. It is TypeScript keyed to the SBLGNT, and our base is Byzantine |
+| [4k-bible-harness](https://github.com/peachesbpo/4k-bible-harness) | MIT | closest relative (analyst, reviewer, corrector with prompt files). Same idea of prompts in files and a manifest; no code taken, it makes expanded English study text and has no blind back-translation |
+| [BibleSkill](https://github.com/lodebar2026/BibleSkill) | MIT | same idea of a glossary grouped by Strong's number; no code taken |
+
+New here, because nothing found had it: who may see what, written as data from which a script builds each prompt, the dialect roles with a source per
+form, the creed and cross checkpoints, the editor's duty to keep disagreements, and a person's decision that binds later drafts.
