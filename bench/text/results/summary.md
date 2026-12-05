@@ -24,6 +24,8 @@ Scores are shown side by side, never added into one number: each dimension is a 
 | bungo | full | 100.0% | 100.0% | 223/223 | 32.7% | 36.2 | 16.7% | 54.5 | 27.3% | 23.9% | 1.2 | 2.0 | 71.2 | 100.0% | n/a | n/a | n/a | 60 | unrated (0/43 answered) | unrated (0/30 answered) |
 | jpnm | full | 99.9% | 100.0% | 223/223 | 24.7% | 25.7 | 0.7% | 0.0 | 27.2% | 1.1% | 1.2 | 1.2 | 81.6 | 100.0% | n/a | n/a | n/a | 43 | unrated (0/43 answered) | unrated (0/30 answered) |
 | kougo | full | 100.0% | 100.0% | 223/223 | 20.5% | 34.4 | 0.3% | 0.0 | 20.0% | 0.7% | 1.2 | 2.3 | 78.5 | 96.0% | n/a | n/a | n/a | 57 | unrated (0/43 answered) | unrated (0/30 answered) |
+| mts-mikawa-jhn3-14 | partial (8 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 4.1% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| mts-nagoya-jhn3-14 | partial (8 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 3.8% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | mts-nagoya-jhn3 | partial (6 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | mts-pilot-ja-seeker | partial (37 verses) | 100.0% | n/a | 14/223 | 15.6% | 21.5 | 0.0% | 0.0 | n/a | n/a | n/a | n/a | n/a | n/a | 1.0% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | stepano | partial (3078 verses) | 100.0% | 100.0% | 37/223 | n/a | n/a | n/a | n/a | 30.1% | 1.0% | n/a | n/a | n/a | 100.0% | n/a | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
@@ -34,4 +36,6 @@ Pointers are places for a speaker to look at. Naturalness is answered by speaker
 
 | id | dialect | verses | forms of another place | caricature pointers | respect pointers | speakers | verses a speaker answered | passage checks answered (this text / standard text) |
 |---|---|---|---|---|---|---|---|---|
+| mts-mikawa-jhn3-14 | ja-mikawa-west | 8 | 0 | 0 | 0 | 0 (unrated) | 0 of 8 | Jhn.3.14-21 0 / 0 |
+| mts-nagoya-jhn3-14 | ja-nagoya | 8 | 0 | 0 | 0 | 0 (unrated) | 0 of 8 | Jhn.3.14-21 0 / 0 |
 | mts-nagoya-jhn3 | ja-nagoya | 6 | 0 | 0 | 0 | 0 (unrated) | 0 of 6 | Jhn.3.16-21 0 / 0 |

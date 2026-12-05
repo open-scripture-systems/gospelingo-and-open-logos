@@ -9,6 +9,7 @@ with any tool, and the hand-offs are files anyone can read.
   python3 -I mts/pipeline.py prepare RUN source-reader               # writes RUN/prompts/01-source-reader.txt
   python3 -I mts/pipeline.py record RUN source-reader ANSWER.json --model MODEL
   python3 -I mts/pipeline.py check RUN                               # the script role (and again after the editor)
+  python3 -I mts/pipeline.py decide RUN DECISION.json                # a wording a person chose after the roles were done
   python3 -I mts/pipeline.py verify RUN                              # prompts and outputs still match the log
   python3 -I mts/pipeline.py status RUN
 
@@ -174,9 +175,9 @@ def human_decisions(man, decisions=None):
         who = (d['userName'], d['judged'])
         latest[(ref,) + who] = d  # the file is append-only, so the last line is the latest
         # A no stands against the wording it was about, until the same person says yes to that very wording.
-        if d['decision'] == 'reject':
+        if d['decision'] != 'accept' and d['verseBefore'] != d['verseAfter']:  # whoever changes a wording says no to the old one
             rejected.setdefault(ref, {}).setdefault(d['verseBefore'], set()).add(who)
-        else:
+        if d['decision'] != 'reject':
             rejected.get(ref, {}).get(d['verseAfter'], set()).discard(who)
     out = {}
     for (ref, _, judged), d in latest.items():
@@ -209,12 +210,21 @@ def dialect(man):
     return load(os.path.join(HERE, 'dialects', '%s.json' % d)) if d else None
 
 
-def current_verses(run):
-    """The draft after the editor, when the editor has run; otherwise the drafter's."""
+def person_edits(run):
+    """What a person decided about this draft after the roles were done (RUN/person.json), or None. See decide()."""
+    path = os.path.join(run, 'person.json')
+    return load(path) if os.path.exists(path) else None
+
+
+def current_verses(run, person=True):
+    """The draft as it stands: the drafter's, then the editor's corrections, then what a person decided (left out with person=False)."""
     verses = {v['ref']: v for v in output(run, 'drafter')['verses']}
     order = list(verses)
     if os.path.exists(output_path(run, 'editor')):
         for v in output(run, 'editor')['revised_verses']:
+            verses[v['ref']] = v
+    if person and person_edits(run):
+        for v in person_edits(run)['revised_verses']:
             verses[v['ref']] = v
     return [verses[r] for r in order]
 
@@ -360,17 +370,20 @@ def inputs(run, man):
         'local_facts': lambda: js(local_facts(man)) or 'none',
         'commentary': lambda: js(output(run, 'commentator')),
         'edits': lambda: js([{k: e[k] for k in ('ref', 'before', 'after')} for e in output(run, 'editor')['edits']]),
-        'revised_text_only': lambda: lines(current_verses(run), lambda i, v: v['ref']),
+        'revised_text_only': lambda: lines(current_verses(run, person=False), lambda i, v: v['ref']),
+        'person_edits': lambda: js([{k: e[k] for k in ('ref', 'before', 'after')} for e in person_edits(run)['edits']]),
+        'decided_text_only': lambda: lines(current_verses(run), lambda i, v: v['ref']),
     }
 
 
-def build_prompt(run, rid):
+def build_prompt(run, rid, version=None):
+    """version: the role text of an earlier run, so that changed_since() rebuilds what was sent then."""
     man, r = load(os.path.join(run, 'run.json')), role(rid)
     if r['kind'] != 'model':
         raise ValueError('%s is done by a %s, not by a prompt' % (rid, r['kind']))
     if set(r['sees']) & set(r['must_not_see']):
         raise ValueError('%s lists an input as both seen and not seen' % rid)
-    with open(os.path.join(ROLES, '%s_v%d.md' % (rid, r['version'])), encoding='utf-8') as f:
+    with open(os.path.join(ROLES, '%s_v%d.md' % (rid, version or r['version'])), encoding='utf-8') as f:
         text = f.read().split('\n=== PROMPT ===\n', 1)[1].strip()
     have = inputs(run, man)
     parts = [text, 'You stop here: ' + r['stop_rule']]
@@ -456,8 +469,9 @@ def answer_problems(run, rid, data):
         want = [n['id'] for v in output(run, 'commentator')['verses'] for n in v['notes']]
         if sorted(want) != sorted(n['id'] for n in data['notes']):
             out.append('every note needs exactly one status')
-    elif rid == 'recheck':
-        if {e['ref'] for e in output(run, 'editor')['edits']} - {e['ref'] for e in data['edits']}:
+    elif rid in ('recheck', 'recheck-person'):
+        edits = output(run, 'editor')['edits'] if rid == 'recheck' else person_edits(run)['edits']
+        if {e['ref'] for e in edits} - {e['ref'] for e in data['edits']}:
             out.append('an edit was not rechecked')
     return out
 
@@ -613,13 +627,14 @@ def check(run):
     """The script role on the drafter's text, or, after the editor, on the edited text (written beside it)."""
     man = load(os.path.join(run, 'run.json'))
     after = os.path.exists(output_path(run, 'editor'))
+    person = person_edits(run) is not None
     data = script_findings(run, current_verses(run), man)
     path = output_path(run, 'shape-and-terms')
     if after:
-        path = path.replace('.json', '-after-editor.json')
+        path = path.replace('.json', '-after-person.json' if person else '-after-editor.json')
     dump(data, path)
     log(run, {'role': 'shape-and-terms', 'version': role('shape-and-terms')['version'], 'type': 'script', 'author': 'mts/pipeline.py',
-              'timestamp': now(), 'after_editor': after,
+              'timestamp': now(), 'after_editor': after, 'after_person': person,
               'accepted': True, 'problems': [], 'output_sha256': sha(json.dumps(data, ensure_ascii=False, sort_keys=True))})
     return data, path
 
@@ -629,10 +644,61 @@ def changed_since(run):
     The stored prompt stays the record of what was sent. An empty list means that the run can be rebuilt byte for byte."""
     out = []
     for e in read_log(run):
-        if e['accepted'] and e['type'] != 'script':
+        if e['accepted'] and e['type'] not in ('script', 'user-edit'):
             with open(prompt_path(run, e['role']), encoding='utf-8') as f:
-                if build_prompt(run, e['role']) != f.read():
+                if build_prompt(run, e['role'], e['version']) != f.read():
                     out.append(e['role'])
+    return out
+
+
+def latest_script_result(run):
+    """The script's findings about the draft as it stands now."""
+    base = output_path(run, 'shape-and-terms')
+    for end in ('-after-person.json', '-after-editor.json', '.json'):
+        if os.path.exists(base.replace('.json', end)):
+            return load(base.replace('.json', end))
+    raise LookupError('the script has not run')
+
+
+def settled_disagreements(run):
+    """The editor's questions a person has answered by choosing the wording: read from the editor's reasons for the findings the decision names."""
+    person = person_edits(run)
+    if not person:
+        return set()
+    why = {d['finding']: d['reason'] for d in output(run, 'editor')['decisions']}
+    return {d for e in person['edits'] for f in e['because_of'] for d in re.findall(r'\bD\d+\b', why.get(f, ''))}
+
+
+def decide(run, data):
+    """Put a person's decision into a finished draft: data = {'said_by', 'date', 'how', 'decision', 'edits': [{ref, before, after, because_of}], 'revised_verses'}.
+    It is for a wording a person chose, after the roles are done. It says nothing about the rest of the draft: the draft stays a machine draft, and the role
+    recheck-person, a reader with the Greek, has to look at the change before the gate counts the point as settled. Returns problems; with none it is written once."""
+    out = []
+    if person_edits(run):
+        raise ValueError('a person has already decided something in this run; a further decision is a new run')
+    for k in ('said_by', 'date', 'how', 'decision'):
+        if not data.get(k):
+            out.append('missing "%s"' % k)
+    if not review.is_person_name(data.get('said_by')):
+        out.append('said_by must be a person, by role or by a code they chose')
+    before = {v['ref']: v for v in current_verses(run)}
+    known = {f['finding'] for f in finding_list(run)}
+    for e in data['edits']:
+        if e['before'] not in before.get(e['ref'], {}).get('text', ''):
+            out.append('%s: "before" is not in the draft' % e['ref'])
+        if set(e['because_of']) - known:
+            out.append('%s: unknown findings %s' % (e['ref'], sorted(set(e['because_of']) - known)))
+        new = next((v for v in data['revised_verses'] if v['ref'] == e['ref']), None)
+        if not new or new['text'] != before.get(e['ref'], {}).get('text', '').replace(e['before'], e['after'], 1):
+            out.append('%s: the revised verse is not the old one with only this change' % e['ref'])
+    if {e['ref'] for e in data['edits']} != {v['ref'] for v in data['revised_verses']}:
+        out.append('"edits" and "revised_verses" are not the same verses')
+    for v in data['revised_verses']:
+        out += shape_problems(v, role('drafter')['output']['properties']['verses']['items'], 'revised %s' % v.get('ref'))
+    if not out:
+        dump(data, os.path.join(run, 'person.json'))
+        log(run, {'role': 'person', 'version': role('person')['version'], 'type': 'user-edit', 'author': data['said_by'], 'timestamp': now(), 'accepted': True, 'problems': [],
+                  'note': data['how'], 'output_sha256': sha(json.dumps(data, ensure_ascii=False, sort_keys=True))})
     return out
 
 
@@ -642,18 +708,21 @@ def verify(run):
     last = {}
     for e in read_log(run):
         if e['accepted']:
-            last[(e['role'], e.get('after_editor', False))] = e  # the script may run again; its last result is the stored one
+            last[(e['role'], 'person' if e.get('after_person') else 'editor' if e.get('after_editor') else '')] = e  # the script may run again; its last result is the stored one
     for (rid, after), e in last.items():
-        path = output_path(run, rid)
+        path = os.path.join(run, 'person.json') if e['type'] == 'user-edit' else output_path(run, rid)
         if after:
-            path = path.replace('.json', '-after-editor.json')
+            path = path.replace('.json', '-after-%s.json' % after)
         logged.add(os.path.basename(path))
         if not os.path.exists(path):
             out.append('%s: the answer is missing' % rid)
             continue
         if sha(json.dumps(load(path), ensure_ascii=False, sort_keys=True)) != e['output_sha256']:
             out.append('%s: the stored answer is not the one in the log' % rid)
-        if e['type'] != 'script':
+        if e['type'] not in ('script', 'user-edit'):
+            if not os.path.exists(prompt_path(run, rid)):
+                out.append('%s: the prompt is missing' % rid)
+                continue
             with open(prompt_path(run, rid), encoding='utf-8') as f:
                 if sha(f.read()) != e['prompt_sha256']:
                     out.append('%s: the stored prompt is not the one in the log' % rid)
@@ -672,6 +741,7 @@ def main(argv=None):
         p = sub.add_parser(c); p.add_argument('run'); p.add_argument('role')
         if c == 'record':
             p.add_argument('answer'); p.add_argument('--model', required=True); p.add_argument('--note', default='')
+    p = sub.add_parser('decide'); p.add_argument('run'); p.add_argument('decision')
     for c in ('check', 'verify', 'status'):
         p = sub.add_parser(c); p.add_argument('run')
     a = ap.parse_args(argv)
@@ -683,6 +753,10 @@ def main(argv=None):
         with open(a.answer, encoding='utf-8') as f:
             problems = record(a.run, a.role, f.read(), a.model, a.note)
         print('\n'.join(problems) if problems else 'recorded: %s' % output_path(a.run, a.role))
+        return 1 if problems else 0
+    elif a.cmd == 'decide':
+        problems = decide(a.run, load(a.decision))
+        print('\n'.join(problems) or 'written to person.json; now prepare recheck-person, then check')
         return 1 if problems else 0
     elif a.cmd == 'check':
         data, path = check(a.run)

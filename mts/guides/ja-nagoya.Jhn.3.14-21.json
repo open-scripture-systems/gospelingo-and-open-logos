@@ -1,0 +1,35 @@
+{
+ "id": "ja-nagoya.Jhn.3.14-21",
+ "region": "名古屋",
+ "passage": "Jhn.3.14-21",
+ "kind": "local guide, beside the text and not part of it",
+ "label_ja": "地域のガイドです。聖書の訳文ではありません。機械が書き、人はまだ確かめていません。",
+ "label_en": "A local guide. It is not part of the translation. Written by a machine and not yet checked by people.",
+ "status": "machine draft, not checked by people",
+ "origin": "model-draft",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-04",
+ "rule": "Local information stays here and never enters the translation (preface P6; project decision, 2026-12-04).",
+ "license": "CC BY-SA 4.0",
+ "notes": [
+  {
+   "id": "g1",
+   "ref": "Jhn.3.16",
+   "heading": "ここで「神さま」と言うとき",
+   "text": "名古屋で「神さま」と言えば、「熱田さん」と呼ばれる熱田神宮を思う人も多いでしょう。この箇所の「神さま」は、土地や家の神さまのことではありません。世界のすべてを造った、ただひとりの神のことです。聖書はその神が「世の中」の人みんなを愛したと言っています。",
+   "sources": [
+    {
+     "name": "愛知県の公式観光サイト Aichi Now, 熱田神宮 (the name 熱田さん; read through a search summary)",
+     "url": "https://aichinow.pref.aichi.jp/spots/detail/10/",
+     "license": "facts cited only"
+    },
+    {
+     "name": "Wikipedia 熱田神宮",
+     "url": "https://ja.wikipedia.org/wiki/熱田神宮",
+     "license": "CC BY-SA 4.0 (facts restated)"
+    }
+   ]
+  }
+ ],
+ "what_belongs_here": "A local note answers a question that a listener there would really ask. A fact that is only interesting is left out. What is said about local life has to come from people who live there; this one note is a first try by a model and waits for them."
+}

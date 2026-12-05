@@ -1,0 +1,562 @@
+{
+ "set": "passage",
+ "passage": "Jhn.3.14-21",
+ "version": "2026-12-04.1",
+ "status": "draft: the units are written by a model and no item has been reviewed by a person yet",
+ "license": "CC BY-SA 4.0 (it contains modified unfoldingWord material)",
+ "purpose": "A person answers each item for a text. For a home-language text the same items are answered for the standard text too, so that a difference in meaning shows piece by piece.",
+ "answers": {
+  "yes": "the text keeps it",
+  "no": "lost or changed; the reviewer writes what",
+  "ambiguous": "can be heard both ways; why",
+  "na": "the verse is not in this text"
+ },
+ "items": [
+  {
+   "id": "u-jhn-3-14-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.14",
+   "greek": "καὶ καθὼς Μωϋσῆς ὕψωσεν τὸν ὄφιν",
+   "keep": "And just as Moses lifted up the snake (the link to what was said before (καὶ), with no contrast; the comparison opened by καθὼς, which οὕτως completes; Moses named as the one who did it; a past event told as fact (aorist); the snake with its article: a particular, known snake; the verb lift up, which returns in the same verse)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-14-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.14",
+   "greek": "ἐν τῇ ἐρήμῳ,",
+   "keep": "in the wilderness, the empty and uninhabited country (the place, as a real place in Israel's history; goes with what Moses did, not with the Son of Man)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-14-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.14",
+   "greek": "οὕτως ὑψωθῆναι",
+   "keep": "in the same way to be lifted up (the second half of the comparison: in this same way; the same verb as for the snake; passive: he is lifted up; the doer is not named; the image of raising high, not replaced by an explanation)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-14-u4",
+   "kind": "unit",
+   "ref": "Jhn.3.14",
+   "greek": "δεῖ",
+   "keep": "it is necessary, it must happen (necessity, stronger than will, may or should; present tense: the necessity stands; the reason for the necessity is not stated in the verb)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-14-u5",
+   "kind": "unit",
+   "ref": "Jhn.3.14",
+   "greek": "τὸν υἱὸν τοῦ ἀνθρώπου,",
+   "keep": "the Son of Man, the one who must be lifted up (a title for one definite person; both words, son and man (human being); third person: the text does not say I or me)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-15-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.15",
+   "greek": "ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν",
+   "keep": "so that everyone who believes in him, who puts trust in him (the purpose link: the lifting up is for this; everyone, with no one who believes left out; believing as a continuing act (present participle); trust directed to a person, him, not only agreement with a statement)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-15-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.15",
+   "greek": "μὴ ἀπόληται",
+   "keep": "may not perish, may not be lost or ruined (the negation; the weight of the verb: ruin, not a mild loss; these words are in the base text here, as in 3.16)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-15-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.15",
+   "greek": "ἀλλ᾽ ἔχῃ ζωὴν αἰώνιον.",
+   "keep": "but may have eternal life (the sharp turn from perishing to life (ἀλλ᾽); have, in the present: a continuing possession, not only a future gift; life and eternal, both words)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-16-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.16",
+   "greek": "οὕτως γὰρ",
+   "keep": "For in this way, or to this degree (for: this explains what was just said; οὕτως stands first and has weight; the same word as in 3.14 (οὕτως))",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-16-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.16",
+   "greek": "ἠγάπησεν ὁ θεὸς τὸν κόσμον,",
+   "keep": "God loved the world (God is the one who loves; the world is the one loved, not a chosen part of it; an act of love told as a fact (aorist); the same verb as in 3.19, where people love the darkness)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-16-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.16",
+   "greek": "ὥστε τὸν υἱὸν αὐτοῦ τὸν μονογενῆ",
+   "keep": "so that, as the result, it was his Son, the one and only, whom he gave (the result link: the love led to the giving; his: the Son belongs to God (αὐτοῦ is in the base text); only: there is no other such Son; the Son is put before the verb, with a second article before only, so the weight falls on who was given)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-16-u4",
+   "kind": "unit",
+   "ref": "Jhn.3.16",
+   "greek": "ἔδωκεν,",
+   "keep": "he gave (God himself is the giver; a completed act told as fact; give, not only send, which is a different verb in 3.17; no receiver and no manner of giving is stated)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-16-u5",
+   "kind": "unit",
+   "ref": "Jhn.3.16",
+   "greek": "ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν",
+   "keep": "so that everyone who believes in him (purpose: God's giving is for this; everyone, and the one who believes; continuing trust in him, the Son; the same wording as in 3.15)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-16-u6",
+   "kind": "unit",
+   "ref": "Jhn.3.16",
+   "greek": "μὴ ἀπόληται",
+   "keep": "may not perish (the negation; the same verb and weight as in 3.15)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-16-u7",
+   "kind": "unit",
+   "ref": "Jhn.3.16",
+   "greek": "ἀλλ᾽ ἔχῃ ζωὴν αἰώνιον.",
+   "keep": "but may have eternal life (the sharp contrast with perishing; have as a present, continuing possession; the same words for eternal life as in 3.15)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-17-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.17",
+   "greek": "οὐ γὰρ ἀπέστειλεν ὁ θεὸς τὸν υἱὸν αὐτοῦ",
+   "keep": "For God did not send his Son (for the purpose named next) (for: this explains 3.16; the not rejects the purpose, not the sending: God did send him; God sends, the Son is sent; his Son (αὐτοῦ is in the base text); sending on a commission, a different verb from gave in 3.16)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-17-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.17",
+   "greek": "εἰς τὸν κόσμον",
+   "keep": "into the world (movement into the world; the first of three uses of world in this verse)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-17-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.17",
+   "greek": "ἵνα κρίνῃ τὸν κόσμον,",
+   "keep": "in order to judge the world (the purpose that is denied; the verb judge, kept in line with 3.18 and with judgment in 3.19; the world named again, not turned into a pronoun)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-17-u4",
+   "kind": "unit",
+   "ref": "Jhn.3.17",
+   "greek": "ἀλλ᾽ ἵνα σωθῇ ὁ κόσμος",
+   "keep": "but in order that the world may be saved (the strong but: one purpose set against the other; a second purpose clause, parallel to the first; passive: the world is saved and does not save itself; purpose, not a report that all have been saved; the world named a third time, now as subject)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-17-u5",
+   "kind": "unit",
+   "ref": "Jhn.3.17",
+   "greek": "δι᾽ αὐτοῦ.",
+   "keep": "through him, the Son (the Son is the one through whom the saving comes; its place at the end of the sentence, with weight)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-18-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.18",
+   "greek": "ὁ πιστεύων εἰς αὐτὸν οὐ κρίνεται·",
+   "keep": "The one who believes in him is not judged (one person, whoever it is who believes; continuing trust in him; the plain negation; present tense, not will not be judged; the same verb judge as in 3.17; no connecting word opens the verse)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-18-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.18",
+   "greek": "ὁ δὲ μὴ πιστεύων",
+   "keep": "but the one who does not believe (the turn to the opposite person (δὲ); the same form as the believer, with not added; a continuing state of not believing)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-18-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.18",
+   "greek": "ἤδη κέκριται",
+   "keep": "has already been judged and stands judged (already; the perfect: the judging is done and its result stands now; passive, with no judge named; the same verb as is not judged)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-18-u4",
+   "kind": "unit",
+   "ref": "Jhn.3.18",
+   "greek": "ὅτι μὴ πεπίστευκεν",
+   "keep": "because he has not believed (the reason link; the negation; the perfect: a settled state of not having believed, matching has been judged; the verb believe, for the third time in the verse)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-18-u5",
+   "kind": "unit",
+   "ref": "Jhn.3.18",
+   "greek": "εἰς τὸ ὄνομα τοῦ μονογενοῦς υἱοῦ τοῦ θεοῦ.",
+   "keep": "in the name of the one and only Son of God (the word name; only, the same word as in 3.16; the full title Son of God, where him would have been enough; definite: the Son, not a son)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-19-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.19",
+   "greek": "αὕτη δέ ἐστιν ἡ κρίσις",
+   "keep": "And this is the judgment (this points to what comes next; δέ moves the thought on, without a strong contrast; the noun judgment, seen to belong with the verb judge in 3.17 and 3.18; is, in the present)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-19-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.19",
+   "greek": "ὅτι τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον,",
+   "keep": "that the light has come into the world (the link that gives the content of the judgment; the light as an image, with its article, acting as one who comes; the perfect: it came and is here; into the world, the same words as in 3.17)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-19-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.19",
+   "greek": "καὶ ἠγάπησαν οἱ ἄνθρωποι",
+   "keep": "and people loved (and: the Greek word is the simple joining word, though the thought is a shock; people, human beings, not males and not one nation; loved, the same verb as God loved in 3.16; told as a fact (aorist))",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-19-u4",
+   "kind": "unit",
+   "ref": "Jhn.3.19",
+   "greek": "μᾶλλον τὸ σκότος ἢ τὸ φῶς·",
+   "keep": "the darkness rather than the light (a preference between two things: darkness over light; both images, darkness and light, as direct opposites; the light named again)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-19-u5",
+   "kind": "unit",
+   "ref": "Jhn.3.19",
+   "greek": "ἦν γὰρ πονηρὰ αὐτῶν τὰ ἔργα.",
+   "keep": "for their deeds were evil (for: the reason for what they loved; evil, strong, and placed early for weight; a continuing state in the past (imperfect); their deeds, the word that returns in 3.20 and 3.21)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-20-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.20",
+   "greek": "πᾶς γὰρ ὁ φαῦλα πράσσων",
+   "keep": "For everyone who practices bad, worthless things (for: it explains 3.19; everyone, as in 3.15 and 3.16; a habit or way of acting (present participle); φαῦλα is another word than evil in 3.19, with a sense of worthless or low; the things done are plural)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-20-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.20",
+   "greek": "μισεῖ τὸ φῶς",
+   "keep": "hates the light (the full strength of hate, against love in 3.19; present: a standing attitude; the light as the thing hated)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-20-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.20",
+   "greek": "καὶ οὐκ ἔρχεται πρὸς τὸ φῶς",
+   "keep": "and does not come to the light (the negation; come, the verb used of the light in 3.19 and of the other person in 3.21; movement toward the light; the light named again, not turned into it)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-20-u4",
+   "kind": "unit",
+   "ref": "Jhn.3.20",
+   "greek": "ἵνα μὴ ἐλεγχθῇ τὰ ἔργα αὐτοῦ·",
+   "keep": "so that his deeds may not be exposed and shown to be wrong (purpose: he stays away in order to avoid this; the negation; exposure that brings blame, not only being seen; passive, and it is the deeds that are exposed)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-21-u1",
+   "kind": "unit",
+   "ref": "Jhn.3.21",
+   "greek": "ὁ δὲ ποιῶν τὴν ἀλήθειαν",
+   "keep": "But the one who does the truth (the contrast with the person in 3.20; truth as something done, not only known or spoken; a continuing way of acting; does is a different verb from practices in 3.20)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-21-u2",
+   "kind": "unit",
+   "ref": "Jhn.3.21",
+   "greek": "ἔρχεται πρὸς τὸ φῶς",
+   "keep": "comes to the light (the same words as in 3.20, now without not; present tense; the light as the goal)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-21-u3",
+   "kind": "unit",
+   "ref": "Jhn.3.21",
+   "greek": "ἵνα φανερωθῇ αὐτοῦ τὰ ἔργα",
+   "keep": "so that his deeds may be made plain to see (purpose, parallel to 3.20; made visible, a verb without blame, unlike exposed in 3.20; passive; the same word deeds as in 3.19 and 3.20)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "u-jhn-3-21-u4",
+   "kind": "unit",
+   "ref": "Jhn.3.21",
+   "greek": "ὅτι ἐν θεῷ ἐστιν εἰργασμένα.",
+   "keep": "that (or because) they have been done in God (in God, placed first in its clause for weight; the perfect: done, and standing as done; the verb belongs to the same family as deeds (ἔργα, εἰργασμένα); passive: the person is not praised as the doer)",
+   "source": "model draft (source reader of an MTS run) over STEPBible TAGNT, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g2889",
+   "kind": "repetition",
+   "ref": "Jhn.3.16",
+   "greek": "κόσμος",
+   "keep": "κόσμος (world) stands 5 times (Jhn.3.16 x1, Jhn.3.17 x3, Jhn.3.19 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g4100",
+   "kind": "repetition",
+   "ref": "Jhn.3.15",
+   "greek": "πιστεύω",
+   "keep": "πιστεύω (to trust (in)) stands 5 times (Jhn.3.15 x1, Jhn.3.16 x1, Jhn.3.18 x3): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g5457",
+   "kind": "repetition",
+   "ref": "Jhn.3.19",
+   "greek": "φῶς",
+   "keep": "φῶς (light) stands 5 times (Jhn.3.19 x2, Jhn.3.20 x2, Jhn.3.21 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g2316",
+   "kind": "repetition",
+   "ref": "Jhn.3.16",
+   "greek": "θεός",
+   "keep": "θεός (God) stands 4 times (Jhn.3.16 x1, Jhn.3.17 x1, Jhn.3.18 x1, Jhn.3.21 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g5207",
+   "kind": "repetition",
+   "ref": "Jhn.3.14",
+   "greek": "υἱός",
+   "keep": "υἱός (son) stands 4 times (Jhn.3.14 x1, Jhn.3.16 x1, Jhn.3.17 x1, Jhn.3.18 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g2041",
+   "kind": "repetition",
+   "ref": "Jhn.3.19",
+   "greek": "ἔργον",
+   "keep": "ἔργον (work) stands 3 times (Jhn.3.19 x1, Jhn.3.20 x1, Jhn.3.21 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g2064",
+   "kind": "repetition",
+   "ref": "Jhn.3.19",
+   "greek": "ἔρχομαι",
+   "keep": "ἔρχομαι (to come/go) stands 3 times (Jhn.3.19 x1, Jhn.3.20 x1, Jhn.3.21 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g2919",
+   "kind": "repetition",
+   "ref": "Jhn.3.17",
+   "greek": "κρίνω",
+   "keep": "κρίνω (to judge) stands 3 times (Jhn.3.17 x1, Jhn.3.18 x2): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g0025",
+   "kind": "repetition",
+   "ref": "Jhn.3.16",
+   "greek": "ἀγαπάω",
+   "keep": "ἀγαπάω (to love) stands 2 times (Jhn.3.16 x1, Jhn.3.19 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g0166",
+   "kind": "repetition",
+   "ref": "Jhn.3.15",
+   "greek": "αἰώνιος",
+   "keep": "αἰώνιος (eternal) stands 2 times (Jhn.3.15 x1, Jhn.3.16 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g0444",
+   "kind": "repetition",
+   "ref": "Jhn.3.14",
+   "greek": "ἄνθρωπος",
+   "keep": "ἄνθρωπος (a human) stands 2 times (Jhn.3.14 x1, Jhn.3.19 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g0622",
+   "kind": "repetition",
+   "ref": "Jhn.3.15",
+   "greek": "ἀπολλύω",
+   "keep": "ἀπολλύω (to destroy) stands 2 times (Jhn.3.15 x1, Jhn.3.16 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g2222",
+   "kind": "repetition",
+   "ref": "Jhn.3.15",
+   "greek": "ζωή",
+   "keep": "ζωή (life) stands 2 times (Jhn.3.15 x1, Jhn.3.16 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g3439",
+   "kind": "repetition",
+   "ref": "Jhn.3.16",
+   "greek": "μονογενής",
+   "keep": "μονογενής (unique) stands 2 times (Jhn.3.16 x1, Jhn.3.18 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g3779",
+   "kind": "repetition",
+   "ref": "Jhn.3.14",
+   "greek": "οὕτω, οὕτως",
+   "keep": "οὕτω, οὕτως (thus(-ly)) stands 2 times (Jhn.3.14 x1, Jhn.3.16 x1): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "r-jhn-3-14-21-g5312",
+   "kind": "repetition",
+   "ref": "Jhn.3.14",
+   "greek": "ὑψόω",
+   "keep": "ὑψόω (to lift up) stands 2 times (Jhn.3.14 x2): the reader hears the same word each time",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py, CC BY 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-1",
+   "kind": "image",
+   "ref": "Jhn.3.14",
+   "greek": "καὶ καθὼς Μωϋσῆς ὕψωσεν τὸν ὄφιν ἐν τῇ ἐρήμῳ",
+   "keep": "comparison: keep both sides (P5)",
+   "source": "tn JHN 3:14 tb3s, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-3",
+   "kind": "image",
+   "ref": "Jhn.3.16",
+   "greek": "τὸν κόσμον",
+   "keep": "one thing named for another: keep the word, explain it only in a note (P5)",
+   "source": "tn JHN 3:16 uxc2, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-4",
+   "kind": "image",
+   "ref": "Jhn.3.17",
+   "greek": "οὐ γὰρ ἀπέστειλεν ὁ Θεὸς τὸν Υἱὸν εἰς τὸν κόσμον, ἵνα κρίνῃ τὸν κόσμον, ἀλλ’ ἵνα σωθῇ ὁ κόσμος δι’ αὐτοῦ",
+   "keep": "the thought is said twice: say it twice (P4)",
+   "source": "tn JHN 3:17 b7vf, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-6",
+   "kind": "image",
+   "ref": "Jhn.3.17",
+   "greek": "τὸν κόσμον ... τὸν κόσμον",
+   "keep": "one thing named for another: keep the word, explain it only in a note (P5)",
+   "source": "tn JHN 3:17 ynyh, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-7",
+   "kind": "image",
+   "ref": "Jhn.3.18",
+   "greek": "μὴ πεπίστευκεν εἰς τὸ ὄνομα τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ",
+   "keep": "one thing named for another: keep the word, explain it only in a note (P5)",
+   "source": "tn JHN 3:18 ps4n, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-8",
+   "kind": "image",
+   "ref": "Jhn.3.19",
+   "greek": "τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον ... ἢ τὸ φῶς",
+   "keep": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "source": "tn JHN 3:19 t9z5, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-10",
+   "kind": "image",
+   "ref": "Jhn.3.19",
+   "greek": "ἠγάπησαν οἱ ἄνθρωποι ... τὸ σκότος",
+   "keep": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "source": "tn JHN 3:19 h4nk, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-11",
+   "kind": "image",
+   "ref": "Jhn.3.20",
+   "greek": "τὸ φῶς, καὶ ... πρὸς τὸ φῶς",
+   "keep": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "source": "tn JHN 3:20 cg3i, CC BY-SA 4.0"
+  },
+  {
+   "id": "i-jhn-3-14-21-13",
+   "kind": "image",
+   "ref": "Jhn.3.21",
+   "greek": "ἔρχεται πρὸς τὸ φῶς",
+   "keep": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "source": "tn JHN 3:21 ud15, CC BY-SA 4.0"
+  },
+  {
+   "id": "q-jhn-3-14-21-1",
+   "kind": "listener",
+   "ref": "Jhn.3.14",
+   "keep": "After hearing only this text, can a listener answer: Why must the Son of Man be lifted up? (He must be lifted up so that all who believe in him may have everlasting life.)",
+   "source": "tq JHN 3:14-15 a43t, CC BY-SA 4.0"
+  },
+  {
+   "id": "q-jhn-3-14-21-2",
+   "kind": "listener",
+   "ref": "Jhn.3.16",
+   "keep": "After hearing only this text, can a listener answer: How did God show he loved the world? (He showed his love by giving his Only Son, that whoever believes in him should not perish but have everlasting life.)",
+   "source": "tq JHN 3:16 th1d, CC BY-SA 4.0"
+  },
+  {
+   "id": "q-jhn-3-14-21-3",
+   "kind": "listener",
+   "ref": "Jhn.3.17",
+   "keep": "After hearing only this text, can a listener answer: Did God send his son to condemn the world? (No. God sent his son so that the world should be saved through his son.)",
+   "source": "tq JHN 3:17 tacq, CC BY-SA 4.0"
+  },
+  {
+   "id": "q-jhn-3-14-21-4",
+   "kind": "listener",
+   "ref": "Jhn.3.19",
+   "keep": "After hearing only this text, can a listener answer: Why do men fall under judgment? (Men fall under judgment because light has come into the world, and men loved the darkness rather than the light because their works were evil.)",
+   "source": "tq JHN 3:19 vikb, CC BY-SA 4.0"
+  },
+  {
+   "id": "q-jhn-3-14-21-5",
+   "kind": "listener",
+   "ref": "Jhn.3.20",
+   "keep": "After hearing only this text, can a listener answer: Why will not those who do evil come into the light? (Those who do evil hate the light and will not come into it, because they do not want their deeds exposed.)",
+   "source": "tq JHN 3:20 xwkh, CC BY-SA 4.0"
+  },
+  {
+   "id": "q-jhn-3-14-21-6",
+   "kind": "listener",
+   "ref": "Jhn.3.21",
+   "keep": "After hearing only this text, can a listener answer: Why do those who practice the truth come into the light? (They come into the light so that their deeds may be clearly seen and to make known that their deeds have been brought about in obedience to God.)",
+   "source": "tq JHN 3:21 siam, CC BY-SA 4.0"
+  }
+ ]
+}

@@ -191,13 +191,15 @@ class Run(unittest.TestCase):
         later = of(says('Ai Suzuki', 'sound', 'change', 'ほかの文'), says('J. Smith', 'meaning', 'accept', 'ほかの文'), says('Bo Lee', 'meaning', 'reject', was='ほかの文'))
         self.assertEqual((later['fixed'], later['people_disagree']), (None, True))  # a third person's no reopens it; nobody is replaced silently
         new = of(says('Bo Lee', 'meaning', 'reject', was='前の文'), says('Ai Suzuki', 'sound', 'change', '新しい文'), says('J. Smith', 'meaning', 'accept', '新しい文'))
-        self.assertEqual((new['fixed'], new['rejected']), ('新しい文', ['前の文']))  # a no is about the words it was said of
+        self.assertEqual((new['fixed'], set(new['rejected'])), ('新しい文', {'前の文', before}))  # whoever changes a wording says no to the old one
+        self.assertIn(before, of(says('Ai Suzuki', 'doctrine', 'change', 'ほかの文'))['rejected'])
+        self.assertEqual((new['fixed'], '新しい文' in new['rejected']), ('新しい文', False))  # a no is about the words it was said of
         back = of(says('Bo Lee', 'meaning', 'reject', was='前の文'), says('Bo Lee', 'meaning', 'accept', '新しい文'))
         self.assertEqual(back['rejected'], ['前の文'])  # and it is not forgotten when the same person likes the next draft
         with mock.patch.object(pl, 'human_decisions', lambda man: {'Jhn.3.16': both, 'Jhn.3.17': dict(split, rejected=[d['verses'][1]['text']])}):
             got = [(f['ref'], f['category']) for f in pl.script_findings(self.run, d['verses'], self.man())['findings'] if 'human' in f['rule']]
             self.assertIn('ほかの文', pl.inputs(self.run, self.man())['human_decisions']())
-        self.assertEqual(got, [('Jhn.3.16', 'human-decision'), ('Jhn.3.17', 'human-decision'), ('Jhn.3.17', 'people-disagree')])
+        self.assertEqual(sorted(set(got)), [('Jhn.3.16', 'human-decision'), ('Jhn.3.17', 'human-decision'), ('Jhn.3.17', 'people-disagree')])
 
     def test_dialect_markers_point_and_shared_forms_do_not(self):
         d = fake_draft()

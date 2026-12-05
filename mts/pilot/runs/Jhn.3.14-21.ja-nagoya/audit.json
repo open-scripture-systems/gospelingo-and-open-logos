@@ -1,0 +1,126 @@
+{
+ "about": "What each agent did with its tools, read from the transcripts of the session on 2026-12-04 (the transcripts are not in the repository). \"opened\" lists every file an agent read with the file tool. \"shell_named\" lists the files its shell commands named. The text of every command and of every helper script an agent wrote was also searched for open(...), cat, grep, curl and web addresses: they named only the agent's own prompt, its own answer file and its own helper script. That is a search of the text and no proof. The blind roles made no shell call, except the adversarial reader of the West Mikawa run, which checked its own answer file. The agents also had the standing instructions of the machine in their context (writing rules, no Bible text). Tokens are what the tool reported for the whole agent, its fixed overhead included.",
+ "roles": {
+  "source-reader": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "01-source-reader.txt"
+   ],
+   "shell_named": [
+    "01-source-reader.txt",
+    "source-reader.json"
+   ],
+   "tokens_reported": 113135
+  },
+  "drafter": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "02-drafter.txt"
+   ],
+   "shell_named": [
+    "02-drafter.txt",
+    "drafter.json",
+    "n_drafter_build.py"
+   ],
+   "tokens_reported": 154982
+  },
+  "back-translator": {
+   "model": [
+    "claude-sonnet-5-5"
+   ],
+   "opened": [
+    "lines-3.txt"
+   ],
+   "shell_named": [],
+   "tokens_reported": 89309
+  },
+  "adversarial-reader": {
+   "model": [
+    "claude-sonnet-5-5"
+   ],
+   "opened": [
+    "lines-4.txt"
+   ],
+   "shell_named": [],
+   "tokens_reported": 93667
+  },
+  "dialect-checker": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "07-dialect-checker.txt"
+   ],
+   "shell_named": [
+    "dialect-checker.json"
+   ],
+   "tokens_reported": 101491
+  },
+  "doctrine-reader": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "06-doctrine-reader.txt"
+   ],
+   "shell_named": [
+    "06-doctrine-reader.txt",
+    "doctrine-reader.json"
+   ],
+   "tokens_reported": 124385
+  },
+  "accuracy-checker": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "05-accuracy-checker.txt"
+   ],
+   "shell_named": [
+    "05-accuracy-checker.txt",
+    "acc_n.py",
+    "accuracy-checker.json"
+   ],
+   "tokens_reported": 143504
+  },
+  "editor": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "09-editor.txt"
+   ],
+   "shell_named": [
+    "09-editor.txt",
+    "editor.json"
+   ],
+   "tokens_reported": 166728
+  },
+  "recheck": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "10-recheck.txt"
+   ],
+   "shell_named": [
+    "recheck.json"
+   ],
+   "tokens_reported": 122445
+  },
+  "recheck-person": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "task-n.txt"
+   ],
+   "shell_named": [],
+   "tokens_reported": 121045
+  }
+ }
+}

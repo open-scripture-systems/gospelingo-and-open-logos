@@ -432,6 +432,6 @@
   }
  ],
  "status": "draft, no speaker has checked it",
- "negatives": "(?:(?<!そう)じゃな[いく]|ない|なかっ|(?<!じゃ)なく(?=て|、)|せん(?=[。、])|なんだ(?=[。、])|(?:[かがさざたなばまらわれびじきりえけせてねめべ来]|とら)ん(?=[。、でかよ人とじ]|かった))",
+ "negatives": "(?:(?<!そう)じゃな[いく]|ない|なかっ|(?<!じゃ)なく(?=て|、)|せん(?=[。、])|なんだ(?=[。、])|(?:(?<!ければな)[かがさざたなばまらわれびじきりえけせてねめべ来]|とら)ん(?=[。、でかよ人とじ]|かった))",
  "negatives_note": "Regular expression for negative forms, used to count negatives against the Greek. Written by a model from the features above; a speaker should check it. んだ, んで after a past or plain form can be mistaken for it."
 }

@@ -56,6 +56,9 @@ hashes) and the files made from them by `mts/run_report.py`.
 | Run | What it is | State |
 |---|---|---|
 | `Jhn.3.16-21.ja-nagoya` | draft translation into Nagoya speech, Byzantine base text | finished; 12 questions for people; withheld from any page by its own checkers |
+| `Jhn.3.14-21.ja-nagoya` | second Nagoya draft, two verses earlier, with the first run's three questions answered by a model's recommendation that no person has confirmed (preface Q12 to Q14) | finished; the editor changed two verses and a new reader called both better; 12 questions. It was withheld for one word, "evil" in 3:19; the project's owner chose 行いが悪だった (`person.json`), a new reader with the Greek called it better, and the hand-over is open, labelled as a machine draft. Deviations are in its `run.json` |
+| `Jhn.3.14-21.ja-mikawa-west` | draft into West Mikawa speech from the same source brief | finished; nothing edited by the editor; 12 questions; the same word, the same decision; hand-over open, labelled as a machine draft |
 | `Jhn.3.16-21.ja-nagoya.commentary` | notes beside the Freedom Bible for a reader in Nagoya | notes the checker did not support are left out |
+| `Jhn.3.14-21.ja-mikawa-west.commentary` | notes beside the Freedom Bible for a reader in West Mikawa, with the one local note from `guides/` | 25 written, 21 supported by the checker and kept, 4 left out with the reason |
 | `Jhn.3.16-21.ja-nagoya.planted` | TEST ONLY: the same draft with four errors planted, to see which roles find them | `RESULT.md` there |
 | `Jhn.3.16-21.ja-nagoya.stopped` | the first start, with share-alike notes in the drafter's input and the NA28 text | stopped for the licence; the reason is in its `run.json`; its draft was not read and is not used |

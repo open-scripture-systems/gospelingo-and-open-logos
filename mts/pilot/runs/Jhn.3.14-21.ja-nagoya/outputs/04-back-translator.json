@@ -1,0 +1,142 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And just as Moses lifted up a snake high in the wilderness, in the same way the Son of Man too must be lifted up high like that.",
+   "unclear_words": [
+    {
+     "word": "荒れ野",
+     "why": "could mean wilderness, wasteland or rough open land"
+    },
+    {
+     "word": "人の子",
+     "why": "literally 'child of a person'; could be a title or just 'a human being', unclear who is meant"
+    },
+    {
+     "word": "ならん",
+     "why": "regional form of 'must'/'has to'; the exact strength is not certain"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that anyone at all who believes in [the Son of Man] will not perish, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "滅びてまう",
+     "why": "regional form; 'perish', 'be destroyed' or 'be lost', and the 'ends up' nuance is not certain"
+    },
+    {
+     "word": "永遠のいのち",
+     "why": "could be 'eternal life' or 'everlasting life'"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "The reason is that God loved the world in that way, so he gave his own child, his one and only child. That is so that anyone at all who believes in [that only child] will not perish, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "神さま",
+     "why": "respectful word for God; who is meant is assumed from context"
+    },
+    {
+     "word": "世の中",
+     "why": "could mean the world, society or the people in it"
+    },
+    {
+     "word": "愛したで",
+     "why": "regional form; 'because' is a guess"
+    },
+    {
+     "word": "くれた",
+     "why": "regional/plain 'gave'; the giver-to-someone direction is not stated"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "The reason is that God sent his own child into the world. That is not so that he would judge the world, but so that the world would be saved through [God's child].",
+   "unclear_words": [
+    {
+     "word": "さばく",
+     "why": "could mean judge, condemn or sentence"
+    },
+    {
+     "word": "救われる",
+     "why": "could mean saved, rescued or helped"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "A person who believes in [God's child] will not be judged. But a person who does not believe has already been judged. It is because they do not believe in the name of God's only child.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "regional negative; could be 'will not be judged' or 'is not judged'"
+    },
+    {
+     "word": "信じとらん",
+     "why": "regional negative progressive; 'is not believing' or 'has not believed'"
+    },
+    {
+     "word": "名前",
+     "why": "could mean 'name' literally or stand for the person"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "That judging is this: light has come into the world. And people loved the dark more than the light. It is because their deeds were bad.",
+   "unclear_words": [
+    {
+     "word": "闇",
+     "why": "dark or darkness; may be symbolic"
+    },
+    {
+     "word": "行い",
+     "why": "deeds, actions or conduct"
+    },
+    {
+     "word": "悪かった",
+     "why": "bad, evil or wrong"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "The reason I say so: anyone who is doing bad things hates the light. And so that their deeds will not be exposed, they do not come toward the light.",
+   "unclear_words": [
+    {
+     "word": "暴かれん",
+     "why": "regional negative; 'exposed' or 'laid bare', and 'will not be' is a guess"
+    },
+    {
+     "word": "来ん",
+     "why": "regional negative of 'come'"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But a person who does the truth comes toward the light. That is so that it becomes plainly visible that that person's deeds were done in God.",
+   "unclear_words": [
+    {
+     "word": "真理を行う",
+     "why": "'do the truth' is odd; 'truth' could also be 'what is true'"
+    },
+    {
+     "word": "神さまにあって",
+     "why": "'in God' could mean by God, with God, or in union with God"
+    },
+    {
+     "word": "はっきり見えるようになる",
+     "why": "who sees, and how, is not stated"
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text feels like a familiar well-known religious passage about light, belief and eternal life. I tried to translate only what the Japanese says, but familiarity may have made me read 'world', 'only child' and 'eternal life' in their usual senses."
+}

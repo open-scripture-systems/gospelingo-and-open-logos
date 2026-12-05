@@ -1,0 +1,140 @@
+{
+ "said_by": "the project's owner",
+ "date": "2026-12-04",
+ "how": "chosen in the session between two options (悪だった, or 悪かった with a note on its weight); the session typed it in",
+ "decision": "\"Their works were evil\" (John 3:19) is 行いが悪だった in the home editions, because 行いが悪かった can be heard as bad manners.",
+ "edits": [
+  {
+   "ref": "Jhn.3.19",
+   "before": "悪かったで",
+   "after": "悪だったで",
+   "because_of": [
+    "accuracy-checker-12",
+    "doctrine-reader-1"
+   ]
+  }
+ ],
+ "revised_verses": [
+  {
+   "ref": "Jhn.3.19",
+   "text": "それで、そのさばきというのは、こういうことだ。光が世の中に来とる。そして人は、光より、闇のほうを愛した。自分たちの行いが悪だったで。",
+   "added": [],
+   "notes": [
+    "「光が世の中に来とる」は、光がもう来て、今ここにあるということ。この福音書の初めのほう（1章4節から9節）にも、世に来る光の話がある。",
+    "「愛した」は、16節で神さまが世の中を「愛した」というのと同じ言葉。",
+    "最後の「悪だったで」は「悪だったから」という意味で、人が闇を愛した理由を言っている。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Nothing is added; light is said twice, and 'and', 'rather than' and 'for' each have a counterpart.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "悪かったで ends the verse with the reason, as the Greek does. Outside Aichi this で can be heard as mere emphasis; the other options are 悪かったからだ, or putting the reason first in the sentence.",
+    "来とる for ἐλήλυθεν means 'has come and is here'. It could be heard as 'is on its way'; the other option is 来た, which can sound as if the light came and left.",
+    "それで for δέ only moves the talk on. The other option is そして, which is kept here for καὶ.",
+    "こういうことだ carries 'this is' and 'that' together. The other reading of ὅτι, 'because', is not shown.",
+    "人は for οἱ ἄνθρωποι means people in general; the other option is 人々は, which sounds written."
+   ],
+   "term_map": [
+    {
+     "strong": "G2920",
+     "words_in_draft": [
+      "さばき"
+     ]
+    },
+    {
+     "strong": "G5457",
+     "words_in_draft": [
+      "光",
+      "光"
+     ]
+    },
+    {
+     "strong": "G2064",
+     "words_in_draft": [
+      "来とる"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛した"
+     ]
+    },
+    {
+     "strong": "G0444",
+     "words_in_draft": [
+      "人"
+     ]
+    },
+    {
+     "strong": "G4655",
+     "words_in_draft": [
+      "闇"
+     ]
+    },
+    {
+     "strong": "G4190",
+     "words_in_draft": [
+      "悪だった"
+     ]
+    },
+    {
+     "strong": "G2041",
+     "words_in_draft": [
+      "行い"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "δέ",
+     "words_in_draft": "それで"
+    },
+    {
+     "greek": "ὅτι",
+     "words_in_draft": "こういうことだ"
+    },
+    {
+     "greek": "καὶ",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "ἢ",
+     "words_in_draft": "より"
+    },
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "悪だったで"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "来とる",
+     "standard": "来ている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "The state that remains: it came and is here. The light stays an image, so no respectful form is offered."
+    },
+    {
+     "form": "悪だったで",
+     "standard": "悪だったから",
+     "reference": "M08",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Reason on the plain form. That it can close a sentence is for a speaker to confirm."
+    }
+   ]
+  }
+ ]
+}

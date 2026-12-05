@@ -392,7 +392,7 @@ class PilotFiles(unittest.TestCase):
     def test_drafts_validate_against_stage_b(self):
         for path in glob.glob(os.path.join(PILOT, 'drafts', '*.json')):
             d = json.load(open(path, encoding='utf-8'))
-            sb = json.load(open(os.path.join(PILOT, 'stage_b', d['passage'] + '.json'), encoding='utf-8'))
+            sb = json.load(open(os.path.join(ROOT, 'mts', d.get('stage_b', 'pilot/stage_b/%s.json' % d['passage'])), encoding='utf-8'))
             self.assertEqual(render.validate(d, sb), [], path)
             self.assertIn('DRAFT, NOT SCRIPTURE', d['label'])
             self.assertEqual(d['generated_by']['human_review'], 'pending')

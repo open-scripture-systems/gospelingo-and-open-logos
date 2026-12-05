@@ -136,6 +136,9 @@ Each has a recommendation. Until a person answers, drafts follow the recommendat
 | Q9 | *Krino*: "judge" or "condemn"? | さばく every time (verses 17 and 18 twice) and さばき in verse 19. The Greek uses one word, and the context shows that it is the verdict of guilt. A note says so. |
 | Q10 | How strong should a dialect edition be? | What a speaker of about 60 says at home to family, not the oldest forms. Young readers still follow it, and older readers do not find it foreign. |
 | Q11 | Who owns this page, the key-term list and the creed and cross checkpoints? | A named person for each language edition, with the checkpoints owned by church leaders. |
+| Q12 | How does a home edition say "him" when the Greek points back to the Son? その子 is heard as "that kid" (first Nagoya run). | Japanese leaves a pronoun out where the Son is plain. Where he must be named, say そのひとり子 or 神さまの子, whichever the Greek has just said, and mark a word that the Greek does not have there. Not その子, and not そのかた, which can be heard as the Father. |
+| Q13 | What does a home edition say for *en theo*, "in God", in John 3:21? 神さまの中で can be heard as "among the gods" (first Nagoya run). | 神さまにあって. It is not everyday speech, but it can only mean the one God and decides nothing the Greek leaves open. A note says it in plain words. |
+| Q14 | "Already judged" (John 3:18) can sound like a threat at a family table. Soften it? | No (P13). It is what the Greek says, and verse 17 stands before it. A note may say what "already" means. |
 
 ## What other prefaces say, and what we took from them
 

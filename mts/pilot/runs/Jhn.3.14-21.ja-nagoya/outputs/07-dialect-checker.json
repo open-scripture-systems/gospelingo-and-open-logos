@@ -1,0 +1,200 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "上げられなければならん",
+   "standard": "上げられなければならない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "資料にあるのは「ん」の打ち消しだけで、「なければならん」という言い方全体は載っていません。家でまじめに話すとき、「上げられなければならん」と言いますか。別の言い方をしますか。"
+  },
+  {
+   "ref": "2",
+   "form": "滅びてまう",
+   "standard": "滅びてしまう",
+   "status": "described-for-this-place",
+   "source": "F11",
+   "question_for_a_speaker": "「滅びる」のような重い言葉に「てまう」を付けて、まじめに聞こえますか。軽く聞こえますか。"
+  },
+  {
+   "ref": "3",
+   "form": "愛したで",
+   "standard": "愛したから、愛したので",
+   "status": "shared-with-neighbors",
+   "source": "F12",
+   "question_for_a_speaker": "「世の中を愛したで、」は、すぐに「愛したから」という理由に聞こえますか。言い切りの「で」に聞こえて、とまどいませんか。"
+  },
+  {
+   "ref": "3",
+   "form": "滅びてまう",
+   "standard": "滅びてしまう",
+   "status": "described-for-this-place",
+   "source": "F11",
+   "question_for_a_speaker": "2と同じ言い方がここでもう一度出ます。二度聞いても、不自然ではありませんか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「さばかれん」は「さばかれることはない」と聞こえますか。「さばくことができない」と聞こえることはありませんか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん人",
+   "standard": "信じていない人",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": "「信じとらん人」は、ふつうの言い方ですか。相手を責めるように、きつく聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「もうさばかれとる」は、「もうさばきが決まっている」と聞こえますか。「今さばかれている途中だ」と聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらんからだ",
+   "standard": "信じていないからだ",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": "「信じとらん」のあとに「からだ」と続けるのは自然ですか。家ではどう言い終えますか。"
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「光が世の中に来とる」は、「もう来て、今ここにある」と聞こえますか。光について「来とる」と言って、おかしくありませんか。"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「悪いことをしとる人」は、いつもそうしている人のことに聞こえますか。今しているだけの人に聞こえますか。"
+  },
+  {
+   "ref": "7",
+   "form": "暴かれんように",
+   "standard": "暴かれないように",
+   "status": "shared-with-neighbors",
+   "source": "F07",
+   "question_for_a_speaker": "「暴かれんように」と言いますか。「んように」という形は資料から推測しただけなので、確かめたいです。"
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「光のほうには来ん」は、声に出して言いやすく、聞いてすぐわかりますか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "1",
+   "what": "The whole text, lines 1 to 8, taken together.",
+   "why": "No famous ending (F17, F23), no stage form (F31) and no sound spelling (F25) was found. The regional forms are only ん, とる, とらん, で and てまう, and lines 4 and 8 have none. What the reference cannot settle is whether these forms fit a solemn text, because it has no source for that. Question for a speaker: 全体を声に出して読んだとき、家の人がまじめに話しているように聞こえますか。それとも、方言をまねているように聞こえて、笑ったり、いやな気持ちになったりするところがありますか。"
+  },
+  {
+   "ref": "2",
+   "what": "滅びてまう, here and again in line 3 in the same sentence.",
+   "why": "てまう is the form the reference calls the best sign of Owari (F11), so it stands out most, and it sits on a very heavy word. The reference does not say how it sounds in solemn speech. Question for a speaker: ここで「てまう」と聞いて、笑いそうになりますか。"
+  },
+  {
+   "ref": "5",
+   "what": "Four regional forms close together: さばかれん, 信じとらん, さばかれとる, 信じとらん.",
+   "why": "This is the densest line. Each form is described as ordinary and none is a famous ending, so the only risk is the number in a row. Question for a speaker: この行だけ方言が多すぎると感じますか。"
+  },
+  {
+   "ref": "8",
+   "what": "Bookish wording with no regional form, such as 真理を行う人 and 神さまにあって行われたもの, right after line 7 with しとる, 暴かれんように and 来ん.",
+   "why": "The change between written style and home speech may sound like dialect put on top of a book. The reference is silent on this. Question for a speaker: 7から8へ続けて読むと、急に別の人が話しているように聞こえますか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "1",
+   "words": "そして",
+   "question_for_a_speaker": "家で話すとき、話の始めに「そして」と言いますか。「それで」や「ほんで」など、別の言葉にしますか。6と7の「そして」はどうですか。"
+  },
+  {
+   "ref": "1",
+   "words": "上げたのと同じで、そんなふうに",
+   "question_for_a_speaker": "「上げたのと同じで」の「で」は、理由の「で」に聞こえませんか。「そんなふうに」は、家ではどう言いますか。"
+  },
+  {
+   "ref": "2",
+   "words": "信じる人ならだれでも",
+   "question_for_a_speaker": "「だれでも」はそのままで自然ですか。ふだん別の言い方をしますか。"
+  },
+  {
+   "ref": "2",
+   "words": "滅びてまうんじゃなくて",
+   "question_for_a_speaker": "「てまう」のあとに「んじゃなくて」と続けるのは自然ですか。別の言い方をしますか。"
+  },
+  {
+   "ref": "2",
+   "words": "持つためだ",
+   "question_for_a_speaker": "目的を言うとき、「それは、何々するためだ」と言いますか。この形は3、4、8にも出ます。家ではどう言いますか。"
+  },
+  {
+   "ref": "3",
+   "words": "というのも",
+   "question_for_a_speaker": "理由を話し始めるとき、「というのも」と言いますか。本の言葉に聞こえますか。4にも出ます。"
+  },
+  {
+   "ref": "3",
+   "words": "くれたんだ",
+   "question_for_a_speaker": "「くれたんだ」で言い終えるのは自然ですか。年上の人がまじめに話すとき、言い終わりは変わりますか。"
+  },
+  {
+   "ref": "4",
+   "words": "送ったんだ、さばくためじゃなくて、救われるためだ",
+   "question_for_a_speaker": "この行には方言の形がありません。それで自然ですか。ふだんなら変わる言葉がありますか。"
+  },
+  {
+   "ref": "5",
+   "words": "でも",
+   "question_for_a_speaker": "「でも」はそのままで自然ですか。「けど」などにしますか。8の「でも」はどうですか。"
+  },
+  {
+   "ref": "5",
+   "words": "もう",
+   "question_for_a_speaker": "「もうさばかれとる」の「もう」を、「まあ」と言いますか。言うとしたら、読む人に「もう」の意味で伝わりますか。"
+  },
+  {
+   "ref": "6",
+   "words": "悪かったからだ",
+   "question_for_a_speaker": "理由を言うとき、3では「で」、5、6、7では「から」を使っています。この使い分けは自然ですか。"
+  },
+  {
+   "ref": "6",
+   "words": "そのさばきというのは、こういうことだ",
+   "question_for_a_speaker": "家の人に大事なことを説明するとき、こう言いますか。「だ」で言い切ると、かたく聞こえますか。"
+  },
+  {
+   "ref": "7",
+   "words": "なぜかと言うと、憎むからだ",
+   "question_for_a_speaker": "「なぜかと言うと」と「憎む」は、話し言葉として自然ですか。ふだんはどう言いますか。"
+  },
+  {
+   "ref": "8",
+   "words": "真理を行う人、神さまにあって行われたもの",
+   "question_for_a_speaker": "この言い方は、聞いてすぐわかりますか。家で話すなら、どう言いますか。"
+  },
+  {
+   "ref": "8",
+   "words": "はっきり見えるようになる",
+   "question_for_a_speaker": "「見える」は、敬って「いらっしゃる」と言うときの「みえる」と同じ音です。声に出して聞いたとき、まちがえることはありませんか。"
+  }
+ ]
+}

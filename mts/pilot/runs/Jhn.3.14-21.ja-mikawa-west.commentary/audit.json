@@ -1,0 +1,25 @@
+{
+ "about": "What each agent did with its tools, read from the transcripts of the session on 2026-12-04 (the transcripts are not in the repository). \"opened\" lists every file an agent read with the file tool. \"shell_named\" lists the files its shell commands named. The text of every command and of every helper script an agent wrote was also searched for open(...), cat, grep, curl and web addresses: they named only the agent's own prompt, its own answer file and its own helper script. That is a search of the text and no proof. The blind roles made no shell call, except the adversarial reader of the West Mikawa run, which checked its own answer file. The agents also had the standing instructions of the machine in their context (writing rules, no Bible text). Tokens are what the tool reported for the whole agent, its fixed overhead included.",
+ "roles": {
+  "commentator": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "task.txt"
+   ],
+   "shell_named": [],
+   "tokens_reported": 129684
+  },
+  "commentary-checker": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "check.txt"
+   ],
+   "shell_named": [],
+   "tokens_reported": 129451
+  }
+ }
+}

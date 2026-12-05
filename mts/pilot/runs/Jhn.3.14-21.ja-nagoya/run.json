@@ -1,0 +1,17 @@
+{
+ "label": "DRAFT, NOT SCRIPTURE. A machine draft that no person has checked.",
+ "passage": "Jhn.3.14-21",
+ "profile": "ja-nagoya",
+ "product": "translation",
+ "open_standard_text": "jpnm",
+ "base": "Byz",
+ "stage_b": "pilot/stage_b/Jhn.3.14-21.Byz.json",
+ "context": "pilot/context/Jhn.3.14-21.Byz.json",
+ "profile_file": "profiles/ja-nagoya.json",
+ "preface": "TRANSLATORS-PREFACE.md",
+ "decisions": "pilot/review/decisions.jsonl",
+ "deviation": [
+  "The session recorded the drafter's file one minute before the drafter had finished with it. The recorded answer is what every later role read. The drafter's last version is in not-used/: its verse text differs only in 3:14 (上げられる必要があるんだ in place of 上げられなければならん), and some notes and open choices differ. Nobody chose between the two; it was a mistake of timing, found afterwards.",
+  "The drafter left the brackets out of its list \"added\" and was refused. The session put the brackets in and recorded the answer again, in place of asking the drafter again. The verse text is the drafter's. The refused answer is in refused/."
+ ]
+}

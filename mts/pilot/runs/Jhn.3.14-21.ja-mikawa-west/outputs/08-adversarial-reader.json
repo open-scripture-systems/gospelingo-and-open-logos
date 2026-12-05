@@ -1,0 +1,113 @@
+{
+ "what_i_understood": "Someone like Moses once lifted a snake in the desert, and a person's child has to be lifted up the same way. The point is that everyone who trusts him will not be destroyed but will have life that does not end. A god loved the world so much that he gave his own only child, not to condemn the world but to save it through him. People who trust are not judged, and people who do not are already judged. Light came, people preferred darkness because they did wrong, and those who do wrong avoid the light so they are not exposed, while those who do the truth come to it.",
+ "findings": [
+  {
+   "id": "A1",
+   "ref": "23",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "モーセが荒れ野で蛇を上げたように、人の子も、そうやって上げられる必要がある。",
+   "problem": "A listener who thinks of many gods hears a snake being raised up and then a person raised up the same way. Snake worship and a sacrifice both come to mind. Nothing says why or what the lifting means.",
+   "evidence": "蛇を上げた and 上げられる必要がある are the only explanation given. 上げる also sounds like a plain lift, a hoist, or a raise of a flag or a price."
+  },
+  {
+   "id": "A2",
+   "ref": "25",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "神さまはそうやって世の中を愛したんだ",
+   "problem": "そうやって points back to something just shown, but nothing was shown. A listener asks 'like what?' and may take it as 'God loved the world in that same snake way'. It also loses the sense of 'so much'.",
+   "evidence": "Line 23 ends with 蛇 and 上げられる; line 25 starts with というのも、神さまはそうやって. The two そうやって lines make the link run through the snake."
+  },
+  {
+   "id": "A3",
+   "ref": "25",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまはそうやって世の中を愛した",
+   "problem": "神さま alone is heard as one of the household or neighborhood gods. A person with many gods would hear 'a god loved the world' and shrug. 世の中 is heard as society or the way things go, not the whole made world and its people.",
+   "evidence": "神さま appears in lines 25, 26, 27, 30 with no marker that this is the one maker of everything. 世の中を愛した sounds like 'liked how things are'."
+  },
+  {
+   "id": "A4",
+   "ref": "24",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "滅びるんじゃなくて、永遠のいのちを持つ",
+   "problem": "A person who thinks of karma and rebirth hears 滅びる as dying out or the family line ending, and 永遠のいのち as going round again or living forever in the body. 永遠 is also a written word that is stiff at a family table.",
+   "evidence": "永遠のいのちを持つためだ is repeated in lines 24 and 25 with no hint of when or where. 持つ makes life sound like a thing one owns."
+  },
+  {
+   "id": "A5",
+   "ref": "24",
+   "category": "unsayable",
+   "severity": "major",
+   "draft_words": "［人の子］を信じる人がみんな",
+   "problem": "The square brackets mark added words. Read aloud they either are skipped, so the sentence loses its object, or they are read out as a strange pause. 人の子 is also heard as 'any person's child'.",
+   "evidence": "［人の子］ in line 24, ［そのひとり子］ in line 25, ［神さまの子］ in lines 26 and 27. The speaker is a 60 year old talking at home, and there is no way to say a bracket."
+  },
+  {
+   "id": "A6",
+   "ref": "25",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "自分の子を、ひとり子を、与えた。",
+   "problem": "与えた is heard as handing a child over like a gift or giving a child away. Whose child, to whom, and what happened to him is not clear. The repeat 自分の子を、ひとり子を sounds like a list of two children.",
+   "evidence": "与えた has no 'to whom'. It follows それで, which sounds like 'so he gave away his son'."
+  },
+  {
+   "id": "A7",
+   "ref": "29",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "悪いことをしとる人はみんな、光を憎んどって、光のほうへ来ん。",
+   "problem": "Said by an older family member to a grown relative, 'everyone who does bad things hates the light' sounds like a scolding aimed at the listener. みんな makes it a blanket charge. 憎んどって is a strong word at a table.",
+   "evidence": "悪いことをしとる人はみんな, 憎んどって, 来ん. The listener is the one in the room."
+  },
+  {
+   "id": "A8",
+   "ref": "29",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "自分の行いが、あばかれんようにだ。",
+   "problem": "あばく is heard as digging up a grave or exposing a secret in a gossip way. It is not a word an older person says at home to mean 'shown to be what it is'. The line also ends with ようにだ, which is awkward to say.",
+   "evidence": "あばかれんようにだ. The same ending ようにだ is in line 30 as well."
+  },
+  {
+   "id": "A9",
+   "ref": "27",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "さばかれん。けど、信じん人は、もうさばかれとる。",
+   "problem": "さばかれん and 信じん differ from さばかれとる by one sound, so a listener loses which of the two is the one already judged. さばかれん can also be heard as 'cannot be judged'.",
+   "evidence": "さばかれん, 信じん, さばかれとる in the same breath. The Mikawa ん negative and the とる continuing form sit very close."
+  },
+  {
+   "id": "A10",
+   "ref": "28",
+   "category": "tone-harsh",
+   "severity": "minor",
+   "draft_words": "自分たちの行いが悪かったで。",
+   "problem": "The reason particle で at the end can be heard as a sharp 'because you did wrong, you know', a finger pointed at the listener. 自分たち makes it include everyone in the room.",
+   "evidence": "光より、闇のほうを愛した。自分たちの行いが悪かったで。 Also 光より can be heard as 'than the light', a comparison, not a choice."
+  },
+  {
+   "id": "A11",
+   "ref": "30",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "真理を行う人は、光のほうへ来る。",
+   "problem": "A person who thinks of karma hears 'people who do right come to the light', that is, good deeds earn a place. The same listener hears 真理 as a word from a lecture or a new religion. 神さまにあって is heard as an odd phrase, not 'with God' or 'by God'.",
+   "evidence": "真理を行う and 神さまにあって行われたもの. Line 28 says 行いが悪かった, so the whole passage looks like deeds and results."
+  },
+  {
+   "id": "A12",
+   "ref": "27",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "神さまのひとり子の名前を信じとらんからだ。",
+   "problem": "からだ at the end is heard as 体 (body), and a joking cousin takes 'trusting the name' as trusting a name tag. ひとり子の名前を信じる sounds like believing a name, not trusting the person.",
+   "evidence": "信じとらんからだ。 in line 27 ends the sentence with the sound からだ, and 名前を信じとらん is the object."
+  }
+ ]
+}

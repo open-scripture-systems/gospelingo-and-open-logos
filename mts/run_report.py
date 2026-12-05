@@ -42,16 +42,15 @@ def open_text(tid, refs, texts_dir=None):
 def numbers(run):
     acc, ed = pl.output(run, 'accuracy-checker'), pl.output(run, 'editor')
     before = pl.output(run, 'shape-and-terms')
-    path = pl.output_path(run, 'shape-and-terms').replace('.json', '-after-editor.json')
-    after = pl.load(path) if os.path.exists(path) else before
+    after = pl.latest_script_result(run)
     found = pl.finding_list(run)
     n = {
         'meaning_units': len(acc['units']), 'units_by_status_first_draft': dict(Counter(u['status'] for u in acc['units'])),
         'findings_by_role': dict(Counter(f['role'] for f in found)), 'findings': len(found),
         'editor_decisions': dict(Counter(d['decision'] for d in ed['decisions'])),
         'verses_edited': len({e['ref'] for e in ed['edits']}), 'open_disagreements': len(ed['disagreements']),
-        'script_counts_first_draft': before['counts'], 'script_counts_after_editor': after['counts'],
-        'script_findings_after_editor': len(after['findings']),
+        'script_counts_first_draft': before['counts'], 'script_counts_final_text': after['counts'],
+        'script_findings_final_text': len(after['findings']),
         'answers_refused': sum(1 for e in pl.read_log(run) if not e['accepted']),
         'models': sorted({e['author'] for e in pl.read_log(run) if e['type'] != 'script'}),
     }
@@ -155,10 +154,13 @@ def report(run, texts_dir=None):
     ed = pl.output(run, 'editor')
     meta, std = open_text(man['open_standard_text'], set(first), texts_dir) if man.get('open_standard_text') else (None, {})
     n = numbers(run)
+    dev = man.get('deviation', [])
+    dev = [dev] if isinstance(dev, str) else dev
     o = ['# Pilot run: %s for %s' % (man['passage'], man['profile']), '',
          '**%s** %s' % (pl.LABEL, LABEL_JA), '',
          'Made by `mts/run_report.py` from the files in this folder. Who saw what is in `mts/roles/README.md`. '
          'The standard text beside the draft is the %s (%s); no drafting or checking role saw it.' % (meta['name'], meta['licence']) if meta else '', '',
+         ] + (['**What did not go as planned in this run:**', ''] + ['- ' + x for x in dev] + [''] if dev else []) + [
          '## The draft beside a standard text', '']
     for v in verses:
         o += ['**%s**' % v['ref'], '', '| | |', '|---|---|', '| Draft | %s |' % cell(v['text'])]
@@ -177,7 +179,7 @@ def report(run, texts_dir=None):
         o.append('| %s | %s |' % (k.replace('_', ' '), cell('; '.join('%s %s' % (a.replace('_', ' '), b) for a, b in x.items()) if isinstance(x, dict) else ', '.join(x) if isinstance(x, list) else x)))
     o += ['', '## Open disagreements', '', 'Nothing here was averaged. The draft keeps the wording it had, and a person answers.', '']
     for d in ed['disagreements']:
-        o += ['### %s, %s: %s' % (d['id'], d['ref'], d['about']), '']
+        o += ['### %s, %s: %s%s' % (d['id'], d['ref'], d['about'], ' (a person has decided this, see below)' if d['id'] in pl.settled_disagreements(run) else ''), '']
         o += ['- %s: %s' % (s['role'], s['says']) for s in d['sides']]
         o += ['- In the draft now: %s' % d['kept_in_draft'], '- Question: %s' % d['question_for_a_person'], '']
     o += ['## What the editor changed', '']
@@ -187,6 +189,15 @@ def report(run, texts_dir=None):
         rc = pl.output(run, 'recheck')
         o += ['- %s: %s. %s' % (e['ref'], e['verdict'], e['why']) for e in rc['edits']]
         o += ['- Finding, %s (%s): %s' % (f['ref'], f['severity'], f['problem']) for f in rc['findings']]
+    pe = pl.person_edits(run)
+    if pe:
+        o += ['', '## What a person decided', '', '%s (%s, %s; %s)' % (pe['decision'], pe['said_by'], pe['date'], pe['how']), '']
+        o += ['- %s: %s → %s (it answers %s)' % (e['ref'], e['before'], e['after'], ', '.join(e['because_of'])) for e in pe['edits']]
+        if os.path.exists(pl.output_path(run, 'recheck-person')):
+            rc = pl.output(run, 'recheck-person')
+            o += ['', 'A new reader with the Greek looked at it: ' + '; '.join('%s: %s. %s' % (e['ref'], e['verdict'], e['why']) for e in rc['edits'])]
+            o += ['- Finding, %s (%s): %s' % (f['ref'], f['severity'], f['problem']) for f in rc['findings']]
+        o += ['', 'Nobody has said yes to the draft as a whole: no speaker and no reader of Greek has checked it.']
     o += ['', '## Words where real usage is not known', '', 'No published description was found for these, or it describes other speech. A model\'s feeling is not a source.', '',
           '| Verse | In the draft | Standard | Why unsure | Who says so |', '|---|---|---|---|---|']
     o += ['| %s |' % ' | '.join(cell(c) for c in row) for row in unsure_words(run)]
@@ -220,6 +231,9 @@ def gate(run, accepted=None):
     accepted: {reason id: {'why', 'who', 'date'}}: a person judged the checker wrong. `who` is written by that person (a name or a code they chose).
     The script cannot know who typed it; it refuses an entry without one, and every entry goes into the hand-over for all to see."""
     accepted = accepted or {}
+    for rid in accepted:
+        if rid.startswith(('planted', 'person-', 'people-')):
+            raise ValueError('%s: a checker can be judged wrong, a person\'s no and a planted error cannot' % rid)
     for rid, j in accepted.items():
         if not (isinstance(j, dict) and j.get('why') and re.match(r'^\d{4}-\d{2}-\d{2}$', j.get('date', '')) and review.is_person_name(j.get('who'))):
             raise ValueError('%s: opening the gate needs why, who (a person, by their own hand) and a date' % rid)
@@ -237,8 +251,7 @@ def gate(run, accepted=None):
             out.append({'id': 'people-disagree-' + ref, 'why': '%s: people gave different answers' % ref})
         elif h['fixed'] and ref in marked and marked[ref] != h['fixed']:
             out.append({'id': 'person-wording-' + ref, 'why': '%s: people decided another wording' % ref})
-    path = pl.output_path(run, 'shape-and-terms').replace('.json', '-after-editor.json')
-    for f in pl.load(path if os.path.exists(path) else pl.output_path(run, 'shape-and-terms'))['findings']:
+    for f in pl.latest_script_result(run)['findings']:
         if f['category'] in ('dialect-other-place', 'dialect-caricature') or f['severity'] == 'critical':
             out.append({'id': 'script-%s-%s' % (f['ref'], f['id']), 'why': '%s: %s (%s)' % (f['ref'], f['problem'], f['draft_words'])})
     def still_there(ref, form):  # an unclear verse reference never lets a form through
@@ -253,16 +266,36 @@ def gate(run, accepted=None):
             if f['status'] == 'described-for-another-place' and still_there(f['ref'], f['form']):
                 out.append({'id': 'place-%s-%s' % (f['ref'], f['form']), 'why': 'still in the text: %s is described for another place' % f['form']})
     decided = {d['finding']: d['decision'] for d in pl.output(run, 'editor')['decisions']}
+    # A point a person settled by choosing the wording is closed once a reader with the Greek has looked at the change and does not call it worse.
+    person, settled = pl.person_edits(run), set()
+    if person:
+        verdict = {e['ref']: e for e in pl.output(run, 'recheck-person')['edits']} if os.path.exists(pl.output_path(run, 'recheck-person')) else {}
+        for e in person['edits']:
+            if verdict.get(e['ref'], {}).get('verdict') in ('better', 'same'):
+                settled |= set(e['because_of'])
+            else:
+                out.append({'id': 'decision-' + e['ref'], 'why': '%s: the change a person chose was not read again, or was called worse' % e['ref']})
     for f in pl.finding_list(run):
         serious = (f.get('severity') == 'critical' or f['category'] in ('checkpoint-concern', 'unit-missing')
                    or (f['role'] in ('accuracy-checker', 'doctrine-reader') and f.get('severity') == 'major'))
-        if serious and decided.get(f['finding']) != 'fixed':
+        if serious and decided.get(f['finding']) != 'fixed' and f['finding'] not in settled:
             out.append({'id': f['finding'], 'why': '%s, %s: %s' % (f['role'], f.get('ref', f.get('unit', '')), f['problem'])})
     if os.path.exists(pl.output_path(run, 'recheck')):
         for e in pl.output(run, 'recheck')['edits']:
             if e['verdict'] == 'worse':
                 out.append({'id': 'recheck-' + e['ref'], 'why': e['why']})
     return [r for r in out if r['id'] not in accepted], [dict(r, judged=accepted[r['id']]) for r in out if r['id'] in accepted]
+
+
+def first_questions(run):
+    """The disagreements that hold the draft back, read from the editor's reasons, so that the sheet asks them first."""
+    why = {d['finding']: d['reason'] for d in pl.output(run, 'editor')['decisions']}
+    out = []
+    for s in gate(run)[0]:
+        for d in re.findall(r'\bD\d+\b', why.get(s['id'], '')):
+            if d not in out:
+                out.append(d)
+    return tuple(out)
 
 
 def handover(run, texts_dir=None, accepted=None):
@@ -277,15 +310,21 @@ def handover(run, texts_dir=None, accepted=None):
     said = [x for h in pl.human_decisions(man).values() for x in h['said']]
     out = {'id': '%s.%s' % (man['profile'], man['passage']), 'passage': man['passage'],
            'language': {'code': prof['language_code'], 'name': prof['language'], 'direction': prof.get('text_direction', 'ltr'), 'dialect': prof.get('dialect')},
-           'label': {'native': LABELS[lang], 'en': LABELS['en']}, 'status': 'machine draft, not checked by people', 'human_review': '%d answers by people so far' % len(said) if said else 'none',
+           'label': {'native': LABELS[lang], 'en': LABELS['en']}, 'status': 'machine draft, not checked by people', 'human_review': ('%d answers by people so far' % len(said) if said else 'none') + ('; one wording was chosen by %s on %s, nothing else' % (pl.person_edits(run)['said_by'], pl.person_edits(run)['date'])
+                                                                                             if pl.person_edits(run) else ''),
            'origin': 'model-draft', 'model': model, 'date': date, 'base_text': 'Byzantine text (Robinson-Pierpont 2005 order), words as tagged in STEPBible TAGNT, CC BY 4.0'
            if man['base'] == 'Byz' else '%s, as tagged in STEPBible TAGNT, CC BY 4.0' % man['base'],
            'licence_of_the_draft': 'not decided. The roles that wrote it got the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. The dialect reference they got restates single facts, with credit, from papers, a grammar atlas with research terms and Wikipedia (CC BY-SA). Someone who knows licences should look before a text is called CC0.',
-           'run': os.path.relpath(run, os.path.dirname(HERE)), 'withheld': bool(stops), 'withheld_because': stops, 'checker_findings_judged_not_a_bar': judged,
+           'run': os.path.relpath(run, os.path.dirname(HERE)), 'deviation': man.get('deviation', []), 'withheld': bool(stops), 'withheld_because': stops, 'checker_findings_judged_not_a_bar': judged,
            'numbers': numbers(run), 'unsure_words': [dict(zip(('ref', 'form', 'standard', 'why', 'says'), u)) for u in unsure_words(run)],
-           'questions_for_people': [{'id': d['id'], 'ref': d['ref'], 'question': d['question_for_a_person']} for d in pl.output(run, 'editor')['disagreements']],
+           'questions_for_people': family_pages.questions_of(run),
            'verses': [], 'standard_text': None, 'local_guide': None}
-    if stops:
+    if stops:  # the questions and the reasons quote the draft, so a withheld hand-over gives only where they are
+        ref_in = lambda s: (re.search(r'[1-3]?[A-Z][a-z]{1,2}\.\d+\.\d+', s['why'] + ' ' + s['id']) or [''])[0]
+        out['withheld_because'] = [{'id': s['id'], 'ref': ref_in(s)} for s in stops]
+        out['questions_for_people'] = [{'id': q['id'], 'ref': q['ref']} for q in out['questions_for_people']]
+        out['unsure_words'] = []
+        out['checker_findings_judged_not_a_bar'] = []
         return out
     std = {}
     if man.get('open_standard_text'):
@@ -351,7 +390,6 @@ def commentary_report(data):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('run')
-    ap.add_argument('--questions', help='JSON list of {id, ref, question} for the sheet; default: every open disagreement')
     ap.add_argument('--judged', help='JSON {reason id: {"why", "who", "date"}} written by the person who judged the checker wrong; it goes into the hand-over')
     a = ap.parse_args(argv)
     if pl.load(os.path.join(a.run, 'run.json')).get('product') == 'commentary':
@@ -363,16 +401,14 @@ def main(argv=None):
         return
     if pl.load(os.path.join(a.run, 'run.json')).get('planted_errors'):
         raise SystemExit('errors were planted in this run on purpose: it gets no report, no sheet, no USFM and no hand-over')
-    qs = pl.load(a.questions) if a.questions else [{'id': d['id'], 'ref': d['ref'], 'question': d['question_for_a_person']}
-                                                  for d in pl.output(a.run, 'editor')['disagreements']]
-    for name, text in (('REPORT.md', report(a.run)), ('SHEET.html', family_pages.marking_sheet(a.run, qs))):
+    for name, text in (('REPORT.md', report(a.run)), ('SHEET.html', family_pages.marking_sheet(a.run, family_pages.questions_of(a.run), first_questions(a.run)))):
         with open(os.path.join(a.run, name), 'w', encoding='utf-8') as f:
             f.write(text.rstrip() + '\n')
     pl.dump(numbers(a.run), os.path.join(a.run, 'numbers.json'))
     accepted = pl.load(a.judged) if a.judged else None
     h = handover(a.run, accepted=accepted)
     pl.dump(h, os.path.join(a.run, 'HANDOVER.json'))
-    print('withheld: %s' % json.dumps(h['withheld_because'], ensure_ascii=False, indent=1) if h['withheld'] else 'HANDOVER.json may be shown with its labels')
+    print('withheld: %s' % json.dumps(gate(a.run, accepted)[0], ensure_ascii=False, indent=1) if h['withheld'] else 'HANDOVER.json may be shown with its labels')
     with open(os.path.join(a.run, 'bench.jsonl'), 'w', encoding='utf-8') as f:
         f.writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in bench_rows(a.run))
     with open(os.path.join(a.run, 'DRAFT.usfm'), 'w', encoding='utf-8') as f:

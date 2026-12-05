@@ -20,7 +20,7 @@ class Preface(unittest.TestCase):
 
     def test_every_open_choice_has_a_recommendation(self):
         rows = re.findall(r'^\| (Q\d+) \| ([^|]+) \| ([^|]+) \|$', self.text, re.M)
-        self.assertEqual([r[0] for r in rows], ['Q%d' % i for i in range(1, 12)])
+        self.assertEqual([r[0] for r in rows], ['Q%d' % i for i in range(1, 15)])
         for q, question, rec in rows:
             self.assertIn('?', question, q)
             self.assertGreater(len(rec.strip()), 20, q)
@@ -39,7 +39,9 @@ class KeyTerms(unittest.TestCase):
         self.data = json.loads(read('keyterms', self.FILE))
 
     def test_shape_and_status(self):
-        self.assertIn('no person has decided', self.data['status'])
+        self.assertIn('decided only where its own status says so', self.data['status'])
+        said = {t['lemma'] for t in self.data['terms'] if 'decided by' in t['status']}
+        self.assertEqual(said, {'πονηρός'})  # every other term is still a proposal
         preface = read('TRANSLATORS-PREFACE.md')
         seen = set()
         for t in self.data['terms']:

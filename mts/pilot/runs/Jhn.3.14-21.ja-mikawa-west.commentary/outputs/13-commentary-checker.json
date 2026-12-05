@@ -1,0 +1,143 @@
+{
+ "notes": [
+  {
+   "id": "Jhn.3.14.n1",
+   "status": "supported",
+   "why": "tn tb3s gives the Numbers story: the complaint, God sending poisonous snakes, and the bitten who looked at the bronze snake on a pole not dying."
+  },
+  {
+   "id": "Jhn.3.14.n2",
+   "status": "supported",
+   "why": "tw sonofman and tn savl both say Jesus used Son of Man for himself in place of I or me."
+  },
+  {
+   "id": "Jhn.3.14.n3",
+   "status": "supported",
+   "why": "tn tb3s says Jesus compares his crucifixion to Moses lifting up the bronze snake."
+  },
+  {
+   "id": "Jhn.3.15.n1",
+   "status": "supported",
+   "why": "The Greek auton points back to the Son of Man of 3:14, whom tw sonofman identifies as Jesus."
+  },
+  {
+   "id": "Jhn.3.15.n2",
+   "status": "supported",
+   "why": "tw eternity says the term can refer to life that never ends."
+  },
+  {
+   "id": "Jhn.3.16.n1",
+   "status": "supported",
+   "why": "It is marked local and restates local fact g1 closely, without reading as if the Bible said it."
+  },
+  {
+   "id": "Jhn.3.16.n2",
+   "status": "supported",
+   "why": "tn h4ht gives manner, degree, or both for houtos, and the note gives all three."
+  },
+  {
+   "id": "Jhn.3.16.n3",
+   "status": "hard-to-follow",
+   "why": "Both Japanese wordings say only child, so a reader cannot see that tn z8at's first reading is unique as the only one of his kind and the second is the Father's only begotten."
+  },
+  {
+   "id": "Jhn.3.16.n4",
+   "status": "says-more-than-its-source",
+   "why": "tw perish speaks of being separated from the people of God and only of what the word often means in the New Testament, while the note says separated from God and applies it to this verse."
+  },
+  {
+   "id": "Jhn.3.17.n1",
+   "status": "supported",
+   "why": "tw sonofgod says Jesus is often called the Son, and tn haut says Son is an important title for Jesus."
+  },
+  {
+   "id": "Jhn.3.17.n2",
+   "status": "supported",
+   "why": "tn amqn reads world as the universe God created and tn ynyh as the people in it, and the note gives both."
+  },
+  {
+   "id": "Jhn.3.17.n3",
+   "status": "supported",
+   "why": "tn zv1i says the word means to judge someone guilty and deserving of punishment."
+  },
+  {
+   "id": "Jhn.3.17.n4",
+   "status": "supported",
+   "why": "tw save gives both keeping from harm and, in the spiritual sense, God forgiving and rescuing from punishment for sin."
+  },
+  {
+   "id": "Jhn.3.18.n1",
+   "status": "supported",
+   "why": "tw believe says to believe in someone is to trust that person and trust that he is who he says he is."
+  },
+  {
+   "id": "Jhn.3.18.n2",
+   "status": "supported",
+   "why": "tn zl5p renders it has already been judged as guilty, matching the Greek perfect kekritai."
+  },
+  {
+   "id": "Jhn.3.18.n3",
+   "status": "supported",
+   "why": "tn ps4n says name represents Jesus' identity and everything about him."
+  },
+  {
+   "id": "Jhn.3.19.n1",
+   "status": "supported",
+   "why": "tn z9d2 gives the two readings verdict and basis for condemnation."
+  },
+  {
+   "id": "Jhn.3.19.n2",
+   "status": "supported",
+   "why": "tn t9z5 says light refers to the revelation of God's truth and goodness in Jesus."
+  },
+  {
+   "id": "Jhn.3.19.n3",
+   "status": "supported",
+   "why": "tn h4nk says darkness refers to what is false and evil."
+  },
+  {
+   "id": "Jhn.3.19.n4",
+   "status": "supported",
+   "why": "The Greek has the same verb agapao in 3:16 and 3:19, and the note only asks a question about it."
+  },
+  {
+   "id": "Jhn.3.20.n1",
+   "status": "supported",
+   "why": "tn bus8 says the phrase refers to someone who habitually does evil things."
+  },
+  {
+   "id": "Jhn.3.20.n2",
+   "status": "supported",
+   "why": "tn cg3i points back to tn t9z5, which reads light as Jesus who revealed God's truth and goodness."
+  },
+  {
+   "id": "Jhn.3.21.n1",
+   "status": "supported",
+   "why": "tn q77t says the phrase refers to someone who habitually does true things."
+  },
+  {
+   "id": "Jhn.3.21.n2",
+   "status": "takes-a-side",
+   "why": "tn de2j reads en theo as done with God's help, but tq siam reads it as done in obedience to God, and the note gives only the first."
+  },
+  {
+   "id": "Jhn.3.21.n3",
+   "status": "takes-a-side",
+   "why": "The Greek has no quotation marks and where Jesus' words to Nicodemus end is read differently (many end them at 3:15), yet the note says they are held to end here with no other reading."
+  }
+ ],
+ "missing": [
+  {
+   "ref": "Jhn.3.21",
+   "what": "That the Greek has no quotation marks, so whether 3:16-21 are Jesus' words or the writer's comment is read in more than one way."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "A sourced plain meaning of world here as the people who live in it (tn uxc2), which the reader meets first in this verse."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "A sourced meaning of perish that stays within what tw perish says."
+  }
+ ]
+}

@@ -8,7 +8,7 @@ The pages are made for a phone and for reading aloud. They send nothing and reco
 its name is written beside the line, so voices stay with the family. What people type is kept in that browser only, and a button copies it as text that
 bench/text/engine/dialect.py (the sheet) and `read` here (the sentences) understand. People give a code and not their name, and no tool fills it in. Standard library only.
 """
-import argparse, html, json, os, sys
+import argparse, html, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -57,8 +57,8 @@ def page(title, body, version=''):
             '<title>%s</title>\n<style>%s</style></head>\n<body><main lang="ja" data-version="%s">\n%s\n</main>%s</body></html>\n' % (E(title), CSS, E(version), '\n'.join(body), SCRIPT))
 
 
-def end_block():
-    return ['<h2>最後に</h2>', '<fieldset><legend>呼び名と日付（ご自分で書いてください。本名でなくてかまいません）</legend><input type="text" id="who" data-k="who" data-p="x" placeholder="例：名古屋1 2026-12-06"></fieldset>',
+def end_block(place):
+    return ['<h2>最後に</h2>', '<fieldset><legend>呼び名と日付（ご自分で書いてください。本名でなくてかまいません）</legend><input type="text" id="who" data-k="who" data-p="x" placeholder="例：%s1 2026-12-06"></fieldset>' % E(place),
             '<button type="button" id="copy">答えをコピーする</button><p id="done" role="status" class="soft"></p><textarea id="copied" aria-label="コピーする答え" hidden rows="8"></textarea>',
             '<p class="soft">書いたことは、この端末の中にだけ残ります。このページはどこにも送りません。コピーした答えを家族の外に渡すかどうかは、ご自分で決めてください。</p>']
 
@@ -71,21 +71,46 @@ def answer(key, placeholder, rec=True, comment_id=None):
     return out
 
 
-def marking_sheet(run, questions, first=('D1', 'D10', 'D8')):
-    """questions: [{'id', 'ref', 'question'}]. Those in `first` stand open, the others wait behind one tap."""
+# Wordings the drafts use on a model's recommendation that no person has confirmed (preface Q6, Q12, Q13). Asked whenever they stand in the text.
+OPEN_WORDS = (('W1', '神さまにあって', '「神さまにあって」は教会で使う言い方で、まだ決まっていません。家の言葉なら、どう言いますか。年上の人はどう言うでしょうか。'),
+              ('W2', '［', '［　］の中の「そのひとり子」「神さまの子」「人の子」は、だれのことか分かるように足した言葉で、まだ決まっていません。ほかに言い方がありますか。'),
+              ('W4', '悪だった', '「行いが悪だった」と、声に出して言えますか。行儀が悪いのではなく、本当に悪いことだ、と聞こえますか。'),
+              ('W3', '愛した', '「愛した」は、家で声に出して言えますか。言わないなら、同じ重さで何と言いますか。'))
+
+
+def questions_of(run):
+    """The open questions about the draft as it stands: those a person has decided are left out, and the others quote the wording of today."""
+    edits = (pl.person_edits(run) or {'edits': []})['edits']
+    out = []
+    for d in pl.output(run, 'editor')['disagreements']:
+        if d['id'] not in pl.settled_disagreements(run):
+            q = d['question_for_a_person']
+            for e in edits:
+                q = q.replace(e['before'], e['after'])
+            out.append({'id': d['id'], 'ref': d['ref'], 'question': q})
+    return out
+
+
+def marking_sheet(run, questions, first=()):
+    """questions: [{'id', 'ref', 'question'}]. Those in `first` stand open after the wordings nobody has confirmed; the others wait behind one tap."""
     man = pl.load(os.path.join(run, 'run.json'))
+    if man.get('planted_errors'):
+        raise ValueError('errors were planted in this run on purpose: it gets no sheet')
     place = PLACE.get(man['profile'], man['profile'])
     verses = pl.current_verses(run)
     b = ['<h1>%sの言葉で、声に出して読む</h1>' % place, '<p class="label">%s</p>' % LABEL_JA,
-         '<p>ヨハネの福音書3章16節から21節です。一行ずつ<b>声に出して</b>読み、家でそう言うかどうかで選んでください。正しい意味かどうかは、別の人が確かめます。</p>',
-         '<p class="soft screen">録音するときは、スマホの録音アプリで。初めに「16」のように番号を言ってください。録音は送られません。ご家族の手もとに残ります。</p>']
+         '<p>ヨハネの福音書%s章%s節から%s節です。一行ずつ<b>声に出して</b>読み、家でそう言うかどうかで選んでください。正しい意味かどうかは、別の人が確かめます。</p>'
+         % (verses[0]['ref'].split('.')[1], verses[0]['ref'].split('.')[2], verses[-1]['ref'].split('.')[2]),
+         '<p class="soft">［　］の中は、ギリシャ語にはなく、だれのことか分かるように足した言葉です。</p>' if any(v['added'] for v in verses) else '',
+         '<p class="soft screen">録音するときは、スマホの録音アプリで。初めに節の番号を言ってください。録音は送られません。ご家族の手もとに残ります。</p>']
     for v in verses:
         i = v['ref'].replace('.', '-')
         marks = ''.join('<label><input type="radio" id="m-%s-%d" name="m-%s" data-k="%s" data-p="m" value="%s"> %s</label>' % (i, n, i, E(line_key(v)), m, m) for n, m in enumerate(MARKS))
         b.append('<fieldset><legend>%s</legend><p class="t">%s</p><div class="marks">%s</div>%s</fieldset>'
                  % (E(v['ref'].split('.')[-1] + '節'), E(v['text']), marks, answer(line_key(v), '自分ならどう言うか、気になる言葉', comment_id=i)))
-    b.append('<p class="soft">語り手の言葉まで全部この土地の言葉にするか、語り手は標準語のままにするかは、物語の箇所で別に聞きます。この箇所は初めから終わりまで話す言葉なので、違いが出ません。</p>')
-    top = [q for i in first for q in questions if q['id'] == i]
+    b.append('<p class="soft">語り手の言葉まで全部この土地の言葉にするか、語り手は標準語のままにするかは、物語の箇所で別に聞きます。この箇所には、語り手の文と話す言葉の両方がそろっていないので、ここでは比べられません。</p>')
+    words = [{'id': i, 'ref': next(v['ref'] for v in verses if w in v['text']), 'question': q} for i, w, q in OPEN_WORDS if any(w in v['text'] for v in verses)]
+    top = [q for i in first for q in questions if q['id'] == i] + words
     rest = [q for q in questions if q['id'] not in first]
     block = lambda q: '<fieldset><legend>%s（%s節）</legend><p>%s</p>%s</fieldset>' % (E(q['id']), E(q['ref'].split('.')[-1]), E(q['question']), answer(q['id'], '答え', rec=False))
     if top:
@@ -94,7 +119,7 @@ def marking_sheet(run, questions, first=('D1', 'D10', 'D8')):
     if rest:
         b.append('<details><summary>時間があれば、あと%dつ</summary>%s</details>' % (len(rest), ''.join(block(q) for q in rest)))
     b.append('<fieldset><legend>全体</legend><p>聞いた人に、どんな話だったか自分の言葉で言ってもらってください。</p>%s</fieldset>' % answer('全体', '聞いた人の言葉のまま'))
-    return page('%sの言葉で読む ヨハネ3章' % place, b + end_block(), version=' '.join(line_key(v) for v in verses))
+    return page('%sの言葉で読む ヨハネ3章' % place, b + end_block(place), version=' '.join(line_key(v) for v in verses))
 
 
 def sentence_page(dialect):
@@ -109,18 +134,20 @@ def sentence_page(dialect):
     for w in d['words']:
         b.append('<fieldset><legend>言葉 %s</legend><p class="t">%s</p>%s</fieldset>' % (w['id'][1:].lstrip('0'), E(w['standard']), answer(w['id'], '家での言い方', rec=False)))
     b.append('<fieldset><legend>答えた人のこと（名前のほかに）</legend>%s</fieldset>' % answer('育った町と年代', '例：名古屋市中村区、60代', rec=False, comment_id='town'))
-    return page('家ではどう言いますか %s' % place, b + end_block())
+    return page('家ではどう言いますか %s' % place, b + end_block(place))
 
 
 def read_sentences(text):
     """What the sentence page copied -> {'code', 'date', 'town', 'answers': {id: {'answer', 'recording'}}, 'not_read': [lines]}. Nothing is dropped silently."""
     known = {x['id'] for k in ('sentences', 'words') for x in pl.load(os.path.join(HERE, 'dialects', 'family-sentences.ja.json'))[k]}
     out = {'code': '', 'date': '', 'town': '', 'answers': {}, 'not_read': []}
-    for line in text.splitlines()[1:]:
+    for n, line in enumerate(text.splitlines()):
         key, sep, rest = line.partition(':')
+        if n == 0 and not sep:  # the title of the page; pasted text can also begin with an answer
+            continue
         key, rest = key.strip(), rest.strip().lstrip('/').strip()
         if key == '呼び名と日付':
-            out['code'], _, out['date'] = rest.rpartition(' ')
+            out['code'], _, out['date'] = re.sub(r'\s+', ' ', rest).rpartition(' ')
         elif key == '育った町と年代':
             out['town'] = rest
         elif key in known:
@@ -146,8 +173,8 @@ def main(argv=None):
         print('%d answers -> %s; lines not read: %s' % (len(data['answers']), a.out, data['not_read'] or 'none'))
         return
     if a.cmd == 'sheet':
-        qs = [{'id': d['id'], 'ref': d['ref'], 'question': d['question_for_a_person']} for d in pl.output(a.run, 'editor')['disagreements']]
-        text, out = marking_sheet(a.run, qs), a.out or os.path.join(a.run, 'SHEET.html')
+        import run_report
+        text, out = marking_sheet(a.run, questions_of(a.run), run_report.first_questions(a.run)), a.out or os.path.join(a.run, 'SHEET.html')
     else:
         text, out = sentence_page(a.dialect), a.out
     with open(out, 'w', encoding='utf-8') as f:

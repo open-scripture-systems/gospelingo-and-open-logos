@@ -12,7 +12,8 @@
   "Luk.1.1-4",
   "Jhn.1.1-18",
   "Mrk.1.1-15",
-  "Jhn.3.16-21"
+  "Jhn.3.16-21",
+  "Jhn.3.14-15"
  ],
  "upstream": {
   "en_tn": {
@@ -216,7 +217,11 @@
   "Jhn.3.21": [
    "kpb9",
    "l7ax"
-  ]
+  ],
+  "Jhn.3.14": [
+   "f9yi"
+  ],
+  "Jhn.3.15": []
  },
  "macula_not_aligned": [
   "Mrk.1.6: MACULA (SBLGNT) word ἔσθων not in the base text; notes on it are left out"
@@ -3366,6 +3371,114 @@
     "note": "MACULA participant referents: αὐτοῦ (his) = ποιῶν.",
     "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
     "source_id": "macula Jhn.3.21 referent",
+    "source_url": "https://github.com/Clear-Bible/macula-greek/",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "Jhn.3.14": [
+   {
+    "about": "figs simile: καὶ καθὼς Μωϋσῆς ὕψωσεν τὸν ὄφιν ἐν τῇ ἐρήμῳ",
+    "note": "In this verse, John records Jesus comparing his crucifixion to Moses lifting up a bronze snake. John assumes that his readers will know that Jesus is referring to a story recorded in the Old Testament book of Numbers. In that story, the Israelites complained against God, and God punished them by sending poisonous snakes to kill them. God then told Moses to make a bronze snake and raise it up on a pole so that whoever was bitten by one of the poisonous snakes and looked at the bronze snake would not die. You could indicate this explicitly if it would be helpful to your readers, particularly if they would not know the story. Alternate translation: [And just as Moses lifted up the bronze serpent on a pole when the Israelites were wandering in the wilderness]",
+    "greek": "καὶ καθὼς Μωϋσῆς ὕψωσεν τὸν ὄφιν ἐν τῇ ἐρήμῳ",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:14 tb3s",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs 123person: ὑψωθῆναι ... τὸν Υἱὸν τοῦ Ἀνθρώπου",
+    "note": "Jesus is referring to himself in the third person. If it would be helpful in your language, you could translate this in the first person. Alternate translation: [me, the Son of Man, to be lifted up]",
+    "greek": "ὑψωθῆναι & τὸν Υἱὸν τοῦ Ἀνθρώπου",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:14 savl",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "figs explicit: τὸν Υἱὸν τοῦ Ἀνθρώπου",
+    "note": "See how you translated this phrase in the previous verse.",
+    "greek": "τὸν Υἱὸν τοῦ Ἀνθρώπου",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:14 krir",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "Moses (Μωϋσῆς)",
+    "note": "Moses was a prophet and leader of the Israelite people for over 40 years. He was the leader of the Israelite people when they came out of Egypt, as described in the book of Exodus. When Moses was a baby, Moses’ parents put him in a basket in the reeds of the Nile River to hide him from the Egyptian Pharaoh. Moses’ sister Miriam watched over him there. Moses’ life was spared when the pharaoh’s daughter found him and took him to the palace to raise him as her son. God chose Moses to free the Israelites from slavery in Egypt and to lead them to the Promised Land. After the Israelites’ escape from Egypt and while they were wandering in the desert, God gave Moses two stone tablets with the Ten Commandments written on them.",
+    "greek": "Μωϋσῆς",
+    "tags": "name",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/names/moses; twl JHN 3:14 tuz8",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/moses.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "serpent, snake, viper (ὄφιν)",
+    "note": "These terms all refer to a kind of reptile that has a long, thin body and large, fanged jaws, and that moves by slithering back and forth across the ground. The term “serpent” usually refers to a large snake and “viper” refers to a type of snake that has venom which it uses to poison its prey. This animal is also used figuratively to refer to a person who is evil, especially someone who is deceitful. Jesus called the religious leaders “offspring of vipers” because they pretended to be righteous but deceived people and treated them unfairly. In the garden of Eden, Satan took the form of a serpent when he talked to Eve and tempted her to disobey God.",
+    "greek": "ὄφιν",
+    "tags": "",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/other/serpent; twl JHN 3:14 j689",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/serpent.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "desert, wilderness (ἐρήμῳ)",
+    "note": "A desert, or wilderness, is a dry, barren place where very few plants and trees can grow. A desert is a land area with a dry climate and few plants or animals. Because of the harsh conditions, very few people can live in the desert, so it is also referred to as “wilderness.” “Wilderness” conveys the meaning of being remote, desolate and isolated from people.",
+    "greek": "ἐρήμῳ",
+    "tags": "",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/other/desert; twl JHN 3:14 nm6h",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/desert.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "Son of Man, son of man (Υἱὸν τοῦ Ἀνθρώπου)",
+    "note": "The title “Son of Man” was used by Jesus to refer to himself. He often used this term instead of saying “I” or “me.” In the Bible, “son of man” could be a way of referring to or addressing a man. It could also mean “human being.” Throughout the Old Testament book of Ezekiel, God frequently addressed Ezekiel as “son of man.” For example he said, “You, son of man, must prophesy.” The prophet Daniel saw a vision of a “son of man” coming with the clouds, which is a reference to the coming Messiah.",
+    "greek": "Υἱὸν τοῦ Ἀνθρώπου",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/sonofman; twl JHN 3:14 gg8z",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/sonofman.md",
+    "license": "CC BY-SA 4.0"
+   }
+  ],
+  "Jhn.3.15": [
+   {
+    "about": "grammar connect logic goal: ἵνα",
+    "note": "Here, so that indicates that Jesus is stating the purpose for which he would be crucified. In your translation, follow the conventions of your language for purpose clauses. Alternate translation (without a comma preceding): [in order that]",
+    "greek": "ἵνα",
+    "source": "unfoldingWord Translation Notes",
+    "source_id": "tn JHN 3:15 e9ls",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_JHN.tsv",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "believe, believer, belief, unbeliever, unbelief (πιστεύων)",
+    "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+    "greek": "πιστεύων",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/believe; twl JHN 3:15 qem4",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "eternity, everlasting, eternal, forever (αἰώνιον)",
+    "note": "The terms “everlasting” and “eternal” have very similar meanings and refer to something that will always exist or that lasts forever. The term “eternity” refers to a state of being that has no beginning or end. It can also refer to life that never ends. After this present life on earth, humans will spend eternity either in heaven with God or in hell apart from God. The terms “eternal life” and “everlasting life” are used in the New Testament to refer to living forever with God in heaven.",
+    "greek": "αἰώνιον",
+    "tags": "keyterm",
+    "source": "unfoldingWord Translation Words",
+    "source_id": "tw bible/kt/eternity; twl JHN 3:15 seku",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/eternity.md",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "about": "who the pronouns refer to",
+    "note": "MACULA participant referents: αὐτῷ (Him) = υἱὸν (3:14).",
+    "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+    "source_id": "macula Jhn.3.15 referent",
     "source_url": "https://github.com/Clear-Bible/macula-greek/",
     "license": "CC BY 4.0"
    }

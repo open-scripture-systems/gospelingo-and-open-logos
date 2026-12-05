@@ -122,27 +122,32 @@ def check_row(row, current):
     key = (row.get('ref'), row.get('profile'))
     if key not in current:
         problems.append('no current draft for %s %s' % key)
-    elif current[key] != row.get('draft_sha'):
+    elif row.get('draft_sha') not in as_set(current[key]):
         problems.append('stale: the draft changed after this sheet was made (sha %s, now %s)'
-                        % (row.get('draft_sha'), current[key]))
+                        % (row.get('draft_sha'), ' or '.join(sorted(as_set(current[key])))))
     return problems
 
 
+def as_set(shas):
+    return {shas} if isinstance(shas, str) else set(shas)
+
+
 def current_shas():
+    """{(ref, profile): {sha, ...}}: one verse can stand in two drafts for the same reader (John 3:16-21 and John 3:14-21 for Nagoya)."""
     out = {}
     for name in sorted(os.listdir(os.path.join(PILOT, 'drafts'))):
         if name.endswith('.json'):
             d = load(os.path.join(PILOT, 'drafts', name))
             for v in d['verses']:
-                out[(v['ref'], d['profile'])] = draft_sha(v)
+                out.setdefault((v['ref'], d['profile']), set()).add(draft_sha(v))
     return out
 
 
-def draft_model(profile, ref):
-    for name in os.listdir(os.path.join(PILOT, 'drafts')):
-        if name.endswith('.%s.json' % profile):
+def draft_model(sha):
+    for name in sorted(os.listdir(os.path.join(PILOT, 'drafts'))):
+        if name.endswith('.json'):
             d = load(os.path.join(PILOT, 'drafts', name))
-            if any(v['ref'] == ref for v in d['verses']):
+            if any(draft_sha(v) == sha for v in d['verses']):
                 g = d.get('generated_by', {})
                 return g.get('model_served') or g.get('model_requested') or ''
     return ''
@@ -165,7 +170,7 @@ def record(row, sheet_sha):
         'verseAfter': after,
         'checkingLevel': int(row['checking_level']) if (row.get('checking_level') or '').strip() else None,
         'draftSha': row['draft_sha'],
-        'draftModel': draft_model(row['profile'], row['ref']),
+        'draftModel': draft_model(row['draft_sha']),
         'fromSheetSha256': sheet_sha,
         'origin': 'human',
     }
@@ -222,7 +227,7 @@ def status(decisions=DECISIONS, current=None):
         ref = '%s.%d.%d' % ({v: k for k, v in BOOK_ID.items()}.get(r['contextId']['reference']['bookId'], ''),
                             r['contextId']['reference']['chapter'], r['contextId']['reference']['verse'])
         key = (ref, r['contextId']['groupId'])
-        if key in out and current[key] == r['draftSha']:
+        if key in out and r['draftSha'] in as_set(current[key]):
             if r['userName'] not in out[key]['reviewers']:
                 out[key]['reviewers'].append(r['userName'])
             out[key]['latest'] = r['decision']

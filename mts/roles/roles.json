@@ -109,7 +109,7 @@
   },
   {
    "id": "drafter",
-   "version": 1,
+   "version": 2,
    "order": 2,
    "kind": "model",
    "does": "Writes one draft for the reader profile, with every added word marked and every choice named.",
@@ -1393,6 +1393,115 @@
      }
     }
    }
+  },
+  {
+   "id": "recheck-person",
+   "version": 1,
+   "order": 14,
+   "kind": "model",
+   "does": "The accuracy check once more, on what a person decided after the roles were done. It tells the person what the change does to the meaning; it does not overrule them.",
+   "sees": [
+    "source_brief",
+    "stage_b",
+    "preface",
+    "person_edits",
+    "decided_text_only"
+   ],
+   "must_not_see": [
+    "open_standard_text",
+    "all_findings"
+   ],
+   "stop_rule": "Each edit is better, same or worse, with the Greek. Worse goes back to the person; it does not undo the decision.",
+   "output": {
+    "type": "object",
+    "required": [
+     "edits",
+     "findings"
+    ],
+    "properties": {
+     "edits": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "ref",
+        "verdict",
+        "why"
+       ],
+       "properties": {
+        "ref": {
+         "type": "string"
+        },
+        "verdict": {
+         "type": "string",
+         "enum": [
+          "better",
+          "same",
+          "worse"
+         ]
+        },
+        "why": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "ref",
+        "category",
+        "severity",
+        "draft_words",
+        "problem",
+        "evidence"
+       ],
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "ref": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string"
+        },
+        "severity": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "major",
+          "minor",
+          "question"
+         ]
+        },
+        "draft_words": {
+         "type": "string"
+        },
+        "problem": {
+         "type": "string"
+        },
+        "evidence": {
+         "type": "string"
+        },
+        "greek": {
+         "type": "string"
+        },
+        "rule": {
+         "type": "string"
+        },
+        "suggestion": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "product": "translation"
   }
  ],
  "categories": {

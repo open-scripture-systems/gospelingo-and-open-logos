@@ -1,0 +1,457 @@
+{
+ "id": "ja-mikawa-west.Jhn.3.14-21.commentary",
+ "product": "commentary",
+ "passage": "Jhn.3.14-21",
+ "language": {
+  "code": "ja",
+  "note": "plain standard language, for a reader in: Japanese, West Mikawa speech"
+ },
+ "label": {
+  "native": "機械が書いた説明です。人はまだ確かめていません。上の聖書の文は変えていません。おかしいところを教えてください。",
+  "en": "Notes written by a machine. No person has checked them yet. The Bible text above is unchanged. Please tell us what is wrong."
+ },
+ "status": "machine draft, not checked by people",
+ "human_review": "none",
+ "origin": "model-draft",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-05",
+ "license": "CC BY-SA 4.0 (the notes restate unfoldingWord material; not endorsed by unfoldingWord)",
+ "standard_text": {
+  "id": "jpnm",
+  "name": "フリーダム・バイブル (Japanese Freedom Bible)",
+  "licence": "Public Domain",
+  "source_url": "https://ebible.org/Scriptures/jpnm_usfm.zip"
+ },
+ "run": "mts/pilot/runs/Jhn.3.14-21.ja-mikawa-west.commentary",
+ "verses": [
+  {
+   "ref": "Jhn.3.14",
+   "standard_text": "モーセが荒野で蛇を上げたように、人の子も上げられなければなりません。",
+   "notes": [
+    {
+     "id": "Jhn.3.14.n1",
+     "about": "モーセが荒野で蛇を上げたように",
+     "kind": "setting",
+     "local": false,
+     "text": "聖書の前半、民数記にある話です。人々が神に不平を言い、神は毒蛇を送りました。かまれた人も、モーセが竿に上げた青銅の蛇を見ると死にませんでした。",
+     "sources": [
+      {
+       "id": "tn JHN 3:14 tb3s",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.14.n2",
+     "about": "人の子",
+     "kind": "who-speaks",
+     "local": false,
+     "text": "イエスが自分を指して使った呼び名です。「わたし」と言う代わりに、自分のことを「人の子」と呼んでいます。",
+     "sources": [
+      {
+       "id": "tw bible/kt/sonofman",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      },
+      {
+       "id": "tn JHN 3:14 savl",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.14.n3",
+     "about": "上げられなければなりません",
+     "kind": "image",
+     "local": false,
+     "text": "イエスが十字架にかけられることを、モーセが蛇を竿に上げたことにたとえています。",
+     "sources": [
+      {
+       "id": "tn JHN 3:14 tb3s",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.15",
+   "standard_text": "それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。",
+   "notes": [
+    {
+     "id": "Jhn.3.15.n1",
+     "about": "この方",
+     "kind": "word",
+     "local": false,
+     "text": "前の節の「人の子」、つまりイエスのことです。",
+     "sources": [
+      {
+       "id": "Jhn.3.14",
+       "from": "the Bible text itself"
+      },
+      {
+       "id": "tw bible/kt/sonofman",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.15.n2",
+     "about": "永遠の命",
+     "kind": "word",
+     "local": false,
+     "text": "終わることのない命のことです。",
+     "sources": [
+      {
+       "id": "tw bible/kt/eternity",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "standard_text": "神は世をこれほどまでに愛し、そのひとり子をお与えになりました。それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。",
+   "notes": [
+    {
+     "id": "Jhn.3.16.n1",
+     "about": "神",
+     "kind": "local",
+     "local": true,
+     "text": "西三河で「神さま」と言うと、知立神社のようなお宮や氏神さまを思う人も多いでしょう。ここの神は、世界のすべてを造ったただひとりの神のことです。",
+     "sources": [
+      {
+       "id": "g1",
+       "from": [
+        {
+         "name": "Wikipedia 知立神社",
+         "url": "https://ja.wikipedia.org/wiki/知立神社",
+         "license": "CC BY-SA 4.0 (facts restated)"
+        }
+       ]
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.16.n2",
+     "about": "これほどまでに",
+     "kind": "other-reading",
+     "local": false,
+     "text": "もとの言葉は「このようにして愛した」とも「これほど愛した」とも読めます。その両方を言っているとも考えられます。",
+     "sources": [
+      {
+       "id": "tn JHN 3:16 h4ht",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "standard_text": "神が御子を世に遣わされたのは、世を裁くためではなく、御子を通して世が救われるためです。",
+   "notes": [
+    {
+     "id": "Jhn.3.17.n1",
+     "about": "御子",
+     "kind": "word",
+     "local": false,
+     "text": "「神の子」のことで、イエスを指す大切な呼び名です。",
+     "sources": [
+      {
+       "id": "tw bible/kt/sonofgod",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      },
+      {
+       "id": "tn JHN 3:17 haut",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.17.n2",
+     "about": "世",
+     "kind": "other-reading",
+     "local": false,
+     "text": "ここの「世」は、神が造った世界全体とも、世界に住む人々のこととも説明されています。",
+     "sources": [
+      {
+       "id": "tn JHN 3:17 amqn",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      },
+      {
+       "id": "tn JHN 3:17 ynyh",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.17.n3",
+     "about": "裁く",
+     "kind": "word",
+     "local": false,
+     "text": "ここでは、相手を有罪と決めて、罰を受けるべきだとすることです。",
+     "sources": [
+      {
+       "id": "tn JHN 3:17 zv1i",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.17.n4",
+     "about": "救われる",
+     "kind": "word",
+     "local": false,
+     "text": "悪いことや害から守られることです。ここでは、神が罪を赦し、その罰から助け出すことを言います。",
+     "sources": [
+      {
+       "id": "tw bible/kt/save",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.18",
+   "standard_text": "御子を信じる者は裁かれません。信じない者はすでに裁かれています。神のひとり子の名を信じていないからです。",
+   "notes": [
+    {
+     "id": "Jhn.3.18.n1",
+     "about": "信じる",
+     "kind": "word",
+     "local": false,
+     "text": "ここでは、その方を信頼し、その方が言うとおりの方だと受け取ることです。",
+     "sources": [
+      {
+       "id": "tw bible/kt/believe",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.18.n2",
+     "about": "すでに裁かれています",
+     "kind": "word",
+     "local": false,
+     "text": "有罪だと、もう決められているという意味です。",
+     "sources": [
+      {
+       "id": "tn JHN 3:18 zl5p",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.18.n3",
+     "about": "名を信じていない",
+     "kind": "word",
+     "local": false,
+     "text": "「名」は、その方がだれであるか、その方のすべてを表しています。",
+     "sources": [
+      {
+       "id": "tn JHN 3:18 ps4n",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.19",
+   "standard_text": "その裁きとは、光が世に来たのに、人々が光よりも闇を愛したということです。彼らの行いが悪かったからです。",
+   "notes": [
+    {
+     "id": "Jhn.3.19.n1",
+     "about": "裁き",
+     "kind": "other-reading",
+     "local": false,
+     "text": "裁判で言い渡される判決とも、有罪とされる理由とも読めます。",
+     "sources": [
+      {
+       "id": "tn JHN 3:19 z9d2",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.19.n2",
+     "about": "光",
+     "kind": "image",
+     "local": false,
+     "text": "「光」は、神の真実と良さをはっきり示したイエスを表しています。",
+     "sources": [
+      {
+       "id": "tn JHN 3:19 t9z5",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.19.n3",
+     "about": "闇",
+     "kind": "image",
+     "local": false,
+     "text": "「闇」は、偽りのことや悪いことを表しています。",
+     "sources": [
+      {
+       "id": "tn JHN 3:19 h4nk",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.19.n4",
+     "about": "闇を愛した",
+     "kind": "to-talk-about",
+     "local": false,
+     "text": "16節では神が世を愛し、ここでは人々が闇を愛しました。同じ「愛する」が二度出てくるのを並べると、何が見えてくるでしょうか。",
+     "sources": [
+      {
+       "id": "Jhn.3.16",
+       "from": "the Bible text itself"
+      },
+      {
+       "id": "Jhn.3.19",
+       "from": "the Bible text itself"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.20",
+   "standard_text": "悪を行う者は皆、光を憎み、自分の行いが明るみに出されないように、光のもとへ来ません。",
+   "notes": [
+    {
+     "id": "Jhn.3.20.n1",
+     "about": "悪を行う者",
+     "kind": "word",
+     "local": false,
+     "text": "いつも悪いことをしている人のことです。",
+     "sources": [
+      {
+       "id": "tn JHN 3:20 bus8",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "id": "Jhn.3.20.n2",
+     "about": "光を憎み",
+     "kind": "image",
+     "local": false,
+     "text": "前の節と同じく、「光」は神の真実と良さを示したイエスを表しています。",
+     "sources": [
+      {
+       "id": "tn JHN 3:20 cg3i",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      },
+      {
+       "id": "tn JHN 3:19 t9z5",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.21",
+   "standard_text": "しかし、真理を行う者は、自分の行いが神にあってなされたことが明らかになるように、光のもとへ来ます。」",
+   "notes": [
+    {
+     "id": "Jhn.3.21.n1",
+     "about": "真理を行う者",
+     "kind": "word",
+     "local": false,
+     "text": "いつも真実なことをしている人のことです。",
+     "sources": [
+      {
+       "id": "tn JHN 3:21 q77t",
+       "from": "unfoldingWord, CC BY-SA 4.0"
+      }
+     ],
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ]
+  }
+ ],
+ "left_out": [
+  {
+   "id": "Jhn.3.16.n3",
+   "status": "hard-to-follow",
+   "why": "Both Japanese wordings say only child, so a reader cannot see that tn z8at's first reading is unique as the only one of his kind and the second is the Father's only begotten."
+  },
+  {
+   "id": "Jhn.3.16.n4",
+   "status": "says-more-than-its-source",
+   "why": "tw perish speaks of being separated from the people of God and only of what the word often means in the New Testament, while the note says separated from God and applies it to this verse."
+  },
+  {
+   "id": "Jhn.3.21.n2",
+   "status": "takes-a-side",
+   "why": "tn de2j reads en theo as done with God's help, but tq siam reads it as done in obedience to God, and the note gives only the first."
+  },
+  {
+   "id": "Jhn.3.21.n3",
+   "status": "takes-a-side",
+   "why": "The Greek has no quotation marks and where Jesus' words to Nicodemus end is read differently (many end them at 3:15), yet the note says they are held to end here with no other reading."
+  }
+ ],
+ "missing_says_the_checker": [
+  {
+   "ref": "Jhn.3.21",
+   "what": "That the Greek has no quotation marks, so whether 3:16-21 are Jesus' words or the writer's comment is read in more than one way."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "A sourced plain meaning of world here as the people who live in it (tn uxc2), which the reader meets first in this verse."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "A sourced meaning of perish that stays within what tw perish says."
+  }
+ ]
+}

@@ -60,7 +60,9 @@ def load(passage):
 def main(argv=None):
     a = argv or sys.argv[1:]
     passage, run = a
-    with open(os.path.join(textio.ROOT, 'mts', 'pilot', 'context', passage + '.json'), encoding='utf8') as f:
+    with open(os.path.join(run, 'run.json'), encoding='utf8') as f:
+        man = json.load(f)
+    with open(os.path.join(textio.ROOT, 'mts', man['context']), encoding='utf8') as f:  # the context of the base text the run used
         ctx = json.load(f)
     with open(os.path.join(run, 'outputs', '01-source-reader.json'), encoding='utf8') as f:
         brief = json.load(f)

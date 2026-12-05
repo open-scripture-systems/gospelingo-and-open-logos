@@ -39,6 +39,46 @@ class Files(unittest.TestCase):
             self.assertTrue(all(n['sources'] for n in g['notes']))
 
 
+class EveryRun(unittest.TestCase):
+    """Every committed run of the pipeline: files and log agree, nothing is lost, and a withheld hand-over holds no text."""
+
+    def runs(self):
+        base = os.path.join(MTS, 'pilot', 'runs')
+        return [os.path.join(base, n) for n in sorted(os.listdir(base)) if os.path.exists(os.path.join(base, n, 'log.jsonl'))]
+
+    def test_log_and_files_agree(self):
+        self.assertGreater(len(self.runs()), 3)
+        for run in self.runs():
+            self.assertEqual(pl.verify(run), [], run)
+            refused = sum(not e['accepted'] for e in pl.read_log(run))
+            kept = os.listdir(os.path.join(run, 'refused')) if os.path.isdir(os.path.join(run, 'refused')) else []
+            self.assertEqual(len(kept), refused, run)
+
+    def test_hand_overs(self):
+        import run_report
+        seen = 0
+        for run in self.runs():
+            path = os.path.join(run, 'HANDOVER.json')
+            if not os.path.exists(path):
+                continue
+            seen += 1
+            h = pl.load(path)
+            self.assertEqual(h['withheld'], bool(run_report.gate(run)[0]), run)
+            if h['withheld']:  # no verse and no piece of one: questions and reasons quote the draft
+                import re
+                self.assertEqual(h['verses'], [], run)
+                dump = json.dumps({k: v for k, v in h.items() if k not in ('label', 'language', 'numbers')}, ensure_ascii=False)
+                for v in pl.current_verses(run):
+                    for clause in re.split(r'[。、]', v['text']):
+                        if len(clause) > 5:
+                            self.assertNotIn(clause, dump, run)
+            ed = pl.output(run, 'editor')
+            self.assertEqual(sorted(d['finding'] for d in ed['decisions']), sorted(f['finding'] for f in pl.finding_list(run)), run)
+            if ed['edits']:  # what an editor changed was read again by somebody else
+                self.assertEqual({e['ref'] for e in ed['edits']}, {e['ref'] for e in pl.output(run, 'recheck')['edits']}, run)
+        self.assertEqual(seen, 3)
+
+
 class NagoyaRun(unittest.TestCase):
     """The committed run: intact, honest about itself, and held back while its own checkers object."""
     RUN = os.path.join(MTS, 'pilot', 'runs', 'Jhn.3.16-21.ja-nagoya')
@@ -82,9 +122,99 @@ class NagoyaRun(unittest.TestCase):
             d = copy.deepcopy(real(run, rid))
             if rid == 'dialect-checker':
                 d['forms'][0].update(status='described-for-another-place', ref='1-2')  # a reference nobody can resolve must not let it through
+            if rid == 'accuracy-checker':
+                d['units'][0]['status'] = 'missing'
             return d
         with mock.patch.object(pl, 'output', with_changes):
-            self.assertEqual(len({s['id'] for s in run_report.gate(self.RUN)[0]} - stops), 1)
+            new = [s['id'] for s in run_report.gate(self.RUN)[0] if s['id'] not in stops and 'doctrine' not in s['id']]
+        self.assertEqual(sorted(i.split('-')[0] for i in new), ['accuracy', 'place'])
+
+    def test_a_persons_decision_settles_only_its_own_point_and_only_after_a_new_reading(self):
+        import run_report, shutil
+        for name in ('Jhn.3.14-21.ja-nagoya', 'Jhn.3.14-21.ja-mikawa-west'):
+            src = os.path.join(MTS, 'pilot', 'runs', name)
+            before = {v['ref']: v['text'] for v in pl.current_verses(src, person=False)}
+            now = {v['ref']: v['text'] for v in pl.current_verses(src)}
+            self.assertEqual([r for r in now if now[r] != before[r]], ['Jhn.3.19'])
+            self.assertEqual(now['Jhn.3.19'], before['Jhn.3.19'].replace('悪かった', '悪だった'))
+            self.assertEqual(run_report.gate(src)[0], [])
+            with tempfile.TemporaryDirectory() as d:
+                run = os.path.join(d, name)
+                shutil.copytree(src, run)
+                path = pl.output_path(run, 'recheck-person')
+                a = pl.load(path)
+                os.remove(path)
+                self.assertIn('decision-Jhn.3.19', [s['id'] for s in run_report.gate(run)[0]])  # nobody has read the change again
+                a['edits'][0]['verdict'] = 'worse'
+                pl.dump(a, path)
+                stops = [s['id'] for s in run_report.gate(run)[0]]
+                self.assertIn('decision-Jhn.3.19', stops)
+                self.assertIn('accuracy-checker-12', stops)
+                with self.assertRaises(ValueError):  # a second decision is a new run
+                    pl.decide(run, pl.person_edits(run))
+            self.assertEqual(pl.settled_disagreements(src), {'D10'})
+            h = pl.load(os.path.join(src, 'HANDOVER.json'))
+            self.assertEqual((len(h['questions_for_people']), [q for q in h['questions_for_people'] if q['id'] == 'D10']), (11, []))
+            with open(os.path.join(src, 'SHEET.html'), encoding='utf-8') as f:
+                self.assertNotIn('悪かった', f.read())
+            self.assertIn('not checked by people', h['status'])
+            self.assertIn('one wording was chosen', h['human_review'])
+            self.assertTrue(all('not checked by people' in v['status'] for v in h['verses']))
+
+    def test_a_decision_that_changes_more_than_it_says_is_refused(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as d:
+            run = os.path.join(d, 'r')
+            shutil.copytree(self.RUN, run)
+            v = copy.deepcopy(pl.current_verses(run)[3])
+            data = {'said_by': 'reader 7', 'date': '2026-12-05', 'how': 'h', 'decision': 'd', 'revised_verses': [dict(v, text=v['text'].replace('悪かった', '悪だった') + 'また。')],
+                    'edits': [{'ref': v['ref'], 'before': '悪かった', 'after': '悪だった', 'because_of': ['doctrine-reader-999']}]}
+            problems = ' '.join(pl.decide(run, data))
+            self.assertIn('only this change', problems)
+            self.assertIn('unknown findings', problems)
+            self.assertTrue(pl.decide(run, dict(data, said_by='Claude')))
+            self.assertIsNone(pl.person_edits(run))
+
+    def test_nobody_can_judge_a_persons_no_away(self):
+        import run_report
+        ok = {'why': 'w', 'who': 'Ai Suzuki', 'date': '2026-12-05'}
+        for i in ('person-rejected-Jhn.3.16', 'people-disagree-Jhn.3.16', 'planted'):
+            with self.assertRaises(ValueError):
+                run_report.gate(self.RUN, {i: ok})
+
+    def test_a_verse_in_two_drafts_can_be_answered_in_both(self):
+        import csv, review
+        for passage in ('Jhn.3.16-21', 'Jhn.3.14-21'):
+            with tempfile.TemporaryDirectory() as d:
+                sheet = review.write_sheet(passage, 'ja-nagoya', os.path.join(d, 's.csv'))
+                with open(sheet, encoding='utf-8-sig', newline='') as f:
+                    rows = list(csv.DictReader(f))
+                for r in rows:
+                    r.update(judged='sound', decision='accept', date='2026-12-05', reviewer_name='reader 7')
+                with open(sheet, 'w', encoding='utf-8-sig', newline='') as f:
+                    w = csv.DictWriter(f, fieldnames=review.COLUMNS)
+                    w.writeheader()
+                    w.writerows(rows)
+                added, refused = review.import_sheet(sheet, os.path.join(d, 'x.jsonl'))
+                self.assertEqual((len(added), refused), (len(rows), []), passage)
+
+    def test_the_sheet_asks_first_what_holds_the_draft_back_and_what_nobody_confirmed(self):
+        import family_pages, run_report
+        run = os.path.join(MTS, 'pilot', 'runs', 'Jhn.3.14-21.ja-mikawa-west')
+        self.assertEqual(run_report.first_questions(self.RUN), ('D1', 'D10', 'D8'))
+        self.assertIn('data-k="D10"', family_pages.marking_sheet(self.RUN, family_pages.questions_of(self.RUN), ('D10',)).split('<details>')[0])
+        page = family_pages.marking_sheet(run, family_pages.questions_of(run))
+        head = page.split('<details>')[0]
+        for want in ('data-k="W1"', 'data-k="W2"', 'data-k="W4"'):
+            self.assertIn(want, head)
+        self.assertIn('例：西三河1', page)
+        with self.assertRaises(ValueError):
+            family_pages.marking_sheet(self.RUN + '.planted', [])
+
+    def test_the_sentence_page_reads_back_without_its_title(self):
+        import family_pages
+        got = family_pages.read_sentences('s01 :  / 雨が降っとる\n呼び名と日付: 名古屋1\u30002026-12-06')
+        self.assertEqual((got['answers'], got['code'], got['date'], got['not_read']), ({'s01': {'answer': '雨が降っとる'}}, '名古屋1', '2026-12-06', []))
 
     def test_a_run_with_planted_errors_gives_out_nothing(self):
         import run_report

@@ -1,0 +1,113 @@
+{
+ "what_i_understood": "Somebody called 人の子 has to be lifted up high, the way Moses lifted a snake in the desert, so that anyone who believes in him will not be ruined but have life that does not end. God loved the world so much that he gave his own only son. He sent the son not to judge the world but so the world would be saved through him. Whoever believes is not judged, but whoever does not believe is already judged. People preferred darkness to light because their deeds were bad, and they avoid the light so their deeds are not shown up, while the one who does what is true comes to the light.",
+ "findings": [
+  {
+   "id": "A1",
+   "ref": "3",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "神さまは、そんなふうに世の中を愛したで",
+   "problem": "そんなふうに points back to the previous sentence, the snake being lifted up high. A listener hears that God loved the world in that same way, like the snake episode, not that he loved it so much that he gave his son. The sense of 'so much' is lost.",
+   "evidence": "Sentence 1 ends with 「そんなふうに高く上げられなければならん」 and sentence 3 reuses the identical 「そんなふうに」 right after it, so the listener links the two."
+  },
+  {
+   "id": "A2",
+   "ref": "3",
+   "category": "tone-light",
+   "severity": "major",
+   "draft_words": "自分の子を、ひとり子をくれたんだ",
+   "problem": "くれる is the everyday word for handing over a gift or a snack. Said in plain home speech it makes giving the only son sound casual, like passing something across the table, and it also hints that the son was given to the speaker. The weight of giving up a son is gone.",
+   "evidence": "「くれた」 is the plain form used for small gifts in family talk; the sentence ends with 「んだ」 in the same easy tone."
+  },
+  {
+   "id": "A3",
+   "ref": "4",
+   "category": "laughable",
+   "severity": "major",
+   "draft_words": "世の中をさばくためじゃなくて",
+   "problem": "さばく is also the word for filleting a fish or selling off stock. Read aloud with no kanji, 世の中をさばく can sound like cutting up the world or dealing it off. Nobody sees the kanji when it is heard.",
+   "evidence": "「さばく」 appears in sentence 4, and 「さばかれん」 and 「さばかれとる」 repeat it in sentence 5, so the homophone is heard four times."
+  },
+  {
+   "id": "A4",
+   "ref": "3",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "世の中を愛したで",
+   "problem": "世の中 means society, the times, the affairs of daily life. A grandmother hears that God loved how things are in society, or the age, not the people of the earth. Loving 世の中 also sounds odd, since the same word is used for complaints.",
+   "evidence": "世の中 is repeated in sentences 3, 4 and 4 again: 「世の中が、［神さまの子］を通して救われる」, where a society is saved, not people."
+  },
+  {
+   "id": "A5",
+   "ref": "3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまは自分の子を世の中に送ったんだ",
+   "problem": "To someone who thinks of many gods, 神さま having a son sounds like one of the kami with a descendant, who is sent down to earth. Nothing says this is the one God who made everything, and 神さま is also the everyday word for a local shrine kami.",
+   "evidence": "「神さま」 is used with no explanation in sentences 3, 4, 5 and 8; the note about the one God is only allowed in notes, which the listener does not hear."
+  },
+  {
+   "id": "A6",
+   "ref": "2",
+   "category": "tone-light",
+   "severity": "major",
+   "draft_words": "滅びてまうんじゃなくて",
+   "problem": "てまう in Nagoya speech carries a note of 'oops, it ended up like that', a mishap. 滅びてまう makes perishing sound like a small accident or a pity, not a grave loss. Next to the plain 永遠のいのち it also invites a karma hearing: life that keeps going, as in rebirth.",
+   "evidence": "「滅びてまうんじゃなくて、永遠のいのちを持つためだ」 appears in both sentence 2 and sentence 3."
+  },
+  {
+   "id": "A7",
+   "ref": "5",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "でも、信じとらん人は、もうさばかれとる。",
+   "problem": "In a calm home voice this is a verdict against whoever is listening. A family member who does not believe hears 'you are already condemned', a threat. A karma listener hears that they are already punished for something done before. There is no warmth in the sentence to soften it.",
+   "evidence": "「もうさばかれとる」 follows directly after 「さばかれん」 with only 「でも」, and ends with 「信じとらんからだ」, a flat reason that sounds like a charge."
+  },
+  {
+   "id": "A8",
+   "ref": "6",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "光が世の中に来とる。",
+   "problem": "Nobody is named. A listener hears daylight or sunrise coming into the world, or perhaps a light bulb. It is not clear that the light is a person who came. 来とる also says it is here now, not that he came once and is here.",
+   "evidence": "「光」 is never tied to 神さまの子 anywhere in sentences 6, 7 and 8, and no bracketed word is added."
+  },
+  {
+   "id": "A9",
+   "ref": "7",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "悪いことをしとる人はだれでも、光を憎むからだ。",
+   "problem": "The sweeping 'everyone who does wrong hates the light' sounds like an accusation aimed at the person at the table. 暴かれんように is also a harsh, hard word: 暴く is for exposing a crime, and a listener may catch it as 暴れる, being violent.",
+   "evidence": "「自分の行いが暴かれんように、光のほうには来ん」 uses 暴かれん, which sounds close to 暴れん."
+  },
+  {
+   "id": "A10",
+   "ref": "8",
+   "category": "unsayable",
+   "severity": "major",
+   "draft_words": "神さまにあって行われたものだと、はっきり見えるようになるためだ。",
+   "problem": "神さまにあって is written-style and cannot be heard clearly in home speech: it can be taken as 'was at God's place' or 'God was in it'. 真理を行う is also abstract, since 真理 sounds like philosophy and 行う is formal. Who sees, and who does the seeing, is not clear.",
+   "evidence": "「真理を行う人は、光のほうに来る」 and 「神さまにあって行われたもの」 are the only formal, non-spoken phrases in the whole text, against the casual 「来とる」 and 「しとる」."
+  },
+  {
+   "id": "A11",
+   "ref": "1",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "人の子も、そんなふうに高く上げられなければならん。",
+   "problem": "人の子 is heard as 'a person's child', and 高く上げる sounds like hoisting something up like a flag, or raising a hand. The listener has no way to know that this is about a death on a cross, and the snake on a pole is a puzzle to anyone who has not read it.",
+   "evidence": "「モーセが荒れ野で蛇を高く上げた」 comes first with no setting, and 「人の子」 is not explained in the text."
+  },
+  {
+   "id": "A12",
+   "ref": "2",
+   "category": "unclear-who",
+   "severity": "question",
+   "draft_words": "それは、［人の子］を信じる人ならだれでも、滅びてまうんじゃなくて、永遠のいのちを持つためだ。",
+   "problem": "The square brackets cannot be said aloud, so the added 人の子 is read as the plain words. The same clause is then said again in sentence 3 almost word for word, and a listener thinks the reader skipped back or repeated by mistake.",
+   "evidence": "Sentence 2 and the second half of sentence 3 are the same except for 人の子 and 「そのひとり子」."
+  }
+ ]
+}

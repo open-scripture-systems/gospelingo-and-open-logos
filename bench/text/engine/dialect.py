@@ -87,8 +87,10 @@ def parse_answers(text, now):
     import review
     who, out, other, problems = '', [], [], []
     lines = [x for x in text.splitlines() if x.strip()]
-    for n, line in enumerate(lines[1:], 2):  # the first line is the title of the sheet
+    for n, line in enumerate(lines, 1):
         key, sep, rest = line.partition(':')
+        if n == 1 and not sep:  # the title of the sheet; pasted text can also begin with an answer
+            continue
         key, rest = key.strip(), rest.strip()
         m = re.match(r'^([1-3]?[A-Z][a-z]{1,2}\.\d+\.\d+)#([0-9a-f]{8})( 録音)?$', key)
         if key == '呼び名と日付':
@@ -104,7 +106,7 @@ def parse_answers(text, now):
                 if mark.strip() and mark.strip() not in ANSWERS:
                     problems.append('line %d: %r is not one of %s' % (n, mark.strip(), '、'.join(ANSWERS)))
                 out.append({'ref': ref, 'answer': ANSWERS.get(mark.strip(), 'no mark'), 'comment': comment.strip()})
-        elif sep and re.match(r'^(D\d+|全体)$', key):
+        elif sep and re.match(r'^([DW]\d+|全体)$', key):
             other.append({'about': key, 'answer': rest.lstrip('/').strip()})
         else:
             problems.append('line %d is not understood: %s' % (n, line))

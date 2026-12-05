@@ -41,5 +41,5 @@ goes to that church's leaders first.
 
 各行は一節です。`judged` に、何を見たかを書いてください（`sound` ことばの自然さ、`meaning` 意味、`doctrine` 教理、`church use` 教会での使用）。`decision` に `accept`（そのまま）、`change`（修正）、`reject`（不採用）のどれかを書いてください。
 `change` のときは `verse_after` に修正した訳文を、`change` と `reject` のときは `reason` に理由を書いてください。
-`date` は決めた日（例 2026-12-01）、`reviewer_name` はご自分の名前を、ご自身で入力してください。
+`date` は決めた日（例 2026-12-01）、`reviewer_name` はご自分の名前を、ご自身で入力してください（名前を出せないときは、ご自分で決めた呼び名でかまいません）。
 ほかの列は変えないでください。これは下書きであり、聖書本文ではありません。

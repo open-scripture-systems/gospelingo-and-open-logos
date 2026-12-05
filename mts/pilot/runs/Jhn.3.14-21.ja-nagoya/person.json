@@ -1,0 +1,140 @@
+{
+ "said_by": "the project's owner",
+ "date": "2026-12-04",
+ "how": "chosen in the session between two options (悪だった, or 悪かった with a note on its weight); the session typed it in",
+ "decision": "\"Their works were evil\" (John 3:19) is 行いが悪だった in the home editions, because 行いが悪かった can be heard as bad manners.",
+ "edits": [
+  {
+   "ref": "Jhn.3.19",
+   "before": "悪かったからだ",
+   "after": "悪だったからだ",
+   "because_of": [
+    "accuracy-checker-12",
+    "doctrine-reader-4"
+   ]
+  }
+ ],
+ "revised_verses": [
+  {
+   "ref": "Jhn.3.19",
+   "text": "そのさばきというのは、こういうことだ。光が世の中に来とる。そして、人々は、光よりも闇のほうを愛した。その人たちの行いが、悪だったからだ。",
+   "added": [],
+   "notes": [
+    "イエスは、自分のことを世の中の光だと言っている（ヨハネ8章12節）。",
+    "「愛した」は、16節の「神さまは世の中を愛した」と同じ言葉だ。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart and nothing is added; その人たちの stands for 'their'.",
+     "concern": "The content of the judgment follows after こういうことだ as separate sentences; check that it is heard as what the judgment is."
+    }
+   ],
+   "uncertain": [
+    "こういうことだ takes hoti as 'that'. Other option: 'because the light has come', with から.",
+    "来とる says that the light came and is here. Other option: 来た, which can sound as if it has gone again.",
+    "そして keeps the plain Greek 'and'. Other option: それなのに, which explains the shock that the Greek leaves to the listener.",
+    "光よりも闇のほうを can be 'rather than' or 'more than', as in the Greek.",
+    "人々 is clear but a little written. Other option: 人は.",
+    "行いが悪い is also a light everyday phrase, used for small faults or bad luck. A speaker says whether 'evil' is still heard with its weight. Other option: 悪い行いだった, with the same listed words."
+   ],
+   "term_map": [
+    {
+     "strong": "G2920",
+     "words_in_draft": [
+      "さばき"
+     ]
+    },
+    {
+     "strong": "G5457",
+     "words_in_draft": [
+      "光",
+      "光"
+     ]
+    },
+    {
+     "strong": "G2064",
+     "words_in_draft": [
+      "来とる"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛した"
+     ]
+    },
+    {
+     "strong": "G0444",
+     "words_in_draft": [
+      "人々"
+     ]
+    },
+    {
+     "strong": "G4655",
+     "words_in_draft": [
+      "闇"
+     ]
+    },
+    {
+     "strong": "G4190",
+     "words_in_draft": [
+      "悪だった"
+     ]
+    },
+    {
+     "strong": "G2041",
+     "words_in_draft": [
+      "行い"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "δέ",
+     "words_in_draft": "その"
+    },
+    {
+     "greek": "ὅτι",
+     "words_in_draft": "こういうことだ"
+    },
+    {
+     "greek": "καὶ",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "ἢ",
+     "words_in_draft": "よりも"
+    },
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "からだ"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "来とる",
+     "standard": "来ている",
+     "reference": "F04",
+     "sure": "sourced",
+     "respectful_alternative": "来てみえる",
+     "why": "The state that remains: the light came and is here. The respectful form (F19) would fit only if the light is heard as the Son, and it would settle that question."
+    },
+    {
+     "form": "からだ",
+     "standard": "からだ",
+     "reference": "F13",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "から is also the normal word in Nagoya; 悪かったで at the end would leave the sentence hanging."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "forms": [
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": "「さばかれん」と聞いて、「さばかれることがない」と分かりますか。「さばくことができない」や「さばいてはいけない」に聞こえませんか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じん",
+   "standard": "信じない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": "「信じん人」は、耳で聞いてすぐ分かりますか。家ではどう言いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": "「もうさばかれとる」は、「もうさばきが決まっていて、今もそのままだ」と聞こえますか。それとも「今さばかれている最中だ」と聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "M05",
+   "question_for_a_speaker": "「信じとらん」は、岡崎や安城のあたりで、60歳くらいの人がふつうに言いますか。（資料では、西三河については推測です。）"
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": "「光が世の中に来とる」は、「もう来て、今ここにある」と聞こえますか。光についても「来とる」と言いますか。"
+  },
+  {
+   "ref": "6",
+   "form": "悪かったで",
+   "standard": "悪かったから",
+   "status": "shared-with-neighbors",
+   "source": "M08",
+   "question_for_a_speaker": "「自分たちの行いが悪かったで。」と、文の終わりに「で」を置いて理由を言いますか。途中で切れたように聞こえませんか。（資料にあるのは「だで」「来たで」の例です。「悪かったで」や、文の終わりに置く形の例はありません。）"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": "「悪いことをしとる人」は、ふだんからそうしている人のことに聞こえますか。今しているところの人だけに聞こえますか。"
+  },
+  {
+   "ref": "7",
+   "form": "憎んどって",
+   "standard": "憎んでいて",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": "「憎んどって、光のほうへ来ん」と、「どって」で文をつなぎますか。言いにくくないですか。（資料にあるのは「とる」「とった」で、「どって」とつなぐ形の例はありません。）"
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": "「光のほうへ来ん」は「こん」と読みますか。まじめな話の中でも自然に聞こえますか。"
+  },
+  {
+   "ref": "7",
+   "form": "あばかれんように",
+   "standard": "あばかれないように",
+   "status": "shared-with-neighbors",
+   "source": "M07",
+   "question_for_a_speaker": "「あばかれんように」と言いますか。「あばかれないように」のほうがふつうですか。（資料では、この形は推測です。）"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "5",
+   "what": "Eight of the ten dialect forms stand in two lines: line 5 (さばかれん, 信じん, さばかれとる, 信じとらん) and line 7 (しとる, 憎んどって, 来ん, あばかれんように).",
+   "why": "Each form is one the reference allows, but the density may draw attention to the endings. Question for a speaker: 5行目と7行目を声に出して読むと、「ん」や「とる」が多すぎて、笑ってしまったり、わざとらしく感じたりしませんか。"
+  },
+  {
+   "ref": "5",
+   "what": "All dialect forms are in lines 5 to 7. Lines 1 to 4 and line 8 have none.",
+   "why": "The voice may seem to change halfway. The local forms also fall only on the part about judgment, darkness and bad deeds, while the part about God's love stays standard. Question for a speaker: 1行目から4行目と、5行目から7行目は、同じ人が話しているように聞こえますか。さばきや悪いことの話だけが方言になっていて、いやな感じはしませんか。"
+  },
+  {
+   "ref": "6",
+   "what": "The sentence ends on the reason ending: 悪かったで。",
+   "why": "A short dialect ending left alone at the end of a serious sentence is easy to notice. The reference does not say how it sounds there. Question for a speaker: 「悪かったで。」で終わると、重い話なのに、軽く聞こえたり、言いわけに聞こえたりしませんか。"
+  },
+  {
+   "ref": "1",
+   "what": "The whole text, lines 1 to 8. None of the famous endings じゃん, だら, りん occurs, and there is no のん, no stage form and no sound spelling.",
+   "why": "The listed caricature marker (C1) is not met. A risk remains: the reference reports that a Mikawa Bible verse on a postcard made people in one church laugh on sight, and no speaker has checked this draft. Question for a speaker: 全体を声に出して読んで、60歳くらいの西三河の人が、家でまじめに話しているように聞こえますか。それとも、方言のまねのように聞こえて、笑ってしまいますか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "1",
+   "words": "そうやって上げられる必要がある",
+   "question_for_a_speaker": "「そうやって」と「必要がある」は、家で話すときの言い方ですか。書いた文のように聞こえるなら、どう言いますか。"
+  },
+  {
+   "ref": "2",
+   "words": "滅びるんじゃなくて",
+   "question_for_a_speaker": "「滅びるんじゃなくて」は、このままで自然ですか。「滅びんで」や「滅びずに」など、ほかの言い方をしますか。"
+  },
+  {
+   "ref": "2",
+   "words": "永遠のいのちを持つためだ",
+   "question_for_a_speaker": "「持つためだ」と、家で話すときに言いますか。目的を言うとき、ほかの言い方がありますか。"
+  },
+  {
+   "ref": "3",
+   "words": "というのも",
+   "question_for_a_speaker": "3行目、4行目、7行目は「というのも」で始まります。家で話すときに言いますか。言わないなら、理由を話しはじめるとき、どう言いますか。"
+  },
+  {
+   "ref": "3",
+   "words": "愛したんだ",
+   "question_for_a_speaker": "「愛したんだ」は、このままで自然ですか。「愛しただ」のように「ん」を入れない言い方を、今もしますか。すると、まじめに聞こえますか。（資料 M16 には、「の」を言わないことが多いとあります。）"
+  },
+  {
+   "ref": "3",
+   "words": "それで",
+   "question_for_a_speaker": "3行目と6行目の「それで」は、このままでいいですか。「ほいで」や「ほいだで」と言いますか。それだと、くだけすぎますか。（資料 M10）"
+  },
+  {
+   "ref": "4",
+   "words": "さばくためじゃなくて、救われるためだ",
+   "question_for_a_speaker": "4行目には方言の形が一つもありません。家の人に話すとしたら、どこか変えますか。"
+  },
+  {
+   "ref": "5",
+   "words": "けど",
+   "question_for_a_speaker": "5行目と8行目の「けど」は、このままでいいですか。「けんど」は、もっと年上の人の言い方ですか。（資料 M11）"
+  },
+  {
+   "ref": "5",
+   "words": "信じとらんからだ",
+   "question_for_a_speaker": "ここは「からだ」で、6行目は「悪かったで」です。同じ人が両方言いますか。ここも「信じとらんでだ」や「信じとらんもんで」などと言いますか。"
+  },
+  {
+   "ref": "6",
+   "words": "そのさばきというのは、こういうことだ",
+   "question_for_a_speaker": "「というのは、こういうことだ」は、家で話すときの言い方ですか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "7",
+   "words": "ようにだ",
+   "question_for_a_speaker": "7行目と8行目は「ようにだ」で終わります。話すときに、こう終わりますか。終わらないなら、どう言いますか。"
+  },
+  {
+   "ref": "8",
+   "words": "神さまにあって行われたものだと、はっきり見えるように",
+   "question_for_a_speaker": "耳で聞いて、すぐ分かりますか。「見える」が、「いらっしゃる」の意味の「みえる」に聞こえることはありませんか。（資料 M17）"
+  }
+ ]
+}

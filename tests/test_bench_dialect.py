@@ -64,6 +64,10 @@ class Naturalness(unittest.TestCase):
         self.assertEqual(got['other_answers'], [{'about': 'Jhn.3.16', 'recording': '録音 1', 'rater': '名古屋1', 'date': '2026-12-05'},
                                                 {'about': 'D1', 'answer': '神さまの子だと思った', 'rater': '名古屋1', 'date': '2026-12-05'}])
 
+    def test_pasted_without_its_title_the_first_answer_still_counts(self):
+        new, other, problems = dialect.parse_answers(SHEET.split('\n', 1)[1], W)
+        self.assertEqual((problems, new[0]['ref'], new[0]['answer']), ([], 'Jhn.3.16', 'would-say'))
+
     def test_the_sheet_needs_a_code_a_date_known_marks_and_the_wording_that_stands(self):
         for bad, why in ((SHEET.replace('名古屋1', ''), 'no speaker'), (SHEET.replace('名古屋1', 'Claude Opus'), 'no speaker'),
                          (SHEET.replace('2026-12-05', ''), 'no date'), (SHEET.replace('言わない', '最高'), 'is not one of'),
@@ -131,7 +135,7 @@ class Result(unittest.TestCase):
             if 'dialect' in meta:
                 d = r['dimensions']['target_context']['dialect']
                 self.assertEqual(set(d), {'mixing', 'naturalness', 'meaning_agreement'})
-                self.assertEqual(d['meaning_agreement']['answered_for_both_by_the_same_person'], {'Jhn.3.16-21': 0})
+                self.assertEqual(d['meaning_agreement']['answered_for_both_by_the_same_person'], {q: 0 for q in meta['passage_checks']})
                 self.assertIn('human only', d['naturalness']['method'])
                 self.assertNotIn('score', json.dumps(list(d['naturalness'])))
 

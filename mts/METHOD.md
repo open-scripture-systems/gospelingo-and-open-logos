@@ -170,7 +170,7 @@ an older draft is refused and a decision on an older draft does not count for a 
 
 **A reviewer's name is written only by their own hand.** Sheets are written with the name empty, the tool has no
 option to supply a name, and the importer refuses an empty name. It also refuses a few names that are wholly a tool's, which catches slips and proves nothing. One blank
-sheet per draft is in `pilot/review/`; no decision exists yet (`mts/review.py status`: 0 of 80 draft verses, 74 of the first pilot and 6 of Nagoya).
+sheet per draft is in `pilot/review/`; no decision exists yet (`mts/review.py status`: no verse of the 96 drafted has an answer).
 
 ## Home-language texts (2026-12-04)
 
@@ -184,6 +184,12 @@ John 3:16-21 is the first passage for a home language, Nagoya speech. What is di
   caricature, what no source says. `dialects/ja-mikawa-west.json` is prepared the same way for West Mikawa.
 - **The run** is in `pilot/runs/Jhn.3.16-21.ja-nagoya` with every prompt and answer; `REPORT.md` there shows the draft beside the Freedom Bible. 86 findings,
   no word changed, 12 open questions. It is **withheld** from any page until a person has answered the ones about the Son and about "in God".
+- **The second runs** are John 3:14-21, for Nagoya and for West Mikawa (`pilot/runs/Jhn.3.14-21.*`). They start two verses earlier, because "so" in 3:16 points back to the
+  Son of Man being lifted up. The doctrine reader has no serious point left about the Son or about "in God"; it
+  still asks whether 人の子 is heard as a title. Those wordings follow a model's recommendation that no person has confirmed. The accuracy checker calls 35 of 38 pieces of meaning kept in the Nagoya
+  draft and 37 of 38 in the Mikawa one. Both were withheld for one word: 行いが悪かった for "their works were evil" can be heard as bad manners. The project's
+  owner chose 行いが悪だった on 2026-12-04. A new reader with the Greek called the change better in both drafts, and the gate opened. That is a decision about one word: no speaker and no
+  reader of Greek has checked either draft, and the label says so. In the Mikawa draft every dialect form is shared with Nagoya: nothing in it would tell a listener that it is Mikawa, and that is what the published descriptions allow.
 - **The other product**, notes beside the Freedom Bible, is in `pilot/runs/Jhn.3.16-21.ja-nagoya.commentary`.
 - **Local guides** (`guides/`) carry what is about the reader's own place, apart from the text and apart from the notes on the passage.
 - **No person has read any of it.** The pages for the family are `SHEET.html` and `SENTENCES.html` in the run folder.

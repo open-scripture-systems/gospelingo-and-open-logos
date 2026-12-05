@@ -1,0 +1,990 @@
+{
+ "decisions": [
+  {
+   "finding": "shape-and-terms-1",
+   "decision": "not-a-problem",
+   "reason": "The three words 来とる, 来る and 来ん are forms of the one verb 来る, so the repeated ἔρχομαι is heard three times as P4 asks."
+  },
+  {
+   "finding": "shape-and-terms-2",
+   "decision": "not-a-problem",
+   "reason": "The negative is part of なければならん, the normal Japanese phrase for must (δεῖ), so no negation was added to the meaning."
+  },
+  {
+   "finding": "back-translator-1",
+   "decision": "not-a-problem",
+   "reason": "荒れ野 is the listed key term for ἔρημος (P3), and the back-translation came out as wilderness, which is the sense of the Greek."
+  },
+  {
+   "finding": "back-translator-2",
+   "decision": "open-disagreement",
+   "reason": "D1: whether 人の子 is heard as a title or as someone's child is for a speaker to say."
+  },
+  {
+   "finding": "back-translator-3",
+   "decision": "not-a-problem",
+   "reason": "The back-translation has must be lifted up, so the strength of δεῖ came through, and the negative ん is sourced (F06)."
+  },
+  {
+   "finding": "back-translator-4",
+   "decision": "open-disagreement",
+   "reason": "D3: what てまう adds to 滅びる is the question of that disagreement."
+  },
+  {
+   "finding": "back-translator-5",
+   "decision": "not-a-problem",
+   "reason": "Eternal and everlasting say the same here, and 永遠の and いのち are the listed renderings of αἰώνιος and ζωή (P3)."
+  },
+  {
+   "finding": "back-translator-6",
+   "decision": "open-disagreement",
+   "reason": "D4: who is heard in the word 神さま is the question of that disagreement."
+  },
+  {
+   "finding": "back-translator-7",
+   "decision": "open-disagreement",
+   "reason": "D5: whether 世の中 is heard as the world, as society or as the people in it is the question of that disagreement."
+  },
+  {
+   "finding": "back-translator-8",
+   "decision": "not-a-problem",
+   "reason": "The reason particle で on the plain form is sourced for Nagoya (F12), and the back-translation understood it rightly as so he gave."
+  },
+  {
+   "finding": "back-translator-9",
+   "decision": "fixed",
+   "reason": "くれた is replaced by 与えた, which names no receiver, as ἔδωκεν names none (P10)."
+  },
+  {
+   "finding": "back-translator-10",
+   "decision": "open-disagreement",
+   "reason": "D6: how さばく is heard when it is read aloud is the question of that disagreement."
+  },
+  {
+   "finding": "back-translator-11",
+   "decision": "not-a-problem",
+   "reason": "救う is the listed key term for σῴζω (P3), and the back-translation came out as be saved, which is the Greek."
+  },
+  {
+   "finding": "back-translator-12",
+   "decision": "not-a-problem",
+   "reason": "The plain Japanese form さばかれん covers both is not judged and will not be judged, and the brief lists both as possible readings of οὐ κρίνεται."
+  },
+  {
+   "finding": "back-translator-13",
+   "decision": "open-disagreement",
+   "reason": "D8: the use of 信じとらん for both the participle and the perfect is the question of that disagreement."
+  },
+  {
+   "finding": "back-translator-14",
+   "decision": "not-a-problem",
+   "reason": "The Greek has the word name (ὄνομα) with the same openness, 名前 is the listed term (P3), and a note in 3:18 explains believing in the name."
+  },
+  {
+   "finding": "back-translator-15",
+   "decision": "not-a-problem",
+   "reason": "Darkness is an image in the Greek too, and P5 says the text does not explain an image."
+  },
+  {
+   "finding": "back-translator-16",
+   "decision": "not-a-problem",
+   "reason": "行い is the listed key term for ἔργον (P3), and deeds is the sense of the Greek."
+  },
+  {
+   "finding": "back-translator-17",
+   "decision": "open-disagreement",
+   "reason": "D10: how strongly 悪かった is heard is the question of that disagreement."
+  },
+  {
+   "finding": "back-translator-18",
+   "decision": "open-disagreement",
+   "reason": "D9: whether 暴かれん is caught by ear is part of the question in that disagreement."
+  },
+  {
+   "finding": "back-translator-19",
+   "decision": "not-a-problem",
+   "reason": "来ん is the sourced plain negative of 来る (F06), and the back-translation has do not come, which is the Greek."
+  },
+  {
+   "finding": "back-translator-20",
+   "decision": "open-disagreement",
+   "reason": "D11: whether 真理を行う is understood when heard is part of that disagreement."
+  },
+  {
+   "finding": "back-translator-21",
+   "decision": "open-disagreement",
+   "reason": "D11: how 神さまにあって is heard is part of that disagreement."
+  },
+  {
+   "finding": "back-translator-22",
+   "decision": "not-a-problem",
+   "reason": "The Greek φανερωθῇ is passive and does not say who sees either, so naming someone would add to the text (P10)."
+  },
+  {
+   "finding": "accuracy-checker-1",
+   "decision": "fixed",
+   "reason": "くれた is replaced by 与えた, so the verb no longer says that the receiver is the speaker's side (P10)."
+  },
+  {
+   "finding": "accuracy-checker-2",
+   "decision": "open-disagreement",
+   "reason": "D10: whether 行いが悪かった carries the weight of evil is the question of that disagreement."
+  },
+  {
+   "finding": "accuracy-checker-3",
+   "decision": "open-disagreement",
+   "reason": "D10: both words come from the key-term list, and only a person can change the list (P3)."
+  },
+  {
+   "finding": "accuracy-checker-4",
+   "decision": "fixed",
+   "reason": "くれた is replaced by 与えた, because ἔδωκεν names no receiver and an added one inside the verb cannot be marked (P10)."
+  },
+  {
+   "finding": "accuracy-checker-5",
+   "decision": "open-disagreement",
+   "reason": "D3: the shade that てまう adds in 3:15 is one side of that disagreement."
+  },
+  {
+   "finding": "accuracy-checker-6",
+   "decision": "open-disagreement",
+   "reason": "D3: the same words in 3:16 belong to the same disagreement."
+  },
+  {
+   "finding": "accuracy-checker-7",
+   "decision": "open-disagreement",
+   "reason": "D2: the Greek allows manner, degree or both, so a person decides about そんなふうに."
+  },
+  {
+   "finding": "accuracy-checker-8",
+   "decision": "fixed",
+   "reason": "くれたんだ becomes 与えたんだ, the wording this finding suggests, because the added receiver is in the grammar and cannot be bracketed (P10)."
+  },
+  {
+   "finding": "accuracy-checker-9",
+   "decision": "fixed",
+   "reason": "The sending and the denied purpose are now one sentence under というのも, as in the Greek, so that the for reaches the not (P2)."
+  },
+  {
+   "finding": "accuracy-checker-10",
+   "decision": "open-disagreement",
+   "reason": "D8: the Greek pair supports a matching 信じん, the drafter says it is hard to catch by ear, and a speaker must judge."
+  },
+  {
+   "finding": "accuracy-checker-11",
+   "decision": "open-disagreement",
+   "reason": "D7: the bracketed 神さまの子 follows Q12, and the finding itself asks a person whether it can be left out."
+  },
+  {
+   "finding": "accuracy-checker-12",
+   "decision": "open-disagreement",
+   "reason": "D10: both words are listed key terms, so a stronger word needs a person's decision (P3)."
+  },
+  {
+   "finding": "accuracy-checker-13",
+   "decision": "open-disagreement",
+   "reason": "D10: whether φαῦλος gets a word of its own is a change of the key-term list, which a person makes (P3)."
+  },
+  {
+   "finding": "accuracy-checker-14",
+   "decision": "not-a-problem",
+   "reason": "The third note of 3:21 already gives the because reading of ὅτι, which is what this finding asks for (P11)."
+  },
+  {
+   "finding": "doctrine-reader-1",
+   "decision": "fixed",
+   "reason": "くれた is replaced by 与えた, the wording this finding suggests, because the Greek names no receiver (P10)."
+  },
+  {
+   "finding": "doctrine-reader-2",
+   "decision": "open-disagreement",
+   "reason": "D4: the note stands at the first 神さま in the text (3:16), but whether a note is enough for a listener is for a person to say."
+  },
+  {
+   "finding": "doctrine-reader-3",
+   "decision": "open-disagreement",
+   "reason": "D1: a note already says that Jesus uses 人の子 of himself, and what people hear is asked there."
+  },
+  {
+   "finding": "doctrine-reader-4",
+   "decision": "open-disagreement",
+   "reason": "D10: the question this finding wants to ask speakers about 行いが悪かった is asked there."
+  },
+  {
+   "finding": "adversarial-reader-1",
+   "decision": "open-disagreement",
+   "reason": "D2: the echo of 3:14 and the sense of so much pull in different directions, and the Greek allows both."
+  },
+  {
+   "finding": "adversarial-reader-2",
+   "decision": "fixed",
+   "reason": "The word it objects to, くれた, is replaced by 与えた on the ground of P10; the sentence ending んだ is asked about in D12."
+  },
+  {
+   "finding": "adversarial-reader-3",
+   "decision": "open-disagreement",
+   "reason": "D6: whether さばく is mistaken for cutting up fish or selling off goods is for a speaker to say."
+  },
+  {
+   "finding": "adversarial-reader-4",
+   "decision": "open-disagreement",
+   "reason": "D5: whether 世の中 is heard as people or as society is for a speaker to say."
+  },
+  {
+   "finding": "adversarial-reader-5",
+   "decision": "open-disagreement",
+   "reason": "D4: whether 神さま with only a note is heard as the one God is for a person to say."
+  },
+  {
+   "finding": "adversarial-reader-6",
+   "decision": "open-disagreement",
+   "reason": "D3: whether てまう makes perishing sound like a small mishap is for a speaker to say."
+  },
+  {
+   "finding": "adversarial-reader-7",
+   "decision": "open-disagreement",
+   "reason": "D9: P13 keeps the weight and this role hears a threat, and Q14 is still waiting for a person."
+  },
+  {
+   "finding": "adversarial-reader-8",
+   "decision": "not-a-problem",
+   "reason": "P5 keeps the light an image and does not let the text name a person, a note in 3:19 points to John 8:12, and 来とる says came and is here, which is the Greek perfect ἐλήλυθεν."
+  },
+  {
+   "finding": "adversarial-reader-9",
+   "decision": "open-disagreement",
+   "reason": "D9: the Greek itself says everyone and hates, but how the line and 暴かれん are heard at home is for a speaker to say."
+  },
+  {
+   "finding": "adversarial-reader-10",
+   "decision": "open-disagreement",
+   "reason": "D11: whether the written phrases of 3:21 can be followed by ear is for a speaker to say."
+  },
+  {
+   "finding": "adversarial-reader-11",
+   "decision": "open-disagreement",
+   "reason": "D1: what people hear in 人の子 and 高く上げられ is the question of that disagreement."
+  },
+  {
+   "finding": "adversarial-reader-12",
+   "decision": "not-a-problem",
+   "reason": "The base text itself says the same words in 3:15 and 3:16, and P4 keeps the repetition; brackets mark added words for the eye (P10) and the words are meant to be read aloud."
+  },
+  {
+   "finding": "doctrine-reader-5",
+   "decision": "open-disagreement",
+   "reason": "D1: whether 人の子 is heard as a title is the question of that disagreement."
+  },
+  {
+   "finding": "doctrine-reader-6",
+   "decision": "fixed",
+   "reason": "くれた is replaced by 与えた, so the unmarked to us is gone (P10)."
+  },
+  {
+   "finding": "doctrine-reader-7",
+   "decision": "not-a-problem",
+   "reason": "This role was not shown the notes, and the first note of 3:16 says that 神さま is the one God who made heaven and earth; how the bare word is heard is in D4."
+  },
+  {
+   "finding": "doctrine-reader-8",
+   "decision": "not-a-problem",
+   "reason": "The note on the one God stands in 3:16, one verse before, and covers the same word here; how the bare word is heard is in D4."
+  },
+  {
+   "finding": "doctrine-reader-9",
+   "decision": "not-a-problem",
+   "reason": "The note this answer depends on does exist, in 3:16; how the bare word is heard is in D4."
+  },
+  {
+   "finding": "doctrine-reader-10",
+   "decision": "not-a-problem",
+   "reason": "The note on the one God stands in 3:16 and covers the same word here; how the bare word is heard is in D4."
+  },
+  {
+   "finding": "doctrine-reader-11",
+   "decision": "not-a-problem",
+   "reason": "The third note of 3:14 already points to the cross and to John 12:32-33, and it also gives the sense of honor."
+  },
+  {
+   "finding": "doctrine-reader-12",
+   "decision": "open-disagreement",
+   "reason": "D3: whether the warning has its full weight with てまう is asked there."
+  },
+  {
+   "finding": "doctrine-reader-13",
+   "decision": "open-disagreement",
+   "reason": "D2: the Greek allows manner, degree or both, and the note that gives the second reading is already in 3:16."
+  },
+  {
+   "finding": "doctrine-reader-14",
+   "decision": "not-a-problem",
+   "reason": "This reports that both purposes and the word through are kept, and it names no mistake."
+  },
+  {
+   "finding": "doctrine-reader-15",
+   "decision": "not-a-problem",
+   "reason": "This reports that the judgment is kept at full weight, as P13 asks, and it names no mistake; how the line feels at home is in D9."
+  },
+  {
+   "finding": "doctrine-reader-16",
+   "decision": "not-a-problem",
+   "reason": "This reports that the images, the repeated 愛した and the word for people are kept; its one concern, the weight of evil, is in D10."
+  },
+  {
+   "finding": "doctrine-reader-17",
+   "decision": "not-a-problem",
+   "reason": "This reports that 憎む and 暴かれんように are not softened, as P13 asks, and it names no mistake."
+  },
+  {
+   "finding": "doctrine-reader-18",
+   "decision": "not-a-problem",
+   "reason": "This reports that the draft takes no side on grace and works, as P11 asks, and it names no mistake."
+  },
+  {
+   "finding": "dialect-checker-1",
+   "decision": "open-disagreement",
+   "reason": "D12: whether the whole sounds serious or imitated is for a speaker to say, since no source describes solemn speech."
+  },
+  {
+   "finding": "dialect-checker-2",
+   "decision": "open-disagreement",
+   "reason": "D3: how てまう sounds on so heavy a word has no source and goes to a speaker."
+  },
+  {
+   "finding": "dialect-checker-3",
+   "decision": "open-disagreement",
+   "reason": "D12: whether the regional forms in this line are too many is part of reading the whole aloud."
+  },
+  {
+   "finding": "dialect-checker-4",
+   "decision": "open-disagreement",
+   "reason": "D11: the change from home speech to written style in 3:21 is asked about there."
+  },
+  {
+   "finding": "dialect-checker-5",
+   "decision": "open-disagreement",
+   "reason": "D12: そして is one of the standard joining words listed there for a speaker."
+  },
+  {
+   "finding": "dialect-checker-6",
+   "decision": "open-disagreement",
+   "reason": "D2: how そんなふうに, and のと同じで before it, are heard is for a speaker to say."
+  },
+  {
+   "finding": "dialect-checker-7",
+   "decision": "open-disagreement",
+   "reason": "D12: the reference found no Nagoya form for だれでも (F29), so whether it is natural goes to a speaker."
+  },
+  {
+   "finding": "dialect-checker-8",
+   "decision": "open-disagreement",
+   "reason": "D3: whether んじゃなくて can follow てまう has no source and goes to a speaker."
+  },
+  {
+   "finding": "dialect-checker-9",
+   "decision": "open-disagreement",
+   "reason": "D12: the frame それは and ためだ is one of the wordings listed there for a speaker."
+  },
+  {
+   "finding": "dialect-checker-10",
+   "decision": "open-disagreement",
+   "reason": "D12: というのも is one of the standard joining words listed there for a speaker."
+  },
+  {
+   "finding": "dialect-checker-11",
+   "decision": "open-disagreement",
+   "reason": "D12: the verb is now 与えた under P10, but the question about ending the sentence with んだ still stands and is asked there."
+  },
+  {
+   "finding": "dialect-checker-12",
+   "decision": "open-disagreement",
+   "reason": "D12: 送ったんだ went out with the repair of the link, but the line still has no regional form, and a speaker says whether that is natural."
+  },
+  {
+   "finding": "dialect-checker-13",
+   "decision": "open-disagreement",
+   "reason": "D12: でも is one of the standard joining words listed there for a speaker."
+  },
+  {
+   "finding": "dialect-checker-14",
+   "decision": "open-disagreement",
+   "reason": "D12: まあ for もう has only a weak source (F30), so it goes to a speaker."
+  },
+  {
+   "finding": "dialect-checker-15",
+   "decision": "open-disagreement",
+   "reason": "D12: both で and から are sourced (F12, F13), but whether the mixture is natural goes to a speaker."
+  },
+  {
+   "finding": "dialect-checker-16",
+   "decision": "open-disagreement",
+   "reason": "D12: こういうことだ is one of the wordings listed there for a speaker."
+  },
+  {
+   "finding": "dialect-checker-17",
+   "decision": "open-disagreement",
+   "reason": "D12: なぜかと言うと is one of the wordings listed there, while 憎む is a key term (P3) and is heard in the same reading."
+  },
+  {
+   "finding": "dialect-checker-18",
+   "decision": "open-disagreement",
+   "reason": "D11: whether these phrases are understood at once is the question of that disagreement."
+  },
+  {
+   "finding": "dialect-checker-19",
+   "decision": "open-disagreement",
+   "reason": "D11: whether 見える is mistaken for the respectful みえる is part of hearing 3:21 aloud."
+  }
+ ],
+ "disagreements": [
+  {
+   "id": "D1",
+   "ref": "Jhn.3.14",
+   "about": "人の子 and 高く上げられ: are they heard as a title and as the cross, or as someone's child and a hoisted thing?",
+   "sides": [
+    {
+     "role": "doctrine-reader",
+     "says": "人の子 is the form readers meet in Japanese Bibles and should stay, but read aloud it can mean a human being or someone else's child. A note should say that it is the title Jesus uses for himself, with Daniel 7:13-14, and speakers should say what they hear."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "人の子 is heard as a person's child and 高く上げる as hoisting a flag. A listener cannot know that this is about a death on a cross."
+    },
+    {
+     "role": "drafter",
+     "says": "The Greek has a title and the image of raising high, so both stay in the text. The notes say who is meant and point to the cross."
+    }
+   ],
+   "kept_in_draft": "人の子も、そんなふうに高く上げられなければならん",
+   "question_for_a_person": "14節の「人の子」と聞いて、だれのことだと思いますか。イエスのことだとわかりますか、それとも、だれかの家の子どもだと思いますか。"
+  },
+  {
+   "id": "D2",
+   "ref": "Jhn.3.16",
+   "about": "そんなふうに for οὕτως, the same words as in 3:14: in this way, or so much?",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "そんなふうに points back to the snake, so a listener hears that God loved in that same way, and the sense of so much is lost."
+    },
+    {
+     "role": "accuracy-checker",
+     "says": "The Greek can mean in this way, to this degree, or both. そんなふうに is heard only as manner, but it keeps the echo of 3:14. A person decides whether the echo or the open sense matters more, or whether the note is enough."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "The words give the manner of the love. Some readers take the Greek as degree or as both, in good faith, and a note can say so."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No source says how そんなふうに is said at home, and the で in のと同じで before it might be heard as a reason."
+    }
+   ],
+   "kept_in_draft": "そんなふうに世の中を愛した",
+   "question_for_a_person": "16節の「神さまは、そんなふうに世の中を愛したで」と聞いて、「そんなふうに」は何のことだと思いますか。すぐ前の話と同じように、ということですか。それとも、それほど強く愛した、ということですか。"
+  },
+  {
+   "id": "D3",
+   "ref": "Jhn.3.15",
+   "about": "滅びてまう in 3:15 and 3:16: does てまう keep the weight of perishing?",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "てまう carries a note of a mishap, so perishing sounds like a small accident or a pity and not like a grave loss."
+    },
+    {
+     "role": "accuracy-checker",
+     "says": "てまう adds a shade of finality or regret that the Greek verb does not express, but it does not weaken the verb."
+    },
+    {
+     "role": "drafter",
+     "says": "Perishing is final, and finality is where the profile allows てまう (F11). The other option is plain 滅びる."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "てまう adds the sense of ending up that way, and speakers can say whether the warning still has its full weight."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "This form stands out most as Owari speech and it sits on a very heavy word. No source says how it sounds in solemn speech, or whether んじゃなくて follows it naturally."
+    }
+   ],
+   "kept_in_draft": "滅びてまうんじゃなくて",
+   "question_for_a_person": "「滅びてまうんじゃなくて」と聞いて、とても重い話に聞こえますか。それとも、ちょっとした失敗のように軽く聞こえたり、笑いそうになったりしますか。"
+  },
+  {
+   "id": "D4",
+   "ref": "Jhn.3.16",
+   "about": "神さま: is it heard as the one God who made everything, or as one of many?",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "神さま is the everyday word for the god of a local shrine, and a 神さま who has a son sounds like one god among many with a descendant. A listener does not hear the note."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "神さま should stay as the fixed word of the edition, with the note on the one God at its first use in the passage."
+    },
+    {
+     "role": "drafter",
+     "says": "神さま is the listed word (P3, P8, Q3). The note in 3:16 says that he is the only God, who made heaven and earth."
+    }
+   ],
+   "kept_in_draft": "神さま",
+   "question_for_a_person": "16節で「神さまは」と聞いたとき、どんな神さまを思いうかべますか。神社などにたくさんいる神さまのひとりですか、それとも、すべてを造ったただひとりの神さまですか。"
+  },
+  {
+   "id": "D5",
+   "ref": "Jhn.3.16",
+   "about": "世の中 for κόσμος, five times in 3:16 to 3:19: the world and its people, or society?",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "世の中 means society, the times, the affairs of daily life. Loving 世の中 sounds odd, and in 3:17 a society is saved, not people."
+    },
+    {
+     "role": "drafter",
+     "says": "世の中 is the listed word (P3, Q7). It is the word people say at home, and it can stand in all five places, so that the repetition is heard (P4)."
+    },
+    {
+     "role": "back-translator",
+     "says": "The word could mean the world, society or the people in it."
+    }
+   ],
+   "kept_in_draft": "世の中を愛した",
+   "question_for_a_person": "「神さまは世の中を愛した」と聞いて、何を愛したと思いますか。世界じゅうの人たちのことですか、それとも、社会や時代のことですか。"
+  },
+  {
+   "id": "D6",
+   "ref": "Jhn.3.17",
+   "about": "さばく in 3:17 and 3:18, when nobody sees the writing",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "さばく is also the word for filleting a fish or selling off stock. Read aloud, 世の中をさばく can sound like cutting up the world or dealing it off, and the sound comes back in 3:18."
+    },
+    {
+     "role": "drafter",
+     "says": "さばく is the listed word, and it stays the same each time because the Greek uses one word (P3, P4, Q9). The note explains it. A speaker says whether the context is enough."
+    },
+    {
+     "role": "back-translator",
+     "says": "The word could mean judge, condemn or sentence."
+    }
+   ],
+   "kept_in_draft": "世の中をさばくため",
+   "question_for_a_person": "字を見ないで「世の中をさばく」と聞いたとき、すぐに「罪があるかどうかを決める」という意味だとわかりますか。魚をさばくことや、品物を売りさばくことを思いうかべて、おかしくなりますか。"
+  },
+  {
+   "id": "D7",
+   "ref": "Jhn.3.18",
+   "about": "［神さまの子］ where the Greek has only him, at the end of 3:17 and at the start of 3:18",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "The Greek says only him and keeps the full title for the end of 3:18. After ［神さまの子］ twice, 神さまのひとり子 arrives with less weight. One of the two places could be tried without the bracketed title."
+    },
+    {
+     "role": "drafter",
+     "says": "The trust is in a person, so he is named. The added words are in brackets and follow Q12, because その子 is heard as that kid."
+    }
+   ],
+   "kept_in_draft": "［神さまの子］を信じる人は、さばかれん",
+   "question_for_a_person": "18節の始めを「信じる人は、さばかれん」とだけ言っても、だれを信じる人のことかわかりますか。それとも、「神さまの子を信じる人は」と言ったほうがいいですか。"
+  },
+  {
+   "id": "D8",
+   "ref": "Jhn.3.18",
+   "about": "信じとらん人 beside 信じる人, and 信じとらん again at the end of the verse",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "The Greek sets two matching forms side by side, the one believing and the one not believing, and then moves to has not believed. The plain negative of 信じる would match the pair, and 信じとらん would stay for the last place only."
+    },
+    {
+     "role": "drafter",
+     "says": "信じん人 would match 信じる人 more closely, but it is hard to catch by ear. 信じとらん says a state that goes on, which fits both places."
+    },
+    {
+     "role": "back-translator",
+     "says": "信じとらん could be is not believing or has not believed."
+    }
+   ],
+   "kept_in_draft": "信じとらん人は",
+   "question_for_a_person": "「信じる人」の反対を言うとき、「信じん人」と言いますか、「信じとらん人」と言いますか。「信じん人」は、耳で聞いてすぐわかりますか。"
+  },
+  {
+   "id": "D9",
+   "ref": "Jhn.3.18",
+   "about": "The hard lines in 3:18 (もうさばかれとる) and 3:20 (悪いことをしとる人はだれでも, 暴かれんように) when read to a family member",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "In a calm home voice もうさばかれとる is heard as a threat against the listener, and 3:20 as an accusation at the table. 暴かれん is a harsh word and can be caught as 暴れん."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "The draft keeps the judgment at full weight and gives the reason, and it keeps 憎む and 暴かれんように without softening."
+    },
+    {
+     "role": "drafter",
+     "says": "もうさばかれとる keeps the Greek perfect with its full weight (P13, Q14). 暴かれる holds exposure with blame, as the Greek verb does."
+    },
+    {
+     "role": "back-translator",
+     "says": "暴かれん could be exposed or laid bare, and the negative is a guess."
+    }
+   ],
+   "kept_in_draft": "もうさばかれとる",
+   "question_for_a_person": "18節と20節を、家の人に読んで聞かせるところを思いうかべてください。責められているように感じる言葉や、聞きまちがえそうな言葉（たとえば「暴かれん」）はありますか。あれば、どれですか。"
+  },
+  {
+   "id": "D10",
+   "ref": "Jhn.3.19",
+   "about": "悪い in 3:19 (πονηρὰ) and 悪いこと in 3:20 (φαῦλα): strong enough, and one word or two?",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "行いが悪い is an everyday phrase for poor conduct or bad luck, and the Greek word is strong moral evil. Also, the Greek changes to another word in 3:20, with the sense of worthless, and the draft has 悪い both times. The key-term list may need a person's decision on both."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "行いが悪かった is also said of a naughty child, so sin may sound lighter than it is. If it sounds like manners, a stronger wording such as 行いが悪だったからだ could be considered."
+    },
+    {
+     "role": "drafter",
+     "says": "悪い and 悪いこと are the listed words (P3). 悪い行いだった is another option with the same words, and くだらないこと for 3:20 is too light."
+    }
+   ],
+   "kept_in_draft": "その人たちの行いが、悪かったからだ",
+   "question_for_a_person": "19節の「その人たちの行いが、悪かったからだ」と聞いて、どのくらい悪いことだと感じますか。行儀が悪いくらいですか、それとも、人としてほんとうに悪いことですか。20節の「悪いこと」も同じくらいに聞こえますか。"
+  },
+  {
+   "id": "D11",
+   "ref": "Jhn.3.21",
+   "about": "The written phrases in 3:21: 真理を行う, 神さまにあって行われた, はっきり見えるようになる",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "神さまにあって is written style and can be taken as at God's place. 真理 sounds like philosophy and 行う is formal. These are the only phrases in the text that are not spoken language."
+    },
+    {
+     "role": "drafter",
+     "says": "Doing the truth is unusual in Greek too. 神さまにあって follows Q13: it can only mean the one God and decides nothing that the Greek leaves open. The notes give both in plain words."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "神さまにあって行われたもの keeps that the deeds were done in God, takes no side on grace and works, and does not suggest among the gods."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "After the home speech of 3:20 this may sound like another person speaking, and 見える has the same sound as the respectful みえる. No source settles either."
+    },
+    {
+     "role": "back-translator",
+     "says": "Do the truth is odd, and in God could mean by God, with God or in union with God."
+    }
+   ],
+   "kept_in_draft": "神さまにあって行われたものだと、はっきり見えるようになるためだ",
+   "question_for_a_person": "21節を一度だけ耳で聞いて、どういう意味か、自分の言葉で言えますか。わからないところや、急に本の言葉のように聞こえるところがあれば、どこですか。"
+  },
+  {
+   "id": "D12",
+   "ref": "Jhn.3.14",
+   "about": "The whole text read aloud: standard joining words and sentence endings beside the regional forms; it covers 3:14 to 3:21",
+   "sides": [
+    {
+     "role": "dialect-checker",
+     "says": "No famous ending was found, but no source describes solemn speech. Standard words such as そして, というのも, でも, もう, だれでも, なぜかと言うと, それは…ためだ, んだ and こういうことだ may not be what people say at home, で and から are mixed, 3:17 has no regional form, and 3:18 has four close together."
+    },
+    {
+     "role": "drafter",
+     "says": "The joining words keep the links of the Greek (P2), and where the reference has no Nagoya form the standard word stays (D4). The profile asks for light to middle dialect and standard words otherwise."
+    }
+   ],
+   "kept_in_draft": "そして",
+   "question_for_a_person": "全体を声に出して読んでみてください。家の人がまじめに話しているように聞こえますか。「そして」「というのも」「でも」「なぜかと言うと」「それは、〜ためだ」「〜んだ」「こういうことだ」などで、家では言わないものに印をつけて、ふだんの言い方を教えてください。"
+  }
+ ],
+ "edits": [
+  {
+   "ref": "Jhn.3.16",
+   "before": "くれたんだ",
+   "after": "与えたんだ",
+   "because_of": [
+    "back-translator-9",
+    "accuracy-checker-1",
+    "accuracy-checker-4",
+    "accuracy-checker-8",
+    "doctrine-reader-1",
+    "doctrine-reader-6",
+    "adversarial-reader-2"
+   ],
+   "rule": "P10"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "before": "神さまは自分の子を世の中に送ったんだ。それは、世の中をさばくためじゃなくて",
+   "after": "神さまが自分の子を世の中に送ったのは、世の中をさばくためじゃなくて",
+   "because_of": [
+    "accuracy-checker-9"
+   ],
+   "rule": "P2"
+  }
+ ],
+ "revised_verses": [
+  {
+   "ref": "Jhn.3.16",
+   "text": "というのも、神さまは、そんなふうに世の中を愛したで、自分の子を、ひとり子を与えたんだ。それは、［そのひとり子］を信じる人ならだれでも、滅びてまうんじゃなくて、永遠のいのちを持つためだ。",
+   "added": [
+    "［そのひとり子］"
+   ],
+   "notes": [
+    "ここの「神さま」は、たくさんいる神々の中のひとりではない。天も地もすべて造った、ただひとりの神さまのことだ（創世記1章1節）。",
+    "「そんなふうに」は14節と同じ言葉で、「それほどまでに」とも読める（STEPBible TAGNT のギリシャ語 houtos）。",
+    "ここから21節までを、イエスの言葉の続きと読む人も、この書を書いたヨハネの言葉と読む人もいる。もとの文にはかぎかっこがなく、World English Bible は21節まで、口語訳は15節までをイエスの言葉としている。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart; そのひとり子 stands where the Greek has only 'him' and is bracketed.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神さま is used as the name of the one who loves the whole world, and a note says he is the one God who made everything.",
+     "concern": "Without the note, a listener may still think of one god among many."
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "The Son is God's own Son (自分の子) and the only one (ひとり子), given by the Father and so distinct from him; nothing makes him less than God.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "ひとり子 keeps him the only Son, and 信じる人ならだれでも leaves the door open to everyone who believes in him.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "The word Christ is not here; the Son is called God's own Son and ひとり子, which is not 'a son of a god' or 'a godly man'.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "そんなふうに (manner) for houtos, to echo 3:14. Other option: それほど (degree), which closes off 'in this way' and hides the echo. The note gives it.",
+    "愛した follows Q6. A speaker says whether 愛する can be said aloud at home. Other option: 大事にした.",
+    "与えた for edoken: it names no receiver, as the Greek names none. It is a written word, so a speaker should say whether it can be said aloud at home. Other option: くれた, the everyday word, which points to the speaker's side as the receiver.",
+    "自分の子を、ひとり子を says both Greek words, son and only, with the weight before the verb. Other option: 自分のひとり子を, which is shorter but merges the two.",
+    "愛したで: the reason particle carries the result link hoste (he loved, and so he gave). Other option: 愛した。それで, with a pause."
+   ],
+   "term_map": [
+    {
+     "strong": "G3779",
+     "words_in_draft": [
+      "そんなふうに"
+     ]
+    },
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛した"
+     ]
+    },
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神さま"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子"
+     ]
+    },
+    {
+     "strong": "G3439",
+     "words_in_draft": [
+      "ひとり子"
+     ]
+    },
+    {
+     "strong": "G4100",
+     "words_in_draft": [
+      "信じる"
+     ]
+    },
+    {
+     "strong": "G0622",
+     "words_in_draft": [
+      "滅びてまう"
+     ]
+    },
+    {
+     "strong": "G2222",
+     "words_in_draft": [
+      "いのち"
+     ]
+    },
+    {
+     "strong": "G0166",
+     "words_in_draft": [
+      "永遠の"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "ὥστε",
+     "words_in_draft": "愛したで"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "ため"
+    },
+    {
+     "greek": "ἀλλ᾽",
+     "words_in_draft": "じゃなくて"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "愛したで",
+     "standard": "愛したので",
+     "reference": "F12",
+     "sure": "sourced",
+     "respectful_alternative": "愛してみえたで",
+     "why": "Reason particle on the plain form. The plain verb for God follows Q5; the respectful form is F19."
+    },
+    {
+     "form": "与えたんだ",
+     "standard": "与えたんだ",
+     "reference": "F27",
+     "sure": "sourced",
+     "respectful_alternative": "与えてみえたんだ",
+     "why": "The verb is standard. The ん of のだ is kept, as Nagoya speech does. The plain verb for God follows Q5; the respectful form is F19."
+    },
+    {
+     "form": "滅びてまう",
+     "standard": "滅びてしまう",
+     "reference": "F11",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "The same words as in 3:15, since the Greek repeats itself."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "text": "というのも、神さまが自分の子を世の中に送ったのは、世の中をさばくためじゃなくて、世の中が、［神さまの子］を通して救われるためだ。",
+   "added": [
+    "［神さまの子］"
+   ],
+   "notes": [
+    "「さばく」は、罪があるかどうかを決めること。ここでは「救う」の反対なので、「有罪とする」という意味が強い。",
+    "16節と17節の「自分の」にあたる言葉がないギリシャ語の本文もある（ネストレ・アーラント28版など、STEPBible TAGNT による）。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart and 世の中 comes three times; 神さまの子 stands where the Greek has only 'him' and is bracketed.",
+     "concern": "The Greek is one sentence that begins with 'not'; here too it is one sentence, and the 'not' falls on the purpose in ためじゃなくて, after the sending is named."
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神さま is the same one God as in 3:16, who sends his own Son into the whole world.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "The Son is God's own Son, sent by him and so distinct from him, and the world is saved through him; nothing lowers him.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "The word Christ is not here; the Son is 自分の子, God's own Son, and 神さまの子 in the added words.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "One sentence, as in the Greek, so that 'for' reaches the denied purpose. It is long, so a speaker should say whether it can be said in one breath. Other option: 送ったんだ。それは、 as two sentences, which is easier to say but lets 'for' fall on the sending.",
+    "［神さまの子］ for autou, as in Q12. Other option: 自分の子 again, which keeps God as the center of the sentence but is hard to follow after 世の中が.",
+    "'Through him' stands last in Greek, with weight. Here it stands just before 救われる, because the end of a Japanese sentence belongs to the verb.",
+    "さばく said aloud is also the word for cutting up fish. A speaker says whether the context is enough."
+   ],
+   "term_map": [
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神さま"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中",
+      "世の中",
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G2919",
+     "words_in_draft": [
+      "さばく"
+     ]
+    },
+    {
+     "strong": "G4982",
+     "words_in_draft": [
+      "救われる"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "さばくため"
+    },
+    {
+     "greek": "ἀλλ᾽",
+     "words_in_draft": "じゃなくて"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "救われるため"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "送ったのは",
+     "standard": "送ったのは",
+     "reference": "F19",
+     "sure": "sourced",
+     "respectful_alternative": "送ってみえたのは",
+     "why": "The plain form is standard Japanese and no local form is needed. It is listed only for the respectful form beside it (F19); the plain verb for God follows Q5."
+    }
+   ]
+  }
+ ]
+}

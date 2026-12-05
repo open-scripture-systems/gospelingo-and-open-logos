@@ -1,12 +1,13 @@
 {
- "about": "Key terms for Japanese editions (rule P3 of TRANSLATORS-PREFACE.md). One rendering per Greek term per edition. \"match\" is a regular expression that the rendering, in any inflected form, must contain; mts/pipeline.py uses it to check a draft. First scope: the key terms of John 3:16-21.",
- "status": "proposed by a model; no person has decided any term",
+ "about": "Key terms for Japanese editions (rule P3 of TRANSLATORS-PREFACE.md). One rendering per Greek term per edition. \"match\" is a regular expression that the rendering, in any inflected form, must contain; mts/pipeline.py uses it to check a draft. Scope so far: the key terms of John 3:14-21.",
+ "status": "proposed by a model; a term is decided only where its own status says so",
  "editions": {
   "ja": "standard Japanese",
   "ja-home": "home speech (pilots: Nagoya, West Mikawa)"
  },
  "scope": [
-  "Jhn.3.16-21"
+  "Jhn.3.16-21",
+  "Jhn.3.14-21.Byz"
  ],
  "terms": [
   {
@@ -413,14 +414,17 @@
      "match": "悪"
     },
     "ja-home": {
-     "rendering": "悪い",
-     "match": "悪"
+     "rendering": "悪（悪だった）",
+     "match": "悪(?![いかくけ])"
     }
    },
    "reason": "Full weight (P13).",
-   "reason_dialect": "same word as the standard edition (P3)",
-   "alternatives": [],
-   "status": "proposed, no person has decided"
+   "reason_dialect": "行いが悪かった is also said of bad manners, so it is too light for \"their works were evil\" (P13). 悪だった keeps the weight, and it lets the other Greek word in 3:20 stay 悪いこと.",
+   "alternatives": [
+    "悪い",
+    "邪悪"
+   ],
+   "status": "home edition: decided by the project's owner, 2026-12-04. Standard edition: proposed, no person has decided"
   },
   {
    "strong": [
@@ -466,6 +470,116 @@
    "alternatives": [
     "嫌う"
    ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G5312"
+   ],
+   "lemma": "ὑψόω",
+   "english": "to lift up",
+   "editions": {
+    "ja": {
+     "rendering": "上げる",
+     "match": "上げ"
+    },
+    "ja-home": {
+     "rendering": "上げる",
+     "match": "上げ"
+    }
+   },
+   "reason": "The same verb for the snake and for the Son of Man (John 3:14); the echo must be heard. It is not explained in the text as the cross; a note does that.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "高く上げる"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G3789"
+   ],
+   "lemma": "ὄφις",
+   "english": "snake",
+   "editions": {
+    "ja": {
+     "rendering": "蛇",
+     "match": "蛇"
+    },
+    "ja-home": {
+     "rendering": "蛇",
+     "match": "蛇"
+    }
+   },
+   "reason": "The snake of Numbers 21; kept as history (P6).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G2048"
+   ],
+   "lemma": "ἔρημος",
+   "english": "desert, wilderness",
+   "editions": {
+    "ja": {
+     "rendering": "荒れ野",
+     "match": "荒れ野"
+    },
+    "ja-home": {
+     "rendering": "荒れ野",
+     "match": "荒れ野"
+    }
+   },
+   "reason": "The place of Numbers 21; not a local place (P6).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "荒野",
+    "砂漠"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G3475"
+   ],
+   "lemma": "Μωϋσῆς",
+   "english": "Moses",
+   "editions": {
+    "ja": {
+     "rendering": "モーセ",
+     "match": "モーセ"
+    },
+    "ja-home": {
+     "rendering": "モーセ",
+     "match": "モーセ"
+    }
+   },
+   "reason": "The usual Japanese form (P7).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G0444"
+   ],
+   "lemma": "ἄνθρωπος",
+   "english": "human being, person",
+   "editions": {
+    "ja": {
+     "rendering": "人",
+     "match": "人"
+    },
+    "ja-home": {
+     "rendering": "人",
+     "match": "人"
+    }
+   },
+   "reason": "人の子 for the title Son of Man, 人 or 人々 for people. The title is not explained in the text.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
    "status": "proposed, no person has decided"
   }
  ]

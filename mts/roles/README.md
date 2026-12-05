@@ -8,7 +8,7 @@ language model, one script, and at the end people. Nobody sees everything. [role
 
 | # | Role | Sees | Does not see | Writes | Stops when |
 |---|---|---|---|---|---|
-| 1 | Source reader | Greek, notes, passage context | any draft | meaning units, ambiguities, what is easily lost | every content word has a unit; it does not choose between readings |
+| 1 | Source reader | Greek words with senses and grammar, counts over the passage | any draft | meaning units, ambiguities, what is easily lost | every content word has a unit; it does not choose between readings |
 | 2 | Drafter | preface, reader profile, key terms, unit list, Greek, context, dialect reference, human decisions | any existing Japanese Bible | one draft with added words, choices, term map, links, dialect forms with sources | one draft |
 | 3 | Consistency and key terms (a script) | draft, Greek, key terms, dialect markers, human decisions | | term, repetition, link, marker and human-decision findings | same draft, same findings |
 | 4 | Back-translator | the numbered Japanese lines only | Greek, passage name, profile, preface | English of each line, words it could not be sure of | it does not repair from memory |
@@ -16,8 +16,9 @@ language model, one script, and at the end people. Nobody sees everything. [role
 | 6 | Doctrine reader | creed and cross checkpoints, Greek, draft | back-translation | kept, concern or cannot tell per checkpoint; what no checkpoint covers | it points at verses and judges nobody |
 | 7 | Dialect checker | profile, dialect reference, draft | Greek | each form with its source or "no source found", mixing, caricature risk, questions for a speaker | no naturalness score, ever |
 | 8 | Adversarial reader | profile, draft | Greek, notes, checkpoints | what it understood, then how the text can be misheard, laughed at or misused | at most 12 findings |
-| 9 | Editor | everything but an existing Japanese Bible | | one decision per finding, small corrections, every disagreement with both sides | one round; it never averages |
+| 9 | Editor | draft, findings, Greek words, preface, profile, key terms, dialect reference, human decisions | any existing Japanese Bible, the share-alike notes | one decision per finding, small corrections, every disagreement with both sides | one round; it never averages |
 | 10 | Recheck | Greek, unit list, edits | the discussion | better, same or worse per edit | a worse edit goes to a person |
+| 14 | Recheck of a person's decision | Greek, unit list, the change a person chose, the text | the discussion | better, same or worse | worse goes back to the person and does not undo the decision |
 | 11 | People | everything | | accept, change or reject per verse (`mts/review.py`) | binds every later draft |
 
 ## Two products
@@ -46,7 +47,8 @@ python3 -I mts/pipeline.py verify  mts/pilot/runs/NAME
 
 - **Written hand-offs.** Every prompt and every answer is a file in the run folder. A role gets nothing by word of mouth.
 - **Refused answers.** An answer with the wrong shape, a unit without a status, a finding without a decision or a checkpoint without an
-  answer is refused. Its text goes to `refused/`, the reasons go into the log, and the role is asked again.
+  answer is refused. Its text goes to `refused/`, the reasons go into the log, and the role is asked again. In the two runs of John 3:14-21 the session corrected a list by hand
+  in place of asking again; that stands under `deviation` in `run.json` and at the top of `REPORT.md`.
 - **The log** (`log.jsonl`, append only) has the role, its version, the model, the time and the sha256 of prompt and answer.
 - **What can be repeated.** Prompts are rebuilt byte for byte as long as the inputs are the same, and `pipeline.py verify` says which have changed since. The script gives the
   same findings for the same version of itself; it has been improved since the first run, so a new check can show more. A model will not give the same
@@ -56,9 +58,9 @@ python3 -I mts/pipeline.py verify  mts/pilot/runs/NAME
   draft that nobody had read (`runs/Jhn.3.16-21.ja-nagoya.stopped`). A stopped run stays.
 - **What each role may see is built in, what else it opens is only asked.** A script builds each prompt from the list in `roles.json`, and a test checks that the prompt of a
   blind role has no Greek and no passage name. But in the first runs each role was an agent with file tools, asked to open nothing else. We read the transcripts afterwards:
-  every agent opened its own prompt file and nothing more (`audit.json` in each run). Plain model calls without tools would close this gap.
+  we found no agent opening more than its own prompt, its answer and a helper script of its own (`audit.json` in each run says how we looked). Plain model calls without tools would close this gap.
 - **A model has read Bibles in training**, so a blind role can still recognize the text. The back-translator is asked to say so, and it did.
-- **The gate protects the site, not the repository.** `HANDOVER.json` is empty of text while it is withheld. `REPORT.md`, `SHEET.html` and `DRAFT.usfm` in the same folder
+- **The gate protects the site, not the repository.** While it is withheld, `HANDOVER.json` holds no verse, no question and no reason in words, because those quote the draft; it gives only their ids and verses. `REPORT.md`, `SHEET.html` and `DRAFT.usfm` in the same folder
   hold the draft, so they become public if the repository does. To open the gate a person writes why, who and when (`run_report.py --judged`); the script cannot know who
   typed it, and the entry goes into the hand-over for all to see.
 
@@ -66,7 +68,10 @@ python3 -I mts/pipeline.py verify  mts/pilot/runs/NAME
 
 Each answer on a review sheet says **what** the person judged: how it sounds, what it means, doctrine, or use in a church. A cousin who says "yes, we talk like that" has not
 said that the meaning is right. So wording becomes fixed for later drafts only when somebody said yes to the sound and somebody said yes to the meaning, for the same words,
-and nobody's latest answer says no. When people differ, nothing is fixed, and the difference shows as a finding. Where a name is not safe a person uses a code of their own.
+and nobody stands against them. Whoever changes a wording says no to the old one. When people differ, nothing is fixed, and the difference shows as a finding. Where a name is not safe a person uses a code of their own.
+
+A person can also settle one point of a finished run by choosing a wording: `pipeline.py decide RUN DECISION.json` (`person.json` in the run). It changes only what it says it changes, it is
+logged as `user-edit`, and the point counts as settled only after a new reader with the Greek has looked at the change. It is no yes to the rest of the draft.
 
 ## What the script role really catches
 
@@ -86,13 +91,16 @@ back well proves nothing. One try, errors chosen by us, a verse every model know
 `mts/family_pages.py` makes two pages for a phone: one to read the draft aloud and mark each line, and one with 30 everyday sentences and 24 words to say the home way
 (`mts/dialects/family-sentences.ja.json`). They send nothing. Recordings are made with the phone's own recorder and stay with the family. People give a code and no name. Each line
 of the sheet carries a short hash of the wording, so an answer never counts for a draft the speaker did not hear. Whether a narrator should speak the dialect too cannot be asked with
-this passage, which is all talk; it needs a story.
+this passage, which has no narrator beside people who talk; it needs a story.
 
 ## Weak points we know
 
 - All model roles are Claude models. They share training and can be wrong together. Using two of them (a different one for the blind
   roles) lowers this a little and does not remove it.
 - The preface, key-term list, checkpoints and dialect reference are drafts that no person has approved.
+- **In three runs the editor changed two verses** (くれた to 与えた, and one sentence joined), and a new reader called both better. Everything else the checkers wrote became a
+  question for people: 12 in each run. About 150,000 tokens a verse in the first run and 110,000 to 140,000 in the next two, most of it the fixed cost of starting an agent.
+- The two drafters of John 3:14-21 chose much the same words, because they are the same model with the same brief. Two drafts by one model are not two witnesses.
 - The roles read one passage at a time. Consistency over a whole book rests on the key-term list.
 - **Outside evidence says that more roles add little by themselves.** In the tests we could find, a strong model that reviewed its own draft changed
   nothing, being forced to revise made most drafts worse, and several judges of one family count as about two votes
