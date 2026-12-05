@@ -6,6 +6,7 @@ PY ?= python3
 check:
 	$(PY) -m unittest discover -s tests
 	$(PY) scripts/check_design.py
+	$(PY) scripts/check_lessons.py
 	$(PY) scripts/check_links.py
 
 # The whole site in site/ (needs the exports and build_pages.py first, see README). Draft alignment labelled.

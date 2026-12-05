@@ -1,5 +1,40 @@
 {
- "about": "Gospel Japanese: five short lessons for English speakers with no Japanese, built around a first gospel conversation. Each phrase has the Japanese, an all-kana reading, romaji (Hepburn style without long-vowel marks, particles written as they sound: wa, o, e), the English meaning, and the parts a learner puts in order. The phrases and notes were written as a first draft on 2026-12-01; a phrase counts as checked only with a name in checked_by. Bible verses are not typed here: each lesson names verse cards from frontends/workspace/cards.json (Kougo-yaku, already checked), which the build puts into the page.",
+ "about": "Gospel Japanese: five short lessons for English speakers with no Japanese, built around a first gospel conversation. This is a lesson pack: lessons/README.md explains every field and scripts/check_lessons.py checks it. Each phrase has the Japanese (text), an all-kana reading, romaji (pronunciation: Hepburn style without long-vowel marks, particles written as they sound: wa, o, e), the English meaning, and the parts a learner puts in order. The phrases and notes were written as a first draft on 2026-12-01; a phrase counts as checked only with a mark in checked_by. Bible verses are not typed here: each verse below names a verse card from frontends/workspace/cards.json (Kougo-yaku, already checked), which the build puts into the page; pronunciations is the romaji of each piece of the card, in order, with a space between words, because the reading on the card has no word breaks. pronounce, verse_cards and pronunciations are for programmers and only this pack has them.",
+ "id": "gospel-japanese",
+ "title": {"en": "Gospel Japanese", "ja": "福音を伝える日本語"},
+ "description": {"en": "Short daily lessons for English speakers who know no Japanese yet: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend.", "ja": "日本語をまだ知らない英語話者のための、毎日の短いレッスンです。日本人の友だちとイエスさまについて初めて話すときのフレーズ、聖句、質問を学びます。"},
+ "language": {
+  "code": "ja",
+  "name": {"en": "Japanese", "ja": "日本語"},
+  "listener": {"en": "a Japanese listener", "ja": "日本人"},
+  "direction": "ltr",
+  "pronunciation": {"en": "romaji", "ja": "ローマ字"},
+  "speech": "ja-JP",
+  "fonts": {"text": "--ja-sans", "verse": "--ja-serif"}
+ },
+ "licence": "MIT",
+ "review": {
+  "status": "draft",
+  "note": {"en": "Draft. The phrases, romaji and notes have not been checked by a native Japanese speaker yet. The Bible verses are from the 口語訳 (Kougo-yaku, 1954/1955), checked piece by piece.", "ja": "下書きです。フレーズ、ローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。聖句は口語訳（1954/1955年）で、区切りごとに確認済みです。"}
+ },
+ "bible": {
+  "version": "口語訳",
+  "licence": "Public domain in Japan since 2006-01-01; the evidence is in SOURCES.md, Kougo-yaku row",
+  "source": "SOURCES.md",
+  "credit": {"en": "口語訳 (Kougo-yaku)", "ja": "口語訳"}
+ },
+ "pronounce": "romaji.html",
+ "verse_cards": "frontends/workspace/cards.json",
+ "verses": [
+  {"ref": "Gen.1.1", "reference": {"en": "Genesis 1:1", "ja": "創世記 1:1"},
+   "pronunciations": ["hajime ni", "kami wa", "ten to", "chi to o", "souzou sareta"]},
+  {"ref": "Jhn.3.16", "reference": {"en": "John 3:16", "ja": "ヨハネによる福音書 3:16"},
+   "pronunciations": ["kami wa", "sono hitorigo o", "tamawatta hodo ni", "kono yo o", "aishite kudasatta", "sore wa", "miko o", "shinjiru mono ga", "hitori mo", "horobinaide", "eien no inochi o", "eru tame de aru"]},
+  {"ref": "Rom.6.23", "reference": {"en": "Romans 6:23", "ja": "ローマ人への手紙 6:23"},
+   "pronunciations": ["tsumi no", "shiharau", "houshuu wa", "shi de aru", "shikashi", "kami no", "tamamono wa", "watashitachi no", "shu", "kirisuto iesu ni okeru", "eien no", "inochi de aru"]},
+  {"ref": "Mat.6.9", "reference": {"en": "Matthew 6:9", "ja": "マタイによる福音書 6:9"},
+   "pronunciations": ["dakara, anatagata wa kou inorinasai", "ten ni", "imasu", "warera no", "chichi yo", "mina ga", "agameraremasu you ni"]}
+ ],
  "lessons": [
   {
    "id": "hello",
@@ -7,12 +42,12 @@
    "goal": {"en": "Greet someone, say your name and where you are from, and ask their name.", "ja": "あいさつをして、名前と出身を言い、相手の名前をたずねる。"},
    "note": {"en": "Japanese adds さん (san) after other people's names, never after your own. Using someone's name with san is warmer than あなた (anata, \"you\"), which can sound distant or even rude to a new friend.", "ja": "日本語では相手の名前に「さん」を付け、自分の名前には付けません。初対面の人に「あなた」と言うと距離を感じさせることがあるので、名前に「さん」を付けて呼ぶほうが温かく聞こえます。"},
    "phrases": [
-    {"id": "konnichiwa", "ja": "こんにちは。", "kana": "こんにちは。", "romaji": "Konnichiwa.", "en": "Hello.", "parts": [["こんにちは。", "Konnichiwa."]], "checked_by": ""},
-    {"id": "hajimemashite", "ja": "はじめまして。", "kana": "はじめまして。", "romaji": "Hajimemashite.", "en": "Nice to meet you. (said the first time you meet)", "parts": [["はじめまして。", "Hajimemashite."]], "checked_by": ""},
-    {"id": "watashi-wa", "ja": "わたしはサムです。", "kana": "わたしはサムです。", "romaji": "Watashi wa Samu desu.", "en": "I am Sam. (put your own name in place of Sam)", "parts": [["わたしは", "Watashi wa"], ["サム", "Samu"], ["です。", "desu."]], "checked_by": ""},
-    {"id": "amerika-kara", "ja": "アメリカから来ました。", "kana": "アメリカからきました。", "romaji": "Amerika kara kimashita.", "en": "I came from America.", "parts": [["アメリカから", "Amerika kara"], ["来ました。", "kimashita."]], "checked_by": ""},
-    {"id": "onamae", "ja": "お名前は何ですか。", "kana": "おなまえはなんですか。", "romaji": "Onamae wa nan desu ka.", "en": "What is your name?", "parts": [["お名前は", "Onamae wa"], ["何ですか。", "nan desu ka."]], "checked_by": ""},
-    {"id": "yoroshiku", "ja": "よろしくお願いします。", "kana": "よろしくおねがいします。", "romaji": "Yoroshiku onegai shimasu.", "en": "I am glad to know you. (said after introducing yourself)", "parts": [["よろしく", "Yoroshiku"], ["お願いします。", "onegai shimasu."]], "checked_by": ""}
+    {"id": "konnichiwa", "text": "こんにちは。", "reading": "こんにちは。", "pronunciation": "Konnichiwa.", "meaning": "Hello.", "parts": [["こんにちは。", "Konnichiwa."]], "checked_by": ""},
+    {"id": "hajimemashite", "text": "はじめまして。", "reading": "はじめまして。", "pronunciation": "Hajimemashite.", "meaning": "Nice to meet you. (said the first time you meet)", "parts": [["はじめまして。", "Hajimemashite."]], "checked_by": ""},
+    {"id": "watashi-wa", "text": "わたしはサムです。", "reading": "わたしはサムです。", "pronunciation": "Watashi wa Samu desu.", "meaning": "I am Sam. (put your own name in place of Sam)", "parts": [["わたしは", "Watashi wa"], ["サム", "Samu"], ["です。", "desu."]], "checked_by": ""},
+    {"id": "amerika-kara", "text": "アメリカから来ました。", "reading": "アメリカからきました。", "pronunciation": "Amerika kara kimashita.", "meaning": "I came from America.", "parts": [["アメリカから", "Amerika kara"], ["来ました。", "kimashita."]], "checked_by": ""},
+    {"id": "onamae", "text": "お名前は何ですか。", "reading": "おなまえはなんですか。", "pronunciation": "Onamae wa nan desu ka.", "meaning": "What is your name?", "parts": [["お名前は", "Onamae wa"], ["何ですか。", "nan desu ka."]], "checked_by": ""},
+    {"id": "yoroshiku", "text": "よろしくお願いします。", "reading": "よろしくおねがいします。", "pronunciation": "Yoroshiku onegai shimasu.", "meaning": "I am glad to know you. (said after introducing yourself)", "parts": [["よろしく", "Yoroshiku"], ["お願いします。", "onegai shimasu."]], "checked_by": ""}
    ],
    "verses": []
   },
@@ -22,12 +57,12 @@
    "goal": {"en": "Say that you are a Christian, and ask gentle questions about church, the Bible and God.", "ja": "自分がクリスチャンだと伝え、教会・聖書・神さまについてやさしくたずねる。"},
    "note": {"en": "Fewer than one in a hundred people in Japan go to church, and many have never met a Christian. Asking a question and listening first is usually better than a long explanation. 神 (kami) can mean any god or spirit, so Christians often say 神さま (kami-sama) and explain who they mean.", "ja": "日本で教会に通う人は百人に一人もいません。クリスチャンに会ったことがない人も多くいます。長く説明するより、まず質問して聞くほうがよいことが多いです。「神」はどの神や霊のことも指せるので、クリスチャンはよく「神さま」と言い、どの神のことか説明します。"},
    "phrases": [
-    {"id": "kurisuchan", "ja": "わたしはクリスチャンです。", "kana": "わたしはクリスチャンです。", "romaji": "Watashi wa kurisuchan desu.", "en": "I am a Christian.", "parts": [["わたしは", "Watashi wa"], ["クリスチャン", "kurisuchan"], ["です。", "desu."]], "checked_by": ""},
-    {"id": "maishuu", "ja": "毎週、教会に行っています。", "kana": "まいしゅう、きょうかいにいっています。", "romaji": "Maishuu, kyoukai ni itte imasu.", "en": "I go to church every week.", "parts": [["毎週、", "Maishuu,"], ["教会に", "kyoukai ni"], ["行っています。", "itte imasu."]], "checked_by": ""},
-    {"id": "kyoukai-koto", "ja": "教会に行ったことがありますか。", "kana": "きょうかいにいったことがありますか。", "romaji": "Kyoukai ni itta koto ga arimasu ka.", "en": "Have you ever been to a church?", "parts": [["教会に", "Kyoukai ni"], ["行ったことが", "itta koto ga"], ["ありますか。", "arimasu ka."]], "checked_by": ""},
-    {"id": "seisho-koto", "ja": "聖書を読んだことがありますか。", "kana": "せいしょをよんだことがありますか。", "romaji": "Seisho o yonda koto ga arimasu ka.", "en": "Have you ever read the Bible?", "parts": [["聖書を", "Seisho o"], ["読んだことが", "yonda koto ga"], ["ありますか。", "arimasu ka."]], "checked_by": ""},
-    {"id": "dou-omoimasu", "ja": "神さまについて、どう思いますか。", "kana": "かみさまについて、どうおもいますか。", "romaji": "Kamisama ni tsuite, dou omoimasu ka.", "en": "What do you think about God?", "parts": [["神さまについて、", "Kamisama ni tsuite,"], ["どう", "dou"], ["思いますか。", "omoimasu ka."]], "checked_by": ""},
-    {"id": "hanashi", "ja": "わたしの話を少ししてもいいですか。", "kana": "わたしのはなしをすこししてもいいですか。", "romaji": "Watashi no hanashi o sukoshi shite mo ii desu ka.", "en": "May I tell you a little of my story?", "parts": [["わたしの話を", "Watashi no hanashi o"], ["少し", "sukoshi"], ["してもいいですか。", "shite mo ii desu ka."]], "checked_by": ""}
+    {"id": "kurisuchan", "text": "わたしはクリスチャンです。", "reading": "わたしはクリスチャンです。", "pronunciation": "Watashi wa kurisuchan desu.", "meaning": "I am a Christian.", "parts": [["わたしは", "Watashi wa"], ["クリスチャン", "kurisuchan"], ["です。", "desu."]], "checked_by": ""},
+    {"id": "maishuu", "text": "毎週、教会に行っています。", "reading": "まいしゅう、きょうかいにいっています。", "pronunciation": "Maishuu, kyoukai ni itte imasu.", "meaning": "I go to church every week.", "parts": [["毎週、", "Maishuu,"], ["教会に", "kyoukai ni"], ["行っています。", "itte imasu."]], "checked_by": ""},
+    {"id": "kyoukai-koto", "text": "教会に行ったことがありますか。", "reading": "きょうかいにいったことがありますか。", "pronunciation": "Kyoukai ni itta koto ga arimasu ka.", "meaning": "Have you ever been to a church?", "parts": [["教会に", "Kyoukai ni"], ["行ったことが", "itta koto ga"], ["ありますか。", "arimasu ka."]], "checked_by": ""},
+    {"id": "seisho-koto", "text": "聖書を読んだことがありますか。", "reading": "せいしょをよんだことがありますか。", "pronunciation": "Seisho o yonda koto ga arimasu ka.", "meaning": "Have you ever read the Bible?", "parts": [["聖書を", "Seisho o"], ["読んだことが", "yonda koto ga"], ["ありますか。", "arimasu ka."]], "checked_by": ""},
+    {"id": "dou-omoimasu", "text": "神さまについて、どう思いますか。", "reading": "かみさまについて、どうおもいますか。", "pronunciation": "Kamisama ni tsuite, dou omoimasu ka.", "meaning": "What do you think about God?", "parts": [["神さまについて、", "Kamisama ni tsuite,"], ["どう", "dou"], ["思いますか。", "omoimasu ka."]], "checked_by": ""},
+    {"id": "hanashi", "text": "わたしの話を少ししてもいいですか。", "reading": "わたしのはなしをすこししてもいいですか。", "pronunciation": "Watashi no hanashi o sukoshi shite mo ii desu ka.", "meaning": "May I tell you a little of my story?", "parts": [["わたしの話を", "Watashi no hanashi o"], ["少し", "sukoshi"], ["してもいいですか。", "shite mo ii desu ka."]], "checked_by": ""}
    ],
    "verses": []
   },
@@ -37,12 +72,12 @@
    "goal": {"en": "Answer simply who God is and who Jesus is, and say it is fine not to know everything.", "ja": "神さまはだれか、イエスさまはだれかを簡単に答え、全部知らなくてもいいと伝える。"},
    "note": {"en": "\"I am still learning too\" and \"Let's look in the Bible together\" are honest answers to a hard question. They keep the conversation open, and they point to the Bible rather than to you.", "ja": "「わたしもまだ学んでいます」「一緒に聖書で調べてみませんか」は、難しい質問への正直な答えです。会話を続けることができ、自分ではなく聖書を指し示します。"},
    "phrases": [
-    {"id": "kamisama-dare", "ja": "神さまはだれですか。", "kana": "かみさまはだれですか。", "romaji": "Kamisama wa dare desu ka.", "en": "Who is God?", "parts": [["神さまは", "Kamisama wa"], ["だれですか。", "dare desu ka."]], "checked_by": ""},
-    {"id": "tsukutta-kata", "ja": "神さまは、すべてを造った方です。", "kana": "かみさまは、すべてをつくったかたです。", "romaji": "Kamisama wa, subete o tsukutta kata desu.", "en": "God is the one who made everything.", "parts": [["神さまは、", "Kamisama wa,"], ["すべてを", "subete o"], ["造った方です。", "tsukutta kata desu."]], "checked_by": ""},
-    {"id": "iesu-dare", "ja": "イエスさまはだれですか。", "kana": "イエスさまはだれですか。", "romaji": "Iesusama wa dare desu ka.", "en": "Who is Jesus?", "parts": [["イエスさまは", "Iesusama wa"], ["だれですか。", "dare desu ka."]], "checked_by": ""},
-    {"id": "kami-no-ko", "ja": "イエスさまは神の子です。", "kana": "イエスさまはかみのこです。", "romaji": "Iesusama wa kami no ko desu.", "en": "Jesus is the Son of God.", "parts": [["イエスさまは", "Iesusama wa"], ["神の子", "kami no ko"], ["です。", "desu."]], "checked_by": ""},
-    {"id": "mada-manande", "ja": "わたしもまだ学んでいます。", "kana": "わたしもまだまなんでいます。", "romaji": "Watashi mo mada manande imasu.", "en": "I am still learning too.", "parts": [["わたしも", "Watashi mo"], ["まだ", "mada"], ["学んでいます。", "manande imasu."]], "checked_by": ""},
-    {"id": "issho-ni", "ja": "一緒に聖書で調べてみませんか。", "kana": "いっしょにせいしょでしらべてみませんか。", "romaji": "Issho ni seisho de shirabete mimasen ka.", "en": "Shall we look it up in the Bible together?", "parts": [["一緒に", "Issho ni"], ["聖書で", "seisho de"], ["調べてみませんか。", "shirabete mimasen ka."]], "checked_by": ""}
+    {"id": "kamisama-dare", "text": "神さまはだれですか。", "reading": "かみさまはだれですか。", "pronunciation": "Kamisama wa dare desu ka.", "meaning": "Who is God?", "parts": [["神さまは", "Kamisama wa"], ["だれですか。", "dare desu ka."]], "checked_by": ""},
+    {"id": "tsukutta-kata", "text": "神さまは、すべてを造った方です。", "reading": "かみさまは、すべてをつくったかたです。", "pronunciation": "Kamisama wa, subete o tsukutta kata desu.", "meaning": "God is the one who made everything.", "parts": [["神さまは、", "Kamisama wa,"], ["すべてを", "subete o"], ["造った方です。", "tsukutta kata desu."]], "checked_by": ""},
+    {"id": "iesu-dare", "text": "イエスさまはだれですか。", "reading": "イエスさまはだれですか。", "pronunciation": "Iesusama wa dare desu ka.", "meaning": "Who is Jesus?", "parts": [["イエスさまは", "Iesusama wa"], ["だれですか。", "dare desu ka."]], "checked_by": ""},
+    {"id": "kami-no-ko", "text": "イエスさまは神の子です。", "reading": "イエスさまはかみのこです。", "pronunciation": "Iesusama wa kami no ko desu.", "meaning": "Jesus is the Son of God.", "parts": [["イエスさまは", "Iesusama wa"], ["神の子", "kami no ko"], ["です。", "desu."]], "checked_by": ""},
+    {"id": "mada-manande", "text": "わたしもまだ学んでいます。", "reading": "わたしもまだまなんでいます。", "pronunciation": "Watashi mo mada manande imasu.", "meaning": "I am still learning too.", "parts": [["わたしも", "Watashi mo"], ["まだ", "mada"], ["学んでいます。", "manande imasu."]], "checked_by": ""},
+    {"id": "issho-ni", "text": "一緒に聖書で調べてみませんか。", "reading": "いっしょにせいしょでしらべてみませんか。", "pronunciation": "Issho ni seisho de shirabete mimasen ka.", "meaning": "Shall we look it up in the Bible together?", "parts": [["一緒に", "Issho ni"], ["聖書で", "seisho de"], ["調べてみませんか。", "shirabete mimasen ka."]], "checked_by": ""}
    ],
    "verses": ["Gen.1.1"]
   },
@@ -52,10 +87,10 @@
    "goal": {"en": "Say in short sentences that God loves us, that Jesus died for our sins and rose again, and that whoever believes has eternal life.", "ja": "神さまがわたしたちを愛していること、イエスさまが罪のために死んでよみがえったこと、信じる人は永遠のいのちを得ることを短い文で言う。"},
    "note": {"en": "Read the notes under each verse. 罪 (tsumi, sin) sounds like \"crime\" to many Japanese listeners, so say what you mean by it: turning away from the God who made us.", "ja": "各聖句の下の説明を読んでください。「罪」は多くの日本人に「犯罪」と聞こえるので、「造り主である神から離れること」と意味を説明しましょう。"},
    "phrases": [
-    {"id": "aishite-imasu", "ja": "神さまはあなたを愛しています。", "kana": "かみさまはあなたをあいしています。", "romaji": "Kamisama wa anata o aishite imasu.", "en": "God loves you.", "parts": [["神さまは", "Kamisama wa"], ["あなたを", "anata o"], ["愛しています。", "aishite imasu."]], "checked_by": ""},
-    {"id": "juujika", "ja": "イエスさまは、わたしたちの罪のために十字架で死にました。", "kana": "イエスさまは、わたしたちのつみのためにじゅうじかでしにました。", "romaji": "Iesusama wa, watashitachi no tsumi no tame ni juujika de shinimashita.", "en": "Jesus died on the cross for our sins.", "parts": [["イエスさまは、", "Iesusama wa,"], ["わたしたちの罪のために", "watashitachi no tsumi no tame ni"], ["十字架で", "juujika de"], ["死にました。", "shinimashita."]], "checked_by": ""},
-    {"id": "yomigaeri", "ja": "そして、三日目によみがえりました。", "kana": "そして、みっかめによみがえりました。", "romaji": "Soshite, mikkame ni yomigaerimashita.", "en": "And on the third day he rose again.", "parts": [["そして、", "Soshite,"], ["三日目に", "mikkame ni"], ["よみがえりました。", "yomigaerimashita."]], "checked_by": ""},
-    {"id": "eien", "ja": "信じる人は、永遠のいのちを得ます。", "kana": "しんじるひとは、えいえんのいのちをえます。", "romaji": "Shinjiru hito wa, eien no inochi o emasu.", "en": "Whoever believes receives eternal life.", "parts": [["信じる人は、", "Shinjiru hito wa,"], ["永遠のいのちを", "eien no inochi o"], ["得ます。", "emasu."]], "checked_by": ""}
+    {"id": "aishite-imasu", "text": "神さまはあなたを愛しています。", "reading": "かみさまはあなたをあいしています。", "pronunciation": "Kamisama wa anata o aishite imasu.", "meaning": "God loves you.", "parts": [["神さまは", "Kamisama wa"], ["あなたを", "anata o"], ["愛しています。", "aishite imasu."]], "checked_by": ""},
+    {"id": "juujika", "text": "イエスさまは、わたしたちの罪のために十字架で死にました。", "reading": "イエスさまは、わたしたちのつみのためにじゅうじかでしにました。", "pronunciation": "Iesusama wa, watashitachi no tsumi no tame ni juujika de shinimashita.", "meaning": "Jesus died on the cross for our sins.", "parts": [["イエスさまは、", "Iesusama wa,"], ["わたしたちの罪のために", "watashitachi no tsumi no tame ni"], ["十字架で", "juujika de"], ["死にました。", "shinimashita."]], "checked_by": ""},
+    {"id": "yomigaeri", "text": "そして、三日目によみがえりました。", "reading": "そして、みっかめによみがえりました。", "pronunciation": "Soshite, mikkame ni yomigaerimashita.", "meaning": "And on the third day he rose again.", "parts": [["そして、", "Soshite,"], ["三日目に", "mikkame ni"], ["よみがえりました。", "yomigaerimashita."]], "checked_by": ""},
+    {"id": "eien", "text": "信じる人は、永遠のいのちを得ます。", "reading": "しんじるひとは、えいえんのいのちをえます。", "pronunciation": "Shinjiru hito wa, eien no inochi o emasu.", "meaning": "Whoever believes receives eternal life.", "parts": [["信じる人は、", "Shinjiru hito wa,"], ["永遠のいのちを", "eien no inochi o"], ["得ます。", "emasu."]], "checked_by": ""}
    ],
    "verses": ["Jhn.3.16", "Rom.6.23"]
   },
@@ -65,12 +100,12 @@
    "goal": {"en": "Offer to pray, ask what to pray for, pray a short prayer, and ask to meet again.", "ja": "祈ってもいいかたずね、何を祈ってほしいか聞き、短く祈り、また会う約束をする。"},
    "note": {"en": "Many people in Japan are glad to be prayed for, even if they do not believe. Always ask first, keep it short, and pray for what they told you.", "ja": "信仰を持っていなくても、祈ってもらうことを喜ぶ日本人は多くいます。必ず先にたずね、短く、相手が話してくれたことのために祈りましょう。"},
    "phrases": [
-    {"id": "inotte-mo", "ja": "あなたのために祈ってもいいですか。", "kana": "あなたのためにいのってもいいですか。", "romaji": "Anata no tame ni inotte mo ii desu ka.", "en": "May I pray for you?", "parts": [["あなたのために", "Anata no tame ni"], ["祈っても", "inotte mo"], ["いいですか。", "ii desu ka."]], "checked_by": ""},
-    {"id": "hoshii-koto", "ja": "何か祈ってほしいことはありますか。", "kana": "なにかいのってほしいことはありますか。", "romaji": "Nanika inotte hoshii koto wa arimasu ka.", "en": "Is there anything you would like me to pray for?", "parts": [["何か", "Nanika"], ["祈ってほしいことは", "inotte hoshii koto wa"], ["ありますか。", "arimasu ka."]], "checked_by": ""},
-    {"id": "ten-no", "ja": "天のお父さま、", "kana": "てんのおとうさま、", "romaji": "Ten no otousama,", "en": "Father in heaven, (how a prayer often begins)", "parts": [["天の", "Ten no"], ["お父さま、", "otousama,"]], "checked_by": ""},
-    {"id": "amen", "ja": "イエスさまのお名前で祈ります。アーメン。", "kana": "イエスさまのおなまえでいのります。アーメン。", "romaji": "Iesusama no onamae de inorimasu. Aamen.", "en": "I pray in the name of Jesus. Amen.", "parts": [["イエスさまの", "Iesusama no"], ["お名前で", "onamae de"], ["祈ります。", "inorimasu."], ["アーメン。", "Aamen."]], "checked_by": ""},
-    {"id": "mata", "ja": "また会えますか。", "kana": "またあえますか。", "romaji": "Mata aemasu ka.", "en": "Can we meet again?", "parts": [["また", "Mata"], ["会えますか。", "aemasu ka."]], "checked_by": ""},
-    {"id": "arigatou", "ja": "今日はありがとうございました。", "kana": "きょうはありがとうございました。", "romaji": "Kyou wa arigatou gozaimashita.", "en": "Thank you for today.", "parts": [["今日は", "Kyou wa"], ["ありがとうございました。", "arigatou gozaimashita."]], "checked_by": ""}
+    {"id": "inotte-mo", "text": "あなたのために祈ってもいいですか。", "reading": "あなたのためにいのってもいいですか。", "pronunciation": "Anata no tame ni inotte mo ii desu ka.", "meaning": "May I pray for you?", "parts": [["あなたのために", "Anata no tame ni"], ["祈っても", "inotte mo"], ["いいですか。", "ii desu ka."]], "checked_by": ""},
+    {"id": "hoshii-koto", "text": "何か祈ってほしいことはありますか。", "reading": "なにかいのってほしいことはありますか。", "pronunciation": "Nanika inotte hoshii koto wa arimasu ka.", "meaning": "Is there anything you would like me to pray for?", "parts": [["何か", "Nanika"], ["祈ってほしいことは", "inotte hoshii koto wa"], ["ありますか。", "arimasu ka."]], "checked_by": ""},
+    {"id": "ten-no", "text": "天のお父さま、", "reading": "てんのおとうさま、", "pronunciation": "Ten no otousama,", "meaning": "Father in heaven, (how a prayer often begins)", "parts": [["天の", "Ten no"], ["お父さま、", "otousama,"]], "checked_by": ""},
+    {"id": "amen", "text": "イエスさまのお名前で祈ります。アーメン。", "reading": "イエスさまのおなまえでいのります。アーメン。", "pronunciation": "Iesusama no onamae de inorimasu. Aamen.", "meaning": "I pray in the name of Jesus. Amen.", "parts": [["イエスさまの", "Iesusama no"], ["お名前で", "onamae de"], ["祈ります。", "inorimasu."], ["アーメン。", "Aamen."]], "checked_by": ""},
+    {"id": "mata", "text": "また会えますか。", "reading": "またあえますか。", "pronunciation": "Mata aemasu ka.", "meaning": "Can we meet again?", "parts": [["また", "Mata"], ["会えますか。", "aemasu ka."]], "checked_by": ""},
+    {"id": "arigatou", "text": "今日はありがとうございました。", "reading": "きょうはありがとうございました。", "pronunciation": "Kyou wa arigatou gozaimashita.", "meaning": "Thank you for today.", "parts": [["今日は", "Kyou wa"], ["ありがとうございました。", "arigatou gozaimashita."]], "checked_by": ""}
    ],
    "verses": ["Mat.6.9"]
   }

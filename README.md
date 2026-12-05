@@ -51,6 +51,13 @@ The Kougo-yaku alignment and Japanese concordance are a machine draft that no pe
 behind the "Unverified alignment" switch, which is off on every page load. Do not publish or deploy this folder
 with frontends/workspace/data in it. Sources and licences: SOURCES.md.
 
+## Gospel lessons in other languages
+
+Gospel Japanese is a lesson pack in a player that works for any language. lessons/README.md is the guide "How to propose
+lessons in your language", for people who do not program; lessons/template is the pack to copy.
+
+    python3 scripts/check_lessons.py lessons/gospel-mylanguage/pack.json   # says in plain words what to fix
+
 ## Data and licences
 
 See NOTICE.md. The downloaded data and the built database are not committed.

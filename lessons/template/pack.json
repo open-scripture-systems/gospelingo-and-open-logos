@@ -1,0 +1,67 @@
+{
+ "about": "A lesson pack. Every text in double square brackets is an instruction: put your own text in its place. lessons/README.md explains each line.",
+ "id": "gospel-template",
+ "title": {"en": "[[name of the lessons, such as Gospel and your language]]", "ja": ""},
+ "description": {"en": "[[one sentence: who the lessons are for and what they learn]]", "ja": ""},
+ "language": {
+  "code": "qaa",
+  "name": {"en": "[[name of the language in English]]", "ja": ""},
+  "listener": {"en": "[[a listener who speaks it, such as: a Japanese listener]]", "ja": ""},
+  "direction": "ltr",
+  "pronunciation": {"en": "[[name of the line that shows the sound in English letters]]", "ja": ""},
+  "speech": ""
+ },
+ "licence": "MIT",
+ "review": {
+  "status": "draft",
+  "note": {"en": "[[Draft. Say here what nobody has checked yet.]]", "ja": ""}
+ },
+ "bible": {
+  "version": "[[name of the Bible version, in its own language]]",
+  "licence": "[[its licence, such as public domain or CC BY-SA 4.0]]",
+  "source": "[[web address where the text and the licence can be read]]",
+  "credit": {"en": "[[the credit line the licence asks for, or the name of the version]]", "ja": ""}
+ },
+ "verses": [
+  {
+   "ref": "Jhn.3.16",
+   "reference": {"en": "John 3:16", "ja": ""},
+   "text": "[[first piece of the verse]] [[second piece of the verse]]",
+   "pieces": [
+    {"text": "[[first piece of the verse]]", "pronunciation": "[[how it sounds]]", "meaning": "[[what it means in English]]"},
+    {"text": "[[second piece of the verse]]", "pronunciation": "[[how it sounds]]", "meaning": "[[what it means in English]]"}
+   ],
+   "words": [
+    {"text": "[[a word worth learning]]", "pronunciation": "[[how it sounds]]", "meaning": "[[what it means in English]]"}
+   ],
+   "hear": {"en": "[[what a listener may understand differently, and how to explain it]]", "ja": ""},
+   "checked_by": ""
+  }
+ ],
+ "lessons": [
+  {
+   "id": "hello",
+   "title": {"en": "[[title of the lesson]]", "ja": ""},
+   "goal": {"en": "[[what the learner can say after this lesson]]", "ja": ""},
+   "note": {"en": "[[something good to know about the people or the language]]", "ja": ""},
+   "phrases": [
+    {
+     "id": "first-phrase",
+     "text": "[[first part]] [[second part]] [[third part]]",
+     "pronunciation": "[[sound of first]] [[sound of second]] [[sound of third]]",
+     "meaning": "[[what the phrase means in English]]",
+     "parts": [["[[first part]]", "[[sound of first]]"], ["[[second part]]", "[[sound of second]]"], ["[[third part]]", "[[sound of third]]"]],
+     "checked_by": ""
+    },
+    {
+     "id": "second-phrase",
+     "text": "[[another phrase]]",
+     "pronunciation": "[[how it sounds]]",
+     "meaning": "[[what it means in English]]",
+     "checked_by": ""
+    }
+   ],
+   "verses": ["Jhn.3.16"]
+  }
+ ]
+}

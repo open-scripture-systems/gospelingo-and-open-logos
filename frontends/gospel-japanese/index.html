@@ -1,9 +1,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gospel Japanese</title>
+<title>__TITLE__</title>
 <style>
 /* Layout: one column for a phone. The lesson list, then one lesson at a time: learn each phrase, then a short quiz.
-   Colors, type and sizes come only from design/tokens.css; buttons and cards from design/components.css. */
+   Colors, type and sizes come only from design/tokens.css; buttons and cards from design/components.css.
+   This file is the player for any lesson pack (lessons/README.md): the language, its direction, voice, fonts and words come
+   from the pack, put in by scripts/lesson_pack.py. Nothing here belongs to one language. Class names kept from the first
+   pack: -ja is the text in the language being learned, -kana its reading, -romaji (and -r) its pronunciation line. */
+:root { --gj-font: var(__FONT_TEXT__); --gj-font-verse: var(__FONT_VERSE__); }
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
 .wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-5) var(--sp-8);
@@ -28,8 +32,8 @@ ol.gj-lessons h3 { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items
 .gj-done { font: 600 var(--fs-sm)/1.3 var(--font-ui); color: var(--ok); }
 /* one phrase */
 .gj-card { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: var(--sp-5) var(--sp-4); margin: var(--sp-4) 0 0; }
-.gj-ja { font: 600 var(--fs-xl)/1.45 var(--ja-sans); margin: 0; overflow-wrap: anywhere; }
-.gj-kana { font: var(--fs-md)/1.5 var(--ja-sans); color: var(--ink-2); margin: var(--sp-1) 0 0; overflow-wrap: anywhere; }
+.gj-ja { font: 600 var(--fs-xl)/1.45 var(--gj-font); margin: 0; overflow-wrap: anywhere; }
+.gj-kana { font: var(--fs-md)/1.5 var(--gj-font); color: var(--ink-2); margin: var(--sp-1) 0 0; overflow-wrap: anywhere; }
 .gj-romaji { font: 600 var(--fs-md)/1.5 var(--font-ui); margin: var(--sp-2) 0 0; overflow-wrap: anywhere; }
 .gj-en { font-size: var(--fs-md); margin: var(--sp-3) 0 0; }
 html.gj-noromaji .gj-romaji, html.gj-noromaji .gj-tile-r { display: none; }
@@ -38,10 +42,10 @@ html.gj-noromaji .gj-romaji, html.gj-noromaji .gj-tile-r { display: none; }
 .gj-progress span { display: block; height: 100%; background: var(--brand); border-radius: var(--r-pill); }
 /* a verse card (frontends/workspace/cards.json) */
 .gj-verse { border-left: 4px solid var(--scripture); }
-.gj-verse .gj-ja { font-family: var(--ja-serif); font-weight: 500; font-size: var(--fs-lg); }
+.gj-verse .gj-ja { font-family: var(--gj-font-verse); font-weight: 500; font-size: var(--fs-lg); }
 ul.gj-pieces { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-2); }
 ul.gj-pieces li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--rule); }
-ul.gj-pieces .p-ja { font: var(--fs-md)/1.4 var(--ja-serif); overflow-wrap: anywhere; }
+ul.gj-pieces .p-ja { font: var(--fs-md)/1.4 var(--gj-font-verse); overflow-wrap: anywhere; }
 ul.gj-pieces .p-r { font: var(--fs-sm)/1.4 var(--font-ui); color: var(--ink-2); overflow-wrap: anywhere; }
 ul.gj-pieces .p-en { grid-column: 2; grid-row: 1 / span 2; overflow-wrap: anywhere; }
 html.gj-noromaji ul.gj-pieces .p-r { display: none; }
@@ -50,21 +54,21 @@ html.gj-noromaji ul.gj-pieces .p-r { display: none; }
 /* quiz */
 .gj-q { font: 600 var(--fs-md)/1.4 var(--font-ui); margin: var(--sp-4) 0 0; }
 .gj-opts { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; }
-.gj-opt { text-align: left; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); background: var(--sheet); color: var(--ink);
+.gj-opt { text-align: start; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); background: var(--sheet); color: var(--ink);
   border: 2px solid var(--field-line); border-radius: var(--r-md); cursor: pointer; line-height: 1.4; }
 .gj-opt:hover { border-color: var(--ink); }
 .gj-opt[aria-pressed="true"] { border-color: var(--brand); background: var(--accent-soft); }
 .gj-opt.is-right { border-color: var(--ok); }
 .gj-opt.is-wrong { border-color: var(--conflict); }
-.gj-opt .o-ja { display: block; font: 600 var(--fs-md)/1.4 var(--ja-sans); }
+.gj-opt .o-ja { display: block; font: 600 var(--fs-md)/1.4 var(--gj-font); }
 .gj-opt .o-r { display: block; font: var(--fs-sm)/1.4 var(--font-ui); color: var(--ink-2); }
 html.gj-noromaji .gj-opt .o-r { display: none; }
 .gj-answer, .gj-pool { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 0; min-height: calc(var(--tap) + 16px);
   padding: var(--sp-2); border-radius: var(--r-md); }
 .gj-answer { border: 2px dashed var(--field-line); }
 .gj-tile { display: inline-flex; flex-direction: column; align-items: flex-start; min-height: var(--tap); padding: var(--sp-2) var(--sp-3);
-  background: var(--sheet); color: var(--ink); border: 2px solid var(--field-line); border-radius: var(--r-md); cursor: pointer; text-align: left; }
-.gj-tile .gj-tile-j { font: 600 var(--fs-md)/1.35 var(--ja-sans); }
+  background: var(--sheet); color: var(--ink); border: 2px solid var(--field-line); border-radius: var(--r-md); cursor: pointer; text-align: start; }
+.gj-tile .gj-tile-j { font: 600 var(--fs-md)/1.35 var(--gj-font); }
 .gj-tile .gj-tile-r { font: var(--fs-sm)/1.35 var(--font-ui); color: var(--ink-2); }
 .gj-feedback { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); border: 2px solid var(--rule); background: var(--sheet); max-width: var(--measure); }
 .gj-feedback.ok { border-color: var(--ok); }
@@ -77,78 +81,65 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
 
 <div class="wrap">
   <p><span class="ows-label ows-label-beta"><span class="ows-en">Under construction, beta</span><span class="ows-ja" lang="ja">準備中（ベータ版）</span></span></p>
-  <h1><span class="ows-en">Gospel Japanese</span><span class="ows-ja" lang="ja">福音を伝える日本語</span></h1>
-  <p class="ows-lede ows-en">Short daily lessons for English speakers who know no Japanese yet: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend.</p>
-  <p class="ows-lede ows-ja" lang="ja">日本語をまだ知らない英語話者のための、毎日の短いレッスンです。日本人の友だちとイエスさまについて初めて話すときのフレーズ、聖句、質問を学びます。</p>
-  <div class="ows-draft" role="note">
-    <p class="ows-en">Draft. The phrases, romaji and notes have not been checked by a native Japanese speaker yet. The Bible verses are from the 口語訳 (Kougo-yaku, 1954/1955), checked piece by piece.</p>
-    <p class="ows-ja" lang="ja">下書きです。フレーズ、ローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。聖句は口語訳（1954/1955年）で、区切りごとに確認済みです。</p>
+  <h1><span class="ows-en">__TITLE__</span><span class="ows-ja" lang="ja">__TITLE_JA__</span></h1>
+  <p class="ows-lede ows-en">__LEDE__</p>
+  <p class="ows-lede ows-ja" lang="ja">__LEDE_JA__</p>
+<!--if unchecked-->  <div class="ows-draft" role="note">
+    <p class="ows-en">__REVIEW__</p>
+    <p class="ows-ja" lang="ja">__REVIEW_JA__</p>
   </div>
-  <div class="gj-bar">
-    <label class="gj-switch"><input type="checkbox" id="gj-romaji" checked> <span class="ows-en">Show romaji</span><span class="ows-ja" lang="ja">ローマ字を表示</span></label>
+<!--end--><!--if pronunciation-->  <div class="gj-bar">
+    <label class="gj-switch"><input type="checkbox" id="gj-romaji" checked> <span class="ows-en">Show __PRON__</span><span class="ows-ja" lang="ja">__PRON_JA__を表示</span></label>
   </div>
-  <p class="gj-muted" id="gj-voice-note" role="status"></p>
+<!--end-->  <p class="gj-muted" id="gj-voice-note" role="status"></p>
   <noscript><p>This page needs JavaScript to run the lessons.</p></noscript>
   <div id="gj-app" aria-live="polite"></div>
   <h2 id="about"><span class="ows-en">About</span><span class="ows-ja" lang="ja">このページについて</span></h2>
-  <p class="ows-en">Free, with no account. Your progress is kept only in this browser on this device. The voice is the Japanese voice your device already has, so it can sound mechanical. Bible text: 口語訳 (Kougo-yaku); see <a href="../sources/">sources and licences</a>. Phrases that are wrong or sound unnatural: please tell us with the feedback button.</p>
-  <p class="ows-ja" lang="ja">無料で、アカウントは不要です。進み具合はこの端末のこのブラウザにだけ保存されます。音声は端末に入っている日本語の読み上げなので、機械的に聞こえることがあります。聖書本文：口語訳。<a href="../sources/">出典とライセンス</a>をご覧ください。間違いや不自然なフレーズは、フィードバックボタンからお知らせください。</p>
+  <p class="ows-en">Free, with no account. Your progress is kept only in this browser on this device.<!--if speech--> The voice is the __NAME__ voice your device already has, so it can sound mechanical.<!--end--><!--if bible--> Bible text: __CREDIT__; see <a href="../sources/">sources and licences</a>.<!--end--> Phrases that are wrong or sound unnatural: please tell us with the feedback button.</p>
+  <p class="ows-ja" lang="ja">無料で、アカウントは不要です。進み具合はこの端末のこのブラウザにだけ保存されます。<!--if speech-->音声は端末に入っている__NAME_JA__の読み上げなので、機械的に聞こえることがあります。<!--end--><!--if bible-->聖書本文：__CREDIT_JA__。<a href="../sources/">出典とライセンス</a>をご覧ください。<!--end-->間違いや不自然なフレーズは、フィードバックボタンからお知らせください。</p>
 </div>
 
 <script id="gj-lessons" type="application/json">__LESSONS__</script>
-<script id="gj-cards" type="application/json">__CARDS__</script>
-<script src="./wanakana.min.js"></script>
-<script>
+__PRONOUNCE__<script>
 (function () {
   'use strict';
   var root = document.documentElement, JA = root.classList.contains('owsja');
   var DATA = JSON.parse(document.getElementById('gj-lessons').textContent);
-  var CARDS = {};
-  JSON.parse(document.getElementById('gj-cards').textContent).cards.forEach(function (c) { CARDS[c.ref] = c; });
-  var REF = { 'Gen.1.1': ['Genesis 1:1', '創世記 1:1'], 'Jhn.3.16': ['John 3:16', 'ヨハネによる福音書 3:16'],
-              'Rom.6.23': ['Romans 6:23', 'ローマ人への手紙 6:23'], 'Mat.6.9': ['Matthew 6:9', 'マタイによる福音書 6:9'] };
+  var LNG = DATA.language, N = LNG.name, VERSES = {};
+  DATA.verses.forEach(function (v) { VERSES[v.ref] = v; });
+  var TL = ' lang="' + LNG.code + '"' + (LNG.direction === 'rtl' ? ' dir="rtl"' : ''), DIR = LNG.direction === 'rtl' ? ' dir="rtl"' : '';
   var S = {
     lesson: ['Lesson', '第'], lessonSuf: ['', '課'], start: ['Start', '始める'], again: ['Practice again', 'もう一度練習する'],
     done: ['Done', '完了'], phrases: ['phrases', 'フレーズ'], verse: ['verse', '聖句'], verses: ['verses', '聖句'],
     learn: ['Learn', '覚える'], quiz: ['Practice', '練習'], next: ['Next', '次へ'], check: ['Check', '確かめる'],
     cont: ['Continue', '続ける'], back: ['All lessons', 'レッスン一覧'], listen: ['Listen', '聞く'], slow: ['Slowly', 'ゆっくり'],
-    meaning: ['What does this mean?', 'これはどういう意味ですか？'], say: ['How do you say this in Japanese?', '日本語でどう言いますか？'],
+    meaning: ['What does this mean?', 'これはどういう意味ですか？'], say: ['How do you say this in ' + N.en + '?', N.ja + 'でどう言いますか？'],
     hearQ: ['Listen. What does it mean?', '聞いて、意味を選んでください。'], order: ['Put the parts in order.', '正しい順に並べてください。'],
     right: ['Right.', '正解です。'], wrong: ['Not quite. The answer:', '惜しい。正解は：'],
     finished: ['Lesson finished', 'レッスン完了'], review: ['Review', '復習'],
     reviewDue: ['Review what is due today', '今日の復習をする'], noneDue: ['Nothing is due for review today. Come back tomorrow, or do a lesson again.', '今日復習するものはありません。明日また来るか、レッスンをもう一度どうぞ。'],
     dueN: [' to review today', ' 個が今日の復習です'], goal: ['Goal: ', '目標：'], note: ['Good to know', '知っておきたいこと'],
-    hearTitle: ['What a Japanese listener hears', '日本人にはどう聞こえるか'], words: ['Words in this verse', 'この聖句のことば'],
+    hearTitle: ['What ' + LNG.listener.en + ' hears', LNG.listener.ja + 'にはどう聞こえるか'], words: ['Words in this verse', 'この聖句のことば'],
     first: ['Start with lesson 1. Each lesson takes about five minutes: first learn the phrases, then practise them.', '第1課から始めてください。1課は約5分です。まずフレーズを覚え、それから練習します。'],
-    noVoice: ['No Japanese voice was found on this device, so the Listen buttons are off. Most phones and computers can add one in their speech settings.', 'この端末には日本語の読み上げ音声が見つからないので、「聞く」ボタンは使えません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。'],
+    noVoice: ['No ' + N.en + ' voice was found on this device, so the Listen buttons are off. Most phones and computers can add one in their speech settings.', 'この端末には' + N.ja + 'の読み上げ音声が見つからないので、「聞く」ボタンは使えません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。'],
     clear: ['Clear', 'やり直す'], score: ['correct the first time', '問を一度で正解']
   };
   function T(k) { return S[k][JA ? 1 : 0]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
-  /* romaji for a verse piece: WanaKana on the checked reading; a particle at the end of a piece is written as it sounds */
-  var PARTICLE = { 'は': 'wa', 'を': 'o', 'へ': 'e', 'が': 'ga', 'の': 'no', 'に': 'ni', 'も': 'mo', 'で': 'de' };
-  function romaji(yomi, ja) {
-    var wk = window.wanakana, y = yomi.replace(/・/g, ' ');
-    if (!wk) return '';
-    /* a particle written in kana right after kanji or katakana (神は, 者が) is its own word: kami wa, mono ga */
-    var t = (ja || '').replace(/[、。，．,.\s]+$/, ''), last = t.slice(-1), before = t.slice(-2, -1);
-    if (PARTICLE[last] && y.slice(-1) === last && (wk.isKanji(before) || wk.isKatakana(before))) return wk.toRomaji(y.slice(0, -1)) + ' ' + PARTICLE[last];
-    var r = wk.toRomaji(y);
-    if (/は$/.test(y)) r = r.replace(/ha$/, 'wa'); else if (/を$/.test(y)) r = r.replace(/wo$/, 'o'); else if (/へ$/.test(y)) r = r.replace(/he$/, 'e');
-    return r;
-  }
+  /* the pronunciation of a verse piece or word: written in the pack, or made by the pack's own helper (pronounce) */
+  function pron(x) { return x.pronunciation || (window.gjPronounce ? window.gjPronounce(x.reading) : ''); }
 
   /* ---------- items: every phrase, and the five words of each verse card ---------- */
   var ITEMS = {}, LESSON_ITEMS = {};
   DATA.lessons.forEach(function (L) {
     var ids = [];
-    L.phrases.forEach(function (p) { ITEMS[p.id] = { id: p.id, ja: p.ja, kana: p.kana, romaji: p.romaji, en: p.en, parts: p.parts, lesson: L.id }; ids.push(p.id); });
+    L.phrases.forEach(function (p) { ITEMS[p.id] = { id: p.id, text: p.text, reading: p.reading, pron: p.pronunciation, en: p.meaning, parts: p.parts, lesson: L.id }; ids.push(p.id); });
     L.verses.forEach(function (ref) {
-      (CARDS[ref] ? CARDS[ref].words : []).forEach(function (w) {
-        var id = ref + ':' + w.ja;
-        ITEMS[id] = { id: id, ja: w.ja, kana: w.yomi, romaji: romaji(w.yomi), en: w.en, parts: null, lesson: L.id, ref: ref };
+      (VERSES[ref] ? VERSES[ref].words : []).forEach(function (w) {
+        var id = ref + ':' + w.text;
+        ITEMS[id] = { id: id, text: w.text, reading: w.reading, pron: pron(w), en: w.meaning, parts: null, lesson: L.id, ref: ref };
         ids.push(id);
       });
     });
@@ -156,7 +147,7 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
   });
 
   /* ---------- progress, on this device only. Review gaps follow the ladder of Verse Mastery (src/srs.js, MIT) ---------- */
-  var KEY = 'ows-gospel-japanese', DAY = 86400000, LADDER = [1, 2, 3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 180, 365];
+  var KEY = 'ows-' + DATA.id, DAY = 86400000, LADDER = [1, 2, 3, 4, 5, 6, 7, 14, 21, 30, 60, 90, 120, 180, 365];
   var P = { done: {}, items: {} };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.items) P = saved; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
@@ -168,32 +159,34 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
   }
   function due() { var now = Date.now(); return Object.keys(P.items).filter(function (id) { return ITEMS[id] && P.items[id].due <= now; }); }
 
-  /* ---------- romaji switch (kept on this device) ---------- */
-  var box = document.getElementById('gj-romaji');
+  /* ---------- pronunciation switch (kept on this device) ---------- */
+  var box = document.getElementById('gj-romaji') || document.createElement('input');  /* no switch when the pack has no pronunciation line */
   try { if (localStorage.getItem(KEY + '-romaji') === 'off') box.checked = false; } catch (e) {}
   function romajiView() { root.classList.toggle('gj-noromaji', !box.checked); }
   box.addEventListener('change', function () { romajiView(); try { localStorage.setItem(KEY + '-romaji', box.checked ? 'on' : 'off'); } catch (e) {} });
   romajiView();
 
-  /* ---------- the device's own Japanese voice (Web Speech API); the page works without one ---------- */
-  var voice = null, synth = window.speechSynthesis;
+  /* ---------- the device's own voice for this language (Web Speech API); the page works without one, and a pack can have none (speech: "") ---------- */
+  var voice = null, synth = window.speechSynthesis, VOICE = new RegExp('^' + LNG.speech.split('-')[0] + '(-|_|$)', 'i');
   function pickVoice() {
     if (!synth) return;
-    var vs = synth.getVoices().filter(function (v) { return /^ja(-|_|$)/i.test(v.lang); });
+    var vs = synth.getVoices().filter(function (v) { return VOICE.test(v.lang); });
     voice = vs.filter(function (v) { return v.localService; })[0] || vs[0] || null;
     document.getElementById('gj-voice-note').textContent = voice || !synth.getVoices().length ? '' : T('noVoice');
     root.classList.toggle('gj-novoice', !voice);
     [].forEach.call(document.querySelectorAll('[data-say]'), function (b) { b.disabled = !voice; });
   }
-  if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener('voiceschanged', pickVoice); setTimeout(function () { if (!voice) { pickVoice(); if (!voice) document.getElementById('gj-voice-note').textContent = T('noVoice'); } }, 1500); }
+  if (!LNG.speech) synth = null;
+  else if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener('voiceschanged', pickVoice); setTimeout(function () { if (!voice) { pickVoice(); if (!voice) document.getElementById('gj-voice-note').textContent = T('noVoice'); } }, 1500); }
   else document.getElementById('gj-voice-note').textContent = T('noVoice');
   function speak(text, slow) {
     if (!synth || !voice) return;
     synth.cancel();
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.voice = voice; u.rate = slow ? 0.6 : 0.9;
+    var u = new SpeechSynthesisUtterance(text); u.lang = LNG.speech; u.voice = voice; u.rate = slow ? 0.6 : 0.9;
     synth.speak(u);
   }
   function sayButtons(text) {
+    if (!LNG.speech) return '';
     var d = esc(text);
     return '<div class="gj-say"><button type="button" class="ows-btn" data-say="' + d + '"' + (voice ? '' : ' disabled') + '>' + T('listen') + '</button>' +
            '<button type="button" class="ows-btn" data-say="' + d + '" data-slow="1"' + (voice ? '' : ' disabled') + '>' + T('slow') + '</button></div>';
@@ -230,26 +223,30 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
   }
 
   /* ---------- learn: one phrase or verse at a time ---------- */
+  function target(it) {  /* the phrase, its reading in another script if it has one, its pronunciation if it has one */
+    return '<p class="gj-ja"' + TL + '>' + esc(it.text) + '</p>' +
+           (it.reading && it.reading !== it.text ? '<p class="gj-kana"' + TL + '>' + esc(it.reading) + '</p>' : '') +
+           (it.pron ? '<p class="gj-romaji">' + esc(it.pron) + '</p>' : '');
+  }
   function phraseCard(it) {
-    return '<div class="gj-card"><p class="gj-ja" lang="ja">' + esc(it.ja) + '</p>' +
-           (it.kana !== it.ja ? '<p class="gj-kana" lang="ja">' + esc(it.kana) + '</p>' : '') +
-           '<p class="gj-romaji">' + esc(it.romaji) + '</p><p class="gj-en" lang="en">' + esc(it.en) + '</p>' + sayButtons(it.ja) + '</div>';
+    return '<div class="gj-card">' + target(it) + '<p class="gj-en" lang="en">' + esc(it.en) + '</p>' + sayButtons(it.text) + '</div>';
   }
   function verseCard(ref) {
-    var c = CARDS[ref], text = c.pieces.map(function (p) { return p.ja; }).join('');
-    var h = '<div class="gj-card gj-verse"><p><span class="ows-label ows-label-scripture">' + esc(REF[ref][JA ? 1 : 0]) + '</span> <span class="gj-muted">口語訳</span></p>' +
-            '<p class="gj-ja" lang="ja">' + esc(text) + '</p>' + sayButtons(text) + '<ul class="gj-pieces">';
+    var c = VERSES[ref], text = c.text;
+    var h = '<div class="gj-card gj-verse"><p><span class="ows-label ows-label-scripture">' + esc(c.reference[JA ? 'ja' : 'en']) + '</span> <span class="gj-muted">' + esc(DATA.bible.version) + '</span></p>' +
+            '<p class="gj-ja"' + TL + '>' + esc(text) + '</p>' + sayButtons(text) + '<ul class="gj-pieces">';
     c.pieces.forEach(function (p) {
-      h += '<li><span class="p-ja" lang="ja">' + esc(p.ja) + '</span><span class="p-en" lang="en">' + esc(p.en) + '</span><span class="p-r">' + esc(romaji(p.yomi, p.ja)) + '</span></li>';
+      h += '<li><span class="p-ja"' + TL + '>' + esc(p.text) + '</span><span class="p-en" lang="en">' + esc(p.meaning) + '</span><span class="p-r">' + esc(pron(p)) + '</span></li>';
     });
-    h += '</ul><div class="gj-hear"><p><b>' + T('hearTitle') + '</b></p><p' + (JA ? ' lang="ja"' : '') + '>' + esc(c.hear[JA ? 'ja' : 'en']) + '</p></div>';
+    h += '</ul>';
+    if (c.hear) h += '<div class="gj-hear"><p><b>' + T('hearTitle') + '</b></p><p' + (JA ? ' lang="ja"' : '') + '>' + esc(c.hear[JA ? 'ja' : 'en']) + '</p></div>';
     h += '<h3 style="margin-top:var(--sp-4)">' + T('words') + '</h3><ul class="gj-pieces">';
-    c.words.forEach(function (w) { h += '<li><span class="p-ja" lang="ja">' + esc(w.ja) + '（' + esc(w.yomi) + '）</span><span class="p-en" lang="en">' + esc(w.en) + '</span><span class="p-r">' + esc(romaji(w.yomi)) + '</span></li>'; });
+    c.words.forEach(function (w) { h += '<li><span class="p-ja"' + TL + '>' + esc(w.text) + (w.reading ? '（' + esc(w.reading) + '）' : '') + '</span><span class="p-en" lang="en">' + esc(w.meaning) + '</span><span class="p-r">' + esc(pron(w)) + '</span></li>'; });
     return h + '</ul></div>';
   }
   function learn(lid) {
     var L = DATA.lessons.filter(function (x) { return x.id === lid; })[0], i = DATA.lessons.indexOf(L);
-    var steps = L.phrases.map(function (p) { return { p: p }; }).concat(L.verses.filter(function (r) { return CARDS[r]; }).map(function (r) { return { v: r }; }));
+    var steps = L.phrases.map(function (p) { return { p: p }; }).concat(L.verses.filter(function (r) { return VERSES[r]; }).map(function (r) { return { v: r }; }));
     var k = -1;
     function show() {
       k++;
@@ -270,7 +267,7 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
 
   /* ---------- practice: four kinds of question; a miss comes back at the end ---------- */
   function others(it, n) {
-    var pool = Object.keys(ITEMS).map(function (id) { return ITEMS[id]; }).filter(function (x) { return x.id !== it.id && x.en !== it.en && x.ja !== it.ja; });
+    var pool = Object.keys(ITEMS).map(function (id) { return ITEMS[id]; }).filter(function (x) { return x.id !== it.id && x.en !== it.en && x.text !== it.text; });
     var near = shuffle(pool.filter(function (x) { return x.lesson === it.lesson; })), far = shuffle(pool.filter(function (x) { return x.lesson !== it.lesson; }));
     return near.concat(far).slice(0, n);
   }
@@ -294,8 +291,8 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
         var parts = it.parts.map(function (p, i) { return { j: p[0], r: p[1], i: i }; }), order = shuffle(parts);
         if (order.every(function (p, i) { return p.i === i; })) order.reverse();
         h += '<p class="gj-q">' + T('order') + '</p><p class="gj-en" lang="en">' + esc(it.en) + '</p>' +
-             '<div class="gj-answer" id="gj-ans" aria-label="' + (JA ? 'あなたの答え' : 'Your answer') + '"></div><div class="gj-pool" id="gj-pool">' +
-             order.map(function (p) { return '<button type="button" class="gj-tile" data-i="' + p.i + '"><span class="gj-tile-j" lang="ja">' + esc(p.j) + '</span><span class="gj-tile-r">' + esc(p.r) + '</span></button>'; }).join('') +
+             '<div class="gj-answer" id="gj-ans"' + DIR + ' aria-label="' + (JA ? 'あなたの答え' : 'Your answer') + '"></div><div class="gj-pool" id="gj-pool"' + DIR + '>' +
+             order.map(function (p) { return '<button type="button" class="gj-tile" data-i="' + p.i + '"><span class="gj-tile-j"' + TL + '>' + esc(p.j) + '</span>' + (p.r ? '<span class="gj-tile-r">' + esc(p.r) + '</span>' : '') + '</button>'; }).join('') +
              '</div><div class="ows-row"><button type="button" class="ows-btn ows-btn-main" id="gj-check" disabled>' + T('check') + '</button></div>';
         check = function () {
           var got = [].map.call(document.querySelectorAll('#gj-ans .gj-tile'), function (b) { return +b.getAttribute('data-i'); });
@@ -304,12 +301,12 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
       } else {
         var opts = shuffle([it].concat(others(it, 3)));
         h += '<p class="gj-q">' + T(kind === 'meaning' ? 'meaning' : kind === 'say' ? 'say' : 'hearQ') + '</p>';
-        if (kind === 'meaning') h += '<div class="gj-card"><p class="gj-ja" lang="ja">' + esc(it.ja) + '</p>' + (it.kana !== it.ja ? '<p class="gj-kana" lang="ja">' + esc(it.kana) + '</p>' : '') + '<p class="gj-romaji">' + esc(it.romaji) + '</p>' + sayButtons(it.ja) + '</div>';
+        if (kind === 'meaning') h += '<div class="gj-card">' + target(it) + sayButtons(it.text) + '</div>';
         if (kind === 'say') h += '<div class="gj-card"><p class="gj-en" lang="en" style="margin:0">' + esc(it.en) + '</p></div>';
-        if (kind === 'listen') h += '<div class="gj-card">' + sayButtons(it.ja) + '</div>';
+        if (kind === 'listen') h += '<div class="gj-card">' + sayButtons(it.text) + '</div>';
         h += '<div class="gj-opts" role="group">' + opts.map(function (o) {
           return '<button type="button" class="gj-opt" aria-pressed="false" data-id="' + esc(o.id) + '">' +
-            (kind === 'say' ? '<span class="o-ja" lang="ja">' + esc(o.ja) + '</span><span class="o-r">' + esc(o.romaji) + '</span>' : '<span lang="en">' + esc(o.en) + '</span>') + '</button>';
+            (kind === 'say' ? '<span class="o-ja"' + TL + '>' + esc(o.text) + '</span>' + (o.pron ? '<span class="o-r">' + esc(o.pron) + '</span>' : '') : '<span lang="en">' + esc(o.en) + '</span>') + '</button>';
         }).join('') + '</div><div class="ows-row"><button type="button" class="ows-btn ows-btn-main" id="gj-check" disabled>' + T('check') + '</button></div>';
         check = function () { var p = app.querySelector('.gj-opt[aria-pressed="true"]'); return p && p.getAttribute('data-id') === it.id; };
       }
@@ -334,7 +331,7 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
             btn.disabled = false;
           });
         });
-        if (kind === 'listen') setTimeout(function () { speak(it.ja); }, 250);
+        if (kind === 'listen') setTimeout(function () { speak(it.text); }, 250);
       }
       btn.addEventListener('click', function () {
         if (btn.hasAttribute('data-done')) return next();
@@ -346,10 +343,10 @@ html.gj-noromaji .gj-opt .o-r { display: none; }
         [].forEach.call(app.querySelectorAll('.gj-opt'), function (o) { if (o.getAttribute('data-id') === it.id) o.classList.add('is-right'); else if (o.getAttribute('aria-pressed') === 'true') o.classList.add('is-wrong'); });
         var fb = document.createElement('div');
         fb.className = 'gj-feedback ' + (ok ? 'ok' : 'no'); fb.setAttribute('role', 'status');
-        fb.innerHTML = '<p>' + T(ok ? 'right' : 'wrong') + '</p><p class="gj-ja" lang="ja" style="font-size:var(--fs-md)">' + esc(it.ja) + '</p><p class="gj-romaji">' + esc(it.romaji) + '</p><p lang="en">' + esc(it.en) + '</p>';
+        fb.innerHTML = '<p>' + T(ok ? 'right' : 'wrong') + '</p><p class="gj-ja"' + TL + ' style="font-size:var(--fs-md)">' + esc(it.text) + '</p>' + (it.pron ? '<p class="gj-romaji">' + esc(it.pron) + '</p>' : '') + '<p lang="en">' + esc(it.en) + '</p>';
         btn.parentNode.parentNode.insertBefore(fb, btn.parentNode);
         btn.textContent = T('cont'); btn.disabled = false; btn.focus();
-        if (voice) speak(it.ja);
+        if (voice) speak(it.text);
       });
       focusTop();
     }

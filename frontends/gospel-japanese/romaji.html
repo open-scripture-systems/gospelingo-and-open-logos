@@ -1,0 +1,6 @@
+<script src="./wanakana.min.js"></script>
+<script>
+/* Romaji for the single words of a verse card. Only for one word at a time: a reading has no word breaks, so WanaKana cannot
+   put in spaces or tell the particle は (wa) from the syllable は (ha). The pieces of a verse have theirs in lessons.json. */
+window.gjPronounce = function (yomi) { return window.wanakana ? window.wanakana.toRomaji(yomi) : ''; };
+</script>

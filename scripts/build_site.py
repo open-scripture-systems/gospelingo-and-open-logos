@@ -9,6 +9,7 @@ import gzip, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bench_section
 import site_parts
+import lesson_pack
 import mts_preview  # one MTS passage on the Translation System page; off unless mts_preview.SHOW
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -313,22 +314,9 @@ FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{h
 
 
 def gospel_japanese(s, kougo=True):
-    """Gospel Japanese (frontends/gospel-japanese): the lessons, and the verse cards they name from the Study Workspace's
-    hand-checked cards (frontends/workspace/cards.json), so no Bible text is typed twice. The cards are Kougo-yaku, so a
-    build without that text (--ja bungo, see SOURCES.md) leaves the verses out and keeps the phrases."""
-    with open(os.path.join(F, 'gospel-japanese', 'lessons.json'), encoding='utf8') as f:
-        lessons = json.load(f)
-    with open(os.path.join(F, 'workspace', 'cards.json'), encoding='utf8') as f:
-        cards = json.load(f)['cards']
-    if not kougo:
-        for L in lessons['lessons']:
-            L['verses'] = []
-    refs = {r for L in lessons['lessons'] for r in L['verses']}
-    used = [c for c in cards if c['ref'] in refs]
-    assert {c['ref'] for c in used} == refs, refs
-    assert s.count('__LESSONS__') == 1 and s.count('__CARDS__') == 1
-    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    return s.replace('__LESSONS__', dump({'lessons': lessons['lessons']})).replace('__CARDS__', dump({'cards': used}))
+    """Gospel Japanese: the lesson player filled with its pack (scripts/lesson_pack.py, lessons/README.md). Its verse cards are
+    Kougo-yaku, so a build without that text (--ja bungo, see SOURCES.md) leaves the verses out and keeps the phrases."""
+    return lesson_pack.fill(s, lesson_pack.JAPANESE, verses=kougo)
 
 
 def landmark(body):
@@ -501,6 +489,8 @@ def main():
     form = site_parts.join_form()
     for plain, folder in (('group', ''), ('join', 'join')) + LAB + OTHER_PAGES:
         s = open(os.path.join(ROOT, plain) if plain.endswith('.html') else os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+        if folder == 'gospel-japanese':
+            s = s.replace('__TITLE__', lesson_pack.load(lesson_pack.JAPANESE)['title']['en'])  # the head is made from the title below
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
         if folder == 'design':  # the gallery shows a copy of the header controls next to its description
