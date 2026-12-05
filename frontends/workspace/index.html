@@ -14,6 +14,9 @@
 <header class="top">
   <button id="railToggle" class="icon" aria-label="メニュー" aria-expanded="true">☰</button>
   <h1 class="brand"><span id="brandName">Word of God Workshop</span> <span>workspace</span></h1>
+  <label class="lay"><span id="layLabel"></span>
+    <select id="layoutPick" class="ows-select" aria-label="レイアウト"></select>
+  </label>
   <form id="cmd" role="search">
     <input id="cmdBox" type="search" autocomplete="off" spellcheck="false" aria-label="聖書箇所へ移動、ストロング番号、または語を検索">
   </form>
@@ -22,9 +25,6 @@
     <span id="chLabel" aria-live="polite"></span>
     <button id="nextCh" class="icon" aria-label="次の章">›</button>
   </div>
-  <label class="lay"><span id="layLabel"></span>
-    <select id="layoutPick" class="ows-select" aria-label="レイアウト"></select>
-  </label>
   <div class="wsctl" data-ows-controls>
     <div class="seg" role="group" aria-label="表示言語" id="langSeg">
       <button data-lang="ja" data-ows-control="lang">日本語</button><button data-lang="en" data-ows-control="lang">EN</button><button data-lang="both" data-ows-control="lang">日英</button>
