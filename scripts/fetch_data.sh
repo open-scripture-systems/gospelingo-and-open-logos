@@ -39,8 +39,10 @@ done
 PYTHONPATH=src python3 -m ows.build
 
 # Japanese Freedom Bible review (scripts/jpnm_review_table.py). Each source in its own directory.
-mkdir -p data/raw/jpnm data/raw/byz-rp data/raw/jpn-kougo
+mkdir -p data/raw/jpnm data/raw/byz-rp data/raw/jpn-kougo data/raw/urdoucv
 curl -sSL -o data/raw/jpnm/jpnm_usfm.zip https://ebible.org/Scriptures/jpnm_usfm.zip && unzip -o -q data/raw/jpnm/jpnm_usfm.zip -d data/raw/jpnm/usfm
+# Biblica Open Urdu Contemporary Version (CC BY-SA 4.0), for the Study Workspace; kept in its own folder (scripts/build_workspace.py)
+curl -sSL -o data/raw/urdoucv/urdoucv_usfm.zip https://ebible.org/Scriptures/urdoucv_usfm.zip && unzip -o -q data/raw/urdoucv/urdoucv_usfm.zip -d data/raw/urdoucv/usfm
 for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/editions/rp2018-2023/csv/strongs/with-parsing/$b.csv; done
 # MTS word order (mts/meaning.py --base Byz, mts/check_word_order.py): Robinson-Pierpont 2005, the edition TAGNT's Byz
 # is based on (public domain), and SBLGNT (CC BY 4.0, Society of Biblical Literature and Logos Bible Software).

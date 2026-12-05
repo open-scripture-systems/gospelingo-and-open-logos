@@ -134,7 +134,64 @@ class DataLayer(unittest.TestCase):
         self.assertEqual(self.manifest["books"]["Rom"]["verses"]["14"], 26)
 
     def test_five_versions_for_the_parallel_panel(self):
-        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "jpnm", "hbo"])
+        self.assertEqual(list(self.manifest["texts"]), ["grc", "kougo", "bungo", "bsb", "web", "kjv", "denmo", "jpnm", "urd", "hbo"])
+        # the Urdu Bible (CC BY-SA 4.0): its own folder, right to left, its notice in the sources, joined verses labelled
+        urd = self.manifest["texts"]["urd"]
+        self.assertEqual((urd["lang"], urd.get("dir")), ("ur", "rtl"))
+        self.assertIn("CC BY-SA 4.0", urd["note"]["en"])
+        self.assertIn("No one who reads Urdu has checked", urd["note"]["en"])
+        src = [s for s in self.manifest["sources"] if s["id"] == "urdoucv"][0]
+        self.assertIn("Copyright © 1999, 2005, 2022, 2024 by Biblica, Inc.", src["credit"])
+        self.assertIn("same licence", src["license"])
+        self.assertTrue(load("t/urd/Jhn/3.json")["v"]["16"].startswith("کیونکہ خُدا نے دُنیا"))
+        self.assertEqual(load("t/urd/Gal/2.json")["lab"], {"19": "2:19-20"})
+        self.assertEqual(load("t/web/Gal/2.json")["lab"], {})  # the joined verses of the Urdu are its own
+        self.assertTrue(load("t/urd/Gen/1.json")["v"]["1"])
+
+    def test_urdu_verses_are_the_usfm_word_for_word(self):
+        """Every Urdu verse equals the eBible USFM with notes and markers taken out and spaces collapsed, never deleted.
+        Built here a second way, over the whole book at once, so a fault in the reader shows as a difference."""
+        import glob, re, sys
+        files = sorted(glob.glob(os.path.join(ROOT, "data", "raw", "urdoucv", "usfm", "*urdoucv.usfm")))
+        if len(files) != 66 or "urd" not in self.manifest["texts"]:
+            self.skipTest("no Urdu USFM here (scripts/fetch_data.sh) or no Urdu in this build")
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import workspace_books, build_workspace as bw
+        nt_codes = list(workspace_books.table()[0])
+        ot_codes = {b[1]: b[0] for b in workspace_books.OT_BOOKS}
+        compared = differ = 0
+        examples = []
+        for f in files:
+            text = open(f, encoding="utf-8").read()
+            bid = re.match(r"\\id (\w+)", text).group(1)
+            code = nt_codes[bw.JPNM_NT.index(bid)] if bid in bw.JPNM_NT else ot_codes[bw.OT_ORDER_OSIS[bw.JPNM_OT.index(bid)]]
+            text = re.sub(r"\\[fx] \+.*?\\[fx]\*", "", text)
+            text = "\n".join(l for l in text.splitlines() if not re.match(r"\s*\\(id|ide|h|toc\d|mt\d|s\d?|r|ms\d?|mr|sp|d|cl|cp|rem|qa)\b", l))
+            for chapter in re.split(r"\\c ", text)[1:]:
+                ch = int(chapter.split()[0])
+                body = re.sub(r"(^|\n)\s*\\(?!v\b)[a-z]+\d*(?=\s|$)", " ", chapter[len(str(ch)):])   # paragraph and poetry markers
+                body = re.sub(r"\\[a-z]+\d*\*", "", body)
+                body = re.sub(r"\\(?!v )[a-z]+\d*\s", "", body)
+                got = {}
+                for m in re.finditer(r"\\v (\d+)\S*\s(.*?)(?=\\v \d|$)", body, re.S):
+                    v, words = int(m.group(1)), re.sub(r"\s+", " ", m.group(2)).strip()
+                    to = bw.KJV_NUMBERS.get("%s.%d.%d" % (code, ch, v), ("%s.%d.%d" % (code, ch, v),))[0]  # the Greek numbering, as for every text
+                    k = int(to.split(".")[2])
+                    got[k] = (got[k] + " " + words) if k in got else words
+                path = os.path.join(DATA, "t", "urd", code, "%d.json" % ch)
+                built = json.load(open(path, encoding="utf-8"))["v"] if os.path.exists(path) else {}
+                for v, want in got.items():
+                    if not want:
+                        continue
+                    compared += 1
+                    have = built.get(str(v))
+                    if have != want:
+                        differ += 1
+                        if len(examples) < 3:
+                            examples.append((code, ch, v, want[:60], (have or "")[:60]))
+        print("Urdu verses compared with the USFM: %d, different: %d" % (compared, differ))
+        self.assertGreater(compared, 31000)
+        self.assertEqual(differ, 0, examples)
         # フリーダム・バイブル: all 66 books (no book list), labelled a draft with no word alignment; notes and headings cut out
         jpnm = self.manifest["texts"]["jpnm"]
         self.assertNotIn("books", jpnm)

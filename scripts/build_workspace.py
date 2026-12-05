@@ -61,7 +61,7 @@ SIGLA = dict.fromkeys(map(ord, "⸀⸁⸂⸃⸄⸅"))
 # Where a translation numbers verses differently from the Greek, its verses are filed under the Greek number
 # and keep their own number as a label. (text id, own ref) -> (Greek ref, label)
 KJV_NUMBERS = {"2Co.13.13": ("2Co.13.12", "13:12-13"), "2Co.13.14": ("2Co.13.13", "13:14")}
-RENUMBER = {"bsb": KJV_NUMBERS, "web": KJV_NUMBERS, "kjv": KJV_NUMBERS, "bungo": KJV_NUMBERS, "jpnm": KJV_NUMBERS}
+RENUMBER = {"bsb": KJV_NUMBERS, "web": KJV_NUMBERS, "kjv": KJV_NUMBERS, "bungo": KJV_NUMBERS, "jpnm": KJV_NUMBERS, "urd": dict(KJV_NUMBERS)}  # urd gets its joined verses added: a copy of its own
 # Where a text has no verse of its own for a number that other texts have: which verse holds the words.
 KJV_POINTERS = {"3Jn.1.15": "1:14", "Rev.12.18": "13:1"}
 DOXOLOGY = {"Rom.14.24": "16:25", "Rom.14.25": "16:26", "Rom.14.26": "16:27"}   # the WEB prints it after 14:23
@@ -70,6 +70,7 @@ POINTERS = {
     "web": dict(KJV_POINTERS, **{"Rom.16.25": "14:24", "Rom.16.26": "14:25", "Rom.16.27": "14:26"}),
     "jpnm": dict(KJV_POINTERS, **{"Rom.16.25": "14:24", "Rom.16.26": "14:25", "Rom.16.27": "14:26"}),  # numbered like the WEB
     "kougo": DOXOLOGY, "grc": DOXOLOGY,
+    "urd": dict(KJV_POINTERS, **DOXOLOGY),  # set by check_urdu_numbers() from the file itself
 }
 
 # The draft alignment as the page shows it. Articles and particles are where a reader is most likely to read too
@@ -166,6 +167,12 @@ TEXTS = {
              "note": {"en": "A public domain translation from eBible.org that is still a draft. Its words have no links to the Greek or Hebrew.",
                       "ja": "eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。語とギリシア語・ヘブライ語の対応はありません。"}},
 }
+# The Urdu Bible of Biblica (eBible.org urdoucv), CC BY-SA 4.0: its text stays in its own folder (t/urd/), unchanged, and the
+# interface around it stays English or Japanese until a person who reads Urdu has read any Urdu we would add.
+TEXTS["urd"] = {"short": "اردو", "en": "Urdu (Biblica Open Urdu Contemporary Version)", "ja": "ウルドゥー語（Biblica Open Urdu Contemporary Version）",
+                "lang": "ur", "dir": "rtl", "kind": "plain", "source": "urdoucv",
+                "note": {"en": "Biblica® Open Urdu Contemporary Version™, copyright © 1999, 2005, 2022, 2024 by Biblica, Inc. CC BY-SA 4.0. Footnotes and headings are not shown. No one who reads Urdu has checked how it is shown here yet.",
+                         "ja": "Biblica® Open Urdu Contemporary Version™、著作権 © 1999, 2005, 2022, 2024 Biblica, Inc.。CC BY-SA 4.0。脚注と見出しは表示していません。ここでの表示は、ウルドゥー語を読める人がまだ確かめていません。"}}
 # The eBible USFM book codes of the Freedom Bible (jpnm_usfm.zip), in canon order: OT_BOOKS order, then the 27 NT books
 JPNM_OT = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN "
            "HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL").split()
@@ -221,6 +228,13 @@ SOURCES = [
      "url": "https://ebible.org/details.php?id=jpnm",
      "credit": "The Holy Bible in the Japanese Language, Freedom Bible translation. Official distribution: eBible.org (jpnm_usfm.zip)",
      "changes": "None to the wording. Footnotes, cross references, section headings, speaker labels and psalm titles are not shown. No links from its words to the Greek or Hebrew exist."},
+    {"id": "urdoucv", "name": "Biblica® آزادانہ اردو ہم عصر ترجمہ / Biblica® Open Urdu Contemporary Version™ (eBible.org urdoucv), all 66 books",
+     "used": "Urdu text, in the parallel panel and on its own, right to left. Kept in its own folder (t/urd), apart from every other text",
+     "license": "CC BY-SA 4.0: \"This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA).\" (its copyright page, read 2026-12-04). What we publish from it is shared under the same licence.",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "url": "https://ebible.org/details.php?id=urdoucv",
+     "credit": "Biblica® Open Urdu Contemporary Version™ Copyright © 1999, 2005, 2022, 2024 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. The original Work by its copyright holders is available for free at www.biblica.com and open.bible. Official distribution: eBible.org (urdoucv_usfm.zip)",
+     "changes": "None to the wording of the verses. Footnotes, cross references, section headings, psalm titles and acrostic letters are not shown. Verse numbers follow the Greek where the Urdu numbers a verse differently (listed in the build). Not a product of Biblica, which does not necessarily endorse this page."},
     {"id": "kjv", "name": "King James Version (KJV)", "used": "English text, in the parallel panel and on its own",
      "license": "Public domain (outside the United Kingdom, where Crown letters patent cover printing)", "license_url": "",
      "url": "https://github.com/seven1m/open-bibles",
@@ -370,6 +384,69 @@ def read_denmo(path):
             if m and m.group(3).strip():
                 out[f"{code}.{int(m.group(1))}.{int(m.group(2))}"] = m.group(3).strip()
     return out
+
+
+# Paragraph lines that are not verse text: titles, headings, speaker labels, psalm titles (as for the Freedom Bible)
+USFM_NOT_TEXT = r"\\(id|ide|h|toc\d|mt\d|s\d?|r|ms\d?|mr|sp|d|cl|cp|rem)\b"
+
+
+def usfm_verses(text, skip=()):
+    """{(chapter, verse): text} of one USFM book, for a language that puts spaces between words. Footnotes and cross
+    references are cut out without taking the space after them, and a paragraph or poetry break inside a verse becomes one
+    space, so no two words run together. Runs of spaces become one. A verse that joins two numbers (\\v 19-20, often with a
+    right-to-left mark before the hyphen) is filed under its first number; the second goes in the returned set of joins."""
+    out, joins, ch, v = {}, {}, 0, None
+    not_text = re.compile(USFM_NOT_TEXT[:-3] + "|" + "|".join(skip) + r")\b" if skip else USFM_NOT_TEXT)
+    for line in text.splitlines():
+        line = line.strip()
+        m = re.match(r"\\c (\d+)", line)
+        if m:
+            ch, v = int(m.group(1)), None
+            continue
+        if not_text.match(line):
+            continue
+        parts = re.split(r"\\v (\d+)(?:[\u200e\u200f]?[-\u2010\u2011][\u200e\u200f]?(\d+))?\s?", line)
+        for n, piece in enumerate(parts):
+            if n % 3 == 1:  # a verse number
+                if piece is None:
+                    continue
+                v = int(piece)
+                if parts[n + 1]:
+                    joins[(ch, v)] = int(parts[n + 1])
+                out[(ch, v)] = ""
+                continue
+            if n % 3 == 2 or v is None:
+                continue
+            piece = re.sub(r"\\f \+.*?\\f\*", "", piece)           # footnote, the space around it kept
+            piece = re.sub(r"\\x \+.*?\\x\*", "", piece)           # cross reference
+            piece = re.sub(r"^\\[a-z]+\d*\s?", "", piece)          # a paragraph or poetry marker at the line's start
+            piece = re.sub(r"\\[a-z]+\d*\*", "", piece)            # the end of a character style
+            piece = re.sub(r"\\[a-z]+\d*\s", "", piece)            # the start of a character style
+            out[(ch, v)] += " " + piece
+    return {k: re.sub(r"\s+", " ", t).strip() for k, t in out.items() if t.strip()}, joins
+
+
+def read_ebible_usfm(path, suffix, skip=(), ranges=None):
+    """An eBible.org USFM folder, one file per book (NN-BOOK<suffix>.usfm) -> ({NT ref: verse}, {OT OSIS ref: verse}),
+    read with usfm_verses(). `ranges` gets {ref: "19-20"} for each joined verse. Missing: two empty dicts."""
+    nt, ot = {}, {}
+    if not path:
+        return nt, ot
+    import workspace_books
+    nt_codes = list(workspace_books.table()[0])
+    files = sorted(path.parent.glob("*%s.usfm" % suffix))
+    assert len(files) == 66, len(files)
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        bid = re.match(r"\\id (\w+)", text).group(1)
+        key, out = (OT_ORDER_OSIS[JPNM_OT.index(bid)], ot) if bid in JPNM_OT else (nt_codes[JPNM_NT.index(bid)], nt)
+        verses, joins = usfm_verses(text, skip)
+        for (ch, v), words in verses.items():
+            out[f"{key}.{ch}.{v}"] = words
+        for (ch, v), last in joins.items():
+            if ranges is not None:
+                ranges[f"{key}.{ch}.{v}"] = f"{v}-{last}"
+    return nt, ot
 
 
 def read_jpnm(path):
@@ -909,6 +986,18 @@ def main():
     jpnm, jpnm_ot = read_jpnm(find("raw/jpnm/usfm/73-JHNjpnm.usfm", "OWS_DATA", HOME_DATA))
     if not jpnm:  # a build without the file leaves the text out rather than show empty panels
         TEXTS.pop("jpnm")
+    # \\qa: the Hebrew letters over the stanzas of Psalm 119, not verse text
+    urd_ranges = {}
+    urd, urd_ot = read_ebible_usfm(find("raw/urdoucv/usfm/49-JHNurdoucv.usfm", "OWS_DATA", HOME_DATA), "urdoucv", skip=("qa",), ranges=urd_ranges)
+    if not urd:
+        TEXTS.pop("urd")
+    for ref, label in urd_ranges.items():  # a joined verse keeps its own label; the number it joins points to it
+        book, ch, _ = ref.split(".")
+        first, last = (int(x) for x in label.split("-"))
+        RENUMBER["urd"][ref] = (ref, f"{ch}:{label}")
+        for v in range(first + 1, last + 1):
+            POINTERS["urd"][f"{book}.{ch}.{v}"] = f"{ch}:{label}"
+    print("Urdu: %d NT and %d OT verses, %d joined verses" % (len(urd), len(urd_ot), len(urd_ranges)))
     # The draft alignment is looked for on its own: it lives only where the alignment lane left it.
     align_path = find("kougo-align/kougo-nt-alignment.jsonl", "OWS_DATA", HOME_DATA)
     align_dir = align_path.parent if align_path else None
@@ -949,6 +1038,8 @@ def main():
     plain = {"bsb": bsb_text, "web": {}, "kjv": {}, "denmo": denmo}     # text id -> {TAGNT-style ref: verse}
     if jpnm:
         plain["jpnm"] = jpnm
+    if urd:
+        plain["urd"] = urd
     for n, code in enumerate(books):
         osis = books[code]["osis"]
         for (b, c, v), text in web_vpl.items():
@@ -1138,7 +1229,7 @@ def main():
     print('MACULA sentence parts: marked', role_n[0], 'not matched', role_n[1])
     print('MACULA structure lines:', write_macula_struct())
     print('MACULA verbs:', mac_n)
-    sources = [x for x in SOURCES if (with_draft or not x.get("unverified")) and (x["id"] != "jpnm" or "jpnm" in TEXTS)]
+    sources = [x for x in SOURCES if (with_draft or not x.get("unverified")) and (x["id"] != "jpnm" or "jpnm" in TEXTS) and (x["id"] != "urdoucv" or "urd" in TEXTS)]
     if mac_n:
         sources.append({"id": "macula", "name": "MACULA Greek Linguistic Datasets (SBLGNT)", "used": "Who does what: sentence parts under the Greek words, the usual subjects and objects of each verb (Word use panel), and the clause outline of the Structure panel",
                         "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://github.com/Clear-Bible/macula-greek",
@@ -1192,7 +1283,7 @@ def main():
             for v in chap["verses"]:
                 if v["text"].strip():
                     bsb_ot[f"{OT_ORDER_OSIS[n]}.{chap['chapter']}.{v['verse']}"] = v["text"].strip()
-    ot_books, ot_alias = write_ot(TEXTS, dict({"bsb": bsb_ot, "web": web_ot, "kjv": kjv_osis}, **({"jpnm": jpnm_ot} if jpnm else {})),
+    ot_books, ot_alias = write_ot(TEXTS, dict({"bsb": bsb_ot, "web": web_ot, "kjv": kjv_osis}, **({"jpnm": jpnm_ot} if jpnm else {}), **({"urd": urd_ot} if urd else {})),
                                   {"kougo": kougo, "bungo": bungo}, stats)
     sources.append({"id": "tahot", "name": "STEPBible TAHOT (Translators Amalgamated Hebrew OT)",
                     "used": "Hebrew text of the Old Testament with transliteration, English glosses, Strong's numbers and morphology (Hebrew panel)",

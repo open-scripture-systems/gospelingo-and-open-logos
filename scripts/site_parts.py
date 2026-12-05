@@ -329,7 +329,9 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     # A local run loads the design system through two links (frontends/workspace/tokens.css and components.css point at
     # design/); the site carries both inline, like every other page.
     rep('<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="app.css">',
-        TOKENS_STYLE + COMPONENTS_STYLE + '<link rel="stylesheet" href="app.css">')
+        TOKENS_STYLE + COMPONENTS_STYLE + '<link rel="stylesheet" href="app.css">' +
+        # the Urdu text's face (SIL Open Font License); the browser downloads it only when Urdu is on screen
+        ('\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">' if 'urd' in m['texts'] else ''))
     rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<script src="app.js"></script>')
     rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)

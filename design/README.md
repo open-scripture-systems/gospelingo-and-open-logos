@@ -41,7 +41,7 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
   checked by a person: `--ok`; the border of an input, select or button: `--field-line`.
 - **Many choices:** show the current one and keep the rest one step away: `ows-select` for one choice from a list,
   `ows-more` for a named group that opens in place (see `components.md`). Search first, then one level of menus.
-- **Type:** `--body` for text, `--display` for headings, `--font-ui` for controls and labels, `--greek`, `--hebrew`,
+- **Type:** `--body` for text, `--display` for headings, `--font-ui` for controls and labels, `--greek`, `--hebrew`, `--urdu` (Urdu Bible text, right to left),
   `--ja-serif` (Japanese Bible text), `--ja-sans` (Japanese interface), `--mono` (Strong's numbers, codes).
   Sizes: `--fs-sm` 14 (the floor), `--fs-base` 16, `--fs-md` 18, `--fs-lg` 22, `--fs-xl` 28, `--fs-display` 30 to 46.
 - **Space:** `--sp-1` to `--sp-8` (4, 8, 12, 16, 24, 32, 40, 56). Widths: `--col-max` 760 for reading, `--page-max` 1180 for tools.
