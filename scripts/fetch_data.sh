@@ -44,6 +44,17 @@ curl -sSL -o data/raw/jpnm/jpnm_usfm.zip https://ebible.org/Scriptures/jpnm_usfm
 # Biblica Open Urdu Contemporary Version (CC BY-SA 4.0), for the Study Workspace; kept in its own folder (scripts/build_workspace.py)
 curl -sSL -o data/raw/urdoucv/urdoucv_usfm.zip https://ebible.org/Scriptures/urdoucv_usfm.zip && unzip -o -q data/raw/urdoucv/urdoucv_usfm.zip -d data/raw/urdoucv/usfm
 for b in MAR JOH; do curl -sSL -o data/raw/byz-rp/$b.csv https://raw.githubusercontent.com/byztxt/byzantine-majority-text/master/editions/rp2018-2023/csv/strongs/with-parsing/$b.csv; done
+# MTS passage context (mts/passage_context.py): unfoldingWord and STEPBible files at the commits the script names, so that
+# a rebuild gives the same output, and the OpenBible cross references.
+P=data/raw/mts-pinned; D=https://git.door43.org/unfoldingWord; mkdir -p $P/tw
+for b in MAT MRK LUK JHN; do
+  curl -sfL -o "$P/tn_$b.tsv" "$D/en_tn/raw/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_$b.tsv"
+  curl -sfL -o "$P/twl_$b.tsv" "$D/en_twl/raw/commit/e202dc0d39c770fd5fc3d15679025fc2431a5191/twl_$b.tsv"
+  curl -sfL -o "$P/tq_$b.tsv" "$D/en_tq/raw/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_$b.tsv"
+done
+curl -sfL -o $P/tw/en_tw.zip "$D/en_tw/archive/10bdb978fda3a60236993e28e8de647180b8bb71.zip" && (cd $P/tw && unzip -oq en_tw.zip)
+curl -sfL -o $P/tipnr.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/be4191f0082aeedddb0eff0c02c966292b2bd641/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"
+cp data/raw/xref/cross_references.txt $P/cross_references.txt
 # MTS word order (mts/meaning.py --base Byz, mts/check_word_order.py): Robinson-Pierpont 2005, the edition TAGNT's Byz
 # is based on (public domain), and SBLGNT (CC BY 4.0, Society of Biblical Literature and Logos Bible Software).
 mkdir -p data/raw/byz-rp2005 data/raw/sblgnt

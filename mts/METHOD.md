@@ -108,6 +108,35 @@ number, lexical sense, its gloss in context and its grammar in plain English, al
   NIC-SON-IS-GOD). No existing dataset of creed-keyed translation checkpoints was found, so the questions themselves
   are OSS-written.
 
+### (b2) Passage context
+
+Stage (b) works word by word. `mts/passage_context.py` adds what can only be seen across the passage, for one passage and
+the scene before it (the frame, given by hand, for example John 2:23 to 3:15 for John 3:16-21).
+
+**Which meaning of "context".** The context of the Bible passage: what the first hearers knew and what the passage itself
+builds up. Not the reader's own town. Local information goes into notes and study guides and never into the text (project
+decision, 2026-12-04). The output keeps an empty `reader_local_context` list with that rule.
+
+| What was missing | What is loaded now | Source and licence |
+|---|---|---|
+| Historical setting | Book and chapter introductions; customs and groups named in the scene | unfoldingWord Translation Notes and Words, CC BY-SA 4.0 |
+| Place, time, people | Names and time words in the frame; coordinates of places | STEPBible TAGNT and TIPNR, CC BY 4.0 |
+| Key terms of the passage as a list | Each term once, with its verses | unfoldingWord Translation Words Links, CC BY-SA 4.0 |
+| Repetition | Every content word said more than once, per verse, and words of one root | counted from TAGNT; roots from Abbott-Smith in STEPBible TBESG, CC BY 4.0 |
+| The argument | Every linking word in order | TAGNT |
+| Figures of speech | Each figure, with what the preface asks of a draft | unfoldingWord Translation Notes |
+| Author's style | Words this author uses clearly more than the rest of the New Testament (log-likelihood) | counted from TAGNT |
+| Who is speaking | Where the quotation marks of five texts close | WEB, BSB, ULT, Freedom Bible, Kougo-yaku (the marks only) |
+| What a listener should understand | Questions and answers per verse | unfoldingWord Translation Questions, CC BY-SA 4.0 |
+
+Left out on purpose: the English descriptions in TIPNR, because the file itself says they are adapted from the output of a
+language model; a model reading a model's summary is not a source. Not covered: history outside the Bible (no open source with
+a link per verse was found), the sound of the Greek, and the history of interpretation.
+
+The unfoldingWord and STEPBible files are read at pinned commits, so a rebuild gives the same file
+(`tests/test_mts_context.py` checks it when the data is present). `render.py --context FILE` sends the short form of this
+file and the key-term list with prompt version 2 (`prompts/render_v2.md`); version 1 is unchanged.
+
 ### (c) Reader profile
 
 `mts/profiles/*.json`. The pilot has two: `en-general` (an adult general reader of English) and `ja-seeker` (a
@@ -286,6 +315,7 @@ make these trade-offs visible rather than to win any one of them.
 scripts/fetch_data.sh                                    # once: downloads TAGNT into data/raw
 python3 -I mts/build_context_notes.py Luk.1.1-4 Jhn.1.1-18 Mrk.1.1-15   # context notes from unfoldingWord and MACULA
 python3 -I mts/meaning.py Mrk.1.1-15 --out mts/pilot/stage_b/Mrk.1.1-15.json
+python3 -I mts/passage_context.py Jhn.3.16-21 --frame Jhn.2.23-3.15 --out mts/pilot/context/Jhn.3.16-21.json   # stage (b2)
 python3 mts/render.py mts/pilot/stage_b/Mrk.1.1-15.json mts/profiles/en-general.json --dry-run
 python3 mts/render.py mts/pilot/stage_b/Mrk.1.1-15.json mts/profiles/en-general.json --out draft.json   # needs the anthropic SDK and credentials
 python3 -I mts/pilot/build_pilot.py                      # JSONL for BB, SIDE-BY-SIDE.md, CHECKS.md

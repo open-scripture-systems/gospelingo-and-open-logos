@@ -1,0 +1,2077 @@
+{
+ "mts_version": "pilot-0.2",
+ "stage": "b2: passage context",
+ "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers. No person has reviewed it.",
+ "passage": "Jhn.3.16-21",
+ "frame": "Jhn.2.23-3.15",
+ "base": "NA28",
+ "meaning_of_context": "The context of the Bible passage: scene, setting, terms, repetition, images, the author's way of writing. Not the reader's own town.",
+ "license": "CC BY-SA 4.0 (it contains modified unfoldingWord material; the items that are not are marked CC BY 4.0)",
+ "attribution": "unfoldingWord Translation Notes, Words, Words Links and Questions (CC BY-SA 4.0, modified: filtered and shortened; not endorsed by unfoldingWord); STEPBible TAGNT, TBESG and TIPNR (CC BY 4.0, Tyndale House Cambridge, https://STEPBible.github.io/STEPBible-Data); OpenBible.info cross references (CC BY)",
+ "pinned": {
+  "en_tn": {
+   "commit": "efca024fa70f00dbaefefad9b82ef2e2255f77f2",
+   "file": "tn_%s.tsv"
+  },
+  "en_twl": {
+   "commit": "e202dc0d39c770fd5fc3d15679025fc2431a5191",
+   "file": "twl_%s.tsv"
+  },
+  "en_tw": {
+   "commit": "10bdb978fda3a60236993e28e8de647180b8bb71",
+   "file": "bible/**"
+  },
+  "en_tq": {
+   "commit": "768b3530a79cfe5594a4af73f1e14e5e5d25ba10",
+   "file": "tq_%s.tsv"
+  },
+  "TIPNR": {
+   "commit": "be4191f0082aeedddb0eff0c02c966292b2bd641",
+   "file": "tipnr.txt"
+  }
+ },
+ "setting": [
+  {
+   "scope": "book",
+   "topic": "What is the Gospel of John about?",
+   "note": "The Gospel of John is one of four books in the New Testament that describe some of the life and teachings of Jesus Christ. These books are called “Gospels,” which means “good news.” Their authors wrote about different aspects of who Jesus was and what he did. John said that he wrote his Gospel “so that people might believe that Jesus is the Christ, the Son of the living God” (20:31). John’s Gospel repeatedly emphasizes that Jesus is God in human form. John’s Gospel is very different from the other three Gospels. John does not include some of the teachings and events that the other writers included in their Gospels. Also, John wrote about some teachings and events that are not in the other Gospels. John wrote much about the miraculous signs Jesus did to prove that what Jesus said about himself was true.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN front:intro t6za",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "Who wrote the Gospel of John?",
+   "note": "This book does not give the name of the author. However, since early Christian times, most Christians have thought that the apostle John was the author. Further evidence that the apostle John wrote this Gospel is the fact that his name does not occur once within the book. Instead, this Gospel contains the phrases “the disciple whom Jesus loved” or “the other disciple” in places where the other Gospels indicate that John was present (13:23-25; 19:26-27; 20:2-8; 21:7, 20-24). The apostle John most likely referred to himself in this manner because he wanted to humbly say that he had a very close relationship with Jesus. He was part of Jesus’ inner circle of disciples who became the “pillars” of the early church (Galatians 2:9).",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN front:intro t6za",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "Why does John write so much about the final week of Jesus’ life?",
+   "note": "John wrote much about Jesus’ final week. He wanted his readers to think deeply about Jesus’ final week and his death on the cross. He wanted people to understand that Jesus willingly died on the cross so that God could forgive them for sinning against him.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN front:intro t6za",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "Why does Jesus refer to himself as the “Son of Man”?",
+   "note": "In the Gospels, Jesus calls himself the “Son of Man.” This is a reference to Daniel 7:13-14. In that passage, there is a person who is described as like a “son of man.” That means that the person was someone who looked like a human being. God gave authority to this “son of man” to rule over the nations forever. All people will worship him forever. Jews of Jesus’ time did not use “Son of Man” as a title for anyone. But Jesus used it for himself to help them understand who he truly was. Translating the title “Son of Man” can be difficult in many languages. Readers may misunderstand a literal translation. Translators can consider alternatives, such as “The Human One.” It may also be helpful to include a footnote to explain the title.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN front:intro t6za",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "What does the word “sign” mean in the Gospel of John?",
+   "note": "While other New Testament writers use terms like “mighty works” or “wonders” to refer to the miracles that Jesus did, John prefers to use the term “sign.” The miracles John calls “signs” were significant displays of divine power. John called them signs to emphasize that an important purpose of Jesus’ miracles was to prove that Jesus was God and that what Jesus said about himself was true. John said that in his Gospel he only wrote about some of the signs that Jesus did. John said, “these have been written so that you would believe that Jesus is the Christ, the Son of God, and so that believing, you would have life in his name” (20:30-31).",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN front:intro t6za",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "What do the words “remain,” “reside,” and “abide” mean in the Gospel of John?",
+   "note": "John often used the words “remain,” “reside,” and “abide” as metaphors. John spoke of a believer becoming more faithful to Jesus and knowing Jesus better as if Jesus’ word “remained” in the believer. John also spoke of someone being spiritually joined to someone else as if the person “remained” in the other person. Christians are said to “remain” in Christ and in God. The Father is said to “remain” in the Son, and the Son is said to “remain” in the Father. The Son is said to “remain” in believers. The Holy Spirit is also said to “remain” in the believers. Many translators will find it impossible to represent these ideas in their languages in exactly the same way. For example, Jesus intended to express the idea of the Christian being spiritually together with him when he said, “He who eats my flesh and drinks my blood remains in me, and I in him” (6:56). The UST uses the idea of “will be united with me, and I will be united with them,” but translators may have to find other ways of expressing the idea. In the passage, “my words remain in you” (15:7), the UST expresses this idea as “obey what I have taught you.” Translators may find it possible to use this translation as a model.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN front:intro t6za",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "What is double meaning in the Gospel of John?",
+   "note": "John occasionally used words or phrases that could have two meanings (double entendre) in the language in which he originally wrote this Gospel. For example, the phrase translated as “born again” in the ULT could also mean “born from above” (3:3, 7). In such cases, you may want to choose one meaning and put the other meaning in a footnote.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN front:intro t6za",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "chapter 3",
+   "topic": "Light and Darkness",
+   "note": "The Bible often speaks of unrighteous people, people who do not do what pleases God, as if they were walking around in darkness. It speaks of light as if it were what enables those sinful people to become righteous, to understand what they are doing wrong, and to begin to obey God.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:intro i7a7",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "chapter 3",
+   "topic": "The kingdom of God",
+   "note": "The kingdom of God is a concept that is very rich in meaning. It includes the idea of eternal life in the presence of God, but it also includes the idea of what the earth will be like in the future when Jesus returns and rules everything, and the idea of life on earth right now, when and where God’s wishes are carried out fully. The unifying concept behind all of these ideas is God ruling and people embracing God’s rule over their lives.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:intro i7a7",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "chapter 3",
+   "topic": "Born again",
+   "note": "A major idea in this chapter is the spiritual new birth that Jesus says is necessary in order for someone to enter the kingdom of God 3:3-8. Jesus also uses the following expressions to refer to being born again: “born from water and the Spirit” (3:4) and “born from the Spirit” (3:6,8).",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:intro i7a7",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  },
+  {
+   "scope": "chapter 3",
+   "topic": "“Son of Man”",
+   "note": "Jesus refers to himself as the “Son of Man” twice in this chapter (3:13-14). Your language may not allow people to speak of themselves as if they were speaking about someone else. See the discussion of this concept in Part 3 of the General Introduction to the Gospel of John. (See: ; and )",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:intro i7a7",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_JHN.tsv"
+  }
+ ],
+ "scene": {
+  "people_places_groups": [
+   {
+    "greek": "Ἱεροσόλυμα",
+    "strong": "G2414",
+    "english": "Jerusalem",
+    "refs_here": [
+     "Jhn.2.23"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0",
+    "coordinates": [
+     31.777444,
+     35.234935
+    ],
+    "coordinates_origin": {
+     "origin": "sourced",
+     "source": "STEPBible TIPNR",
+     "license": "CC BY 4.0",
+     "source_id": "G2414",
+     "source_url": "https://STEPBible.github.io/STEPBible-Data"
+    }
+   },
+   {
+    "greek": "Ἰησοῦς",
+    "strong": "G2424",
+    "english": "Jesus/Joshua",
+    "refs_here": [
+     "Jhn.2.24",
+     "Jhn.3.3",
+     "Jhn.3.5",
+     "Jhn.3.10"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Φαρισαῖος",
+    "strong": "G5330",
+    "english": "Pharisee",
+    "refs_here": [
+     "Jhn.3.1"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Νικόδημος",
+    "strong": "G3530",
+    "english": "Nicodemus",
+    "refs_here": [
+     "Jhn.3.1",
+     "Jhn.3.4",
+     "Jhn.3.9"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Ἰουδαῖος",
+    "strong": "G2453",
+    "english": "Jewish",
+    "refs_here": [
+     "Jhn.3.1"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "ῥαββί",
+    "strong": "G4461",
+    "english": "Rabbi",
+    "refs_here": [
+     "Jhn.3.2"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Ἰσραήλ",
+    "strong": "G2474",
+    "english": "Israel",
+    "refs_here": [
+     "Jhn.3.10"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Μωϋσῆς, Μωσῆς",
+    "strong": "G3475",
+    "english": "Moses",
+    "refs_here": [
+     "Jhn.3.14"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "time_words": [
+   {
+    "word": "πάσχα",
+    "strong": "G3957",
+    "meaning": "Passover",
+    "refs": [
+     "Jhn.2.23"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "word": "ἑορτή",
+    "strong": "G1859",
+    "meaning": "feast",
+    "refs": [
+     "Jhn.2.23"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "word": "νύξ",
+    "strong": "G3571",
+    "meaning": "night",
+    "refs": [
+     "Jhn.3.2"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "terms": [
+   {
+    "term": "Jerusalem",
+    "article": "bible/names/jerusalem",
+    "greek": [
+     "τοῖς Ἱεροσολύμοις"
+    ],
+    "refs": [
+     "Jhn.2.23"
+    ],
+    "definition": "Jerusalem was originally an ancient Canaanite city that later became the most important city in Israel. It is located about 34 kilometers west of the Salt Sea and just north of Bethlehem. It is still the capital city of Israel today. The name “Jerusalem” is first mentioned in the book of Joshua. Other Old Testament names for this city include “Salem” “city of Jebus,” and “Zion.” Both “Jerusalem” and “Salem,” have the root meaning of “peace.” Jerusalem was originally a Jebusite fortress called “Zion” which King David captured and made into his capital city. It was in Jerusalem that David’s son Solomon built the first temple in Jerusalem, on Mount Moriah, which was the mountain where Abraham had offered his son Isaac to God. The temple was rebuilt there after it was destroyed by the Babylonians.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/names/jerusalem",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/jerusalem.md"
+   },
+   {
+    "term": "Passover",
+    "article": "bible/kt/passover",
+    "greek": [
+     "Πάσχα"
+    ],
+    "refs": [
+     "Jhn.2.23"
+    ],
+    "definition": "The “Passover” is the name of a religious festival that the Jews celebrate every year, to remember how God rescued their ancestors, the Israelites, from slavery in Egypt. The name of this festival comes from the fact that God “passed over” the houses of the Israelites and did not kill their sons when he killed the firstborn sons of the Egyptians. The Passover celebration includes a special meal of a perfect lamb that they have killed and roasted, as well as bread made without yeast. These foods remind them of the meal that the Israelites ate the night before they escaped from Egypt. God told the Israelites to eat this meal every year in order to remember and celebrate how God “passed over” their houses and how he set them free from slavery in Egypt.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/passover",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/passover.md"
+   },
+   {
+    "term": "festival, feast, celebrate",
+    "article": "bible/other/festival",
+    "greek": [
+     "ἑορτῇ"
+    ],
+    "refs": [
+     "Jhn.2.23"
+    ],
+    "definition": "In general, a festival is a celebration held by a community of people. The word for “festival” in the Old Testament literally means “appointed time.” The festivals celebrated by the Israelites were specially appointed times or seasons that God had commanded them to observe. In some English translations, the word “feast” is used instead of festival because the celebrations included having a large meal together.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/festival",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/festival.md"
+   },
+   {
+    "term": "believe, believer, belief, unbeliever, unbelief",
+    "article": "bible/kt/believe",
+    "greek": [
+     "ἐπίστευσαν",
+     "πιστεύετε",
+     "πιστεύσετε",
+     "πιστεύων"
+    ],
+    "refs": [
+     "Jhn.2.23",
+     "Jhn.3.12",
+     "Jhn.3.15"
+    ],
+    "definition": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/believe",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/believe.md"
+   },
+   {
+    "term": "sign, proof, reminder",
+    "article": "bible/kt/sign",
+    "greek": [
+     "τὰ σημεῖα"
+    ],
+    "refs": [
+     "Jhn.2.23",
+     "Jhn.3.2"
+    ],
+    "definition": "The term “sign” usually refers an object, event, or action that communicates a special meaning. In the Bible, signs are sometimes given in connection to a promise or covenant that God has made: The book of Genesis describes the rainbow God created in the sky as a sign (or reminder) to himself that he has promised he will never again destroy all life with a worldwide flood. Signs can reveal or point to something:",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/sign",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/sign.md"
+   },
+   {
+    "term": "Jesus, Jesus Christ, Christ Jesus",
+    "article": "bible/kt/jesus",
+    "greek": [
+     "Ἰησοῦς"
+    ],
+    "refs": [
+     "Jhn.2.24",
+     "Jhn.3.3",
+     "Jhn.3.5",
+     "Jhn.3.10"
+    ],
+    "definition": "Jesus is God’s Son. The name “Jesus” means “Yahweh saves.” The term “Christ” is a title that means “anointed one” and is another word for Messiah. The two names are often combined as “Jesus Christ” or “Christ Jesus.” These names emphasize that God’s Son is the Messiah, who came to save people from being punished eternally for their sins. In a miraculous way, the Holy Spirit caused the eternal Son of God to be born as a human being. His mother was told by an angel to call him “Jesus” because he was destined to save people from their sins. Jesus did many miracles that revealed that he is God and that he is the Christ, or the Messiah.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/jesus",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/jesus.md"
+   },
+   {
+    "term": "trust, trusted, trustworthy, trustworthiness",
+    "article": "bible/kt/trust",
+    "greek": [
+     "ἐπίστευεν"
+    ],
+    "refs": [
+     "Jhn.2.24"
+    ],
+    "definition": "To “trust” something or someone is to believe that the thing or person is true or dependable. That belief is also called “trust.” A “trustworthy” person is one you can trust to do and say what is right and true, and therefore one who has the quality of “trustworthiness.” Trust is closely related to faith. If we trust someone, we have faith in that person to do what they promised to do. Having trust in someone also means depending on that person. To “trust in” Jesus means to believe that he is God, to believe that he died on the cross to pay for our sins, and to rely on him to save us.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/trust",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/trust.md"
+   },
+   {
+    "term": "know, knew, knowledge, known, unknown, distinguish",
+    "article": "bible/other/know",
+    "greek": [
+     "τὸ & γινώσκειν",
+     "ἐγίνωσκεν",
+     "οἴδαμεν",
+     "οἶδας"
+    ],
+    "refs": [
+     "Jhn.2.24",
+     "Jhn.2.25",
+     "Jhn.3.2",
+     "Jhn.3.8",
+     "Jhn.3.11"
+    ],
+    "definition": "Used in this sense the term “know” and “knowledge” mean generally to understand something. It can also mean to be aware of a fact. The expression “to make known” means to tell information. The term “knowledge” refers to information that people know. It can apply to knowing physical concepts or abstract concepts. To “know about” God means to understand facts about him because of what he has revealed to us. To “know the Law” means to be aware of what God has commanded or to understand what God has instructed in the laws he gave to Moses.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/know",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/know.md"
+   },
+   {
+    "term": "testimony, testify, witness, eyewitness, evidence",
+    "article": "bible/kt/testimony",
+    "greek": [
+     "μαρτυρήσῃ",
+     "μαρτυροῦμεν",
+     "τὴν μαρτυρίαν"
+    ],
+    "refs": [
+     "Jhn.2.25",
+     "Jhn.3.11"
+    ],
+    "definition": "When a person gives “testimony” he makes a statement about something he knows, claiming that the statement is true. To “testify” is to give “testimony.” In some places in the Old Testament, “Testimony” refers specifically to the tablets of stone on which Yahweh wrote his ten commandments. From that use it came to refer to God’s law more broadly. Often a person “testifies” about something he has experienced directly. A witness who gives “false testimony” does not tell the truth about what happened.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/testimony",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/testimony.md"
+   },
+   {
+    "term": "Pharisee",
+    "article": "bible/kt/pharisee",
+    "greek": [
+     "Φαρισαίων"
+    ],
+    "refs": [
+     "Jhn.3.1"
+    ],
+    "definition": "The Pharisees were an important, powerful group of Jewish religious leaders in Jesus’ time. Many of them were middle class businessmen and some of them were also priests. Of all the Jewish leaders, the Pharisees were the most strict in obeying the Laws of Moses and other Jewish laws and traditions. They were very concerned about keeping the Jewish people separated from the influence of the Gentiles around them. The name “Pharisee” comes from the word to “separate.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/pharisee",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/pharisee.md"
+   },
+   {
+    "term": "rule, reign, ruler, prefect, official, leader",
+    "article": "bible/other/ruler",
+    "greek": [
+     "ἄρχων"
+    ],
+    "refs": [
+     "Jhn.3.1"
+    ],
+    "definition": "The term “ruler” is a general reference to a person who has authority over other people, such as a leader of a country, kingdom, or religious group. A ruler is one who “rules,” and his authority is his “rule.” In the Old Testament, a king was sometimes referred to generally as a “ruler,” as in the phrase “appointed him ruler over Israel.” God was referred to as the ultimate ruler, who rules over all other rulers. In the New Testament, the leader of a synagogue was called a “ruler.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/ruler",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/ruler.md"
+   },
+   {
+    "term": "Jew, Jewish",
+    "article": "bible/kt/jew",
+    "greek": [
+     "τῶν Ἰουδαίων"
+    ],
+    "refs": [
+     "Jhn.3.1"
+    ],
+    "definition": "Jews are people who are descendants of Abraham’s grandson Jacob. The word “Jew” comes from the word “Judah.” People began to call the Israelites “Jews” after they returned to Judah from their exile in Babylon. Jesus the Messiah was Jewish. However, the Jewish religious leaders rejected Jesus and demanded that he be killed.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/jew",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/jew.md"
+   },
+   {
+    "term": "Rabbi",
+    "article": "bible/kt/rabbi",
+    "greek": [
+     "Ῥαββεί"
+    ],
+    "refs": [
+     "Jhn.3.2"
+    ],
+    "definition": "The term “Rabbi” literally means “my master” or “my teacher.” It was a title of respect that was used to address a man who was a Jewish religious teacher, especially a teacher of God’s laws. Both John the Baptist and Jesus were sometimes called “Rabbi” by their disciples.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/rabbi",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/rabbi.md"
+   },
+   {
+    "term": "God",
+    "article": "bible/kt/god",
+    "greek": [
+     "Θεοῦ",
+     "ὁ Θεὸς"
+    ],
+    "refs": [
+     "Jhn.3.2"
+    ],
+    "definition": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/god",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/god.md"
+   },
+   {
+    "term": "teacher, Teacher",
+    "article": "bible/other/teacher",
+    "greek": [
+     "διδάσκαλος"
+    ],
+    "refs": [
+     "Jhn.3.2",
+     "Jhn.3.10"
+    ],
+    "definition": "A teacher is a person who gives other people new information. Teachers help others to obtain and use both knowledge and skills. In the Bible, the word “teacher” is used in a special sense to refer to someone who teaches about God. People who learn from a teacher are called “students” or “disciples.” In some Bible translations, this term is capitalized (“Teacher”) when it is used as a title for Jesus.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/teacher",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/teacher.md"
+   },
+   {
+    "term": "amen, truly",
+    "article": "bible/kt/amen",
+    "greek": [
+     "ἀμὴν"
+    ],
+    "refs": [
+     "Jhn.3.3",
+     "Jhn.3.5",
+     "Jhn.3.11"
+    ],
+    "definition": "The term “amen” is a word used to emphasize or call attention to what a person has said. It is often used at the end of a prayer. Sometimes it is translated as “truly.” When used at the end of a prayer, “amen” communicates agreement with the prayer or expresses a desire that the prayer be fulfilled. In his teaching, Jesus used “amen” to emphasize the truth of what he said. He often followed that by “and I say to you” to introduce another teaching that related to the previous teaching. When Jesus uses “amen” this way, some English versions (and the ULT) translate this as “verily” or “truly.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/amen",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/amen.md"
+   },
+   {
+    "term": "born again, born of God, new birth",
+    "article": "bible/kt/bornagain",
+    "greek": [
+     "γεννηθῇ ἄνωθεν",
+     "γεννηθῇ",
+     "γεγεννημένον",
+     "γεννηθῆναι ἄνωθεν",
+     "γεγεννημένος"
+    ],
+    "refs": [
+     "Jhn.3.3",
+     "Jhn.3.5",
+     "Jhn.3.6",
+     "Jhn.3.7",
+     "Jhn.3.8"
+    ],
+    "definition": "The term “born again” was first used by Jesus to describe what it means for God to change a person from being dead spiritually to being alive spiritually. The terms “born of God” and “born of the Spirit” also refer to a person being given new spiritual life. All humans are born spiritually dead and are given a “new birth” when they accept Jesus Christ as their Savior. At the moment of the spiritual new birth, God’s Holy Spirit begins to live in the new believer and empowers him to produce good spiritual fruit in his life. It is God’s work to cause a person to be born again and become his child.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/bornagain",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/bornagain.md"
+   },
+   {
+    "term": "kingdom of God, kingdom of heaven",
+    "article": "bible/kt/kingdomofgod",
+    "greek": [
+     "Βασιλείαν τοῦ Θεοῦ"
+    ],
+    "refs": [
+     "Jhn.3.3",
+     "Jhn.3.5"
+    ],
+    "definition": "The terms “kingdom of God” and “kingdom of heaven” both refer to God’s rule and authority over his people and over all creation. The Jews often used the term “heaven” to refer to God, to avoid saying his name directly. (See: metonymy) In the New Testament book that Matthew wrote, he referred to God’s kingdom as “the kingdom of heaven,” probably because he was writing primarily for a Jewish audience. The kingdom of God refers to God ruling people spiritually as well as ruling over the physical world.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/kingdomofgod",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/kingdomofgod.md"
+   },
+   {
+    "term": "womb",
+    "article": "bible/other/womb",
+    "greek": [
+     "κοιλίαν"
+    ],
+    "refs": [
+     "Jhn.3.4"
+    ],
+    "definition": "The term “womb” refers to where a baby grows inside its mother. This is an older term that is sometimes used in order to be polite and less direct. (See: euphemism) A more modern term for womb is “uterus.” Some languages use a word like “belly” to refer to a woman’s womb or uterus.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/womb",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/womb.md"
+   },
+   {
+    "term": "Holy Spirit, Spirit of God, Spirit of the Lord, Spirit",
+    "article": "bible/kt/holyspirit",
+    "greek": [
+     "Πνεύματος"
+    ],
+    "refs": [
+     "Jhn.3.5",
+     "Jhn.3.6",
+     "Jhn.3.8"
+    ],
+    "definition": "These terms all refer to the Holy Spirit, who is God. The one true God exists eternally as the Father, the Son, and the Holy Spirit. The Holy Spirit is also referred to as “the Spirit” and “Spirit of Yahweh” and “Spirit of truth.” Because the Holy Spirit is God, he is absolutely holy, infinitely pure, and morally perfect in all his nature and in everything he does. Along with the Father and the Son, the Holy Spirit was active in creating the world.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/holyspirit",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/holyspirit.md"
+   },
+   {
+    "term": "spirit, wind, breath",
+    "article": "bible/kt/spirit",
+    "greek": [
+     "πνεῦμά"
+    ],
+    "refs": [
+     "Jhn.3.6"
+    ],
+    "definition": "The term “spirit” refers to the non-physical part of a person which cannot be seen. In biblical times, the concept of a person’s spirit was closely related to the concept of a person’s breath. The term can also refer to wind, that is, the movement of air in the natural world. The term “spirit” can refer to a being that does not have a physical body, such as an evil spirit. In general, the term “spiritual” describes things in the non-physical world. The term “spirit of” can also mean “having the characteristics of,” such as in “spirit of wisdom” or “in the spirit of Elijah.” Sometimes the Bible applies this term in the context of a person’s attitude or emotional state, such as “spirit of fear” and “spirit of jealousy.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/spirit",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/spirit.md"
+   },
+   {
+    "term": "Israel, Israelites",
+    "article": "bible/kt/israel",
+    "greek": [
+     "τοῦ Ἰσραὴλ"
+    ],
+    "refs": [
+     "Jhn.3.10"
+    ],
+    "definition": "The term “Israel” is the name that God gave to Jacob. Often it refers to the nation that is descended from him. The name Israel probably means “He struggles with God.” The descendants of Jacob became known as the “sons of Israel” or the “people of Israel” or the “nation of Israel” or the “Israelites.” God formed his covenant with the people of Israel. They were his chosen people.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/israel",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/israel.md"
+   },
+   {
+    "term": "understand, understanding, thinking",
+    "article": "bible/other/understand",
+    "greek": [
+     "γινώσκεις"
+    ],
+    "refs": [
+     "Jhn.3.10"
+    ],
+    "definition": "The term “understand” means to hear or receive information and know what it means. The term “understanding” can refer to “knowledge” or “wisdom” or realizing how to do something. To understand someone can also mean to know how that person is feeling. While walking on the road to Emmaus, Jesus caused the disciples to understand the meaning of the scriptures about the Messiah.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/understand",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/understand.md"
+   },
+   {
+    "term": "receive, welcome, taken up, acceptance",
+    "article": "bible/other/receive",
+    "greek": [
+     "λαμβάνετε"
+    ],
+    "refs": [
+     "Jhn.3.11"
+    ],
+    "definition": "The term “receive” generally means to get or accept something that is given, offered, or presented. To “receive” can also mean to suffer or experience something, as in “he received punishment for what he did.” There is also a special sense in which we can “receive” a person. For example, to “receive” guests or visitors means to welcome them and treat them with honor in order to build a relationship with them. To “receive the gift of the Holy Spirit” means we are given the Holy Spirit and welcome him to work in and through our lives.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/receive",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/receive.md"
+   },
+   {
+    "term": "earth, land",
+    "article": "bible/other/earth",
+    "greek": [
+     "τὰ ἐπίγεια"
+    ],
+    "refs": [
+     "Jhn.3.12"
+    ],
+    "definition": "The term “earth” refers to the world on which human beings and other living things live. In the Bible, this term is sometimes translated as “land” when used in a general way to refer to the ground or the soil, or when used in a specific way to refer to a particular geographical area, usually a country or nation. In the Bible, the term “earth” is often paired with the term “heaven” as a way of indicating the abode of humankind on the earth in contrast with the abode of God in heaven. This term is usually translated “land” when paired with the name of a people group to denote the territory belonging to those people, such as “the land of Canaan.” The term “earthly” is sometimes used to refer to things that are physical and/or visible in contrast to things that are non-physical and/or invisible.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/earth",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/earth.md"
+   },
+   {
+    "term": "heaven, sky, heavens, heavenly",
+    "article": "bible/kt/heaven",
+    "greek": [
+     "τὰ ἐπουράνια",
+     "τὸν οὐρανὸν",
+     "τοῦ οὐρανοῦ"
+    ],
+    "refs": [
+     "Jhn.3.12",
+     "Jhn.3.13"
+    ],
+    "definition": "The term that is translated as “heaven” usually refers to where God lives. The same word can also mean “sky,” depending on the context. The term “heavens” refers to everything we see above the earth, including the sun, moon, and stars. It also includes the heavenly bodies, such as far-off planets, that we cannot directly see from the earth. The term “sky” refers to the blue expanse above the earth that has clouds and the air we breathe. Often the sun and moon are also said to be “up in the sky.” In some contexts in the Bible, the word “heaven” could refer to either the sky or the place where God lives.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/heaven",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/heaven.md"
+   },
+   {
+    "term": "Son of Man, son of man",
+    "article": "bible/kt/sonofman",
+    "greek": [
+     "Υἱὸς τοῦ Ἀνθρώπου",
+     "Υἱὸν τοῦ Ἀνθρώπου"
+    ],
+    "refs": [
+     "Jhn.3.13",
+     "Jhn.3.14"
+    ],
+    "definition": "The title “Son of Man” was used by Jesus to refer to himself. He often used this term instead of saying “I” or “me.” In the Bible, “son of man” could be a way of referring to or addressing a man. It could also mean “human being.” Throughout the Old Testament book of Ezekiel, God frequently addressed Ezekiel as “son of man.” For example he said, “You, son of man, must prophesy.” The prophet Daniel saw a vision of a “son of man” coming with the clouds, which is a reference to the coming Messiah.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/sonofman",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/sonofman.md"
+   },
+   {
+    "term": "Moses",
+    "article": "bible/names/moses",
+    "greek": [
+     "Μωϋσῆς"
+    ],
+    "refs": [
+     "Jhn.3.14"
+    ],
+    "definition": "Moses was a prophet and leader of the Israelite people for over 40 years. He was the leader of the Israelite people when they came out of Egypt, as described in the book of Exodus. When Moses was a baby, Moses’ parents put him in a basket in the reeds of the Nile River to hide him from the Egyptian Pharaoh. Moses’ sister Miriam watched over him there. Moses’ life was spared when the pharaoh’s daughter found him and took him to the palace to raise him as her son. God chose Moses to free the Israelites from slavery in Egypt and to lead them to the Promised Land. After the Israelites’ escape from Egypt and while they were wandering in the desert, God gave Moses two stone tablets with the Ten Commandments written on them.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/names/moses",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/moses.md"
+   },
+   {
+    "term": "serpent, snake, viper",
+    "article": "bible/other/serpent",
+    "greek": [
+     "ὄφιν"
+    ],
+    "refs": [
+     "Jhn.3.14"
+    ],
+    "definition": "These terms all refer to a kind of reptile that has a long, thin body and large, fanged jaws, and that moves by slithering back and forth across the ground. The term “serpent” usually refers to a large snake and “viper” refers to a type of snake that has venom which it uses to poison its prey. This animal is also used figuratively to refer to a person who is evil, especially someone who is deceitful. Jesus called the religious leaders “offspring of vipers” because they pretended to be righteous but deceived people and treated them unfairly. In the garden of Eden, Satan took the form of a serpent when he talked to Eve and tempted her to disobey God.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/serpent",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/serpent.md"
+   },
+   {
+    "term": "desert, wilderness",
+    "article": "bible/other/desert",
+    "greek": [
+     "ἐρήμῳ"
+    ],
+    "refs": [
+     "Jhn.3.14"
+    ],
+    "definition": "A desert, or wilderness, is a dry, barren place where very few plants and trees can grow. A desert is a land area with a dry climate and few plants or animals. Because of the harsh conditions, very few people can live in the desert, so it is also referred to as “wilderness.” “Wilderness” conveys the meaning of being remote, desolate and isolated from people.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/desert",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/desert.md"
+   },
+   {
+    "term": "eternity, everlasting, eternal, forever",
+    "article": "bible/kt/eternity",
+    "greek": [
+     "αἰώνιον"
+    ],
+    "refs": [
+     "Jhn.3.15"
+    ],
+    "definition": "The terms “everlasting” and “eternal” have very similar meanings and refer to something that will always exist or that lasts forever. The term “eternity” refers to a state of being that has no beginning or end. It can also refer to life that never ends. After this present life on earth, humans will spend eternity either in heaven with God or in hell apart from God. The terms “eternal life” and “everlasting life” are used in the New Testament to refer to living forever with God in heaven.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/eternity",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/eternity.md"
+   }
+  ],
+  "questions": [
+   {
+    "ref": "Jhn.2.23",
+    "question": "Why did many believe in Jesus’ name?",
+    "answer": "They believed because they saw all the miraculous signs he did.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 2:23 p87j",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.2.24-25",
+    "question": "Why would Jesus not trust himself to the people?",
+    "answer": "He would not trust himself to the people because he knew all people, what was in mankind, and because he did not need anyone to testify concerning mankind.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 2:24-25 smxi",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.3.1",
+    "question": "Who was Nicodemus?",
+    "answer": "Nicodemus was a Pharisee, a member of the Jewish Council.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 3:1 pup6",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.3.2",
+    "question": "What did Nicodemus testify to Jesus?",
+    "answer": "Nicodemus told Jesus, “Rabbi, we know that you are a teacher come from God, for no one can do these signs that you do unless God is with him.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 3:2 csqd",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.3.3-4",
+    "question": "What did Jesus tell Nicodemus that confused and perplexed Nicodemus?",
+    "answer": "Jesus told Nicodemus that one had to be born again in order to enter the kingdom of God.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 3:3-4 rc39",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.3.4",
+    "question": "What questions did Nicodemus ask that let us know that Jesus’ statements confused and perplexed Nicodemus?",
+    "answer": "Nicodemus said, “How can a man be born when he is old? He cannot enter a second time into his mother’s womb and be born, can he?”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 3:4 a0ql",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.3.10",
+    "question": "How did Jesus rebuke Nicodemus?",
+    "answer": "He rebuked Nicodemus by saying, “Are you a teacher of Israel, and yet you do not understand these things?”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 3:10 p356",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.3.13",
+    "question": "Who has ascended into heaven?",
+    "answer": "No one has ascended into heaven except he who descended from heaven, the Son of Man.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 3:13 bsrx",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   },
+   {
+    "ref": "Jhn.3.14-15",
+    "question": "Why must the Son of Man be lifted up?",
+    "answer": "He must be lifted up so that all who believe in him may have everlasting life.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq JHN 3:14-15 a43t",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+   }
+  ]
+ },
+ "key_terms": [
+  {
+   "term": "God",
+   "article": "bible/kt/god",
+   "greek": [
+    "ὁ Θεὸς",
+    "Θεῷ"
+   ],
+   "refs": [
+    "Jhn.3.16",
+    "Jhn.3.17",
+    "Jhn.3.21"
+   ],
+   "definition": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/god",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/god.md"
+  },
+  {
+   "term": "love, beloved",
+   "article": "bible/kt/love",
+   "greek": [
+    "ἠγάπησεν",
+    "ἠγάπησαν"
+   ],
+   "refs": [
+    "Jhn.3.16",
+    "Jhn.3.19"
+   ],
+   "definition": "To love another person is to care for that person and do things that will benefit him. There are different meanings for “love” some languages may express using different words: Jesus showed this kind of love by sacrificing his life in order to rescue us from sin and death. He also taught his followers to love others sacrificially. This term refers to natural human love between friends or relatives.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/love",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/love.md"
+  },
+  {
+   "term": "world, worldly",
+   "article": "bible/kt/world",
+   "greek": [
+    "κόσμον",
+    "κόσμος"
+   ],
+   "refs": [
+    "Jhn.3.16",
+    "Jhn.3.17",
+    "Jhn.3.19"
+   ],
+   "definition": "The term “world” usually refers to the part of the universe where people live: the earth. The term “worldly” describes the evil values and behaviors of people living in this world. In its most general sense, the term “world” refers to the heavens and the earth, as well as everything in them. In many contexts, “world” actually means “people in the world.” Sometimes it is implied that this refers to the evil people on earth or the people who do not obey God.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/world",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/world.md"
+  },
+  {
+   "term": "Son of God, the Son",
+   "article": "bible/kt/sonofgod",
+   "greek": [
+    "Υἱὸν",
+    "Υἱοῦ τοῦ Θεοῦ"
+   ],
+   "refs": [
+    "Jhn.3.16",
+    "Jhn.3.17",
+    "Jhn.3.18"
+   ],
+   "definition": "The term “Son of God” refers to Jesus, the Word of God, who came into the world as a human being. He is also often referred to as “the Son.” The Son of God has the same nature as God the Father, and is fully God. God the Father, God the Son, and God the Holy Spirit are all of one essence. Unlike human sons, the Son of God has always existed.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/sonofgod",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/sonofgod.md"
+  },
+  {
+   "term": "believe, believer, belief, unbeliever, unbelief",
+   "article": "bible/kt/believe",
+   "greek": [
+    "πιστεύων",
+    "πεπίστευκεν"
+   ],
+   "refs": [
+    "Jhn.3.16",
+    "Jhn.3.18"
+   ],
+   "definition": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/believe",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/believe.md"
+  },
+  {
+   "term": "in Christ, in Jesus, in the Lord, in him",
+   "article": "bible/kt/inchrist",
+   "greek": [
+    "εἰς αὐτὸν"
+   ],
+   "refs": [
+    "Jhn.3.16",
+    "Jhn.3.18"
+   ],
+   "definition": "The phrase “in Christ” and related terms refer to the state or condition of being in relationship with Jesus Christ through faith in him. Other related terms include “in Christ Jesus, in Jesus Christ, in the Lord Jesus, in the Lord Jesus Christ.” Possible meanings for the term “in Christ” could include “because you belong to Christ” or “through the relationship you have with Christ” or “based on your faith in Christ.” These related terms all have the same meaning of being in a state of believing in Jesus and being his disciple.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/inchrist",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/inchrist.md"
+  },
+  {
+   "term": "perish",
+   "article": "bible/kt/perish",
+   "greek": [
+    "ἀπόληται"
+   ],
+   "refs": [
+    "Jhn.3.16"
+   ],
+   "definition": "The term “perish” means to die or be destroyed, usually as the result of violence or disaster. In the New Testament, it often has the spiritual meaning of being lost or separated from the people of God. People who are “perishing” are those who have refused to trust in Jesus for their salvation. Those who “perish” will not live eternally with God in heaven. Instead, they will live eternally in hell under God’s punishment. Everyone will die physically, but only those who do not trust in Jesus for their salvation will perish eternally.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/perish",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/perish.md"
+  },
+  {
+   "term": "eternity, everlasting, eternal, forever",
+   "article": "bible/kt/eternity",
+   "greek": [
+    "αἰώνιον"
+   ],
+   "refs": [
+    "Jhn.3.16"
+   ],
+   "definition": "The terms “everlasting” and “eternal” have very similar meanings and refer to something that will always exist or that lasts forever. The term “eternity” refers to a state of being that has no beginning or end. It can also refer to life that never ends. After this present life on earth, humans will spend eternity either in heaven with God or in hell apart from God. The terms “eternal life” and “everlasting life” are used in the New Testament to refer to living forever with God in heaven.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/eternity",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/eternity.md"
+  },
+  {
+   "term": "condemn, condemned, condemnation",
+   "article": "bible/kt/condemn",
+   "greek": [
+    "κρίνῃ",
+    "κρίνεται",
+    "κέκριται"
+   ],
+   "refs": [
+    "Jhn.3.17",
+    "Jhn.3.18"
+   ],
+   "definition": "The terms “condemn” and “condemnation” refer to judging someone for doing something wrong. Often the word “condemn” includes punishing that person for what they did wrong. Sometimes “condemn” means to falsely accuse someone or to judge someone harshly. The term “condemnation” refers to the act of condemning or accusing someone.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/condemn",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/condemn.md"
+  },
+  {
+   "term": "save, saved, safe, salvation, rescue",
+   "article": "bible/kt/save",
+   "greek": [
+    "σωθῇ"
+   ],
+   "refs": [
+    "Jhn.3.17"
+   ],
+   "definition": "The term “save” refers to keeping someone from experiencing something bad or harmful. To “be safe” means to be protected from harm or danger. In a physical sense, people can be saved or rescued from harm, danger, or death. In a spiritual sense, if a person has been “saved,” then God, through Jesus’ death on the cross, has forgiven him and rescued him from being punished in hell for his sin. People can save or rescue people from danger, but only God can save people from being punished eternally for their sins.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/save",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/save.md"
+  },
+  {
+   "term": "judge, judgment",
+   "article": "bible/kt/judge",
+   "greek": [
+    "κρίσις"
+   ],
+   "refs": [
+    "Jhn.3.19"
+   ],
+   "definition": "The terms “judge” and “judgment” often refer to making a decision about whether or not something is good, wise, or right. However, these terms can also refer to actions performed by a person as the result of a decision, usually in the context of deciding that something is bad, wrong, or evil. The terms “judge” and “judgment” can also mean “to cause harm to” (usually because God has decided a person or nation’s actions are wicked). The “judgment of God” often refers to his decision to condemn something or someone as sinful. God’s judgment usually includes punishing people for their sin.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/judge",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/judge.md"
+  },
+  {
+   "term": "evil, wicked, wickedness, unpleasant",
+   "article": "bible/kt/evil",
+   "greek": [
+    "πονηρὰ",
+    "φαῦλα"
+   ],
+   "refs": [
+    "Jhn.3.19",
+    "Jhn.3.20"
+   ],
+   "definition": "In the Bible, the term “evil” can refer either to the concept of moral wickedness or emotional unpleasantness. The context will usually make it clear which meaning is intended in the specific instance of the term. While “evil” may describe a person’s character, “wicked” may refer more to a person’s behavior. However, both terms are very similar in meaning. The term “wickedness” refers to the state of being that exists when people do wicked things. The results of evil are clearly shown in how people mistreat others by killing, stealing, slandering and being cruel and unkind.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/evil",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/evil.md"
+  },
+  {
+   "term": "labor, labors, labored, laboring, laborer, work, hard work",
+   "article": "bible/other/labor",
+   "greek": [
+    "ἐστιν εἰργασμένα"
+   ],
+   "refs": [
+    "Jhn.3.21"
+   ],
+   "definition": "The term “labor” refers to doing hard work of any kind. In general, labor is any task which uses energy. It is often implied that the task is difficult. A laborer is a person who does any type of labor. Ways to translate “labor” could include “work” or “toil” or “hard work” or “difficult work” or to “work hard.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/labor",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/labor.md"
+  }
+ ],
+ "repetition": {
+  "lemmas": [
+   {
+    "lemma": "κόσμος",
+    "strong": "G2889",
+    "sense": "world",
+    "count": 5,
+    "refs": {
+     "Jhn.3.16": [
+      "κόσμον"
+     ],
+     "Jhn.3.17": [
+      "κόσμον",
+      "κόσμον",
+      "κόσμος"
+     ],
+     "Jhn.3.19": [
+      "κόσμον"
+     ]
+    },
+    "count_in_book": 78,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "φῶς",
+    "strong": "G5457",
+    "sense": "light",
+    "count": 5,
+    "refs": {
+     "Jhn.3.19": [
+      "φῶς",
+      "φῶς"
+     ],
+     "Jhn.3.20": [
+      "φῶς",
+      "φῶς"
+     ],
+     "Jhn.3.21": [
+      "φῶς"
+     ]
+    },
+    "count_in_book": 23,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "θεός",
+    "strong": "G2316",
+    "sense": "God",
+    "count": 4,
+    "refs": {
+     "Jhn.3.16": [
+      "θεὸς"
+     ],
+     "Jhn.3.17": [
+      "θεὸς"
+     ],
+     "Jhn.3.18": [
+      "θεοῦ"
+     ],
+     "Jhn.3.21": [
+      "θεῷ"
+     ]
+    },
+    "count_in_book": 83,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "πιστεύω",
+    "strong": "G4100",
+    "sense": "to trust (in)",
+    "count": 4,
+    "refs": {
+     "Jhn.3.16": [
+      "πιστεύων"
+     ],
+     "Jhn.3.18": [
+      "πιστεύων",
+      "πιστεύων",
+      "πεπίστευκεν"
+     ]
+    },
+    "count_in_book": 98,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "ἔργον",
+    "strong": "G2041",
+    "sense": "work",
+    "count": 3,
+    "refs": {
+     "Jhn.3.19": [
+      "ἔργα"
+     ],
+     "Jhn.3.20": [
+      "ἔργα"
+     ],
+     "Jhn.3.21": [
+      "ἔργα"
+     ]
+    },
+    "count_in_book": 27,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "ἔρχομαι",
+    "strong": "G2064",
+    "sense": "to come/go",
+    "count": 3,
+    "refs": {
+     "Jhn.3.19": [
+      "ἐλήλυθεν"
+     ],
+     "Jhn.3.20": [
+      "ἔρχεται"
+     ],
+     "Jhn.3.21": [
+      "ἔρχεται"
+     ]
+    },
+    "count_in_book": 157,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "κρίνω",
+    "strong": "G2919",
+    "sense": "to judge",
+    "count": 3,
+    "refs": {
+     "Jhn.3.17": [
+      "κρίνῃ"
+     ],
+     "Jhn.3.18": [
+      "κρίνεται",
+      "κέκριται"
+     ]
+    },
+    "count_in_book": 19,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "υἱός",
+    "strong": "G5207",
+    "sense": "son",
+    "count": 3,
+    "refs": {
+     "Jhn.3.16": [
+      "υἱὸν"
+     ],
+     "Jhn.3.17": [
+      "υἱὸν"
+     ],
+     "Jhn.3.18": [
+      "υἱοῦ"
+     ]
+    },
+    "count_in_book": 55,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "ἀγαπάω",
+    "strong": "G0025",
+    "sense": "to love",
+    "count": 2,
+    "refs": {
+     "Jhn.3.16": [
+      "ἠγάπησεν"
+     ],
+     "Jhn.3.19": [
+      "ἠγάπησαν"
+     ]
+    },
+    "count_in_book": 37,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "μονογενής",
+    "strong": "G3439",
+    "sense": "unique",
+    "count": 2,
+    "refs": {
+     "Jhn.3.16": [
+      "μονογενῆ"
+     ],
+     "Jhn.3.18": [
+      "μονογενοῦς"
+     ]
+    },
+    "count_in_book": 4,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "families": [
+   {
+    "root": "κρίνω",
+    "strongs": [
+     "G2919",
+     "G2920"
+    ],
+    "lemmas": [
+     "κρίνω",
+     "κρίσις"
+    ],
+    "count": 4,
+    "origin": "auto",
+    "source": "root given in the Abbott-Smith entry in STEPBible TBESG; grouped by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "root": "ἔργον",
+    "strongs": [
+     "G2041",
+     "G2038"
+    ],
+    "lemmas": [
+     "ἔργον",
+     "ἐργάζομαι"
+    ],
+    "count": 4,
+    "origin": "auto",
+    "source": "root given in the Abbott-Smith entry in STEPBible TBESG; grouped by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   }
+  ]
+ },
+ "connections": [
+  {
+   "ref": "Jhn.3.16",
+   "greek": "γὰρ",
+   "strong": "G1063",
+   "sense": "for",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.16",
+   "greek": "ὥστε",
+   "strong": "G5620",
+   "sense": "that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.16",
+   "greek": "ἵνα",
+   "strong": "G2443",
+   "sense": "so that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.16",
+   "greek": "ἀλλ᾽",
+   "strong": "G0235",
+   "sense": "but",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "greek": "γὰρ",
+   "strong": "G1063",
+   "sense": "for",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "greek": "ἵνα",
+   "strong": "G2443",
+   "sense": "that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "greek": "ἀλλ᾽",
+   "strong": "G0235",
+   "sense": "but",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "greek": "ἵνα",
+   "strong": "G2443",
+   "sense": "that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.18",
+   "greek": "δὲ",
+   "strong": "G1161",
+   "sense": "but",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.18",
+   "greek": "ὅτι",
+   "strong": "G3754",
+   "sense": "because",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "δέ",
+   "strong": "G1161",
+   "sense": "now",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "ὅτι",
+   "strong": "G3754",
+   "sense": "that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "ἢ",
+   "strong": "G2228",
+   "sense": "than",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "γὰρ",
+   "strong": "G1063",
+   "sense": "for",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "greek": "γὰρ",
+   "strong": "G1063",
+   "sense": "for",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "greek": "ἵνα",
+   "strong": "G2443",
+   "sense": "so that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "greek": "δὲ",
+   "strong": "G1161",
+   "sense": "however",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "greek": "ἵνα",
+   "strong": "G2443",
+   "sense": "that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "greek": "ὅτι",
+   "strong": "G3754",
+   "sense": "that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  }
+ ],
+ "figures": [
+  {
+   "ref": "Jhn.3.16",
+   "figure": "metonymy",
+   "greek": "τὸν κόσμον",
+   "note": "Here, world refers to the people who live in it. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the people in the world]",
+   "asks_of_the_draft": "one thing named for another: keep the word, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:16 uxc2"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "figure": "parallelism",
+   "greek": "οὐ γὰρ ἀπέστειλεν ὁ Θεὸς τὸν Υἱὸν εἰς τὸν κόσμον, ἵνα κρίνῃ τὸν κόσμον, ἀλλ’ ἵνα σωθῇ ὁ κόσμος δι’ αὐτοῦ",
+   "note": "These two clauses mean nearly the same thing, said twice for emphasis, first in the negative and then in the positive. Use whatever form your language uses for emphasis. Alternate translation: [For God truly sent his Son into the world so that he might save it]",
+   "asks_of_the_draft": "the thought is said twice: say it twice (P4)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:17 b7vf"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "figure": "123person",
+   "greek": "τὸν Υἱὸν ... δι’ αὐτοῦ",
+   "note": "Jesus is speaking about himself in the third person. If this is confusing in your language, you can use the first person. Alternate translation: [me … through me]",
+   "asks_of_the_draft": "the speaker speaks of himself as another person: keep the person (P12)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:17 mjjg"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "figure": "metonymy",
+   "greek": "τὸν κόσμον ... τὸν κόσμον",
+   "note": "Here, world refers to the people who live in it. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [the people in the world … the people in the world]",
+   "asks_of_the_draft": "one thing named for another: keep the word, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:17 ynyh"
+  },
+  {
+   "ref": "Jhn.3.18",
+   "figure": "metonymy",
+   "greek": "μὴ πεπίστευκεν εἰς τὸ ὄνομα τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ",
+   "note": "Here, name represents Jesus’ identity and everything about him. If this might confuse your readers, you could express the meaning plainly. Alternate translation: [he has not believed in the One and Only Son of God]",
+   "asks_of_the_draft": "one thing named for another: keep the word, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:18 ps4n"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "figure": "metaphor",
+   "greek": "τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον ... ἢ τὸ φῶς",
+   "note": "Jesus uses light to refer to the revelation of God’s truth and goodness in Jesus. If it would be helpful in your language, you could express this plainly. See how you translated this term in those places where the light also refers to Jesus in the 1:7-9. Alternate translation: [Jesus, who revealed the true and good things of God, has come into the world … than Jesus]",
+   "asks_of_the_draft": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:19 t9z5"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "figure": "123person",
+   "greek": "τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον ... ἢ τὸ φῶς",
+   "note": "Jesus is speaking about himself in the third person. If your language does not allow people to speak of themselves in the third person, you may need to specify who the light is. Alternate translation: [I, the light, have come into the world … than me]",
+   "asks_of_the_draft": "the speaker speaks of himself as another person: keep the person (P12)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:19 gh4i"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "figure": "metaphor",
+   "greek": "ἠγάπησαν οἱ ἄνθρωποι ... τὸ σκότος",
+   "note": "Jesus uses darkness to refer to what is false and evil. If it would be helpful in your language, you could express the meaning plainly. See the discussion of light and darkness in the introduction for Chapter 1. Alternate translation: [men loved evil]",
+   "asks_of_the_draft": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:19 h4nk"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "figure": "metaphor",
+   "greek": "τὸ φῶς, καὶ ... πρὸς τὸ φῶς",
+   "note": "See how you translated the light in the previous verse. Alternate translation: [Jesus, who revealed the true and good things of God, and … to Jesus]",
+   "asks_of_the_draft": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:20 cg3i"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "figure": "123person",
+   "greek": "τὸ φῶς, καὶ ... πρὸς τὸ φῶς",
+   "note": "Jesus is speaking about himself in the third person. If your language does not allow people to speak of themselves in the third person, you may need to specify who the light is. Alternate translation: [me, the light, and … to me]",
+   "asks_of_the_draft": "the speaker speaks of himself as another person: keep the person (P12)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:20 s49o"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "figure": "metaphor",
+   "greek": "ἔρχεται πρὸς τὸ φῶς",
+   "note": "See how you translated the light in the previous two verses. Alternate translation: [comes to Jesus, who revealed the true and good things of God]",
+   "asks_of_the_draft": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:21 ud15"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "figure": "123person",
+   "greek": "ἔρχεται πρὸς τὸ φῶς",
+   "note": "Jesus is speaking about himself in the third person. If your language does not allow people to speak of themselves in the third person, you may need to specify who the light is. See how you translated this expression in the previous two verses.",
+   "asks_of_the_draft": "the speaker speaks of himself as another person: keep the person (P12)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn JHN 3:21 k8wr"
+  }
+ ],
+ "style": {
+  "what": "Words of this passage that this author uses clearly more than the rest of the New Testament (content words, Dunning log-likelihood at or above 10.83). They are part of how the author sounds, so a draft should not vary them for style.",
+  "words": [
+   {
+    "lemma": "πιστεύω",
+    "strong": "G4100",
+    "sense": "to trust (in)",
+    "per_1000_in_book": 13.58,
+    "per_1000_in_rest_of_nt": 2.38,
+    "log_likelihood": 144.6
+   },
+   {
+    "lemma": "εἰμί",
+    "strong": "G1510",
+    "sense": "to be",
+    "per_1000_in_book": 61.09,
+    "per_1000_in_rest_of_nt": 31.46,
+    "log_likelihood": 136.7
+   },
+   {
+    "lemma": "κόσμος",
+    "strong": "G2889",
+    "sense": "world",
+    "per_1000_in_book": 10.8,
+    "per_1000_in_rest_of_nt": 1.79,
+    "log_likelihood": 120.0
+   },
+   {
+    "lemma": "ἔρχομαι",
+    "strong": "G2064",
+    "sense": "to come/go",
+    "per_1000_in_book": 21.75,
+    "per_1000_in_rest_of_nt": 7.84,
+    "log_likelihood": 101.5
+   },
+   {
+    "lemma": "ποιέω",
+    "strong": "G4160",
+    "sense": "to do/make",
+    "per_1000_in_book": 15.24,
+    "per_1000_in_rest_of_nt": 7.61,
+    "log_likelihood": 36.9
+   },
+   {
+    "lemma": "ζωή",
+    "strong": "G2222",
+    "sense": "life",
+    "per_1000_in_book": 4.99,
+    "per_1000_in_rest_of_nt": 1.65,
+    "log_likelihood": 26.7
+   },
+   {
+    "lemma": "ἀγαπάω",
+    "strong": "G0025",
+    "sense": "to love",
+    "per_1000_in_book": 5.13,
+    "per_1000_in_rest_of_nt": 1.76,
+    "log_likelihood": 25.8
+   },
+   {
+    "lemma": "φῶς",
+    "strong": "G5457",
+    "sense": "light",
+    "per_1000_in_book": 3.19,
+    "per_1000_in_rest_of_nt": 0.81,
+    "log_likelihood": 23.7
+   },
+   {
+    "lemma": "δίδωμι",
+    "strong": "G1325",
+    "sense": "to give",
+    "per_1000_in_book": 10.39,
+    "per_1000_in_rest_of_nt": 5.6,
+    "log_likelihood": 20.5
+   },
+   {
+    "lemma": "ἀλήθεια",
+    "strong": "G0225",
+    "sense": "truth",
+    "per_1000_in_book": 3.46,
+    "per_1000_in_rest_of_nt": 1.4,
+    "log_likelihood": 13.3
+   },
+   {
+    "lemma": "ἀποστέλλω",
+    "strong": "G0649",
+    "sense": "to send",
+    "per_1000_in_book": 3.88,
+    "per_1000_in_rest_of_nt": 1.73,
+    "log_likelihood": 12.2
+   },
+   {
+    "lemma": "ἤδη",
+    "strong": "G2235",
+    "sense": "already",
+    "per_1000_in_book": 2.22,
+    "per_1000_in_rest_of_nt": 0.75,
+    "log_likelihood": 11.5
+   }
+  ],
+  "origin": "auto",
+  "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+  "license": "CC BY 4.0"
+ },
+ "cross_references": [
+  {
+   "ref": "Jhn.3.16",
+   "links": [
+    {
+     "to": "Rom.5.8",
+     "votes": 999
+    },
+    {
+     "to": "1John.4.9-1John.4.10",
+     "votes": 711
+    },
+    {
+     "to": "Rom.8.32",
+     "votes": 518
+    },
+    {
+     "to": "John.3.15",
+     "votes": 510
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "links": [
+    {
+     "to": "1John.4.14",
+     "votes": 70
+    },
+    {
+     "to": "Luke.19.10",
+     "votes": 66
+    },
+    {
+     "to": "John.12.47-John.12.48",
+     "votes": 54
+    },
+    {
+     "to": "John.6.57",
+     "votes": 39
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Jhn.3.18",
+   "links": [
+    {
+     "to": "1John.5.10",
+     "votes": 32
+    },
+    {
+     "to": "Mark.16.16",
+     "votes": 31
+    },
+    {
+     "to": "Rom.8.1",
+     "votes": 29
+    },
+    {
+     "to": "John.5.24",
+     "votes": 24
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "links": [
+    {
+     "to": "John.8.12",
+     "votes": 26
+    },
+    {
+     "to": "2Thess.2.12",
+     "votes": 17
+    },
+    {
+     "to": "John.9.39-John.9.41",
+     "votes": 14
+    },
+    {
+     "to": "Rom.2.8",
+     "votes": 12
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "links": [
+    {
+     "to": "Eph.5.11-Eph.5.13",
+     "votes": 23
+    },
+    {
+     "to": "John.7.7",
+     "votes": 15
+    },
+    {
+     "to": "Job.24.13-Job.24.17",
+     "votes": 11
+    },
+    {
+     "to": "Prov.1.29",
+     "votes": 10
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "links": [
+    {
+     "to": "1John.1.6",
+     "votes": 29
+    },
+    {
+     "to": "Ps.139.23-Ps.139.24",
+     "votes": 27
+    },
+    {
+     "to": "3John.1.11",
+     "votes": 14
+    },
+    {
+     "to": "Phil.2.13",
+     "votes": 13
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  }
+ ],
+ "speech": {
+  "editions": [
+   {
+    "text": "web",
+    "passage_starts_inside_a_quotation": true,
+    "quotation_closes_at": "Jhn.3.21",
+    "origin": "auto",
+    "source": "quotation marks of the WEB text",
+    "license": "see bench/text/targets/web.json"
+   },
+   {
+    "text": "bsb",
+    "passage_starts_inside_a_quotation": true,
+    "quotation_closes_at": "Jhn.3.21",
+    "origin": "auto",
+    "source": "quotation marks of the BSB text",
+    "license": "see bench/text/targets/bsb.json"
+   },
+   {
+    "text": "ult",
+    "passage_starts_inside_a_quotation": true,
+    "quotation_closes_at": "Jhn.3.21",
+    "origin": "auto",
+    "source": "quotation marks of the ULT text",
+    "license": "see bench/text/targets/ult.json"
+   },
+   {
+    "text": "jpnm",
+    "passage_starts_inside_a_quotation": true,
+    "quotation_closes_at": "Jhn.3.21",
+    "origin": "auto",
+    "source": "quotation marks of the JPNM text",
+    "license": "see bench/text/targets/jpnm.json"
+   },
+   {
+    "text": "kougo",
+    "passage_starts_inside_a_quotation": false,
+    "quotation_closes_at": null,
+    "origin": "auto",
+    "source": "quotation marks of the KOUGO text",
+    "license": "see bench/text/targets/kougo.json"
+   }
+  ],
+  "note": "Greek has no quotation marks. Where editors differ the draft follows rule P12."
+ },
+ "comprehension_questions": [
+  {
+   "ref": "Jhn.3.16",
+   "question": "How did God show he loved the world?",
+   "answer": "He showed his love by giving his Only Son, that whoever believes in him should not perish but have everlasting life.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq JHN 3:16 th1d",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "question": "Did God send his son to condemn the world?",
+   "answer": "No. God sent his son so that the world should be saved through his son.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq JHN 3:17 tacq",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "question": "Why do men fall under judgment?",
+   "answer": "Men fall under judgment because light has come into the world, and men loved the darkness rather than the light because their works were evil.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq JHN 3:19 vikb",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "question": "Why will not those who do evil come into the light?",
+   "answer": "Those who do evil hate the light and will not come into it, because they do not want their deeds exposed.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq JHN 3:20 xwkh",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "question": "Why do those who practice the truth come into the light?",
+   "answer": "They come into the light so that their deeds may be clearly seen and to make known that their deeds have been brought about in obedience to God.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq JHN 3:21 siam",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_JHN.tsv"
+  }
+ ],
+ "reader_local_context": {
+  "items": [],
+  "rule": "Information about the reader's own place goes into notes and study guides, never into the text (project decision, 2026-12-04; preface P6)."
+ },
+ "not_covered": [
+  "archaeology and history outside the Bible (no open source with a per-verse link was found)",
+  "the oral sound of the Greek (rhythm, word play)",
+  "how the passage was read in church history"
+ ]
+}
