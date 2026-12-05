@@ -132,7 +132,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="../join/#propose"', body)
         self.assertEqual(body.count('class="ows-en"'), body.count('class="ows-ja" lang="ja"'))
         self.assertIn('href="../languages/"', join)
-        for word in ('Kentaro', 'Vadney', '賢太郎', 'Michael', 'Serena', 'Urdu', 'ウルドゥー', 'partner', 'coming soon', 'mailto:', '\u2014', '\u2013'):
+        for word in ('Kentaro', 'Vadney', '賢太郎', 'Michael', 'Serena', 'Pakistan', 'パキスタン', 'partner', 'coming soon', 'mailto:', '\u2014', '\u2013'):
             self.assertNotIn(word, body, word)
 
     def test_lessons_page_says_what_exists_and_warns_before_it_asks(self):

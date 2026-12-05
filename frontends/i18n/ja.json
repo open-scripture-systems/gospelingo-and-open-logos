@@ -8,7 +8,7 @@
  "blocks": {
   "Checking Bible translations, and Scripture in local languages and dialects.": "聖書の翻訳を確かめること。<1>地域のことばや方言</1>で聖書を聞けるようにすること。",
   "Free Bible study software for languages that have little of it, like our study tools in Japanese and English.": "学びの道具が少ない言語のための、無料の聖書ソフトウェア。日本語と英語の<1>学びの道具</1>は、もう使えます。",
-  "Short daily gospel lessons, like Gospel Japanese.": "福音を伝えるための、毎日の短いレッスン。<1>福音を伝える日本語</1>がその一つです。",
+  "Short daily gospel lessons, like Gospel Japanese. Here is how to write them in your language.": "福音を伝えるための、毎日の短いレッスン。<1>福音を伝える日本語</1>がその一つです。<2>あなたのことばで書く方法</2>もまとめました。",
   "Vision People of every language meeting Jesus through His Word, and churches equipped to lead them. We began with Japan, and we still pray for a revival there.": "<1>ビジョン</1> どの言語の人も、みことばを通してイエスに出会い、教会がその人たちを導けるようになること。日本から始めました。いまも日本のリバイバルを祈っています。",
   "Mission Together with groups like FaithTech, we help everyday Christians open up Scripture for a language, a culture, a church or one person's ministry: checking translations, dialects, study software, gospel lessons, art, and websites. What we make is free and open, and it stands beside the translations that churches trust.": "<1>ミッション</1> <2>FaithTech</2> などの団体と一緒に、普通のクリスチャンが、言語、文化、教会、一人ひとりの働きのために聖書を開いていくのを手伝います。翻訳を確かめること、方言、学びのソフトウェア、福音のレッスン、アート、ウェブサイトなどです。作るものは無料でオープンにし、教会が信頼してきた翻訳の隣に置きます。",
   "For a language or a dialect, first read how a text is made and checked.": "言語や方言の場合は、先に<1>本文の作り方と確かめ方</1>をお読みください。",
@@ -97,6 +97,7 @@
   "The Translation Benchmark, the companion draft, measures what the system produces.": "対になる下書きの<1>翻訳ベンチマーク</1>で、このシステムが作るものを測ります。"
  },
  "text": {
+  "A new page, Gospel lessons in your language, says how to write short gospel lessons for English speakers, where Bible verses may come from, and who checks them. The Local languages page now lists Urdu, where a whole Bible that people may freely copy already exists.": "新しいページ「あなたのことばで福音のレッスンを」を加えました。英語を話す人のための短いレッスンの書き方、聖句の選び方、確かめる人をまとめています。「地域のことば」のページには、自由に写せる聖書がもう全巻あるウルドゥー語を加えました。",
   "Opening up Scripture, for any language.": "どの言語の人にも、聖書を開く。",
   "What we could make together": "一緒に作れるもの",
   "It can be any of these, in any language. We began with Japanese, so that is what you can try today.": "どの言語でも、次のどれでもかまいません。日本語から始めたので、いま試せるものは日本語が中心です。",

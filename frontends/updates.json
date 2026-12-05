@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-04",
+  "en": "A new page, Gospel lessons in your language, says how to write short gospel lessons for English speakers, where Bible verses may come from, and who checks them. The Local languages page now lists Urdu, where a whole Bible that people may freely copy already exists.",
+  "ja": "新しいページ「あなたのことばで福音のレッスンを」を加えました。英語を話す人のための短いレッスンの書き方、聖句の選び方、確かめる人をまとめています。「地域のことば」のページには、自由に写せる聖書がもう全巻あるウルドゥー語を加えました。"
+ },
+ {
+  "date": "2026-12-04",
   "en": "In Gospel Japanese, the last verse of lesson 5 (Matthew 6:9) now opens. Until now it did not show, and the lesson went on to practice without it. The romaji under the Bible verses now has spaces between the words.",
   "ja": "「福音を伝える日本語」の第5課で、最後の聖句（マタイによる福音書 6:9）が開くようになりました。これまでは表示されず、そのまま練習に進んでいました。聖句のローマ字は、ことばとことばの間を空けました。"
  },
