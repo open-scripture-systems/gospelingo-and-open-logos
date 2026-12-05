@@ -8,6 +8,9 @@ hearing; it does not bring anyone to Jesus by itself (John 6:44; 1 Cor 3:6-7).
 **No MTS output is Scripture.** Inspiration belongs to the original words (2 Tim 3:16). Everything MTS produces is
 a labelled draft. Human editors and churches decide what, if anything, is used (Acts 15; 1 Tim 3:15).
 
+How a good rendering is judged (base text, literal or natural, key terms, repetition, images, names, added words, what a
+dialect edition may change) is in [TRANSLATORS-PREFACE.md](TRANSLATORS-PREFACE.md), with the open questions.
+
 ## Four commitments
 
 These come from a biblical check of the plan before any code was written. They bind every stage.

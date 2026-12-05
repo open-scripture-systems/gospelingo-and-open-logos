@@ -1,0 +1,472 @@
+{
+ "about": "Key terms for Japanese editions (rule P3 of TRANSLATORS-PREFACE.md). One rendering per Greek term per edition. \"match\" is a regular expression that the rendering, in any inflected form, must contain; mts/pipeline.py uses it to check a draft. First scope: the key terms of John 3:16-21.",
+ "status": "proposed by a model; no person has decided any term",
+ "editions": {
+  "ja": "standard Japanese",
+  "ja-home": "home speech (pilots: Nagoya, West Mikawa)"
+ },
+ "scope": [
+  "Jhn.3.16-21"
+ ],
+ "terms": [
+  {
+   "strong": [
+    "G2316"
+   ],
+   "lemma": "θεός",
+   "english": "God",
+   "editions": {
+    "ja": {
+     "rendering": "神",
+     "match": "神"
+    },
+    "ja-home": {
+     "rendering": "神さま",
+     "match": "神さま"
+    }
+   },
+   "reason": "The one Creator, never 神々.",
+   "reason_dialect": "Most people do not say bare 神 aloud; 神さま is the spoken word.",
+   "alternatives": [
+    "神さん"
+   ],
+   "status": "proposed, no person has decided",
+   "open_question": "Q3"
+  },
+  {
+   "strong": [
+    "G0025"
+   ],
+   "lemma": "ἀγαπάω",
+   "english": "to love",
+   "editions": {
+    "ja": {
+     "rendering": "愛する",
+     "match": "愛"
+    },
+    "ja-home": {
+     "rendering": "愛する",
+     "match": "愛"
+    }
+   },
+   "reason": "The same verb stands in John 3:16 and 3:19; the echo must be heard.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "大事にする",
+    "大切に思う"
+   ],
+   "status": "proposed, no person has decided",
+   "open_question": "Q6"
+  },
+  {
+   "strong": [
+    "G2889"
+   ],
+   "lemma": "κόσμος",
+   "english": "world",
+   "editions": {
+    "ja": {
+     "rendering": "世",
+     "match": "世"
+    },
+    "ja-home": {
+     "rendering": "世の中",
+     "match": "世の中"
+    }
+   },
+   "reason": "The people of the world, five times in John 3:16-19.",
+   "reason_dialect": "世 alone is a written word; 世の中 is said at home and fits all five places.",
+   "alternatives": [
+    "この世"
+   ],
+   "status": "proposed, no person has decided",
+   "open_question": "Q7"
+  },
+  {
+   "strong": [
+    "G5207"
+   ],
+   "lemma": "υἱός",
+   "english": "son",
+   "editions": {
+    "ja": {
+     "rendering": "子",
+     "match": "子"
+    },
+    "ja-home": {
+     "rendering": "子",
+     "match": "子"
+    }
+   },
+   "reason": "\"Son\" without a church word; 御子 is worship language a first reader does not know.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "御子",
+    "息子"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G3439"
+   ],
+   "lemma": "μονογενής",
+   "english": "one and only, only begotten",
+   "editions": {
+    "ja": {
+     "rendering": "ひとり子",
+     "match": "ひとり子"
+    },
+    "ja-home": {
+     "rendering": "ひとり子",
+     "match": "ひとり子"
+    }
+   },
+   "reason": "One word for monogenes huios; it decides nothing the Greek leaves open.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "ただ一人の子"
+   ],
+   "status": "proposed, no person has decided",
+   "open_question": "Q8"
+  },
+  {
+   "strong": [
+    "G4100"
+   ],
+   "lemma": "πιστεύω",
+   "english": "to believe, trust",
+   "editions": {
+    "ja": {
+     "rendering": "信じる",
+     "match": "信じ"
+    },
+    "ja-home": {
+     "rendering": "信じる",
+     "match": "信じ"
+    }
+   },
+   "reason": "Trust in a person (pisteuo eis).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "信頼する"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G0622"
+   ],
+   "lemma": "ἀπόλλυμι",
+   "english": "to perish, be lost",
+   "editions": {
+    "ja": {
+     "rendering": "滅びる",
+     "match": "滅び"
+    },
+    "ja-home": {
+     "rendering": "滅びる",
+     "match": "滅び"
+    }
+   },
+   "reason": "Full weight (P13): not 死ぬ and not 困る.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G2222"
+   ],
+   "lemma": "ζωή",
+   "english": "life",
+   "editions": {
+    "ja": {
+     "rendering": "いのち",
+     "match": "いのち|命"
+    },
+    "ja-home": {
+     "rendering": "いのち",
+     "match": "いのち|命"
+    }
+   },
+   "reason": "Hiragana, so that it does not read as 生活 or 寿命.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G0166"
+   ],
+   "lemma": "αἰώνιος",
+   "english": "eternal",
+   "editions": {
+    "ja": {
+     "rendering": "永遠の",
+     "match": "永遠"
+    },
+    "ja-home": {
+     "rendering": "永遠の",
+     "match": "永遠"
+    }
+   },
+   "reason": "Keeps the fixed phrase eternal life.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "ずっと続く"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G2919"
+   ],
+   "lemma": "κρίνω",
+   "english": "to judge",
+   "editions": {
+    "ja": {
+     "rendering": "さばく",
+     "match": "さば|裁"
+    },
+    "ja-home": {
+     "rendering": "さばく",
+     "match": "さば|裁"
+    }
+   },
+   "reason": "One Greek word, one Japanese word; the verdict of guilt is explained in a note.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "罪に定める"
+   ],
+   "status": "proposed, no person has decided",
+   "open_question": "Q9"
+  },
+  {
+   "strong": [
+    "G2920"
+   ],
+   "lemma": "κρίσις",
+   "english": "judgment",
+   "editions": {
+    "ja": {
+     "rendering": "さばき",
+     "match": "さばき|裁き"
+    },
+    "ja-home": {
+     "rendering": "さばき",
+     "match": "さばき|裁き"
+    }
+   },
+   "reason": "The noun of the same verb (John 3:19).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided",
+   "open_question": "Q9"
+  },
+  {
+   "strong": [
+    "G4982"
+   ],
+   "lemma": "σῴζω",
+   "english": "to save",
+   "editions": {
+    "ja": {
+     "rendering": "救う",
+     "match": "救"
+    },
+    "ja-home": {
+     "rendering": "救う",
+     "match": "救"
+    }
+   },
+   "reason": "Rescue from judgment in this passage.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "助ける"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G3686"
+   ],
+   "lemma": "ὄνομα",
+   "english": "name",
+   "editions": {
+    "ja": {
+     "rendering": "名",
+     "match": "名"
+    },
+    "ja-home": {
+     "rendering": "名前",
+     "match": "名前"
+    }
+   },
+   "reason": "The person as he is known; kept as an image (P5), explained in a note.",
+   "reason_dialect": "名前 is the spoken word for 名.",
+   "alternatives": [],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G5457"
+   ],
+   "lemma": "φῶς",
+   "english": "light",
+   "editions": {
+    "ja": {
+     "rendering": "光",
+     "match": "光"
+    },
+    "ja-home": {
+     "rendering": "光",
+     "match": "光"
+    }
+   },
+   "reason": "Image kept (P5), five times in John 3:19-21.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G4655"
+   ],
+   "lemma": "σκότος",
+   "english": "darkness",
+   "editions": {
+    "ja": {
+     "rendering": "闇",
+     "match": "闇"
+    },
+    "ja-home": {
+     "rendering": "闇",
+     "match": "闇"
+    }
+   },
+   "reason": "Image kept (P5).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "暗闇",
+    "暗がり"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G0225"
+   ],
+   "lemma": "ἀλήθεια",
+   "english": "truth",
+   "editions": {
+    "ja": {
+     "rendering": "真理",
+     "match": "真理"
+    },
+    "ja-home": {
+     "rendering": "真理",
+     "match": "真理"
+    }
+   },
+   "reason": "One word through John. With \"do\" (John 3:21) it is strange in Greek too, so it is not smoothed away.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "まこと",
+    "本当のこと"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G2041"
+   ],
+   "lemma": "ἔργον",
+   "english": "work, deed",
+   "editions": {
+    "ja": {
+     "rendering": "行い",
+     "match": "行い|おこない"
+    },
+    "ja-home": {
+     "rendering": "行い",
+     "match": "行い|おこない"
+    }
+   },
+   "reason": "Deeds, three times in John 3:19-21.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "やること",
+    "しとること"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G4190"
+   ],
+   "lemma": "πονηρός",
+   "english": "evil",
+   "editions": {
+    "ja": {
+     "rendering": "悪い",
+     "match": "悪"
+    },
+    "ja-home": {
+     "rendering": "悪い",
+     "match": "悪"
+    }
+   },
+   "reason": "Full weight (P13).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G5337"
+   ],
+   "lemma": "φαῦλος",
+   "english": "worthless, bad",
+   "editions": {
+    "ja": {
+     "rendering": "悪いこと",
+     "match": "悪"
+    },
+    "ja-home": {
+     "rendering": "悪いこと",
+     "match": "悪"
+    }
+   },
+   "reason": "A different word from poneros in 3:19; Japanese has no everyday pair that shows it, so a note says so.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "ろくでもないこと"
+   ],
+   "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G3404"
+   ],
+   "lemma": "μισέω",
+   "english": "to hate",
+   "editions": {
+    "ja": {
+     "rendering": "憎む",
+     "match": "憎"
+    },
+    "ja-home": {
+     "rendering": "憎む",
+     "match": "憎"
+    }
+   },
+   "reason": "Full weight (P13): not 嫌う.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "嫌う"
+   ],
+   "status": "proposed, no person has decided"
+  }
+ ]
+}
