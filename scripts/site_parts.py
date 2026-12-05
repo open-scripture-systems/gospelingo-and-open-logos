@@ -357,7 +357,7 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みを作る理由', 'languages': '地域のことば',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みを作る理由', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Opening up Scripture, for any language', 'Open Scripture Systems | どの言語の人にも、聖書を開く'),
@@ -369,6 +369,7 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'lab/translation-system': ('Translation System (beta) | Open Scripture Systems', '翻訳システム（ベータ） | Open Scripture Systems'),
     'gospel-japanese': ('Gospel Japanese (beta) | Open Scripture Systems', '福音を伝える日本語（ベータ） | Open Scripture Systems'),
     'languages': ('Local languages and dialects | Open Scripture Systems', '地域のことばと方言 | Open Scripture Systems'),
+    'lessons': ('Gospel lessons in your language | Open Scripture Systems', 'あなたのことばで福音のレッスンを | Open Scripture Systems'),
     'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みを作る理由 | Open Scripture Systems'),
     'revival': ('What history shows about revival | Open Scripture Systems', 'リバイバルの歴史から言えること | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
@@ -377,6 +378,7 @@ DESCRIBE_JA = {
     '': 'どの言語の人にも、聖書を開く。普通のクリスチャンが、言語、文化、教会、一人ひとりの働きのために聖書を開いていくのを手伝います。無料でオープンです。日本語から始めました。',
     'gospel-japanese': '日本語をまだ知らない英語話者のための毎日の短いレッスン。日本人の友だちとイエスさまについて初めて話すときのフレーズ、聖句、質問を学びます。無料、アカウント不要。下書き。',
     'languages': '家で話すことばで聖書を。地域のことばや方言のいまの段階、本文の作り方と確かめ方、提案のしかたをまとめました。始まったばかりで、どのことばもまだ「案」です。',
+    'lessons': '英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。いまあるのは「福音を伝える日本語」（下書き）だけです。',
     'why': 'Open Scripture Systems のそれぞれの取り組みを作る理由、必要とされている公開の根拠、これまでの歩み、役立つ可能性のある人の数、反対の証拠をまとめました。',
     'revival': '韓国、中国、ベトナムで教会が急に成長した歴史から、信徒が聖書を学ぶことについて言えること、言えないこと、日本のために作るものへの生かし方をまとめました。どの主張にも出典へのリンクがあります。',
     'design': 'Open Scripture Systems のデザインシステム。色、文字、ヘッダーの切り替えボタン、すべてのページに使う部品をまとめています。',
@@ -420,7 +422,7 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') or folder == 'languages' else 'WebApplication'
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') or folder in ('languages', 'lessons') else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
           'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
@@ -460,7 +462,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
     root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
     open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
-    folders = ['', 'languages', 'workshop', 'join', 'revival', 'why', 'gospel-japanese', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    folders = ['', 'languages', 'workshop', 'join', 'revival', 'why', 'gospel-japanese', 'lessons', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
     rows = []
     for f in folders:
         u = SITE_URL + (f + '/' if f else '')
@@ -473,6 +475,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     en['workspace'] = 'Study Workspace (prototype)'
     en['workshop'], en['join'] = 'Word of God Workshop, the list of tools', 'Join us, for volunteers'
     en['languages'] = 'Local languages and dialects: where each one stands, and how to propose one'
+    en['lessons'] = 'Gospel lessons in your language: how to write and propose them'
     en['why'] = 'Why we build each project: evidence, progress and what speaks against it'
     en['revival'] = 'What history shows about revival, with sources'
     en['gospel-japanese'] = 'Gospel Japanese (beta): lessons for English speakers to talk about Jesus in Japanese'

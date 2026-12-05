@@ -53,8 +53,9 @@ with frontends/workspace/data in it. Sources and licences: SOURCES.md.
 
 ## Gospel lessons in other languages
 
-Gospel Japanese is a lesson pack in a player that works for any language. lessons/README.md is the guide "How to propose
-lessons in your language", for people who do not program; lessons/template is the pack to copy.
+Gospel Japanese is a lesson pack in a player that works for any language. The guide for
+volunteers is the page /lessons/ (frontends/home/lessons.html); lessons/README.md explains the file, and lessons/template is the
+pack to copy.
 
     python3 scripts/check_lessons.py lessons/gospel-mylanguage/pack.json   # says in plain words what to fix
 

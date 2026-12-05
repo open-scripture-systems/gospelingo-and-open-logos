@@ -34,7 +34,7 @@ const OUT = opt('out') || path.join(os.tmpdir(), 'ows-ui-check'); fs.mkdirSync(p
 const WAIT = +(opt('wait') || 3000);
 const JA = opt('ja') || 'both';
 export const DEFAULT_PAGES = ['/', '/workshop/', '/join/', '/workspace/', '/word-study/', '/hebrew/', '/wheel/', '/companion/',
-  '/workbench/', '/lens/', '/finder/', '/factbook/', '/compare/', '/reader/', '/sources/', '/updates/', '/languages/', '/why/', '/revival/', '/gospel-japanese/', '/lab/translation-benchmark/', '/lab/translation-system/', '/design/', '/jpnm-review/', '/review-send/'];
+  '/workbench/', '/lens/', '/finder/', '/factbook/', '/compare/', '/reader/', '/sources/', '/updates/', '/languages/', '/lessons/', '/why/', '/revival/', '/gospel-japanese/', '/lab/translation-benchmark/', '/lab/translation-system/', '/design/', '/jpnm-review/', '/review-send/'];
 const PAGES = (opt('pages') || '').split(',').filter(Boolean);
 const pages = PAGES.length ? PAGES : DEFAULT_PAGES;
 const targets = [];

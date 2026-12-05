@@ -57,7 +57,9 @@
   "why/",
   "ja/why/",
   "languages/",
-  "ja/languages/"
+  "ja/languages/",
+  "lessons/",
+  "ja/lessons/"
  ],
  "not_live_yet": [
   "lab/",
@@ -69,7 +71,9 @@
   "design/",
   "ja/design/",
   "languages/",
-  "ja/languages/"
+  "ja/languages/",
+  "lessons/",
+  "ja/lessons/"
  ],
  "artifacts": [
   {

@@ -1,83 +1,18 @@
-# How to propose lessons in your language
+# Lesson packs
 
-[Gospel Japanese](https://open-scripture-systems.github.io/gospel-japanese/) teaches English speakers the phrases, Bible
-verses and questions of a first conversation about Jesus with a Japanese friend. You can propose the same kind of lessons
-for another language. This page is for you if you know the language and care about this. You do not need to program.
+**The guide for volunteers is the page [Gospel lessons in your language](https://open-scripture-systems.github.io/lessons/)**
+(source `frontends/home/lessons.html`): safety, what to write, where Bible verses come from, who must check it, and how to
+propose it. It is written only there. This file is about the file format.
 
-Nothing you write goes on the site by itself. It stays a draft until people have checked it, and the page says so.
+On GitHub, too: never put the name, place, church, email or photo of a person who helped or checked into a pack, a file name, a
+commit, an issue or a pull request. GitHub shows the account and the time, and what was pushed cannot be fully taken back.
 
-## First, safety
-
-**If being known for this could put you or anyone else in danger, please stop here and do not write to us.** This includes
-family or friends in another country. We do not have a safe way to receive such a message yet. This is true for the form,
-the feedback button, email and GitHub.
-
-For every language, wherever it is spoken:
-
-- Never write the name, place, church, email or photo of a person who helped or checked. Not in the lessons, not in a message,
-  not in a file name, not in GitHub.
-- People who check are written as `speaker 1`, `speaker 2`, `reader 1`, `leader 1`. Do not keep a list on GitHub of who they are.
-- Do not use a real person's story or name in a phrase. Where a name is needed, choose an ordinary first name.
-- Anything you put on GitHub shows your account name and the time. Once it is there, it cannot be fully taken back.
-
-## What you write
-
-Begin small: one lesson of four to six phrases and one Bible verse. You can write it in any document or table, or on paper.
-Someone in the group can put it into the file for you. For each lesson we need:
-
-| What | Example from Gospel Japanese |
-|---|---|
-| A title, and what the learner can say afterwards | "Praying together": offer to pray, ask what to pray for |
-| One thing that is good to know about the people or the language | Always ask first before you pray for someone |
-| Four to six short phrases, as people really say them | あなたのために祈ってもいいですか。 |
-| How each phrase sounds, in English letters, if your language uses another script | Anata no tame ni inotte mo ii desu ka. |
-| What each phrase means in English | May I pray for you? |
-| If you like, the phrase cut into two to four parts, for the exercise "put the parts in order" | Anata no tame ni / inotte mo / ii desu ka. |
-| A Bible verse, copied from a version that is free to use | See the next part |
-
-Write the way you would talk to a friend. If there are a polite and a familiar way to say something, choose the one for a
-new friend and say so in the note. If a word such as "God" or "sin" means something else to many listeners, tell the learner.
-
-## Bible verses: where they come from
-
-- Do not translate a verse yourself, and do not let a computer do it. Copy it, letter for letter, from a Bible that churches
-  already use in your language.
-- The version must be free for everyone to copy: in the public domain, or under an open licence such as CC BY or CC BY-SA. A
-  Bible you can read for free on a website or in an app is often **not** free to copy. Look for the copyright page.
-  [eBible.org](https://ebible.org/) shows the licence of each of its texts.
-- For the verses we need four things: the reference (John 3:16), the name of the version, its licence, and the web address
-  where we can read both the text and the licence.
-- If you are not sure about the licence, leave the verses out and tell us. Phrases alone are a good start.
-
-What you write yourself (phrases, notes, explanations) is shared like the rest of our work, under the MIT licence: anyone may
-use it, also in their own projects. Please do not copy phrases from a textbook, an app or another course.
-
-## Who must check it
-
-| Who | What they check |
-|---|---|
-| Someone who grew up with the language, and who did not write the lessons. Two people are better. | Every phrase, read aloud: do people say this, is it polite, could it be misunderstood? |
-| A pastor or leader of a church that uses the language | What the lessons say about God, Jesus, sin and faith, against our [statement of faith](https://open-scripture-systems.github.io/join/#faith) |
-| Anyone careful | Each Bible verse, letter by letter, against its source. The licence. |
-| An English speaker who does not know the language | Can a beginner follow it? |
-
-A computer does not count as a checker. The lessons say where they stand:
-
-- **draft**: somebody wrote it, or a computer helped. Nobody has checked it.
-- **in review**: people are checking it now. The note on the page says what is still unchecked.
-- **checked**: every phrase and every verse has been checked by a person.
-
-## How to send it
-
-Tell us through the [Join us](https://open-scripture-systems.github.io/join/) page which language it is, and that you would like
-to write lessons. Please do this before you write many of them: someone may already be working on it. The answer may be no,
-or not now.
-
-If you use GitHub, you can also open a pull request with a new folder here, as described below. Please write to us first.
+A pack says where it stands, in `review.status`: **draft** (nobody has checked it), **in review** (people are checking it, and the
+note says what is left) or **checked** (a person has checked every phrase and every verse; a computer does not count).
 
 ## The file
 
-Skip this part if someone else puts your text into the file.
+For whoever puts a volunteer's text into a pack. Start from what the guide page asks for.
 
 1. Copy the folder `lessons/template` and name the copy after your lessons, such as `lessons/gospel-mylanguage`.
 2. Open `pack.json` in a plain text editor. On a Mac, TextEdit changes straight quotation marks to curly ones, which breaks the

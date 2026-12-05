@@ -135,6 +135,36 @@ class SiteTests(unittest.TestCase):
         for word in ('Kentaro', 'Vadney', '賢太郎', 'Michael', 'Serena', 'Urdu', 'ウルドゥー', 'partner', 'coming soon', 'mailto:', '\u2014', '\u2013'):
             self.assertNotIn(word, body, word)
 
+    def test_lessons_page_says_what_exists_and_warns_before_it_asks(self):
+        s = page('lessons')
+        body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
+        self.assertIn('There are no lessons in any other language.', body)
+        self.assertIn('ほかの言語のレッスンは、まだありません。', body)
+        packs = [d for d in os.listdir(os.path.join(ROOT, 'lessons')) if os.path.exists(os.path.join(ROOT, 'lessons', d, 'pack.json'))]
+        self.assertEqual(packs, ['template'])  # a new pack: the two sentences above must change with it
+        self.assertEqual(body.count('class="ows-en"'), body.count('class="ows-ja" lang="ja"'))
+        # the warning for people at risk comes before the way to propose, in the words of the Join us page, where the link leads
+        self.assertEqual(body.count('href="../join/#propose"'), 2)
+        self.assertLess(body.index('危険があるかもしれない場合'), body.index('href="../join/#propose"'))
+        plain = lambda t: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t))
+        warn = re.search(r'id="propose".*?<div class="ows-note"><p>(.*?)</p></div>', page('join'), re.S).group(1)
+        self.assertIn(plain(warn), plain(body))
+        with open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8') as f:
+            ja = json.load(f)['text']
+        parts = re.findall(r'<(?:strong|span)>(.*?)</(?:strong|span)>', warn)
+        self.assertEqual(len(parts), 2)
+        for part in parts:
+            self.assertIn(ja[part], plain(body))
+        # the example is a phrase of the Japanese lessons
+        with open(os.path.join(ROOT, 'frontends', 'gospel-japanese', 'lessons.json'), encoding='utf8') as f:
+            p = [x for L in json.load(f)['lessons'] for x in L['phrases'] if x['id'] == 'inotte-mo'][0]
+        for k in ('text', 'pronunciation', 'meaning'):
+            self.assertEqual(body.count(p[k]), 2, k)
+        for word in ('github.com', 'pack.json', 'Kentaro', 'Vadney', '賢太郎', 'Serena', 'Urdu', 'mailto:', 'coming soon', '—', '–'):
+            self.assertNotIn(word, body, word)
+        with open(os.path.join(ROOT, 'lessons', 'README.md'), encoding='utf8') as f:
+            self.assertIn('https://open-scripture-systems.github.io/lessons/', f.read())  # the guide is written once, on the page
+
     def test_why_page_has_the_same_four_parts_for_every_project(self):
         s = page('why')
         body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
