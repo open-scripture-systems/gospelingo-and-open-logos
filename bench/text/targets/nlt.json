@@ -4,11 +4,12 @@
  "language": "en",
  "year": 2015,
  "publisher": "Tyndale House",
- "licence": "Copyright Tyndale House Ministries; no AI clause on the permissions page.",
+ "licence": "Copyright Tyndale House Ministries. Tyndale's permissions page (read 2026-12-05) has no AI clause and sends app requests to API.Bible; obtained through API.Bible (Starter plan, non-commercial).",
  "can_publish_text": false,
  "kind": "translation",
- "source_url": "https://scripture.api.bible/",
+ "source_url": "https://api.bible/",
  "base_text": "",
- "notes": "needs API key. Metadata copied from the hub targets.json (bench-targets), 2026-11-25; licence line relayed, not checked by this session. Text not yet delivered.",
- "text_source": "API.Bible via hub tools/oss_bb (bench-targets session); private folder outside the repo; scores only, per API.Bible terms"
+ "notes": "Licensed text, never in git or a build. Fetched by the hub's tools/oss_bb/fetch_apibible.py into a private folder outside the repo, refreshed or deleted within 30 days (API.Bible terms; support reply 2026-11-30). See docs/bench/licensed-versions.md.",
+ "text_source": "API.Bible via the hub's tools/oss_bb/fetch_apibible.py (--passage for samples); private folder ~/coding/oss-bb-private outside the repo; scores only",
+ "citation": "NLT: Holy Bible, New Living Translation, copyright © 1996, 2004, 2015 by Tyndale House Ministries. Used by permission. All rights reserved. Text obtained through API.Bible (https://api.bible); not shown here."
 }

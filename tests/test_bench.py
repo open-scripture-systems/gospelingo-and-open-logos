@@ -259,7 +259,7 @@ class PublishedResults(unittest.TestCase):
     """The committed results must hold no verse text of any input (skipped when the texts are not on this machine)."""
 
     def test_no_input_text_in_committed_results(self):
-        files = glob.glob(os.path.join(textio.RESULTS, '*.json')) + glob.glob(os.path.join(textio.RESULTS, '*.md'))
+        files = [p for ext in ('*.json', '*.md') for p in glob.glob(os.path.join(textio.RESULTS, '**', ext), recursive=True)]
         texts = glob.glob(os.path.join(textio.TEXTS, '*.jsonl'))
         if not files or not texts:
             self.skipTest('no results or no bench texts on this machine')

@@ -1,0 +1,268 @@
+{
+ "kind": "bb-text-compare",
+ "method": "chrF (Popovic 2015), character orders 1-6, beta 2, whitespace removed, corpus level over the passage; rows are scored against columns. Surface closeness only, not quality.",
+ "engine": "bench/text/engine/similarity.py",
+ "generated": "2026-12-05",
+ "passage": "Jhn.1.1-18",
+ "refs": [
+  "Jhn.1.1",
+  "Jhn.1.2",
+  "Jhn.1.3",
+  "Jhn.1.4",
+  "Jhn.1.5",
+  "Jhn.1.6",
+  "Jhn.1.7",
+  "Jhn.1.8",
+  "Jhn.1.9",
+  "Jhn.1.10",
+  "Jhn.1.11",
+  "Jhn.1.12",
+  "Jhn.1.13",
+  "Jhn.1.14",
+  "Jhn.1.15",
+  "Jhn.1.16",
+  "Jhn.1.17",
+  "Jhn.1.18"
+ ],
+ "ids": [
+  "mts-pilot-en-general",
+  "bsb",
+  "web",
+  "kjv",
+  "asv",
+  "net"
+ ],
+ "not_scored": {
+  "nlt": "text not found"
+ },
+ "verses_present": {
+  "mts-pilot-en-general": [
+   "Jhn.1.1",
+   "Jhn.1.10",
+   "Jhn.1.11",
+   "Jhn.1.12",
+   "Jhn.1.13",
+   "Jhn.1.14",
+   "Jhn.1.15",
+   "Jhn.1.16",
+   "Jhn.1.17",
+   "Jhn.1.18",
+   "Jhn.1.2",
+   "Jhn.1.3",
+   "Jhn.1.4",
+   "Jhn.1.5",
+   "Jhn.1.6",
+   "Jhn.1.7",
+   "Jhn.1.8",
+   "Jhn.1.9"
+  ],
+  "bsb": [
+   "Jhn.1.1",
+   "Jhn.1.10",
+   "Jhn.1.11",
+   "Jhn.1.12",
+   "Jhn.1.13",
+   "Jhn.1.14",
+   "Jhn.1.15",
+   "Jhn.1.16",
+   "Jhn.1.17",
+   "Jhn.1.18",
+   "Jhn.1.2",
+   "Jhn.1.3",
+   "Jhn.1.4",
+   "Jhn.1.5",
+   "Jhn.1.6",
+   "Jhn.1.7",
+   "Jhn.1.8",
+   "Jhn.1.9"
+  ],
+  "web": [
+   "Jhn.1.1",
+   "Jhn.1.10",
+   "Jhn.1.11",
+   "Jhn.1.12",
+   "Jhn.1.13",
+   "Jhn.1.14",
+   "Jhn.1.15",
+   "Jhn.1.16",
+   "Jhn.1.17",
+   "Jhn.1.18",
+   "Jhn.1.2",
+   "Jhn.1.3",
+   "Jhn.1.4",
+   "Jhn.1.5",
+   "Jhn.1.6",
+   "Jhn.1.7",
+   "Jhn.1.8",
+   "Jhn.1.9"
+  ],
+  "kjv": [
+   "Jhn.1.1",
+   "Jhn.1.10",
+   "Jhn.1.11",
+   "Jhn.1.12",
+   "Jhn.1.13",
+   "Jhn.1.14",
+   "Jhn.1.15",
+   "Jhn.1.16",
+   "Jhn.1.17",
+   "Jhn.1.18",
+   "Jhn.1.2",
+   "Jhn.1.3",
+   "Jhn.1.4",
+   "Jhn.1.5",
+   "Jhn.1.6",
+   "Jhn.1.7",
+   "Jhn.1.8",
+   "Jhn.1.9"
+  ],
+  "asv": [
+   "Jhn.1.1",
+   "Jhn.1.10",
+   "Jhn.1.11",
+   "Jhn.1.12",
+   "Jhn.1.13",
+   "Jhn.1.14",
+   "Jhn.1.15",
+   "Jhn.1.16",
+   "Jhn.1.17",
+   "Jhn.1.18",
+   "Jhn.1.2",
+   "Jhn.1.3",
+   "Jhn.1.4",
+   "Jhn.1.5",
+   "Jhn.1.6",
+   "Jhn.1.7",
+   "Jhn.1.8",
+   "Jhn.1.9"
+  ],
+  "net": [
+   "Jhn.1.1",
+   "Jhn.1.10",
+   "Jhn.1.11",
+   "Jhn.1.12",
+   "Jhn.1.13",
+   "Jhn.1.14",
+   "Jhn.1.15",
+   "Jhn.1.16",
+   "Jhn.1.17",
+   "Jhn.1.18",
+   "Jhn.1.2",
+   "Jhn.1.3",
+   "Jhn.1.4",
+   "Jhn.1.5",
+   "Jhn.1.6",
+   "Jhn.1.7",
+   "Jhn.1.8",
+   "Jhn.1.9"
+  ]
+ },
+ "licences": {
+  "mts-pilot-en-general": {
+   "licence": "Unreleased draft; licence not decided (Kentaro's call)",
+   "can_publish_text": false,
+   "citation": ""
+  },
+  "bsb": {
+   "licence": "Public Domain (since 2023-04-30, https://berean.bible/terms.htm)",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "web": {
+   "licence": "Public Domain (\"World English Bible\" is a trademark of eBible.org)",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "kjv": {
+   "licence": "Public Domain outside the United Kingdom; in the UK the Crown holds perpetual rights under letters patent",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "asv": {
+   "licence": "Public Domain.",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "net": {
+   "licence": "Copyright. Non-commercial: the text may be quoted in any form without written permission with the (NET) mark; it may be copied and given away free; 「provided for personal study ... or other noncommercial study」; downloads at https://bible.org/downloads.",
+   "can_publish_text": false,
+   "citation": ""
+  }
+ },
+ "verses_compared": {
+  "mts-pilot-en-general|bsb": 18,
+  "mts-pilot-en-general|web": 18,
+  "mts-pilot-en-general|kjv": 18,
+  "mts-pilot-en-general|asv": 18,
+  "mts-pilot-en-general|net": 18,
+  "bsb|mts-pilot-en-general": 18,
+  "bsb|web": 18,
+  "bsb|kjv": 18,
+  "bsb|asv": 18,
+  "bsb|net": 18,
+  "web|mts-pilot-en-general": 18,
+  "web|bsb": 18,
+  "web|kjv": 18,
+  "web|asv": 18,
+  "web|net": 18,
+  "kjv|mts-pilot-en-general": 18,
+  "kjv|bsb": 18,
+  "kjv|web": 18,
+  "kjv|asv": 18,
+  "kjv|net": 18,
+  "asv|mts-pilot-en-general": 18,
+  "asv|bsb": 18,
+  "asv|web": 18,
+  "asv|kjv": 18,
+  "asv|net": 18,
+  "net|mts-pilot-en-general": 18,
+  "net|bsb": 18,
+  "net|web": 18,
+  "net|kjv": 18,
+  "net|asv": 18
+ },
+ "chrf": {
+  "mts-pilot-en-general": {
+   "bsb": 70.36,
+   "web": 71.67,
+   "kjv": 54.95,
+   "asv": 62.51,
+   "net": 65.25
+  },
+  "bsb": {
+   "mts-pilot-en-general": 69.47,
+   "web": 68.34,
+   "kjv": 51.64,
+   "asv": 56.39,
+   "net": 62.93
+  },
+  "web": {
+   "mts-pilot-en-general": 70.77,
+   "bsb": 68.34,
+   "kjv": 62.24,
+   "asv": 70.47,
+   "net": 59.98
+  },
+  "kjv": {
+   "mts-pilot-en-general": 54.35,
+   "bsb": 51.72,
+   "web": 62.33,
+   "asv": 79.71,
+   "net": 45.37
+  },
+  "asv": {
+   "mts-pilot-en-general": 63.19,
+   "bsb": 57.73,
+   "web": 72.15,
+   "kjv": 81.48,
+   "net": 51.16
+  },
+  "net": {
+   "mts-pilot-en-general": 67.09,
+   "bsb": 65.52,
+   "web": 62.46,
+   "kjv": 47.16,
+   "asv": 52.03
+  }
+ }
+}

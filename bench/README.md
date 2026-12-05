@@ -28,6 +28,7 @@ Run BB-Text:
     python3 -m bench.run --all                                # bench/text/results/
     python3 -m bench.text.engine.review kjv web bsb --set creeds   # review sheet for people to answer
     python3 -m bench.text.engine.review --import filled.csv --dry-run   # check a filled sheet, then without --dry-run to record it
+    python3 -m bench.text.compare bsb web kjv --passage Jhn.3.16-21 --texts DIR [--texts DIR2]   # chrF of each text against each other, scores only
 
 The importer reads `data/raw` and `data/ows.sqlite` by default; `--raw`, `--db` and `--jpnm` point it elsewhere
 (read only). The runner reads texts from `data/bench-texts/`, or from `--texts DIR` / `BB_TEXTS=DIR` (for example
@@ -38,6 +39,8 @@ from this repo's importer (canonical: reproducible from `scripts/fetch_data.sh`)
 `tools/oss_bb/fetch.py` private folder; the MTS pilot ids from the mts-pilot branch. The hub folder also holds its own
 copies of the importer ids with different versification handling; do not point `data/bench-texts` at it for those
 ids, or the same id scores a different text.
+
+Licensed versions (NLT through API.Bible; why not ESV or NIV): `docs/bench/licensed-versions.md`.
 
 Texts of targets never enter git: `data/bench-texts/` is gitignored, and results carry no verse text (a test checks
 this).

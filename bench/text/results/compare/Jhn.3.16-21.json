@@ -1,0 +1,148 @@
+{
+ "kind": "bb-text-compare",
+ "method": "chrF (Popovic 2015), character orders 1-6, beta 2, whitespace removed, corpus level over the passage; rows are scored against columns. Surface closeness only, not quality.",
+ "engine": "bench/text/engine/similarity.py",
+ "generated": "2026-12-05",
+ "passage": "Jhn.3.16-21",
+ "refs": [
+  "Jhn.3.16",
+  "Jhn.3.17",
+  "Jhn.3.18",
+  "Jhn.3.19",
+  "Jhn.3.20",
+  "Jhn.3.21"
+ ],
+ "ids": [
+  "bsb",
+  "web",
+  "kjv",
+  "asv",
+  "net"
+ ],
+ "not_scored": {
+  "nlt": "text not found"
+ },
+ "verses_present": {
+  "bsb": [
+   "Jhn.3.16",
+   "Jhn.3.17",
+   "Jhn.3.18",
+   "Jhn.3.19",
+   "Jhn.3.20",
+   "Jhn.3.21"
+  ],
+  "web": [
+   "Jhn.3.16",
+   "Jhn.3.17",
+   "Jhn.3.18",
+   "Jhn.3.19",
+   "Jhn.3.20",
+   "Jhn.3.21"
+  ],
+  "kjv": [
+   "Jhn.3.16",
+   "Jhn.3.17",
+   "Jhn.3.18",
+   "Jhn.3.19",
+   "Jhn.3.20",
+   "Jhn.3.21"
+  ],
+  "asv": [
+   "Jhn.3.16",
+   "Jhn.3.17",
+   "Jhn.3.18",
+   "Jhn.3.19",
+   "Jhn.3.20",
+   "Jhn.3.21"
+  ],
+  "net": [
+   "Jhn.3.16",
+   "Jhn.3.17",
+   "Jhn.3.18",
+   "Jhn.3.19",
+   "Jhn.3.20",
+   "Jhn.3.21"
+  ]
+ },
+ "licences": {
+  "bsb": {
+   "licence": "Public Domain (since 2023-04-30, https://berean.bible/terms.htm)",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "web": {
+   "licence": "Public Domain (\"World English Bible\" is a trademark of eBible.org)",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "kjv": {
+   "licence": "Public Domain outside the United Kingdom; in the UK the Crown holds perpetual rights under letters patent",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "asv": {
+   "licence": "Public Domain.",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "net": {
+   "licence": "Copyright. Non-commercial: the text may be quoted in any form without written permission with the (NET) mark; it may be copied and given away free; 「provided for personal study ... or other noncommercial study」; downloads at https://bible.org/downloads.",
+   "can_publish_text": false,
+   "citation": ""
+  }
+ },
+ "verses_compared": {
+  "bsb|web": 6,
+  "bsb|kjv": 6,
+  "bsb|asv": 6,
+  "bsb|net": 6,
+  "web|bsb": 6,
+  "web|kjv": 6,
+  "web|asv": 6,
+  "web|net": 6,
+  "kjv|bsb": 6,
+  "kjv|web": 6,
+  "kjv|asv": 6,
+  "kjv|net": 6,
+  "asv|bsb": 6,
+  "asv|web": 6,
+  "asv|kjv": 6,
+  "asv|net": 6,
+  "net|bsb": 6,
+  "net|web": 6,
+  "net|kjv": 6,
+  "net|asv": 6
+ },
+ "chrf": {
+  "bsb": {
+   "web": 58.21,
+   "kjv": 52.5,
+   "asv": 48.84,
+   "net": 66.57
+  },
+  "web": {
+   "bsb": 56.25,
+   "kjv": 60.92,
+   "asv": 74.17,
+   "net": 66.35
+  },
+  "kjv": {
+   "bsb": 52.05,
+   "web": 62.5,
+   "asv": 78.33,
+   "net": 55.45
+  },
+  "asv": {
+   "bsb": 48.42,
+   "web": 76.1,
+   "kjv": 78.33,
+   "net": 53.87
+  },
+  "net": {
+   "bsb": 68.71,
+   "web": 70.86,
+   "kjv": 57.72,
+   "asv": 56.08
+  }
+ }
+}
