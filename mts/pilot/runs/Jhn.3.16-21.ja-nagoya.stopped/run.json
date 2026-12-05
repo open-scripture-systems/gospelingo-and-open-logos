@@ -1,0 +1,17 @@
+{
+ "label": "DRAFT, NOT SCRIPTURE. A machine draft that no person has checked.",
+ "passage": "Jhn.3.16-21",
+ "profile": "ja-nagoya",
+ "open_standard_text": "jpnm",
+ "stage_b": "pilot/stage_b/Jhn.3.16-21.json",
+ "context": "pilot/context/Jhn.3.16-21.json",
+ "profile_file": "profiles/ja-nagoya.json",
+ "preface": "TRANSLATORS-PREFACE.md",
+ "decisions": "pilot/review/decisions.jsonl",
+ "stopped": {
+  "date": "2026-12-04",
+  "why": "The source reader and the drafter had unfoldingWord notes (CC BY-SA 4.0) in their input, and the base text was NA28. Both were changed so that the licence of a draft stays a free choice. The run was stopped and started again as Jhn.3.16-21.ja-nagoya.",
+  "what_is_here": "prompts/01 as sent. not-read/ holds what the two roles had written. The source brief was looked at; the draft was not read by the session or by any role before the new run was finished, and nothing from it is used. The prompt of the drafter was not kept.",
+  "license": "CC BY-SA 4.0"
+ }
+}

@@ -17,7 +17,7 @@ quote them as Scripture.
 - Stage (e): blank review sheets in `review/` (one per passage and reader); no reviewer is named and no verse is
   reviewed yet (`python3 -I mts/review.py status`).
 - John 3:16-21 was added at stage (a) and (b) only (`stage_b/Jhn.3.16-21.json`), for the Japanese seeker profile;
-  no draft was written for it.
+  no draft was written for it there. Its home-language runs are in `runs/` (below).
 
 ## Files
 
@@ -47,3 +47,15 @@ quote them as Scripture.
    The checkpoint questions are still model drafts (creed lines quoted from Creeds.json). Who owns them, and are the
    Apostles' and Nicene Creeds the right shared ground truths?
 6. The name "Master Translation System".
+
+## Runs of the role pipeline (`runs/`, since 2026-12-04)
+
+**DRAFT, NOT SCRIPTURE**, like everything here. A run folder holds `run.json` (its inputs), `prompts/` and `outputs/` (what each role got and wrote), `log.jsonl` (who, when,
+hashes) and the files made from them by `mts/run_report.py`.
+
+| Run | What it is | State |
+|---|---|---|
+| `Jhn.3.16-21.ja-nagoya` | draft translation into Nagoya speech, Byzantine base text | finished; 12 questions for people; withheld from any page by its own checkers |
+| `Jhn.3.16-21.ja-nagoya.commentary` | notes beside the Freedom Bible for a reader in Nagoya | notes the checker did not support are left out |
+| `Jhn.3.16-21.ja-nagoya.planted` | TEST ONLY: the same draft with four errors planted, to see which roles find them | `RESULT.md` there |
+| `Jhn.3.16-21.ja-nagoya.stopped` | the first start, with share-alike notes in the drafter's input and the NA28 text | stopped for the licence; the reason is in its `run.json`; its draft was not read and is not used |

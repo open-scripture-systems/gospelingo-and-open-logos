@@ -1,0 +1,746 @@
+{
+ "decisions": [
+  {
+   "finding": "shape-and-terms-1",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the three forms 来とる, 来ん and 来る are one verb, 来る, so the repeated ἔρχομαι is heard all three times as P4 asks."
+  },
+  {
+   "finding": "back-translator-1",
+   "decision": "open-disagreement",
+   "reason": "D5: whether 神さま is heard as the one God or as a god is a question for a person, and Q3 is still open."
+  },
+  {
+   "finding": "back-translator-2",
+   "decision": "open-disagreement",
+   "reason": "D6: 世の中 is the listed word, but how wide it is heard is the open question Q7."
+  },
+  {
+   "finding": "back-translator-3",
+   "decision": "open-disagreement",
+   "reason": "D3: で is sourced as a reason form (F12), but a speaker must say how the whole phrase is heard."
+  },
+  {
+   "finding": "back-translator-4",
+   "decision": "open-disagreement",
+   "reason": "D2: whether the sense of giving to one's own side matters here is the question about くれた."
+  },
+  {
+   "finding": "back-translator-5",
+   "decision": "open-disagreement",
+   "reason": "D4: a speaker must say what てまう adds to 滅びる here."
+  },
+  {
+   "finding": "back-translator-6",
+   "decision": "open-disagreement",
+   "reason": "D7: how heavy さばく is heard, and whether it is clear, goes to a person together with the other finding on this word."
+  },
+  {
+   "finding": "back-translator-7",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: 通して is as wide as the Greek διά with the genitive, 'through', and the saving still comes through the Son."
+  },
+  {
+   "finding": "back-translator-8",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the word was read as 'is not judged', which is what οὐ κρίνεται says."
+  },
+  {
+   "finding": "back-translator-9",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the word was read as 'does not believe', which is what μὴ πιστεύων says."
+  },
+  {
+   "finding": "back-translator-10",
+   "decision": "open-disagreement",
+   "reason": "D8: a speaker must confirm that もうさばかれとる is heard as already judged and not as being judged now."
+  },
+  {
+   "finding": "back-translator-11",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the Greek perfect πεπίστευκεν is a settled state of not having believed, so both readings belong to it, and the back-translation has 'has not believed'."
+  },
+  {
+   "finding": "back-translator-12",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the Greek perfect ἐλήλυθεν means that the light has come and is here, so 来とる holds the two senses that the Greek holds."
+  },
+  {
+   "finding": "back-translator-13",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the source brief lists the same width for κρίσις (verdict, judging, ground for judgment), so さばき leaves open what the Greek leaves open."
+  },
+  {
+   "finding": "back-translator-14",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: 行い is the listed key term for ἔργον, and the Greek word is just as general."
+  },
+  {
+   "finding": "back-translator-15",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the word was read as 'is doing', which fits the present participle πράσσων."
+  },
+  {
+   "finding": "back-translator-16",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the word was read as 'does not come', which is what οὐκ ἔρχεται says."
+  },
+  {
+   "finding": "back-translator-17",
+   "decision": "not-a-problem",
+   "reason": "No disagreement on the meaning: the word was read as 'are not exposed', which is what μὴ ἐλεγχθῇ says; whether あばく is said at home is in D11."
+  },
+  {
+   "finding": "back-translator-18",
+   "decision": "open-disagreement",
+   "reason": "D11: 真理 is the listed key term, and how it is heard at home is asked together with the other words that may sound like a book."
+  },
+  {
+   "finding": "back-translator-19",
+   "decision": "open-disagreement",
+   "reason": "D10: the Greek 'in God' is open too, but a speaker must say what 神さまの中で calls to mind."
+  },
+  {
+   "finding": "back-translator-20",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the Greek passive ἐστιν εἰργασμένα does not name the doer either, and adding one would go against P10."
+  },
+  {
+   "finding": "accuracy-checker-1",
+   "decision": "open-disagreement",
+   "reason": "D3: whether こうまで lets the sense 'in this way' be heard is a question for a speaker."
+  },
+  {
+   "finding": "accuracy-checker-2",
+   "decision": "open-disagreement",
+   "reason": "D9: 悪い is the listed key term, so only a person can decide whether it is too light here."
+  },
+  {
+   "finding": "accuracy-checker-3",
+   "decision": "open-disagreement",
+   "reason": "D9: 悪い and 悪いこと both come from the key-term list, so only a person can separate them."
+  },
+  {
+   "finding": "accuracy-checker-4",
+   "decision": "open-disagreement",
+   "reason": "D10: the Greek ὅτι allows the sentence as it is and also the two-step reading, so a person hears it and decides."
+  },
+  {
+   "finding": "accuracy-checker-5",
+   "decision": "open-disagreement",
+   "reason": "D2: くれた is sourced as the everyday word (F32), but it points to a receiver that the Greek does not name."
+  },
+  {
+   "finding": "accuracy-checker-6",
+   "decision": "open-disagreement",
+   "reason": "D4: this role finds no weakening, but another role hears bad luck in the same words."
+  },
+  {
+   "finding": "accuracy-checker-7",
+   "decision": "open-disagreement",
+   "reason": "D3: the Greek allows manner, degree or both, and a speaker must say which of them こうまで gives."
+  },
+  {
+   "finding": "accuracy-checker-8",
+   "decision": "open-disagreement",
+   "reason": "D2: this role asks for a verb that names no side, while the draft uses the everyday word of the home."
+  },
+  {
+   "finding": "accuracy-checker-9",
+   "decision": "open-disagreement",
+   "reason": "D1: 子 is the listed key term, and only speakers can say whom they picture when they hear その子."
+  },
+  {
+   "finding": "accuracy-checker-10",
+   "decision": "open-disagreement",
+   "reason": "D6: 世の中 is the listed word and Q7 is not yet decided by a person."
+  },
+  {
+   "finding": "accuracy-checker-11",
+   "decision": "open-disagreement",
+   "reason": "D9: a stronger word for πονηρός would change the key-term list, which is a person's decision."
+  },
+  {
+   "finding": "accuracy-checker-12",
+   "decision": "open-disagreement",
+   "reason": "D9: the draft follows the key-term list in both verses, so a person must settle the two words together."
+  },
+  {
+   "finding": "accuracy-checker-13",
+   "decision": "open-disagreement",
+   "reason": "D10: the reading 'because' is already in a note at 3:21, but whether the works themselves are heard as made plain is left for a person."
+  },
+  {
+   "finding": "doctrine-reader-1",
+   "decision": "open-disagreement",
+   "reason": "D1: what その子 sounds like aloud must be told by speakers, and any other wording adds to the Greek pronoun."
+  },
+  {
+   "finding": "doctrine-reader-2",
+   "decision": "open-disagreement",
+   "reason": "D1: whether the word for the Son should be heard as a title is a question about the key term 子."
+  },
+  {
+   "finding": "doctrine-reader-3",
+   "decision": "open-disagreement",
+   "reason": "D1: this is the same その子 as in 3:16, and it needs one decision for all three verses."
+  },
+  {
+   "finding": "doctrine-reader-4",
+   "decision": "open-disagreement",
+   "reason": "D10: a speaker must say whether 神さまの中で can be heard as 'among the gods'."
+  },
+  {
+   "finding": "doctrine-reader-5",
+   "decision": "open-disagreement",
+   "reason": "D5: the note asked for is in the draft at 3:16, but the choice of 神さま (Q3) still waits for a person."
+  },
+  {
+   "finding": "doctrine-reader-6",
+   "decision": "open-disagreement",
+   "reason": "D2: くれた and 与えた have to be compared aloud by a person."
+  },
+  {
+   "finding": "doctrine-reader-7",
+   "decision": "open-disagreement",
+   "reason": "D9: how heavy 行いが悪かった sounds is a question for speakers, and the word is a listed key term."
+  },
+  {
+   "finding": "adversarial-reader-1",
+   "decision": "open-disagreement",
+   "reason": "D8: the Greek has 'already' and a finished verdict, so the weight stays (P13), and a person must say how it sounds at home."
+  },
+  {
+   "finding": "adversarial-reader-2",
+   "decision": "open-disagreement",
+   "reason": "D2: whether くれた sounds too light for giving up a son is a question for a speaker."
+  },
+  {
+   "finding": "adversarial-reader-3",
+   "decision": "open-disagreement",
+   "reason": "D3: F12 gives で as a Nagoya reason form and not an Osaka form, but a speaker must say whether the phrase is clear and natural."
+  },
+  {
+   "finding": "adversarial-reader-4",
+   "decision": "open-disagreement",
+   "reason": "D7: さばく is the listed key term (Q9), and whether it is understood by ear must be told by a listener."
+  },
+  {
+   "finding": "adversarial-reader-5",
+   "decision": "open-disagreement",
+   "reason": "D4: what 滅びてまう and 永遠のいのち call to mind for a first-time listener is for a person to judge."
+  },
+  {
+   "finding": "adversarial-reader-6",
+   "decision": "open-disagreement",
+   "reason": "D10: the Greek names no doer, but what a listener makes of this clause must be asked."
+  },
+  {
+   "finding": "adversarial-reader-7",
+   "decision": "open-disagreement",
+   "reason": "D11: 真理 is the listed key term, and a speaker must say whether 真理を行う can be said at home."
+  },
+  {
+   "finding": "adversarial-reader-8",
+   "decision": "open-disagreement",
+   "reason": "D1: a note at 3:18 explains 'name', but that the child is never named is part of the question about その子."
+  },
+  {
+   "finding": "adversarial-reader-9",
+   "decision": "open-disagreement",
+   "reason": "D9: this role hears the line as too harsh while two others hear it as too light, so a person must decide."
+  },
+  {
+   "finding": "adversarial-reader-10",
+   "decision": "open-disagreement",
+   "reason": "D11: 'everyone' is in the Greek and stays, and a speaker must say whether あばく is the right word at home."
+  },
+  {
+   "finding": "adversarial-reader-11",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: the image stays an image (P5), a note at 3:19 already says who or what the light may be, and 'came and is here' is what the Greek perfect means."
+  },
+  {
+   "finding": "adversarial-reader-12",
+   "decision": "open-disagreement",
+   "reason": "D12: というのも keeps the Greek 'for' each time, and a speaker must say whether it is said at home."
+  },
+  {
+   "finding": "doctrine-reader-8",
+   "decision": "open-disagreement",
+   "reason": "D2: whether くれた is only Japanese grammar or an added meaning is left for a person."
+  },
+  {
+   "finding": "doctrine-reader-9",
+   "decision": "open-disagreement",
+   "reason": "D5: the note is in the draft at 3:16, but whether the word and the note are enough is for a person."
+  },
+  {
+   "finding": "doctrine-reader-10",
+   "decision": "open-disagreement",
+   "reason": "D1: this is the same concern about その子 hiding the Son."
+  },
+  {
+   "finding": "doctrine-reader-11",
+   "decision": "open-disagreement",
+   "reason": "D5: the note stands only at 3:16, and a person must say whether that is enough for 3:17."
+  },
+  {
+   "finding": "doctrine-reader-12",
+   "decision": "open-disagreement",
+   "reason": "D1: this is the same concern about 自分の子 and その子 being heard as any parent's child."
+  },
+  {
+   "finding": "doctrine-reader-13",
+   "decision": "open-disagreement",
+   "reason": "D5: the note stands only at 3:16, and a person must say whether that is enough for 3:18."
+  },
+  {
+   "finding": "doctrine-reader-14",
+   "decision": "open-disagreement",
+   "reason": "D1: this is the same concern about その子 opening the verse."
+  },
+  {
+   "finding": "doctrine-reader-15",
+   "decision": "open-disagreement",
+   "reason": "D10: this is the same concern that 神さまの中で may be heard as 'among the gods'."
+  },
+  {
+   "finding": "doctrine-reader-16",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: this records that the draft keeps God's love as the ground of the giving and settles nothing beyond the Greek, and it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-17",
+   "decision": "not-a-problem",
+   "reason": "No disagreement from this finding: it records that perishing and eternal life are both kept at full weight, and that view is given as one side in D4."
+  },
+  {
+   "finding": "doctrine-reader-18",
+   "decision": "open-disagreement",
+   "reason": "D2: whether the giving can still be heard both as the sending and as the cross depends on the verb くれた."
+  },
+  {
+   "finding": "doctrine-reader-19",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: this records that the sending of the Son into the world is kept, and it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-20",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: this records that the saving purpose through the Son is kept, and it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-21",
+   "decision": "not-a-problem",
+   "reason": "No disagreement from this finding: it records that both halves of the judgment are kept, and that view is given as one side in D8."
+  },
+  {
+   "finding": "doctrine-reader-22",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: this records that faith in the Son and unbelief as the reason are kept, and it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-23",
+   "decision": "open-disagreement",
+   "reason": "D9: the love and the reason are kept, and the open part is the weight of 'evil'."
+  },
+  {
+   "finding": "doctrine-reader-24",
+   "decision": "not-a-problem",
+   "reason": "No disagreement from this finding: it records that 憎んで and あばかれん keep the full weight, and that view is given as one side in D11."
+  },
+  {
+   "finding": "doctrine-reader-25",
+   "decision": "not-a-problem",
+   "reason": "No disagreement: this records that the draft keeps the passive and takes no side on how the works are done in God, as the Greek does."
+  },
+  {
+   "finding": "dialect-checker-1",
+   "decision": "open-disagreement",
+   "reason": "D12: whether the whole sounds like an imitation can only be told by a speaker (preface rule on speakers)."
+  },
+  {
+   "finding": "dialect-checker-2",
+   "decision": "open-disagreement",
+   "reason": "D12: the forms are sourced (F04, F06, F10), and whether the dialect is uneven from verse to verse is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-3",
+   "decision": "open-disagreement",
+   "reason": "D12: no source tells whether というのも is said at home, so a speaker is asked."
+  },
+  {
+   "finding": "dialect-checker-4",
+   "decision": "open-disagreement",
+   "reason": "D3: no source tells whether こうまで is said in everyday speech, so a speaker is asked."
+  },
+  {
+   "finding": "dialect-checker-5",
+   "decision": "open-disagreement",
+   "reason": "D2: くれた and んだ are sourced (F32, F27), but whether the ending is natural is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-6",
+   "decision": "open-disagreement",
+   "reason": "D12: the reference calls 誰でも safe (F29), but whether it is natural in this place is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-7",
+   "decision": "open-disagreement",
+   "reason": "D12: no source was found for 'so that', so a speaker must say whether four times ためだ is stiff."
+  },
+  {
+   "finding": "dialect-checker-8",
+   "decision": "open-disagreement",
+   "reason": "D12: whether 3:17 without any dialect form sounds like the same person is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-9",
+   "decision": "open-disagreement",
+   "reason": "D12: けど is sourced (F16), but whether it opens a sentence naturally is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-10",
+   "decision": "open-disagreement",
+   "reason": "D8: whether もう or まあ is natural and clear before さばかれとる is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-11",
+   "decision": "open-disagreement",
+   "reason": "D12: で and から are both sourced (F12, F13), but whether one person mixes them is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-12",
+   "decision": "open-disagreement",
+   "reason": "D12: それで is sourced as the safe form (F15), but whether the line is natural and keeps its weight is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-13",
+   "decision": "open-disagreement",
+   "reason": "D12: whether そして and 人々 sound like a book is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-14",
+   "decision": "open-disagreement",
+   "reason": "D11: whether 憎む and あばく are used at home is for a speaker."
+  },
+  {
+   "finding": "dialect-checker-15",
+   "decision": "open-disagreement",
+   "reason": "D11: whether 3:21 turns stiff, above all in 真理を行う人, is for a speaker."
+  }
+ ],
+ "disagreements": [
+  {
+   "id": "D1",
+   "ref": "Jhn.3.16",
+   "about": "その子 for 'him' in 3:16, 3:17 and 3:18, and whether the Son of God is still heard in it",
+   "sides": [
+    {
+     "role": "doctrine-reader",
+     "says": "In everyday Japanese その子 is 'that child' or 'that kid', so the title Son is hidden, most of all where it opens 3:18. One option is そのひとり子, if a person decides how to mark the added word. In 3:17 自分の子 can also sound like any parent's child."
+    },
+    {
+     "role": "accuracy-checker",
+     "says": "The person meant is right and 子 is the listed key term, but the weight of the Son can drop. Ask speakers whom they picture."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "The child is never named, so a cousin asks 'which child?'. Believing a name also sounds odd. Perhaps a note should say who the child is."
+    },
+    {
+     "role": "drafter",
+     "says": "その子 is clear about who is meant. そのかた could be heard as God the Father, and そのひとり子 adds a third ひとり子 that the Greek does not have."
+    }
+   ],
+   "kept_in_draft": "その子",
+   "question_for_a_person": "「その子を信じる人」と聞いて、だれのことを思いうかべますか。神さまの子だと分かりますか、それとも近所の小さい子のように聞こえますか。"
+  },
+  {
+   "id": "D2",
+   "ref": "Jhn.3.16",
+   "about": "くれた for 'gave'",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "くれる says that the speaker's side receives the gift. The Greek names no receiver, and the word also leans toward one answer on who is speaking. A verb such as 与えた names no side."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "くれた is the light everyday word for giving a present, so the giving up of the Son to death may be harder to hear. Compare it with 与えた, and ask whether 与えた can be said aloud at home."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "It sounds like handing over a present, even a bit casual, and nothing in it says cost. ひとり子 can also be heard as a lonely child."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No special Nagoya form was found, so くれた is safe by the reference. A speaker should say whether くれたんだ is a natural ending."
+    },
+    {
+     "role": "drafter",
+     "says": "くれた is the home word. 与えた is neutral but bookish."
+    }
+   ],
+   "kept_in_draft": "ひとり子をくれたんだ",
+   "question_for_a_person": "親が大事なひとり子を差し出すという重い話で、「ひとり子をくれたんだ」は軽く聞こえますか。家で話すなら、「くれた」と「与えた」のどちらを使いますか。"
+  },
+  {
+   "id": "D3",
+   "ref": "Jhn.3.16",
+   "about": "こうまで愛したで: manner or degree, and how で is heard",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "οὕτως can mean 'in this way', 'so much' or both. こうまで gives the degree, and 'in this way' is hardly heard. Use a word such as こんなふうに, or give the other reading in a note."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "で may sound like Kansai, or like 'because', and then the main claim hangs. こうまで is stiff and rare at home. Perhaps end the sentence and start a new one."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No source tells whether こうまで is said in everyday speech. Ask a speaker."
+    },
+    {
+     "role": "drafter",
+     "says": "こうまで was chosen to hold both 'like this' and 'this far'. で is a sourced Nagoya reason form (F12) and leads from the loving to the giving."
+    }
+   ],
+   "kept_in_draft": "こうまで愛したで",
+   "question_for_a_person": "「神さまは世の中をこうまで愛したで」は、どう聞こえますか。「こんなに愛したので」ですか、「こんなふうに愛したので」ですか、それともふだん言わない、分かりにくい言い方ですか。"
+  },
+  {
+   "id": "D4",
+   "ref": "Jhn.3.16",
+   "about": "滅びてまう, set against 永遠のいのち",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "てまう sounds like ending up that way by bad luck, not like a loss under judgment. Someone who thinks of rebirth may hear 滅びる as a bad rebirth and 永遠のいのち as endless rebirth. Perhaps a note is needed on what this life is."
+    },
+    {
+     "role": "back-translator",
+     "says": "The ending adds a sense of ending up that way, perhaps with regret."
+    },
+    {
+     "role": "accuracy-checker",
+     "says": "てまう adds a shade of 'end up', but it does not weaken 滅びる."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "Both outcomes are kept, and nothing in the draft softens perishing."
+    },
+    {
+     "role": "drafter",
+     "says": "Perishing is final, and てまう is the sourced Nagoya form for finality (F11). The other option is 滅びるんじゃなくて."
+    }
+   ],
+   "kept_in_draft": "滅びてまうんじゃなくて、永遠のいのちを持つため",
+   "question_for_a_person": "「滅びてまう」と「滅びる」では、どちらが重く聞こえますか。「滅びてまう」は、運が悪かったという感じに聞こえますか。"
+  },
+  {
+   "id": "D5",
+   "ref": "Jhn.3.16",
+   "about": "神さま for the one God, in 3:16, 3:17 and 3:18",
+   "sides": [
+    {
+     "role": "doctrine-reader",
+     "says": "神さま is also what people call the gods of shrines, so a first-time listener may hear one god among many. If the word stays, the note must be shown with the passage at 3:16."
+    },
+    {
+     "role": "back-translator",
+     "says": "The word could be read as 'God' or as 'the god'."
+    },
+    {
+     "role": "drafter",
+     "says": "神さま is the listed word for the home edition (Q3), because most speakers do not say bare 神 aloud. The note at 3:16 says that this is the one God who made everything."
+    }
+   ],
+   "kept_in_draft": "神さま",
+   "question_for_a_person": "ここの「神さま」を聞いて、すべてを造ったただひとりの神だと思いますか、それとも神社などの神さまのひとりだと思いますか。16節にある説明の注だけで足りますか。"
+  },
+  {
+   "id": "D6",
+   "ref": "Jhn.3.16",
+   "about": "世の中 for 'world', in 3:16, 3:17 and 3:19",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "All five repetitions are kept, but the word is heard as society. The reading 'the created world with the people in it' is closed. If 世の中 stays, a note could give the wider reading."
+    },
+    {
+     "role": "back-translator",
+     "says": "It means the world of people or society, not the planet or the cosmos."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "'Loved the world' can be heard as loving how things are going in society."
+    },
+    {
+     "role": "drafter",
+     "says": "世の中 is the listed word (Q7). It is the word people say at home, and it can be used all five times."
+    }
+   ],
+   "kept_in_draft": "世の中",
+   "question_for_a_person": "「神さまは世の中を愛した」と聞いて、何を愛したと思いますか。すべての人ですか、人も物もふくむ世界ぜんぶですか、それとも今の社会のことですか。"
+  },
+  {
+   "id": "D7",
+   "ref": "Jhn.3.17",
+   "about": "さばく as the word for 'judge', from 3:17 to 3:19",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "Read aloud, さばく may first be heard as cutting up a fish or selling off stock. A person without a Bible also does not know who judges and with what result."
+    },
+    {
+     "role": "back-translator",
+     "says": "It can mean judge, condemn or sentence, and how heavy it is stays unclear."
+    },
+    {
+     "role": "drafter",
+     "says": "さばく is the listed word (Q9), and one word is kept through 3:17 to 3:19 as in the Greek. A note at 3:17 gives the heavier reading, 'find guilty'."
+    }
+   ],
+   "kept_in_draft": "さばく",
+   "question_for_a_person": "文字を見ないで「世の中をさばくためじゃない」と聞いて、すぐに意味が分かりましたか。「さばく」はどういう意味だと思いましたか。"
+  },
+  {
+   "id": "D8",
+   "ref": "Jhn.3.18",
+   "about": "もうさばかれとる: the time it speaks of, and how hard it sounds at home",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "A grandmother hears that relatives who never believed are already condemned. It sounds like a threat, with no sign of an open door. Keep the meaning, but let the reason follow closely, and let a person decide how the finality is voiced."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "The draft keeps both halves: the one who believes is not judged, and judgment already stands on the one who does not believe."
+    },
+    {
+     "role": "back-translator",
+     "says": "The form could be 'is being judged' or 'has been judged'."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Some people are said to say まあ for もう. A speaker should say whether もう is natural and whether まあ would be unclear."
+    },
+    {
+     "role": "drafter",
+     "says": "The Greek says 'already' and uses a tense for a thing done that still stands. With もう the form should not be heard as 'is being judged'."
+    }
+   ],
+   "kept_in_draft": "信じん人は、もうさばかれとる。",
+   "question_for_a_person": "「信じん人は、もうさばかれとる」は、「もう決まっていて、今もそのままだ」と聞こえますか。家族に言うとき、おどしているように聞こえますか。"
+  },
+  {
+   "id": "D9",
+   "ref": "Jhn.3.19",
+   "about": "悪かった for 'evil' in 3:19, beside 悪いこと in 3:20",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "行いが悪い is an everyday phrase for poor conduct, so 'evil' becomes milder (P13). The Greek also changes its word in 3:20, but the draft has 悪い in both. A stronger listed word in 3:19, for example 邪悪, would help with both."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "The phrase is even said lightly about bad luck, so the reason for the judgment may sound milder than the Greek. Ask speakers, and consider a stronger word if it can be said aloud."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "The line already sounds harsh, as if the speaker scolds the listener's own family, and it has no pity. It is also unclear whether からだ gives the reason for loving the darkness or for the judgment."
+    },
+    {
+     "role": "drafter",
+     "says": "悪い and 悪いこと both follow the key-term list. A person may want another word for one of them."
+    }
+   ],
+   "kept_in_draft": "自分たちの行いが悪かったからだ",
+   "question_for_a_person": "「自分たちの行いが悪かったからだ」は、どのくらい重く聞こえますか。「少し行儀が悪い」くらいですか、「本当に悪いことをしていた」ですか、それとも家族をしかっているようにきつく聞こえますか。"
+  },
+  {
+   "id": "D10",
+   "ref": "Jhn.3.21",
+   "about": "神さまの中で行われたものだと明らかになるためだ: what 'in God' calls to mind, and what becomes plain",
+   "sides": [
+    {
+     "role": "doctrine-reader",
+     "says": "神さまの中で can be heard as 'among the gods', which goes against the one God. A person should choose a wording that can only mean the one God, for example 神さまにあって, and check that it is understood."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "It is heard as inside God or inside a shrine, and nobody is named who makes it clear. A listener does not understand the purpose."
+    },
+    {
+     "role": "accuracy-checker",
+     "says": "In the Greek the works themselves are made visible. Here a fact about the works becomes clear, so the pair with 3:20 is weaker. 行いが明らかになる could stand as its own thought, or a note could give the reading 'because'."
+    },
+    {
+     "role": "back-translator",
+     "says": "Literally 'inside God'. It could mean in God, in union with God, or in God's sphere."
+    },
+    {
+     "role": "drafter",
+     "says": "神さまの中で is literal and leaves the readings open. 神さまにあって is church language, and 神さまと一緒に gives one reading only. The notes at 3:21 list the readings of 'in God' and the reading 'because'."
+    }
+   ],
+   "kept_in_draft": "自分の行いが、神さまの中で行われたものだと明らかになるためだ。",
+   "question_for_a_person": "21節の「自分の行いが、神さまの中で行われたものだと明らかになるためだ」を、自分の言葉で言い直すとどうなりますか。"
+  },
+  {
+   "id": "D11",
+   "ref": "Jhn.3.21",
+   "about": "Words that may sound like a book at home: 真理を行う in 3:21, and 憎む and あばく in 3:20",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "真理 is a book word, and nobody says 真理を行う. It sounds like a slogan. あばく is also what is done to graves, and the line of 3:20 can sound like pointing at the listener. Ask for plainer words."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No source tells whether 憎む and あばく are used at home. 3:21 has no dialect form at all and may turn stiff when read aloud."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "憎んで and あばかれん keep the full weight of hating the light and hiding from being exposed."
+    },
+    {
+     "role": "back-translator",
+     "says": "真理 is truth in the sense of a principle or reality."
+    },
+    {
+     "role": "drafter",
+     "says": "真理 and 憎む are listed key terms. 真理を行う keeps truth as something done, while 真理のとおりにする adds 'according to'. あばかれる holds 'exposed' together with 'as wrong'."
+    }
+   ],
+   "kept_in_draft": "真理を行う人 / 光を憎んで / あばかれんように",
+   "question_for_a_person": "「真理を行う人」「光を憎む」「行いがあばかれる」の中で、家では言わない言い方はどれですか。言わないものは、同じ重さのまま何と言いますか。"
+  },
+  {
+   "id": "D12",
+   "ref": "Jhn.3.16",
+   "about": "The joining words and the evenness of the whole passage: というのも (3:16, 3:17, 3:20), ためだ, 誰でも, じゃない and そうじゃなくて, けど, で beside から, それで, こういうことだ, そして人々は",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "というのも opens three verses. It is an essay word, sounds like a lecture, and makes great claims sound like a footnote."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "The sourced forms are ordinary and none is a caricature by the reference. But 3:18 has four dialect forms while 3:17 and 3:21 have none, and no source tells whether the standard joining words are said at home. Only a speaker can say whether it is even, natural and free of imitation."
+    },
+    {
+     "role": "drafter",
+     "says": "というのも is kept in 3:16, 3:17 and 3:20 so that the Greek 'for' is heard each time. The other option is なんでかというと. The profile asks for light to middle dialect, with standard words otherwise."
+    }
+   ],
+   "kept_in_draft": "というのも",
+   "question_for_a_person": "全体を声に出して読んで、名古屋の同じ一人の人が家で話しているように聞こえない所はどこですか（たとえば「というのも」「ためだ」「そして人々は」）。そこは、自分なら何と言いますか。"
+  }
+ ],
+ "edits": [],
+ "revised_verses": []
+}

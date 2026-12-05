@@ -170,7 +170,23 @@ an older draft is refused and a decision on an older draft does not count for a 
 
 **A reviewer's name is written only by their own hand.** Sheets are written with the name empty, the tool has no
 option to supply a name, and the importer refuses an empty name. It also refuses a few names that are wholly a tool's, which catches slips and proves nothing. One blank
-sheet per draft is in `pilot/review/`; no decision exists yet (`mts/review.py status`: 0 of 74 draft verses).
+sheet per draft is in `pilot/review/`; no decision exists yet (`mts/review.py status`: 0 of 80 draft verses, 74 of the first pilot and 6 of Nagoya).
+
+## Home-language texts (2026-12-04)
+
+John 3:16-21 is the first passage for a home language, Nagoya speech. What is different from the first pilot:
+
+- **Base text:** Byzantine (Robinson-Pierpont 2005 order), because these editions are meant to be given away (preface Q1). Files with `.Byz` in `pilot/stage_b`
+  and `pilot/context`.
+- **Licence kept open:** the roles that write text get the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. Their dialect file restates single facts, with
+  credit, from sources that are not all open (preface P14), so nobody should call a text CC0 before someone who knows licences has looked.
+- **A dialect file** (`dialects/ja-nagoya.json`, long form `.md`): each form with its published source and a confidence letter, what neighbors share, what is
+  caricature, what no source says. `dialects/ja-mikawa-west.json` is prepared the same way for West Mikawa.
+- **The run** is in `pilot/runs/Jhn.3.16-21.ja-nagoya` with every prompt and answer; `REPORT.md` there shows the draft beside the Freedom Bible. 86 findings,
+  no word changed, 12 open questions. It is **withheld** from any page until a person has answered the ones about the Son and about "in God".
+- **The other product**, notes beside the Freedom Bible, is in `pilot/runs/Jhn.3.16-21.ja-nagoya.commentary`.
+- **Local guides** (`guides/`) carry what is about the reader's own place, apart from the text and apart from the notes on the passage.
+- **No person has read any of it.** The pages for the family are `SHEET.html` and `SENTENCES.html` in the run folder.
 
 ## Where the pilot stands (2026-11-28)
 
@@ -289,7 +305,7 @@ check stage (a).
 | (a) Source text and variants | STEPBible TAGNT (eight editions, every variant tagged); MACULA's SBLGNT trees in stage (b) | Nothing new. MTS only lists every variant beside the base text so none is chosen silently. |
 | (b) Source meaning layer | TAGNT senses and grammar; unfoldingWord Translation Notes and Translation Words (via TWL) for context notes; MACULA syntax and referents; OpenBible cross references to check OSS notes; Creeds.json for creed lines; unfoldingWord key terms to cross-check checkpoint triggers. BibleProject's word-for-word consistency is the same aim as the per-word layer. | Checkpoints keyed to the Apostles' and Nicene Creeds and to the cross, fired per verse and answered by humans per rendering. No tool found applies creed-keyed questions to translation text verse by verse; the nearest precedent is Biblica's Nicene Creed clause for AI output in general. The few OSS notes are new only because no source covers those points; they are labelled. |
 | (c) Reader profile | The translation brief of skopos theory (audience and purpose set first); UST as a text made for one kind of reader; ETEN's "understandable, appropriate, and appealing" | A machine-readable profile handed to the drafting model, which decides how far to move toward one reader while context stays in notes. A project brief is not new; using it per reader on a model draft is. |
-| (d) Recontextualized rendering | Model drafting itself (Scripture Forge, Biblica, Codex); marking translator-added words (USFM `\add`, the BSB bracket convention) | Every added word marked as a span on a model draft written for one reader, with an answer to every checkpoint and the open choices listed. Marking added words is not new; MTS should map its spans to `\add` when it exports USFM (in the pilot change). |
+| (d) Recontextualized rendering | Model drafting itself (Scripture Forge, Biblica, Codex); marking translator-added words (USFM `\add`, the BSB bracket convention) | Every added word marked as a span on a model draft written for one reader, with an answer to every checkpoint and the open choices listed. Marking added words is not new; `mts/usfm.py` writes a draft as USFM with `\add` for added words and footnotes for notes. |
 | (e) Human review | SIL (a designated person responsible; communities decide), ETEN (the church leads every stage), Wycliffe Associates (humans check all AI content), Biblica (native speakers, consultants, community review); translationCore's checkData field names; unfoldingWord's checking levels | Nothing new in the principle. MTS adds only the record (`mts/review.py`): a per-verse accept, change or reject with a reason, tied to the exact draft, that a named reviewer writes by their own hand. No open format for that decision was found. |
 
 ## What the Biblical Benchmark (BB) will measure, and the trade-offs
@@ -327,7 +343,7 @@ python3 -I mts/pilot/build_pilot.py                      # JSONL for BB, SIDE-BY
 python3 -I mts/check_word_order.py                       # word order against SBLGNT and Robinson-Pierpont 2005
 python3 -I mts/review.py sheet Luk.1.1-4 ja-seeker       # a blank review sheet; then: review.py import <sheet>, review.py status
 python3 -I mts/pipeline.py status mts/pilot/runs/<run>     # the role pipeline, see mts/roles/README.md
-python3 -m unittest tests.test_mts tests.test_mts_context tests.test_mts_preface tests.test_mts_pipeline tests.test_mts_preview
+python3 -m unittest tests.test_mts tests.test_mts_context tests.test_mts_preface tests.test_mts_pipeline tests.test_mts_nagoya tests.test_mts_preview
 ```
 
 `meaning.py` reads `--raw`, then `$MTS_TAGNT_DIR`, then `data/raw`; `build_context_notes.py` reads `--raw`, then

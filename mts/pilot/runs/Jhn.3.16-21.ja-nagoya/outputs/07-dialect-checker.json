@@ -1,0 +1,164 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "愛したで",
+   "standard": "愛したから、愛したので",
+   "status": "shared-with-neighbors",
+   "source": "F12",
+   "question_for_a_speaker": "「こうまで愛したで、」の「で」は、すぐに理由(から)の意味に聞こえますか。「愛したよ」と言い切ったように聞こえることはありませんか。"
+  },
+  {
+   "ref": "1",
+   "form": "滅びてまう",
+   "standard": "滅びてしまう",
+   "status": "described-for-this-place",
+   "source": "F11",
+   "question_for_a_speaker": "「滅びてまうんじゃなくて」は、まじめな重い話の中で自然に言えますか。「てまう」が軽く聞こえませんか。"
+  },
+  {
+   "ref": "3",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「さばかれん」は「さばかれることがない」と聞こえますか。「さばくことができない」と聞こえることはありませんか。"
+  },
+  {
+   "ref": "3",
+   "form": "信じん",
+   "standard": "信じない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「信じん人」は、耳で聞いてすぐに「信じない人」と分かりますか。家ではどう言いますか。"
+  },
+  {
+   "ref": "3",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「もうさばかれとる」は、「さばきがもう済んで、今もその状態だ」と聞こえますか。「今さばかれている最中だ」と聞こえますか。"
+  },
+  {
+   "ref": "3",
+   "form": "信じとらん",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": "同じ行に「信じん」と「信じとらん」があります。二つの違いは自然に聞こえますか。"
+  },
+  {
+   "ref": "4",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「光が世の中に来とる」は、「もう来て、今ここにある」と聞こえますか。光について「来とる」と言うのは変ではありませんか。"
+  },
+  {
+   "ref": "5",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「悪いことをしとる人」は、ふだんからそうしている人のことに聞こえますか。今している人だけのことに聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「光のところに来ん」は、声に出して読んで自然ですか。"
+  },
+  {
+   "ref": "5",
+   "form": "あばかれんように",
+   "standard": "あばかれないように",
+   "status": "shared-with-neighbors",
+   "source": "F07",
+   "question_for_a_speaker": "「んように」は、参考資料では「ん」からの推測で、直接の記録は見つかっていません。「あばかれんようにするためだ」と実際に言いますか。言わないなら、どう言いますか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "1",
+   "what": "The whole passage, lines 1 to 6, taken together. This is a question for a speaker, not a finding.",
+   "why": "The draft has none of the forms the reference marks as caricature: no がや, がね or なも (F17, F23), no fused vowel spelling (F25), no でら or どえらい (F31). Whether it still sounds like an imitation is for a speaker to say. 問い：全体を声に出して読んで、笑ってしまう所や、名古屋の人のまねをしているように聞こえる所はありますか。"
+  },
+  {
+   "ref": "3",
+   "what": "Four regional forms in one line: さばかれん, 信じん, さばかれとる, 信じとらん. Lines 2 and 6 have none.",
+   "why": "These are ordinary shared forms (F04, F06, F10), not famous endings, so the reference does not call them caricature. The only concern is uneven density. 問い：3行目だけ方言が急に濃く聞こえませんか。2行目と6行目だけ共通語に戻ったように聞こえませんか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "1",
+   "words": "というのも (also lines 2 and 5)",
+   "question_for_a_speaker": "家で落ち着いて話すとき、「というのも」と言いますか。書いた文章のように聞こえるなら、何と言いますか。"
+  },
+  {
+   "ref": "1",
+   "words": "こうまで",
+   "question_for_a_speaker": "「こうまで愛した」は、ふだんの話し方で言いますか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "1",
+   "words": "くれたんだ",
+   "question_for_a_speaker": "「くれたんだ」はこのままで自然ですか。文の終わりを別の言い方にしますか。"
+  },
+  {
+   "ref": "1",
+   "words": "信じる人なら誰でも",
+   "question_for_a_speaker": "「誰でも」はこのままで自然ですか。5行目の「人は誰でも」はどうですか。"
+  },
+  {
+   "ref": "1",
+   "words": "持つためだ (ためだ also in lines 2, 5 and 6)",
+   "question_for_a_speaker": "目的を言うとき、家で「〜ためだ」と言いますか。4回出てくると、かたく聞こえませんか。ほかの言い方があれば教えてください。"
+  },
+  {
+   "ref": "2",
+   "words": "the whole line, especially じゃない。そうじゃなくて",
+   "question_for_a_speaker": "2行目には方言の形が一つもありません。このままで、ほかの行と同じ人が話しているように聞こえますか。「じゃない」「そうじゃなくて」は自分でもそう言いますか。"
+  },
+  {
+   "ref": "3",
+   "words": "けど (also line 6)",
+   "question_for_a_speaker": "文の初めの「けど、」は自然ですか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "3",
+   "words": "もう",
+   "question_for_a_speaker": "「もうさばかれとる」の「もう」は、このままで自然ですか。「まあ」と言う人もいると資料にありますが、ここで使うと意味が分かりにくくなりませんか。"
+  },
+  {
+   "ref": "3",
+   "words": "からだ (also line 4)",
+   "question_for_a_speaker": "1行目の理由は「で」、3行目と4行目は「から」です。一人の人の話として、まざっていて自然ですか。"
+  },
+  {
+   "ref": "4",
+   "words": "それで、さばきというのは、こういうことだ",
+   "question_for_a_speaker": "「それで」と「こういうことだ」は、このままで自然ですか。「こういうことだわ」と言うこともありますか。その場合、重みはなくなりませんか。"
+  },
+  {
+   "ref": "4",
+   "words": "そして人々は、光よりも闇のほうを愛した",
+   "question_for_a_speaker": "「そして」と「人々」は、家で話す言葉に聞こえますか。本を読んでいるように聞こえるなら、何と言いますか。"
+  },
+  {
+   "ref": "5",
+   "words": "憎んで、あばかれ",
+   "question_for_a_speaker": "「憎む」「あばく」は、家で話すときにも使いますか。使わないなら、何と言いますか。"
+  },
+  {
+   "ref": "6",
+   "words": "the whole line, especially 真理を行う人 and 行われたものだと明らかになるためだ",
+   "question_for_a_speaker": "6行目には方言の形が一つもありません。声に出して読むと、ここだけかたくなりませんか。自分ならどこを言いかえますか。"
+  }
+ ]
+}

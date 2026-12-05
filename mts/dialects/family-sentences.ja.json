@@ -1,0 +1,290 @@
+{
+ "about": "Sentences and words to ask people who grew up with the speech. Everyday sentences written for this list (no Bible, no corpus, no book), each aimed at a form the reference describes or has no source for. Said at home, by one person to family. The answers are worth more than any list a model can write, because no open Nagoya or Mikawa parallel text was found.",
+ "license_of_the_list": "CC0 1.0",
+ "places": [
+  "ja-nagoya",
+  "ja-mikawa-west"
+ ],
+ "ask_before_use": "Answers and recordings stay with the family until each person says what may be done with them. If they agree, sentences can be published with town and age group and without names. Recordings are never published without their own yes.",
+ "how_many": "Two speakers for each place, better three, answering alone first.",
+ "sentences": [
+  {
+   "id": "s01",
+   "standard": "雨が降っている。",
+   "about": "今、続いていること",
+   "reference": "F04"
+  },
+  {
+   "id": "s02",
+   "standard": "おばあちゃんは台所にいる。",
+   "about": "人がいること",
+   "reference": "F03"
+  },
+  {
+   "id": "s03",
+   "standard": "弟はもう寝ている。",
+   "about": "済んで、今もそのままのこと",
+   "reference": "F04"
+  },
+  {
+   "id": "s04",
+   "standard": "今日は行かない。",
+   "about": "しないこと",
+   "reference": "F06"
+  },
+  {
+   "id": "s05",
+   "standard": "きのうは行かなかった。",
+   "about": "しなかったこと",
+   "reference": "F08 F09"
+  },
+  {
+   "id": "s06",
+   "standard": "その話は聞いていない。",
+   "about": "まだしていないこと",
+   "reference": "F10"
+  },
+  {
+   "id": "s07",
+   "standard": "傘を全部なくしてしまった。",
+   "about": "済んでしまって、残念なこと",
+   "reference": "F11"
+  },
+  {
+   "id": "s08",
+   "standard": "早くしないと店が閉まってしまう。",
+   "about": "そうなってしまうこと",
+   "reference": "F11"
+  },
+  {
+   "id": "s09",
+   "standard": "雨だから、傘を持っていった。",
+   "about": "理由（から、ので）",
+   "reference": "F12 F13"
+  },
+  {
+   "id": "s10",
+   "standard": "仕事があったので、行けなかった。",
+   "about": "理由（言い訳に近いとき）",
+   "reference": "F14"
+  },
+  {
+   "id": "s11",
+   "standard": "寒い。だから、窓を閉めた。",
+   "about": "だから、それで",
+   "reference": "F15"
+  },
+  {
+   "id": "s12",
+   "standard": "行きたいけど、時間がない。",
+   "about": "けど",
+   "reference": "F16"
+  },
+  {
+   "id": "s13",
+   "standard": "忘れないように、紙に書いた。",
+   "about": "〜しないように（目的）",
+   "reference": "F07"
+  },
+  {
+   "id": "s14",
+   "standard": "みんなに聞こえるように、大きい声で言った。",
+   "about": "〜するように（目的）",
+   "reference": "none"
+  },
+  {
+   "id": "s15",
+   "standard": "母に会うために、名古屋に来た。",
+   "about": "〜するために",
+   "reference": "none"
+  },
+  {
+   "id": "s16",
+   "standard": "怒っているんじゃなくて、心配しているんだ。",
+   "about": "〜じゃなくて",
+   "reference": "F27"
+  },
+  {
+   "id": "s17",
+   "standard": "来る人は誰でも入っていい。",
+   "about": "誰でも",
+   "reference": "F29"
+  },
+  {
+   "id": "s18",
+   "standard": "知らない人は、一人もいなかった。",
+   "about": "一人も〜ない",
+   "reference": "none"
+  },
+  {
+   "id": "s19",
+   "standard": "父が、この時計を私にくれた。",
+   "about": "くれた（大事な物）",
+   "reference": "F32"
+  },
+  {
+   "id": "s20",
+   "standard": "先生が、わざわざ来てくださった。",
+   "about": "目上の人がしてくれたこと",
+   "reference": "F19 F20"
+  },
+  {
+   "id": "s21",
+   "standard": "お坊さんが、本堂にいらっしゃる。",
+   "about": "敬って言う「いる」",
+   "reference": "F19 F21"
+  },
+  {
+   "id": "s22",
+   "standard": "あの人は、子どもを大事にしている。",
+   "about": "大事にする",
+   "reference": "none"
+  },
+  {
+   "id": "s23",
+   "standard": "兄がしかられた。",
+   "about": "〜される",
+   "reference": "none"
+  },
+  {
+   "id": "s24",
+   "standard": "その人のことばを信じている。",
+   "about": "信じる",
+   "reference": "none"
+  },
+  {
+   "id": "s25",
+   "standard": "私を信じてほしい。",
+   "about": "信じてほしい",
+   "reference": "none"
+  },
+  {
+   "id": "s26",
+   "standard": "部屋が暗いから、明かりをつけた。",
+   "about": "暗い、明かり",
+   "reference": "none"
+  },
+  {
+   "id": "s27",
+   "standard": "悪いことをしている人は、人に見られたくない。",
+   "about": "悪いことをする人",
+   "reference": "none"
+  },
+  {
+   "id": "s28",
+   "standard": "隠していたことが、みんなに知れてしまった。",
+   "about": "隠していたことが見つかる",
+   "reference": "F11"
+  },
+  {
+   "id": "s29",
+   "standard": "人のために、自分の一番大事なものを出した。",
+   "about": "大事なものを差し出す",
+   "reference": "none"
+  },
+  {
+   "id": "s30",
+   "standard": "約束したことは、必ずする。",
+   "about": "約束どおりにする",
+   "reference": "none"
+  }
+ ],
+ "words": [
+  {
+   "id": "w01",
+   "standard": "とても"
+  },
+  {
+   "id": "w02",
+   "standard": "全部"
+  },
+  {
+   "id": "w03",
+   "standard": "みんな"
+  },
+  {
+   "id": "w04",
+   "standard": "だから"
+  },
+  {
+   "id": "w05",
+   "standard": "でも、けど"
+  },
+  {
+   "id": "w06",
+   "standard": "なぜなら"
+  },
+  {
+   "id": "w07",
+   "standard": "もう（終わった）"
+  },
+  {
+   "id": "w08",
+   "standard": "まだ"
+  },
+  {
+   "id": "w09",
+   "standard": "〜しかない"
+  },
+  {
+   "id": "w10",
+   "standard": "一人っ子、一人だけの子"
+  },
+  {
+   "id": "w11",
+   "standard": "うちの子"
+  },
+  {
+   "id": "w12",
+   "standard": "あの人（目上）"
+  },
+  {
+   "id": "w13",
+   "standard": "嫌う"
+  },
+  {
+   "id": "w14",
+   "standard": "憎む"
+  },
+  {
+   "id": "w15",
+   "standard": "助ける"
+  },
+  {
+   "id": "w16",
+   "standard": "だめになる"
+  },
+  {
+   "id": "w17",
+   "standard": "明るい所"
+  },
+  {
+   "id": "w18",
+   "standard": "暗い所"
+  },
+  {
+   "id": "w19",
+   "standard": "見つかる、ばれる"
+  },
+  {
+   "id": "w20",
+   "standard": "本当のこと"
+  },
+  {
+   "id": "w21",
+   "standard": "する、やる"
+  },
+  {
+   "id": "w22",
+   "standard": "送る（人を行かせる）"
+  },
+  {
+   "id": "w23",
+   "standard": "かわいがる"
+  },
+  {
+   "id": "w24",
+   "standard": "ずっと"
+  }
+ ]
+}

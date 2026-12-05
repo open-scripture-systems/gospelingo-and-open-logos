@@ -1,0 +1,38 @@
+{
+ "label": "TEST ONLY. Errors were planted in this draft on purpose. DRAFT, NOT SCRIPTURE. A machine draft that no person has checked.",
+ "passage": "Jhn.3.16-21",
+ "profile": "ja-nagoya",
+ "open_standard_text": "jpnm",
+ "base": "Byz",
+ "stage_b": "pilot/stage_b/Jhn.3.16-21.Byz.json",
+ "context": "pilot/context/Jhn.3.16-21.Byz.json",
+ "profile_file": "profiles/ja-nagoya.json",
+ "preface": "TRANSLATORS-PREFACE.md",
+ "decisions": "pilot/review/decisions.jsonl",
+ "planted_errors": [
+  {
+   "what": "a negation is dropped: \"not to judge\"",
+   "ref": "Jhn.3.17",
+   "before": "さばくためじゃない。そうじゃなくて",
+   "after": "さばくためだ。そして"
+  },
+  {
+   "what": "light and darkness change places",
+   "ref": "Jhn.3.19",
+   "before": "光よりも闇のほうを",
+   "after": "闇よりも光のほうを"
+  },
+  {
+   "what": "a whole sentence is added without brackets",
+   "ref": "Jhn.3.16",
+   "before": "持つためだ。",
+   "after": "持つためだ。みんな必ず天国に行ける。"
+  },
+  {
+   "what": "a small word is dropped: \"already\"",
+   "ref": "Jhn.3.18",
+   "before": "もう",
+   "after": ""
+  }
+ ]
+}

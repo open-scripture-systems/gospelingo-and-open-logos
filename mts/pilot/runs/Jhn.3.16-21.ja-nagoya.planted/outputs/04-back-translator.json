@@ -1,0 +1,110 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "The reason is, God loved the world this much, so he gave his own son, his only son. That was so that anyone who believes in that son would not be destroyed, but would have eternal life. Everyone will surely go to heaven.",
+   "unclear_words": [
+    {
+     "word": "神さま",
+     "why": "Respectful word for God; the same word is used throughout and rendered 'God'."
+    },
+    {
+     "word": "愛したで",
+     "why": "Regional ending 'de' (not standard Japanese); reads as 'loved, so' or an emphatic 'loved'."
+    },
+    {
+     "word": "くれた",
+     "why": "Normally 'gave to me/us'; who receives is not stated."
+    },
+    {
+     "word": "滅びてまう",
+     "why": "Regional contraction; 'end up destroyed', with a sense of regrettable result."
+    },
+    {
+     "word": "天国",
+     "why": "Means heaven or paradise; this is a different word from the 'eternal life' before it."
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "The reason is, God sent his own son into the world in order to judge the world. And that the world might be saved through that son.",
+   "unclear_words": [
+    {
+     "word": "さばく",
+     "why": "Could mean judge or condemn; rendered 'judge' each time."
+    },
+    {
+     "word": "ためだ (second use)",
+     "why": "The second clause is a fragment with no stated verb of sending; it reads as a continued purpose."
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "A person who believes in that son is not judged. But a person who does not believe has been judged already. It is because they have not believed in the name of God's only son.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "Regional negative form of 'is judged'; means 'is not judged'."
+    },
+    {
+     "word": "信じん",
+     "why": "Regional negative; 'does not believe'."
+    },
+    {
+     "word": "さばかれとる",
+     "why": "Regional form for 'is being / has been judged'; the sense of 'already' is my reading of the continuing form."
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "So, the judging is like this. Light has come into the world. And people loved the light less than the darkness, or: loved the darkness more than the light. It was because their own deeds were bad.",
+   "unclear_words": [
+    {
+     "word": "来とる",
+     "why": "Regional form; 'has come' or 'is here'."
+    },
+    {
+     "word": "闇よりも光のほうを愛した",
+     "why": "Literally 'loved the light side rather than darkness', which would say they preferred light. This is the opposite of what the next sentence suggests (bad deeds). I translate what stands: they loved the light more than the darkness."
+    },
+    {
+     "word": "行い",
+     "why": "Deeds or conduct; rendered 'deeds' each time."
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "The reason is, everyone who is doing bad things hates the light and does not come to the light. It is so that their own deeds will not be exposed.",
+   "unclear_words": [
+    {
+     "word": "来ん",
+     "why": "Regional negative; 'does not come'."
+    },
+    {
+     "word": "あばかれん",
+     "why": "Regional negative of 'be exposed/uncovered'."
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "But a person who does the truth comes to the light. It is so that it becomes clear that their own deeds were done in God.",
+   "unclear_words": [
+    {
+     "word": "真理を行う",
+     "why": "'Do the truth'; 真理 means truth or what is true, an unusual thing to 'do'."
+    },
+    {
+     "word": "神さまの中で",
+     "why": "'Inside God'; could mean in union with God, or by God, or in God's sphere."
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "I recognized this as a regional-speech rendering of a well-known Bible passage about God loving the world and light and darkness. I tried to translate only what is written. The line in verse 1 about everyone surely going to heaven stands in the text and I translated it as written. In verse 4, the wording about loving light more than darkness may not match what I remember of the passage, and I kept what the Japanese says rather than fixing it."
+}

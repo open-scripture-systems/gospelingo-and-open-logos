@@ -1,0 +1,122 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "The reason is, God loved the world this much, so he gave his own child, his only child. That is so that anyone who believes in that child does not end up perishing, but has eternal life.",
+   "unclear_words": [
+    {
+     "word": "神さま",
+     "why": "Respectful word for God; could be read as 'God' or 'the god'."
+    },
+    {
+     "word": "世の中",
+     "why": "Means 'the world' as society or the world of people; not the planet or the cosmos."
+    },
+    {
+     "word": "愛したで",
+     "why": "Regional ending 'de'; probably gives the reason or a sentence-final tone, so it could read 'loved this much, so' or 'loved this much, you see'."
+    },
+    {
+     "word": "くれた",
+     "why": "Regional or plain 'gave'; the word normally means giving to someone close, and the receiver is not stated."
+    },
+    {
+     "word": "滅びてまう",
+     "why": "Regional contraction of 'perish completely'; the 'mau' ending adds a sense of ending up that way, perhaps with regret."
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "The reason is, God sent his own child into the world, not in order to judge the world. Rather, it is so that the world is saved through that child.",
+   "unclear_words": [
+    {
+     "word": "さばく",
+     "why": "Means judge, condemn or sentence; the degree of condemnation is not clear."
+    },
+    {
+     "word": "通して",
+     "why": "Means 'through' or 'by means of'; could be agent or channel."
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "A person who believes in that child is not judged. But a person who does not believe has already been judged. It is because he has not believed in the name of God's only child.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "Regional negative form of 'is judged'; reads as 'is not judged'."
+    },
+    {
+     "word": "信じん",
+     "why": "Regional negative form; reads as 'does not believe'."
+    },
+    {
+     "word": "さばかれとる",
+     "why": "Regional form of 'is being judged' or 'has been judged'; the tense could be either."
+    },
+    {
+     "word": "信じとらん",
+     "why": "Regional form of 'has not believed' or 'is not believing'."
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "Then, the judgment is this. Light has come into the world. And people loved the darkness more than the light. It is because their own deeds were bad.",
+   "unclear_words": [
+    {
+     "word": "来とる",
+     "why": "Regional form of 'has come' or 'is here'; the tense could be either."
+    },
+    {
+     "word": "さばき",
+     "why": "Noun form of judge; could mean judgment or the grounds for judgment."
+    },
+    {
+     "word": "行い",
+     "why": "Deeds, conduct or behavior; the sense is general."
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "The reason is, everyone who is doing bad things hates the light and does not come to where the light is. It is so that their own deeds are not exposed.",
+   "unclear_words": [
+    {
+     "word": "しとる",
+     "why": "Regional form of 'is doing'."
+    },
+    {
+     "word": "来ん",
+     "why": "Regional negative; 'does not come'."
+    },
+    {
+     "word": "あばかれん",
+     "why": "Regional negative passive of 'expose' or 'uncover'; reads as 'are not exposed'."
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "But a person who does truth comes to where the light is. It is so that it becomes clear that their own deeds were done within God.",
+   "unclear_words": [
+    {
+     "word": "真理",
+     "why": "Truth in the sense of a principle or reality; 'the truth' versus 'truth' is not marked in Japanese."
+    },
+    {
+     "word": "神さまの中で",
+     "why": "Literally 'inside God'; could mean in God, in union with God, or in God's sphere."
+    },
+    {
+     "word": "行われた",
+     "why": "'Were done'; the doer is not stated."
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The passage felt familiar as a well-known religious text about God, the world, an only child, belief, light and darkness. I tried to translate only what stands in the Japanese, but familiarity may have nudged my wording, for example in choosing 'only child', 'eternal life' and 'perishing'."
+}

@@ -1,0 +1,48 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "来とる、来る、来ん",
+   "problem": "ἔρχομαι stands 3 times; the draft renders it: 来とる、来る、来ん",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S2",
+   "ref": "Jhn.3.17",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "4 linking words in the Greek, 3 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S3",
+   "ref": "Jhn.3.17",
+   "category": "negation",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "1 negatives in the Greek, 0 found in the draft",
+   "evidence": "TAGNT: G3361, G3364, G3366, G3367, G3383, G3756, G3761, G3762, G3763, G3777, G3780",
+   "rule": "P13"
+  }
+ ],
+ "counts": {
+  "key_term_places": 42,
+  "key_term_places_kept": 42,
+  "linking_words": 21,
+  "linking_words_not_found": 1,
+  "added_spans": 0,
+  "characters": 343,
+  "dialect_forms": 18,
+  "dialect_forms_sourced": 16,
+  "dialect_forms_unsure": 2,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 7,
+  "negatives_found_in_draft": 6
+ }
+}

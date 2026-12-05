@@ -1,0 +1,240 @@
+{
+ "answers": [
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "cannot-tell",
+   "why": "Every Greek word has a counterpart, but くれた also says the gift came to the speaker's side ('gave us'), and a person must decide whether that is only Japanese grammar or an unmarked addition to ἔδωκεν."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "cannot-tell",
+   "why": "神さま is also the everyday word for many gods, and although one God loving the whole 世の中 points to the one God, the note that Q3 of the preface asks for is not in the text I was given."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "NIC-SON-IS-GOD",
+   "answer": "kept",
+   "why": "自分の子を、ひとり子を keeps the Son as God's own and only Son, distinct from the God who gives him, and no word calls him a lesser god or only godlike."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "CHRIST-ALONE",
+   "answer": "kept",
+   "why": "ひとり子 keeps the Son unique, その子を信じる names him as the one believed in, and 人なら誰でも leaves the invitation open to everyone."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "concern",
+   "why": "'Christ' is not in this verse and ひとり子 is strong, but その子を信じる人 can be heard as 'whoever believes that child', which hides the title Son."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "というのも, 送った, both purposes with ため, そうじゃなくて, その子を通して and all three uses of 世の中 match the Greek, and nothing explanatory is added."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "cannot-tell",
+   "why": "神さま stands here with no word that marks the one Creator, so the answer depends on the note that Q3 of the preface asks for, which I was not given."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "NIC-SON-IS-GOD",
+   "answer": "kept",
+   "why": "神さまが自分の子を送った keeps sender and Son distinct, その子を通して keeps him as the one through whom the world is saved, and no word lowers him."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "concern",
+   "why": "'Christ' is not in this verse, and the Son is only 自分の子 and その子 here, which can be heard as any parent's child and not as a title."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "けど, もう, からだ, 名前 and ひとり子 all have their Greek words, the three uses of believing and the two of judging are all there, and nothing is added."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "cannot-tell",
+   "why": "神さまのひとり子 points to one God with one Son, but 神さま alone can still name a god among many and the note that Q3 of the preface asks for is not in the text I was given."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "NIC-SON-IS-GOD",
+   "answer": "kept",
+   "why": "神さまのひとり子 keeps him as God's only Son and distinct from the Father, with no wording such as 'a god' or 'godlike'."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "CHRIST-ALONE",
+   "answer": "kept",
+   "why": "The verdict turns on 神さまのひとり子の名前 alone, and その子を信じる人 sets no other limit on who may believe."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "concern",
+   "why": "神さまのひとり子 keeps the title Son of God at the end of the verse, but the verse opens with その子を信じる人, which read alone can mean 'whoever believes that child'."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "さばき, 光 twice, 闇, 愛した, よりも and からだ each answer to a Greek word, and no explanation of the images is added."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "というのも, 誰でも, 悪いことをしとる, 憎んで, 光 twice and あばかれんようにするため cover the whole Greek sentence with nothing added."
+  },
+  {
+   "ref": "Jhn.3.21",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "けど, 真理を行う, 光のところに来る, 明らかになるため and 神さまの中で行われたもの cover the whole Greek sentence, and 神さまの中で is not expanded into an explanation."
+  },
+  {
+   "ref": "Jhn.3.21",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "concern",
+   "why": "神さまの中で can be heard as 'among the gods', because Japanese has no plural here and の中で often means 'among'."
+  }
+ ],
+ "not_covered_by_checkpoints": [
+  {
+   "ref": "Jhn.3.16",
+   "what": "God's love for the world is the reason the Son is given; the draft keeps it with 世の中をこうまで愛したで. Orthodox readers differ on how this love relates to who is finally saved, and the draft does not settle it."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "Perishing and eternal life are the two outcomes; 滅びてまう and 永遠のいのちを持つ keep both. Nothing in the draft softens perishing or explains what it consists of."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "The giving of the Son and the cross: ἔδωκεν can be heard as the sending (compare John 3:17) and as the giving up to death (compare John 3:14-15 and Romans 8:32). No checkpoint on this verse asks about the cross."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "what": "The Father sends the Son into the world, which the Nicene Creed confesses as his coming down for our salvation. The draft keeps the sending with 世の中に送った."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "what": "Salvation is the purpose of the sending and comes through the Son; the draft keeps it with その子を通して救われるため."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "what": "Judgment already stands on the one who does not believe, and the one who believes is not judged; the draft keeps both with もうさばかれとる and さばかれん. It does not cancel the coming judgment that the creeds confess (compare John 5:28-29)."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "what": "Faith in the Son is what divides the two groups, and unbelief is the stated reason for the verdict; the draft keeps it with 信じとらんからだ."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "Human sin and responsibility: people loved the darkness because their works were evil. The love and the reason are kept, but the weight of 'evil' is raised in a finding."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "what": "Sin hates the light and hides from being exposed; 憎んで and あばかれん keep the full weight."
+  },
+  {
+   "ref": "Jhn.3.21",
+   "what": "Works done in God: the draft keeps the passive 行われた and leaves open how. Orthodox readers differ on how these works relate to grace and to coming to faith, and the draft does not take a side (compare Ephesians 2:8-10)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "DR-1",
+   "ref": "Jhn.3.16",
+   "category": "son",
+   "severity": "major",
+   "draft_words": "その子を信じる人なら誰でも",
+   "problem": "In everyday Japanese その子 is how people say 'that child' or 'that kid'. Heard aloud, the clause can mean trusting what some child says, and the one to be believed in no longer sounds like the Son of God.",
+   "evidence": "The Greek has only a pronoun, and it points back to the only Son. ひとり子 just before helps, but その子 then carries the Son alone here, in 3:17 (その子を通して) and at the start of 3:18. Compare John 1:18 and John 20:31.",
+   "greek": "ὁ πιστεύων εἰς αὐτὸν",
+   "rule": "MESSIAH-SON",
+   "suggestion": "Ask speakers what その子 sounds like aloud. One option is to repeat the term already used, そのひとり子, and to have a person decide whether that needs brackets, since the Greek here is only 'him'."
+  },
+  {
+   "id": "DR-2",
+   "ref": "Jhn.3.17",
+   "category": "son",
+   "severity": "minor",
+   "draft_words": "神さまが自分の子を世の中に送ったのは",
+   "problem": "With plain 子 and 世の中 together, this can sound like a parent sending a grown child out into society. The title Son and his coming into the world from the Father are then easy to miss.",
+   "evidence": "This verse has no ひとり子 of its own, because the Greek does not repeat μονογενής here, so 自分の子 and その子 must carry the title. Compare John 3:13 and John 16:28.",
+   "greek": "ἀπέστειλεν ὁ θεὸς τὸν υἱὸν αὐτοῦ εἰς τὸν κόσμον",
+   "rule": "MESSIAH-SON",
+   "suggestion": "Do not add ひとり子 to the text as if the Greek had it. Ask a person whether the word for υἱός in this edition should be one that is heard as a title, or whether a note is enough."
+  },
+  {
+   "id": "DR-3",
+   "ref": "Jhn.3.18",
+   "category": "son",
+   "severity": "major",
+   "draft_words": "その子を信じる人は、さばかれん。",
+   "problem": "This is the same wording as in 3:16, but here it opens the verse. Read or quoted alone, it says that whoever believes 'that child' is not judged, and who the child is comes only two sentences later.",
+   "evidence": "The title does come at the end of the verse in 神さまのひとり子の名前, so the meaning is not lost for someone who hears the whole verse.",
+   "greek": "ὁ πιστεύων εἰς αὐτὸν οὐ κρίνεται",
+   "rule": "MESSIAH-SON",
+   "suggestion": "Decide this together with 3:16, and use the same wording in both places."
+  },
+  {
+   "id": "DR-4",
+   "ref": "Jhn.3.21",
+   "category": "one-god",
+   "severity": "major",
+   "draft_words": "神さまの中で行われたものだ",
+   "problem": "神さまの中で can be heard as 'among the gods', as in comparing one god with others. It can also be heard as 'inside God's mind'. The first hearing goes directly against the one God.",
+   "evidence": "神さま has no singular or plural form, and の中で after a noun for a kind of being is a common way to say 'among'. The Greek is singular, 'in God'. Compare 1 Corinthians 8:4-6.",
+   "greek": "ἐν θεῷ ἐστιν εἰργασμένα",
+   "rule": "NIC-ONE-GOD",
+   "suggestion": "Have a person choose a wording that can only mean the one God, for example 神さまにあって, and check with speakers that it is understood. A note can give the literal 'in God'."
+  },
+  {
+   "id": "DR-5",
+   "ref": "Jhn.3.16",
+   "category": "one-god",
+   "severity": "question",
+   "draft_words": "神さま",
+   "problem": "神さま is also what people call the gods of shrines, so a first-time reader may hear one god among many. The same question stands for 3:17 and 3:18.",
+   "evidence": "The preface (P8, Q3) recommends 神さま for a home text together with a note that this is the one God who made all things. No note was in the text I was given.",
+   "greek": "ὁ θεὸς",
+   "rule": "NIC-ONE-GOD",
+   "suggestion": "Keep the word if people confirm it, and make sure the note is shown with the passage at its first use in 3:16."
+  },
+  {
+   "id": "DR-6",
+   "ref": "Jhn.3.16",
+   "category": "cross",
+   "severity": "question",
+   "draft_words": "ひとり子をくれたんだ",
+   "problem": "くれた says that the gift came to the speaker's side, while the Greek names no receiver. It is also the light everyday word for giving a present, so the giving up of the Son to death may be harder to hear.",
+   "evidence": "ἔδωκεν is simply 'gave'. Readers hear the sending in it, or the cross, or both (compare John 3:14-15, John 3:17 and Romans 8:32), and the text should leave that open.",
+   "greek": "τὸν υἱὸν αὐτοῦ τὸν μονογενῆ ἔδωκεν",
+   "rule": "ADD-NOTHING",
+   "suggestion": "Ask a person to compare くれた with 与えた, which names no side, and to ask speakers whether 与えた can be said aloud at home."
+  },
+  {
+   "id": "DR-7",
+   "ref": "Jhn.3.19",
+   "category": "judgment",
+   "severity": "minor",
+   "draft_words": "自分たちの行いが悪かったからだ",
+   "problem": "行いが悪い is an everyday phrase for poor behavior and is even said lightly about bad luck. As the reason for God's judgment it may sound milder than 'their works were evil'.",
+   "evidence": "πονηρός is the strong word for moral evil, and preface P13 says that 'evil' keeps its full weight. Compare John 7:7, where the works of the world are called evil with the same word.",
+   "greek": "ἦν γὰρ πονηρὰ αὐτῶν τὰ ἔργα",
+   "rule": "No checkpoint covers this; preface P13",
+   "suggestion": "Ask speakers how heavy 行いが悪かった sounds here, and consider a stronger word for πονηρά, such as 邪悪 or 悪 as a noun, if it can be said aloud."
+  }
+ ]
+}

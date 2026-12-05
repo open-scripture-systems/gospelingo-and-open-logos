@@ -1,0 +1,69 @@
+{
+ "meaning_units": 29,
+ "units_by_status_first_draft": {
+  "changed": 4,
+  "kept": 25
+ },
+ "findings_by_role": {
+  "shape-and-terms": 1,
+  "back-translator": 20,
+  "accuracy-checker": 13,
+  "doctrine-reader": 25,
+  "adversarial-reader": 12,
+  "dialect-checker": 15
+ },
+ "findings": 86,
+ "editor_decisions": {
+  "not-a-problem": 21,
+  "open-disagreement": 65
+ },
+ "verses_edited": 0,
+ "open_disagreements": 12,
+ "script_counts_first_draft": {
+  "key_term_places": 42,
+  "key_term_places_kept": 42,
+  "linking_words": 21,
+  "linking_words_not_found": 0,
+  "added_spans": 0,
+  "characters": 341,
+  "dialect_forms": 18,
+  "dialect_forms_sourced": 16,
+  "dialect_forms_unsure": 2,
+  "dialect_marker_hits": 0
+ },
+ "script_counts_after_editor": {
+  "key_term_places": 42,
+  "key_term_places_kept": 42,
+  "linking_words": 21,
+  "linking_words_not_found": 0,
+  "added_spans": 0,
+  "characters": 341,
+  "dialect_forms": 18,
+  "dialect_forms_sourced": 16,
+  "dialect_forms_unsure": 2,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 7,
+  "negatives_found_in_draft": 7
+ },
+ "script_findings_after_editor": 1,
+ "answers_refused": 0,
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "longest_run_shared_with_an_existing_text_in_characters": {
+  "bungo": 4,
+  "jpnm": 10,
+  "kougo": 8
+ },
+ "for_comparison_longest_run_two_published_texts_share": {
+  "bungo and jpnm": 5,
+  "bungo and kougo": 5,
+  "jpnm and kougo": 11
+ },
+ "open_choices_the_drafter_listed_itself": 33,
+ "dialect_forms_by_status_first_draft": {
+  "shared-with-neighbors": 9,
+  "described-for-this-place": 1
+ }
+}

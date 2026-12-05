@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "God loved the world so much that he gave his own child, his only one, so that anyone who trusts that child does not get destroyed but has life that lasts. God did not send the child to judge the world but so that the world would be saved through him. Whoever trusts him is not judged, but whoever does not trust is already judged, because they did not trust the name of God's only child. The judging is this: light has come into the world and people loved the dark more than the light, because what they did was bad. Everyone who does bad hates the light and stays away so their deeds are not shown up, but whoever does the truth comes to the light so it shows their deeds were done in God.",
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "3",
+   "category": "tone-harsh",
+   "severity": "critical",
+   "draft_words": "信じん人は、もうさばかれとる。",
+   "problem": "At a family table a grandmother hears: those who do not believe, such as dead ancestors and relatives who never believed, are already condemned. 'もう' and 'とる' state a finished verdict flatly, with no sign that the door is open. It sounds like a threat from the speaker, not a fact about the person who refuses.",
+   "evidence": "「もうさばかれとる」 is plain, final and has no softening or reason in the same breath; the reader is a Nagoya family member whose relatives may be Buddhist or non-believers.",
+   "greek": "",
+   "rule": "serious and warm",
+   "suggestion": "Keep the meaning but let the next clause carry the reason closely, and let a person decide how finality is voiced."
+  },
+  {
+   "id": "F2",
+   "ref": "1",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "自分の子を、ひとり子をくれたんだ",
+   "problem": "A listener who thinks of many gods hears a god who fathered a child, like a myth, and then handed it over like a present. 'くれた' is the word for being given a gift or a favour. It does not say the child was sent to die, so 'gave' sounds like a gift, even a bit cheap or casual. 'ひとり子' can also be heard as a lonely child (独り子).",
+   "evidence": "「ひとり子をくれた」: くれる is the everyday word for handing over a thing; nothing in the line says cost or death.",
+   "greek": "",
+   "rule": "",
+   "suggestion": "Ask a person from Nagoya whether 'くれた' carries the weight of giving up a son, or whether another verb is needed."
+  },
+  {
+   "id": "F3",
+   "ref": "1",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "世の中をこうまで愛したで",
+   "problem": "'したで' ending sounds like Kansai 'やで' emphasis, or is heard as 'したので' (because), turning the main claim into a clause that hangs. The profile bans Osaka forms. 'こうまで' is also stiff and rare in home speech. Also '世の中' is the society or the age, so 'loved the world' can be heard as loving how things are going in society.",
+   "evidence": "「愛したで、自分の子を」: the sentence has no clear stop after 愛した, so the listener cannot tell if 'で' is dialect, 'because', or Kansai.",
+   "greek": "",
+   "rule": "never: forms of Osaka",
+   "suggestion": "Check with a native speaker how で is used here; consider ending the sentence and starting a new one."
+  },
+  {
+   "id": "F4",
+   "ref": "2",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "さばくためじゃない / さばかれん / さばかれとる",
+   "problem": "Read aloud, 'さばく' is heard first as 捌く (to cut up a fish or sell off stock), not as to judge. The word is repeated nine times across lines 2 to 4 so the mishearing keeps coming back. For a person who has no Bible, 'judge' is also not clear: judged by whom, with what result.",
+   "evidence": "「さばくためじゃない」「さばかれん」「さばかれとる」 and 「さばきというのは」",
+   "greek": "",
+   "rule": "readable aloud without help",
+   "suggestion": "Consider a word that is plain to the ear such as 裁く in a note, or say what happens to the person."
+  },
+  {
+   "id": "F5",
+   "ref": "1",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "滅びてまう / 永遠のいのち",
+   "problem": "A person who thinks in karma and rebirth hears 滅びる as being reborn badly or fading, and '永遠のいのち' as endless rebirth, something to escape, not a gift. 'てまう' adds a sense of 'ends up regretfully', which sounds like bad luck, not a loss caused by judgment.",
+   "evidence": "「滅びてまうんじゃなくて、永遠のいのちを持つため」",
+   "greek": "",
+   "rule": "",
+   "suggestion": "Leave for a person to judge; add a note that いのち here is life with God."
+  },
+  {
+   "id": "F6",
+   "ref": "6",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "神さまの中で行われたものだと明らかになるため",
+   "problem": "Nobody is named as the one who makes it clear, and '神さまの中で' is heard as inside God or inside a shrine, a pantheist 'God is in everything' idea, not 'by God's help'. A church person may hear 'in God' as a slogan. A grandmother hears that the good done is God's doing, not the person's, and does not understand the purpose clause.",
+   "evidence": "「神さまの中で行われたもの」 and the passive 「明らかになる」 with no doer.",
+   "greek": "",
+   "rule": "",
+   "suggestion": "Check with a person whether a clearer doer is possible without adding doctrine."
+  },
+  {
+   "id": "F7",
+   "ref": "6",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "真理を行う人",
+   "problem": "'真理' is a book word, not home speech, and '真理を行う' is not a phrase anyone says; a listener hears 'a person who practices the truth' like a school or a cult slogan. It breaks the one-breath, home-speech goal.",
+   "evidence": "「真理を行う人は、光のところに来る」",
+   "greek": "",
+   "rule": "common kanji; readable aloud without help",
+   "suggestion": "Ask a Nagoya speaker how they would say 'a person who lives by what is true'."
+  },
+  {
+   "id": "F8",
+   "ref": "3",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "神さまのひとり子の名前を信じとらんからだ",
+   "problem": "'Believing a name' sounds odd and a joking cousin asks 'what is there to believe about a name?'. Also the child is never named, so 'the only child' and 'その子' are a riddle for someone who has only heard of Jesus; the cousin says 'which child?'.",
+   "evidence": "「ひとり子の名前を信じとらん」 and 「その子」 used five times without 'Jesus' anywhere in the six lines.",
+   "greek": "",
+   "rule": "keep names as in usual forms",
+   "suggestion": "Let a person decide whether a note says who the child is."
+  },
+  {
+   "id": "F9",
+   "ref": "4",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "光よりも闇のほうを愛した。自分たちの行いが悪かったからだ。",
+   "problem": "Sounds like the speaker blames and scolds the listener's own family: your deeds were bad so you loved the dark. 'からだ' is flat and plain, so it has no pity. It is also unclear if 'からだ' gives the reason for loving the dark, or the reason for the judgment.",
+   "evidence": "「自分たちの行いが悪かったからだ」 and 「それで、さばきというのは」 before it.",
+   "greek": "",
+   "rule": "serious and warm",
+   "suggestion": "Let a person check whether the warm tone survives here."
+  },
+  {
+   "id": "F10",
+   "ref": "5",
+   "category": "tone-harsh",
+   "severity": "minor",
+   "draft_words": "悪いことをしとる人は誰でも、光を憎んで、光のところに来ん。",
+   "problem": "'悪いことをしとる人は誰でも' sounds like pointing at the listener across the table, and 'every one' leaves no one out. A grandmother hears 'we are all bad and hide'. 'あばかれん' is heard as 暴く, which is also what is done to graves.",
+   "evidence": "「自分の行いが、あばかれんようにするためだ」",
+   "greek": "",
+   "rule": "",
+   "suggestion": "Check 'あばかれん' with a native speaker for a plainer word."
+  },
+  {
+   "id": "F11",
+   "ref": "4",
+   "category": "unclear-who",
+   "severity": "minor",
+   "draft_words": "光が世の中に来とる",
+   "problem": "A person who has not read the Bible hears this as plain daylight, or a light that came with the age. Nothing in these lines says the light is the child from line 1, so the cousin asks 'what light?'. 'とる' also says the light is here now and still here, which is a state, not an event.",
+   "evidence": "「光が世の中に来とる」 with no link to 「その子」.",
+   "greek": "",
+   "rule": "keep images of light and darkness",
+   "suggestion": "Leave as is in the text; a person may want a note."
+  },
+  {
+   "id": "F12",
+   "ref": "2",
+   "category": "tone-light",
+   "severity": "question",
+   "draft_words": "というのも",
+   "problem": "'というのも' opens lines 1, 2 and 5, a written, essay style link that sounds stiff and a bit like a lecture, not family speech. Said three times it is a tic, and in the serious lines 1 and 2 it makes the great claims sound like a footnote.",
+   "evidence": "「というのも」 begins lines 1, 2 and 5.",
+   "greek": "",
+   "rule": "home speech, plain forms",
+   "suggestion": "Ask a Nagoya speaker whether it can be said at home."
+  }
+ ]
+}

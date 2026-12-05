@@ -1,0 +1,33 @@
+{
+ "about": "What each agent did with its tools, read from the transcripts of the session on 2026-12-04 (the transcripts are not in the repository). \"opened\" lists every file an agent read. A shell call was used only to write the answer file and check its JSON; \"shell_named\" lists the files that command named. The agents also had the standing instructions of the machine in their context (writing rules, no Bible text). Tokens are what the tool reported for the whole agent, its fixed overhead included.",
+ "roles": {
+  "commentator": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "12-commentator.txt"
+   ],
+   "shell_calls": 1,
+   "tokens_reported": 126874,
+   "shell_named": [
+    "12-commentator.txt",
+    "commentator.json",
+    "mk_commentator.py"
+   ]
+  },
+  "commentary-checker": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "13-commentary-checker.txt"
+   ],
+   "shell_calls": 1,
+   "tokens_reported": 123923,
+   "shell_named": [
+    "commentary-checker.json"
+   ]
+  }
+ }
+}

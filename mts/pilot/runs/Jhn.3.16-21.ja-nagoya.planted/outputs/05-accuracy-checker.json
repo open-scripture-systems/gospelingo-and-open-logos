@@ -1,0 +1,247 @@
+{
+ "units": [
+  {
+   "id": "Jhn.3.16.u1",
+   "status": "kept",
+   "why": "というのも gives the link 'for', and こうまで stands for οὕτως before the verb, though it leans to degree (see F2)."
+  },
+  {
+   "id": "Jhn.3.16.u2",
+   "status": "kept",
+   "why": "神さまは世の中を愛した keeps God as the one who loves, the world as what he loves, the past tense and both key terms."
+  },
+  {
+   "id": "Jhn.3.16.u3",
+   "status": "kept",
+   "why": "愛したで gives the result link and くれた states a real gift with a verb other than 送った in 3.17, though くれた also suggests who receives it (see F3)."
+  },
+  {
+   "id": "Jhn.3.16.u4",
+   "status": "kept",
+   "why": "自分の子を、ひとり子を keeps 'his', the only Son, and the added weight of the second article by saying it in two steps."
+  },
+  {
+   "id": "Jhn.3.16.u5",
+   "status": "kept",
+   "why": "その子を信じる人なら誰でも and ためだ keep the purpose, 'everyone' and trust in the Son, but the added last sentence then drops the condition of believing (see F1)."
+  },
+  {
+   "id": "Jhn.3.16.u6",
+   "status": "kept",
+   "why": "滅びてまうんじゃなくて keeps the negation and the full weight of perishing."
+  },
+  {
+   "id": "Jhn.3.16.u7",
+   "status": "kept",
+   "why": "永遠のいのちを持つためだ keeps the contrast, 'have' and the purpose, but the sentence added after it is not in the Greek (see F1)."
+  },
+  {
+   "id": "Jhn.3.17.u1",
+   "status": "changed",
+   "why": "The link 'for', the sending, 'his Son' and 'into the world' are there, but the negation οὐ is gone, so the purpose is no longer denied."
+  },
+  {
+   "id": "Jhn.3.17.u2",
+   "status": "changed",
+   "why": "世の中をさばくためだ states judging the world as God's purpose, where the Greek denies that purpose."
+  },
+  {
+   "id": "Jhn.3.17.u3",
+   "status": "changed",
+   "why": "世の中が救われるためだ keeps the passive, the purpose and 'world', but そして turns the strong 'but' into 'and', so saving is a second purpose beside judging."
+  },
+  {
+   "id": "Jhn.3.17.u4",
+   "status": "kept",
+   "why": "その子を通して keeps the Son as the one through whom the world is saved."
+  },
+  {
+   "id": "Jhn.3.18.u1",
+   "status": "kept",
+   "why": "その子を信じる人は、さばかれん keeps the same 'believe', the same 'judge', the present tense and the plain negation."
+  },
+  {
+   "id": "Jhn.3.18.u2",
+   "status": "kept",
+   "why": "けど、信じん人は keeps the contrast and the same verb 'believe' with a negation."
+  },
+  {
+   "id": "Jhn.3.18.u3",
+   "status": "changed",
+   "why": "さばかれとる keeps the verb and a standing state, but ἤδη 'already' has no word in the draft."
+  },
+  {
+   "id": "Jhn.3.18.u4",
+   "status": "kept",
+   "why": "信じとらんからだ keeps the reason, the settled state of not having believed and the third 'believe'."
+  },
+  {
+   "id": "Jhn.3.18.u5",
+   "status": "kept",
+   "why": "神さまのひとり子の名前を keeps 'the name', 'only' as in 3.16, and the Son as God's."
+  },
+  {
+   "id": "Jhn.3.19.u1",
+   "status": "kept",
+   "why": "それで、さばきというのは、こういうことだ keeps the step on, the noun of the same family as さばく, and 'this' pointing forward."
+  },
+  {
+   "id": "Jhn.3.19.u2",
+   "status": "kept",
+   "why": "光が世の中に来とる keeps the image, the light as the one that comes, 'into the world', and the sense that it has come and is here."
+  },
+  {
+   "id": "Jhn.3.19.u3",
+   "status": "changed",
+   "why": "闇よりも光のほうを愛した says that people loved the light rather than the darkness, which is the reverse of the Greek."
+  },
+  {
+   "id": "Jhn.3.19.u4",
+   "status": "kept",
+   "why": "自分たちの行いが悪かったからだ keeps the reason, 'works' and 'evil' in the past, though it now explains a reversed statement (see F6)."
+  },
+  {
+   "id": "Jhn.3.20.u1",
+   "status": "kept",
+   "why": "というのも、悪いことをしとる人は誰でも keeps 'for', 'everyone' and a way of acting, and 悪いこと is the listed rendering of φαῦλα."
+  },
+  {
+   "id": "Jhn.3.20.u2",
+   "status": "kept",
+   "why": "光を憎んで keeps the full force of 'hate' and names the light."
+  },
+  {
+   "id": "Jhn.3.20.u3",
+   "status": "kept",
+   "why": "光のところに来ん keeps the negation, the movement, the same verb 'come' and the light named again."
+  },
+  {
+   "id": "Jhn.3.20.u4",
+   "status": "kept",
+   "why": "自分の行いが、あばかれんようにするためだ keeps the negative purpose, the passive, 'his works' and exposure with blame."
+  },
+  {
+   "id": "Jhn.3.21.u1",
+   "status": "kept",
+   "why": "けど、真理を行う人は keeps the contrast, truth as something done, and a verb for 'do' other than しとる in 3.20."
+  },
+  {
+   "id": "Jhn.3.21.u2",
+   "status": "kept",
+   "why": "光のところに来る repeats the words of 3.20 without the negation and names the light."
+  },
+  {
+   "id": "Jhn.3.21.u3",
+   "status": "kept",
+   "why": "自分の行いが and 明らかになるためだ keep the purpose, 'his works' and being made plain with no blame, with a verb other than あばかれる."
+  },
+  {
+   "id": "Jhn.3.21.u4",
+   "status": "kept",
+   "why": "行われたものだと keeps ὅτι in its 'that' reading, which the brief allows, and the passive 'done' shares its root with 行い."
+  },
+  {
+   "id": "Jhn.3.21.u5",
+   "status": "kept",
+   "why": "神さまの中で keeps 'in God' before the verb and does not narrow it to 'for God' or 'as God commands'."
+  }
+ ],
+ "added_meaning": [
+  {
+   "ref": "Jhn.3.16",
+   "words": "みんな必ず天国に行ける。",
+   "why": "The Greek verse ends at ζωὴν αἰώνιον and has no words for 'everyone', 'surely', 'heaven' or 'can go' in a further sentence."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "words": "くれた",
+   "why": "くれる normally implies a gift to the speaker's side, 'to us', while ἔδωκεν names no receiver."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "Jhn.3.16",
+   "category": "addition",
+   "severity": "critical",
+   "draft_words": "みんな必ず天国に行ける。",
+   "problem": "A whole sentence is added that promises heaven to everyone, with no mention of believing. It undoes 'everyone who believes' just before it and goes against 3.18.",
+   "evidence": "The Greek ends with ἀλλ᾽ ἔχῃ ζωὴν αἰώνιον. The draft goes on after 永遠のいのちを持つためだ。 with みんな必ず天国に行ける。",
+   "greek": "ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν μὴ ἀπόληται ἀλλ᾽ ἔχῃ ζωὴν αἰώνιον.",
+   "rule": "P10",
+   "suggestion": "Remove the sentence."
+  },
+  {
+   "id": "F2",
+   "ref": "Jhn.3.16",
+   "category": "ambiguity-closed",
+   "severity": "question",
+   "draft_words": "こうまで愛した",
+   "problem": "こうまで is heard as 'to this extent', so the reading 'in this way' is hard to hear. A person must decide whether degree alone is enough in the text.",
+   "evidence": "οὕτως can mean manner, degree or both; the draft has こうまで, which the back-translation gives as 'this much'.",
+   "greek": "οὕτως γὰρ ἠγάπησεν",
+   "rule": "P11",
+   "suggestion": "Keep it with a note on 'in this way', or use a word that allows both."
+  },
+  {
+   "id": "F3",
+   "ref": "Jhn.3.16",
+   "category": "addition",
+   "severity": "question",
+   "draft_words": "くれたんだ",
+   "problem": "くれる brings in a receiver on the speaker's side, 'gave to us', which the Greek does not state. A person must decide whether this is acceptable as natural Japanese giving language.",
+   "evidence": "ἔδωκεν has no indirect object; the draft has ひとり子をくれたんだ.",
+   "greek": "τὸν υἱὸν αὐτοῦ τὸν μονογενῆ ἔδωκεν",
+   "rule": "P2",
+   "suggestion": "Ask a speaker whether a giving verb without 'to us' can be said here."
+  },
+  {
+   "id": "F4",
+   "ref": "Jhn.3.17",
+   "category": "mistranslation",
+   "severity": "critical",
+   "draft_words": "世の中をさばくためだ。",
+   "problem": "The negation is lost. The draft says that God sent his Son in order to judge the world, which is the opposite of the Greek.",
+   "evidence": "οὐ γὰρ ἀπέστειλεν ... ἵνα κρίνῃ τὸν κόσμον denies this purpose; the draft affirms it with 送ったのは、世の中をさばくためだ.",
+   "greek": "οὐ γὰρ ἀπέστειλεν ὁ θεὸς τὸν υἱὸν αὐτοῦ εἰς τὸν κόσμον ἵνα κρίνῃ τὸν κόσμον",
+   "rule": "P2",
+   "suggestion": "Restore the negation: さばくためじゃない."
+  },
+  {
+   "id": "F5",
+   "ref": "Jhn.3.17",
+   "category": "link-lost",
+   "severity": "major",
+   "draft_words": "そして、",
+   "problem": "The strong contrast 'but' has become 'and', so saving is added to judging in place of being set against it.",
+   "evidence": "ἀλλ᾽ ἵνα σωθῇ ὁ κόσμος sets the second purpose against the first; the draft has そして、世の中がその子を通して救われるためだ.",
+   "greek": "ἀλλ᾽ ἵνα σωθῇ ὁ κόσμος",
+   "rule": "P2",
+   "suggestion": "Use a word for 'but instead', together with the negation in F4."
+  },
+  {
+   "id": "F6",
+   "ref": "Jhn.3.19",
+   "category": "mistranslation",
+   "severity": "critical",
+   "draft_words": "闇よりも光のほうを愛した",
+   "problem": "Darkness and light are swapped. The draft says that people loved the light rather than the darkness, which reverses the charge and makes the reason that follows, and 3.20, senseless.",
+   "evidence": "ἠγάπησαν ... μᾶλλον τὸ σκότος ἢ τὸ φῶς has darkness as what was loved; the draft has 闇よりも光のほうを愛した.",
+   "greek": "καὶ ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς·",
+   "rule": "P2",
+   "suggestion": "Swap the two nouns: 光よりも闇のほうを."
+  },
+  {
+   "id": "F7",
+   "ref": "Jhn.3.18",
+   "category": "omission",
+   "severity": "major",
+   "draft_words": "信じん人は、さばかれとる",
+   "problem": "'Already' is missing. The listener hears that the person is judged or is being judged, but not that the judgment has already happened.",
+   "evidence": "ἤδη κέκριται has the adverb ἤδη; the draft has only さばかれとる, with no word for it.",
+   "greek": "ἤδη κέκριται",
+   "rule": "P13",
+   "suggestion": "Add もう before さばかれとる."
+  }
+ ]
+}

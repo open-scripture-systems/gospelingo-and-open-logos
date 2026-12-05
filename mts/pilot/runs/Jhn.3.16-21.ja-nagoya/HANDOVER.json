@@ -1,0 +1,208 @@
+{
+ "id": "ja-nagoya.Jhn.3.16-21",
+ "passage": "Jhn.3.16-21",
+ "language": {
+  "code": "ja",
+  "name": "Japanese, Nagoya speech",
+  "direction": "ltr",
+  "dialect": "ja-nagoya"
+ },
+ "label": {
+  "native": "これは機械の下書きです。人はまだ確かめていません。聖書本文ではありません。おかしいところを教えてください。",
+  "en": "A machine draft. No person has checked it yet. It is not Scripture. Please tell us what is wrong."
+ },
+ "status": "machine draft, not checked by people",
+ "human_review": "none",
+ "origin": "model-draft",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-04",
+ "base_text": "Byzantine text (Robinson-Pierpont 2005 order), words as tagged in STEPBible TAGNT, CC BY 4.0",
+ "licence_of_the_draft": "not decided. The roles that wrote it got the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. The dialect reference they got restates single facts, with credit, from papers, a grammar atlas with research terms and Wikipedia (CC BY-SA). Someone who knows licences should look before a text is called CC0.",
+ "run": "mts/pilot/runs/Jhn.3.16-21.ja-nagoya",
+ "withheld": true,
+ "withheld_because": [
+  {
+   "id": "doctrine-reader-1",
+   "why": "doctrine-reader, Jhn.3.16: In everyday Japanese その子 is how people say 'that child' or 'that kid'. Heard aloud, the clause can mean trusting what some child says, and the one to be believed in no longer sounds like the Son of God."
+  },
+  {
+   "id": "doctrine-reader-3",
+   "why": "doctrine-reader, Jhn.3.18: This is the same wording as in 3:16, but here it opens the verse. Read or quoted alone, it says that whoever believes 'that child' is not judged, and who the child is comes only two sentences later."
+  },
+  {
+   "id": "doctrine-reader-4",
+   "why": "doctrine-reader, Jhn.3.21: 神さまの中で can be heard as 'among the gods', as in comparing one god with others. It can also be heard as 'inside God's mind'. The first hearing goes directly against the one God."
+  },
+  {
+   "id": "adversarial-reader-1",
+   "why": "adversarial-reader, Jhn.3.18: At a family table a grandmother hears: those who do not believe, such as dead ancestors and relatives who never believed, are already condemned. 'もう' and 'とる' state a finished verdict flatly, with no sign that the door is open. It sounds like a threat from the speaker, not a fact about the person who refuses."
+  },
+  {
+   "id": "doctrine-reader-10",
+   "why": "doctrine-reader, Jhn.3.16: 'Christ' is not in this verse and ひとり子 is strong, but その子を信じる人 can be heard as 'whoever believes that child', which hides the title Son."
+  },
+  {
+   "id": "doctrine-reader-12",
+   "why": "doctrine-reader, Jhn.3.17: 'Christ' is not in this verse, and the Son is only 自分の子 and その子 here, which can be heard as any parent's child and not as a title."
+  },
+  {
+   "id": "doctrine-reader-14",
+   "why": "doctrine-reader, Jhn.3.18: 神さまのひとり子 keeps the title Son of God at the end of the verse, but the verse opens with その子を信じる人, which read alone can mean 'whoever believes that child'."
+  },
+  {
+   "id": "doctrine-reader-15",
+   "why": "doctrine-reader, Jhn.3.21: 神さまの中で can be heard as 'among the gods', because Japanese has no plural here and の中で often means 'among'."
+  }
+ ],
+ "checker_findings_judged_not_a_bar": [],
+ "numbers": {
+  "meaning_units": 29,
+  "units_by_status_first_draft": {
+   "changed": 4,
+   "kept": 25
+  },
+  "findings_by_role": {
+   "shape-and-terms": 1,
+   "back-translator": 20,
+   "accuracy-checker": 13,
+   "doctrine-reader": 25,
+   "adversarial-reader": 12,
+   "dialect-checker": 15
+  },
+  "findings": 86,
+  "editor_decisions": {
+   "not-a-problem": 21,
+   "open-disagreement": 65
+  },
+  "verses_edited": 0,
+  "open_disagreements": 12,
+  "script_counts_first_draft": {
+   "key_term_places": 42,
+   "key_term_places_kept": 42,
+   "linking_words": 21,
+   "linking_words_not_found": 0,
+   "added_spans": 0,
+   "characters": 341,
+   "dialect_forms": 18,
+   "dialect_forms_sourced": 16,
+   "dialect_forms_unsure": 2,
+   "dialect_marker_hits": 0
+  },
+  "script_counts_after_editor": {
+   "key_term_places": 42,
+   "key_term_places_kept": 42,
+   "linking_words": 21,
+   "linking_words_not_found": 0,
+   "added_spans": 0,
+   "characters": 341,
+   "dialect_forms": 18,
+   "dialect_forms_sourced": 16,
+   "dialect_forms_unsure": 2,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 7,
+   "negatives_found_in_draft": 7
+  },
+  "script_findings_after_editor": 1,
+  "answers_refused": 0,
+  "models": [
+   "claude-opus-5-5",
+   "claude-sonnet-5-5"
+  ],
+  "longest_run_shared_with_an_existing_text_in_characters": {
+   "bungo": 4,
+   "jpnm": 10,
+   "kougo": 8
+  },
+  "for_comparison_longest_run_two_published_texts_share": {
+   "bungo and jpnm": 5,
+   "bungo and kougo": 5,
+   "jpnm and kougo": 11
+  },
+  "open_choices_the_drafter_listed_itself": 33,
+  "dialect_forms_by_status_first_draft": {
+   "shared-with-neighbors": 9,
+   "described-for-this-place": 1
+  }
+ },
+ "unsure_words": [
+  {
+   "ref": "Jhn.3.17",
+   "form": "送った",
+   "standard": "送った",
+   "why": "A standard form, not a dialect form; listed only because God is the subject, so that a speaker can choose (Q5).",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "form": "あばかれんように",
+   "standard": "あばかれないように",
+   "why": "Built from the plain negative ん with the standard ように; the reference gives it only as an inference.",
+   "says": "drafter: no source"
+  }
+ ],
+ "questions_for_people": [
+  {
+   "id": "D1",
+   "ref": "Jhn.3.16",
+   "question": "「その子を信じる人」と聞いて、だれのことを思いうかべますか。神さまの子だと分かりますか、それとも近所の小さい子のように聞こえますか。"
+  },
+  {
+   "id": "D2",
+   "ref": "Jhn.3.16",
+   "question": "親が大事なひとり子を差し出すという重い話で、「ひとり子をくれたんだ」は軽く聞こえますか。家で話すなら、「くれた」と「与えた」のどちらを使いますか。"
+  },
+  {
+   "id": "D3",
+   "ref": "Jhn.3.16",
+   "question": "「神さまは世の中をこうまで愛したで」は、どう聞こえますか。「こんなに愛したので」ですか、「こんなふうに愛したので」ですか、それともふだん言わない、分かりにくい言い方ですか。"
+  },
+  {
+   "id": "D4",
+   "ref": "Jhn.3.16",
+   "question": "「滅びてまう」と「滅びる」では、どちらが重く聞こえますか。「滅びてまう」は、運が悪かったという感じに聞こえますか。"
+  },
+  {
+   "id": "D5",
+   "ref": "Jhn.3.16",
+   "question": "ここの「神さま」を聞いて、すべてを造ったただひとりの神だと思いますか、それとも神社などの神さまのひとりだと思いますか。16節にある説明の注だけで足りますか。"
+  },
+  {
+   "id": "D6",
+   "ref": "Jhn.3.16",
+   "question": "「神さまは世の中を愛した」と聞いて、何を愛したと思いますか。すべての人ですか、人も物もふくむ世界ぜんぶですか、それとも今の社会のことですか。"
+  },
+  {
+   "id": "D7",
+   "ref": "Jhn.3.17",
+   "question": "文字を見ないで「世の中をさばくためじゃない」と聞いて、すぐに意味が分かりましたか。「さばく」はどういう意味だと思いましたか。"
+  },
+  {
+   "id": "D8",
+   "ref": "Jhn.3.18",
+   "question": "「信じん人は、もうさばかれとる」は、「もう決まっていて、今もそのままだ」と聞こえますか。家族に言うとき、おどしているように聞こえますか。"
+  },
+  {
+   "id": "D9",
+   "ref": "Jhn.3.19",
+   "question": "「自分たちの行いが悪かったからだ」は、どのくらい重く聞こえますか。「少し行儀が悪い」くらいですか、「本当に悪いことをしていた」ですか、それとも家族をしかっているようにきつく聞こえますか。"
+  },
+  {
+   "id": "D10",
+   "ref": "Jhn.3.21",
+   "question": "21節の「自分の行いが、神さまの中で行われたものだと明らかになるためだ」を、自分の言葉で言い直すとどうなりますか。"
+  },
+  {
+   "id": "D11",
+   "ref": "Jhn.3.21",
+   "question": "「真理を行う人」「光を憎む」「行いがあばかれる」の中で、家では言わない言い方はどれですか。言わないものは、同じ重さのまま何と言いますか。"
+  },
+  {
+   "id": "D12",
+   "ref": "Jhn.3.16",
+   "question": "全体を声に出して読んで、名古屋の同じ一人の人が家で話しているように聞こえない所はどこですか（たとえば「というのも」「ためだ」「そして人々は」）。そこは、自分なら何と言いますか。"
+  }
+ ],
+ "verses": [],
+ "standard_text": null,
+ "local_guide": null
+}
