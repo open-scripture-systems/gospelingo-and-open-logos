@@ -57,6 +57,9 @@ verses present.
   as an MTS pilot. Verse coverage is then counted against the scope, not against every book the text touches.
   (Added 2026-11-25 for the MTS pilot; the bench session wrote it into the pilot's metadata copies.)
 
+- `dialect`: optional, the id of a file in `mts/dialects/` for a home-language text. `standard_target`: the target it is laid beside.
+  `passage_checks`: list of passages in `bench/groundtruth/passages/` that people answer for it. (Added 2026-12-04.)
+
 ## 3. Output
 
 `python3 -m bench.run <id> [<id> ...]` writes `bench/text/results/<id>.json` and `bench/text/results/summary.json`: scores,

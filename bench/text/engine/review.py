@@ -24,11 +24,20 @@ import json
 import os
 import sys
 
-from . import textio
+from . import passage_checks, textio
 
 SETS = {'creeds': 'creeds.json', 'cross': 'cross.json'}
 ANSWERS = ('yes', 'no', 'ambiguous', 'na')
 DRAFT_LABEL = 'AI draft: no person has reviewed this check yet'
+
+
+def ground_truth(name):
+    """'creeds', 'cross', or a passage such as 'Jhn.3.16-21' (bench/groundtruth/passages)."""
+    return textio.load_json(SETS[name]) if name in SETS else passage_checks.load(name)
+
+
+def passages():
+    return sorted(f[:-5] for f in os.listdir(passage_checks.FOLDER) if f.endswith('.json')) if os.path.isdir(passage_checks.FOLDER) else []
 
 
 def hint_found(item, language, text):
@@ -42,14 +51,14 @@ def hint_found(item, language, text):
 def build_rows(targets, texts, which=('creeds', 'cross')):
     rows = []
     for s in which:
-        gt = textio.load_json(SETS[s])
+        gt = ground_truth(s)
         for item in gt['items']:
             for meta in targets:
                 rec = texts[meta['id']].get(item['ref']) if texts.get(meta['id']) else None
                 t = (rec or {}).get('text', '')
                 rows.append({
                     'set': s, 'item': item['id'], 'ref': item['ref'],
-                    'theme_or_articles': item.get('theme') or ' '.join(item.get('articles', [])),
+                    'theme_or_articles': item.get('theme') or item.get('kind') or ' '.join(item.get('articles', [])),
                     'keep': item['keep'],
                     'allowed_ambiguity': item.get('ambiguous_ok') or item.get('text_critical') or '',
                     'target': meta['id'], 'text': t, 'present': bool(t),
@@ -83,8 +92,8 @@ def import_sheet(path, reviews_dir=None, reviewer=None, date=None, dry_run=False
     reviews_dir = reviews_dir or textio.REVIEWS
     date = date or datetime.date.today().isoformat()
     known = {}
-    for s_, fn in SETS.items():
-        for item in textio.load_json(fn)['items']:
+    for s_ in list(SETS) + passages():
+        for item in ground_truth(s_)['items']:
             known[item['id']] = item
     problems, per_target = [], {}
     with open(path, encoding='utf8', newline='') as f:
@@ -138,7 +147,7 @@ def main(argv=None):
     ap.add_argument('--reviewer', default=None)
     ap.add_argument('--date', default=None)
     ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--set', default='all', choices=['creeds', 'cross', 'all'])
+    ap.add_argument('--set', default='all', help='creeds, cross, all (both), or a passage such as Jhn.3.16-21')
     ap.add_argument('--private', action='store_true', help='include all text; writes under data/bench-texts/review/')
     ap.add_argument('--out', default=None)
     a = ap.parse_args(argv)
@@ -156,6 +165,8 @@ def main(argv=None):
     for m in targets:
         p = textio.text_path(m['id'])
         texts[m['id']] = textio.load_text(p) if os.path.exists(p) else {}
+    if a.set not in ('all',) + tuple(SETS) + tuple(passages()):
+        ap.error('--set must be all, %s or a passage: %s' % (', '.join(SETS), ', '.join(passages())))
     which = ('creeds', 'cross') if a.set == 'all' else (a.set,)
     rows = build_rows(targets, texts, which)
     name = 'review-%s-%s.csv' % (a.set, '-'.join(a.ids))

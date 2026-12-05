@@ -50,3 +50,7 @@ faithfulness (unlinked content words, bracketed additions, length outliers), the
 `scripts/bench_section.py`, a draft-numbers section for the Translation Benchmark page that is switched off
 (`SHOW_BENCH_RESULTS = False`). `RUBRIC.md` lists what each dimension measures today, what is human only, and what was
 searched and reused.
+
+Engine 0.3.0 (2026-12-04) adds what a text in a home language needs (`RUBRIC.md`, "Texts in a home language or dialect"): passage checks that one
+person answers for that text and for a standard text, naturalness answered by speakers only (`engine/dialect.py`, `text/ratings/`), and pointers
+to forms of another place or of caricature. No total and no naturalness number is computed. Results of other targets were not rerun.

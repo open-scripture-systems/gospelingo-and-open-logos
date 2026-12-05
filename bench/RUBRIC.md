@@ -1,6 +1,6 @@
 # Biblical Benchmark (BB): rubric
 
-Version 0.2, 2026-11-28 (0.1 was 2026-11-25). Draft written by an AI tool for the people who keep OSS; every method and every ground-truth
+Version 0.3, 2026-12-04 (0.2 was 2026-11-28, 0.1 was 2026-11-25). Draft written by an AI tool for the people who keep OSS; every method and every ground-truth
 item is open to correction by them.
 
 BB is one family with two benchmarks (Kentaro's decision, 2026-11-25) on one shared ground-truth layer
@@ -85,7 +85,7 @@ there is no measure yet. A dash in the results table is "not measured", never ze
 | 1 Readability | English: Flesch-Kincaid grade, words per sentence, rare-word share (NGSL). Japanese: kanji ratio, characters per sentence, non-joyo share, **new in 0.2:** mean run length per script (kanji, hiragana, katakana), tooten per sentence, and the Tateisi RS index (relative only) | read-aloud tests with real readers | a Japanese word-frequency rarity share (no shippable open list); a measure fitted to Bible texts |
 | 2 Usability | verse numbering complete, marks added words, open licence, source known | layout, notes, study helps, print and app | any use of the text in practice |
 | 3 Original context | 25 context markers (standard name kept or not) | whether history is kept and explained | a larger marker set (25 verses is small) |
-| 4 Target context | archaic-form share (English), classical-form markers (Japanese) | naturalness ratings by native readers | any measure of idiom or register |
+| 4 Target context | archaic-form share (English), classical-form markers (Japanese); **new in 0.3, dialect targets only:** mixing pointers | naturalness ratings by native readers (0.3: a sheet and an import for speakers of a dialect) | any measure of idiom or register |
 | 5 Possible doctrinal error | none, by design | 43 creed and 30 cross checks: **every answer is unrated**; sheet flow and import built in 0.2 | the checks are themselves an AI draft that no person has reviewed |
 | 6 Faithfulness | verse coverage, marked additions, alignment coverage (BSB, ULT, UST); **new in 0.2:** unlinked Greek content words (BSB, ULT, UST), bracketed additions (BSB), length outliers per Greek word (every NT text) | verse by verse against Greek and Hebrew | omission and addition counts for WEB, KJV and the Japanese texts (no open alignment); the OT; the Kougo-yaku draft alignment is not used |
 
@@ -273,6 +273,33 @@ Automatic:
   unreviewed machine draft that must not be published, so BB does not use it.
 
 Human (unrated in 0.1): verse-by-verse comparison with the Greek and Hebrew on the sample.
+
+## Texts in a home language or dialect (added in 0.3)
+
+A text such as a Nagoya draft needs three things the six dimensions do not ask. They are reported in the result under
+`target_context.dialect` and `faithfulness.passage_checks`, only for a target whose metadata names a `dialect`, and in a table
+of their own. They are never added to each other or to anything else.
+
+| Question | How | Who |
+|---|---|---|
+| Does it say the same as the standard text? | **Passage checks** (`groundtruth/passages/<passage>.json`): the small units of meaning in the Greek, the words the author repeats, the images, and questions a listener should be able to answer. One person answers the same items for the home-language text and for the standard text named in `standard_target`, so a difference shows piece by piece. | people |
+| Would people here say it? | **Naturalness**: a speaker marks each verse "I would say it", "I would say it but it is odd", "I would not say it" or "it makes me laugh" on the sheet from `mts/family_pages.py`. The sheet carries a hash of each wording, so an answer about an older draft is refused. BB counts speakers and answers and lists verses where speakers differ. There is no average. | speakers only |
+| Is it one place, and not a stage voice? | **Mixing pointers**: forms that published descriptions give for another place, for caricature, or as respectful speech, each with verse and source (`mts/dialects/<id>.json`). Forms shared by neighbors are never counted. | a script points, a speaker decides |
+
+Why so little is automatic. No open measure of dialect naturalness was found, and the descriptions of Nagoya speech are thin: the national
+grammar atlas has one Nagoya speaker, born in 1901. A model's opinion about naturalness would be the opinion of text it was trained on, much of
+it jokes. Similarity to the standard text would reward a dialect text for being standard. Counting dialect forms would reward caricature, so there
+is no minimum and more is not better. What the model roles of an MTS run say about a draft stays in that run's folder and is not a BB result.
+
+Run it for a target:
+
+    python3 -m bench.run mts-nagoya-jhn3
+    python3 -m bench.text.engine.review mts-nagoya-jhn3 jpnm --set Jhn.3.16-21     # the two texts side by side, for one person
+    python3 -m bench.text.engine.dialect mts-nagoya-jhn3 answers.txt --dry-run     # what a speaker marked on the sheet
+
+Weak points: the 29 units of John 3:16-21 were written by a model and no person has reviewed them; one passage says little about a language;
+speakers who know the verse from church may judge the wording by memory; patterns miss accent, which is the surest sign of a speaker and does not
+show in writing.
 
 ## BB-Screen (planned)
 

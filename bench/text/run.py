@@ -15,9 +15,9 @@ import os
 import re
 import sys
 
-from .engine import faithfulness, readability, refs, textio
+from .engine import dialect, faithfulness, passage_checks, readability, refs, textio
 
-ENGINE_VERSION = '0.2.0'
+ENGINE_VERSION = '0.3.0'
 DIMENSIONS = ['readability', 'usability', 'original_context', 'target_context', 'possible_heresy', 'faithfulness']
 
 
@@ -95,8 +95,8 @@ def context_markers(meta, text):
             'missed_refs': missed, 'absent_refs': absent}
 
 
-def human_reviews(tid, set_name):
-    gt = textio.load_json(set_name + '.json')
+def human_reviews(tid, set_name, gt=None):
+    gt = gt or textio.load_json(set_name + '.json')
     ids = {i['id'] for i in gt['items']}
     path = os.path.join(textio.REVIEWS, tid + '.json')
     answers = {}
@@ -131,6 +131,16 @@ def human_reviews(tid, set_name):
         'items_answered_no': sorted(said_no),
         'reviewers_disagree': sorted(disagree),
     }
+
+
+def answered_by(tid, passage):
+    """{(item, reviewer)} of the passage checks answered for a text."""
+    path = os.path.join(textio.REVIEWS, tid + '.json')
+    if not os.path.exists(path):
+        return set()
+    ids = {i['id'] for i in passage_checks.load(passage)['items']}
+    with open(path, encoding='utf8') as f:
+        return {(a['item'], a.get('reviewer')) for a in json.load(f).get('reviews', []) if a.get('item') in ids}
 
 
 def unrated(what):
@@ -216,6 +226,22 @@ def run_one(tid, db, texts_dir):
             },
         },
     }
+    for passage in meta.get('passage_checks', []):
+        block = human_reviews(tid, 'passage', passage_checks.load(passage))
+        block['set_status'] = passage_checks.load(passage)['status']
+        result['dimensions']['faithfulness'].setdefault('passage_checks', {})[passage] = block
+    if meta.get('dialect'):
+        dialect_block = {'mixing': dialect.mixing(text, dialect.load_dialect(meta['dialect'])),
+                         'naturalness': dialect.naturalness(tid, text)}
+        std = meta.get('standard_target')
+        if std:
+            dialect_block['meaning_agreement'] = {
+                'method': 'human only: one person answers the same passage checks for this text and for the standard text; only items the same person answered for both can be compared',
+                'standard_target': std,
+                'this_text': {p: human_reviews(tid, 'passage', passage_checks.load(p))['answered'] for p in meta.get('passage_checks', [])},
+                'standard_text': {p: human_reviews(std, 'passage', passage_checks.load(p))['answered'] for p in meta.get('passage_checks', [])},
+                'answered_for_both_by_the_same_person': {p: len(answered_by(tid, p) & answered_by(std, p)) for p in meta.get('passage_checks', [])}}
+        result['dimensions']['target_context']['dialect'] = dialect_block
     return result
 
 
@@ -278,6 +304,24 @@ def summary_row(r):
     return row
 
 
+def dialect_lines(results):
+    """A table of its own for home-language texts: counts beside each other, no share, no score, no order."""
+    rs = [r for r in results if _g(r, 'dimensions', 'target_context', 'dialect')]
+    if not rs:
+        return []
+    out = ['## Home-language texts', '', 'Pointers are places for a speaker to look at. Naturalness is answered by speakers only. Nothing here is added up.', '',
+           '| id | dialect | verses | forms of another place | caricature pointers | respect pointers | speakers | verses a speaker answered | '
+           'passage checks answered (this text / standard text) |', '|' + '---|' * 9]
+    for r in rs:
+        d = r['dimensions']['target_context']['dialect']
+        c, n, m = d['mixing']['count_by_kind'], d['naturalness'], d.get('meaning_agreement')
+        agree = '; '.join('%s %d / %d' % (p, m['this_text'][p], m['standard_text'][p]) for p in m['this_text']) if m else 'no standard text named'
+        out.append('| %s | %s | %d | %d | %d | %d | %d (%s) | %d of %d | %s |' % (
+            r['id'], d['mixing']['dialect'], d['mixing']['verses_read'], c['other-place'], c['caricature'], c['respect'],
+            n['speakers'], n['status'], n['verses_answered'], n['verses'], agree))
+    return out + ['']
+
+
 PERCENT = ('coverage', 'share', 'ratio', 'kept')
 
 
@@ -331,6 +375,7 @@ def write_summary(results_dir):
         for r in rs:
             lines.append('| ' + ' | '.join(_f(r.get(h), h) for h in head) + ' |')
         lines.append('')
+    lines += dialect_lines(results)
     with open(os.path.join(results_dir, 'summary.md'), 'w', encoding='utf8') as f:
         f.write('\n'.join(lines))
     return summary

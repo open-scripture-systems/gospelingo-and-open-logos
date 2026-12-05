@@ -1,6 +1,6 @@
 # Biblical Benchmark: summary
 
-Engine 0.2.0, generated 2026-11-28. Scores and references only; see bench/RUBRIC.md for every method.
+Engine 0.3.0, generated 2026-12-04. Scores and references only; see bench/RUBRIC.md for every method.
 
 Scores are shown side by side, never added into one number: each dimension is a trade-off a reader or a church weighs. Compare readability only within one language and one testament, on the fixed passage sample. Human-rated parts are marked unrated until people answer them. Coverage of a partial text is counted against its declared scope.
 
@@ -24,5 +24,14 @@ Scores are shown side by side, never added into one number: each dimension is a 
 | bungo | full | 100.0% | 100.0% | 223/223 | 32.7% | 36.2 | 16.7% | 54.5 | 27.3% | 23.9% | 1.2 | 2.0 | 71.2 | 100.0% | n/a | n/a | n/a | 60 | unrated (0/43 answered) | unrated (0/30 answered) |
 | jpnm | full | 99.9% | 100.0% | 223/223 | 24.7% | 25.7 | 0.7% | 0.0 | 27.2% | 1.1% | 1.2 | 1.2 | 81.6 | 100.0% | n/a | n/a | n/a | 43 | unrated (0/43 answered) | unrated (0/30 answered) |
 | kougo | full | 100.0% | 100.0% | 223/223 | 20.5% | 34.4 | 0.3% | 0.0 | 20.0% | 0.7% | 1.2 | 2.3 | 78.5 | 96.0% | n/a | n/a | n/a | 57 | unrated (0/43 answered) | unrated (0/30 answered) |
+| mts-nagoya-jhn3 | partial (6 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | mts-pilot-ja-seeker | partial (37 verses) | 100.0% | n/a | 14/223 | 15.6% | 21.5 | 0.0% | 0.0 | n/a | n/a | n/a | n/a | n/a | n/a | 1.0% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | stepano | partial (3078 verses) | 100.0% | 100.0% | 37/223 | n/a | n/a | n/a | n/a | 30.1% | 1.0% | n/a | n/a | n/a | 100.0% | n/a | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+
+## Home-language texts
+
+Pointers are places for a speaker to look at. Naturalness is answered by speakers only. Nothing here is added up.
+
+| id | dialect | verses | forms of another place | caricature pointers | respect pointers | speakers | verses a speaker answered | passage checks answered (this text / standard text) |
+|---|---|---|---|---|---|---|---|---|
+| mts-nagoya-jhn3 | ja-nagoya | 6 | 0 | 0 | 0 | 0 (unrated) | 0 of 6 | Jhn.3.16-21 0 / 0 |
