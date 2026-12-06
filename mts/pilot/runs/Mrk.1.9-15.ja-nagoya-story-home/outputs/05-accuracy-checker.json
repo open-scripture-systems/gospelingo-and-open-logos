@@ -1,0 +1,188 @@
+{
+ "units": [
+  {
+   "id": "Mrk.1.9.u1",
+   "status": "kept",
+   "why": "そのころのことだわ ties the scene back to the time just told (John's work) and opens a new event. The back-translation 'Those were the times' is looser than the Japanese, but そのころ points back, so the time link is heard."
+  },
+  {
+   "id": "Mrk.1.9.u2",
+   "status": "kept",
+   "why": "イエスがガリラヤのナザレから来て: Jesus as subject, both place names, and the verb 来る, which returns in verse 6 (ガリラヤに来て)."
+  },
+  {
+   "id": "Mrk.1.9.u3",
+   "status": "kept",
+   "why": "ヨハネから洗礼を受けた keeps Jesus as the one who receives and John as the agent. ヨルダン［川］で gives the place, and 水から上がって in the next verse picks up the water."
+  },
+  {
+   "id": "Mrk.1.10.u1",
+   "status": "kept",
+   "why": "すぐ is there, and 上がってくる / 降りてくる keeps the up and down pairing. 上がってくるとすぐ is heard as 'as soon as he came up', a shade later than the Greek 'while coming up' (see finding F2)."
+  },
+  {
+   "id": "Mrk.1.10.u2",
+   "status": "kept",
+   "why": "天が引き裂かれていって keeps the violent tearing, the action seen as it happens, and no agent. The same 天 returns in verse 3 as the source of the voice."
+  },
+  {
+   "id": "Mrk.1.10.u3",
+   "status": "unclear",
+   "why": "The dove, the comparison (のように) and the downward movement onto Jesus are kept. But bare 霊 has no mark of 'the Spirit'; the back-translator heard 'a spirit', and at home 霊 alone can be heard as a ghost (see finding F1)."
+  },
+  {
+   "id": "Mrk.1.11.u1",
+   "status": "kept",
+   "why": "天から声がした: a real voice out of the same 天 that was torn, speaker not named."
+  },
+  {
+   "id": "Mrk.1.11.u2",
+   "status": "kept",
+   "why": "おまえはわたしの子だ is direct second person address in the present, with the speaker's 'my'. 愛する［子］ keeps 'the beloved' as a second phrase beside 'my Son'. 子 is the listed key term; the back-translation's 'child' is a gloss of the same word."
+  },
+  {
+   "id": "Mrk.1.11.u3",
+   "status": "kept",
+   "why": "わたしが喜んどる［子］だ keeps the speaker's own delight, first person, resting on the Son. The present 喜んどる takes the 'I am well pleased' reading (see finding F4)."
+  },
+  {
+   "id": "Mrk.1.12.u1",
+   "status": "kept",
+   "why": "それからすぐ keeps the second 'immediately'; 霊 is the same word as verse 2, so the link holds; 追い出すんだ keeps the forceful verb and the vivid present; 荒れ野 is the key term repeated in verse 5. ［イエス］ is marked."
+  },
+  {
+   "id": "Mrk.1.13.u1",
+   "status": "kept",
+   "why": "四十日 as a number of days, そこの荒れ野 keeps both 'there' and 'in the wilderness', おって keeps the ongoing stay, and 荒れ野 repeats verse 4."
+  },
+  {
+   "id": "Mrk.1.13.u2",
+   "status": "kept",
+   "why": "サタンに試されとった: passive with Satan as named agent, ongoing (とった). 四十日 at the head of the sentence leaves open whether it goes with the stay or the testing."
+  },
+  {
+   "id": "Mrk.1.13.u3",
+   "status": "kept",
+   "why": "獣 is wild beasts, not livestock, and the second おった keeps the parallel 'he was'. The back-translator heard 'a beast' (singular), and 一緒に leans slightly toward companionship (see finding F3)."
+  },
+  {
+   "id": "Mrk.1.13.u4",
+   "status": "kept",
+   "why": "天使たちが仕えとった: plural angels, ongoing serving, Jesus the one served."
+  },
+  {
+   "id": "Mrk.1.14.u1",
+   "status": "kept",
+   "why": "ヨハネが引き渡されてからのことだ keeps the time order, the bare passive 'handed over' with no agent, the same John, and opens a new stage."
+  },
+  {
+   "id": "Mrk.1.14.u2",
+   "status": "kept",
+   "why": "イエスはガリラヤに来て: same verb 来る and same Galilee as verse 1, Jesus the subject."
+  },
+  {
+   "id": "Mrk.1.14.u3",
+   "status": "kept",
+   "why": "神さまの国の福音を知らせとった keeps 'kingdom' (Byz), God, the good news, and the ongoing proclaiming. 知らせる is the listed key term; the back-translator heard 'proclaimed'."
+  },
+  {
+   "id": "Mrk.1.15.u1",
+   "status": "kept",
+   "why": "そうやって、こう言っとった ties the saying to the proclaiming of verse 6, and the quotation closes at the end of the verse."
+  },
+  {
+   "id": "Mrk.1.15.u2",
+   "status": "kept",
+   "why": "時が満ちたんだ keeps a completed fulfilment with present result and no human agent. The back-translation 'The time has come to fill up' wobbles on it (see finding F5)."
+  },
+  {
+   "id": "Mrk.1.15.u3",
+   "status": "kept",
+   "why": "神さまの国が近づいたんだ: perfect sense, the kingdom as subject, God's own reign, and 神さまの国 repeated from verse 6."
+  },
+  {
+   "id": "Mrk.1.15.u4",
+   "status": "kept",
+   "why": "悔い改めなさい is a command addressed to the hearers, with the full word 悔い改める."
+  },
+  {
+   "id": "Mrk.1.15.u5",
+   "status": "kept",
+   "why": "そして福音を信じなさい: a second command joined by そして, 信じる as listed, and 福音 the same word as verse 6."
+  }
+ ],
+ "added_meaning": [
+  {
+   "ref": "Mrk.1.9",
+   "words": "ヨルダン［川］",
+   "why": "The Greek says only 'the Jordan'. 'River' is true and is marked as added."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "words": "獣と一緒におった",
+   "why": "一緒に ('together with') can add a sense of company or peace that the bare μετά ('with') does not state."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "Mrk.1.10",
+   "category": "softened",
+   "severity": "major",
+   "draft_words": "霊が鳩のように自分の上に降りてくる",
+   "problem": "Bare 霊 does not mark the definite, known Spirit. The back-translator heard 'a spirit', and at a home table 霊 alone can be heard as a ghost. The Spirit as a person beside Father and Son (TRINITY checkpoint) is not carried. The same word in verse 4 then inherits the problem.",
+   "evidence": "Greek τὸ πνεῦμα (with the article); draft 霊; back-translation 'a spirit came down on him like a dove'.",
+   "greek": "τὸ πνεῦμα ὡσεὶ περιστερὰν καταβαῖνον ἐπ᾽ αὐτόν",
+   "rule": "P3 (key term 霊 is fixed, so a person decides); TRINITY checkpoint",
+   "suggestion": "Key-term review by a person, for example 御霊 or ［神さまの］霊."
+  },
+  {
+   "id": "F2",
+   "ref": "Mrk.1.10",
+   "category": "mistranslation",
+   "severity": "minor",
+   "draft_words": "水から上がってくるとすぐ、見たんだ",
+   "problem": "とすぐ is heard as 'as soon as he had come up', placing the vision just after leaving the water; the Greek present participle has him seeing while still coming up.",
+   "evidence": "Greek ἀναβαίνων (present participle) with εὐθὺς on εἶδεν; back-translation 'as soon as he came up out of the water, he saw it'.",
+   "greek": "καὶ εὐθὺς ἀναβαίνων ἀπὸ τοῦ ὕδατος εἶδεν",
+   "rule": "P2",
+   "suggestion": "上がってくるところで、すぐ"
+  },
+  {
+   "id": "F3",
+   "ref": "Mrk.1.13",
+   "category": "ambiguity-closed",
+   "severity": "minor",
+   "draft_words": "それに、獣と一緒におった",
+   "problem": "The back-translator heard one 'beast', and 一緒に leans toward peaceful company. The Greek has wild animals (plural) and says only 'with', leaving danger or peace open.",
+   "evidence": "Greek μετὰ τῶν θηρίων (genitive plural); back-translation 'he was with a beast'.",
+   "greek": "καὶ ἦν μετὰ τῶν θηρίων",
+   "rule": "P2; P11 (the open question goes in a note, not in the text)",
+   "suggestion": "獣らの中におった"
+  },
+  {
+   "id": "F4",
+   "ref": "Mrk.1.11",
+   "category": "ambiguity-closed",
+   "severity": "question",
+   "draft_words": "わたしが喜んどる［子］だ",
+   "problem": "The present-state 喜んどる takes the 'I am well pleased' reading of the aorist; the reading 'whom I took delight in / have chosen' is not open in the text.",
+   "evidence": "Greek εὐδόκησα (aorist); draft 喜んどる (ongoing state).",
+   "greek": "ἐν ᾧ εὐδόκησα",
+   "rule": "P11",
+   "suggestion": "Keep, with a note giving the other reading."
+  },
+  {
+   "id": "F5",
+   "ref": "Mrk.1.15",
+   "category": "ambiguity-closed",
+   "severity": "question",
+   "draft_words": "時が満ちたんだ",
+   "problem": "The idiom is kept word for word. The back-translator rendered it 'The time has come to fill up', so a listener may not hear 'the appointed time is here'. The figures list asks for the meaning to be said, with the literal words in a note.",
+   "evidence": "Greek πεπλήρωται ὁ καιρὸς (perfect passive, appointed time); back-translation 'The time has come to fill up'.",
+   "greek": "πεπλήρωται ὁ καιρὸς",
+   "rule": "P2 (idiom); P3 (key terms 時, 満ちる)",
+   "suggestion": "A person decides whether a note on 時が満ちる is enough."
+  }
+ ]
+}

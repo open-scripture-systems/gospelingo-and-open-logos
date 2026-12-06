@@ -86,7 +86,7 @@ lane. No copyrighted translation is in a prompt, a build or git here.
 3. **A drafter from another model family**, or plain model calls instead of agents. Every role so far is a Claude model.
 4. **Speakers.** No speaker of Nagoya or West Mikawa has marked a draft. Naturalness in BB is empty until one does.
 5. **A reader of Greek** for the eight verses.
-6. **A story passage**, to test narration; John 3 is speech.
+6. **A story passage**, to test narration: done on Mark 1:9-15 (two drafts, narrator in home speech or in standard; [mts/pilot/NARRATION-TEST.md](../mts/pilot/NARRATION-TEST.md)). Speakers have not heard them yet.
 7. **East Mikawa**, which differs from West Mikawa.
 8. **Licences of the dialect sources** for a draft that would be released: someone who knows licences should look
    before any draft is called CC0.

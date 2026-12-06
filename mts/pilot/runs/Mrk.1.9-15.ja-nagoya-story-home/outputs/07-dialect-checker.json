@@ -1,0 +1,126 @@
+{
+ "forms": [
+  {
+   "ref": "Mrk.1.9",
+   "form": "だわ (そのころのことだわ)",
+   "standard": "だよ",
+   "status": "shared-with-neighbors",
+   "source": "F02 (WP-N, confidence C; also occurs in Mikawa)",
+   "question_for_a_speaker": "話の始めに「そのころのことだわ」と言いますか。それとも「そのころのことだ」や「そのころの話だけどな」のほうが自然ですか。"
+  },
+  {
+   "ref": "Mrk.1.10",
+   "form": "んだ (見たんだ)",
+   "standard": "のだ",
+   "status": "described-for-this-place",
+   "source": "F27 (WP-M, WP-N, ABE2005, confidence B)",
+   "question_for_a_speaker": "「見たんだ」は家で話を聞かせるときに自然ですか。"
+  },
+  {
+   "ref": "Mrk.1.11",
+   "form": "どる (喜んどる)",
+   "standard": "喜んでいる",
+   "status": "shared-with-neighbors",
+   "source": "F04, marker S2 (GAJ, ABE2005)",
+   "question_for_a_speaker": "神さまの声の中で「わたしが喜んどる子だ」と言って、軽すぎませんか。「喜んでる」や「喜んでいる」のほうが合いますか。"
+  },
+  {
+   "ref": "Mrk.1.12",
+   "form": "んだ (追い出すんだ)",
+   "standard": "のだ",
+   "status": "described-for-this-place",
+   "source": "F27 (WP-M, WP-N, ABE2005, confidence B)",
+   "question_for_a_speaker": "昔の話の途中で「追い出すんだ」と今の形で言うのは自然ですか。「追い出したんだ」のほうがいいですか。"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "form": "おって, おった",
+   "standard": "いて, いた",
+   "status": "shared-with-neighbors",
+   "source": "F03, marker S1 (GAJ, confidence A)",
+   "question_for_a_speaker": "イエスについて「おった」と言って、見下した感じや失礼な感じはしませんか。"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "form": "とった (試されとった, 仕えとった)",
+   "standard": "ていた",
+   "status": "shared-with-neighbors",
+   "source": "F04, marker S2 (GAJ, ABE2005, confidence A)",
+   "question_for_a_speaker": "一つの文に「おって」「試されとった」「おった」「仕えとった」と続きます。多すぎて耳につきませんか。"
+  },
+  {
+   "ref": "Mrk.1.14",
+   "form": "とった (知らせとった)",
+   "standard": "知らせていた",
+   "status": "shared-with-neighbors",
+   "source": "F04, marker S2 (GAJ, ABE2005, confidence A)",
+   "question_for_a_speaker": "「福音を知らせとった」は自然ですか。"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "form": "とった (言っとった)",
+   "standard": "言っていた",
+   "status": "shared-with-neighbors",
+   "source": "F04 and F26 (GAJ, ABE2005, WP-N, WP-M)",
+   "question_for_a_speaker": "「こう言っとった」は自然ですか。"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "form": "んだ (満ちたんだ, 近づいたんだ)",
+   "standard": "のだ",
+   "status": "described-for-this-place",
+   "source": "F27 (WP-M, WP-N, ABE2005, confidence B)",
+   "question_for_a_speaker": "イエスの言葉で「時が満ちたんだ」「近づいたんだ」と二回続けて、説明っぽくなりすぎませんか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "Mrk.1.9",
+   "what": "だわ as the very first words of the telling",
+   "why": "The reference gives だわ only from WP-N (confidence C) and allows it once or twice. Placed as the opening line it carries the whole tone, and a reader from outside Aichi may hear it as feminine Tokyo speech. A question for a speaker, not a finding."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "what": "four dialect forms in one verse: おって, 試されとった, おった, 仕えとった",
+   "why": "Each form is real and shared with neighbors (F03, F04), but the density is the highest in the passage. A question for a speaker whether it sounds heavy."
+  },
+  {
+   "ref": "Mrk.1.9-15 (whole)",
+   "what": "overall caricature risk",
+   "why": "By the reference the risk looks low: no famous endings (C1), no fused spelling (C2), no なも or でら (C3), no respectful stage forms (R1), no Osaka or Mikawa markers. The dialect is carried only by だわ, んだ, おる and とる. Question for a speaker: 全体を聞いて、名古屋の人が家で家族に話しとるように聞こえますか。わざとらしく聞こえるところはありますか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "Mrk.1.11",
+   "words": "おまえ, わたし (God speaking)",
+   "question_for_a_speaker": "神さまが子に言う言葉として「おまえ」「わたし」でいいですか。家の話し方なら別の言い方になりますか。"
+  },
+  {
+   "ref": "Mrk.1.11",
+   "words": "愛する",
+   "question_for_a_speaker": "「愛する子」は家で話すと硬く聞こえますか。名古屋の言い方で言い換えるならどうなりますか。(資料には「愛する」の名古屋の形は見つかっていません)"
+  },
+  {
+   "ref": "Mrk.1.10",
+   "words": "そしたら, 上がってくる, 降りてくる",
+   "question_for_a_speaker": "「そしたら」は自然ですか。「ほんで」や「それで」と言いますか。"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "words": "悔い改めなさい, 信じなさい",
+   "question_for_a_speaker": "家で人の言葉を伝えるとき、命令は「なさい」のままでいいですか。それとも別の言い方をしますか。"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "words": "信じ",
+   "question_for_a_speaker": "「信じなさい」は家の話し方で自然ですか。(資料には「信じる」の名古屋の形は見つかっていません)"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "words": "そうやって",
+   "question_for_a_speaker": "「そうやって、こう言っとった」は自然ですか。「そんで」や「それで」のほうがいいですか。"
+  }
+ ]
+}

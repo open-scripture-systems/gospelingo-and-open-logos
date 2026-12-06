@@ -1,0 +1,1952 @@
+{
+ "mts_version": "pilot-0.2",
+ "stage": "b2: passage context",
+ "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers. No person has reviewed it.",
+ "passage": "Mrk.1.9-15",
+ "frame": "Mrk.1.1-8",
+ "base": "Byz",
+ "meaning_of_context": "The context of the Bible passage: scene, setting, terms, repetition, images, the author's way of writing. Not the reader's own town.",
+ "license": "CC BY-SA 4.0 (it contains modified unfoldingWord material; the items that are not are marked CC BY 4.0)",
+ "attribution": "unfoldingWord Translation Notes, Words, Words Links and Questions (CC BY-SA 4.0, modified: filtered and shortened; not endorsed by unfoldingWord); STEPBible TAGNT, TBESG and TIPNR (CC BY 4.0, Tyndale House Cambridge, https://STEPBible.github.io/STEPBible-Data); OpenBible.info cross references (CC BY)",
+ "pinned": {
+  "en_tn": {
+   "commit": "efca024fa70f00dbaefefad9b82ef2e2255f77f2",
+   "file": "tn_%s.tsv"
+  },
+  "en_twl": {
+   "commit": "e202dc0d39c770fd5fc3d15679025fc2431a5191",
+   "file": "twl_%s.tsv"
+  },
+  "en_tw": {
+   "commit": "10bdb978fda3a60236993e28e8de647180b8bb71",
+   "file": "bible/**"
+  },
+  "en_tq": {
+   "commit": "768b3530a79cfe5594a4af73f1e14e5e5d25ba10",
+   "file": "tq_%s.tsv"
+  },
+  "TIPNR": {
+   "commit": "be4191f0082aeedddb0eff0c02c966292b2bd641",
+   "file": "tipnr.txt"
+  }
+ },
+ "setting": [
+  {
+   "scope": "book",
+   "topic": "What is the book of Mark about?",
+   "note": "The Gospel of Mark is one of four books in the New Testament that describe some of the life of Jesus Christ. These books are called “Gospels,” which means “good news.” Their authors wrote about different aspects of who Jesus was and what he did. Mark wrote much about what Jesus did and how Jesus suffered and died on the cross. Mark also explained Jewish customs and some Aramaic words. This may indicate that Mark expected most of his first readers to be Gentiles. Many Christians believe that this Gospel was the first one to be written.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "Who wrote the book of Mark?",
+   "note": "The book does not give the name of the author. However, since early Christian times, most Christians have thought that the author was Mark, also known as John Mark. This Mark did not know Jesus during his life on earth, and he did not witness the events that he writes about in this Gospel. However, he was a close friend of the Apostle Peter. Most likely, Mark recorded what Peter said about Jesus and then wrote this Gospel based on that eyewitness testimony.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "What does the phrase “the kingdom of God” mean?",
+   "note": "Mark refers to “the kingdom of God” 14 times. This phrase is both important and difficult to translate. In general, the word “kingdom” refers to a monarch ruling over a group of people in a specific area. In various contexts, the word can primarily emphasize the area, the people, or the ruling. However, the term usually refers to all three of these elements, even if one is emphasized more than the others. Consider how you might express the idea of “kingdom” in your language. Some translations emphasize the idea of ruling and express the idea with a clause like “God ruling as king” or “God’s reign.” Other translations emphasize the idea of the people who are ruled and express the idea with a clause like “belonging to God’s people.” However, both of these options do not fully express the idea of “kingdom.” If you have a word or phrase that describes a situation in which a king rules over people in a specific area, you could use it here. Since that word in English is “kingdom,” the ULT and UST both use “kingdom.” (See: ; and )",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "What were “disciples” in Jesus’ culture?",
+   "note": "In both Jewish culture and in Greco-Roman culture, teachers had “disciples” who learned from them and were committed to them. Sometimes these disciples would go wherever their teacher went and imitate what the teacher did. Jesus’ disciples similarly were committed to him and learned from him. Some of his closest disciples traveled and lived with Jesus, particularly those whom Mark refers to as The Twelve. Other disciples would go to see Jesus and learn from him, but they did not always travel or live with him. Consider how you might refer to these kinds of relationships in your language. The ULT expresses the idea with the word “disciple,” and the UST uses the word “apprentice.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "Why does Jesus refer to himself as the “Son of Man”?",
+   "note": "In the gospels, Jesus calls himself the “Son of Man.” This phrase can express two primary ideas: 1. It can refer to someone who is a human. This meaning for the phrase appears frequently in the book of Ezekiel (for example, see Ezekiel 2:1 or Ezekiel 47:6). So, Jesus uses the phrase to refer to himself in the third person while identifying himself as a human being. 2. It can refer more specifically to a specific person who appears in Daniel 7:13-14. This person approaches God, who gives him dominion and authority. So, when he uses the phrase, Jesus is identifying himself with this person. Scholars are not sure whether people in Jesus’ culture used the title “Son of Man” to refer to the Messiah. However, Jesus is probably using the title to implicitly claim a special role, perhaps that of the Messiah. There are three primary issues to consider when translating the phrase “the Son of Man”: 1. When Jesus uses the phrase, he is referring to himself in the third person. If your readers would not understand this, you may need to express the idea in the first person. See the notes on the phrase “the Son of Man” throughout the book for ways to do this. 2. The phrase figuratively refers to someone who is human by identifying that person’s father as a “man.” If that figure of speech does not make sense in your language, you could refer to someone who is human in another way. Some translations use a phrase like “the human one” to express the idea. 3. The phrase refers to the specific figure from the book of Daniel. If you have a translation of the book of Daniel, you could translate the phrase as it is expressed there. If you do not have a translation of the book of Daniel, you could consider translating the phrase as a title that refers to a special person, implicitly the Messiah. You could make this clear by capitalizing the phrase (for example, “the Human One”) or by using a different form that indicates that this is a title (for example, “the one called Son of Man”). A note related to translating the idea of “Son of Man” appears at its first occurrence. After that, if possible express the idea consistently throughout the rest of the book. Notes providing translation options for expressing the idea in first person instead of third person appear at every occurrence.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "What are the Synoptic Gospels?",
+   "note": "The Gospels of Matthew, Mark, and Luke are called the Synoptic Gospels because they have many similar passages. The word “synoptic” means to “see together.” The texts are considered “parallel” when they are the same or almost the same among two or three gospels. The ULT represents these parallels by using the same words whenever the parallel passages are exactly the same. When the parallel passages are slightly different, the ULT represents the differences as much as possible by using different words. Make sure that your translation represents these similarities and differences as closely as possible.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "Why does Mark use the word “immediately” so frequently?",
+   "note": "Mark uses the word “immediately” 42 times. Most likely, he does this to make his narration more exciting and vivid. It is not always clear how close together events connected by the word “immediately” are. Because of that, it is best to use a general word or phrase that indicates that something happens soon after something else. If possible, express the idea with the same word or phrase throughout the book. The UST often expresses the idea with the phrase “as soon as.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "When is “you” singular, and when is “you” plural?",
+   "note": "As he is telling his story, Mark uses both singular and plural forms of “you.” These were distinct in his language, but in English both singular and plural are expressed with the word “you.” So, in the introduction to each chapter, there is a section stating whether Mark uses the singular or plural form of “you” more frequently in that chapter. Then, notes throughout the chapter will indicate whenever Mark uses the less frequent form of “you.” Look for this section in each chapter introduction if your language distinguishes between singular and plural forms of “you.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "book",
+   "topic": "Why does Mark uses present tense verbs for actions that happened in the past?",
+   "note": "Throughout this book, Mark often uses present tense verbs to refer to actions that happened in the past. Sometimes he uses a present tense verb in the same sentence with past tense verbs. He does this particularly frequently with verbs that introduce speech. Scholars debate why Mark uses these present tense verbs. Most likely, he included them to highlight or call attention to the action that they describe. In other words, when Mark uses a present tense verb in past narration, he probably does so in order to make his readers pay attention. If present tense verbs in past narration would not accomplish this goal in your language, you could use past tense verbs in your translation and draw the attention of your readers in another way. Since Mark uses these present tense verbs frequently, there are not translation notes at each occurrence. Instead, each chapter introduction lists the verses in which Mark uses present tense verbs in this way. Make sure that your translation deals with this issue consistently.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK front:intro r2f2",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "chapter 1",
+   "topic": "Baptism",
+   "note": "The word “baptism” refers to a ritual washing, usually with water. John’s baptism is similar to Christian baptism, but it does not mean exactly the same thing (see Acts 18:24-26). Mark writes that John’s baptism is “of repentance” (see 1:4). Most likely, it symbolized the removal of the sins that people were repenting of and the beginning of a new way of living. However, even Jesus received this baptism despite the fact that he did not need to repent of any sins. In this case, the baptism may symbolize complete dedication to God. Consider how you might refer to this kind of ritual washing in your language.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:intro c6ep",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "chapter 1",
+   "topic": "Singular and plural forms of “you”",
+   "note": "Many of the forms of “you” in this chapter appear in speeches that John the Baptist delivers to groups of people. Because of this, most forms of “you” in this chapter are plural. You should assume forms of “you” are plural unless a note specifies that the form is singular.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:intro c6ep",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  },
+  {
+   "scope": "chapter 1",
+   "topic": "The historic present",
+   "note": "To call attention to a development in the story, Mark uses the present tense in past narration. In this chapter, the historic present occurs in verses 12, 21, 30, 37, 38, 40, 41, and 44. If it would not be natural to do that in your language, you could use the past tense in your translation.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:intro c6ep",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/commit/efca024fa70f00dbaefefad9b82ef2e2255f77f2/tn_MRK.tsv"
+  }
+ ],
+ "scene": {
+  "people_places_groups": [
+   {
+    "greek": "Ἰησοῦς",
+    "strong": "G2424",
+    "english": "Jesus/Joshua",
+    "refs_here": [
+     "Mrk.1.1"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Χριστός",
+    "strong": "G5547",
+    "english": "Christ",
+    "refs_here": [
+     "Mrk.1.1"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "κύριος",
+    "strong": "G2962",
+    "english": "lord",
+    "refs_here": [
+     "Mrk.1.3"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Ἰωάννης",
+    "strong": "G2491",
+    "english": "John",
+    "refs_here": [
+     "Mrk.1.4",
+     "Mrk.1.6"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "greek": "Ἰουδαία",
+    "strong": "G2449",
+    "english": "Judea",
+    "refs_here": [
+     "Mrk.1.5"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0",
+    "coordinates": [
+     31.777444,
+     35.234935
+    ],
+    "coordinates_origin": {
+     "origin": "sourced",
+     "source": "STEPBible TIPNR",
+     "license": "CC BY 4.0",
+     "source_id": "G2449",
+     "source_url": "https://STEPBible.github.io/STEPBible-Data"
+    }
+   },
+   {
+    "greek": "Ἱεροσολυμίτης",
+    "strong": "G2415",
+    "english": "of Jerusalem",
+    "refs_here": [
+     "Mrk.1.5"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0",
+    "coordinates": [
+     31.777444,
+     35.234935
+    ],
+    "coordinates_origin": {
+     "origin": "sourced",
+     "source": "STEPBible TIPNR",
+     "license": "CC BY 4.0",
+     "source_id": "G2415",
+     "source_url": "https://STEPBible.github.io/STEPBible-Data"
+    }
+   },
+   {
+    "greek": "Ἰορδάνης",
+    "strong": "G2446",
+    "english": "Jordan",
+    "refs_here": [
+     "Mrk.1.5"
+    ],
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0",
+    "coordinates": [
+     32.309099,
+     35.5599
+    ],
+    "coordinates_origin": {
+     "origin": "sourced",
+     "source": "STEPBible TIPNR",
+     "license": "CC BY 4.0",
+     "source_id": "G2446",
+     "source_url": "https://STEPBible.github.io/STEPBible-Data"
+    }
+   }
+  ],
+  "time_words": [],
+  "terms": [
+   {
+    "term": "good news, gospel",
+    "article": "bible/kt/goodnews",
+    "greek": [
+     "τοῦ εὐαγγελίου"
+    ],
+    "refs": [
+     "Mrk.1.1"
+    ],
+    "definition": "The term “gospel” literally means “good news” and refers to a message or announcement that tells people something that benefits them and makes them glad. In the Bible, this term usually refers to the message about God’s salvation for people through Jesus’ sacrifice on the cross. In most English Bibles, “good news” is usually translated as “gospel” and is also used in phrases such as, the “gospel of Jesus Christ,” the “gospel of God” and the “gospel of the kingdom.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/goodnews",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/goodnews.md"
+   },
+   {
+    "term": "Jesus, Jesus Christ, Christ Jesus",
+    "article": "bible/kt/jesus",
+    "greek": [
+     "Ἰησοῦ"
+    ],
+    "refs": [
+     "Mrk.1.1"
+    ],
+    "definition": "Jesus is God’s Son. The name “Jesus” means “Yahweh saves.” The term “Christ” is a title that means “anointed one” and is another word for Messiah. The two names are often combined as “Jesus Christ” or “Christ Jesus.” These names emphasize that God’s Son is the Messiah, who came to save people from being punished eternally for their sins. In a miraculous way, the Holy Spirit caused the eternal Son of God to be born as a human being. His mother was told by an angel to call him “Jesus” because he was destined to save people from their sins. Jesus did many miracles that revealed that he is God and that he is the Christ, or the Messiah.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/jesus",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/jesus.md"
+   },
+   {
+    "term": "Christ, Messiah",
+    "article": "bible/kt/christ",
+    "greek": [
+     "Χριστοῦ"
+    ],
+    "refs": [
+     "Mrk.1.1"
+    ],
+    "definition": "The terms “Messiah” and “Christ” mean “Anointed One” and refer to Jesus, God’s Son. Both “Messiah” and “Christ” are used in the New Testament to refer to God’s Son, whom God the Father appointed to rule as king over his people, and to save them from sin and death. In the Old Testament, the prophets wrote prophecies about the Messiah hundreds of years before he came to earth. Often a word meaning “anointed (one)” is used in the Old Testament to refer to the Messiah who would come.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/christ",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/christ.md"
+   },
+   {
+    "term": "Son of God, the Son",
+    "article": "bible/kt/sonofgod",
+    "greek": [
+     "Υἱοῦ Θεοῦ"
+    ],
+    "refs": [
+     "Mrk.1.1"
+    ],
+    "definition": "The term “Son of God” refers to Jesus, the Word of God, who came into the world as a human being. He is also often referred to as “the Son.” The Son of God has the same nature as God the Father, and is fully God. God the Father, God the Son, and God the Holy Spirit are all of one essence. Unlike human sons, the Son of God has always existed.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/sonofgod",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/sonofgod.md"
+   },
+   {
+    "term": "Isaiah",
+    "article": "bible/names/isaiah",
+    "greek": [
+     "τῷ Ἠσαΐᾳ"
+    ],
+    "refs": [
+     "Mrk.1.2"
+    ],
+    "definition": "Isaiah was a prophet of God who prophesied during the reigns of four kings of Judah: Uzziah, Jotham, Ahaz, and Hezekiah. He lived in Jerusalem during the time when the Assyrians were attacking the city, during the reign of Hezekiah. The Old Testament book of Isaiah is one of the major books of the Bible. Isaiah wrote many prophecies that came true while he was still living.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/names/isaiah",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/isaiah.md"
+   },
+   {
+    "term": "prophet, prophecy, prophesy, seer, prophetess",
+    "article": "bible/kt/prophet",
+    "greek": [
+     "προφήτῃ"
+    ],
+    "refs": [
+     "Mrk.1.2"
+    ],
+    "definition": "A “prophet” is a man who speaks God’s messages to people. A woman who does this is called a “prophetess.” Often prophets warned people to turn away from their sins and obey God. A “prophecy” is the message that the prophet speaks. To “prophesy” means to speak God’s messages. Often the message of a prophecy was about something that would happen in the future.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/prophet",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/prophet.md"
+   },
+   {
+    "term": "messenger",
+    "article": "bible/other/messenger",
+    "greek": [
+     "τὸν ἄγγελόν"
+    ],
+    "refs": [
+     "Mrk.1.2"
+    ],
+    "definition": "The term “messenger” refers to someone who is given a message to tell others. In ancient times, a messenger would be sent from the battlefield to tell people back in the city what was happening. An angel is a special kind of messenger whom God sends to give people messages. Some translations translate “angel” as “messenger.” John the Baptist was called a messenger who came before Jesus to announce the Messiah’s coming and to prepare people to receive him.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/messenger",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/messenger.md"
+   },
+   {
+    "term": "call, called, call out, called out",
+    "article": "bible/kt/call-speakloudly",
+    "greek": [
+     "βοῶντος"
+    ],
+    "refs": [
+     "Mrk.1.3"
+    ],
+    "definition": "The terms “call” and “call out,” in this sense, mean to speak loudly. To “call out” to someone means to shout, to announce, or to proclaim. It can also mean to ask someone for help, especially God. In some contexts the terms “call” and “call out” mean to loudly ask for help.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/call-speakloudly",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/call-speakloudly.md"
+   },
+   {
+    "term": "desert, wilderness",
+    "article": "bible/other/desert",
+    "greek": [
+     "ἐρήμῳ"
+    ],
+    "refs": [
+     "Mrk.1.3",
+     "Mrk.1.4"
+    ],
+    "definition": "A desert, or wilderness, is a dry, barren place where very few plants and trees can grow. A desert is a land area with a dry climate and few plants or animals. Because of the harsh conditions, very few people can live in the desert, so it is also referred to as “wilderness.” “Wilderness” conveys the meaning of being remote, desolate and isolated from people.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/desert",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/desert.md"
+   },
+   {
+    "term": "lord, Lord, master, sir",
+    "article": "bible/kt/lord",
+    "greek": [
+     "Κυρίου"
+    ],
+    "refs": [
+     "Mrk.1.3"
+    ],
+    "definition": "In the Bible, the term “lord” generally refers to someone who has ownership or authority over other people. In the Bible, however, the term is used to address many different kinds of people, including God. This word is sometimes translated as “master” when addressing Jesus or when referring to someone who owns slaves. Some English versions translate this as “sir” in contexts where someone is politely addressing someone of higher status. In the Old Testament, this term is also used in expressions such as “Lord God Almighty” or “Lord Yahweh” or “Yahweh our Lord.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/lord",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/lord.md"
+   },
+   {
+    "term": "John (the Baptist)",
+    "article": "bible/names/johnthebaptist",
+    "greek": [
+     "Ἰωάννης",
+     "ὁ Ἰωάννης"
+    ],
+    "refs": [
+     "Mrk.1.4",
+     "Mrk.1.6"
+    ],
+    "definition": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/names/johnthebaptist",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/johnthebaptist.md"
+   },
+   {
+    "term": "baptize, baptized, baptism",
+    "article": "bible/kt/baptize",
+    "greek": [
+     "βαπτίζων",
+     "βάπτισμα",
+     "ἐβαπτίζοντο",
+     "ἐβάπτισα",
+     "βαπτίσει"
+    ],
+    "refs": [
+     "Mrk.1.4",
+     "Mrk.1.5",
+     "Mrk.1.8"
+    ],
+    "definition": "In the New Testament, the terms “baptize” and “baptism” usually refer to ritually bathing a Christian with water to show that he has been cleansed from sin and has been united with Christ.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/baptize",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/baptize.md"
+   },
+   {
+    "term": "preach, preaching, preacher, proclaim, proclamation",
+    "article": "bible/other/preach",
+    "greek": [
+     "κηρύσσων",
+     "ἐκήρυσσεν"
+    ],
+    "refs": [
+     "Mrk.1.4",
+     "Mrk.1.7"
+    ],
+    "definition": "To “preach” means to speak to a group of people, teaching them about God and urging them to obey him. To “proclaim” means to announce or declare something publicly and boldly. Often preaching is done by one person to a large group of people. It is usually spoken, not written. “Preaching” and “teaching” are similar, but are not exactly the same. “Preaching” mainly refers to publicly proclaiming spiritual or moral truth, and urging the audience to respond. “Teaching” is a term that emphasizes instruction, that is, giving people information or teaching them how to do something.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/preach",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/preach.md"
+   },
+   {
+    "term": "repent, repentance",
+    "article": "bible/kt/repent",
+    "greek": [
+     "μετανοίας"
+    ],
+    "refs": [
+     "Mrk.1.4"
+    ],
+    "definition": "The terms “repent” and “repentance” refer to turning away from sin and turning back to God. To “repent” literally means to “change one’s mind.” In the Bible, “repent” usually means to turn away from a sinful, human way of thinking and acting, and to turn to God’s way of thinking and acting. When people truly repent of their sins, God forgives them and helps them start obeying him.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/repent",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/repent.md"
+   },
+   {
+    "term": "forgive, forgiven, forgiveness, pardon, pardoned",
+    "article": "bible/kt/forgive",
+    "greek": [
+     "ἄφεσιν"
+    ],
+    "refs": [
+     "Mrk.1.4"
+    ],
+    "definition": "To forgive someone means to not hold a grudge against that person even though they did something hurtful. “Forgiveness” is the act of forgiving someone. Forgiving someone often means not punishing that person for something he has done wrong. This term can be used figuratively to mean “cancel,” as in the expression “forgive a debt.” When people confess their sins, God forgives them based on Jesus’ sacrificial death on the cross.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/forgive",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/forgive.md"
+   },
+   {
+    "term": "sin, sinful, sinner, sinning",
+    "article": "bible/kt/sin",
+    "greek": [
+     "ἁμαρτιῶν",
+     "τὰς ἁμαρτίας"
+    ],
+    "refs": [
+     "Mrk.1.4",
+     "Mrk.1.5"
+    ],
+    "definition": "The term “sin” refers to actions, thoughts, and words that are against God’s will and laws. Sin can also refer to not doing something that God wants us to do. Sin includes anything we do that does not obey or please God, even things that other people do not know about. Thoughts and actions that disobey God’s will are called “sinful.” Because Adam sinned, all human beings are born with a “sinful nature,” a nature that that controls them and causes them to sin.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/sin",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/sin.md"
+   },
+   {
+    "term": "Judea, Judah",
+    "article": "bible/names/judea",
+    "greek": [
+     "Ἰουδαία"
+    ],
+    "refs": [
+     "Mrk.1.5"
+    ],
+    "definition": "The term “Judea” refers to an area of land in ancient Israel. It is sometimes used in a narrow sense and other times in a broad sense. Sometimes “Judea” is used in a narrow sense to refer only to the province located in the southern part of ancient Israel just west of the Dead Sea. Some translations call this province “Judah.” Other times “Judea” has a broad sense and refers to all the provinces of ancient Israel, including Galilee, Samaria, Perea, Idumea and Judea (Judah). If translators want to make the distinction clear, the broad sense of Judea could be translated as “Judea Country” and the narrow sense could be translated as “Judea Province,” or “Judah Province” since this is the part of ancient Israel where the tribe of Judah had originally lived.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/names/judea",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/judea.md"
+   },
+   {
+    "term": "Jerusalem",
+    "article": "bible/names/jerusalem",
+    "greek": [
+     "Ἱεροσολυμεῖται"
+    ],
+    "refs": [
+     "Mrk.1.5"
+    ],
+    "definition": "Jerusalem was originally an ancient Canaanite city that later became the most important city in Israel. It is located about 34 kilometers west of the Salt Sea and just north of Bethlehem. It is still the capital city of Israel today. The name “Jerusalem” is first mentioned in the book of Joshua. Other Old Testament names for this city include “Salem” “city of Jebus,” and “Zion.” Both “Jerusalem” and “Salem,” have the root meaning of “peace.” Jerusalem was originally a Jebusite fortress called “Zion” which King David captured and made into his capital city. It was in Jerusalem that David’s son Solomon built the first temple in Jerusalem, on Mount Moriah, which was the mountain where Abraham had offered his son Isaac to God. The temple was rebuilt there after it was destroyed by the Babylonians.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/names/jerusalem",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/jerusalem.md"
+   },
+   {
+    "term": "Jordan River, Jordan",
+    "article": "bible/names/jordanriver",
+    "greek": [
+     "Ἰορδάνῃ"
+    ],
+    "refs": [
+     "Mrk.1.5"
+    ],
+    "definition": "The Jordan River is a river that flows from north to south, and forms the eastern boundary of the land that was called Canaan. Today, the Jordan River separates Israel on its west from Jordan on its east. The Jordan River flows through the Sea of Galilee and then empties into the Dead Sea. When Joshua led the Israelites into Canaan, they had to cross the Jordan River. It was too deep to cross normally, but God miraculously stopped the river from flowing so they could walk across the river bed.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/names/jordanriver",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/jordanriver.md"
+   },
+   {
+    "term": "confess, confession",
+    "article": "bible/kt/confess",
+    "greek": [
+     "ἐξομολογούμενοι"
+    ],
+    "refs": [
+     "Mrk.1.5"
+    ],
+    "definition": "To confess means to admit or assert that something is true. A “confession” is a statement or admission that something is true. The term “confess” can refer to boldly stating the truth about God. It can also refer to admitting that we have sinned. The Bible says that if people confess their sins to God, he will forgive them. James the apostle wrote in his letter that when believers confess their sins to each other, this brings spiritual healing.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/confess",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/confess.md"
+   },
+   {
+    "term": "camel",
+    "article": "bible/other/camel",
+    "greek": [
+     "καμήλου"
+    ],
+    "refs": [
+     "Mrk.1.6"
+    ],
+    "definition": "A camel is a large, four legged animal with one or two humps on its back. (See also: How to Translate Unknowns) In Bible times, the camel was the largest animal found in Israel and the surrounding regions. The camel was used mainly for carrying people and burdens. Some people groups also used camels for food but not the Israelites because God said that camels were unclean and were not to be eaten.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/camel",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/camel.md"
+   },
+   {
+    "term": "loins",
+    "article": "bible/other/loins",
+    "greek": [
+     "τὴν ὀσφὺν"
+    ],
+    "refs": [
+     "Mrk.1.6"
+    ],
+    "definition": "The term “loins” refers to the part of the body of an animal or person that is between the lower ribs and the hip bones, also known as the lower abdomen. The expression “gird up the loins” refers to preparing to work hard. It comes from the custom of tucking the bottom of one’s robe into a belt around the waist in order to move with ease. The term “loins” is often used in the Bible to refer to the lower back part of an animal that was sacrificed. In the Bible, the term “loins” often refers figuratively and euphemistically to a man’s reproductive organs as the source of his descendants. (See: euphemism)",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/loins",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/loins.md"
+   },
+   {
+    "term": "locust",
+    "article": "bible/other/locust",
+    "greek": [
+     "ἀκρίδας"
+    ],
+    "refs": [
+     "Mrk.1.6"
+    ],
+    "definition": "The term “locust” refers to a type of large, flying grasshopper that sometimes flies with many other of its kind in a very destructive swarm that eats all vegetation. Locusts and other grasshoppers are large, straight-winged insects with long, jointed back legs that give them the ability to jump a long distance way. In the Old Testament, swarming locusts were referred to figuratively as a symbol or picture of the overwhelming devastation that would come as a result of Israel’s disobedience. God sent locusts as one of the ten plagues against the Egyptians.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/locust",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/locust.md"
+   },
+   {
+    "term": "honey, honeycomb",
+    "article": "bible/other/honey",
+    "greek": [
+     "μέλι"
+    ],
+    "refs": [
+     "Mrk.1.6"
+    ],
+    "definition": "“Honey” is the sweet, sticky, edible substance that honeybees make out of flower nectar. Honeycomb is the waxy frame where the bees store honey. Depending on the kind, honey can be yellowish or brownish in color. Honey can be found in the wild, such as in the hollow of a tree, or wherever bees make a nest. People also raise bees in hives in order to produce honey to eat or sell, but probably the honey mentioned in the Bible was wild honey. Three people that the Bible specifically mentions as eating wild honey were Jonathan, Samson, and John the Baptist.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/honey",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/honey.md"
+   },
+   {
+    "term": "might, mighty, mighty works",
+    "article": "bible/other/mighty",
+    "greek": [
+     "ἰσχυρότερός"
+    ],
+    "refs": [
+     "Mrk.1.7"
+    ],
+    "definition": "The terms “mighty” and “might” refer to having great strength or power. Often the word “might” is another word for “strength.” When talking about God, it can mean “power.” The phrase “mighty men” often refers to men who are courageous and victorious in battle. David’s band of faithful men who helped protect and defend him were often called “mighty men.” God is also referred to as the “mighty one.”",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/mighty",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/mighty.md"
+   },
+   {
+    "term": "sandal",
+    "article": "bible/other/sandal",
+    "greek": [
+     "τῶν ὑποδημάτων"
+    ],
+    "refs": [
+     "Mrk.1.7"
+    ],
+    "definition": "A sandal is a simple shoe with a flat sole that is held onto the foot by straps that go around the foot or ankle. Sandals are worn by both men and women. In ancient Israel, a sandal was sometimes used to confirm a legal transaction, such as the selling of property. One person would take off a sandal and give it to the other person to show that the transaction was legal and binding. John said that he was not worthy to even untie Jesus’ sandals, which was a normal task for the servant or slave with the lowest status in a Jewish household.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/other/sandal",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/sandal.md"
+   },
+   {
+    "term": "Holy Spirit, Spirit of God, Spirit of the Lord, Spirit",
+    "article": "bible/kt/holyspirit",
+    "greek": [
+     "Πνεύματι Ἁγίῳ"
+    ],
+    "refs": [
+     "Mrk.1.8"
+    ],
+    "definition": "These terms all refer to the Holy Spirit, who is God. The one true God exists eternally as the Father, the Son, and the Holy Spirit. The Holy Spirit is also referred to as “the Spirit” and “Spirit of Yahweh” and “Spirit of truth.” Because the Holy Spirit is God, he is absolutely holy, infinitely pure, and morally perfect in all his nature and in everything he does. Along with the Father and the Son, the Holy Spirit was active in creating the world.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Words",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tw bible/kt/holyspirit",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/holyspirit.md"
+   }
+  ],
+  "questions": [
+   {
+    "ref": "Mrk.1.2-3",
+    "question": "What did the prophet Isaiah predict would happen before the Lord came?",
+    "answer": "Isaiah predicted that God would send a messenger, a voice of someone calling out in the wilderness, to prepare the way of the Lord.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq MRK 1:2-3 a4zc",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+   },
+   {
+    "ref": "Mrk.1.4",
+    "question": "What did John come preaching?",
+    "answer": "John came preaching a baptism of repentance for the forgiveness of sins.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq MRK 1:4 g2v6",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+   },
+   {
+    "ref": "Mrk.1.5",
+    "question": "What did the people do as they were baptized by John?",
+    "answer": "The people confessed their sins as they were baptized by John.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq MRK 1:5 kdd7",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+   },
+   {
+    "ref": "Mrk.1.6",
+    "question": "What did John eat?",
+    "answer": "John ate locusts and wild honey.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq MRK 1:6 zlqi",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+   },
+   {
+    "ref": "Mrk.1.8",
+    "question": "With what did John say the one coming after him would baptize?",
+    "answer": "John said the one coming after him would baptize with the Holy Spirit.",
+    "origin": "sourced",
+    "source": "unfoldingWord Translation Questions",
+    "license": "CC BY-SA 4.0",
+    "source_id": "tq MRK 1:8 yakl",
+    "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+   }
+  ]
+ },
+ "key_terms": [
+  {
+   "term": "day",
+   "article": "bible/other/biblicaltimeday",
+   "greek": [
+    "ταῖς ἡμέραις",
+    "ἡμέρας"
+   ],
+   "refs": [
+    "Mrk.1.9",
+    "Mrk.1.13"
+   ],
+   "definition": "The term “day” generally refers to the time it takes for the alternating periods of light and darkness in the sky to complete one cycle (that is, 24 hours). However, in the Bible the same term is often used to refer to a shorter period of time (such as the time between sunrise and sunset) or a longer period of time that is often not specified. “Day” is sometimes used in contrast to “night.” In these cases, the term refers to the period of time when the sky is light. The term may also refer to a specific point in time, such as “today.” Sometimes the term “day” is used figuratively to refer to a longer period of time, such as the “day of Yahweh” or “last days.” Some languages will use a different expression to translate these figurative uses or will translate “day” non-figuratively.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/biblicaltimeday",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/biblicaltimeday.md"
+  },
+  {
+   "term": "Jesus, Jesus Christ, Christ Jesus",
+   "article": "bible/kt/jesus",
+   "greek": [
+    "Ἰησοῦς",
+    "ὁ Ἰησοῦς"
+   ],
+   "refs": [
+    "Mrk.1.9",
+    "Mrk.1.14"
+   ],
+   "definition": "Jesus is God’s Son. The name “Jesus” means “Yahweh saves.” The term “Christ” is a title that means “anointed one” and is another word for Messiah. The two names are often combined as “Jesus Christ” or “Christ Jesus.” These names emphasize that God’s Son is the Messiah, who came to save people from being punished eternally for their sins. In a miraculous way, the Holy Spirit caused the eternal Son of God to be born as a human being. His mother was told by an angel to call him “Jesus” because he was destined to save people from their sins. Jesus did many miracles that revealed that he is God and that he is the Christ, or the Messiah.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/jesus",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/jesus.md"
+  },
+  {
+   "term": "Nazareth, Nazarene",
+   "article": "bible/names/nazareth",
+   "greek": [
+    "Ναζαρὲτ"
+   ],
+   "refs": [
+    "Mrk.1.9"
+   ],
+   "definition": "Nazareth is a town in the region of Galilee in northern Israel. It is about 100 kilometers north of Jerusalem, and it takes about three to five days to travel there on foot. Joseph and Mary were from Nazareth, and this is where they raised Jesus. That is why Jesus was known as “the Nazarene.” Many of the Jews living in Nazareth did not respect Jesus’ teaching because he had grown up among them, and they thought he was just an ordinary person. Once, when Jesus was teaching in the synagogue at Nazareths, the Jews there tried to kill him because he claimed to be the Messiah and had rebuked them for rejecting him.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/names/nazareth",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/nazareth.md"
+  },
+  {
+   "term": "Galilee, Galilean",
+   "article": "bible/names/galilee",
+   "greek": [
+    "τῆς Γαλιλαίας",
+    "τὴν Γαλιλαίαν"
+   ],
+   "refs": [
+    "Mrk.1.9",
+    "Mrk.1.14"
+   ],
+   "definition": "Galilee was the most northern region of Israel, just north of Samaria. A “Galilean” was a person who lived in Galilee or who lived in Galilee. Galilee, Samaria, and Judea were the three main provinces of Israel during New Testament times. Galilee is bordered on the east by a large lake called the “Sea of Galilee.” Jesus grew up and lived in the town of Nazareth in Galilee.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/names/galilee",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/galilee.md"
+  },
+  {
+   "term": "baptize, baptized, baptism",
+   "article": "bible/kt/baptize",
+   "greek": [
+    "ἐβαπτίσθη"
+   ],
+   "refs": [
+    "Mrk.1.9"
+   ],
+   "definition": "In the New Testament, the terms “baptize” and “baptism” usually refer to ritually bathing a Christian with water to show that he has been cleansed from sin and has been united with Christ.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/baptize",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/baptize.md"
+  },
+  {
+   "term": "Jordan River, Jordan",
+   "article": "bible/names/jordanriver",
+   "greek": [
+    "Ἰορδάνην"
+   ],
+   "refs": [
+    "Mrk.1.9"
+   ],
+   "definition": "The Jordan River is a river that flows from north to south, and forms the eastern boundary of the land that was called Canaan. Today, the Jordan River separates Israel on its west from Jordan on its east. The Jordan River flows through the Sea of Galilee and then empties into the Dead Sea. When Joshua led the Israelites into Canaan, they had to cross the Jordan River. It was too deep to cross normally, but God miraculously stopped the river from flowing so they could walk across the river bed.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/names/jordanriver",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/jordanriver.md"
+  },
+  {
+   "term": "John (the Baptist)",
+   "article": "bible/names/johnthebaptist",
+   "greek": [
+    "Ἰωάννου",
+    "τὸν Ἰωάννην"
+   ],
+   "refs": [
+    "Mrk.1.9",
+    "Mrk.1.14"
+   ],
+   "definition": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/names/johnthebaptist",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/names/johnthebaptist.md"
+  },
+  {
+   "term": "heaven, sky, heavens, heavenly",
+   "article": "bible/kt/heaven",
+   "greek": [
+    "οὐρανοὺς",
+    "τῶν οὐρανῶν"
+   ],
+   "refs": [
+    "Mrk.1.10",
+    "Mrk.1.11"
+   ],
+   "definition": "The term that is translated as “heaven” usually refers to where God lives. The same word can also mean “sky,” depending on the context. The term “heavens” refers to everything we see above the earth, including the sun, moon, and stars. It also includes the heavenly bodies, such as far-off planets, that we cannot directly see from the earth. The term “sky” refers to the blue expanse above the earth that has clouds and the air we breathe. Often the sun and moon are also said to be “up in the sky.” In some contexts in the Bible, the word “heaven” could refer to either the sky or the place where God lives.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/heaven",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/heaven.md"
+  },
+  {
+   "term": "Holy Spirit, Spirit of God, Spirit of the Lord, Spirit",
+   "article": "bible/kt/holyspirit",
+   "greek": [
+    "Πνεῦμα"
+   ],
+   "refs": [
+    "Mrk.1.10",
+    "Mrk.1.12"
+   ],
+   "definition": "These terms all refer to the Holy Spirit, who is God. The one true God exists eternally as the Father, the Son, and the Holy Spirit. The Holy Spirit is also referred to as “the Spirit” and “Spirit of Yahweh” and “Spirit of truth.” Because the Holy Spirit is God, he is absolutely holy, infinitely pure, and morally perfect in all his nature and in everything he does. Along with the Father and the Son, the Holy Spirit was active in creating the world.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/holyspirit",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/holyspirit.md"
+  },
+  {
+   "term": "dove, pigeon, turtledove",
+   "article": "bible/other/dove",
+   "greek": [
+    "περιστερὰν"
+   ],
+   "refs": [
+    "Mrk.1.10"
+   ],
+   "definition": "Doves and pigeons are two kinds of small, gray-brown birds that look similar. A dove is often thought of as being lighter in color, almost white. Some languages have two different names for them, while others use the same name for both. Doves and pigeons were used in sacrifices to God, especially for people who could not afford to buy a larger animal. A dove brought the leaf of an olive tree to Noah when the flood waters were going down.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/dove",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/dove.md"
+  },
+  {
+   "term": "Son of God, the Son",
+   "article": "bible/kt/sonofgod",
+   "greek": [
+    "ὁ Υἱός"
+   ],
+   "refs": [
+    "Mrk.1.11"
+   ],
+   "definition": "The term “Son of God” refers to Jesus, the Word of God, who came into the world as a human being. He is also often referred to as “the Son.” The Son of God has the same nature as God the Father, and is fully God. God the Father, God the Son, and God the Holy Spirit are all of one essence. Unlike human sons, the Son of God has always existed.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/sonofgod",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/sonofgod.md"
+  },
+  {
+   "term": "beloved",
+   "article": "bible/kt/beloved",
+   "greek": [
+    "ὁ ἀγαπητός"
+   ],
+   "refs": [
+    "Mrk.1.11"
+   ],
+   "definition": "The term “beloved” is an expression of affection that describes someone who is loved and dear to someone else. The term “beloved” literally means “loved (one)” or “(who is) loved.” God refers to Jesus as his “beloved Son.” In their letters to Christian churches, the apostles frequently address their fellow believers as “beloved.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/beloved",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/beloved.md"
+  },
+  {
+   "term": "delight",
+   "article": "bible/other/delight",
+   "greek": [
+    "εὐδόκησα"
+   ],
+   "refs": [
+    "Mrk.1.11"
+   ],
+   "definition": "The term “delight” means great pleasure or great joy. To “delight in” something means to “to take pleasure in” or “take joy in” or “be happy about” it. If a person “delights in” something, it means that he enjoys it very much. When something is very agreeable or pleasing it is called “delightful.” The expression “my delight is in the law of Yahweh” could be translated as “the law of Yahweh gives me great joy” or “I love to obey the laws of Yahweh” or “I am happy when I obey Yahweh’s commands.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/delight",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/delight.md"
+  },
+  {
+   "term": "desert, wilderness",
+   "article": "bible/other/desert",
+   "greek": [
+    "ἔρημον",
+    "ἐρήμῳ"
+   ],
+   "refs": [
+    "Mrk.1.12",
+    "Mrk.1.13"
+   ],
+   "definition": "A desert, or wilderness, is a dry, barren place where very few plants and trees can grow. A desert is a land area with a dry climate and few plants or animals. Because of the harsh conditions, very few people can live in the desert, so it is also referred to as “wilderness.” “Wilderness” conveys the meaning of being remote, desolate and isolated from people.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/desert",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/desert.md"
+  },
+  {
+   "term": "tempt, temptation",
+   "article": "bible/kt/tempt",
+   "greek": [
+    "πειραζόμενος"
+   ],
+   "refs": [
+    "Mrk.1.13"
+   ],
+   "definition": "To tempt someone is to try to get that person to do something wrong. A temptation is something that causes a person to want to do something wrong. People are tempted by their own sinful nature and by other people. Satan also tempts people to disobey God and to sin against God by doing wrong things.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/tempt",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/tempt.md"
+  },
+  {
+   "term": "Satan, devil, evil one",
+   "article": "bible/kt/satan",
+   "greek": [
+    "τοῦ Σατανᾶ"
+   ],
+   "refs": [
+    "Mrk.1.13"
+   ],
+   "definition": "Although the devil is a spirit being that God created, he rebelled against God and became God’s enemy. The devil is also called “Satan” and “the evil one.” The devil hates God and all that God created because he wants to take the place of God and be worshiped as God. Satan tempts people to rebel against God. God sent his Son, Jesus, to rescue people from Satan’s control.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/satan",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/satan.md"
+  },
+  {
+   "term": "beast",
+   "article": "bible/other/beast",
+   "greek": [
+    "θηρίων"
+   ],
+   "refs": [
+    "Mrk.1.13"
+   ],
+   "definition": "In the Bible, the term “beast” is often just another way of saying “animal.” A wild beast is a type of animal that lives freely in the forest or fields and has not been trained by people. A domestic beast is an animal that lives with people and is kept for food or for performing work, such as plowing fields. Often the term “livestock” is used to refer to this kind of animal. The Old Testament book of Daniel and the New Testament book of Revelation describe visions which have beasts that represent evil powers and authorities that oppose God. (See: Metaphor)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/beast",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/beast.md"
+  },
+  {
+   "term": "angel, archangel",
+   "article": "bible/kt/angel",
+   "greek": [
+    "ἄγγελοι"
+   ],
+   "refs": [
+    "Mrk.1.13"
+   ],
+   "definition": "An angel is a powerful spirit being whom God created. Angels exist to serve God by doing whatever he tells them to do. The term “archangel” refers to the angel who rules or leads all the other angels. The word “angel” literally means “messenger.” The term “archangel” literally means “chief messenger.” The only angel referred to in the Bible as an “archangel” is Michael. In the Bible, angels gave messages to people from God. These messages included instructions about what God wanted the people to do.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/angel",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/angel.md"
+  },
+  {
+   "term": "to minister, ministry",
+   "article": "bible/kt/minister",
+   "greek": [
+    "διηκόνουν"
+   ],
+   "refs": [
+    "Mrk.1.13"
+   ],
+   "definition": "In the Bible, the term “ministry” refers to serving others by teaching them about God and caring for their spiritual needs. In the Old Testament, the priests would “minister” to God in the temple by offering sacrifices to him. Their “ministry” also included taking care of the temple and offering prayers to God on behalf of the people. The job of “ministering” to people can include serving them spiritually by teaching them about God.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/minister",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/minister.md"
+  },
+  {
+   "term": "preach, preaching, preacher, proclaim, proclamation",
+   "article": "bible/other/preach",
+   "greek": [
+    "κηρύσσων"
+   ],
+   "refs": [
+    "Mrk.1.14"
+   ],
+   "definition": "To “preach” means to speak to a group of people, teaching them about God and urging them to obey him. To “proclaim” means to announce or declare something publicly and boldly. Often preaching is done by one person to a large group of people. It is usually spoken, not written. “Preaching” and “teaching” are similar, but are not exactly the same. “Preaching” mainly refers to publicly proclaiming spiritual or moral truth, and urging the audience to respond. “Teaching” is a term that emphasizes instruction, that is, giving people information or teaching them how to do something.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/preach",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/preach.md"
+  },
+  {
+   "term": "good news, gospel",
+   "article": "bible/kt/goodnews",
+   "greek": [
+    "εὐαγγέλιον",
+    "εὐαγγελίῳ"
+   ],
+   "refs": [
+    "Mrk.1.14",
+    "Mrk.1.15"
+   ],
+   "definition": "The term “gospel” literally means “good news” and refers to a message or announcement that tells people something that benefits them and makes them glad. In the Bible, this term usually refers to the message about God’s salvation for people through Jesus’ sacrifice on the cross. In most English Bibles, “good news” is usually translated as “gospel” and is also used in phrases such as, the “gospel of Jesus Christ,” the “gospel of God” and the “gospel of the kingdom.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/goodnews",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/goodnews.md"
+  },
+  {
+   "term": "God",
+   "article": "bible/kt/god",
+   "greek": [
+    "τοῦ Θεοῦ"
+   ],
+   "refs": [
+    "Mrk.1.14"
+   ],
+   "definition": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/god",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/god.md"
+  },
+  {
+   "term": "fulfill, fulfilled, carried out",
+   "article": "bible/kt/fulfill",
+   "greek": [
+    "πεπλήρωται"
+   ],
+   "refs": [
+    "Mrk.1.15"
+   ],
+   "definition": "The term “fulfill” means to complete or accomplish something that was expected. When a prophecy is fulfilled, it means that God causes to happen what was predicted in the prophecy. If a person fulfills a promise or a vow, it means that he does what he has promised to do. To fulfill a responsibility means to do the task that was assigned or required.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/fulfill",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/fulfill.md"
+  },
+  {
+   "term": "age, era, time",
+   "article": "bible/other/age-timeperiod",
+   "greek": [
+    "καιρὸς"
+   ],
+   "refs": [
+    "Mrk.1.15"
+   ],
+   "definition": "Used in this sense the term “age” refers to a time period. Other words used to express an extended period of time include “era” and “season.” Jesus refers to “this age” as the present time when evil, sin, and disobedience toward God fill the earth. There will be a future age when righteousness will reign in a new heaven and a new earth.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/other/age-timeperiod",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/other/age-timeperiod.md"
+  },
+  {
+   "term": "kingdom of God, kingdom of heaven",
+   "article": "bible/kt/kingdomofgod",
+   "greek": [
+    "Βασιλεία τοῦ Θεοῦ"
+   ],
+   "refs": [
+    "Mrk.1.15"
+   ],
+   "definition": "The terms “kingdom of God” and “kingdom of heaven” both refer to God’s rule and authority over his people and over all creation. The Jews often used the term “heaven” to refer to God, to avoid saying his name directly. (See: metonymy) In the New Testament book that Matthew wrote, he referred to God’s kingdom as “the kingdom of heaven,” probably because he was writing primarily for a Jewish audience. The kingdom of God refers to God ruling people spiritually as well as ruling over the physical world.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/kingdomofgod",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/kingdomofgod.md"
+  },
+  {
+   "term": "repent, repentance",
+   "article": "bible/kt/repent",
+   "greek": [
+    "μετανοεῖτε"
+   ],
+   "refs": [
+    "Mrk.1.15"
+   ],
+   "definition": "The terms “repent” and “repentance” refer to turning away from sin and turning back to God. To “repent” literally means to “change one’s mind.” In the Bible, “repent” usually means to turn away from a sinful, human way of thinking and acting, and to turn to God’s way of thinking and acting. When people truly repent of their sins, God forgives them and helps them start obeying him.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/repent",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/repent.md"
+  },
+  {
+   "term": "believe, believer, belief, unbeliever, unbelief",
+   "article": "bible/kt/believe",
+   "greek": [
+    "πιστεύετε"
+   ],
+   "refs": [
+    "Mrk.1.15"
+   ],
+   "definition": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Words",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tw bible/kt/believe",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/commit/10bdb978fda3a60236993e28e8de647180b8bb71/bible/kt/believe.md"
+  }
+ ],
+ "repetition": {
+  "lemmas": [
+   {
+    "lemma": "βασιλεία",
+    "strong": "G0932",
+    "sense": "kingdom",
+    "count": 2,
+    "refs": {
+     "Mrk.1.14": [
+      "βασιλείας"
+     ],
+     "Mrk.1.15": [
+      "βασιλεία"
+     ]
+    },
+    "count_in_book": 21,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "Γαλιλαία",
+    "strong": "G1056",
+    "sense": "Galilee",
+    "count": 2,
+    "refs": {
+     "Mrk.1.9": [
+      "Γαλιλαίας"
+     ],
+     "Mrk.1.14": [
+      "Γαλιλαίαν"
+     ]
+    },
+    "count_in_book": 12,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "ἔρημος",
+    "strong": "G2048",
+    "sense": "deserted",
+    "count": 2,
+    "refs": {
+     "Mrk.1.12": [
+      "ἔρημον"
+     ],
+     "Mrk.1.13": [
+      "ἐρήμῳ"
+     ]
+    },
+    "count_in_book": 9,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "ἔρχομαι",
+    "strong": "G2064",
+    "sense": "to come/go",
+    "count": 2,
+    "refs": {
+     "Mrk.1.9": [
+      "ἦλθεν"
+     ],
+     "Mrk.1.14": [
+      "ἦλθεν"
+     ]
+    },
+    "count_in_book": 73,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "εὐαγγέλιον",
+    "strong": "G2098",
+    "sense": "gospel",
+    "count": 2,
+    "refs": {
+     "Mrk.1.14": [
+      "εὐαγγέλιον"
+     ],
+     "Mrk.1.15": [
+      "εὐαγγελίῳ"
+     ]
+    },
+    "count_in_book": 8,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "εὐθέως",
+    "strong": "G2112",
+    "sense": "immediately",
+    "count": 2,
+    "refs": {
+     "Mrk.1.10": [
+      "εὐθὺς"
+     ],
+     "Mrk.1.12": [
+      "εὐθὺς"
+     ]
+    },
+    "count_in_book": 42,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "ἡμέρα",
+    "strong": "G2250",
+    "sense": "day",
+    "count": 2,
+    "refs": {
+     "Mrk.1.9": [
+      "ἡμέραις"
+     ],
+     "Mrk.1.13": [
+      "ἡμέρας"
+     ]
+    },
+    "count_in_book": 25,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "θεός",
+    "strong": "G2316",
+    "sense": "God",
+    "count": 2,
+    "refs": {
+     "Mrk.1.14": [
+      "θεοῦ"
+     ],
+     "Mrk.1.15": [
+      "θεοῦ"
+     ]
+    },
+    "count_in_book": 51,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "Ἰησοῦς",
+    "strong": "G2424",
+    "sense": "Jesus/Joshua",
+    "count": 2,
+    "refs": {
+     "Mrk.1.9": [
+      "Ἰησοῦς"
+     ],
+     "Mrk.1.14": [
+      "Ἰησοῦς"
+     ]
+    },
+    "count_in_book": 93,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "Ἰωάννης",
+    "strong": "G2491",
+    "sense": "John",
+    "count": 2,
+    "refs": {
+     "Mrk.1.9": [
+      "Ἰωάννου"
+     ],
+     "Mrk.1.14": [
+      "Ἰωάννην"
+     ]
+    },
+    "count_in_book": 26,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "οὐρανός",
+    "strong": "G3772",
+    "sense": "heaven",
+    "count": 2,
+    "refs": {
+     "Mrk.1.10": [
+      "οὐρανοὺς"
+     ],
+     "Mrk.1.11": [
+      "οὐρανῶν"
+     ]
+    },
+    "count_in_book": 19,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   },
+   {
+    "lemma": "πνεῦμα",
+    "strong": "G4151",
+    "sense": "spirit/breath",
+    "count": 2,
+    "refs": {
+     "Mrk.1.10": [
+      "πνεῦμα"
+     ],
+     "Mrk.1.12": [
+      "πνεῦμα"
+     ]
+    },
+    "count_in_book": 23,
+    "origin": "auto",
+    "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+    "license": "CC BY 4.0"
+   }
+  ],
+  "families": []
+ },
+ "connections": [
+  {
+   "ref": "Mrk.1.9",
+   "greek": "Καὶ",
+   "strong": "G2532",
+   "sense": "And",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.9",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.10",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "And",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.10",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.11",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "And",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.12",
+   "greek": "Καὶ",
+   "strong": "G2532",
+   "sense": "And",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "And",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "And",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.14",
+   "greek": "δὲ",
+   "strong": "G1161",
+   "sense": "And",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "ὅτι",
+   "strong": "G3754",
+   "sense": "that",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "καὶ",
+   "strong": "G2532",
+   "sense": "and",
+   "origin": "auto",
+   "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+   "license": "CC BY 4.0"
+  }
+ ],
+ "figures": [
+  {
+   "ref": "Mrk.1.9",
+   "figure": "idiom",
+   "greek": "ἐν ἐκείναις ταῖς ἡμέραις",
+   "note": "Here, Mark uses the term days to refer to a particular period of time. If it would be helpful in your language, you could use a different word or phrase that identifies a particular period of time. Alternate translation: [during that time]",
+   "asks_of_the_draft": "idiom: say what it means, give the literal words in a note (P2)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:9 arc9"
+  },
+  {
+   "ref": "Mrk.1.10",
+   "figure": "simile",
+   "greek": "τὸ Πνεῦμα ὡς περιστερὰν καταβαῖνον ἐπ’ αὐτόν",
+   "note": "The phrase like a dove could mean: (1) the Spirit looked like a dove as he was coming down upon Jesus. Alternate translation: [the Spirit coming down on him, looking like a dove]; or (2) the Spirit descended upon Jesus as a dove descends from the sky toward the ground. Alternate translation: [the Spirit coming down on him as a dove comes down to earth]",
+   "asks_of_the_draft": "comparison: keep both sides (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:10 m5f6"
+  },
+  {
+   "ref": "Mrk.1.11",
+   "figure": "synecdoche",
+   "greek": "φωνὴ ἐγένετο",
+   "note": "Mark is using voice to represent the person who is speaking, which is God the Father. If it would be helpful in your language, you could use a comparable expression or state the meaning plainly. Alternate translation: [a person spoke] or [God the Father spoke]",
+   "asks_of_the_draft": "a part for the whole: keep the word, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:11 jh9m"
+  },
+  {
+   "ref": "Mrk.1.12",
+   "figure": "metaphor",
+   "greek": "αὐτὸν ἐκβάλλει",
+   "note": "Here Mark speaks as if the Spirit physically picked up Jesus and casts him out into the wilderness. He means that the Spirit compelled Jesus to go to the wilderness, although he did not force Jesus to go against his will. If it would be helpful in your language, you could use a comparable figure of speech or state the meaning plainly. Alternate translation: [compels him to go] or [leads him out]",
+   "asks_of_the_draft": "metaphor: keep the image in the text, explain it only in a note (P5)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:12 yv6v"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "figure": "idiom",
+   "greek": "πεπλήρωται ὁ καιρὸς",
+   "note": "When time has been fulfilled, that means that it is now the moment that God has appointed for something to happen. If it would be helpful in your language, you could use a comparable phrase or state the meaning plainly. Alternate translation: [The time that God appointed has arrived] or [The time is right]",
+   "asks_of_the_draft": "idiom: say what it means, give the literal words in a note (P2)",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Notes; the last line is the MTS preface",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tn MRK 1:15 fzq5"
+  }
+ ],
+ "style": {
+  "what": "Words of this passage that this author uses clearly more than the rest of the New Testament (content words, Dunning log-likelihood at or above 10.83). They are part of how the author sounds, so a draft should not vary them for style.",
+  "words": [
+   {
+    "lemma": "εὐθέως",
+    "strong": "G2112",
+    "sense": "immediately",
+    "per_1000_in_book": 7.85,
+    "per_1000_in_rest_of_nt": 0.75,
+    "log_likelihood": 97.4
+   },
+   {
+    "lemma": "λέγω",
+    "strong": "G3004",
+    "sense": "to speak",
+    "per_1000_in_book": 35.51,
+    "per_1000_in_rest_of_nt": 18.23,
+    "log_likelihood": 61.5
+   },
+   {
+    "lemma": "Ἰωάννης",
+    "strong": "G2491",
+    "sense": "John",
+    "per_1000_in_book": 4.86,
+    "per_1000_in_rest_of_nt": 1.67,
+    "log_likelihood": 18.9
+   },
+   {
+    "lemma": "ἐκβάλλω",
+    "strong": "G1544",
+    "sense": "to expel",
+    "per_1000_in_book": 3.36,
+    "per_1000_in_rest_of_nt": 1.05,
+    "log_likelihood": 15.1
+   },
+   {
+    "lemma": "ἔρχομαι",
+    "strong": "G2064",
+    "sense": "to come/go",
+    "per_1000_in_book": 13.64,
+    "per_1000_in_rest_of_nt": 8.79,
+    "log_likelihood": 11.1
+   },
+   {
+    "lemma": "κηρύσσω",
+    "strong": "G2784",
+    "sense": "to preach",
+    "per_1000_in_book": 2.43,
+    "per_1000_in_rest_of_nt": 0.75,
+    "log_likelihood": 11.0
+   }
+  ],
+  "origin": "auto",
+  "source": "STEPBible TAGNT, counted by mts/passage_context.py",
+  "license": "CC BY 4.0"
+ },
+ "cross_references": [
+  {
+   "ref": "Mrk.1.9",
+   "links": [
+    {
+     "to": "Matt.2.23",
+     "votes": 4
+    },
+    {
+     "to": "Matt.3.13-Matt.3.17",
+     "votes": 4
+    },
+    {
+     "to": "Luke.3.21-Luke.3.22",
+     "votes": 3
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Mrk.1.10",
+   "links": [
+    {
+     "to": "John.1.31-John.1.34",
+     "votes": 9
+    },
+    {
+     "to": "Luke.3.22",
+     "votes": 9
+    },
+    {
+     "to": "Isa.42.1",
+     "votes": 8
+    },
+    {
+     "to": "Isa.64.1",
+     "votes": 7
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Mrk.1.11",
+   "links": [
+    {
+     "to": "Isa.42.1",
+     "votes": 13
+    },
+    {
+     "to": "Mark.9.7",
+     "votes": 11
+    },
+    {
+     "to": "Matt.3.17",
+     "votes": 9
+    },
+    {
+     "to": "Ps.2.7",
+     "votes": 7
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Mrk.1.12",
+   "links": [
+    {
+     "to": "Matt.4.1-Matt.4.11",
+     "votes": 10
+    },
+    {
+     "to": "Luke.4.1-Luke.4.13",
+     "votes": 6
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "links": [
+    {
+     "to": "Heb.2.17-Heb.2.18",
+     "votes": 7
+    },
+    {
+     "to": "Heb.4.15",
+     "votes": 7
+    },
+    {
+     "to": "Exod.34.28",
+     "votes": 5
+    },
+    {
+     "to": "Matt.26.53",
+     "votes": 4
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Mrk.1.14",
+   "links": [
+    {
+     "to": "Matt.4.23",
+     "votes": 13
+    },
+    {
+     "to": "Matt.4.12",
+     "votes": 8
+    },
+    {
+     "to": "Luke.8.1",
+     "votes": 6
+    },
+    {
+     "to": "Matt.9.35",
+     "votes": 5
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "links": [
+    {
+     "to": "Matt.3.2",
+     "votes": 31
+    },
+    {
+     "to": "Matt.4.17",
+     "votes": 25
+    },
+    {
+     "to": "Acts.2.36-Acts.2.38",
+     "votes": 22
+    },
+    {
+     "to": "Acts.20.21",
+     "votes": 16
+    }
+   ],
+   "origin": "sourced",
+   "source": "OpenBible.info cross references",
+   "license": "CC BY 4.0",
+   "source_url": "https://www.openbible.info/labs/cross-references/"
+  }
+ ],
+ "speech": {
+  "editions": [
+   {
+    "text": "web",
+    "passage_starts_inside_a_quotation": false,
+    "quotation_closes_at": "Mrk.1.15",
+    "origin": "auto",
+    "source": "quotation marks of the WEB text",
+    "license": "see bench/text/targets/web.json"
+   },
+   {
+    "text": "bsb",
+    "passage_starts_inside_a_quotation": true,
+    "quotation_closes_at": null,
+    "origin": "auto",
+    "source": "quotation marks of the BSB text",
+    "license": "see bench/text/targets/bsb.json"
+   },
+   {
+    "text": "ult",
+    "passage_starts_inside_a_quotation": false,
+    "quotation_closes_at": "Mrk.1.15",
+    "origin": "auto",
+    "source": "quotation marks of the ULT text",
+    "license": "see bench/text/targets/ult.json"
+   },
+   {
+    "text": "jpnm",
+    "passage_starts_inside_a_quotation": false,
+    "quotation_closes_at": "Mrk.1.15",
+    "origin": "auto",
+    "source": "quotation marks of the JPNM text",
+    "license": "see bench/text/targets/jpnm.json"
+   },
+   {
+    "text": "kougo",
+    "passage_starts_inside_a_quotation": false,
+    "quotation_closes_at": "Mrk.1.15",
+    "origin": "auto",
+    "source": "quotation marks of the KOUGO text",
+    "license": "see bench/text/targets/kougo.json"
+   }
+  ],
+  "note": "Greek has no quotation marks. Where editors differ the draft follows rule P12."
+ },
+ "comprehension_questions": [
+  {
+   "ref": "Mrk.1.10",
+   "question": "What did Jesus see as he came up out of the water after being baptized by John?",
+   "answer": "After being baptized, Jesus saw the heavens split open and the Spirit descend on him as a dove.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq MRK 1:10 y6fa",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+  },
+  {
+   "ref": "Mrk.1.11",
+   "question": "What did the voice from heaven say after Jesus was baptized?",
+   "answer": "The voice from heaven said, “You are my beloved Son; I am very pleased with you.”",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq MRK 1:11 f2a4",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+  },
+  {
+   "ref": "Mrk.1.12",
+   "question": "Who drove Jesus out into the wilderness?",
+   "answer": "The Spirit drove Jesus out into the wilderness.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq MRK 1:12 ahm3",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "question": "How long was Jesus in the wilderness, and what happened to him there?",
+   "answer": "Jesus was in the wilderness 40 days, and he was tempted by Satan there.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq MRK 1:13 ex5p",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "question": "What message did Jesus preach?",
+   "answer": "Jesus preached that the kingdom of God was near, and that people must repent and believe in the gospel.",
+   "origin": "sourced",
+   "source": "unfoldingWord Translation Questions",
+   "license": "CC BY-SA 4.0",
+   "source_id": "tq MRK 1:15 kyxp",
+   "source_url": "https://git.door43.org/unfoldingWord/en_tq/src/commit/768b3530a79cfe5594a4af73f1e14e5e5d25ba10/tq_MRK.tsv"
+  }
+ ],
+ "reader_local_context": {
+  "items": [],
+  "rule": "Information about the reader's own place goes into notes and study guides, never into the text (project decision, 2026-12-04; preface P6)."
+ },
+ "not_covered": [
+  "archaeology and history outside the Bible (no open source with a per-verse link was found)",
+  "the oral sound of the Greek (rhythm, word play)",
+  "how the passage was read in church history"
+ ]
+}

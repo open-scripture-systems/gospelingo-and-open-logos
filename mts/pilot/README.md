@@ -62,3 +62,5 @@ hashes) and the files made from them by `mts/run_report.py`.
 | `Jhn.3.14-21.ja-mikawa-west.commentary` | notes beside the Freedom Bible for a reader in West Mikawa, with the one local note from `guides/` | 25 written, 21 supported by the checker and kept, 4 left out with the reason |
 | `Jhn.3.16-21.ja-nagoya.planted` | TEST ONLY: the same draft with four errors planted, to see which roles find them | `RESULT.md` there |
 | `Jhn.3.16-21.ja-nagoya.stopped` | the first start, with share-alike notes in the drafter's input and the NA28 text | stopped for the licence; the reason is in its `run.json`; its draft was not read and is not used |
+
+Narration test (2026-12-05): [NARRATION-TEST.md](NARRATION-TEST.md), Mark 1:9-15 for Nagoya, the narrator in home speech or in standard Japanese. Machine drafts; speakers judge.

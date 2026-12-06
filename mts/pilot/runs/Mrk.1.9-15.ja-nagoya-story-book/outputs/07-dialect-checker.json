@@ -1,0 +1,68 @@
+{
+ "forms": [
+  {
+   "ref": "3",
+   "form": "喜んどる",
+   "standard": "喜んでいる",
+   "status": "shared-with-neighbors",
+   "source": "F04; S2 (the marker lists どる after ん)",
+   "question_for_a_speaker": "天からの声が「おまえのことを、わたしは喜んどる」と言います。親が大人の子に本気で言うとき、「喜んどる」は自然ですか。それとも「喜んでる」や別の言い方のほうが合いますか。"
+  },
+  {
+   "ref": "7",
+   "form": "満ちとる",
+   "standard": "満ちている",
+   "status": "shared-with-neighbors",
+   "source": "F04; S2",
+   "question_for_a_speaker": "「時が満ちとる」は、家で真剣に話すときに言いますか。「満ちた」や「来とる」のほうが言いやすいですか。"
+  },
+  {
+   "ref": "7",
+   "form": "近づいとる",
+   "standard": "近づいている",
+   "status": "shared-with-neighbors",
+   "source": "F04; S2",
+   "question_for_a_speaker": "「神さまの国が近づいとる」は自然ですか。短い話の中に「とる」が三つ続きますが、多すぎると感じますか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "3",
+   "what": "The voice from heaven speaks in home speech (喜んどる).",
+   "why": "No source describes Nagoya speech in solemn text or for the voice of God (reference limits). The form itself is plain and shared, not a famous ending, but hearing God in home speech could make a speaker smile or wince. Question for a speaker: 天からの声が名古屋のことばで話すのを聞いて、笑ってしまいますか、それとも身近に感じますか。"
+  },
+  {
+   "ref": "whole",
+   "what": "Whole passage: low density of regional forms. Three とる/どる in the quoted speech, no がや, がね, だがや, なも, no fused spelling (ゃあ), no respectful forms, no other-place markers. The narration (verses 1, 2, 4, 5, 6 and the frame of 3 and 7) has no regional form.",
+   "why": "By the reference, nothing here is a stage form, so the caricature risk looks low. The open risk is the switch from standard narration to home speech inside the quotes: it may sound natural, or it may make the quoted lines stand out as dialect on purpose. Question for a speaker: 地の文は標準語、セリフだけ名古屋のことば、という分け方は自然に聞こえますか。わざとらしく聞こえますか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "3",
+   "words": "わたし",
+   "question_for_a_speaker": "60歳くらいの名古屋の人が、家で大人の子に話すとき、自分のことを「わたし」と言いますか。別の言い方をしますか。（資料には記述がありません）"
+  },
+  {
+   "ref": "3",
+   "words": "おまえこそ、わたしの愛する子だ",
+   "question_for_a_speaker": "「愛する」は家のことばとして言いますか。本の言葉に聞こえますか。（資料には「愛する」についての記述がありません）"
+  },
+  {
+   "ref": "7",
+   "words": "悔い改めるんだ、信じるんだ",
+   "question_for_a_speaker": "人に強く勧めるとき、「悔い改めるんだ」「信じるんだ」と言いますか。「悔い改めやあ」のような言い方のほうが自然ですか。それとも、それは軽すぎますか。（資料 F24 は「やあ」をやさしい勧めとしています）"
+  },
+  {
+   "ref": "7",
+   "words": "そして（セリフの中で二回）",
+   "question_for_a_speaker": "話しことばで「そして」と言いますか。「ほんで」や「それで」のほうが口に合いますか。（資料 F15 では「それで」が安全とされています）"
+  },
+  {
+   "ref": "3",
+   "words": "おまえ",
+   "question_for_a_speaker": "親が大人の子を「おまえ」と呼ぶのは、温かく聞こえますか、乱暴に聞こえますか。"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Mrk.1.14",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "ἔρχομαι stands 2 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S2",
+   "ref": "Mrk.1.13",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "ἡμέρα stands 2 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S3",
+   "ref": "Mrk.1.9",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 linking words in the Greek, 0 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S4",
+   "ref": "Mrk.1.10",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S5",
+   "ref": "Mrk.1.14",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "1 linking words in the Greek, 0 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S6",
+   "ref": "Mrk.1.15",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "4 linking words in the Greek, 2 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S7",
+   "ref": "Mrk.1.13",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "おって, おった",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S8",
+   "ref": "Mrk.1.14",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "だ (ことだ)",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S9",
+   "ref": "Mrk.1.15",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "満ちたんだ, 近づいたんだ",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  }
+ ],
+ "counts": {
+  "key_term_places": 34,
+  "key_term_places_kept": 34,
+  "linking_words": 14,
+  "linking_words_not_found": 6,
+  "added_spans": 4,
+  "characters": 292,
+  "dialect_forms": 11,
+  "dialect_forms_sourced": 11,
+  "dialect_forms_unsure": 0,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 0,
+  "negatives_found_in_draft": 0
+ }
+}

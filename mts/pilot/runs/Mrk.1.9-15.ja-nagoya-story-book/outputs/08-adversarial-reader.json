@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "A man called Jesus came from Nazareth and was washed (baptized) in the Jordan by John. As he came up out of the water he saw the sky split and a spirit come down on him like a dove. A voice from the sky said he is the speaker's loved child and that the speaker is pleased with him. The spirit then pushed him out into the wilderness, where he stayed forty days, was tested by Satan, lived among wild animals, and was served by angels. After John was handed over, Jesus went to Galilee and told people the time is full and God's kingdom is near, and that they must change their ways and believe the good news.",
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "Mrk.1.11",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "おまえこそ、わたしの愛する子だ。",
+   "problem": "おまえ is how a man talks down to someone or scolds a child. The voice from heaven sounds like an angry or bossy father. こそ also sounds like a contrast: you, unlike the others, are my child. A listener may hear a comparison or a contest instead of love.",
+   "evidence": "A careful grandmother hears おまえ as rough speech to a subordinate, not a loving father's speech. A joking cousin hears a yakuza-style or old-father line.",
+   "greek": "σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός: you are my beloved son. No contrast word like こそ.",
+   "rule": "profile: serious and warm; never television forms; Greek has no contrast",
+   "suggestion": "Drop こそ and avoid おまえ. For example あなたは、わたしの愛する子だ, or use a plain 子 address a family speaker would use warmly. A person who grew up in Nagoya should choose."
+  },
+  {
+   "id": "F2",
+   "ref": "Mrk.1.11",
+   "category": "tone-light",
+   "severity": "major",
+   "draft_words": "おまえのことを、わたしは喜んどる。",
+   "problem": "喜んどる in a casual form reads like a pleased grandfather chatting, small and domestic. It can sound like mild approval ('I am happy with you') instead of the weight of the Father's delight. Together with おまえ the line sounds like a boss praising an employee.",
+   "evidence": "Read aloud at a family table, 喜んどる gets a smile: it sounds like someone happy about a small thing.",
+   "greek": "ἐν σοὶ εὐδόκησα: in you I am well pleased (deep favor).",
+   "rule": "profile: serious and warm, not light",
+   "suggestion": "Use a heavier, steadier phrase, such as わたしは心から喜んでいる, and let a Nagoya speaker decide whether とる stays here."
+  },
+  {
+   "id": "F3",
+   "ref": "Mrk.1.10",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "霊が鳩のように自分の上に降りて来るのを見た",
+   "problem": "The seer is never named and 自分 can mean the spirit, the seer, or Jesus. A listener may think the spirit came down on itself, or that the narrator or a bystander saw it. Verse 1 names Jesus but verse 2 drops him with no subject.",
+   "evidence": "Verse 2 has no named subject for 見た and 自分の上に. The voice in verse 3 is also heard 'from the sky' with no one said to hear it.",
+   "greek": "εἶδεν ... εἰς αὐτόν: he saw ... into/upon him (Jesus saw).",
+   "rule": "unclear who did what; words added to explain go in 全角角括弧",
+   "suggestion": "Add ［イエス］ as the seer and put it in brackets, and replace 自分の上に with ［イエス］の上に, listed in the added field."
+  },
+  {
+   "id": "F4",
+   "ref": "Mrk.1.10",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "霊が鳩のように",
+   "problem": "霊 alone is heard as a ghost, a dead person's spirit (霊), or a spirit from a spiritual-medium or shrine world. A person who thinks of many gods or ancestors hears a spirit that perches on a person, which can sound frightening, not holy. In verse 4 the same 霊 'drives' Jesus out, which makes it sound worse.",
+   "evidence": "霊が...自分の上に降りて来る sounds like possession. 霊が[イエス]を追い出す sounds like a spirit hounding a man.",
+   "greek": "τὸ πνεῦμα: the Spirit (of God, not specified as 'holy' here).",
+   "rule": "keyterm_edition ja-home; hears 神 as one of many gods",
+   "suggestion": "State whose Spirit it is at first mention, for example ［神さま］の霊, in brackets, and keep one term for it every time."
+  },
+  {
+   "id": "F5",
+   "ref": "Mrk.1.12",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "霊が［イエス］を荒れ野へ追い出す。",
+   "problem": "追い出す means to expel or kick out, like throwing someone out of a house. A listener hears the Spirit rejecting or punishing Jesus right after saying he is loved. The present tense 追い出す also breaks the past tense of the storybook narration around it.",
+   "evidence": "Verse 3 says 'my beloved child' and verse 4 says the spirit throws him out. A listener will ask why the loved son is expelled. Tense changes from た to 追い出す mid story.",
+   "greek": "ἐκβάλλει: drives out, sends out forcefully (historic present).",
+   "rule": "narration is plain written Japanese in だ and た style",
+   "suggestion": "Use a past tense and a softer but strong verb, such as 荒れ野へ連れ出した or 荒れ野へ送り出した, and mark the force in a note."
+  },
+  {
+   "id": "F6",
+   "ref": "Mrk.1.15",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "悔い改めるんだ。そして、福音を信じるんだ。",
+   "problem": "んだ commands in home speech sound like a parent or teacher scolding. 悔い改める is heard as to apologize or to feel sorry for a bad act, so the line sounds like an accusation followed by a sales pitch to believe. Two んだ commands in a row are loud.",
+   "evidence": "A careful grandmother hears a preacher shouting at people on the street. A church listener hears a standard line but a non-church listener hears pressure.",
+   "greek": "μετανοεῖτε καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ: change your mind and trust in the good news.",
+   "rule": "warm, not scolding or sales talk",
+   "suggestion": "Make the command gentle and say what turning means, such as 心を神さまに向け変えて, and consider 信じてほしい. The speaker group decides."
+  },
+  {
+   "id": "F7",
+   "ref": "Mrk.1.15",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "時が満ちとる。",
+   "problem": "'The time is full' is heard as the time of a pregnancy or a full calendar, a deadline passing, or a full schedule. There is no sign it means the waiting time is over and God is now acting.",
+   "evidence": "A joking cousin hears 満ちとる as 'it is full' (a full train or a full moon). No 'for God's plan' meaning is carried.",
+   "greek": "πεπλήρωται ὁ καιρός: the right time has been fulfilled.",
+   "rule": "may explain in notes; keep the words simple",
+   "suggestion": "Use a phrase like 待っていた時が来た, or keep 時が満ちた and explain in a note that it means the set time has come."
+  },
+  {
+   "id": "F8",
+   "ref": "Mrk.1.15",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまの国が近づいとる。",
+   "problem": "神さま is heard as one of many gods, and 国 is heard as a territory or country with borders, a place you can walk to. 近づいとる then sounds like an approaching army or a coming typhoon. The 'one God who made everything' is never said in the text itself.",
+   "evidence": "神さまの国 first appears in verse 6 with no word that this God is the only one. A Shinto-minded listener hears the realm of one shrine god among many.",
+   "greek": "ἤγγικεν ἡ βασιλεία τοῦ θεοῦ: God's rule/kingdom has come near.",
+   "rule": "reader hears 神 as one of many gods unless told otherwise; may explain in notes",
+   "suggestion": "Add a bracketed ［天地を造られた］ or similar at first use, and note that 国 means God's rule, not a place."
+  },
+  {
+   "id": "F9",
+   "ref": "Mrk.1.14",
+   "category": "unclear-who",
+   "severity": "minor",
+   "draft_words": "ヨハネが引き渡されたあと",
+   "problem": "Passive 引き渡された hides who handed John over and to whom. A listener hears extradition, or a handover like a parcel. Who John is was also never said: 'John' in verse 1 is just a name.",
+   "evidence": "No agent, no place, no reason. A listener may think John gave himself up.",
+   "greek": "παραδοθῆναι τὸν Ἰωάννην: after John was handed over (to prison, by others).",
+   "rule": "unclear who did what",
+   "suggestion": "Add ［捕らえられて］ or ［人々に捕らえられ、牢に入れられた］ in brackets, and mention in the notes who John is."
+  },
+  {
+   "id": "F10",
+   "ref": "Mrk.1.13",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "サタンに試されていた",
+   "problem": "サタン is a foreign word with a gaming or horror feel for many hearers, and 試される sounds like an exam or a product test. A listener does not hear that Satan wants Jesus to fail. 野の獣たち sounds like a threat, but then 天使たち仕えていた sounds like a servant, which is all in one line.",
+   "evidence": "Joking cousin: 'Satan tested him for forty days, like a school exam?' The sentence is long, with three different actors in one line.",
+   "greek": "πειραζόμενος ὑπὸ τοῦ σατανᾶ: being tempted/tested by Satan.",
+   "rule": "sentences said in one breath; common words",
+   "suggestion": "Split into three short sentences. Consider ［悪の力の］サタン in brackets, and a verb like 誘惑されていた if the speakers prefer."
+  },
+  {
+   "id": "F11",
+   "ref": "Mrk.1.9",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "ヨルダン［川］でヨハネから洗礼を受けた",
+   "problem": "洗礼 is a church word. Outside the church it is heard as 'a rite of passage' or a ritual of washing, and 洗礼を受ける can mean to be hit by a rough first experience ('a baptism of fire'). The listener does not know it is a sign of turning to God.",
+   "evidence": "Common usage: 'new employees received a baptism' means harsh first experience.",
+   "greek": "ἐβαπτίσθη ... ὑπὸ Ἰωάννου: was baptized by John.",
+   "rule": "keep key terms as listed; may explain in notes",
+   "suggestion": "Keep the listed key term but add a short note or bracket such as ［水に浸される清めの儀式］ if the speaker group allows it."
+  },
+  {
+   "id": "F12",
+   "ref": "Mrk.1.2",
+   "category": "unsayable",
+   "severity": "minor",
+   "draft_words": "天が裂けていくのを、そして霊が鳩のように自分の上に降りて来るのを見た。",
+   "problem": "One long sentence with two 'in the act of' clauses and a repeated のを, which is hard to say aloud in one breath. 裂けていく heard as an earthquake or a disaster. The pause position between 裂けていく and 降りて来る is not clear to a reader aloud.",
+   "evidence": "Read aloud, the joined のを...のを string runs out of breath and the listener loses 'he saw'.",
+   "greek": "εἶδεν σχιζομένους τοὺς οὐρανοὺς καὶ τὸ πνεῦμα ὡς περιστερὰν καταβαῖνον: he saw the heavens being torn open and the Spirit descending like a dove.",
+   "rule": "sentences that can be said in one breath",
+   "suggestion": "Split into two sentences: ［イエス］は、天が裂けるのを見た。そして、霊が鳩のように降りて来るのを見た。"
+  }
+ ]
+}

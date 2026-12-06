@@ -1,0 +1,2759 @@
+{
+ "mts_version": "pilot-0.1",
+ "stage": "a+b: source text, variants, source meaning layer",
+ "label": "DRAFT, NOT SCRIPTURE. A study layer for translators and reviewers.",
+ "passage": "Mrk.1.9-15",
+ "base_text": "Byz, as tagged in STEPBible TAGNT. Readings of the other editions are listed under variants. Words are in the order of Byz: where TAGNT marks a word as displaced in that edition, the displacement is applied; for the Byzantine text the order follows the Robinson-Pierpont 2005 text where its words match. Each verse says how its order was found (stage_a.word_order), and every edition's displacements stay listed under variants (word_order_by_edition).",
+ "source": "Greek text, editions, glosses and grammar: STEPBible TAGNT, Tyndale House Cambridge, CC BY 4.0, https://STEPBible.github.io/STEPBible-Data",
+ "context_notes_license": "Context notes are a modified derivative of unfoldingWord Translation Notes and Translation Words (CC BY-SA 4.0; the original work by unfoldingWord is available from https://www.unfoldingword.org/utn and https://www.unfoldingword.org/utw) and use MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0), whose Greek words are the SBLGNT (https://github.com/LogosBible/SBLGNT, CC BY 4.0, Society of Biblical Literature and Logos Bible Software) with Berean interlinear glosses (public domain). This file is shared under CC BY-SA 4.0.",
+ "provenance_key": {
+  "auto": "read or computed from TAGNT by mts/meaning.py",
+  "curated": "from mts/checkpoints.json or an OSS note in mts/oss_notes.json; written by a model or a person, needs human review",
+  "sourced": "a context note from unfoldingWord Translation Notes or Translation Words (CC BY-SA 4.0) or MACULA Greek (CC BY 4.0); source, source_id and license are on the note",
+  "model-draft": "written by a model; not final until a human approves it",
+  "human": "approved by a named human reviewer"
+ },
+ "verses": [
+  {
+   "ref": "Mrk.1.9",
+   "stage_a": {
+    "base_text": "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ ἐβαπτίσθη ὑπὸ Ἰωάννου. εἰς τὸν Ἰορδάνην",
+    "word_order": {
+     "method": "follows the word order of the Robinson-Pierpont 2005 Byzantine text (public domain)",
+     "checked": true,
+     "origin": "auto"
+    },
+    "variants": [
+     {
+      "n": 18,
+      "greek": "ὑπὸ",
+      "gloss": "by",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [],
+      "origin": "auto",
+      "word_order_by_edition": {
+       "TR": "4",
+       "Byz": "4"
+      }
+     },
+     {
+      "n": 19,
+      "greek": "Ἰωάννου.",
+      "gloss": "John.",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [],
+      "origin": "auto",
+      "word_order_by_edition": {
+       "TR": "5",
+       "Byz": "5"
+      }
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.9.c1",
+      "greek": "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας καὶ ἐβαπτίσθη ὑπὸ Ἰωάννου.",
+      "tagnt_gloss": "And it came to pass in those <the> days [that] came Jesus from Nazareth <the> of Galilee and was baptized by John.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Καὶ",
+        "translit": "Kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἐγένετο",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "it came to pass",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐκείναις",
+        "translit": "ekeinais",
+        "lemma": "ἐκεῖνος",
+        "strong": "G1565",
+        "sense": "that",
+        "gloss_in_context": "those",
+        "morph": "D-DPF",
+        "grammar": "demonstrative pronoun, dative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ταῖς",
+        "translit": "tais",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-DPF",
+        "grammar": "article, dative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἡμέραις",
+        "translit": "hēmerais",
+        "lemma": "ἡμέρα",
+        "strong": "G2250",
+        "sense": "day",
+        "gloss_in_context": "days",
+        "morph": "N-DPF",
+        "grammar": "noun, dative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "ἦλθεν",
+        "translit": "ēlthen",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "[that] came",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "Ἰησοῦς",
+        "translit": "Iēsous",
+        "lemma": "Ἰησοῦς",
+        "strong": "G2424",
+        "sense": "Jesus/Joshua",
+        "gloss_in_context": "Jesus",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἀπὸ",
+        "translit": "apo",
+        "lemma": "ἀπό",
+        "strong": "G0575",
+        "sense": "away from",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "Ναζαρὲτ",
+        "translit": "Nazaret",
+        "lemma": "Ναζαρέθ, Ναζαρά",
+        "strong": "G3478",
+        "sense": "Nazareth",
+        "gloss_in_context": "Nazareth",
+        "morph": "N-GSF-L",
+        "grammar": "noun, genitive singular feminine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τῆς",
+        "translit": "tēs",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSF",
+        "grammar": "article, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "Γαλιλαίας",
+        "translit": "Galilaias",
+        "lemma": "Γαλιλαία",
+        "strong": "G1056",
+        "sense": "Galilee",
+        "gloss_in_context": "of Galilee",
+        "morph": "N-GSF-L",
+        "grammar": "noun, genitive singular feminine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἐβαπτίσθη",
+        "translit": "ebaptisthē",
+        "lemma": "βαπτίζω",
+        "strong": "G0907",
+        "sense": "to baptize",
+        "gloss_in_context": "was baptized",
+        "morph": "V-API-3S",
+        "grammar": "verb, aorist passive indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "ὑπὸ",
+        "translit": "hupo",
+        "lemma": "ὑπό",
+        "strong": "G5259",
+        "sense": "by/under",
+        "gloss_in_context": "by",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "Ἰωάννου.",
+        "translit": "Iōannou",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "John.",
+        "morph": "N-GSM-P",
+        "grammar": "noun, genitive singular masculine, name of a person",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.9.c2",
+      "greek": "εἰς τὸν Ἰορδάνην",
+      "tagnt_gloss": "in the Jordan",
+      "words": [
+       {
+        "n": 15,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "Ἰορδάνην",
+        "translit": "Iordanēn",
+        "lemma": "Ἰορδάνης",
+        "strong": "G2446",
+        "sense": "Jordan",
+        "gloss_in_context": "Jordan",
+        "morph": "N-ASM-L",
+        "grammar": "noun, accusative singular masculine, name of a place",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs idiom: ἐν ἐκείναις ταῖς ἡμέραις",
+      "note": "Here, Mark uses the term days to refer to a particular period of time. If it would be helpful in your language, you could use a different word or phrase that identifies a particular period of time. Alternate translation: [during that time]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:9 arc9",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs explicit: ἐν ἐκείναις ταῖς ἡμέραις",
+      "note": "The phrase those days refers to the time period when John was preaching and baptizing people at the Jordan River. If it would be helpful in your language, you could state it more clearly. Alternate translation: [John was preaching and baptizing people when]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:9 y8ea",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "day (ταῖς ἡμέραις)",
+      "note": "The term “day” generally refers to the time it takes for the alternating periods of light and darkness in the sky to complete one cycle (that is, 24 hours). However, in the Bible the same term is often used to refer to a shorter period of time (such as the time between sunrise and sunset) or a longer period of time that is often not specified. “Day” is sometimes used in contrast to “night.” In these cases, the term refers to the period of time when the sky is light. The term may also refer to a specific point in time, such as “today.” Sometimes the term “day” is used figuratively to refer to a longer period of time, such as the “day of Yahweh” or “last days.” Some languages will use a different expression to translate these figurative uses or will translate “day” non-figuratively.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/biblicaltimeday; twl MRK 1:9 pe6x",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/biblicaltimeday.md"
+     },
+     {
+      "about": "Jesus, Jesus Christ, Christ Jesus (Ἰησοῦς)",
+      "note": "Jesus is God’s Son. The name “Jesus” means “Yahweh saves.” The term “Christ” is a title that means “anointed one” and is another word for Messiah. The two names are often combined as “Jesus Christ” or “Christ Jesus.” These names emphasize that God’s Son is the Messiah, who came to save people from being punished eternally for their sins. In a miraculous way, the Holy Spirit caused the eternal Son of God to be born as a human being. His mother was told by an angel to call him “Jesus” because he was destined to save people from their sins. Jesus did many miracles that revealed that he is God and that he is the Christ, or the Messiah.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/jesus; twl MRK 1:9 a34h",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/jesus.md"
+     },
+     {
+      "about": "Nazareth, Nazarene (Ναζαρὲτ)",
+      "note": "Nazareth is a town in the region of Galilee in northern Israel. It is about 100 kilometers north of Jerusalem, and it takes about three to five days to travel there on foot. Joseph and Mary were from Nazareth, and this is where they raised Jesus. That is why Jesus was known as “the Nazarene.” Many of the Jews living in Nazareth did not respect Jesus’ teaching because he had grown up among them, and they thought he was just an ordinary person. Once, when Jesus was teaching in the synagogue at Nazareths, the Jews there tried to kill him because he claimed to be the Messiah and had rebuked them for rejecting him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/nazareth; twl MRK 1:9 h283",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/nazareth.md"
+     },
+     {
+      "about": "Galilee, Galilean (τῆς Γαλιλαίας)",
+      "note": "Galilee was the most northern region of Israel, just north of Samaria. A “Galilean” was a person who lived in Galilee or who lived in Galilee. Galilee, Samaria, and Judea were the three main provinces of Israel during New Testament times. Galilee is bordered on the east by a large lake called the “Sea of Galilee.” Jesus grew up and lived in the town of Nazareth in Galilee.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/galilee; twl MRK 1:9 vspy",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/galilee.md"
+     },
+     {
+      "about": "baptize, baptized, baptism (ἐβαπτίσθη)",
+      "note": "In the New Testament, the terms “baptize” and “baptism” usually refer to ritually bathing a Christian with water to show that he has been cleansed from sin and has been united with Christ.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/baptize; twl MRK 1:9 eshm",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/baptize.md"
+     },
+     {
+      "about": "Jordan River, Jordan (Ἰορδάνην)",
+      "note": "The Jordan River is a river that flows from north to south, and forms the eastern boundary of the land that was called Canaan. Today, the Jordan River separates Israel on its west from Jordan on its east. The Jordan River flows through the Sea of Galilee and then empties into the Dead Sea. When Joshua led the Israelites into Canaan, they had to cross the Jordan River. It was too deep to cross normally, but God miraculously stopped the river from flowing so they could walk across the river bed.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/jordanriver; twl MRK 1:9 pvb9",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/jordanriver.md"
+     },
+     {
+      "about": "John (the Baptist) (Ἰωάννου)",
+      "note": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/johnthebaptist; twl MRK 1:9 k6pd",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/johnthebaptist.md"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) L, P",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.10",
+   "stage_a": {
+    "base_text": "καὶ εὐθὺς ἀναβαίνων ἀπὸ τοῦ ὕδατος εἶδεν σχιζομένους τοὺς οὐρανοὺς καὶ τὸ πνεῦμα ὡσεὶ περιστερὰν καταβαῖνον ἐπ᾽ αὐτόν·",
+    "word_order": {
+     "method": "follows the word order of the Robinson-Pierpont 2005 Byzantine text (public domain)",
+     "checked": true,
+     "origin": "auto",
+     "spelling_differences": [
+      {
+       "tagnt": "ευθυσ",
+       "rp2005": "ευθεωσ"
+      }
+     ]
+    },
+    "variants": [
+     {
+      "n": 4,
+      "greek": "ἐκ",
+      "gloss": "from",
+      "in_base": false,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ἀπὸ (t=apo) from - G0575=PREP in: TR+Byz"
+     },
+     {
+      "n": 14,
+      "greek": "ὡς",
+      "gloss": "as",
+      "in_base": false,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ὡσεὶ (t=hōsei) as - G5616=PREP in: TR+Byz"
+     },
+     {
+      "n": 17,
+      "greek": "εἰς",
+      "gloss": "upon",
+      "in_base": false,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ἐπ᾽ (t=ep᾽) upon - G1909=PREP in: TR+Byz"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.10.c1",
+      "greek": "καὶ εὐθὺς ἀναβαίνων ἀπὸ τοῦ ὕδατος εἶδεν σχιζομένους τοὺς οὐρανοὺς καὶ τὸ πνεῦμα ὡσεὶ περιστερὰν καταβαῖνον ἐπ᾽ αὐτόν·",
+      "tagnt_gloss": "And immediately going up from the water he saw tearing open the heavens and the Spirit as a dove descending upon Him;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "εὐθὺς",
+        "translit": "euthus",
+        "lemma": "εὐθέως",
+        "strong": "G2112",
+        "sense": "immediately",
+        "gloss_in_context": "immediately",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἀναβαίνων",
+        "translit": "anabainōn",
+        "lemma": "ἀναβαίνω",
+        "strong": "G0305",
+        "sense": "to ascend",
+        "gloss_in_context": "going up",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἀπὸ",
+        "translit": "apo",
+        "lemma": "ἀπό",
+        "strong": "G0575",
+        "sense": "away from",
+        "gloss_in_context": "from",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GSN",
+        "grammar": "article, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ὕδατος",
+        "translit": "hudatos",
+        "lemma": "ὕδωρ, ὕδατος",
+        "strong": "G5204",
+        "sense": "water",
+        "gloss_in_context": "water",
+        "morph": "N-GSN",
+        "grammar": "noun, genitive singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "εἶδεν",
+        "translit": "eiden",
+        "lemma": "εἴδω",
+        "strong": "G1492",
+        "sense": "to perceive",
+        "gloss_in_context": "he saw",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "σχιζομένους",
+        "translit": "schizomenous",
+        "lemma": "σχίζω",
+        "strong": "G4977",
+        "sense": "to split",
+        "gloss_in_context": "tearing open",
+        "morph": "V-PPP-APM",
+        "grammar": "verb, present passive participle, accusative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "τοὺς",
+        "translit": "tous",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-APM",
+        "grammar": "article, accusative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "οὐρανοὺς",
+        "translit": "ouranous",
+        "lemma": "οὐρανός",
+        "strong": "G3772",
+        "sense": "heaven",
+        "gloss_in_context": "heavens",
+        "morph": "N-APM",
+        "grammar": "noun, accusative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASN",
+        "grammar": "article, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "πνεῦμα",
+        "translit": "pneuma",
+        "lemma": "πνεῦμα",
+        "strong": "G4151",
+        "sense": "spirit/breath",
+        "gloss_in_context": "Spirit",
+        "morph": "N-ASN",
+        "grammar": "noun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ὡσεὶ",
+        "translit": "hōsei",
+        "lemma": "ὡσεί",
+        "strong": "G5616",
+        "sense": "like/as/about",
+        "gloss_in_context": "as",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "περιστερὰν",
+        "translit": "peristeran",
+        "lemma": "περιστερά",
+        "strong": "G4058",
+        "sense": "dove",
+        "gloss_in_context": "a dove",
+        "morph": "N-ASF",
+        "grammar": "noun, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "καταβαῖνον",
+        "translit": "katabainon",
+        "lemma": "καταβαίνω",
+        "strong": "G2597",
+        "sense": "to come/go down",
+        "gloss_in_context": "descending",
+        "morph": "V-PAP-ASN",
+        "grammar": "verb, present active participle, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "ἐπ᾽",
+        "translit": "ep᾽",
+        "lemma": "ἐπί",
+        "strong": "G1909",
+        "sense": "upon/to/against",
+        "gloss_in_context": "upon",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "αὐτόν·",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him;",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs explicit: εὐθὺς ἀναβαίνων ἐκ τοῦ ὕδατος, εἶδεν",
+      "note": "Here, the word immediately indicates that as soon as John baptized Jesus, Jesus saw the heavens being split open as he was coming up out of the water. If it would be helpful in your language, you could make that idea more explicit. Alternate translation: [right away, as he was coming up out of the water, he saw]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:10 stwh",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs explicit: ἀναβαίνων ἐκ τοῦ ὕδατος",
+      "note": "Here Mark implies that Jesus was in the Jordan River when he was baptized. Afterwards, he came up out of the river. If it would be helpful in your language, you could make that idea more explicit. Alternate translation: [leaving the water of the river] or [stepping out of the river]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:10 jeof",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs explicit: εἶδεν σχιζομένους τοὺς οὐρανοὺς, καὶ",
+      "note": "Here Mark is referring to a phenomenon in which heaven and earth are connected in a special way so that someone or something can move from one place to the other. Jesus was able to see this happening. If it would be helpful in your language, you could state more explicitly what it means for the heavens to be split open. Alternate translation: [he could see the heavens being split open to connect heaven and earth, and he saw] or [he saw the entrance to the heavens opening and]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:10 d9zr",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs simile: τὸ Πνεῦμα ὡς περιστερὰν καταβαῖνον ἐπ’ αὐτόν",
+      "note": "The phrase like a dove could mean: (1) the Spirit looked like a dove as he was coming down upon Jesus. Alternate translation: [the Spirit coming down on him, looking like a dove]; or (2) the Spirit descended upon Jesus as a dove descends from the sky toward the ground. Alternate translation: [the Spirit coming down on him as a dove comes down to earth]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:10 m5f6",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs explicit: καταβαῖνον ἐπ’ αὐτόν",
+      "note": "Here Mark implies that the Spirit came down from the heavens. If it would be helpful in your language, you could make this idea more explicit. Alternate translation: [coming down on him from the heavens]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:10 c7c9",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "heaven, sky, heavens, heavenly (οὐρανοὺς)",
+      "note": "The term that is translated as “heaven” usually refers to where God lives. The same word can also mean “sky,” depending on the context. The term “heavens” refers to everything we see above the earth, including the sun, moon, and stars. It also includes the heavenly bodies, such as far-off planets, that we cannot directly see from the earth. The term “sky” refers to the blue expanse above the earth that has clouds and the air we breathe. Often the sun and moon are also said to be “up in the sky.” In some contexts in the Bible, the word “heaven” could refer to either the sky or the place where God lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/heaven; twl MRK 1:10 nzsd",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/heaven.md"
+     },
+     {
+      "about": "Holy Spirit, Spirit of God, Spirit of the Lord, Spirit (Πνεῦμα)",
+      "note": "These terms all refer to the Holy Spirit, who is God. The one true God exists eternally as the Father, the Son, and the Holy Spirit. The Holy Spirit is also referred to as “the Spirit” and “Spirit of Yahweh” and “Spirit of truth.” Because the Holy Spirit is God, he is absolutely holy, infinitely pure, and morally perfect in all his nature and in everything he does. Along with the Father and the Son, the Holy Spirit was active in creating the world.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/holyspirit; twl MRK 1:10 ydrd",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/holyspirit.md"
+     },
+     {
+      "about": "dove, pigeon, turtledove (περιστερὰν)",
+      "note": "Doves and pigeons are two kinds of small, gray-brown birds that look similar. A dove is often thought of as being lighter in color, almost white. Some languages have two different names for them, while others use the same name for both. Doves and pigeons were used in sacrifices to God, especially for people who could not afford to buy a larger animal. A dove brought the leaf of an olive tree to Noah when the flood waters were going down.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/dove; twl MRK 1:10 gj5m",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/dove.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτόν (Him) = Ἰησοῦς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Mrk.1.10 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "heavens torn open",
+      "note": "Isaiah prayed 'Oh that you would tear the heavens and come down' (Isa 64:1). The dove may recall the Spirit over the waters at creation (Gen 1:2) and Noah's dove (Gen 8).",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed",
+      "xref_check": [
+       {
+        "to": "Isa.64.1",
+        "openbible_votes": 7
+       },
+       {
+        "to": "Gen.1.2",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       },
+       {
+        "to": "Gen.8.8",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       }
+      ]
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "verse listed for this checkpoint; word(s) G4151",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.11",
+   "stage_a": {
+    "base_text": "καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν· σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός, ἐν ᾧ εὐδόκησα.¶",
+    "word_order": {
+     "method": "follows the word order of the Robinson-Pierpont 2005 Byzantine text (public domain)",
+     "checked": true,
+     "origin": "auto"
+    },
+    "variants": [
+     {
+      "n": 15,
+      "greek": "σοὶ",
+      "gloss": "you",
+      "in_base": false,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto",
+      "alternative_reading": "ᾧ (T=hō) whom - G3739=R-DSM in: TR+Byz"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.11.c1",
+      "greek": "καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν·",
+      "tagnt_gloss": "And a voice came out of the heavens:",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "φωνὴ",
+        "translit": "phōnē",
+        "lemma": "φωνή",
+        "strong": "G5456",
+        "sense": "voice/sound",
+        "gloss_in_context": "a voice",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐγένετο",
+        "translit": "egeneto",
+        "lemma": "γίνομαι",
+        "strong": "G1096",
+        "sense": "to be",
+        "gloss_in_context": "came",
+        "morph": "V-2ADI-3S",
+        "grammar": "verb, aorist middle deponent indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐκ",
+        "translit": "ek",
+        "lemma": "ἐκ",
+        "strong": "G1537",
+        "sense": "out from",
+        "gloss_in_context": "out of",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GPM",
+        "grammar": "article, genitive plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "οὐρανῶν·",
+        "translit": "ouranōn",
+        "lemma": "οὐρανός",
+        "strong": "G3772",
+        "sense": "heaven",
+        "gloss_in_context": "heavens:",
+        "morph": "N-GPM",
+        "grammar": "noun, genitive plural masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.11.c2",
+      "greek": "σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός, ἐν ᾧ εὐδόκησα.¶",
+      "tagnt_gloss": "You yourself are the Son of Mine the beloved, in whom I am well pleased.",
+      "words": [
+       {
+        "n": 7,
+        "greek": "σὺ",
+        "translit": "su",
+        "lemma": "σύ",
+        "strong": "G4771",
+        "sense": "you",
+        "gloss_in_context": "You yourself",
+        "morph": "P-2NS",
+        "grammar": "personal pronoun, second person nominative singular",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "εἶ",
+        "translit": "ei",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "are",
+        "morph": "V-PAI-2S",
+        "grammar": "verb, present active indicative, second person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "υἱός",
+        "translit": "huios",
+        "lemma": "υἱός",
+        "strong": "G5207",
+        "sense": "son",
+        "gloss_in_context": "Son",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "μου",
+        "translit": "mou",
+        "lemma": "ἐγώ",
+        "strong": "G3165",
+        "sense": "I/we",
+        "gloss_in_context": "of Mine",
+        "morph": "P-1GS",
+        "grammar": "personal pronoun, first person genitive singular",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "ἀγαπητός,",
+        "translit": "agapētos",
+        "lemma": "ἀγαπητός",
+        "strong": "G0027",
+        "sense": "beloved",
+        "gloss_in_context": "beloved,",
+        "morph": "A-NSM",
+        "grammar": "adjective, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "ᾧ",
+        "translit": "hō",
+        "lemma": "ὅς, ἥ",
+        "strong": "G3739",
+        "sense": "which",
+        "gloss_in_context": "whom",
+        "morph": "R-DSM",
+        "grammar": "relative pronoun, dative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "εὐδόκησα.¶",
+        "translit": "eudokēsa",
+        "lemma": "εὐδοκέω",
+        "strong": "G2106",
+        "sense": "to delight",
+        "gloss_in_context": "I am well pleased.",
+        "morph": "V-AAI-1S",
+        "grammar": "verb, aorist active indicative, first person singular",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs synecdoche: φωνὴ ἐγένετο",
+      "note": "Mark is using voice to represent the person who is speaking, which is God the Father. If it would be helpful in your language, you could use a comparable expression or state the meaning plainly. Alternate translation: [a person spoke] or [God the Father spoke]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:11 jh9m",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "guidelines sonofgodprinciples: ὁ Υἱός μου ὁ ἀγαπητός",
+      "note": "Son is an important title for Jesus that describes his relationship with God the Father.",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:11 s6f4",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "heaven, sky, heavens, heavenly (τῶν οὐρανῶν)",
+      "note": "The term that is translated as “heaven” usually refers to where God lives. The same word can also mean “sky,” depending on the context. The term “heavens” refers to everything we see above the earth, including the sun, moon, and stars. It also includes the heavenly bodies, such as far-off planets, that we cannot directly see from the earth. The term “sky” refers to the blue expanse above the earth that has clouds and the air we breathe. Often the sun and moon are also said to be “up in the sky.” In some contexts in the Bible, the word “heaven” could refer to either the sky or the place where God lives.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/heaven; twl MRK 1:11 cps7",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/heaven.md"
+     },
+     {
+      "about": "Son of God, the Son (ὁ Υἱός)",
+      "note": "The term “Son of God” refers to Jesus, the Word of God, who came into the world as a human being. He is also often referred to as “the Son.” The Son of God has the same nature as God the Father, and is fully God. God the Father, God the Son, and God the Holy Spirit are all of one essence. Unlike human sons, the Son of God has always existed.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/sonofgod; twl MRK 1:11 fwhv",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/sonofgod.md"
+     },
+     {
+      "about": "beloved (ὁ ἀγαπητός)",
+      "note": "The term “beloved” is an expression of affection that describes someone who is loved and dear to someone else. The term “beloved” literally means “loved (one)” or “(who is) loved.” God refers to Jesus as his “beloved Son.” In their letters to Christian churches, the apostles frequently address their fellow believers as “beloved.”",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/beloved; twl MRK 1:11 wtgr",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/beloved.md"
+     },
+     {
+      "about": "delight (εὐδόκησα)",
+      "note": "The term “delight” means great pleasure or great joy. To “delight in” something means to “to take pleasure in” or “take joy in” or “be happy about” it. If a person “delights in” something, it means that he enjoys it very much. When something is very agreeable or pleasing it is called “delightful.” The expression “my delight is in the law of Yahweh” could be translated as “the law of Yahweh gives me great joy” or “I love to obey the laws of Yahweh” or “I am happy when I obey Yahweh’s commands.”",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/delight; twl MRK 1:11 rusr",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/delight.md"
+     },
+     {
+      "about": "syntax: predicate (ὁ υἱός μου ὁ ἀγαπητός)",
+      "note": "MACULA marks \"ὁ υἱός μου ὁ ἀγαπητός\" (the Son of Me the beloved) as the predicate and \"Σὺ\" (You) as the subject.",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Mrk.1.11 role=p rule=S-VC-P",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: Σὺ (You) = Ἰησοῦς (1:9); μου (of Me) = φωνὴ; σοὶ (You) = Ἰησοῦς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Mrk.1.11 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "the voice",
+      "note": "The words echo Ps 2:7 (the King as God's son) and Isa 42:1 (the servant in whom God delights).",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed",
+      "xref_check": [
+       {
+        "to": "Ps.2.7",
+        "openbible_votes": 7
+       },
+       {
+        "to": "Isa.42.1",
+        "openbible_votes": 13
+       }
+      ]
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "verse listed for this checkpoint",
+      "origin": "auto"
+     },
+     {
+      "id": "MESSIAH-SON",
+      "name": "Jesus is the Messiah, the Son of God",
+      "question": "Is 'Christ' kept as the title Messiah (the anointed King Israel waited for), not a surname, and is 'Son of God' kept as a title of who Jesus is, not 'a son of a god' or 'a godly man'?",
+      "why_triggered": "word(s) G5207",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.12",
+   "stage_a": {
+    "base_text": "Καὶ εὐθὺς τὸ πνεῦμα αὐτὸν ἐκβάλλει εἰς τὴν ἔρημον.",
+    "word_order": {
+     "method": "follows the word order of the Robinson-Pierpont 2005 Byzantine text (public domain)",
+     "checked": true,
+     "origin": "auto"
+    },
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.12.c1",
+      "greek": "Καὶ εὐθὺς τὸ πνεῦμα αὐτὸν ἐκβάλλει εἰς τὴν ἔρημον.",
+      "tagnt_gloss": "And immediately the Spirit Him drives out into the wilderness.",
+      "words": [
+       {
+        "n": 1,
+        "greek": "Καὶ",
+        "translit": "Kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "εὐθὺς",
+        "translit": "euthus",
+        "lemma": "εὐθέως",
+        "strong": "G2112",
+        "sense": "immediately",
+        "gloss_in_context": "immediately",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSN",
+        "grammar": "article, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "πνεῦμα",
+        "translit": "pneuma",
+        "lemma": "πνεῦμα",
+        "strong": "G4151",
+        "sense": "spirit/breath",
+        "gloss_in_context": "Spirit",
+        "morph": "N-NSN",
+        "grammar": "noun, nominative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "αὐτὸν",
+        "translit": "auton",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "Him",
+        "morph": "P-ASM",
+        "grammar": "personal pronoun, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἐκβάλλει",
+        "translit": "ekballei",
+        "lemma": "ἐκβάλλω",
+        "strong": "G1544",
+        "sense": "to expel",
+        "gloss_in_context": "drives out",
+        "morph": "V-PAI-3S",
+        "grammar": "verb, present active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "into",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἔρημον.",
+        "translit": "erēmon",
+        "lemma": "ἔρημος",
+        "strong": "G2048",
+        "sense": "deserted",
+        "gloss_in_context": "wilderness.",
+        "morph": "A-ASF",
+        "grammar": "adjective, accusative singular feminine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs metaphor: αὐτὸν ἐκβάλλει",
+      "note": "Here Mark speaks as if the Spirit physically picked up Jesus and casts him out into the wilderness. He means that the Spirit compelled Jesus to go to the wilderness, although he did not force Jesus to go against his will. If it would be helpful in your language, you could use a comparable figure of speech or state the meaning plainly. Alternate translation: [compels him to go] or [leads him out]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:12 yv6v",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "Holy Spirit, Spirit of God, Spirit of the Lord, Spirit (Πνεῦμα)",
+      "note": "These terms all refer to the Holy Spirit, who is God. The one true God exists eternally as the Father, the Son, and the Holy Spirit. The Holy Spirit is also referred to as “the Spirit” and “Spirit of Yahweh” and “Spirit of truth.” Because the Holy Spirit is God, he is absolutely holy, infinitely pure, and morally perfect in all his nature and in everything he does. Along with the Father and the Son, the Holy Spirit was active in creating the world.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/holyspirit; twl MRK 1:12 xr4j",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/holyspirit.md"
+     },
+     {
+      "about": "desert, wilderness (ἔρημον)",
+      "note": "A desert, or wilderness, is a dry, barren place where very few plants and trees can grow. A desert is a land area with a dry climate and few plants or animals. Because of the harsh conditions, very few people can live in the desert, so it is also referred to as “wilderness.” “Wilderness” conveys the meaning of being remote, desolate and isolated from people.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/desert; twl MRK 1:12 x8nk",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/desert.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτὸν (Him) = Ἰησοῦς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Mrk.1.12 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "TRINITY",
+      "name": "Father, Son and Holy Spirit",
+      "question": "Where Father, Son and Spirit appear together, are all three kept as persons and none reduced to a force, a mood or a title of another?",
+      "why_triggered": "word(s) G4151",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.13",
+   "stage_a": {
+    "base_text": "καὶ ἦν ἐκεῖ ἐν τῇ ἐρήμῳ ἡμέρας τεσσεράκοντα πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων· καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ.¶",
+    "word_order": {
+     "method": "follows the word order of the Robinson-Pierpont 2005 Byzantine text (public domain)",
+     "checked": true,
+     "origin": "auto",
+     "spelling_differences": [
+      {
+       "tagnt": "τεσσερακοντα",
+       "rp2005": "τεσσαρακοντα"
+      }
+     ]
+    },
+    "variants": [
+     {
+      "n": 3,
+      "greek": "ἐκεῖ",
+      "gloss": "there",
+      "in_base": true,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 7,
+      "greek": "τεσσεράκοντα",
+      "gloss": "forty",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [],
+      "origin": "auto",
+      "word_order_by_edition": {
+       "NA28": "1",
+       "NA27": "1",
+       "Tyn": "1",
+       "SBL": "1",
+       "WH": "1",
+       "Treg": "1",
+       "TR": "1",
+       "Byz": "1"
+      }
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.13.c1",
+      "greek": "καὶ ἦν ἐκεῖ ἐν τῇ ἐρήμῳ ἡμέρας τεσσεράκοντα πειραζόμενος ὑπὸ τοῦ σατανᾶ καὶ ἦν μετὰ τῶν θηρίων·",
+      "tagnt_gloss": "And He was there in the wilderness days forty being tempted by <the> Satan And He was with the wild animals;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "He was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ἐκεῖ",
+        "translit": "ekei",
+        "lemma": "ἐκεῖ",
+        "strong": "G1563",
+        "sense": "there",
+        "gloss_in_context": "there",
+        "morph": "ADV",
+        "grammar": "adverb",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "τῇ",
+        "translit": "tē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSF",
+        "grammar": "article, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "ἐρήμῳ",
+        "translit": "erēmō",
+        "lemma": "ἔρημος",
+        "strong": "G2048",
+        "sense": "deserted",
+        "gloss_in_context": "wilderness",
+        "morph": "A-DSF",
+        "grammar": "adjective, dative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἡμέρας",
+        "translit": "hēmeras",
+        "lemma": "ἡμέρα",
+        "strong": "G2250",
+        "sense": "day",
+        "gloss_in_context": "days",
+        "morph": "N-APF",
+        "grammar": "noun, accusative plural feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "τεσσεράκοντα",
+        "translit": "tesserakonta",
+        "lemma": "τεσσαράκοντα",
+        "strong": "G5062",
+        "sense": "forty",
+        "gloss_in_context": "forty",
+        "morph": "A-NUI",
+        "grammar": "adjective, nominative",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "πειραζόμενος",
+        "translit": "peirazomenos",
+        "lemma": "πειράζω",
+        "strong": "G3985",
+        "sense": "to test/tempt",
+        "gloss_in_context": "being tempted",
+        "morph": "V-PPP-NSM",
+        "grammar": "verb, present passive participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "ὑπὸ",
+        "translit": "hupo",
+        "lemma": "ὑπό",
+        "strong": "G5259",
+        "sense": "by/under",
+        "gloss_in_context": "by",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "σατανᾶ",
+        "translit": "satana",
+        "lemma": "Σατανᾶς",
+        "strong": "G4567",
+        "sense": "Satan",
+        "gloss_in_context": "Satan",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "ἦν",
+        "translit": "ēn",
+        "lemma": "εἰμί",
+        "strong": "G1510",
+        "sense": "to be",
+        "gloss_in_context": "He was",
+        "morph": "V-IAI-3S",
+        "grammar": "verb, imperfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "μετὰ",
+        "translit": "meta",
+        "lemma": "μετά",
+        "strong": "G3326",
+        "sense": "with/after",
+        "gloss_in_context": "with",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "τῶν",
+        "translit": "tōn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-GPN",
+        "grammar": "article, genitive plural neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "θηρίων·",
+        "translit": "thēriōn",
+        "lemma": "θηρίον",
+        "strong": "G2342",
+        "sense": "wild animal",
+        "gloss_in_context": "wild animals;",
+        "morph": "N-GPN",
+        "grammar": "noun, genitive plural neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.13.c2",
+      "greek": "καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ.¶",
+      "tagnt_gloss": "and the angels were ministering to Him.",
+      "words": [
+       {
+        "n": 18,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "οἱ",
+        "translit": "hoi",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NPM",
+        "grammar": "article, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "ἄγγελοι",
+        "translit": "angeloi",
+        "lemma": "ἄγγελος",
+        "strong": "G0032",
+        "sense": "angel",
+        "gloss_in_context": "angels",
+        "morph": "N-NPM",
+        "grammar": "noun, nominative plural masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 21,
+        "greek": "διηκόνουν",
+        "translit": "diēkonoun",
+        "lemma": "διακονέω",
+        "strong": "G1247",
+        "sense": "to serve",
+        "gloss_in_context": "were ministering",
+        "morph": "V-IAI-3P",
+        "grammar": "verb, imperfect active indicative, third person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 22,
+        "greek": "αὐτῷ.¶",
+        "translit": "autō",
+        "lemma": "αὐτός",
+        "strong": "G0846",
+        "sense": "he/she/it/self",
+        "gloss_in_context": "to Him.",
+        "morph": "P-DSM",
+        "grammar": "personal pronoun, dative singular masculine",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "note: ἦν μετὰ τῶν θηρίων",
+      "note": "Alternate translation: [Jesus was living among the wild animals]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:13 siu3",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "desert, wilderness (ἐρήμῳ)",
+      "note": "A desert, or wilderness, is a dry, barren place where very few plants and trees can grow. A desert is a land area with a dry climate and few plants or animals. Because of the harsh conditions, very few people can live in the desert, so it is also referred to as “wilderness.” “Wilderness” conveys the meaning of being remote, desolate and isolated from people.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/desert; twl MRK 1:13 dvj3",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/desert.md"
+     },
+     {
+      "about": "day (ἡμέρας)",
+      "note": "The term “day” generally refers to the time it takes for the alternating periods of light and darkness in the sky to complete one cycle (that is, 24 hours). However, in the Bible the same term is often used to refer to a shorter period of time (such as the time between sunrise and sunset) or a longer period of time that is often not specified. “Day” is sometimes used in contrast to “night.” In these cases, the term refers to the period of time when the sky is light. The term may also refer to a specific point in time, such as “today.” Sometimes the term “day” is used figuratively to refer to a longer period of time, such as the “day of Yahweh” or “last days.” Some languages will use a different expression to translate these figurative uses or will translate “day” non-figuratively.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/biblicaltimeday; twl MRK 1:13 davw",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/biblicaltimeday.md"
+     },
+     {
+      "about": "tempt, temptation (πειραζόμενος)",
+      "note": "To tempt someone is to try to get that person to do something wrong. A temptation is something that causes a person to want to do something wrong. People are tempted by their own sinful nature and by other people. Satan also tempts people to disobey God and to sin against God by doing wrong things.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/tempt; twl MRK 1:13 wf58",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/tempt.md"
+     },
+     {
+      "about": "Satan, devil, evil one (τοῦ Σατανᾶ)",
+      "note": "Although the devil is a spirit being that God created, he rebelled against God and became God’s enemy. The devil is also called “Satan” and “the evil one.” The devil hates God and all that God created because he wants to take the place of God and be worshiped as God. Satan tempts people to rebel against God. God sent his Son, Jesus, to rescue people from Satan’s control.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/satan; twl MRK 1:13 uj8j",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/satan.md"
+     },
+     {
+      "about": "beast (θηρίων)",
+      "note": "In the Bible, the term “beast” is often just another way of saying “animal.” A wild beast is a type of animal that lives freely in the forest or fields and has not been trained by people. A domestic beast is an animal that lives with people and is kept for food or for performing work, such as plowing fields. Often the term “livestock” is used to refer to this kind of animal. The Old Testament book of Daniel and the New Testament book of Revelation describe visions which have beasts that represent evil powers and authorities that oppose God. (See: Metaphor)",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/beast; twl MRK 1:13 cc2t",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/beast.md"
+     },
+     {
+      "about": "angel, archangel (ἄγγελοι)",
+      "note": "An angel is a powerful spirit being whom God created. Angels exist to serve God by doing whatever he tells them to do. The term “archangel” refers to the angel who rules or leads all the other angels. The word “angel” literally means “messenger.” The term “archangel” literally means “chief messenger.” The only angel referred to in the Bible as an “archangel” is Michael. In the Bible, angels gave messages to people from God. These messages included instructions about what God wanted the people to do.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/angel; twl MRK 1:13 rf2k",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/angel.md"
+     },
+     {
+      "about": "to minister, ministry (διηκόνουν)",
+      "note": "In the Bible, the term “ministry” refers to serving others by teaching them about God and caring for their spiritual needs. In the Old Testament, the priests would “minister” to God in the temple by offering sacrifices to him. Their “ministry” also included taking care of the temple and offering prayers to God on behalf of the people. The job of “ministering” to people can include serving them spiritually by teaching them about God.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/minister; twl MRK 1:13 fxhy",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/minister.md"
+     },
+     {
+      "about": "who the pronouns refer to",
+      "note": "MACULA participant referents: αὐτῷ (to Him) = Ἰησοῦς (1:9).",
+      "source": "MACULA Greek (SBLGNT), OSS wording over MACULA data",
+      "source_id": "macula Mrk.1.13 referent",
+      "license": "CC BY 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://github.com/Clear-Bible/macula-greek/"
+     },
+     {
+      "about": "forty days",
+      "note": "Forty recalls Israel's forty years in the wilderness and Moses' and Elijah's forty days (Exod 34:28; 1 Kgs 19:8).",
+      "source": "OSS note, not sourced",
+      "source_id": "mts/oss_notes.json",
+      "license": "CC BY-SA 4.0",
+      "origin": "curated",
+      "status": "unreviewed",
+      "xref_check": [
+       {
+        "to": "Exod.34.28",
+        "openbible_votes": 5
+       },
+       {
+        "to": "1Kgs.19.8",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       },
+       {
+        "to": "Deut.8.2",
+        "openbible_votes": null,
+        "openbible": "not linked"
+       }
+      ]
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.14",
+   "stage_a": {
+    "base_text": "μετὰ δὲ τὸ παραδοθῆναι τὸν Ἰωάννην ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν κηρύσσων τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ",
+    "word_order": {
+     "method": "follows the word order of the Robinson-Pierpont 2005 Byzantine text (public domain)",
+     "checked": true,
+     "origin": "auto"
+    },
+    "variants": [
+     {
+      "n": 1,
+      "greek": "Καὶ",
+      "gloss": "and",
+      "in_base": false,
+      "editions": [
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "TR",
+       "Byz"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 3,
+      "greek": "δὲ",
+      "gloss": "And",
+      "in_base": true,
+      "editions": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 17,
+      "greek": "τῆς",
+      "gloss": "<the>",
+      "in_base": true,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     },
+     {
+      "n": 18,
+      "greek": "βασιλείας",
+      "gloss": "kingdom",
+      "in_base": true,
+      "editions": [
+       "TR",
+       "Byz"
+      ],
+      "missing_from": [
+       "NA28",
+       "NA27",
+       "Tyn",
+       "SBL",
+       "WH",
+       "Treg"
+      ],
+      "origin": "auto"
+     }
+    ],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.14.c1",
+      "greek": "μετὰ δὲ τὸ παραδοθῆναι τὸν Ἰωάννην ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν κηρύσσων τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ",
+      "tagnt_gloss": "after And the delivering up <the> of John came <the> Jesus into <the> Galilee proclaiming the gospel <the> kingdom <the> of God",
+      "words": [
+       {
+        "n": 2,
+        "greek": "μετὰ",
+        "translit": "meta",
+        "lemma": "μετά",
+        "strong": "G3326",
+        "sense": "with/after",
+        "gloss_in_context": "after",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "δὲ",
+        "translit": "de",
+        "lemma": "δέ",
+        "strong": "G1161",
+        "sense": "but/and",
+        "gloss_in_context": "And",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASN",
+        "grammar": "article, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "παραδοθῆναι",
+        "translit": "paradothēnai",
+        "lemma": "παραδίδωμι",
+        "strong": "G3860",
+        "sense": "to deliver",
+        "gloss_in_context": "delivering up",
+        "morph": "V-APN",
+        "grammar": "verb, aorist passive infinitive",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "τὸν",
+        "translit": "ton",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-ASM",
+        "grammar": "article, accusative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "Ἰωάννην",
+        "translit": "Iōannēn",
+        "lemma": "Ἰωάννης",
+        "strong": "G2491",
+        "sense": "John",
+        "gloss_in_context": "of John",
+        "morph": "N-ASM-P",
+        "grammar": "noun, accusative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἦλθεν",
+        "translit": "ēlthen",
+        "lemma": "ἔρχομαι",
+        "strong": "G2064",
+        "sense": "to come/go",
+        "gloss_in_context": "came",
+        "morph": "V-2AAI-3S",
+        "grammar": "verb, aorist active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "Ἰησοῦς",
+        "translit": "Iēsous",
+        "lemma": "Ἰησοῦς",
+        "strong": "G2424",
+        "sense": "Jesus/Joshua",
+        "gloss_in_context": "Jesus",
+        "morph": "N-NSM-P",
+        "grammar": "noun, nominative singular masculine, name of a person",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "εἰς",
+        "translit": "eis",
+        "lemma": "εἰς",
+        "strong": "G1519",
+        "sense": "toward",
+        "gloss_in_context": "into",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "τὴν",
+        "translit": "tēn",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-ASF",
+        "grammar": "article, accusative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 13,
+        "greek": "Γαλιλαίαν",
+        "translit": "Galilaian",
+        "lemma": "Γαλιλαία",
+        "strong": "G1056",
+        "sense": "Galilee",
+        "gloss_in_context": "Galilee",
+        "morph": "N-ASF-L",
+        "grammar": "noun, accusative singular feminine, name of a place",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "κηρύσσων",
+        "translit": "kērussōn",
+        "lemma": "κηρύσσω",
+        "strong": "G2784",
+        "sense": "to preach",
+        "gloss_in_context": "proclaiming",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "τὸ",
+        "translit": "to",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-ASN",
+        "grammar": "article, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "εὐαγγέλιον",
+        "translit": "euangelion",
+        "lemma": "εὐαγγέλιον",
+        "strong": "G2098",
+        "sense": "gospel",
+        "gloss_in_context": "gospel",
+        "morph": "N-ASN",
+        "grammar": "noun, accusative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "τῆς",
+        "translit": "tēs",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSF",
+        "grammar": "article, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "βασιλείας",
+        "translit": "basileias",
+        "lemma": "βασιλεία",
+        "strong": "G0932",
+        "sense": "kingdom",
+        "gloss_in_context": "kingdom",
+        "morph": "N-GSF",
+        "grammar": "noun, genitive singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 19,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 20,
+        "greek": "θεοῦ",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "of God",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs activepassive: μετὰ ... τὸ παραδοθῆναι τὸν Ἰωάννην",
+      "note": "If your language does not use this passive form, you could express the idea in active form or in another way that is natural in your language. If you need to say who did the action, it is clear from the context (see 6:17-29) that it was the soldiers of King Herod Antipas, the ruler of Galilee. Alternate translation: [after soldiers handed John over to the authorities] or [after the king of Galilee arrested John]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:14 q12s",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs explicit: ἦλθεν ... εἰς τὴν Γαλιλαίαν",
+      "note": "Here Mark implies that Jesus was going back to Galilee, since he had originally come from there to meet John (see 1:9). If it would be helpful in your language, you could make that idea more explicit. Alternate translation: [came to Galilee again] or [returned to Galilee]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:14 lzry",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs possession: τὸ εὐαγγέλιον τοῦ Θεοῦ",
+      "note": "Here, Mark is using the possessive form to describe a gospel that relates to God. More specifically, the gospel could: (1) come from God. Alternate translation: [the gospel that came from God]; or (2) be about God. Alternate translation: [the gospel about God]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:14 ns6b",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "John (the Baptist) (τὸν Ἰωάννην)",
+      "note": "John was the son of Zechariah and Elizabeth. Since “John” was a common name, he is often called “John the Baptist” to distinguish him from the other people named John, such as the Apostle John. John was the prophet whom God sent to prepare people to believe in and follow the Messiah. John told people to confess their sins, turn to God, and stop sinning, so that they would be ready to receive the Messiah. John baptized many people in water as a sign that they were sorry for their sins and were turning away from them.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/johnthebaptist; twl MRK 1:14 vhr6",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/johnthebaptist.md"
+     },
+     {
+      "about": "Jesus, Jesus Christ, Christ Jesus (ὁ Ἰησοῦς)",
+      "note": "Jesus is God’s Son. The name “Jesus” means “Yahweh saves.” The term “Christ” is a title that means “anointed one” and is another word for Messiah. The two names are often combined as “Jesus Christ” or “Christ Jesus.” These names emphasize that God’s Son is the Messiah, who came to save people from being punished eternally for their sins. In a miraculous way, the Holy Spirit caused the eternal Son of God to be born as a human being. His mother was told by an angel to call him “Jesus” because he was destined to save people from their sins. Jesus did many miracles that revealed that he is God and that he is the Christ, or the Messiah.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/jesus; twl MRK 1:14 gr3d",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/jesus.md"
+     },
+     {
+      "about": "Galilee, Galilean (τὴν Γαλιλαίαν)",
+      "note": "Galilee was the most northern region of Israel, just north of Samaria. A “Galilean” was a person who lived in Galilee or who lived in Galilee. Galilee, Samaria, and Judea were the three main provinces of Israel during New Testament times. Galilee is bordered on the east by a large lake called the “Sea of Galilee.” Jesus grew up and lived in the town of Nazareth in Galilee.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/names/galilee; twl MRK 1:14 cc9b",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/names/galilee.md"
+     },
+     {
+      "about": "preach, preaching, preacher, proclaim, proclamation (κηρύσσων)",
+      "note": "To “preach” means to speak to a group of people, teaching them about God and urging them to obey him. To “proclaim” means to announce or declare something publicly and boldly. Often preaching is done by one person to a large group of people. It is usually spoken, not written. “Preaching” and “teaching” are similar, but are not exactly the same. “Preaching” mainly refers to publicly proclaiming spiritual or moral truth, and urging the audience to respond. “Teaching” is a term that emphasizes instruction, that is, giving people information or teaching them how to do something.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/preach; twl MRK 1:14 bjjz",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/preach.md"
+     },
+     {
+      "about": "good news, gospel (εὐαγγέλιον)",
+      "note": "The term “gospel” literally means “good news” and refers to a message or announcement that tells people something that benefits them and makes them glad. In the Bible, this term usually refers to the message about God’s salvation for people through Jesus’ sacrifice on the cross. In most English Bibles, “good news” is usually translated as “gospel” and is also used in phrases such as, the “gospel of Jesus Christ,” the “gospel of God” and the “gospel of the kingdom.”",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/goodnews; twl MRK 1:14 kmdn",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/goodnews.md"
+     },
+     {
+      "about": "God (τοῦ Θεοῦ)",
+      "note": "In the Bible, the term “God” refers to the eternal being who created the universe out of nothing. God exists as Father, Son, and Holy Spirit. God’s personal name is “Yahweh.” God has always existed; he existed before anything else existed, and he will continue to exist forever. He is the only true God and has authority over everything in the universe. God is perfectly righteous, infinitely wise, holy, sinless, just, merciful, and loving.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/god; twl MRK 1:14 q4r9",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/god.md"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "KEEP-HISTORY",
+      "name": "Keep the history as content",
+      "question": "Are the people, places, times and the Jewish setting kept in the text as real history, with context made explicit in notes rather than removed or turned into an abstraction?",
+      "why_triggered": "proper noun tag(s) L, P",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "GOSPEL-KINGDOM",
+      "name": "The gospel and the kingdom of God",
+      "question": "Is the good news kept as news of what God has done and is doing in Jesus, and the kingdom as God's own reign arriving, not a political party, a state of mind or human effort?",
+      "why_triggered": "word(s) G0932, G2098",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  },
+  {
+   "ref": "Mrk.1.15",
+   "stage_a": {
+    "base_text": "καὶ λέγων ὅτι πεπλήρωται ὁ καιρὸς καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ· μετανοεῖτε καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ.¶",
+    "word_order": {
+     "method": "follows the word order of the Robinson-Pierpont 2005 Byzantine text (public domain)",
+     "checked": true,
+     "origin": "auto"
+    },
+    "variants": [],
+    "origin": "auto"
+   },
+   "stage_b": {
+    "clauses": [
+     {
+      "id": "Mrk.1.15.c1",
+      "greek": "καὶ λέγων ὅτι πεπλήρωται ὁ καιρὸς καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ·",
+      "tagnt_gloss": "and saying that Has been fulfilled the time and has drawn near the kingdom <the> of God;",
+      "words": [
+       {
+        "n": 1,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 2,
+        "greek": "λέγων",
+        "translit": "legōn",
+        "lemma": "λέγω",
+        "strong": "G3004",
+        "sense": "to speak",
+        "gloss_in_context": "saying",
+        "morph": "V-PAP-NSM",
+        "grammar": "verb, present active participle, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 3,
+        "greek": "ὅτι",
+        "translit": "hoti",
+        "lemma": "ὅτι",
+        "strong": "G3754",
+        "sense": "that/since",
+        "gloss_in_context": "that",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 4,
+        "greek": "πεπλήρωται",
+        "translit": "peplērōtai",
+        "lemma": "πληρόω",
+        "strong": "G4137",
+        "sense": "to fulfill",
+        "gloss_in_context": "Has been fulfilled",
+        "morph": "V-RPI-3S",
+        "grammar": "verb, perfect passive indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 5,
+        "greek": "ὁ",
+        "translit": "ho",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSM",
+        "grammar": "article, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 6,
+        "greek": "καιρὸς",
+        "translit": "kairos",
+        "lemma": "καιρός",
+        "strong": "G2540",
+        "sense": "time/right time",
+        "gloss_in_context": "time",
+        "morph": "N-NSM",
+        "grammar": "noun, nominative singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 7,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 8,
+        "greek": "ἤγγικεν",
+        "translit": "ēngiken",
+        "lemma": "ἐγγίζω",
+        "strong": "G1448",
+        "sense": "to come near",
+        "gloss_in_context": "has drawn near",
+        "morph": "V-RAI-3S",
+        "grammar": "verb, perfect active indicative, third person singular",
+        "origin": "auto"
+       },
+       {
+        "n": 9,
+        "greek": "ἡ",
+        "translit": "hē",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-NSF",
+        "grammar": "article, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 10,
+        "greek": "βασιλεία",
+        "translit": "basileia",
+        "lemma": "βασιλεία",
+        "strong": "G0932",
+        "sense": "kingdom",
+        "gloss_in_context": "kingdom",
+        "morph": "N-NSF",
+        "grammar": "noun, nominative singular feminine",
+        "origin": "auto"
+       },
+       {
+        "n": 11,
+        "greek": "τοῦ",
+        "translit": "tou",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "<the>",
+        "morph": "T-GSM",
+        "grammar": "article, genitive singular masculine",
+        "origin": "auto"
+       },
+       {
+        "n": 12,
+        "greek": "θεοῦ·",
+        "translit": "theou",
+        "lemma": "θεός",
+        "strong": "G2316",
+        "sense": "God",
+        "gloss_in_context": "of God;",
+        "morph": "N-GSM-T",
+        "grammar": "noun, genitive singular masculine, title",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     },
+     {
+      "id": "Mrk.1.15.c2",
+      "greek": "μετανοεῖτε καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ.¶",
+      "tagnt_gloss": "do repent and do believe in the gospel.",
+      "words": [
+       {
+        "n": 13,
+        "greek": "μετανοεῖτε",
+        "translit": "metanoeite",
+        "lemma": "μετανοέω",
+        "strong": "G3340",
+        "sense": "to repent",
+        "gloss_in_context": "do repent",
+        "morph": "V-PAM-2P",
+        "grammar": "verb, present active imperative, second person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 14,
+        "greek": "καὶ",
+        "translit": "kai",
+        "lemma": "καί",
+        "strong": "G2532",
+        "sense": "and",
+        "gloss_in_context": "and",
+        "morph": "CONJ",
+        "grammar": "conjunction",
+        "origin": "auto"
+       },
+       {
+        "n": 15,
+        "greek": "πιστεύετε",
+        "translit": "pisteuete",
+        "lemma": "πιστεύω",
+        "strong": "G4100",
+        "sense": "to trust (in)",
+        "gloss_in_context": "do believe",
+        "morph": "V-PAM-2P",
+        "grammar": "verb, present active imperative, second person plural",
+        "origin": "auto"
+       },
+       {
+        "n": 16,
+        "greek": "ἐν",
+        "translit": "en",
+        "lemma": "ἐν",
+        "strong": "G1722",
+        "sense": "in/on/among",
+        "gloss_in_context": "in",
+        "morph": "PREP",
+        "grammar": "preposition",
+        "origin": "auto"
+       },
+       {
+        "n": 17,
+        "greek": "τῷ",
+        "translit": "tō",
+        "lemma": "ὁ",
+        "strong": "G3588",
+        "sense": "the/this/who",
+        "gloss_in_context": "the",
+        "morph": "T-DSN",
+        "grammar": "article, dative singular neuter",
+        "origin": "auto"
+       },
+       {
+        "n": 18,
+        "greek": "εὐαγγελίῳ.¶",
+        "translit": "euangeliō",
+        "lemma": "εὐαγγέλιον",
+        "strong": "G2098",
+        "sense": "gospel",
+        "gloss_in_context": "gospel.",
+        "morph": "N-DSN",
+        "grammar": "noun, dative singular neuter",
+        "origin": "auto"
+       }
+      ],
+      "origin": "auto"
+     }
+    ],
+    "context_notes": [
+     {
+      "about": "figs idiom: πεπλήρωται ὁ καιρὸς",
+      "note": "When time has been fulfilled, that means that it is now the moment that God has appointed for something to happen. If it would be helpful in your language, you could use a comparable phrase or state the meaning plainly. Alternate translation: [The time that God appointed has arrived] or [The time is right]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:15 fzq5",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "figs explicit: ἤγγικεν",
+      "note": "Here Mark uses this phrase in the sense of near in time. If it would be helpful in your language, you could make this idea more explicit. Alternate translation: [is about to begin] or [is about to happen]",
+      "source": "unfoldingWord Translation Notes",
+      "source_id": "tn MRK 1:15 yo11",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tn/src/branch/master/tn_MRK.tsv"
+     },
+     {
+      "about": "fulfill, fulfilled, carried out (πεπλήρωται)",
+      "note": "The term “fulfill” means to complete or accomplish something that was expected. When a prophecy is fulfilled, it means that God causes to happen what was predicted in the prophecy. If a person fulfills a promise or a vow, it means that he does what he has promised to do. To fulfill a responsibility means to do the task that was assigned or required.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/fulfill; twl MRK 1:15 s3gj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/fulfill.md"
+     },
+     {
+      "about": "age, era, time (καιρὸς)",
+      "note": "Used in this sense the term “age” refers to a time period. Other words used to express an extended period of time include “era” and “season.” Jesus refers to “this age” as the present time when evil, sin, and disobedience toward God fill the earth. There will be a future age when righteousness will reign in a new heaven and a new earth.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/other/age-timeperiod; twl MRK 1:15 r7sj",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/other/age-timeperiod.md"
+     },
+     {
+      "about": "kingdom of God, kingdom of heaven (Βασιλεία τοῦ Θεοῦ)",
+      "note": "The terms “kingdom of God” and “kingdom of heaven” both refer to God’s rule and authority over his people and over all creation. The Jews often used the term “heaven” to refer to God, to avoid saying his name directly. (See: metonymy) In the New Testament book that Matthew wrote, he referred to God’s kingdom as “the kingdom of heaven,” probably because he was writing primarily for a Jewish audience. The kingdom of God refers to God ruling people spiritually as well as ruling over the physical world.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/kingdomofgod; twl MRK 1:15 q6wr",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/kingdomofgod.md"
+     },
+     {
+      "about": "repent, repentance (μετανοεῖτε)",
+      "note": "The terms “repent” and “repentance” refer to turning away from sin and turning back to God. To “repent” literally means to “change one’s mind.” In the Bible, “repent” usually means to turn away from a sinful, human way of thinking and acting, and to turn to God’s way of thinking and acting. When people truly repent of their sins, God forgives them and helps them start obeying him.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/repent; twl MRK 1:15 n6n8",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/repent.md"
+     },
+     {
+      "about": "believe, believer, belief, unbeliever, unbelief (πιστεύετε)",
+      "note": "The terms “believe” and “believe in” are closely related, but have slightly different meanings: To believe something is to accept or trust that it is true. To believe someone is to acknowledge that what that person has said is true. To “believe in” someone means to “trust in” that person. It means to trust that the person is who he says he is, that he always speaks the truth, and that he will do what he has promised to do.",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/believe; twl MRK 1:15 f4bc",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/believe.md"
+     },
+     {
+      "about": "good news, gospel (εὐαγγελίῳ)",
+      "note": "The term “gospel” literally means “good news” and refers to a message or announcement that tells people something that benefits them and makes them glad. In the Bible, this term usually refers to the message about God’s salvation for people through Jesus’ sacrifice on the cross. In most English Bibles, “good news” is usually translated as “gospel” and is also used in phrases such as, the “gospel of Jesus Christ,” the “gospel of God” and the “gospel of the kingdom.”",
+      "source": "unfoldingWord Translation Words",
+      "source_id": "tw bible/kt/goodnews; twl MRK 1:15 he2j",
+      "license": "CC BY-SA 4.0",
+      "origin": "sourced",
+      "status": "unreviewed",
+      "source_url": "https://git.door43.org/unfoldingWord/en_tw/src/branch/master/bible/kt/goodnews.md"
+     }
+    ],
+    "checkpoints": [
+     {
+      "id": "ADD-NOTHING",
+      "name": "Add nothing, take nothing away",
+      "question": "Does every word of the rendering trace to the base text, with every word added for clarity marked in [brackets], and is no Greek word, phrase or clause left without a counterpart?",
+      "why_triggered": "applies to every verse",
+      "origin": "auto"
+     },
+     {
+      "id": "NIC-ONE-GOD",
+      "name": "One God, maker of all",
+      "question": "Does 'God' read as the one Creator, not one god among many (watch target-language words that also name many gods, such as Japanese kami)?",
+      "why_triggered": "word(s) G2316",
+      "origin": "auto"
+     },
+     {
+      "id": "CROSS-SIN-REPENT",
+      "name": "Sin and repentance are not softened",
+      "question": "Are sin, repentance and forgiveness rendered with their full weight (a turning of the whole person to God, real wrongs against God), not softened to mistakes, regret, self-improvement or a change of opinion; and do commands stay commands?",
+      "why_triggered": "word(s) G3340",
+      "origin": "auto"
+     },
+     {
+      "id": "GOSPEL-KINGDOM",
+      "name": "The gospel and the kingdom of God",
+      "question": "Is the good news kept as news of what God has done and is doing in Jesus, and the kingdom as God's own reign arriving, not a political party, a state of mind or human effort?",
+      "why_triggered": "word(s) G0932, G2098",
+      "origin": "auto"
+     }
+    ]
+   },
+   "human_review": {
+    "status": "pending",
+    "reviewer": null,
+    "origin": "human"
+   }
+  }
+ ]
+}

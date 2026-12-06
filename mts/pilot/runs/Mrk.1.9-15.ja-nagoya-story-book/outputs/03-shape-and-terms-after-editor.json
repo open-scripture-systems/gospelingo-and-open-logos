@@ -1,0 +1,78 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Mrk.1.14",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "ἔρχομαι stands 2 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S2",
+   "ref": "Mrk.1.10",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "εὐθέως stands 2 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S3",
+   "ref": "Mrk.1.13",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "ἡμέρα stands 2 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S4",
+   "ref": "Mrk.1.9",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 linking words in the Greek, 0 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S5",
+   "ref": "Mrk.1.15",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "4 linking words in the Greek, 3 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S6",
+   "ref": "Mrk.1.15",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "悔い改めるんだ, 信じるんだ",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  }
+ ],
+ "counts": {
+  "key_term_places": 34,
+  "key_term_places_kept": 34,
+  "linking_words": 14,
+  "linking_words_not_found": 3,
+  "added_spans": 4,
+  "characters": 300,
+  "dialect_forms": 5,
+  "dialect_forms_sourced": 5,
+  "dialect_forms_unsure": 0,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 0,
+  "negatives_found_in_draft": 0
+ }
+}

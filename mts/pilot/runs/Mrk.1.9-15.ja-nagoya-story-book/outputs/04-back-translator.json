@@ -1,0 +1,51 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "It was about that time. Jesus came from Nazareth in Galilee and was baptized by John in the [River].",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "And immediately, as he was coming up from the water, he saw the sky tearing open and the Spirit coming down like a dove upon him.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "And a voice came from heaven. 'You are my beloved son,' it said. 'I am pleased with you.'",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "dialect"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "And immediately, the Spirit drove [Jesus] into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "And [Jesus] was in that wilderness for forty days and he was being tempted by Satan. Also, he was with the wild beasts. And angels were serving [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": "6",
+   "back_translation": "Now, after John was handed over, Jesus came to Galilee.",
+   "unclear_words": [
+    {
+     "word": "引き渡された",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "And he said, 'The time has filled. And the kingdom of God is approaching. Repent. And believe in the gospel.'",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text matches the opening chapters of the Gospel of Matthew (Matthew 3:13-17, 4:1-2, 4:10-11, 4:18-19) with some regional dialect and slight phrasing differences."
+}

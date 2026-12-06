@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "A man called イエス came from Nazareth and was baptized by ヨハネ in the Jordan. As he came up out of the water he saw the sky torn open and a spirit like a dove come down on 'himself' (or on me, the teller; it is not clear). A voice from the sky called him 'child', told him he was loved and that the speaker was pleased. Right after, the spirit drove him out into the wild land, where for forty days he was tested by サタン, lived with beasts, and angels looked after him. Later, after ヨハネ was 'handed over', he went to Galilee and told people that the time was full, that 神さまの国 was near, and that they must repent and believe the 福音.",
+ "findings": [
+  {
+   "id": "A1",
+   "ref": "1:3",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "おまえはわたしの子だ。",
+   "problem": "In home speech おまえ is what an angry or rough father says to a son, or what a boss says to a lower man. A listener hears God telling Jesus off, or a gruff claim of ownership, not warm love. The next words say love, but the first word has already set the tone.",
+   "evidence": "Profile asks for 'serious and warm'. おまえ in a family scene is used for scolding or for a man to his wife and children in old style. Said aloud at a family table it can sound like a parent about to lecture.",
+   "greek": "not given",
+   "rule": "profile register: serious and warm; no scolding or stage effect",
+   "suggestion": "Use あんた is also rough; consider dropping the pronoun: 「わたしの子だ。わたしの大事な子、わたしが喜んどる子だ。」 Let a native speaker choose."
+  },
+  {
+   "id": "A2",
+   "ref": "1:2",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "見たんだ。天が引き裂かれていって、霊が鳩のように自分の上に降りてくるのを。",
+   "problem": "In a story told by one man at home, 自分 can be heard as the teller himself ('came down on me'). Nobody is named as the one who saw, and the subject of 見た is missing. The listener may think the speaker saw it, or that anybody could see it.",
+   "evidence": "The sentence before has イエス as the one who came up from the water, but 自分 in plain speech usually points to the speaker. A cousin would ask 'who is 自分, you?'",
+   "greek": "not given",
+   "rule": "unclear who did what",
+   "suggestion": "Name him: イエスは見た。… 霊が鳩のようにイエスの上に降りてくるのを。 If the name is long, use 本人 or あの人."
+  },
+  {
+   "id": "A3",
+   "ref": "1:2, 1:4",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "霊が鳩のように自分の上に降りてくる / 霊が［イエス］を荒れ野へ追い出す",
+   "problem": "霊 alone is heard as a ghost or the soul of a dead person (霊が降りてくる, 霊に取りつかれる). A ghost coming down on a man, then driving him out, sounds like possession, not like God's Spirit. Someone who thinks of many gods and spirits will take it as one more spirit.",
+   "evidence": "In home speech 霊 is used for 霊感, 心霊, 霊が出る. Nothing in the text links 霊 to 神さま before v.3, and 神さま first appears only in v.6.",
+   "greek": "not given",
+   "rule": "key terms as listed (P3); may explain in notes that 神さま is the one God",
+   "suggestion": "Keep the listed term but tie it to God on first use, e.g. 神さまの霊 (marked with ［］ as added), and say so in the notes."
+  },
+  {
+   "id": "A4",
+   "ref": "1:4",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "霊が［イエス］を荒れ野へ追い出すんだ。",
+   "problem": "追い出す is 'throw out, evict, expel', as from a house or a job. A listener hears Jesus being thrown out as punishment, or an exorcism ('driving out'). The tense also jumps to the present (んだ) while the rest is past, which sounds like a slip.",
+   "evidence": "追い出す is used for 家から追い出す and 悪霊を追い出す. Verses 1, 2, 3 and 5 are in the past; verse 4 is not.",
+   "greek": "not given",
+   "rule": "narrator speaks past forms; plain, no stage effect",
+   "suggestion": "Use a word of sending with force that is not eviction, in the past, e.g. 荒れ野へ行かせた or 荒れ野へ押し出した; the speakers should choose."
+  },
+  {
+   "id": "A5",
+   "ref": "1:15",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "悔い改めなさい。そして福音を信じなさい。",
+   "problem": "なさい is the form of a mother to a child or a teacher to a pupil. Inside a calm home telling it becomes an order, and two orders in a row sound like a street preacher or a sales pitch ('believe it!'). It also breaks the plain home register used everywhere else.",
+   "evidence": "Profile: 'no です and ます', respect carried by seriousness. 悔い改めなさい, 信じなさい stack two commands after a long run of plain narration.",
+   "greek": "not given",
+   "rule": "register: plain style, serious and warm; no scolding or sales talk",
+   "suggestion": "Use the plain command or invitation: 悔い改めよ is stiff; try 悔い改めて、福音を信じてくれ or 悔い改めて、信じる。 Let speakers choose."
+  },
+  {
+   "id": "A6",
+   "ref": "1:15",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "悔い改めなさい",
+   "problem": "悔い改める is heard as 'feel sorry, reflect on oneself, apologize' (反省する, お詫び). A person who thinks in karma hears 'pay for what you did' or 'make up for bad deeds', not 'turn around and go back to God'.",
+   "evidence": "In common speech 悔い改める is about regret for a fault, a private feeling, with a flavor of paying a debt. Nothing in the draft says it is a turning toward God.",
+   "greek": "not given",
+   "rule": "keep key terms as listed; may explain in notes",
+   "suggestion": "Keep the listed term but add a short explanation in the notes (turning back to God, not only feeling sorry); consider 心を神さまに向け直して in a ［］ addition."
+  },
+  {
+   "id": "A7",
+   "ref": "1:6",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "ヨハネが引き渡されてからのことだ。",
+   "problem": "引き渡される has no one who hands over and no one who receives. A listener hears 'turned in to the police', 'extradited' or 'handed over like a package'. Also ヨハネ was not introduced in v.1 as the baptizer, and for a hearer who does not know the Bible, 'which ヨハネ' is open.",
+   "evidence": "Verse 1 says ヨハネから洗礼を受けた, but never who he is. Verse 6 jumps to his being 'handed over' with no agent.",
+   "greek": "not given",
+   "rule": "unclear who did what",
+   "suggestion": "Add the agent in ［］ if the notes allow, e.g. ヨハネが［人に］捕まってから, or at least 引き渡された in the active: 人がヨハネを捕まえてから."
+  },
+  {
+   "id": "A8",
+   "ref": "1:3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "天から声がした。「おまえはわたしの子だ。",
+   "problem": "The speaker is not named. 神さま is not used until verse 6, so a hearer thinking of many gods takes 'a voice from the sky' as one spirit or one god among others, and 子 as the child of that god (a demigod, a descendant of a god). 子 also reads 'kid', not the Son of the one God.",
+   "evidence": "No 神さま before v.3; 神さま first appears in 神さまの国 in v.6. Profile: reader 'hears 神 as one of many gods unless told otherwise'.",
+   "greek": "not given",
+   "rule": "may explain in notes that 神さま here is the one God who made everything",
+   "suggestion": "Add ［神さまの］ before 声, e.g. 天から［神さまの］声がした。 Mark it in the added list."
+  },
+  {
+   "id": "A9",
+   "ref": "1:5",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "それに、獣と一緒におった。そして天使たちが仕えとった。",
+   "problem": "Read aloud at a table, 獣と一緒におった sounds like a joke or a zoo story, and 天使たちが仕えとった has two cute images: 天使 as the baby-angel of cakes and cards, and 仕える as maid or servant. The sentence loses its seriousness at the end of the testing.",
+   "evidence": "獣 is rough for a family telling; 天使 is a common word for a lovely child (うちの子は天使). 仕えとった is the servant's word.",
+   "greek": "not given",
+   "rule": "serious and warm; no stage effect",
+   "suggestion": "Use 野の獣 (or 野の動物) and keep 天使 with a note that it is God's messenger; for 仕える consider 世話をしとった. Speakers choose."
+  },
+  {
+   "id": "A10",
+   "ref": "1:15",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "時が満ちたんだ。",
+   "problem": "満ちる is used for the moon and the tide, and for a pregnancy reaching the date. Heard with んだ as a flat remark, it could be 'the time is up' (deadline, time is over) or 'it is the due date'.",
+   "evidence": "時が満ちる is also read as 期限が来た. No object of the time (for what?) is given.",
+   "greek": "not given",
+   "rule": "sentences that can be said in one breath; common words",
+   "suggestion": "Keep 満ちた but give it a weight: 約束の時が来たんだ is an addition and needs a ［］ mark."
+  },
+  {
+   "id": "A11",
+   "ref": "1:6, 1:15",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "福音、洗礼、荒れ野",
+   "problem": "福音 (ふくいん) is a church word, known in daily life only as 'the Gospel of a film or game' (エヴァンゲリオン) or as 福音館. 洗礼 is known as 'a baptism of fire, a harsh first test' (洗礼を受ける). 荒れ野 read aloud may be heard as あれの, or as a wasteland in a movie. Three hard words in seven lines.",
+   "evidence": "Profile reader 'has not read a Bible'. 洗礼を受けた is also said of a rough first experience.",
+   "greek": "not given",
+   "rule": "common kanji; readable aloud without help",
+   "suggestion": "Keep the listed key terms, but add a word in the notes for each, and for 福音 consider 良い知らせ in a ［］ gloss on first use."
+  },
+  {
+   "id": "A12",
+   "ref": "1:6, 1:7",
+   "category": "tone-light",
+   "severity": "minor",
+   "draft_words": "神さまの国の福音を知らせとった。そうやって、こう言っとった。",
+   "problem": "神さま has a warm, small, home-shrine sound: one of many kami, close to a local deity. 神さまの国 can be heard as a place, a country on a map, or heaven after death. 知らせとった then こう言っとった sounds like a man handing out news or leaflets, which with the commands in v.7 gives a sales-talk shade.",
+   "evidence": "Profile: respect carried by 神さま and seriousness, but 'hears 神 as one of many gods unless told otherwise'. 知らせとった, 言っとった repeat the same ending twice in a row.",
+   "greek": "not given",
+   "rule": "respect carried by seriousness and 神さま; must not sound like a sales talk",
+   "suggestion": "Cut the extra 知らせとった: 福音を告げ知らせとった or merge the two sentences. Explain in the notes that 神さま is the one God."
+  }
+ ]
+}

@@ -7,7 +7,8 @@
  },
  "scope": [
   "Jhn.3.16-21",
-  "Jhn.3.14-21.Byz"
+  "Jhn.3.14-21.Byz",
+  "Mrk.1.9-15.Byz"
  ],
  "terms": [
   {
@@ -581,6 +582,511 @@
    "reason_dialect": "same word as the standard edition (P3)",
    "alternatives": [],
    "status": "proposed, no person has decided"
+  },
+  {
+   "strong": [
+    "G0907"
+   ],
+   "lemma": "βαπτίζω",
+   "english": "to baptize",
+   "editions": {
+    "ja": {
+     "rendering": "洗礼を受ける",
+     "match": "洗礼"
+    },
+    "ja-home": {
+     "rendering": "洗礼を受ける",
+     "match": "洗礼"
+    }
+   },
+   "reason": "洗礼 is the word a family without church background already knows; the act is a washing in water.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "バプテスマを受ける",
+    "浸される"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G4151"
+   ],
+   "lemma": "πνεῦμα",
+   "english": "spirit, the Spirit",
+   "editions": {
+    "ja": {
+     "rendering": "霊",
+     "match": "霊"
+    },
+    "ja-home": {
+     "rendering": "霊",
+     "match": "霊"
+    }
+   },
+   "reason": "The Spirit of God (1:10, 1:12), the same word both times so the reader hears one actor.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "聖霊",
+    "御霊"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G3772"
+   ],
+   "lemma": "οὐρανός",
+   "english": "heaven, the sky",
+   "editions": {
+    "ja": {
+     "rendering": "天",
+     "match": "天"
+    },
+    "ja-home": {
+     "rendering": "天",
+     "match": "天"
+    }
+   },
+   "reason": "In 1:10 the heavens are torn open and in 1:11 the voice comes from them: one word for both.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "空"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G0027"
+   ],
+   "lemma": "ἀγαπητός",
+   "english": "beloved",
+   "editions": {
+    "ja": {
+     "rendering": "愛する",
+     "match": "愛"
+    },
+    "ja-home": {
+     "rendering": "愛する",
+     "match": "愛"
+    }
+   },
+   "reason": "Built on ἀγαπάω; the same Japanese verb keeps the link with God's love elsewhere.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "いとしい",
+    "大切な"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G2106"
+   ],
+   "lemma": "εὐδοκέω",
+   "english": "to be pleased with",
+   "editions": {
+    "ja": {
+     "rendering": "喜ぶ",
+     "match": "喜"
+    },
+    "ja-home": {
+     "rendering": "喜ぶ",
+     "match": "喜"
+    }
+   },
+   "reason": "God's delight in the Son, said plainly.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "心にかなう",
+    "気に入る"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G3985"
+   ],
+   "lemma": "πειράζω",
+   "english": "to test, to tempt",
+   "editions": {
+    "ja": {
+     "rendering": "試みる",
+     "match": "試"
+    },
+    "ja-home": {
+     "rendering": "試される",
+     "match": "試"
+    }
+   },
+   "reason": "The Greek holds both testing and temptation; 試 keeps both, 誘惑 only one.",
+   "reason_dialect": "The passive 試される is said at home; 試みる is written style.",
+   "alternatives": [
+    "誘惑する",
+    "試す"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G4567"
+   ],
+   "lemma": "Σατανᾶς",
+   "english": "Satan",
+   "editions": {
+    "ja": {
+     "rendering": "サタン",
+     "match": "サタン"
+    },
+    "ja-home": {
+     "rendering": "サタン",
+     "match": "サタン"
+    }
+   },
+   "reason": "A name (P7), in the form common Japanese Bibles use.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G0032"
+   ],
+   "lemma": "ἄγγελος",
+   "english": "angel, messenger",
+   "editions": {
+    "ja": {
+     "rendering": "天使",
+     "match": "天使"
+    },
+    "ja-home": {
+     "rendering": "天使",
+     "match": "天使"
+    }
+   },
+   "reason": "Here heavenly beings who serve Jesus; 天使 is the everyday word.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "御使い",
+    "使い"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G2098"
+   ],
+   "lemma": "εὐαγγέλιον",
+   "english": "good news, gospel",
+   "editions": {
+    "ja": {
+     "rendering": "福音",
+     "match": "福音"
+    },
+    "ja-home": {
+     "rendering": "福音",
+     "match": "福音"
+    }
+   },
+   "reason": "A key word of Mark (1:1, 1:14, 1:15).",
+   "reason_dialect": "Kept as 福音 for one word across editions; whether a family hears it is a question for speakers.",
+   "alternatives": [
+    "よい知らせ",
+    "うれしい知らせ"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G0932"
+   ],
+   "lemma": "βασιλεία",
+   "english": "kingdom, reign",
+   "editions": {
+    "ja": {
+     "rendering": "国",
+     "match": "国"
+    },
+    "ja-home": {
+     "rendering": "国",
+     "match": "国"
+    }
+   },
+   "reason": "神の国: God's reign, not a country on a map; a note may say so (P11).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "支配",
+    "治める"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G3340"
+   ],
+   "lemma": "μετανοέω",
+   "english": "to repent",
+   "editions": {
+    "ja": {
+     "rendering": "悔い改める",
+     "match": "悔い改"
+    },
+    "ja-home": {
+     "rendering": "悔い改める",
+     "match": "悔い改"
+    }
+   },
+   "reason": "P13: repent keeps its weight; it is a turning of the whole life, not regret.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "心を入れ替える",
+    "向きを変える"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G2784"
+   ],
+   "lemma": "κηρύσσω",
+   "english": "to proclaim",
+   "editions": {
+    "ja": {
+     "rendering": "宣べ伝える",
+     "match": "宣べ伝え"
+    },
+    "ja-home": {
+     "rendering": "知らせる",
+     "match": "知らせ"
+    }
+   },
+   "reason": "Proclaiming in public, as a herald does.",
+   "reason_dialect": "宣べ伝える is church wording; 知らせる is said at home. A speaker should check that the public sense is not lost.",
+   "alternatives": [
+    "言い広める",
+    "告げる"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G2540"
+   ],
+   "lemma": "καιρός",
+   "english": "time, the appointed time",
+   "editions": {
+    "ja": {
+     "rendering": "時",
+     "match": "時"
+    },
+    "ja-home": {
+     "rendering": "時",
+     "match": "時"
+    }
+   },
+   "reason": "The appointed time, not clock time.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "その時",
+    "定めの時"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G4137"
+   ],
+   "lemma": "πληρόω",
+   "english": "to fulfil, to be full",
+   "editions": {
+    "ja": {
+     "rendering": "満ちる",
+     "match": "満ち"
+    },
+    "ja-home": {
+     "rendering": "満ちる",
+     "match": "満ち"
+    }
+   },
+   "reason": "The time is full: what was waited for has come.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "来た",
+    "かなう"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G1448"
+   ],
+   "lemma": "ἐγγίζω",
+   "english": "to come near",
+   "editions": {
+    "ja": {
+     "rendering": "近づく",
+     "match": "近"
+    },
+    "ja-home": {
+     "rendering": "近づく",
+     "match": "近"
+    }
+   },
+   "reason": "Near in time and place; already pressing in.",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [
+    "近くに来る",
+    "もうそこまで来る"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G3860"
+   ],
+   "lemma": "παραδίδωμι",
+   "english": "to hand over",
+   "editions": {
+    "ja": {
+     "rendering": "引き渡す",
+     "match": "引き渡"
+    },
+    "ja-home": {
+     "rendering": "引き渡される",
+     "match": "引き渡"
+    }
+   },
+   "reason": "John was handed over (arrested); the same verb is used later of Jesus.",
+   "reason_dialect": "Passive, as the Greek is.",
+   "alternatives": [
+    "捕らえられる"
+   ],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G2424"
+   ],
+   "lemma": "Ἰησοῦς",
+   "english": "Jesus",
+   "editions": {
+    "ja": {
+     "rendering": "イエス",
+     "match": "イエス"
+    },
+    "ja-home": {
+     "rendering": "イエス",
+     "match": "イエス"
+    }
+   },
+   "reason": "A name (P7).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G2491"
+   ],
+   "lemma": "Ἰωάννης",
+   "english": "John (the Baptist)",
+   "editions": {
+    "ja": {
+     "rendering": "ヨハネ",
+     "match": "ヨハネ"
+    },
+    "ja-home": {
+     "rendering": "ヨハネ",
+     "match": "ヨハネ"
+    }
+   },
+   "reason": "A name (P7).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G1056"
+   ],
+   "lemma": "Γαλιλαία",
+   "english": "Galilee",
+   "editions": {
+    "ja": {
+     "rendering": "ガリラヤ",
+     "match": "ガリラヤ"
+    },
+    "ja-home": {
+     "rendering": "ガリラヤ",
+     "match": "ガリラヤ"
+    }
+   },
+   "reason": "A place (P6, P7).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G3478"
+   ],
+   "lemma": "Ναζαρέθ",
+   "english": "Nazareth",
+   "editions": {
+    "ja": {
+     "rendering": "ナザレ",
+     "match": "ナザレ"
+    },
+    "ja-home": {
+     "rendering": "ナザレ",
+     "match": "ナザレ"
+    }
+   },
+   "reason": "A place (P6, P7).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
+  },
+  {
+   "strong": [
+    "G2446"
+   ],
+   "lemma": "Ἰορδάνης",
+   "english": "the Jordan",
+   "editions": {
+    "ja": {
+     "rendering": "ヨルダン",
+     "match": "ヨルダン"
+    },
+    "ja-home": {
+     "rendering": "ヨルダン",
+     "match": "ヨルダン"
+    }
+   },
+   "reason": "A river; whether to add 川 is an added-word choice (P10).",
+   "reason_dialect": "same word as the standard edition (P3)",
+   "alternatives": [],
+   "status": "proposed, no person has decided",
+   "passage": "Mrk.1.9-15"
   }
  ]
 }

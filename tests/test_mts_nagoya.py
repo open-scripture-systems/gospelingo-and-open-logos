@@ -76,7 +76,7 @@ class EveryRun(unittest.TestCase):
             self.assertEqual(sorted(d['finding'] for d in ed['decisions']), sorted(f['finding'] for f in pl.finding_list(run)), run)
             if ed['edits']:  # what an editor changed was read again by somebody else
                 self.assertEqual({e['ref'] for e in ed['edits']}, {e['ref'] for e in pl.output(run, 'recheck')['edits']}, run)
-        self.assertEqual(seen, 3)
+        self.assertEqual(seen, 5)  # John 3:16-21, John 3:14-21 twice, Mark 1:9-15 twice (narration test)
 
 
 class NagoyaRun(unittest.TestCase):

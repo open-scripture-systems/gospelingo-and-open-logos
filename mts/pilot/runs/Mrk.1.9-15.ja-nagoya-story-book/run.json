@@ -1,0 +1,14 @@
+{
+ "label": "DRAFT, NOT SCRIPTURE. A machine draft that no person has checked.",
+ "passage": "Mrk.1.9-15",
+ "profile": "ja-nagoya-story-book",
+ "product": "translation",
+ "open_standard_text": "jpnm",
+ "base": "Byz",
+ "stage_b": "pilot/stage_b/Mrk.1.9-15.Byz.json",
+ "context": "pilot/context/Mrk.1.9-15.Byz.json",
+ "profile_file": "profiles/ja-nagoya-story-book.json",
+ "preface": "TRANSLATORS-PREFACE.md",
+ "decisions": "pilot/review/decisions.jsonl",
+ "source_brief_from": "pilot/runs/Mrk.1.9-15.ja-nagoya-story-home"
+}
