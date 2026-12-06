@@ -1,0 +1,31 @@
+{
+ "set": "passages-wide",
+ "version": "2026-12-05",
+ "selection_rule": "Ten passages, each testing something different, taken where possible from published test sets and lists of known hard cases (reuse before inventing). Ranges are in English (KJV) versification, within one chapter, 8 to 18 verses. Psalm 18 starts at verse 43 because BSB, WEB and ASV put the title inside verse 1 while KJV and the Japanese texts do not. Changing the list changes every number, so a change needs a new version and a note.",
+ "source": "Passage references only; no verse text is stored here.",
+ "texts": ["bsb", "web", "kjv", "asv", "ult", "ust", "mts-pilot-en-general",
+           "kougo", "bungo", "jpnm", "mts-pilot-ja-seeker", "mts-nagoya-jhn3-14", "mts-mikawa-jhn3-14"],
+ "passages": [
+  {"range": "Rut.1.1-14", "genre": "narrative", "tests": "Old Testament story: names, kinship terms, dialogue",
+   "source": "Test book of the Early OT task in the eBible corpus paper (Akerman et al. 2023, https://arxiv.org/abs/2304.09919), and withheld as test data on an NLLB fine-tune card (https://huggingface.co/DavidCBaines/ebible_m2o-nllb600m-nde)"},
+  {"range": "Gen.5.6-20", "genre": "genealogy", "tests": "names and exact numbers (ages, years) repeated in a fixed pattern",
+   "source": "unfoldingWord translationAcademy v24, Numbers, cites Gen 5:18-20 for exact ages (https://cdn.door43.org/en/ta/v24/pdf/en_ta_v24.pdf, CC BY-SA 4.0)"},
+  {"range": "Num.15.1-10", "genre": "law", "tests": "law with units and fractions (a fourth or a third of a hin)",
+   "source": "unfoldingWord translationAcademy v24, Fractions, cites Num 15:5 and 15:7; Numbers is an Early OT test book in the eBible corpus paper"},
+  {"range": "Psa.18.43-50", "genre": "poetry", "tests": "Hebrew poetry, parallel lines, metaphor (the LORD is my rock)",
+   "source": "unfoldingWord translationAcademy v24, Metaphor, cites Ps 18:46; Psalms is an Early OT test book in the eBible corpus paper"},
+  {"range": "Isa.7.10-17", "genre": "prophecy", "tests": "prophecy with a debated word: almah, young woman or virgin (Isa 7:14)",
+   "source": "Debate summarised with its sources at https://en.wikipedia.org/wiki/Isaiah_7:14; Isa 7:14 is also a creed check in bench/groundtruth/creeds.json"},
+  {"range": "Act.14.8-18", "genre": "narrative", "tests": "New Testament story with names of gods and people (Zeus, Hermes, Barnabas, Paul)",
+   "source": "unfoldingWord translationAcademy v24, How to Translate Names, cites Acts 14:14"},
+  {"range": "Rom.3.21-31", "genre": "epistle", "tests": "a chain of argument with key terms (righteousness, faith, propitiation) and a debated phrase, pistis Christou (Rom 3:22)",
+   "source": "Romans is a test book of the NT completion task in the eBible corpus paper; the pistis Christou debate: Dixon 2020, https://thescholarship.ecu.edu/handle/10342/8697; Rom 3:23 and 3:25 are cross checks in bench/groundtruth/cross.json"},
+  {"range": "Jhn.1.1-18", "genre": "gospel", "tests": "a hard verse with a known debate: only God or only Son (Jhn 1:18, monogenes theos); also the only passage the English and Japanese pilot drafts share with the open texts",
+   "source": "UBS Translation Insights and Perspectives on John 1:18, quoting Newman and Nida (https://tips.translation.bible/story/translation-commentary-on-john-118/); Jhn 1:1, 1:3, 1:14 and 1:18 are creed checks in bench/groundtruth/creeds.json"},
+  {"range": "Mrk.1.1-15", "genre": "gospel", "tests": "gospel narrative that this project's English and Japanese pilot drafts cover",
+   "source": "The MTS pilot passage (mts/pilot); Mrk 1:15 is a cross check in bench/groundtruth/cross.json"},
+  {"range": "Jhn.3.14-21", "genre": "gospel", "tests": "the passage of the labelled Nagoya and West Mikawa machine drafts",
+   "source": "bench/groundtruth/passages/Jhn.3.14-21.json (MTS 6); Jhn 3:16 is a creed check and Jhn 3:18 a cross check"}
+ ],
+ "left_out": "Amos 4:1-13 (prophecy and metaphor, an eBible Late OT test book) was a candidate; Isaiah 7 already covers prophecy and adds a debated word. Matthew 1:1-17 would be a New Testament genealogy, but no source found names it as a hard case. Malachi 4 was not used because its verse numbers differ in the Hebrew text."
+}

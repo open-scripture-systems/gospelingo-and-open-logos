@@ -60,6 +60,19 @@ for people. Whether this pipeline beats one good prompt has not been measured.
 | A Mikawa-dialect scripture postcard ([Christian Today, 2022](https://www.christiantoday.co.jp/articles/31095/20220621/mikotoba-postcard-mikawaben.htm)) | docs read: earlier church work in the dialect exists |
 | An open, human-checked Nagoya or Mikawa parallel text | searched, not found (relayed, same survey) |
 
+## Test passages for the benchmark
+
+Found by a research subagent on 2026-12-05 for the ten passages of `bench/groundtruth/passages-wide.json`
+([results](bench/results-2026-12.md)); the session that wrote the set did not re-read them.
+
+| What | Licence | How learned | What we did with it |
+|---|---|---|---|
+| [The eBible Corpus](https://arxiv.org/abs/2304.09919) (Akerman et al. 2023): test books per task | paper | relayed | Ruth, Numbers, Psalms and Romans chosen from its test books |
+| [NLLB fine-tune card](https://huggingface.co/DavidCBaines/ebible_m2o-nllb600m-nde): Ruth, Jonah and Genesis 1 held out | model card | relayed | Ruth 1 |
+| [unfoldingWord translationAcademy v24](https://cdn.door43.org/en/ta/v24/pdf/en_ta_v24.pdf): numbers, fractions, names, metaphor | CC BY-SA 4.0 | relayed | Genesis 5, Numbers 15, Acts 14, Psalm 18; references only, no text copied |
+| [UBS TIPs on John 1:18](https://tips.translation.bible/story/translation-commentary-on-john-118/), [Isaiah 7:14](https://en.wikipedia.org/wiki/Isaiah_7:14), [Dixon 2020 on pistis Christou](https://thescholarship.ecu.edu/handle/10342/8697) | various | relayed | the debated verses John 1:18, Isaiah 7:14, Romans 3:22 |
+| ETEN, Serval, Scripture Forge, SIL AQuA, Greek Room: a published test-verse split | | searched, not found (relayed) | none |
+
 ## Licences of other Bibles
 
 What the ESV, NIV and NLT allow is in [docs/bench/licensed-versions.md](bench/licensed-versions.md), written by another

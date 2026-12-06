@@ -1,0 +1,2133 @@
+{
+ "kind": "bb-text-wide",
+ "set": "passages-wide",
+ "set_version": "2026-12-05",
+ "generated": "2026-12-05",
+ "methods": {
+  "chrf": "chrF (Popovic 2015), character orders 1-6, beta 2, whitespace removed, statistics summed over the verses of the passage (bench/text/engine/similarity.py); verses that either text merged are joined in both; texts are compared only within one language. Surface closeness, not quality.",
+  "readability": "bench/text/engine/readability.py on the passage alone",
+  "per_greek_word": "English words, or Japanese letters and digits, per NA28 Greek word (data/ows.sqlite); New Testament only, and only when the text has every verse that has a Greek count"
+ },
+ "input_files": {
+  "bsb": {
+   "sha256": "2a4142876179d5d843ae6b4c944dddace04efe84cc1fff8a75e520ddadebec22",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "web": {
+   "sha256": "c6938d0a1f886c5611fb674ba123dbcb859d92c5c02fe8ea596f58f6eba915d5",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "kjv": {
+   "sha256": "558254e9a89a67c7e03f3cd5a27fd43f64c0823c4f782d653c939a4a330b6ba6",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "asv": {
+   "sha256": "8c062a23e93420b2532bb79fb12999500d7cf3d1b83acc88447e49b4a32b68f7",
+   "text_source": "hub tools/oss_bb/fetch.py (bench-targets session); private folder outside the repo; not reproducible from this repo alone"
+  },
+  "ult": {
+   "sha256": "572b837e20c36b469c5a2f8e34bc55c0d131d5dd35d9c97f083860dae07d7f1e",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "ust": {
+   "sha256": "30cfe0db3a0f1c707846d0acd4eb6d62ab1fd0aef77d77c284bfb99df0d9c919",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "mts-pilot-en-general": {
+   "sha256": "ae3a8f1879b7ee99ca287acca6271486f32062e9f6e4452c1353a1a9d1675779",
+   "text_source": "MTS pilot, branch k20/mts-pilot-aa0755, mts/pilot/ (commit 4d31e9c)"
+  },
+  "kougo": {
+   "sha256": "a52a2e02930c94d8450070e112798338e0eca7a70b8906849c1846c5f02d8f16",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "bungo": {
+   "sha256": "31f2c1e19b33dc40b71f0c426f971d5c72115b597ed31105ab420aecb7aac44f",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "jpnm": {
+   "sha256": "d5bb445647829e263b39ca54b98fc5b28145767d0a86f5c1850816af39694ce3",
+   "text_source": "python3 -m bench.text.engine.importers (this repo, from scripts/fetch_data.sh sources)"
+  },
+  "mts-pilot-ja-seeker": {
+   "sha256": "446ee06e5ec4e15d513a54e3334517d4714b142eaa85e9e056952eb6a4fe299e",
+   "text_source": "MTS pilot, branch k20/mts-pilot-aa0755, mts/pilot/ (commit 4d31e9c)"
+  },
+  "mts-nagoya-jhn3-14": {
+   "sha256": "74230f93597a4ec9fee8c5e1dfceddb5079a8b7224bcc0d136af44e4b925ae84",
+   "text_source": "mts/pilot/runs/Jhn.3.14-21.ja-nagoya/bench.jsonl, written by mts/run_report.py"
+  },
+  "mts-mikawa-jhn3-14": {
+   "sha256": "dee9ee103ee2e39bcdd4fa24dbb2d139b4410ad3a18964e91ea4e822d3f0877c",
+   "text_source": "mts/pilot/runs/Jhn.3.14-21.ja-mikawa-west/bench.jsonl, written by mts/run_report.py"
+  }
+ },
+ "licences": {
+  "bsb": {
+   "licence": "Public Domain (since 2023-04-30, https://berean.bible/terms.htm)",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "web": {
+   "licence": "Public Domain (\"World English Bible\" is a trademark of eBible.org)",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "kjv": {
+   "licence": "Public Domain outside the United Kingdom; in the UK the Crown holds perpetual rights under letters patent",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "asv": {
+   "licence": "Public Domain.",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "ult": {
+   "licence": "CC BY-SA 4.0",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "ust": {
+   "licence": "CC BY-SA 4.0",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "mts-pilot-en-general": {
+   "licence": "Unreleased draft; licence not decided (Kentaro's call)",
+   "can_publish_text": false,
+   "citation": ""
+  },
+  "kougo": {
+   "licence": "Public domain in Japan since 2006 (the Society says so); United States status an open question (see SOURCES.md on the main branch)",
+   "can_publish_text": false,
+   "citation": ""
+  },
+  "bungo": {
+   "licence": "Public Domain",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "jpnm": {
+   "licence": "Public Domain",
+   "can_publish_text": true,
+   "citation": ""
+  },
+  "mts-pilot-ja-seeker": {
+   "licence": "Unreleased draft; licence not decided (Kentaro's call)",
+   "can_publish_text": false,
+   "citation": ""
+  },
+  "mts-nagoya-jhn3-14": {
+   "licence": "Not decided (a person decides)",
+   "can_publish_text": false,
+   "citation": ""
+  },
+  "mts-mikawa-jhn3-14": {
+   "licence": "Not decided (a person decides)",
+   "can_publish_text": false,
+   "citation": ""
+  }
+ },
+ "passages": [
+  {
+   "range": "Rut.1.1-14",
+   "genre": "narrative",
+   "testament": "OT",
+   "verses": 14,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv"
+     ],
+     "not_scored": {
+      "ult": "no verse of this passage",
+      "ust": "no verse of this passage",
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 14,
+      "bsb|kjv": 14,
+      "bsb|asv": 14,
+      "web|bsb": 14,
+      "web|kjv": 14,
+      "web|asv": 14,
+      "kjv|bsb": 14,
+      "kjv|web": 14,
+      "kjv|asv": 14,
+      "asv|bsb": 14,
+      "asv|web": 14,
+      "asv|kjv": 14
+     },
+     "chrf": {
+      "bsb": {
+       "web": 54.24,
+       "kjv": 49.14,
+       "asv": 47.66
+      },
+      "web": {
+       "bsb": 55.7,
+       "kjv": 72.84,
+       "asv": 75.63
+      },
+      "kjv": {
+       "bsb": 51.52,
+       "web": 74.38,
+       "asv": 88.2
+      },
+      "asv": {
+       "bsb": 50.15,
+       "web": 77.5,
+       "kjv": 88.52
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 14,
+       "merged_groups": 0,
+       "fk_grade": 6.02,
+       "words_per_sentence": 17.76,
+       "rare_word_share": 0.0562,
+       "archaic_share": 0.0
+      },
+      "web": {
+       "verses_present": 14,
+       "merged_groups": 0,
+       "fk_grade": 4.58,
+       "words_per_sentence": 15.31,
+       "rare_word_share": 0.0413,
+       "archaic_share": 0.0
+      },
+      "kjv": {
+       "verses_present": 14,
+       "merged_groups": 0,
+       "fk_grade": 6.89,
+       "words_per_sentence": 20.85,
+       "rare_word_share": 0.0783,
+       "archaic_share": 0.0366
+      },
+      "asv": {
+       "verses_present": 14,
+       "merged_groups": 0,
+       "fk_grade": 6.96,
+       "words_per_sentence": 20.8,
+       "rare_word_share": 0.0938,
+       "archaic_share": 0.0391
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage",
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 14,
+      "kougo|jpnm": 14,
+      "bungo|kougo": 14,
+      "bungo|jpnm": 14,
+      "jpnm|kougo": 14,
+      "jpnm|bungo": 14
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 19.64,
+       "jpnm": 35.29
+      },
+      "bungo": {
+       "kougo": 16.58,
+       "jpnm": 15.08
+      },
+      "jpnm": {
+       "kougo": 33.64,
+       "bungo": 17.04
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 14,
+       "merged_groups": 0,
+       "chars_per_sentence": 37.5,
+       "kanji_ratio": 0.1635,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0
+      },
+      "bungo": {
+       "verses_present": 14,
+       "merged_groups": 0,
+       "chars_per_sentence": 740.0,
+       "kanji_ratio": 0.2324,
+       "non_joyo_share": 0.2267,
+       "classical_per_100": 600.0
+      },
+      "jpnm": {
+       "verses_present": 14,
+       "merged_groups": 0,
+       "chars_per_sentence": 23.8,
+       "kanji_ratio": 0.2344,
+       "non_joyo_share": 0.0051,
+       "classical_per_100": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Gen.5.6-20",
+   "genre": "genealogy",
+   "testament": "OT",
+   "verses": 15,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv"
+     ],
+     "not_scored": {
+      "ult": "no verse of this passage",
+      "ust": "no verse of this passage",
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 15,
+      "bsb|kjv": 15,
+      "bsb|asv": 15,
+      "web|bsb": 15,
+      "web|kjv": 15,
+      "web|asv": 15,
+      "kjv|bsb": 15,
+      "kjv|web": 15,
+      "kjv|asv": 15,
+      "asv|bsb": 15,
+      "asv|web": 15,
+      "asv|kjv": 15
+     },
+     "chrf": {
+      "bsb": {
+       "web": 50.61,
+       "kjv": 34.43,
+       "asv": 36.28
+      },
+      "web": {
+       "bsb": 57.8,
+       "kjv": 65.5,
+       "asv": 69.52
+      },
+      "kjv": {
+       "bsb": 36.04,
+       "web": 60.02,
+       "asv": 92.97
+      },
+      "asv": {
+       "bsb": 37.75,
+       "web": 63.33,
+       "kjv": 92.42
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 5.36,
+       "words_per_sentence": 13.33,
+       "rare_word_share": 0.0,
+       "archaic_share": 0.0
+      },
+      "web": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 7.05,
+       "words_per_sentence": 17.0,
+       "rare_word_share": 0.1878,
+       "archaic_share": 0.0
+      },
+      "kjv": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 16.24,
+       "words_per_sentence": 42.0,
+       "rare_word_share": 0.2973,
+       "archaic_share": 0.0811
+      },
+      "asv": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 16.18,
+       "words_per_sentence": 41.8,
+       "rare_word_share": 0.2989,
+       "archaic_share": 0.0815
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage",
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 15,
+      "kougo|jpnm": 15,
+      "bungo|kougo": 15,
+      "bungo|jpnm": 15,
+      "jpnm|kougo": 15,
+      "jpnm|bungo": 15
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 33.88,
+       "jpnm": 36.42
+      },
+      "bungo": {
+       "kougo": 29.49,
+       "jpnm": 16.34
+      },
+      "jpnm": {
+       "kougo": 39.15,
+       "bungo": 20.09
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "chars_per_sentence": 19.1,
+       "kanji_ratio": 0.3403,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0
+      },
+      "bungo": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "chars_per_sentence": 330.0,
+       "kanji_ratio": 0.4303,
+       "non_joyo_share": 0.0634,
+       "classical_per_100": 500.0
+      },
+      "jpnm": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "chars_per_sentence": 21.4,
+       "kanji_ratio": 0.3044,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Num.15.1-10",
+   "genre": "law",
+   "testament": "OT",
+   "verses": 10,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv"
+     ],
+     "not_scored": {
+      "ult": "no verse of this passage",
+      "ust": "no verse of this passage",
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 10,
+      "bsb|kjv": 10,
+      "bsb|asv": 10,
+      "web|bsb": 10,
+      "web|kjv": 10,
+      "web|asv": 10,
+      "kjv|bsb": 10,
+      "kjv|web": 10,
+      "kjv|asv": 10,
+      "asv|bsb": 10,
+      "asv|web": 10,
+      "asv|kjv": 10
+     },
+     "chrf": {
+      "bsb": {
+       "web": 54.44,
+       "kjv": 44.36,
+       "asv": 39.73
+      },
+      "web": {
+       "bsb": 57.61,
+       "kjv": 64.85,
+       "asv": 67.7
+      },
+      "kjv": {
+       "bsb": 47.25,
+       "web": 65.28,
+       "asv": 71.14
+      },
+      "asv": {
+       "bsb": 43.93,
+       "web": 70.78,
+       "kjv": 73.88
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 10,
+       "merged_groups": 0,
+       "fk_grade": 15.35,
+       "words_per_sentence": 39.33,
+       "rare_word_share": 0.1696,
+       "archaic_share": 0.0
+      },
+      "web": {
+       "verses_present": 10,
+       "merged_groups": 0,
+       "fk_grade": 24.42,
+       "words_per_sentence": 64.75,
+       "rare_word_share": 0.1498,
+       "archaic_share": 0.0
+      },
+      "kjv": {
+       "verses_present": 10,
+       "merged_groups": 0,
+       "fk_grade": 15.93,
+       "words_per_sentence": 42.33,
+       "rare_word_share": 0.2573,
+       "archaic_share": 0.0913
+      },
+      "asv": {
+       "verses_present": 10,
+       "merged_groups": 0,
+       "fk_grade": 34.12,
+       "words_per_sentence": 87.0,
+       "rare_word_share": 0.26,
+       "archaic_share": 0.088
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage",
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 9,
+      "kougo|jpnm": 9,
+      "bungo|kougo": 9,
+      "bungo|jpnm": 9,
+      "jpnm|kougo": 9,
+      "jpnm|bungo": 9
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 24.22,
+       "jpnm": 25.03
+      },
+      "bungo": {
+       "kougo": 21.68,
+       "jpnm": 11.77
+      },
+      "jpnm": {
+       "kougo": 25.45,
+       "bungo": 13.35
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 9,
+       "merged_groups": 1,
+       "chars_per_sentence": 115.0,
+       "kanji_ratio": 0.3043,
+       "non_joyo_share": 0.0429,
+       "classical_per_100": 0.0
+      },
+      "bungo": {
+       "verses_present": 9,
+       "merged_groups": 1,
+       "chars_per_sentence": 419.0,
+       "kanji_ratio": 0.358,
+       "non_joyo_share": 0.1867,
+       "classical_per_100": 700.0
+      },
+      "jpnm": {
+       "verses_present": 10,
+       "merged_groups": 0,
+       "chars_per_sentence": 48.6,
+       "kanji_ratio": 0.2881,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Psa.18.43-50",
+   "genre": "poetry",
+   "testament": "OT",
+   "verses": 8,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv"
+     ],
+     "not_scored": {
+      "ult": "no verse of this passage",
+      "ust": "no verse of this passage",
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 8,
+      "bsb|kjv": 8,
+      "bsb|asv": 8,
+      "web|bsb": 8,
+      "web|kjv": 8,
+      "web|asv": 8,
+      "kjv|bsb": 8,
+      "kjv|web": 8,
+      "kjv|asv": 8,
+      "asv|bsb": 8,
+      "asv|web": 8,
+      "asv|kjv": 8
+     },
+     "chrf": {
+      "bsb": {
+       "web": 53.57,
+       "kjv": 42.28,
+       "asv": 44.58
+      },
+      "web": {
+       "bsb": 58.91,
+       "kjv": 62.37,
+       "asv": 73.3
+      },
+      "kjv": {
+       "bsb": 46.56,
+       "web": 62.48,
+       "asv": 71.24
+      },
+      "asv": {
+       "bsb": 50.39,
+       "web": 75.38,
+       "kjv": 73.14
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 5.92,
+       "words_per_sentence": 14.33,
+       "rare_word_share": 0.1491,
+       "archaic_share": 0.0
+      },
+      "web": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 4.17,
+       "words_per_sentence": 10.86,
+       "rare_word_share": 0.0972,
+       "archaic_share": 0.0
+      },
+      "kjv": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 7.8,
+       "words_per_sentence": 19.38,
+       "rare_word_share": 0.1973,
+       "archaic_share": 0.1224
+      },
+      "asv": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 9.54,
+       "words_per_sentence": 22.0,
+       "rare_word_share": 0.2098,
+       "archaic_share": 0.1119
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage",
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 8,
+      "kougo|jpnm": 8,
+      "bungo|kougo": 8,
+      "bungo|jpnm": 8,
+      "jpnm|kougo": 8,
+      "jpnm|bungo": 8
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 16.67,
+       "jpnm": 27.86
+      },
+      "bungo": {
+       "kougo": 14.94,
+       "jpnm": 8.63
+      },
+      "jpnm": {
+       "kougo": 25.38,
+       "bungo": 8.77
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 32.2,
+       "kanji_ratio": 0.1667,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0
+      },
+      "bungo": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 317.0,
+       "kanji_ratio": 0.1546,
+       "non_joyo_share": 0.2245,
+       "classical_per_100": 800.0
+      },
+      "jpnm": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 23.3,
+       "kanji_ratio": 0.3102,
+       "non_joyo_share": 0.0213,
+       "classical_per_100": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Isa.7.10-17",
+   "genre": "prophecy",
+   "testament": "OT",
+   "verses": 8,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv"
+     ],
+     "not_scored": {
+      "ult": "no verse of this passage",
+      "ust": "no verse of this passage",
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 8,
+      "bsb|kjv": 8,
+      "bsb|asv": 8,
+      "web|bsb": 8,
+      "web|kjv": 8,
+      "web|asv": 8,
+      "kjv|bsb": 8,
+      "kjv|web": 8,
+      "kjv|asv": 8,
+      "asv|bsb": 8,
+      "asv|web": 8,
+      "asv|kjv": 8
+     },
+     "chrf": {
+      "bsb": {
+       "web": 57.28,
+       "kjv": 43.5,
+       "asv": 43.17
+      },
+      "web": {
+       "bsb": 55.64,
+       "kjv": 67.03,
+       "asv": 68.05
+      },
+      "kjv": {
+       "bsb": 43.31,
+       "web": 68.7,
+       "asv": 86.01
+      },
+      "asv": {
+       "bsb": 42.64,
+       "web": 69.19,
+       "kjv": 85.32
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 6.26,
+       "words_per_sentence": 19.33,
+       "rare_word_share": 0.0541,
+       "archaic_share": 0.0
+      },
+      "web": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 5.3,
+       "words_per_sentence": 16.2,
+       "rare_word_share": 0.0897,
+       "archaic_share": 0.0
+      },
+      "kjv": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 8.7,
+       "words_per_sentence": 24.14,
+       "rare_word_share": 0.1284,
+       "archaic_share": 0.0676
+      },
+      "asv": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 8.95,
+       "words_per_sentence": 23.14,
+       "rare_word_share": 0.1549,
+       "archaic_share": 0.0775
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage",
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 8,
+      "kougo|jpnm": 8,
+      "bungo|kougo": 8,
+      "bungo|jpnm": 8,
+      "jpnm|kougo": 8,
+      "jpnm|bungo": 8
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 20.26,
+       "jpnm": 38.06
+      },
+      "bungo": {
+       "kougo": 18.36,
+       "jpnm": 14.99
+      },
+      "jpnm": {
+       "kougo": 34.89,
+       "bungo": 15.18
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 33.0,
+       "kanji_ratio": 0.1901,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0
+      },
+      "bungo": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 340.0,
+       "kanji_ratio": 0.1735,
+       "non_joyo_share": 0.2203,
+       "classical_per_100": 600.0
+      },
+      "jpnm": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 22.4,
+       "kanji_ratio": 0.2364,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Act.14.8-18",
+   "genre": "narrative",
+   "testament": "NT",
+   "verses": 11,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv",
+      "ult",
+      "ust"
+     ],
+     "not_scored": {
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 11,
+      "bsb|kjv": 11,
+      "bsb|asv": 11,
+      "bsb|ult": 11,
+      "bsb|ust": 11,
+      "web|bsb": 11,
+      "web|kjv": 11,
+      "web|asv": 11,
+      "web|ult": 11,
+      "web|ust": 11,
+      "kjv|bsb": 11,
+      "kjv|web": 11,
+      "kjv|asv": 11,
+      "kjv|ult": 11,
+      "kjv|ust": 11,
+      "asv|bsb": 11,
+      "asv|web": 11,
+      "asv|kjv": 11,
+      "asv|ult": 11,
+      "asv|ust": 11,
+      "ult|bsb": 11,
+      "ult|web": 11,
+      "ult|kjv": 11,
+      "ult|asv": 11,
+      "ult|ust": 11,
+      "ust|bsb": 11,
+      "ust|web": 11,
+      "ust|kjv": 11,
+      "ust|asv": 11,
+      "ust|ult": 11
+     },
+     "chrf": {
+      "bsb": {
+       "web": 54.41,
+       "kjv": 46.64,
+       "asv": 47.95,
+       "ult": 54.64,
+       "ust": 28.79
+      },
+      "web": {
+       "bsb": 55.7,
+       "kjv": 63.69,
+       "asv": 73.71,
+       "ult": 56.17,
+       "ust": 25.53
+      },
+      "kjv": {
+       "bsb": 47.79,
+       "web": 63.76,
+       "asv": 77.41,
+       "ult": 51.01,
+       "ust": 22.89
+      },
+      "asv": {
+       "bsb": 49.72,
+       "web": 74.66,
+       "kjv": 78.32,
+       "ult": 54.01,
+       "ust": 23.18
+      },
+      "ult": {
+       "bsb": 55.3,
+       "web": 55.53,
+       "kjv": 50.38,
+       "asv": 52.72,
+       "ust": 24.84
+      },
+      "ust": {
+       "bsb": 40.25,
+       "web": 34.89,
+       "kjv": 31.23,
+       "asv": 31.29,
+       "ult": 34.31
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 6.75,
+       "words_per_sentence": 19.31,
+       "rare_word_share": 0.0769,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.25
+      },
+      "web": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 9.57,
+       "words_per_sentence": 25.8,
+       "rare_word_share": 0.0857,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.28
+      },
+      "kjv": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 10.45,
+       "words_per_sentence": 28.0,
+       "rare_word_share": 0.1266,
+       "archaic_share": 0.0295,
+       "per_greek_word": 1.25
+      },
+      "asv": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 9.81,
+       "words_per_sentence": 26.2,
+       "rare_word_share": 0.129,
+       "archaic_share": 0.0242,
+       "per_greek_word": 1.3
+      },
+      "ult": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 9.05,
+       "words_per_sentence": 24.9,
+       "rare_word_share": 0.089,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.24
+      },
+      "ust": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 5.02,
+       "words_per_sentence": 14.39,
+       "rare_word_share": 0.0646,
+       "archaic_share": 0.0,
+       "per_greek_word": 2.22
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage",
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 11,
+      "kougo|jpnm": 11,
+      "bungo|kougo": 11,
+      "bungo|jpnm": 11,
+      "jpnm|kougo": 11,
+      "jpnm|bungo": 11
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 18.98,
+       "jpnm": 37.93
+      },
+      "bungo": {
+       "kougo": 16.03,
+       "jpnm": 14.52
+      },
+      "jpnm": {
+       "kougo": 35.68,
+       "bungo": 16.19
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "chars_per_sentence": 48.5,
+       "kanji_ratio": 0.2219,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 3.14
+      },
+      "bungo": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "chars_per_sentence": 69.6,
+       "kanji_ratio": 0.3162,
+       "non_joyo_share": 0.2013,
+       "classical_per_100": 100.0,
+       "per_greek_word": 2.42
+      },
+      "jpnm": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "chars_per_sentence": 35.7,
+       "kanji_ratio": 0.2364,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.84
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Rom.3.21-31",
+   "genre": "epistle",
+   "testament": "NT",
+   "verses": 11,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv",
+      "ult",
+      "ust"
+     ],
+     "not_scored": {
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 11,
+      "bsb|kjv": 11,
+      "bsb|asv": 11,
+      "bsb|ult": 11,
+      "bsb|ust": 11,
+      "web|bsb": 11,
+      "web|kjv": 11,
+      "web|asv": 11,
+      "web|ult": 11,
+      "web|ust": 11,
+      "kjv|bsb": 11,
+      "kjv|web": 11,
+      "kjv|asv": 11,
+      "kjv|ult": 11,
+      "kjv|ust": 11,
+      "asv|bsb": 11,
+      "asv|web": 11,
+      "asv|kjv": 11,
+      "asv|ult": 11,
+      "asv|ust": 11,
+      "ult|bsb": 11,
+      "ult|web": 11,
+      "ult|kjv": 11,
+      "ult|asv": 11,
+      "ult|ust": 11,
+      "ust|bsb": 11,
+      "ust|web": 11,
+      "ust|kjv": 11,
+      "ust|asv": 11,
+      "ust|ult": 11
+     },
+     "chrf": {
+      "bsb": {
+       "web": 67.29,
+       "kjv": 50.2,
+       "asv": 54.81,
+       "ult": 62.28,
+       "ust": 18.56
+      },
+      "web": {
+       "bsb": 67.15,
+       "kjv": 63.14,
+       "asv": 70.65,
+       "ult": 65.99,
+       "ust": 18.34
+      },
+      "kjv": {
+       "bsb": 49.48,
+       "web": 62.35,
+       "asv": 67.41,
+       "ult": 55.01,
+       "ust": 17.56
+      },
+      "asv": {
+       "bsb": 55.77,
+       "web": 72.02,
+       "kjv": 69.58,
+       "ult": 62.34,
+       "ust": 17.99
+      },
+      "ult": {
+       "bsb": 63.2,
+       "web": 67.1,
+       "kjv": 56.63,
+       "asv": 62.19,
+       "ust": 18.09
+      },
+      "ust": {
+       "bsb": 28.56,
+       "web": 28.26,
+       "kjv": 27.38,
+       "asv": 27.25,
+       "ult": 27.47
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 5.09,
+       "words_per_sentence": 12.59,
+       "rare_word_share": 0.1053,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.4
+      },
+      "web": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 5.83,
+       "words_per_sentence": 15.43,
+       "rare_word_share": 0.101,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.41
+      },
+      "kjv": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 6.76,
+       "words_per_sentence": 17.58,
+       "rare_word_share": 0.1361,
+       "archaic_share": 0.0209,
+       "per_greek_word": 1.38
+      },
+      "asv": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 7.23,
+       "words_per_sentence": 18.67,
+       "rare_word_share": 0.122,
+       "archaic_share": 0.0244,
+       "per_greek_word": 1.46
+      },
+      "ult": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 5.85,
+       "words_per_sentence": 14.67,
+       "rare_word_share": 0.0882,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.44
+      },
+      "ust": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "fk_grade": 5.57,
+       "words_per_sentence": 13.39,
+       "rare_word_share": 0.1028,
+       "archaic_share": 0.0,
+       "per_greek_word": 2.89
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage",
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 11,
+      "kougo|jpnm": 11,
+      "bungo|kougo": 11,
+      "bungo|jpnm": 11,
+      "jpnm|kougo": 11,
+      "jpnm|bungo": 11
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 23.18,
+       "jpnm": 34.62
+      },
+      "bungo": {
+       "kougo": 19.47,
+       "jpnm": 17.12
+      },
+      "jpnm": {
+       "kougo": 33.52,
+       "bungo": 19.74
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "chars_per_sentence": 26.0,
+       "kanji_ratio": 0.2102,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 3.72
+      },
+      "bungo": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "chars_per_sentence": 39.9,
+       "kanji_ratio": 0.3349,
+       "non_joyo_share": 0.1293,
+       "classical_per_100": 45.5,
+       "per_greek_word": 2.86
+      },
+      "jpnm": {
+       "verses_present": 11,
+       "merged_groups": 0,
+       "chars_per_sentence": 25.1,
+       "kanji_ratio": 0.2622,
+       "non_joyo_share": 0.0138,
+       "classical_per_100": 0.0,
+       "per_greek_word": 3.6
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Jhn.1.1-18",
+   "genre": "gospel",
+   "testament": "NT",
+   "verses": 18,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv",
+      "ult",
+      "ust",
+      "mts-pilot-en-general"
+     ],
+     "not_scored": {},
+     "segments_compared": {
+      "bsb|web": 18,
+      "bsb|kjv": 18,
+      "bsb|asv": 18,
+      "bsb|ult": 18,
+      "bsb|ust": 18,
+      "bsb|mts-pilot-en-general": 18,
+      "web|bsb": 18,
+      "web|kjv": 18,
+      "web|asv": 18,
+      "web|ult": 18,
+      "web|ust": 18,
+      "web|mts-pilot-en-general": 18,
+      "kjv|bsb": 18,
+      "kjv|web": 18,
+      "kjv|asv": 18,
+      "kjv|ult": 18,
+      "kjv|ust": 18,
+      "kjv|mts-pilot-en-general": 18,
+      "asv|bsb": 18,
+      "asv|web": 18,
+      "asv|kjv": 18,
+      "asv|ult": 18,
+      "asv|ust": 18,
+      "asv|mts-pilot-en-general": 18,
+      "ult|bsb": 18,
+      "ult|web": 18,
+      "ult|kjv": 18,
+      "ult|asv": 18,
+      "ult|ust": 18,
+      "ult|mts-pilot-en-general": 18,
+      "ust|bsb": 18,
+      "ust|web": 18,
+      "ust|kjv": 18,
+      "ust|asv": 18,
+      "ust|ult": 18,
+      "ust|mts-pilot-en-general": 18,
+      "mts-pilot-en-general|bsb": 18,
+      "mts-pilot-en-general|web": 18,
+      "mts-pilot-en-general|kjv": 18,
+      "mts-pilot-en-general|asv": 18,
+      "mts-pilot-en-general|ult": 18,
+      "mts-pilot-en-general|ust": 18
+     },
+     "chrf": {
+      "bsb": {
+       "web": 68.46,
+       "kjv": 52.46,
+       "asv": 56.24,
+       "ult": 59.72,
+       "ust": 29.17,
+       "mts-pilot-en-general": 69.77
+      },
+      "web": {
+       "bsb": 68.42,
+       "kjv": 63.75,
+       "asv": 70.47,
+       "ult": 67.85,
+       "ust": 27.79,
+       "mts-pilot-en-general": 70.77
+      },
+      "kjv": {
+       "bsb": 52.14,
+       "web": 63.39,
+       "asv": 79.29,
+       "ult": 55.61,
+       "ust": 23.28,
+       "mts-pilot-en-general": 54.89
+      },
+      "asv": {
+       "bsb": 57.55,
+       "web": 72.15,
+       "kjv": 81.64,
+       "ult": 62.5,
+       "ust": 25.46,
+       "mts-pilot-en-general": 63.19
+      },
+      "ult": {
+       "bsb": 62.42,
+       "web": 70.95,
+       "kjv": 58.47,
+       "asv": 63.84,
+       "ust": 27.73,
+       "mts-pilot-en-general": 77.66
+      },
+      "ust": {
+       "bsb": 37.39,
+       "web": 35.64,
+       "kjv": 29.99,
+       "asv": 31.9,
+       "ult": 34.05,
+       "mts-pilot-en-general": 36.64
+      },
+      "mts-pilot-en-general": {
+       "bsb": 70.62,
+       "web": 71.67,
+       "kjv": 55.9,
+       "asv": 62.51,
+       "ult": 75.2,
+       "ust": 28.91
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "fk_grade": 4.37,
+       "words_per_sentence": 15.1,
+       "rare_word_share": 0.0476,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.2
+      },
+      "web": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "fk_grade": 3.69,
+       "words_per_sentence": 13.64,
+       "rare_word_share": 0.0647,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.19
+      },
+      "kjv": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "fk_grade": 5.42,
+       "words_per_sentence": 18.24,
+       "rare_word_share": 0.0761,
+       "archaic_share": 0.0208,
+       "per_greek_word": 1.23
+      },
+      "asv": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "fk_grade": 5.61,
+       "words_per_sentence": 18.41,
+       "rare_word_share": 0.0788,
+       "archaic_share": 0.024,
+       "per_greek_word": 1.24
+      },
+      "ult": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "fk_grade": 5.16,
+       "words_per_sentence": 17.37,
+       "rare_word_share": 0.0521,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.31
+      },
+      "ust": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "fk_grade": 5.71,
+       "words_per_sentence": 13.09,
+       "rare_word_share": 0.0269,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.66
+      },
+      "mts-pilot-en-general": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "fk_grade": 5.52,
+       "words_per_sentence": 18.47,
+       "rare_word_share": 0.0445,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.25
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm",
+      "mts-pilot-ja-seeker"
+     ],
+     "not_scored": {
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 18,
+      "kougo|jpnm": 18,
+      "kougo|mts-pilot-ja-seeker": 18,
+      "bungo|kougo": 18,
+      "bungo|jpnm": 18,
+      "bungo|mts-pilot-ja-seeker": 18,
+      "jpnm|kougo": 18,
+      "jpnm|bungo": 18,
+      "jpnm|mts-pilot-ja-seeker": 18,
+      "mts-pilot-ja-seeker|kougo": 18,
+      "mts-pilot-ja-seeker|bungo": 18,
+      "mts-pilot-ja-seeker|jpnm": 18
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 20.47,
+       "jpnm": 36.02,
+       "mts-pilot-ja-seeker": 30.61
+      },
+      "bungo": {
+       "kougo": 17.57,
+       "jpnm": 14.5,
+       "mts-pilot-ja-seeker": 11.91
+      },
+      "jpnm": {
+       "kougo": 34.85,
+       "bungo": 16.33,
+       "mts-pilot-ja-seeker": 40.86
+      },
+      "mts-pilot-ja-seeker": {
+       "kougo": 32.57,
+       "bungo": 14.7,
+       "jpnm": 44.97
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "chars_per_sentence": 23.0,
+       "kanji_ratio": 0.1538,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.73
+      },
+      "bungo": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "chars_per_sentence": 33.8,
+       "kanji_ratio": 0.3093,
+       "non_joyo_share": 0.2455,
+       "classical_per_100": 25.0,
+       "per_greek_word": 2.14
+      },
+      "jpnm": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "chars_per_sentence": 22.7,
+       "kanji_ratio": 0.2371,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.61
+      },
+      "mts-pilot-ja-seeker": {
+       "verses_present": 18,
+       "merged_groups": 0,
+       "chars_per_sentence": 22.7,
+       "kanji_ratio": 0.1543,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 3.06
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Mrk.1.1-15",
+   "genre": "gospel",
+   "testament": "NT",
+   "verses": 15,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv",
+      "ult",
+      "ust",
+      "mts-pilot-en-general"
+     ],
+     "not_scored": {},
+     "segments_compared": {
+      "bsb|web": 15,
+      "bsb|kjv": 15,
+      "bsb|asv": 15,
+      "bsb|ult": 15,
+      "bsb|ust": 15,
+      "bsb|mts-pilot-en-general": 15,
+      "web|bsb": 15,
+      "web|kjv": 15,
+      "web|asv": 15,
+      "web|ult": 15,
+      "web|ust": 15,
+      "web|mts-pilot-en-general": 15,
+      "kjv|bsb": 15,
+      "kjv|web": 15,
+      "kjv|asv": 15,
+      "kjv|ult": 15,
+      "kjv|ust": 15,
+      "kjv|mts-pilot-en-general": 15,
+      "asv|bsb": 15,
+      "asv|web": 15,
+      "asv|kjv": 15,
+      "asv|ult": 15,
+      "asv|ust": 15,
+      "asv|mts-pilot-en-general": 15,
+      "ult|bsb": 15,
+      "ult|web": 15,
+      "ult|kjv": 15,
+      "ult|asv": 15,
+      "ult|ust": 15,
+      "ult|mts-pilot-en-general": 15,
+      "ust|bsb": 15,
+      "ust|web": 15,
+      "ust|kjv": 15,
+      "ust|asv": 15,
+      "ust|ult": 15,
+      "ust|mts-pilot-en-general": 15,
+      "mts-pilot-en-general|bsb": 15,
+      "mts-pilot-en-general|web": 15,
+      "mts-pilot-en-general|kjv": 15,
+      "mts-pilot-en-general|asv": 15,
+      "mts-pilot-en-general|ult": 15,
+      "mts-pilot-en-general|ust": 15
+     },
+     "chrf": {
+      "bsb": {
+       "web": 62.42,
+       "kjv": 55.96,
+       "asv": 56.73,
+       "ult": 62.27,
+       "ust": 28.0,
+       "mts-pilot-en-general": 65.63
+      },
+      "web": {
+       "bsb": 62.67,
+       "kjv": 63.06,
+       "asv": 65.72,
+       "ult": 67.0,
+       "ust": 26.73,
+       "mts-pilot-en-general": 67.82
+      },
+      "kjv": {
+       "bsb": 58.24,
+       "web": 65.37,
+       "asv": 79.79,
+       "ult": 57.76,
+       "ust": 25.53,
+       "mts-pilot-en-general": 59.4
+      },
+      "asv": {
+       "bsb": 58.7,
+       "web": 67.74,
+       "kjv": 79.33,
+       "ult": 60.73,
+       "ust": 25.49,
+       "mts-pilot-en-general": 60.09
+      },
+      "ult": {
+       "bsb": 65.29,
+       "web": 69.97,
+       "kjv": 58.19,
+       "asv": 61.54,
+       "ust": 27.3,
+       "mts-pilot-en-general": 77.73
+      },
+      "ust": {
+       "bsb": 36.44,
+       "web": 34.65,
+       "kjv": 31.96,
+       "asv": 32.08,
+       "ult": 33.94,
+       "mts-pilot-en-general": 37.35
+      },
+      "mts-pilot-en-general": {
+       "bsb": 68.24,
+       "web": 70.23,
+       "kjv": 59.34,
+       "asv": 60.38,
+       "ult": 77.07,
+       "ust": 29.8
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 6.43,
+       "words_per_sentence": 15.72,
+       "rare_word_share": 0.166,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.14
+      },
+      "web": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 6.53,
+       "words_per_sentence": 15.5,
+       "rare_word_share": 0.1639,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.12
+      },
+      "kjv": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 10.72,
+       "words_per_sentence": 27.36,
+       "rare_word_share": 0.2052,
+       "archaic_share": 0.0336,
+       "per_greek_word": 1.21
+      },
+      "asv": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 10.78,
+       "words_per_sentence": 27.27,
+       "rare_word_share": 0.2189,
+       "archaic_share": 0.0377,
+       "per_greek_word": 1.21
+      },
+      "ult": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 7.87,
+       "words_per_sentence": 18.88,
+       "rare_word_share": 0.1493,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.22
+      },
+      "ust": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 4.73,
+       "words_per_sentence": 11.81,
+       "rare_word_share": 0.0969,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.76
+      },
+      "mts-pilot-en-general": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "fk_grade": 8.13,
+       "words_per_sentence": 20.13,
+       "rare_word_share": 0.1413,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.22
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm",
+      "mts-pilot-ja-seeker"
+     ],
+     "not_scored": {
+      "mts-nagoya-jhn3-14": "no verse of this passage",
+      "mts-mikawa-jhn3-14": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 15,
+      "kougo|jpnm": 15,
+      "kougo|mts-pilot-ja-seeker": 15,
+      "bungo|kougo": 15,
+      "bungo|jpnm": 15,
+      "bungo|mts-pilot-ja-seeker": 15,
+      "jpnm|kougo": 15,
+      "jpnm|bungo": 15,
+      "jpnm|mts-pilot-ja-seeker": 15,
+      "mts-pilot-ja-seeker|kougo": 15,
+      "mts-pilot-ja-seeker|bungo": 15,
+      "mts-pilot-ja-seeker|jpnm": 15
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 26.03,
+       "jpnm": 46.65,
+       "mts-pilot-ja-seeker": 41.37
+      },
+      "bungo": {
+       "kougo": 22.52,
+       "jpnm": 19.83,
+       "mts-pilot-ja-seeker": 15.12
+      },
+      "jpnm": {
+       "kougo": 46.04,
+       "bungo": 22.62,
+       "mts-pilot-ja-seeker": 48.5
+      },
+      "mts-pilot-ja-seeker": {
+       "kougo": 42.06,
+       "bungo": 17.72,
+       "jpnm": 49.96
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "chars_per_sentence": 38.2,
+       "kanji_ratio": 0.201,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.46
+      },
+      "bungo": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "chars_per_sentence": 40.2,
+       "kanji_ratio": 0.3023,
+       "non_joyo_share": 0.1849,
+       "classical_per_100": 58.3,
+       "per_greek_word": 1.95
+      },
+      "jpnm": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "chars_per_sentence": 23.0,
+       "kanji_ratio": 0.2525,
+       "non_joyo_share": 0.0066,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.41
+      },
+      "mts-pilot-ja-seeker": {
+       "verses_present": 15,
+       "merged_groups": 0,
+       "chars_per_sentence": 25.2,
+       "kanji_ratio": 0.227,
+       "non_joyo_share": 0.007,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.54
+      }
+     }
+    }
+   }
+  },
+  {
+   "range": "Jhn.3.14-21",
+   "genre": "gospel",
+   "testament": "NT",
+   "verses": 8,
+   "by_language": {
+    "en": {
+     "ids": [
+      "bsb",
+      "web",
+      "kjv",
+      "asv",
+      "ult",
+      "ust"
+     ],
+     "not_scored": {
+      "mts-pilot-en-general": "no verse of this passage"
+     },
+     "segments_compared": {
+      "bsb|web": 8,
+      "bsb|kjv": 8,
+      "bsb|asv": 8,
+      "bsb|ult": 8,
+      "bsb|ust": 8,
+      "web|bsb": 8,
+      "web|kjv": 8,
+      "web|asv": 8,
+      "web|ult": 8,
+      "web|ust": 8,
+      "kjv|bsb": 8,
+      "kjv|web": 8,
+      "kjv|asv": 8,
+      "kjv|ult": 8,
+      "kjv|ust": 8,
+      "asv|bsb": 8,
+      "asv|web": 8,
+      "asv|kjv": 8,
+      "asv|ult": 8,
+      "asv|ust": 8,
+      "ult|bsb": 8,
+      "ult|web": 8,
+      "ult|kjv": 8,
+      "ult|asv": 8,
+      "ult|ust": 8,
+      "ust|bsb": 8,
+      "ust|web": 8,
+      "ust|kjv": 8,
+      "ust|asv": 8,
+      "ust|ult": 8
+     },
+     "chrf": {
+      "bsb": {
+       "web": 58.51,
+       "kjv": 52.74,
+       "asv": 50.67,
+       "ult": 61.45,
+       "ust": 27.84
+      },
+      "web": {
+       "bsb": 57.52,
+       "kjv": 65.67,
+       "asv": 75.17,
+       "ult": 65.06,
+       "ust": 28.92
+      },
+      "kjv": {
+       "bsb": 53.2,
+       "web": 67.4,
+       "asv": 80.11,
+       "ult": 58.02,
+       "ust": 27.9
+      },
+      "asv": {
+       "bsb": 50.47,
+       "web": 76.16,
+       "kjv": 79.08,
+       "ult": 59.06,
+       "ust": 26.57
+      },
+      "ult": {
+       "bsb": 63.07,
+       "web": 67.94,
+       "kjv": 59.03,
+       "asv": 60.86,
+       "ust": 30.58
+      },
+      "ust": {
+       "bsb": 36.1,
+       "web": 38.13,
+       "kjv": 35.87,
+       "asv": 34.58,
+       "ult": 38.68
+      }
+     },
+     "texts": {
+      "bsb": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 9.49,
+       "words_per_sentence": 25.86,
+       "rare_word_share": 0.0864,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.12
+      },
+      "web": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 7.34,
+       "words_per_sentence": 22.25,
+       "rare_word_share": 0.0714,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.11
+      },
+      "kjv": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 9.9,
+       "words_per_sentence": 25.14,
+       "rare_word_share": 0.1737,
+       "archaic_share": 0.0599,
+       "per_greek_word": 1.09
+      },
+      "asv": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 9.41,
+       "words_per_sentence": 25.57,
+       "rare_word_share": 0.1294,
+       "archaic_share": 0.0647,
+       "per_greek_word": 1.11
+      },
+      "ult": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 9.92,
+       "words_per_sentence": 27.86,
+       "rare_word_share": 0.0601,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.21
+      },
+      "ust": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "fk_grade": 8.74,
+       "words_per_sentence": 23.92,
+       "rare_word_share": 0.056,
+       "archaic_share": 0.0,
+       "per_greek_word": 1.78
+      }
+     }
+    },
+    "ja": {
+     "ids": [
+      "kougo",
+      "bungo",
+      "jpnm",
+      "mts-nagoya-jhn3-14",
+      "mts-mikawa-jhn3-14"
+     ],
+     "not_scored": {
+      "mts-pilot-ja-seeker": "no verse of this passage"
+     },
+     "segments_compared": {
+      "kougo|bungo": 8,
+      "kougo|jpnm": 8,
+      "kougo|mts-nagoya-jhn3-14": 8,
+      "kougo|mts-mikawa-jhn3-14": 8,
+      "bungo|kougo": 8,
+      "bungo|jpnm": 8,
+      "bungo|mts-nagoya-jhn3-14": 8,
+      "bungo|mts-mikawa-jhn3-14": 8,
+      "jpnm|kougo": 8,
+      "jpnm|bungo": 8,
+      "jpnm|mts-nagoya-jhn3-14": 8,
+      "jpnm|mts-mikawa-jhn3-14": 8,
+      "mts-nagoya-jhn3-14|kougo": 8,
+      "mts-nagoya-jhn3-14|bungo": 8,
+      "mts-nagoya-jhn3-14|jpnm": 8,
+      "mts-nagoya-jhn3-14|mts-mikawa-jhn3-14": 8,
+      "mts-mikawa-jhn3-14|kougo": 8,
+      "mts-mikawa-jhn3-14|bungo": 8,
+      "mts-mikawa-jhn3-14|jpnm": 8,
+      "mts-mikawa-jhn3-14|mts-nagoya-jhn3-14": 8
+     },
+     "chrf": {
+      "kougo": {
+       "bungo": 17.83,
+       "jpnm": 38.26,
+       "mts-nagoya-jhn3-14": 22.87,
+       "mts-mikawa-jhn3-14": 22.7
+      },
+      "bungo": {
+       "kougo": 15.11,
+       "jpnm": 13.06,
+       "mts-nagoya-jhn3-14": 9.73,
+       "mts-mikawa-jhn3-14": 9.64
+      },
+      "jpnm": {
+       "kougo": 36.36,
+       "bungo": 14.65,
+       "mts-nagoya-jhn3-14": 23.32,
+       "mts-mikawa-jhn3-14": 24.85
+      },
+      "mts-nagoya-jhn3-14": {
+       "kougo": 25.78,
+       "bungo": 12.88,
+       "jpnm": 27.63,
+       "mts-mikawa-jhn3-14": 70.18
+      },
+      "mts-mikawa-jhn3-14": {
+       "kougo": 24.5,
+       "bungo": 12.24,
+       "jpnm": 28.21,
+       "mts-nagoya-jhn3-14": 67.14
+      }
+     },
+     "texts": {
+      "kougo": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 28.8,
+       "kanji_ratio": 0.1893,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.33
+      },
+      "bungo": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 32.1,
+       "kanji_ratio": 0.3114,
+       "non_joyo_share": 0.1889,
+       "classical_per_100": 22.2,
+       "per_greek_word": 1.8
+      },
+      "jpnm": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 28.8,
+       "kanji_ratio": 0.2514,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.15
+      },
+      "mts-nagoya-jhn3-14": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 27.8,
+       "kanji_ratio": 0.209,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.76
+      },
+      "mts-mikawa-jhn3-14": {
+       "verses_present": 8,
+       "merged_groups": 0,
+       "chars_per_sentence": 24.3,
+       "kanji_ratio": 0.2228,
+       "non_joyo_share": 0.0,
+       "classical_per_100": 0.0,
+       "per_greek_word": 2.57
+      }
+     }
+    }
+   }
+  }
+ ]
+}

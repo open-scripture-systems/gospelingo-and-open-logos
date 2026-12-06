@@ -29,6 +29,7 @@ Run BB-Text:
     python3 -m bench.text.engine.review kjv web bsb --set creeds   # review sheet for people to answer
     python3 -m bench.text.engine.review --import filled.csv --dry-run   # check a filled sheet, then without --dry-run to record it
     python3 -m bench.text.compare bsb web kjv --passage Jhn.3.16-21 --texts DIR [--texts DIR2]   # chrF of each text against each other, scores only
+    python3 -m bench.text.wide --texts DIR [--texts DIR2]   # the same, plus readability and length per Greek word, on the ten passages of groundtruth/passages-wide.json
 
 The importer reads `data/raw` and `data/ows.sqlite` by default; `--raw`, `--db` and `--jpnm` point it elsewhere
 (read only). The runner reads texts from `data/bench-texts/`, or from `--texts DIR` / `BB_TEXTS=DIR` (for example
@@ -54,3 +55,7 @@ searched and reused.
 Engine 0.3.0 (2026-12-04) adds what a text in a home language needs (`RUBRIC.md`, "Texts in a home language or dialect"): passage checks that one
 person answers for that text and for a standard text, naturalness answered by speakers only (`engine/dialect.py`, `text/ratings/`), and pointers
 to forms of another place or of caricature. No total and no naturalness number is computed. Results of other targets were not rerun.
+
+Ten passages (2026-12-05): `groundtruth/passages-wide.json` lists ten passages that each test something different, most of them from published
+test sets and lists of hard cases, and `text/wide.py` scores the open texts and the machine drafts on them with the scorers above. Results:
+`text/results/wide/`; the reading of them: `docs/bench/results-2026-12.md`.
