@@ -212,6 +212,27 @@ WS_LANG = ("<script>window.WS_SITE = {home: '../', tools: __TOOLS__, house: __HO
            "  if (m) { window.WS_LANG_FORCE = m[1]; localStorage.setItem('ows-lang', m[1]); }\n"
            "  else if (o && !(o === 'ja' && w === '\"both\"')) window.WS_LANG_FORCE = o;\n"
            "  window.WS_LANG = 'ja'; } catch (e) {} })();</script>\n")
+def early_draft_notice(m):
+    """The draft notice of the workspace, shown by the page itself before app.js runs, so the tiles do not jump down
+    when app.js shows it a moment later (layout shift). Same rule and text as syncNotices in frontends/workspace/app.js:
+    shown on a book the draft covers unless the reader closed this text; app.js then keeps it in step."""
+    with open(os.path.join(WS, 'app.js'), encoding='utf8') as f:
+        code = f.read()
+    got = re.search(r"bannerSite: \{\s*en: '((?:[^'\\]|\\.)*)',\s*ja: '((?:[^'\\]|\\.)*)'", code)
+    text = {'en': got.group(1).replace("\\'", "'"), 'ja': got.group(2).replace("\\'", "'")}
+    grc = m['texts'].get('grc', {})
+    books = grc.get('books') or [c for c, b in m['books'].items() if not b.get('ot')]
+    return ('<script>(function () { try {\n'
+            '  var S = %s, B = %s, g = function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };\n'
+            '  var l = window.WS_LANG_FORCE || g(\'ws.lang\', window.WS_LANG || \'ja\'), t = l === \'en\' ? S.en : l === \'ja\' ? S.ja : (S.ja === S.en ? S.ja : S.ja + \' · \' + S.en);\n'
+            '  var at = g(\'ws.at\', null), h = 0, i;\n'
+            '  if (B.indexOf(at && at[0] || \'Jhn\') < 0) return;\n'
+            '  for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;\n'
+            '  if (g(\'ws.notice.draft\', \'\') === String(h)) return;\n'
+            '  document.getElementById(\'draftText\').textContent = t; document.getElementById(\'draftBanner\').hidden = false;\n'
+            '} catch (e) {} })();</script>\n' % (json.dumps(text, ensure_ascii=False), json.dumps(books)))
+
+
 KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
 KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
 HELD_VCARD = ['vcard.js', 'cards.json']  # the verse card for learners: not on the public site until approved (--with vcard)
@@ -330,9 +351,13 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     # design/); the site carries both inline, like every other page.
     rep('<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="app.css">',
         TOKENS_STYLE + COMPONENTS_STYLE + '<link rel="stylesheet" href="app.css">' +
-        # the Urdu text's face (SIL Open Font License); the browser downloads it only when Urdu is on screen
-        ('\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">' if 'urd' in m['texts'] else ''))
-    rep('<script src="app.js"></script>', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<script src="app.js"></script>')
+        # the Urdu text's face (SIL Open Font License); the browser downloads it only when Urdu is on screen. Loaded like the
+        # other web fonts (print, then all), so its stylesheet does not hold up the first paint.
+        ('\n<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">' if 'urd' in m['texts'] else ''))
+    # The language choice is made before the notices so the draft notice below can be shown in the right language.
+    rep('<div role="region" id="notices"', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<div role="region" id="notices"')
+    if draft:
+        rep('<div class="body">', early_draft_notice(m) + '<div class="body">')
     rep('</body>', feedback('workspace', preview) + updates_banner('../') + '</body>')
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(page)
     blob = page + ''.join(open(os.path.join(out, f), encoding='utf8').read() for f in WS_CODE)
