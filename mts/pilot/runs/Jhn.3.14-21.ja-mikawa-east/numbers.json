@@ -1,0 +1,81 @@
+{
+ "meaning_units": 38,
+ "units_by_status_first_draft": {
+  "kept": 38
+ },
+ "findings_by_role": {
+  "shape-and-terms": 21,
+  "back-translator": 6,
+  "accuracy-checker": 8,
+  "doctrine-reader": 12,
+  "adversarial-reader": 12,
+  "dialect-checker": 13
+ },
+ "findings": 72,
+ "editor_decisions": {
+  "fixed": 4,
+  "not-a-problem": 32,
+  "open-disagreement": 36
+ },
+ "verses_edited": 0,
+ "open_disagreements": 22,
+ "script_counts_first_draft": {
+  "key_term_places": 54,
+  "key_term_places_kept": 54,
+  "linking_words": 25,
+  "linking_words_not_found": 5,
+  "added_spans": 4,
+  "characters": 424,
+  "dialect_forms": 15,
+  "dialect_forms_sourced": 14,
+  "dialect_forms_unsure": 1,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 8,
+  "negatives_found_in_draft": 7,
+  "numbers_in_greek": 0,
+  "numbers_found_in_draft": 0,
+  "names_in_greek": 1,
+  "names_found_in_draft": 1
+ },
+ "script_counts_final_text": {
+  "key_term_places": 54,
+  "key_term_places_kept": 54,
+  "linking_words": 25,
+  "linking_words_not_found": 5,
+  "added_spans": 4,
+  "characters": 424,
+  "dialect_forms": 15,
+  "dialect_forms_sourced": 14,
+  "dialect_forms_unsure": 1,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 8,
+  "negatives_found_in_draft": 7,
+  "numbers_in_greek": 0,
+  "numbers_found_in_draft": 0,
+  "names_in_greek": 1,
+  "names_found_in_draft": 1
+ },
+ "script_findings_final_text": 21,
+ "answers_refused": 1,
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5",
+  "mlx-community/Qwen3.5-9B-4bit"
+ ],
+ "longest_run_shared_with_an_existing_text_in_characters": {
+  "bungo": 4,
+  "jpnm": 11,
+  "kougo": 10
+ },
+ "for_comparison_longest_run_two_published_texts_share": {
+  "bungo and jpnm": 5,
+  "bungo and kougo": 6,
+  "jpnm and kougo": 11
+ },
+ "open_choices_the_drafter_listed_itself": 31,
+ "dialect_forms_by_status_first_draft": {
+  "described-for-this-place": 3,
+  "shared-with-neighbors": 11,
+  "no-source-found": 1
+ }
+}

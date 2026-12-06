@@ -87,7 +87,7 @@ lane. No copyrighted translation is in a prompt, a build or git here.
 4. **Speakers.** No speaker of Nagoya or West Mikawa has marked a draft. Naturalness in BB is empty until one does.
 5. **A reader of Greek** for the eight verses.
 6. **A story passage**, to test narration: done on Mark 1:9-15 (two drafts, narrator in home speech or in standard; [mts/pilot/NARRATION-TEST.md](../mts/pilot/NARRATION-TEST.md)). Speakers have not heard them yet.
-7. **East Mikawa**, which differs from West Mikawa. A sourced reference, profile and local guide now exist (`mts/dialects/ja-mikawa-east.json`); no draft has been made and no speaker has checked it.
+7. **East Mikawa**, which differs from West Mikawa. A sourced reference, profile and local guide exist (`mts/dialects/ja-mikawa-east.json`), and a first draft of John 3:14-21 ([mts/pilot/EAST-MIKAWA.md](../mts/pilot/EAST-MIKAWA.md)). No speaker has checked either.
 8. **Licences of the dialect sources** for a draft that would be released: someone who knows licences should look
    before any draft is called CC0.
 

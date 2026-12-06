@@ -1,0 +1,76 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And just as Moses lifted up that snake in the wilderness, so must the Son of Man be lifted up.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "It is so that whoever believes in the [Son of Man] will not perish, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "人の子",
+     "why": "regional/archaic form of 'Son of Man' common in older translations"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world in that way. So He gave His only Son. It is so that whoever believes in [that only Son] will not perish, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "神さま",
+     "why": "regional honorific for God"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent His own Son into the world not to judge the world, but so that the world might be saved through [God's Son].",
+   "unclear_words": [
+    {
+     "word": "神さまの子",
+     "why": "regional honorific for 'God's Son'"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in [God's Son] will not be judged. But whoever does not believe is already judged, because they did not believe in the name of God's only Son.",
+   "unclear_words": [
+    {
+     "word": "さばかれとる",
+     "why": "colloquial contraction of 'judged' in modern speech"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "But judgment is like this. Light came into the world. And people loved darkness rather than the light, because their deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "実行しとる",
+     "why": "colloquial contraction of 'doing/practicing'"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "For whoever does evil hates the light and will not come to the light, so that their deeds might not be exposed.",
+   "unclear_words": []
+  },
+  {
+   "n": "8",
+   "back_translation": "But whoever does the truth comes to the light, so that their deeds might be clearly seen as done in God.",
+   "unclear_words": [
+    {
+     "word": "神さま",
+     "why": "regional honorific for God"
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a translation of John 3:14-21 and John 8:12 (or similar passages) from the Japanese Bible, using modern colloquial language rather than formal translation style."
+}

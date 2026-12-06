@@ -1,0 +1,210 @@
+{
+ "id": "ja-mikawa-east.Jhn.3.14-21",
+ "passage": "Jhn.3.14-21",
+ "language": {
+  "code": "ja",
+  "name": "Japanese, East Mikawa speech",
+  "direction": "ltr",
+  "dialect": "ja-mikawa-east"
+ },
+ "label": {
+  "native": "これは機械の下書きです。人はまだ確かめていません。聖書本文ではありません。おかしいところを教えてください。",
+  "en": "A machine draft. No person has checked it yet. It is not Scripture. Please tell us what is wrong."
+ },
+ "status": "machine draft, not checked by people",
+ "human_review": "none",
+ "origin": "model-draft",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-06",
+ "base_text": "Byzantine text (Robinson-Pierpont 2005 order), words as tagged in STEPBible TAGNT, CC BY 4.0",
+ "licence_of_the_draft": "not decided. The roles that wrote it got the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. The dialect reference they got restates single facts, with credit, from papers, a grammar atlas with research terms and Wikipedia (CC BY-SA). Someone who knows licences should look before a text is called CC0.",
+ "run": "mts/pilot/runs/Jhn.3.14-21.ja-mikawa-east",
+ "deviation": [],
+ "withheld": true,
+ "withheld_because": [
+  {
+   "id": "doctrine-reader-3",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "doctrine-reader-4",
+   "ref": "Jhn.3.19"
+  }
+ ],
+ "checker_findings_judged_not_a_bar": [],
+ "numbers": {
+  "meaning_units": 38,
+  "units_by_status_first_draft": {
+   "kept": 38
+  },
+  "findings_by_role": {
+   "shape-and-terms": 21,
+   "back-translator": 6,
+   "accuracy-checker": 8,
+   "doctrine-reader": 12,
+   "adversarial-reader": 12,
+   "dialect-checker": 13
+  },
+  "findings": 72,
+  "editor_decisions": {
+   "fixed": 4,
+   "not-a-problem": 32,
+   "open-disagreement": 36
+  },
+  "verses_edited": 0,
+  "open_disagreements": 22,
+  "script_counts_first_draft": {
+   "key_term_places": 54,
+   "key_term_places_kept": 54,
+   "linking_words": 25,
+   "linking_words_not_found": 5,
+   "added_spans": 4,
+   "characters": 424,
+   "dialect_forms": 15,
+   "dialect_forms_sourced": 14,
+   "dialect_forms_unsure": 1,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 8,
+   "negatives_found_in_draft": 7,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_counts_final_text": {
+   "key_term_places": 54,
+   "key_term_places_kept": 54,
+   "linking_words": 25,
+   "linking_words_not_found": 5,
+   "added_spans": 4,
+   "characters": 424,
+   "dialect_forms": 15,
+   "dialect_forms_sourced": 14,
+   "dialect_forms_unsure": 1,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 8,
+   "negatives_found_in_draft": 7,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_findings_final_text": 21,
+  "answers_refused": 1,
+  "models": [
+   "claude-opus-5-5",
+   "claude-sonnet-5-5",
+   "mlx-community/Qwen3.5-9B-4bit"
+  ],
+  "longest_run_shared_with_an_existing_text_in_characters": {
+   "bungo": 4,
+   "jpnm": 11,
+   "kougo": 10
+  },
+  "for_comparison_longest_run_two_published_texts_share": {
+   "bungo and jpnm": 5,
+   "bungo and kougo": 6,
+   "jpnm and kougo": 11
+  },
+  "open_choices_the_drafter_listed_itself": 31,
+  "dialect_forms_by_status_first_draft": {
+   "described-for-this-place": 3,
+   "shared-with-neighbors": 11,
+   "no-source-found": 1
+  }
+ },
+ "unsure_words": [],
+ "questions_for_people": [
+  {
+   "id": "D-314-nyaa",
+   "ref": "Jhn.3.14"
+  },
+  {
+   "id": "D-314-youni",
+   "ref": "Jhn.3.14"
+  },
+  {
+   "id": "D-brackets",
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.17, Jhn.3.18"
+  },
+  {
+   "id": "D-life-have",
+   "ref": "Jhn.3.15, Jhn.3.16"
+  },
+  {
+   "id": "D-316-houtos",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "D-316-sorede",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "D-316-gave",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "D-316-nda",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "D-toiunomo",
+   "ref": "Jhn.3.16, Jhn.3.17, Jhn.3.20"
+  },
+  {
+   "id": "D-njanakute",
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.17"
+  },
+  {
+   "id": "D-daredemo",
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.20"
+  },
+  {
+   "id": "D-317-sabaku",
+   "ref": "Jhn.3.17, Jhn.3.18, Jhn.3.19"
+  },
+  {
+   "id": "D-318-already",
+   "ref": "Jhn.3.18"
+  },
+  {
+   "id": "D-318-name",
+   "ref": "Jhn.3.18"
+  },
+  {
+   "id": "D-318-kara",
+   "ref": "Jhn.3.18"
+  },
+  {
+   "id": "D-319-opening",
+   "ref": "Jhn.3.19"
+  },
+  {
+   "id": "D-319-last",
+   "ref": "Jhn.3.19"
+  },
+  {
+   "id": "D-320-abaku",
+   "ref": "Jhn.3.20"
+  },
+  {
+   "id": "D-320-warui",
+   "ref": "Jhn.3.20"
+  },
+  {
+   "id": "D-321-plain",
+   "ref": "Jhn.3.21"
+  },
+  {
+   "id": "D-321-en-theo",
+   "ref": "Jhn.3.21"
+  },
+  {
+   "id": "D-whole-density",
+   "ref": "Jhn.3.14-21"
+  }
+ ],
+ "verses": [],
+ "standard_text": null,
+ "local_guide": null
+}

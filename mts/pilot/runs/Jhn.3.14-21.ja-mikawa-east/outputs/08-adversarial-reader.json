@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Someone is telling me about an old story where Moses lifted a snake in the wilderness, and says that the one called 人の子 has to be lifted up in the same way. Whoever believes in him will not be lost and will have life that does not end. God loved the world so much that he gave his only child, and he sent him not to punish the world but to save it. People who believe are not condemned, and people who do not believe are already condemned. The reason is that light has come, people loved the dark more because what they did was bad, those who do wrong hate the light so their deeds will not be shown up, and those who do what is true come to the light so it can be seen their deeds were done with God.",
+ "findings": [
+  {
+   "id": "A1",
+   "ref": "line 4",
+   "category": "laughable",
+   "severity": "major",
+   "draft_words": "世の中をさばくためじゃなくて",
+   "problem": "In home speech さばく is first of all what you do to a fish or a chicken. A family member hears 「世の中をさばく」 as gutting or filleting the world, and the serious line gets a laugh. The same word carries the whole passage (lines 4, 5, 6).",
+   "evidence": "「魚をさばく」 is the everyday use of さばく. Only さばかれる, さばき on the news or in court sounds like judgment.",
+   "greek": "krino (judge, decide against)",
+   "rule": "The word must be sayable at a family table without a second meaning.",
+   "suggestion": "Test with the local speaker whether 「罪に定める」 or 「裁く」 said in a plain voice is heard as judgment; if not, use a short phrase such as 「世の中を罪に落とす」 and keep it the same in lines 4 to 6."
+  },
+  {
+   "id": "A2",
+   "ref": "line 5",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "信じん者は、もうさばかれとる",
+   "problem": "In a calm home voice this sounds like a threat or a sales line: believe or you are already finished. The short, flat 「もう...とる」 has no warmth, and a grandmother would hear scolding.",
+   "evidence": "The line comes straight after a gentle 「さばかれん」, then turns with 「けど」 into a verdict, with nothing between them.",
+   "greek": "ede kekritai (has already been judged)",
+   "rule": "Serious and warm; no scolding or sales talk.",
+   "suggestion": "Keep the content but slow the sentence, for example by stating the reason first: 「神さまのひとり子の名前を信じとらんで、もうさばきの中におる」, and let the person check how it sounds aloud."
+  },
+  {
+   "id": "A3",
+   "ref": "line 3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまは、そのように世の中を愛した。それで、自分のひとり子を与えたんだ",
+   "problem": "A person who thinks of many gods hears 神さま as one local god among others, and ひとり子 as a god's child in the style of the old myths. 与えた sounds like a present handed over, not a life given up. 「そのように」 points back to the snake in line 1, so a listener may hear: God loved the world like the snake.",
+   "evidence": "「そのように」 has nothing after it saying how, and 与えた has no word for giving up or sending to death.",
+   "greek": "houtos (in this way, so much); edoken (gave)",
+   "rule": "Keep 神さま as the one God who made everything, said in a note, not by respectful verbs.",
+   "suggestion": "Replace 「そのように」 with a word of degree, such as 「それほどに」 or 「こんなにまで」, and ask the speaker whether 与えた is heard as a gift or as a sacrifice; consider 「差し出した」."
+  },
+  {
+   "id": "A4",
+   "ref": "lines 2, 3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "永遠のいのちを持つ",
+   "problem": "A listener who thinks of karma and rebirth hears life that goes round for ever, or a long life in this body. 持つ makes it sound like owning a thing.",
+   "evidence": "「永遠」 with 「持つ」 gives a possession, not a way of living with God.",
+   "greek": "zoe aionios (life of the age to come)",
+   "rule": "Key terms as listed; a note may explain.",
+   "suggestion": "Keep the listed key term but add a note on what it is not (no rebirth, no long life here), and ask whether 「持つ」 should be 「得る」 or 「いただく」."
+  },
+  {
+   "id": "A5",
+   "ref": "lines 2, 3",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "それは、［そのひとり子］を信じる者がだれでも、滅びるんじゃなくて、永遠のいのちを持つためだ。",
+   "problem": "This sentence is word for word the same as line 2 except for the bracket. Read aloud one after the other it sounds like a stutter, as if the reader lost his place.",
+   "evidence": "Line 2: 「［人の子］を信じる者がだれでも、滅びるんじゃなくて、永遠のいのちを持つためだ。」 Line 3 repeats it after one sentence.",
+   "greek": "The Greek repeats the clause too (v15 and v16), with the difference 'in him'.",
+   "rule": "Keep the number of times a word is repeated.",
+   "suggestion": "Keep the repeat, but make line 3's wording differ slightly where the Greek differs, and put a breath mark in the reading so it sounds on purpose."
+  },
+  {
+   "id": "A6",
+   "ref": "lines 2, 3, 4, 5",
+   "category": "unsayable",
+   "severity": "major",
+   "draft_words": "［人の子］ ［そのひとり子］ ［神さまの子］",
+   "problem": "The square brackets cannot be said aloud. When read to a family member the added words are either silently dropped, which leaves 「を信じる者」 with nothing before it, or read as part of the text with no sign they were added.",
+   "evidence": "Four brackets in five lines; the passage is meant to be read aloud.",
+   "greek": "autos, auton (him), not a noun phrase",
+   "rule": "Added words go in ［全角角括弧］ and are listed in 'added'; the text must still be readable aloud.",
+   "suggestion": "Check that each sentence stands without the bracket, or keep the words in the spoken text and give the bracket only in the written version."
+  },
+  {
+   "id": "A7",
+   "ref": "line 8",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "神さまにあって行われたもんだ",
+   "problem": "Spoken, 「神さまにあって」 sounds like 「神さまに会って」 (having met God). A listener hears: they met God, and their deeds are clear. 行われた is also a stiff written passive, not home speech.",
+   "evidence": "あって is a homophone of 会って; 行われた does not match the plain home forms of the rest.",
+   "greek": "en theo (in God)",
+   "rule": "Readable aloud without help; home speech.",
+   "suggestion": "Say it in a plain way such as 「神さまのもとでやったことだ」 or 「神さまと一緒にやったことだ」, then ask the speaker."
+  },
+  {
+   "id": "A8",
+   "ref": "line 7",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "自分の行いが暴かれんためだ",
+   "problem": "暴く is a word of newspapers and tabloids (exposing a scandal). A sixty year old at home does not say it, and 暴かれん could be taken as 「暴かれる」 in the sense of being torn open.",
+   "evidence": "No other word in the text is as headline-like as 暴く.",
+   "greek": "elencho (to expose, to bring to light, to reprove)",
+   "rule": "Common words, readable aloud.",
+   "suggestion": "Use something the speaker says, for example 「ばれんため」 or 「人に知られんため」."
+  },
+  {
+   "id": "A9",
+   "ref": "line 7",
+   "category": "tone-light",
+   "severity": "minor",
+   "draft_words": "悪いことをしとる者",
+   "problem": "悪いことをする is what children are told off for (stealing sweets, skipping school). The passage speaks of a heavy matter, and the child tone makes it sound mild, even funny.",
+   "evidence": "Line 6 uses 悪 and line 7 uses 悪いこと, two registers for the same idea, one stiff and one childish.",
+   "greek": "phaula prasson (doing worthless or bad things)",
+   "rule": "Serious and warm; same key term in the same place.",
+   "suggestion": "Pick one word for line 6 and line 7, and ask the speaker which wording is heard as serious but not as a sermon."
+  },
+  {
+   "id": "A10",
+   "ref": "line 1",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "人の子も上げられにゃあならん",
+   "problem": "Who lifts him? A passive with no doer. A listener may hear 上げられる as being praised or promoted. 人の子 heard as 「人の子供」, someone's child, and not as a title. The snake is unexplained, and in a land with white-snake worship it can be heard as a sacred animal.",
+   "evidence": "「あの蛇」 has no note on the story; 「人の子」 has no marker that it is a name for Jesus.",
+   "greek": "hypsothenai (be lifted up), ho huios tou anthropou (the Son of Man)",
+   "rule": "May explain in notes: who is speaking and other readings of the Greek.",
+   "suggestion": "Add a note on the title and on the double sense of lifted up (on the pole, and in honour), and ask whether 「にゃあならん」 reads as a request or as a threat."
+  },
+  {
+   "id": "A11",
+   "ref": "line 5",
+   "category": "religious-misreading",
+   "severity": "question",
+   "draft_words": "神さまのひとり子の名前を、信じとらんからだ",
+   "problem": "Believing a name sounds like chanting a name for merit, as in the nembutsu. A listener may hear that the sin is not saying the name, not that the person is not trusted.",
+   "evidence": "「名前を信じる」 with 「を」 makes the name the object of belief.",
+   "greek": "eis to onoma (into the name)",
+   "rule": "Keep key terms as listed; explain in notes.",
+   "suggestion": "Ask the speaker whether 「名前を信じる」 is heard as trust in him or as magic; if the second, use 「名前に頼る」 or add a note."
+  },
+  {
+   "id": "A12",
+   "ref": "line 6",
+   "category": "tone-harsh",
+   "severity": "minor",
+   "draft_words": "さばきっていうのは、こういうことだ。... 自分らの行いが悪だったもんで。",
+   "problem": "The 「〜っていうのは、こういうことだ」 frame is a teacher's lecture. 自分ら sounds rough and plural, like 「you lot」, and 悪だった is a stiff written noun. Together they sound like a judge naming the guilty, not a parent speaking.",
+   "evidence": "Line 6 is the only line that opens with a definition, and the only one with 自分ら.",
+   "greek": "autes de estin he krisis (and this is the judgment)",
+   "rule": "Home speech, plain forms, warm.",
+   "suggestion": "Try 「さばきはこうだ」 and 「自分らのしとることが悪かったもんで」, then ask the speaker."
+  }
+ ]
+}

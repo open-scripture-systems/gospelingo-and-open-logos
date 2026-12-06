@@ -1,0 +1,189 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "上げられにゃあならん",
+   "standard": "上げられなければならない",
+   "status": "described-for-this-place",
+   "source": "E36 (GAJ 5-206, 5-208; EBATA1974: イカニャー in the eastern half of Mikawa)",
+   "question_for_a_speaker": "「上げられにゃあならん」は、家で真面目に話すときに自然ですか。「上げられんといかん」や「上げられなかん」のほうが言いやすいですか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "E04 (GAJ 2-72, 2-80, 2-83, 2-84; MATAHIRA1997)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じん",
+   "standard": "信じない",
+   "status": "shared-with-neighbors",
+   "source": "E04 (GAJ 2-72; MATAHIRA1997)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "E03 (GAJ 4-198, 4-199: in Toyohashi and Atsumi also the state that remains)",
+   "question_for_a_speaker": "「もうさばかれとる」で、もう決まってしまった、という意味に聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "E05 (MATAHIRA1997; A for Mikawa, inference for the east in particular)",
+   "question_for_a_speaker": "東三河で「信じとらん」と言いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "けど",
+   "standard": "けれど",
+   "status": "described-for-this-place",
+   "source": "E11 (GAJ 1-38, 1-39: Toyohashi and Atsumi 寒いけど; West けんど)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "E03 (GAJ 4-198, 4-199)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "自分ら",
+   "standard": "自分たち",
+   "status": "no-source-found",
+   "source": "none",
+   "question_for_a_speaker": "「自分ら」は自然ですか。「自分たち」と言いますか。"
+  },
+  {
+   "ref": "6",
+   "form": "悪だったもんで",
+   "standard": "悪だったので",
+   "status": "shared-with-neighbors",
+   "source": "E09 (GAJ 1-36, 1-37; MATAHIRA1997: もんで can sound like an excuse)",
+   "question_for_a_speaker": "「悪だったもんで」は、言い訳のように聞こえませんか。「悪かったで」のほうが合いますか。"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "E03 (GAJ 4-198, 4-199)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "憎んどる",
+   "standard": "憎んでいる",
+   "status": "shared-with-neighbors",
+   "source": "E03; marker S2 (どる)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "E04 (GAJ 2-72, 2-80, 2-83, 2-84)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "暴かれんため",
+   "standard": "暴かれないため",
+   "status": "shared-with-neighbors",
+   "source": "E04 for the ん; E07 for a purpose phrase built on ん (inference, no source for so that)",
+   "question_for_a_speaker": "「暴かれんためだ」は自然ですか。「暴かれんように」のほうが言いやすいですか。"
+  },
+  {
+   "ref": "8",
+   "form": "実行しとる",
+   "standard": "実行している",
+   "status": "shared-with-neighbors",
+   "source": "E03 (GAJ 4-198, 4-199)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "8",
+   "form": "けど",
+   "standard": "けれど",
+   "status": "described-for-this-place",
+   "source": "E11 (GAJ 1-38, 1-39)",
+   "question_for_a_speaker": ""
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "1",
+   "what": "にゃあ in the first line",
+   "why": "The form is in the reference for Toyohashi and Atsumi (E36), but the spelled-out long あ in the very first verse may remind outsiders of Nagoya stage speech (みゃあ). The profile asks for standard spelling. A speaker should say whether にゃあ here sounds serious or comic."
+  },
+  {
+   "ref": "6",
+   "what": "もんで at the end of a sentence about why people loved darkness",
+   "why": "E09 notes that もんで can sound like an excuse. Here it closes the verse as a short tail phrase, which may sound like gossip rather than a statement."
+  },
+  {
+   "ref": "whole",
+   "what": "Overall density",
+   "why": "No famous East Mikawa endings (のん, のんほい, ずら, ら, だら, じゃん, だに, りん) and no marker hits. The dialect is carried by ん, とる and one にゃあならん, all of which the reference gives as plain speech. The density looks light to middle, as the profile asks. Whether the whole reads as natural home speech or as put on is a question for a speaker: 全体を読んで、わざとらしく方言を入れた感じがしますか。それとも、家で真面目に話すときの言い方に近いですか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "1",
+   "words": "そのように, ように",
+   "question_for_a_speaker": "「モーセが…上げたように、そのように」はこのままで言いますか。もっと短い言い方がありますか。"
+  },
+  {
+   "ref": "2, 3, 4",
+   "words": "んじゃなくて, ためじゃなくて",
+   "question_for_a_speaker": "「滅びるんじゃなくて」は自然ですか。「滅びるじゃあなくて」と言う人もいますか。（GAJ 1-17: Toyohashi gave both 行くじゃあないか and 行くんじゃないか, E29）"
+  },
+  {
+   "ref": "3",
+   "words": "与えたんだ",
+   "question_for_a_speaker": "「与えたんだ」を「与えただ」と言いますか。真面目な話でも自然ですか。（E29, at most once）"
+  },
+  {
+   "ref": "3, 4, 7",
+   "words": "というのも",
+   "question_for_a_speaker": "「というのも」は家の話し言葉で使いますか。別の言い方がありますか。"
+  },
+  {
+   "ref": "3",
+   "words": "それで",
+   "question_for_a_speaker": "「それで」を「ほいで」や「ほいだで」と言いますか。（E10, sources disagree）"
+  },
+  {
+   "ref": "5",
+   "words": "からだ",
+   "question_for_a_speaker": "「信じとらんからだ」は自然ですか。理由を言うとき「で」を使う言い方がありますか。（E08）"
+  },
+  {
+   "ref": "2, 3, 7",
+   "words": "だれでも",
+   "question_for_a_speaker": "「だれでも」を「だれだって」と言いますか。（E37: Toyohashi gave だって for 子どもでも）"
+  },
+  {
+   "ref": "6",
+   "words": "っていうのは",
+   "question_for_a_speaker": "「さばきっていうのは」は自然ですか。"
+  },
+  {
+   "ref": "8",
+   "words": "神さまにあって行われたもんだ, はっきり見える",
+   "question_for_a_speaker": "「神さまにあって」は話し言葉として分かりますか。家で言うならどう言いますか。"
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "ἔρχομαι stands 3 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S2",
+   "ref": "Jhn.3.14",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "οὕτω, οὕτως stands 2 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S3",
+   "ref": "Jhn.3.15",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S4",
+   "ref": "Jhn.3.19",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "5 linking words in the Greek, 4 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S5",
+   "ref": "Jhn.3.20",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "3 linking words in the Greek, 2 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S6",
+   "ref": "Jhn.3.21",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "3 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S7",
+   "ref": "Jhn.3.14",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "上げられにゃあならん",
+   "problem": "called sourced, but 'E36 (GAJ 5-206, 5-208; EBATA1974)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S8",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "さばかれん",
+   "problem": "called sourced, but 'E04 (GAJ 2-72, 2-80, 2-83, 2-84; MATAHIRA1997)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S9",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "信じん",
+   "problem": "called sourced, but 'E04 (GAJ 2-72, 2-80, 2-83, 2-84; MATAHIRA1997)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S10",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "さばかれとる",
+   "problem": "called sourced, but 'E03 (GAJ 4-198, 4-199; MATAHIRA1997)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S11",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "けど",
+   "problem": "called sourced, but 'E11 (GAJ 1-38, 1-39)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S12",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "から",
+   "problem": "called sourced, but 'E37 (GAJ 4-168, 1-46)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S13",
+   "ref": "Jhn.3.19",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "来とる",
+   "problem": "called sourced, but 'E03 (GAJ 4-198, 4-199; MATAHIRA1997)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S14",
+   "ref": "Jhn.3.19",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "もんで",
+   "problem": "called sourced, but 'E09 (GAJ 1-36, 1-37; MATAHIRA1997)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S15",
+   "ref": "Jhn.3.20",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "しとる",
+   "problem": "called sourced, but 'E03 (GAJ 4-198, 4-199; MATAHIRA1997)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S16",
+   "ref": "Jhn.3.20",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "憎んどる",
+   "problem": "called sourced, but 'E03 (GAJ 4-198, 4-199); marker S2 lists どる' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S17",
+   "ref": "Jhn.3.20",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "来ん",
+   "problem": "called sourced, but 'E04 (GAJ 2-72, 2-80, 2-83, 2-84)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S18",
+   "ref": "Jhn.3.20",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "暴かれん",
+   "problem": "called sourced, but 'E04 (GAJ 2-72, 2-80, 2-83, 2-84)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S19",
+   "ref": "Jhn.3.21",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "実行しとる",
+   "problem": "called sourced, but 'E03 (GAJ 4-198, 4-199; MATAHIRA1997)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S20",
+   "ref": "Jhn.3.21",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "けど",
+   "problem": "called sourced, but 'E11 (GAJ 1-38, 1-39)' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S21",
+   "ref": "Jhn.3.20",
+   "category": "negation",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 negatives in the Greek, 1 found in the draft",
+   "evidence": "TAGNT: G3361, G3364, G3365, G3366, G3367, G3368, G3369, G3371, G3380, G3383, G3756, G3761, G3762, G3763, G3764, G3765, G3768, G3777, G3780",
+   "rule": "P13"
+  }
+ ],
+ "counts": {
+  "key_term_places": 54,
+  "key_term_places_kept": 54,
+  "linking_words": 25,
+  "linking_words_not_found": 5,
+  "added_spans": 4,
+  "characters": 424,
+  "dialect_forms": 15,
+  "dialect_forms_sourced": 14,
+  "dialect_forms_unsure": 1,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 8,
+  "negatives_found_in_draft": 7,
+  "numbers_in_greek": 0,
+  "numbers_found_in_draft": 0,
+  "names_in_greek": 1,
+  "names_found_in_draft": 1
+ }
+}
