@@ -8,3 +8,7 @@ Built from real fonts (SIL Open Font License) and outlined, by `build_logo.py` i
 
 `scripts/site_parts.py` (`BRAND_HEAD`, `copy_brand`) puts the icons, manifest and link-preview image at the site
 root and the marks in `brand/`.
+
+The pages show `oss-mark-sm.svg` and `oss-mark-sm-dark.svg`: the same drawing exported by the same build for small
+sizes (whole-unit coordinates, merged paths), 36 KB instead of 99 KB. `oss-mark.svg` and `oss-mark-dark.svg` stay for
+anyone who links to them and for large use.

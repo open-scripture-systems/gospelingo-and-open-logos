@@ -38,8 +38,8 @@ BRAND_HEAD = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="i
 def brand_mark(home, size, cls='osslogo', alt=''):
     """The ring logo as a picture that follows the reader's light or dark mode."""
     return ('<picture class="%s" style="display:inline-flex;flex:none;vertical-align:middle">'
-            '<source srcset="%sbrand/oss-mark-dark.svg" media="(prefers-color-scheme: dark)">'
-            '<img src="%sbrand/oss-mark.svg" width="%d" height="%d" alt="%s" style="display:block"></picture>' % (cls, home, home, size, size, alt))
+            '<source srcset="%sbrand/oss-mark-sm-dark.svg" media="(prefers-color-scheme: dark)">'
+            '<img src="%sbrand/oss-mark-sm.svg" width="%d" height="%d" alt="%s" style="display:block"></picture>' % (cls, home, home, size, size, alt))
 
 
 def copy_brand(site):
@@ -47,7 +47,9 @@ def copy_brand(site):
     os.makedirs(os.path.join(site, 'brand'), exist_ok=True)
     for name in BRAND_FILES_ROOT:
         shutil.copyfile(os.path.join(src, name), os.path.join(site, name))
-    for name in ('oss-mark.svg', 'oss-mark-dark.svg'):
+    # the pages show the small-size export (oss-mark-sm, same drawing, a third of the bytes); the full files stay for
+    # anyone who links to them
+    for name in ('oss-mark.svg', 'oss-mark-dark.svg', 'oss-mark-sm.svg', 'oss-mark-sm-dark.svg'):
         shutil.copyfile(os.path.join(src, name), os.path.join(site, 'brand', name))
 
 
