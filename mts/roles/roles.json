@@ -1524,5 +1524,28 @@
  "products": {
   "translation": "A draft of the passage in the reader's language (roles 1 to 11).",
   "commentary": "Short notes beside an open Bible that already exists (roles 12 and 13, then people). The Bible text is not changed."
+ },
+ "variants": {
+  "single-prompt": {
+   "role": "drafter",
+   "version": 1,
+   "does": "Control: one prompt that reads the Greek, drafts and checks itself, in the drafter's place, to measure whether the separate roles help.",
+   "sees": [
+    "preface",
+    "profile",
+    "keyterms",
+    "stage_b_open",
+    "context_open",
+    "dialect_reference",
+    "human_decisions"
+   ],
+   "must_not_see": [
+    "open_standard_text",
+    "stage_b",
+    "context",
+    "source_brief"
+   ],
+   "stop_rule": "One final draft, already checked by itself. The checking roles may still read it, as they read any draft."
+  }
  }
 }

@@ -82,7 +82,7 @@ lane. No copyrighted translation is in a prompt, a build or git here.
 
 1. **Aquilla's checks.** Numbers and names are ported (mts/numbers_names.py); who "you" is, quotations and namesakes are
    not reused yet. It is TypeScript keyed to the SBLGNT; our base is Byzantine, so the port keys by Strong's number.
-2. **One good prompt as a control.** The same passage drafted by a single prompt, to see if the roles help at all.
+2. **One good prompt as a control:** done on John 3:14-21 Nagoya ([mts/pilot/CONTROL-TEST.md](../mts/pilot/CONTROL-TEST.md)). The pipeline kept 38 of 38 meaning units, the single prompt 35, and BB's automatic measures could not tell them apart. One passage only.
 3. **A drafter from another model family**, or plain model calls instead of agents. Every role so far is a Claude model.
 4. **Speakers.** No speaker of Nagoya or West Mikawa has marked a draft. Naturalness in BB is empty until one does.
 5. **A reader of Greek** for the eight verses.

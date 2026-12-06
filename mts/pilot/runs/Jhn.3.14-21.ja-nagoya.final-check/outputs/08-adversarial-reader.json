@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Someone raised a snake on a pole in the desert, and in the same way a person called the son of man has to be lifted up high. Anyone who trusts him will not be ruined and will have life that does not end. The god, the one called 神さま, loved the world in that way and gave his own only child. He did not send the child to condemn the world but so that the world is saved through him. Whoever trusts him is not condemned, and whoever does not is already condemned. The light has come, people loved the dark because their deeds were bad, and those who do bad hate the light and stay away, while those who do the truth come to the light and it shows their deeds were done in God.",
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "3",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "神さまは、そんなふうに世の中を愛したで",
+   "problem": "そんなふうに points back to nothing. Verse 1 just spoke of a snake lifted on a pole, so a listener who hears verse 3 on its own, or right after verse 1, takes 'in that way' to mean God loved the world by way of the snake or the lifting. The strength of the love, which is the point of the line, is lost. In the same breath 愛したで can be heard as a casual sentence ending ('he loved it, you know') and the next words 自分の子を come as a new fragment.",
+   "evidence": "Verse 1 ends with 高く上げられなければならん and verse 3 begins と いうのも、神さまは、そんなふうに. The only thing 'that way' can point to in the text is the lifting.",
+   "greek": "houtos gar egapesen ho theos ton kosmon, hoste ton huion ton monogene edoken (so/in this way God loved the world, that he gave the only Son)",
+   "rule": "Sentences that can be said in one breath; a person who grew up in Nagoya must be able to hear it without help.",
+   "suggestion": "Say the degree in the line itself (for example 神さまは、それほどまでに世の中を愛した) and use a plain cause marker (だから or から) instead of a bare で, so that it is not heard as a sentence ending. A person of Nagoya decides the form."
+  },
+  {
+   "id": "F2",
+   "ref": "1",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "モーセが荒れ野で蛇を高く上げたのと同じで",
+   "problem": "A listener who knows snakes as sacred (白蛇, a snake shrine, a snake as a guardian or a luck bringer) hears a snake raised up for people to look at as worship of a snake, and then hears the Son of Man as the next thing that is raised up to be revered. Moses is a name they may not know at all, so the story has no frame.",
+   "evidence": "蛇を高く上げた, and no word that says why it was raised or what it did for the people.",
+   "greek": "kathos Moyses hypsosen ton ophin en te eremo (as Moses lifted up the serpent in the wilderness)",
+   "rule": "may_explain_in_notes: other readings; keep_as_is: names in usual forms. The text itself cannot carry the whole story, so the reader needs a note.",
+   "suggestion": "Keep the words but flag for the human reviewer that this verse needs a short note on Numbers 21 (the bitten people looked and lived); do not expand it in the text."
+  },
+  {
+   "id": "F3",
+   "ref": "1",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "人の子も、そんなふうに高く上げられなければならん",
+   "problem": "人の子 is heard as 'a person's child' or 'a human child', so the line sounds like some child must be hung up on a pole. Who raises him, and who makes it a must, is not said. Said aloud in a serious home voice, 高く上げられなければならん sounds like a sentence of death, not like a good thing, and the listener cannot tell if it is a threat or a promise.",
+   "evidence": "人の子 has no explanation anywhere in the passage, and the passive 上げられ has no doer.",
+   "greek": "houtos hypsothenai dei ton huion tou anthropou (so must the Son of Man be lifted up); hypsothenai is a passive with no named agent",
+   "rule": "keep_as_is and may_explain_in_notes (who is speaking); added words go in full width brackets and are listed.",
+   "suggestion": "Flag for the reviewer that 人の子 and the unnamed doer need a note saying it is a title Jesus uses for himself. Do not decide in the text."
+  },
+  {
+   "id": "F4",
+   "ref": "3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまは ... 自分の子を、ひとり子を与えた",
+   "problem": "To a listener who thinks of many gods, 神さま is one kami among many, and 神さまの子 / ひとり子 sounds like a child born to a kami in a shrine story, or like a god's offspring such as an emperor line. Nothing in the line says this is the one God who made everything. 与えた can also be heard as handed over or given away like an adoption, with no sign that it costs anything.",
+   "evidence": "神さま appears in verses 3, 4 and 5 with no marker of oneness; the profile itself says the reader 'hears 神 as one of many gods unless told otherwise'.",
+   "greek": "ho theos ... ton huion ton monogene edoken (God ... gave the only Son)",
+   "rule": "may_explain_in_notes: that 神さま here is the one God who made everything.",
+   "suggestion": "Leave the text; make sure the note on 神さま travels with this passage and is read first. Ask the reviewer whether ひとり子 is the word a family would say aloud, or ひとり息子."
+  },
+  {
+   "id": "F5",
+   "ref": "2,3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "永遠のいのちを持つためだ",
+   "problem": "A listener who thinks in terms of karma and rebirth hears 'a life that goes on and on' as endless cycles of being reborn, which many see as the thing to escape, or as immortality like a legend of a hermit who does not die. 持つ makes the life a thing a person owns, like a ticket.",
+   "evidence": "永遠のいのち with no hint of whom it is with or what it is like.",
+   "greek": "echei zoen aionion (may have eternal life)",
+   "rule": "keep_as_is: key terms as listed (preface P3). The word is fixed, so the risk is for the reviewer to know, not for this role to change.",
+   "suggestion": "Keep the key term; put a line in the notes that this life is with God and is not a rebirth cycle."
+  },
+  {
+   "id": "F6",
+   "ref": "5",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "信じとらん人は、もうさばかれとる。",
+   "problem": "In home speech this sounds like a parent or a grandfather who has already given up on you. もう plus とる states the verdict as done, and read after the warm verse 3 it turns the tone around. A listener who does not believe will hear 'you are already finished', and it comes across as a threat to make them believe. さばく also sounds, to someone who thinks in karma, like a heavenly punishment that is being paid out.",
+   "evidence": "もうさばかれとる directly follows さばかれん in the line before; the two verbs differ by one syllable in speech and are said at the same speed.",
+   "greek": "ho me pisteuon ede kekritai (the one not believing has already been judged)",
+   "rule": "register: serious and warm; no scolding. Plain style in home speech.",
+   "suggestion": "Reviewer to decide whether a softer verb for さばく and a gentler ending are possible without changing the meaning that judgment is already present."
+  },
+  {
+   "id": "F7",
+   "ref": "6,7",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "その人たちの行いが、悪だったからだ。 / 悪いことをしとる人はだれでも、光を憎む",
+   "problem": "Read aloud to a family member, 悪いことをしとる人はだれでも sounds like pointing at the person across the table. 悪だった is a stiff, written word; in home speech it is a label stamped on people. 光を憎む, heard in one sentence with 悪いことをしとる人, makes the listener the accused. A joking cousin would say 'who, me?'",
+   "evidence": "Three lines in a row (6, 7, 8) name the bad doer without any 'we' or 'everyone has'.",
+   "greek": "ponera ta erga (their works were evil); pas gar ho phaula prasson (everyone who does worthless things)",
+   "rule": "register: serious and warm; the speaker is a person of about 60 talking to a grown family member.",
+   "suggestion": "Replace the stiff 悪 with a word a family would say (for example 悪いこと or よくない行い), and ask the reviewer whether the lines can speak as 'people do this' instead of 'those people'."
+  },
+  {
+   "id": "F8",
+   "ref": "8",
+   "category": "unsayable",
+   "severity": "major",
+   "draft_words": "神さまにあって行われたものだと、はっきり見えるようになるためだ",
+   "problem": "神さまにあって is written and church language; nobody at home says it. It could mean 'in the presence of God', 'in union with God' or 'by God'. 行われた is passive, so it is unclear who did the deeds, and はっきり見えるようになる does not say who sees: the person, others, or God. Read aloud in one breath, it is the hardest line of the passage to follow.",
+   "evidence": "Three passives or emergent verbs (行われた, 見えるようになる) and no named doer or seer.",
+   "greek": "hoti en theo estin eirgasmena (that they have been worked in God)",
+   "rule": "reading_level: sentences that can be said in one breath; readable aloud without help.",
+   "suggestion": "Split into two sayable lines and state who sees. If the Greek is ambiguous, keep the ambiguity in a note and not in the grammar."
+  },
+  {
+   "id": "F9",
+   "ref": "2,3",
+   "category": "tone-light",
+   "severity": "minor",
+   "draft_words": "滅びてまうんじゃなくて",
+   "problem": "てまう is a casual 'oops, it ended up that way' form, used for spilling tea or missing a train. Used with 滅びる it makes ruin sound like a small mishap. In addition, んじゃなくて is a standard, not a Nagoya, shape, so the line mixes two voices.",
+   "evidence": "Used twice, verses 2 and 3 (and verse 3 repeats verse 2).",
+   "greek": "me apoletai (not perish)",
+   "rule": "dialect_strength: てまう where the meaning has finality. The profile allows it, so this is a question for the human, not a breach.",
+   "suggestion": "Ask the reviewer whether the family would say 滅びてまう for something that serious; if not, use plain 滅びる."
+  },
+  {
+   "id": "F10",
+   "ref": "3,4",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "世の中を愛した / 世の中が、［神さまの子］を通して救われる",
+   "problem": "世の中 is 'society' or 'the way things go' ('世の中そんなもんだ'). A listener may hear that God loved the social order or the state of things, and not the people in it. 救われる is 'rescued' with no sign from what. 通して is heard as 'by way of' or 'through a go-between', as if the child is a tool.",
+   "evidence": "世の中 used three times in verses 3 and 4, always as the object of love or rescue.",
+   "greek": "ton kosmon (the world)",
+   "rule": "keep_as_is: key terms as listed; the reviewer decides whether 世の中 or a word for people fits the family speech.",
+   "suggestion": "Ask the reviewer whether 世の中 is the word the family hears as 'people of the world'."
+  },
+  {
+   "id": "F11",
+   "ref": "5",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "神さまのひとり子の名前を、信じとらんからだ",
+   "problem": "信じる a name is heard as 'believe a name exists' or 'believe in a magic name', as with a chanted name. A listener also hears 信じとらん as 'does not think it is true' and not 'does not trust'. Added to the strong tone of F6, the line sounds like a test of belief.",
+   "evidence": "名前を、信じとらん with the object 名前 and the verb 信じる next to each other.",
+   "greek": "eis to onoma tou monogenous huiou tou theou (into the name of the only Son of God)",
+   "rule": "keep_as_is: key terms as listed; may_explain_in_notes.",
+   "suggestion": "Reviewer to check whether 信じる here carries 'trust' for the family; a note can say the name stands for the person."
+  },
+  {
+   "id": "F12",
+   "ref": "7,8",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "暴かれんように / 真理を行う人",
+   "problem": "暴かれる is a news and crime word (a secret exposed), heavy for a home table. 真理 is a school and philosophy word and 真理を行う is not something said at home, because truth is told, not done. A grandmother would stop and ask what it means.",
+   "evidence": "Both words appear once, in the last two lines, with no easier word nearby.",
+   "greek": "elegchthe (be exposed or shown up); poion ten aletheian (doing the truth)",
+   "rule": "reading_level: common kanji; readable aloud without help.",
+   "suggestion": "Ask the reviewer for the plain words the family uses for 'be shown up' and for 'live by what is true'."
+  }
+ ]
+}

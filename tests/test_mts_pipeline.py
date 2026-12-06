@@ -79,6 +79,37 @@ class Registry(unittest.TestCase):
             self.assertIn('reused from', pl.read_log(b)[0]['note'])
             self.assertEqual(pl.verify(b), [])
 
+    def test_single_prompt_control_stands_in_for_the_drafter(self):
+        """The control (mts/control.py) is a variant: another prompt in the drafter's place, without the source brief, logged as such."""
+        import control
+        spec = pl.variant('single-prompt')
+        self.assertEqual(spec['role'], 'drafter')
+        self.assertIn('source_brief', spec['must_not_see'])
+        self.assertIn('open_standard_text', spec['must_not_see'])
+        with tempfile.TemporaryDirectory() as d:
+            a, c, f = (os.path.join(d, x) for x in 'acf')
+            pl.new_run(a, PASSAGE, 'ja-seeker', decisions='pilot/review/none.jsonl')
+            pl.prepare(a, 'source-reader')
+            self.assertEqual(pl.record(a, 'source-reader', json.dumps(ANSWERS['source-reader']), 'test-model', when=WHEN), [])
+            with self.assertRaises(ValueError):  # a variant stands in for one role only
+                pl.new_run(os.path.join(d, 'x'), PASSAGE, 'ja-seeker', variants={'editor': 'single-prompt'})
+            pl.new_run(c, PASSAGE, 'ja-seeker', decisions='pilot/review/none.jsonl', brief_from=a, variants={'drafter': 'single-prompt'})
+            with open(pl.prepare(c, 'drafter'), encoding='utf-8') as fh:
+                text = fh.read()
+            self.assertIn('alone', text.split('=== INPUT')[0])
+            self.assertNotIn('=== INPUT: source_brief', text)
+            self.assertEqual(pl.record(c, 'drafter', json.dumps(fake_draft(), ensure_ascii=False), 'test-model', when=WHEN), [])
+            entry = pl.read_log(c)[-1]
+            self.assertEqual((entry['variant'], entry['version']), ('single-prompt', spec['version']))
+            self.assertEqual(pl.verify(c), [])
+            self.assertEqual(pl.changed_since(c), [])
+            # the pipeline's final text, copied as a draft to be checked beside the control
+            pl.prepare(a, 'drafter')
+            self.assertEqual(pl.record(a, 'drafter', json.dumps(fake_draft(), ensure_ascii=False), 'test-model', when=WHEN), [])
+            control.final_as_draft(a, f, when=WHEN)
+            self.assertEqual([v['text'] for v in pl.output(f, 'drafter')['verses']], [v['text'] for v in pl.current_verses(a)])
+            self.assertEqual(pl.verify(f), [])
+
     def test_no_role_scores_naturalness(self):
         for r in pl.roles():
             self.assertNotRegex(json.dumps(r['output']), r'score|rating|natural')

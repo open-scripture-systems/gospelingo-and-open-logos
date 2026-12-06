@@ -69,6 +69,21 @@ def role(rid):
 TYPES = {'object': dict, 'array': list, 'string': str}
 
 
+def variant(name):
+    """A variant of a role: another prompt in that role's place, with its own inputs, for a test such as the single-prompt control.
+    Its answer has the role's own output shape, so every later role reads it as it would read the role's answer."""
+    spec = load(os.path.join(ROLES, 'roles.json')).get('variants', {}).get(name)
+    if not spec:
+        raise LookupError('no variant %r in roles.json' % name)
+    return spec
+
+
+def run_variant(run, rid):
+    """The variant a run uses in the place of role rid, or None."""
+    name = (load(os.path.join(run, 'run.json')).get('variants') or {}).get(rid)
+    return (name, variant(name)) if name else (None, None)
+
+
 def shape_problems(value, schema, path='answer'):
     """Problems with a value against the small subset of JSON Schema that roles.json uses."""
     want = TYPES[schema['type']]
@@ -118,7 +133,7 @@ def output(run, rid):
     return load(path)
 
 
-def new_run(run, passage, profile, open_text=None, decisions=None, base='Byz', brief_from=None, product='translation'):
+def new_run(run, passage, profile, open_text=None, decisions=None, base='Byz', brief_from=None, product='translation', variants=None):
     tail = '' if base == 'NA28' else '.' + base
     man = {'label': LABEL, 'passage': passage, 'profile': profile, 'product': product, 'open_standard_text': open_text,
            'base': base, 'stage_b': 'pilot/stage_b/%s%s.json' % (passage, tail), 'context': 'pilot/context/%s%s.json' % (passage, tail),
@@ -135,6 +150,12 @@ def new_run(run, passage, profile, open_text=None, decisions=None, base='Byz', b
         raise ValueError('%s already exists; a new attempt is a new run' % run)
     if brief_from:
         man['source_brief_from'] = brief_from
+    for rid, name in (variants or {}).items():
+        spec = variant(name)
+        if spec['role'] != rid:
+            raise ValueError('variant %s stands in for %s, not %s' % (name, spec['role'], rid))
+    if variants:
+        man['variants'] = dict(variants)
     dump(man, os.path.join(run, 'run.json'))
     if brief_from:
         reuse_brief(run, man)
@@ -384,7 +405,15 @@ def build_prompt(run, rid, version=None):
         raise ValueError('%s is done by a %s, not by a prompt' % (rid, r['kind']))
     if set(r['sees']) & set(r['must_not_see']):
         raise ValueError('%s lists an input as both seen and not seen' % rid)
-    with open(os.path.join(ROLES, '%s_v%d.md' % (rid, version or r['version'])), encoding='utf-8') as f:
+    vname, spec = run_variant(run, rid)
+    if spec:  # another prompt in this role's place; the output shape stays the role's
+        r = dict(r, sees=spec['sees'], must_not_see=spec['must_not_see'], stop_rule=spec['stop_rule'], version=spec['version'])
+        if set(r['sees']) & set(r['must_not_see']):
+            raise ValueError('variant %s lists an input as both seen and not seen' % vname)
+        name = '%s_v%d.md' % (vname, version or spec['version'])
+    else:
+        name = '%s_v%d.md' % (rid, version or r['version'])
+    with open(os.path.join(ROLES, name), encoding='utf-8') as f:
         text = f.read().split('\n=== PROMPT ===\n', 1)[1].strip()
     have = inputs(run, man)
     parts = [text, 'You stop here: ' + r['stop_rule']]
@@ -482,9 +511,12 @@ def record(run, rid, answer_text, model, note='', when=None):
     prompt = open(prompt_path(run, rid), encoding='utf-8')
     with prompt:
         ptext = prompt.read()
-    entry = {'role': rid, 'version': role(rid)['version'], 'type': 'llm-generation', 'author': model,
+    vname, spec = run_variant(run, rid)
+    entry = {'role': rid, 'version': spec['version'] if spec else role(rid)['version'], 'type': 'llm-generation', 'author': model,
              'timestamp': when or now(),
              'prompt_sha256': sha(ptext), 'answer_sha256': sha(answer_text)}
+    if vname:
+        entry['variant'] = vname
     if note:
         entry['note'] = note
     if os.path.exists(output_path(run, rid)):
@@ -749,7 +781,7 @@ def verify(run):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('new'); p.add_argument('run'); p.add_argument('passage'); p.add_argument('profile'); p.add_argument('--open-text'); p.add_argument('--base', default='Byz'); p.add_argument('--brief-from'); p.add_argument('--product', default='translation')
+    p = sub.add_parser('new'); p.add_argument('run'); p.add_argument('passage'); p.add_argument('profile'); p.add_argument('--open-text'); p.add_argument('--base', default='Byz'); p.add_argument('--brief-from'); p.add_argument('--product', default='translation'); p.add_argument('--variant', action='append', default=[], help='ROLE=VARIANT, for example drafter=single-prompt')
     for c in ('prepare', 'record'):
         p = sub.add_parser(c); p.add_argument('run'); p.add_argument('role')
         if c == 'record':
@@ -759,7 +791,8 @@ def main(argv=None):
         p = sub.add_parser(c); p.add_argument('run')
     a = ap.parse_args(argv)
     if a.cmd == 'new':
-        print(json.dumps(new_run(a.run, a.passage, a.profile, a.open_text, base=a.base, brief_from=a.brief_from, product=a.product), ensure_ascii=False))
+        print(json.dumps(new_run(a.run, a.passage, a.profile, a.open_text, base=a.base, brief_from=a.brief_from, product=a.product,
+                                 variants=dict(v.split('=', 1) for v in a.variant)), ensure_ascii=False))
     elif a.cmd == 'prepare':
         print(prepare(a.run, a.role))
     elif a.cmd == 'record':

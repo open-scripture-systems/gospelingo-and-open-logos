@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Somebody called 人の子 has to be lifted up, the way Moses lifted a snake in the wilderness, so that whoever believes does not perish but has lasting life. God loved the world so much that he gave his only child, so that anyone who believes would not be lost. The child was sent to save the world, not to condemn it. The one who believes is not condemned, and the one who does not believe is condemned already. The light came, people preferred darkness because their deeds were bad, and those who do bad things avoid the light, while those who do what is true come to it.",
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "3:14",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "人の子も上げられんといかん",
+   "problem": "A listener has no idea who 人の子 is. It sounds like 'a person's child' or 'a human child', and no link to the 神さまのひとり子 in verse 16 is heard until later, if at all.",
+   "evidence": "The brackets in verse 15 and verse 17 add ［人の子を］ and ［神さまの子］, but spoken aloud nobody hears brackets, so the link is lost.",
+   "greek": "not given in this prompt",
+   "rule": "unclear who did what; keep_as_is key terms",
+   "suggestion": "Keep the key term, but say once in a note that 人の子 is Jesus, and avoid relying on the brackets when the text is read aloud."
+  },
+  {
+   "id": "F2",
+   "ref": "3:15, 3:16",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "滅びるんじゃなくて、永遠のいのちを持つ",
+   "problem": "A person who thinks of rebirth and karma hears 永遠のいのち as endless rounds of living, or as a long life, and 滅びる as the end of a house, a company or a line of descent, not as a person's loss before God.",
+   "evidence": "滅びる is heard in news about empires and species. 永遠 plus いのち sounds like the wish of an emperor for long life, not a gift.",
+   "greek": "not given in this prompt",
+   "rule": "religious-misreading, key terms as listed",
+   "suggestion": "Keep the listed key terms, but add a short note on what they mean, and let a person from Nagoya say whether 滅びる is understood."
+  },
+  {
+   "id": "F3",
+   "ref": "3:16",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまは世の中をそれほど愛した",
+   "problem": "神さま alone can be heard as one of many gods or as a household god. 世の中 sounds like society, the way things are in the town, and 'God loved society' is heard as odd. 'The people' are not heard.",
+   "evidence": "世の中 is the word for the times and for human affairs, as in 世の中は厳しい. It does not carry people.",
+   "greek": "not given in this prompt",
+   "rule": "never leave the reader to guess which god; may_explain_in_notes",
+   "suggestion": "Ask a Nagoya reader whether 世の中 or 人たち or 世界 carries 'the people of the world'; keep the note that 神さま here is the one God who made everything."
+  },
+  {
+   "id": "F4",
+   "ref": "3:17, 3:18",
+   "category": "laughable",
+   "severity": "major",
+   "draft_words": "さばくためじゃなくて / さばかれん / さばかれとる",
+   "problem": "さばく is the verb for cleaning a fish. In home speech a family member can hear 'God did not send his son to fillet the world'. The repeated さばかれる line is easy to joke about.",
+   "evidence": "さばく in a family kitchen is 魚をさばく. さばかれとる sounds like 'is already being filleted'.",
+   "greek": "not given in this prompt",
+   "rule": "a line laughed at when read aloud; hard-word",
+   "suggestion": "Test 裁く, 罪に定める or a plain phrase with a Nagoya reader and keep the one nobody laughs at."
+  },
+  {
+   "id": "F5",
+   "ref": "3:18",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "信じん人は、もうさばかれとる",
+   "problem": "In home speech this is a person telling a family member that those who do not believe are already finished. It sounds like a verdict from the speaker, not like a sad fact, and 'already' sounds like a threat to the listener.",
+   "evidence": "もう...とる is the form for a done and settled thing, with no warmth. 信じんからだ gives a cold reason.",
+   "greek": "not given in this prompt",
+   "rule": "serious and warm; tone-harsh",
+   "suggestion": "Check with a Nagoya reader whether a softer connector or a different ending makes it sound sorrowful, not scolding."
+  },
+  {
+   "id": "F6",
+   "ref": "3:14",
+   "category": "tone-harsh",
+   "severity": "minor",
+   "draft_words": "上げられんといかん",
+   "problem": "いかん is the speech of 'you must', 'it won't do'. Here it sounds like a command or a scolding about an event that is a plan of God. 上げられる also sounds like promotion, being raised to a high place, and a cousin will hear that.",
+   "evidence": "Nagoya listeners know いかん from 行かんといかん, a household obligation.",
+   "greek": "not given in this prompt",
+   "rule": "tone; unclear what happens to whom",
+   "suggestion": "Ask a Nagoya reader for a verb that sounds like a necessary event, not a family chore, and for how 上げる sounds when it is about a person lifted on a pole or a cross."
+  },
+  {
+   "id": "F7",
+   "ref": "3:14",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "荒れ野で蛇を上げた",
+   "problem": "荒れ野 is a written word that few people say. 蛇 can be heard as a bad omen or as a god's messenger (a white snake), so a person who thinks of many gods may hear an act of worship.",
+   "evidence": "In older Japanese belief a snake is a holy animal. A hearer who knows no Moses has no story to explain the lifted snake.",
+   "greek": "not given in this prompt",
+   "rule": "religious-misreading; hard-word",
+   "suggestion": "Use荒れ野 only if a Nagoya reader says it is understood; add a note about Moses and the snake."
+  },
+  {
+   "id": "F8",
+   "ref": "3:19",
+   "category": "tone-light",
+   "severity": "major",
+   "draft_words": "闇のほうを愛したんだわ",
+   "problem": "んだわ is soft, chatty speech, like a woman or an older person making a remark ('well, they did love the dark, you see'). It makes a serious charge sound like gossip, and it differs from the plain だ in the verses around it.",
+   "evidence": "Verses 18 and 19 end in だ, but this one ends in だわ, and the profile lists だわ nowhere among the forms it allows.",
+   "greek": "not given in this prompt",
+   "rule": "home speech, plain forms, serious and warm; no stage effect",
+   "suggestion": "Replace with the plain だ used in the neighbouring lines, or have a Nagoya reader say whether だわ fits a man of 60."
+  },
+  {
+   "id": "F9",
+   "ref": "3:17",
+   "category": "tone-light",
+   "severity": "minor",
+   "draft_words": "救われるためだで",
+   "problem": "だで ends the sentence in a regional, comic way, as in the speech of a television Nagoya character. The profile says no forms from television. It is also the only だで in the passage, so it stands out.",
+   "evidence": "The other verses end in だ or んだ; the profile lists とる, ん, おる, で and てまう as the real grammar.",
+   "greek": "not given in this prompt",
+   "rule": "never: forms of Osaka, Mikawa or television; keep dialect light to middle",
+   "suggestion": "Use the same ending as the other verses, or have a Nagoya reader confirm that だで is how a man of 60 speaks at home."
+  },
+  {
+   "id": "F10",
+   "ref": "3:19",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "光が世の中に来とって",
+   "problem": "光 is heard as ordinary light, a lamp or the sun. A listener does not hear that this light is a person. Also 来とって is a joining form that sounds as if the light is still coming, then 愛したんだわ jumps to the past, so it is hard to tell when it happened.",
+   "evidence": "A listener who has not read the earlier chapter has no sign that 光 is Jesus.",
+   "greek": "not given in this prompt",
+   "rule": "unclear who did what; keep images of light and darkness",
+   "suggestion": "Keep the image, but add a note saying who the light is, and check the tense with a Nagoya reader."
+  },
+  {
+   "id": "F11",
+   "ref": "3:19, 3:20",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "自分たちの行いが悪だったからだ / 悪いことをしとる人は誰でも",
+   "problem": "悪 on its own is heard as 'evil, a villain'. The 誰でも after it sounds like the speaker points at the family member at the table. A careful grandmother hears a scolding, and a listener who wants to misuse the text hears a ready phrase to throw at others.",
+   "evidence": "行い also sounds like karma: deeds that come back. 悪い行い will be heard as bad karma.",
+   "greek": "not given in this prompt",
+   "rule": "religious-misreading (karma); tone-harsh",
+   "suggestion": "Ask a Nagoya reader whether 悪 and 行い are the plain words, and keep the note that this is a statement of fact about people in general."
+  },
+  {
+   "id": "F12",
+   "ref": "3:21",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "真理を行っとる人 / 神さまにあってしたことだ",
+   "problem": "真理 is a book word, heard as Buddhist truth or as a person's name (Mari). 真理を行う is not something one says. 神さまにあって sounds like 'there is a God, and he did it' or 'at God's place', and cannot be said easily at a table.",
+   "evidence": "行っとる can be heard as 'going' (行く) as well as 'doing' (行う), so 'people who are going the truth'.",
+   "greek": "not given in this prompt",
+   "rule": "hard-word; unsayable; sentences said in one breath",
+   "suggestion": "Test 本当のこと, 正しいことを守る or a phrase with 神さまと一緒に with a Nagoya reader, and mark the choice for a person to decide."
+  }
+ ]
+}

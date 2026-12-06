@@ -1,0 +1,160 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "なければならん",
+   "standard": "なければならない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「高く上げられなければならん」は、家で真面目に話すときに自然ですか。別の言い方をしますか。"
+  },
+  {
+   "ref": "2",
+   "form": "滅びてまう",
+   "standard": "滅びてしまう",
+   "status": "described-for-this-place",
+   "source": "F11",
+   "question_for_a_speaker": "「滅びてまうんじゃなくて」は、重い話でも軽く聞こえませんか。「滅びるんじゃなくて」のほうが合いますか。"
+  },
+  {
+   "ref": "3",
+   "form": "愛したで",
+   "standard": "愛したから",
+   "status": "shared-with-neighbors",
+   "source": "F12",
+   "question_for_a_speaker": "「世の中を愛したで、自分の子を与えた」の「で」は、理由としてすぐ分かりますか。「愛したから」のほうが自然ですか。"
+  },
+  {
+   "ref": "3",
+   "form": "滅びてまう",
+   "standard": "滅びてしまう",
+   "status": "described-for-this-place",
+   "source": "F11",
+   "question_for_a_speaker": "2節と同じ「滅びてまう」が二回出ます。二回とも「てまう」で違和感はありませんか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「さばかれん」は、この重さの話で自然に言いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": "「信じとらん人」は自然ですか。「信じてない人」のほうを使いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「もうさばかれとる」は、くだけすぎていませんか。「さばかれてる」のほうが合いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらんから",
+   "standard": "信じていないから",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": "一つの節に「とらん」「とる」「とらん」と三つ続きます。多すぎて聞こえませんか。"
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「光が世の中に来とる」は、来て今もここにある、という意味に聞こえますか。"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「悪いことをしとる人」は自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "暴かれんように",
+   "standard": "暴かれないように",
+   "status": "shared-with-neighbors",
+   "source": "F07 (confidence I: no source was found for \"so that\"; built from F06)",
+   "question_for_a_speaker": "「暴かれんように」は自然ですか。「暴かれないように」と言いますか。"
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「光のほうには来ん」は自然ですか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "whole",
+   "what": "No famous endings (がや, がね, だがや), no fused spelling, no なも or でら, no respectful dialect verbs. The regional forms are ん, とる, とらん, てまう and reason で, all listed in the reference for this profile.",
+   "why": "Low risk on the reference. Question for a speaker: 全体を読んで、名古屋の人が家で真面目に話している感じがしますか。わざとらしく聞こえるところはありますか。"
+  },
+  {
+   "ref": "5",
+   "what": "Density: さばかれん, 信じとらん, さばかれとる, 信じとらん in one verse.",
+   "why": "Four regional forms in two short sentences may sound heavier than the light to middle strength the profile asks for. A question for a speaker, not a finding."
+  },
+  {
+   "ref": "2, 3",
+   "what": "滅びてまう repeated.",
+   "why": "F11 is the best sign of Owari, so it stands out. The reference allows it only where the meaning has finality; perishing does, but a speaker should say whether the repeated てまう sounds casual in a solemn line."
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "3, 4",
+   "words": "というのも",
+   "question_for_a_speaker": "「というのも」は書き言葉に聞こえませんか。家で話すときは何と言いますか。"
+  },
+  {
+   "ref": "7",
+   "words": "なぜかと言うと",
+   "question_for_a_speaker": "「なぜかと言うと」を家で使いますか。別の言い方をしますか。"
+  },
+  {
+   "ref": "6",
+   "words": "人々",
+   "question_for_a_speaker": "「人々」は話し言葉で言いますか。何と言いますか。"
+  },
+  {
+   "ref": "6",
+   "words": "悪だった",
+   "question_for_a_speaker": "「その人たちの行いが、悪だった」は固くありませんか。どう言いますか。"
+  },
+  {
+   "ref": "8",
+   "words": "神さまにあって行われたもの",
+   "question_for_a_speaker": "「神さまにあって行われた」は話し言葉として分かりますか。家で話すなら何と言いますか。"
+  },
+  {
+   "ref": "8",
+   "words": "真理を行う人",
+   "question_for_a_speaker": "「真理を行う」は耳で聞いて分かりますか。"
+  },
+  {
+   "ref": "1",
+   "words": "そんなふうに",
+   "question_for_a_speaker": "「そんなふうに」は自然ですか。別の言い方をしますか。"
+  },
+  {
+   "ref": "4",
+   "words": "送った",
+   "question_for_a_speaker": "「自分の子を世の中に送った」で自然ですか。"
+  }
+ ]
+}

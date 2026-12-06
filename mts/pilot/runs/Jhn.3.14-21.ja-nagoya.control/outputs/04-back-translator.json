@@ -1,0 +1,142 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up a snake in the wilderness, the person's child must also be lifted up (it can't be helped that it must be so).",
+   "unclear_words": [
+    {
+     "word": "人の子",
+     "why": "Literally 'a person's child'. It could be a plain phrase or a title for one particular figure. The Japanese does not say who is meant."
+    },
+    {
+     "word": "上げられんといかん",
+     "why": "Regional speech. 'must be lifted up'. 'Lifted up' could also mean raised high in position; the Japanese uses the plain word for raising."
+    },
+    {
+     "word": "荒れ野",
+     "why": "Literally 'rough open land'. Rendered 'wilderness'; it could be desert or any wild land."
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that anyone who believes [in the person's child] will not be destroyed, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "滅びる",
+     "why": "Could mean perish, be destroyed, or be ruined. Rendered 'be destroyed'."
+    },
+    {
+     "word": "いのち",
+     "why": "Written in kana; could mean life or lifespan. Rendered 'life'."
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "The reason is that God loved the world that much. So he gave his own only child. That is so that anyone who believes [in the only child] will not be destroyed, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "神さま",
+     "why": "A respectful word for God. It could also be read as 'god' in general; here it is taken as the one God."
+    },
+    {
+     "word": "世の中",
+     "why": "Literally 'the middle of the world'. It could mean the world as the earth, as people, or as society. Rendered 'the world'."
+    },
+    {
+     "word": "ひとり子",
+     "why": "'Only child' (one child). Sex of the child is not stated in the Japanese; 'his' is used for God only because the Japanese gives no pronoun, so 'his' is an English choice."
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "God sent his own child into the world not in order to judge the world, but so that the world would be saved by [God's child], you see.",
+   "unclear_words": [
+    {
+     "word": "さばく",
+     "why": "Could mean judge, condemn, or sentence. Rendered 'judge'."
+    },
+    {
+     "word": "救われる",
+     "why": "Could mean be saved, rescued or helped. Rendered 'be saved'."
+    },
+    {
+     "word": "だで",
+     "why": "Regional sentence ending that adds emphasis or explanation. Rendered 'you see'."
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "The one who believes [in the only child] is not judged. But the one who does not believe is already judged. This is because he has not believed in the name of God's only child.",
+   "unclear_words": [
+    {
+     "word": "けど",
+     "why": "Regional or casual 'but'. Rendered 'But'."
+    },
+    {
+     "word": "信じとらん",
+     "why": "Regional form of 'has not believed' (continuing state). Rendered 'has not believed'."
+    },
+    {
+     "word": "名前",
+     "why": "'Name'. It could mean the personal name or stand for the person; rendered 'name'."
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "The judging is like this: the light has come into the world, and people loved the darkness more than the light. This is because their own deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "さばき",
+     "why": "The noun for judging. Rendered 'the judging'; it could mean a judgment or a verdict."
+    },
+    {
+     "word": "行い",
+     "why": "Deeds, conduct or behavior. Rendered 'deeds'."
+    },
+    {
+     "word": "悪",
+     "why": "'Evil' or 'bad'; the Japanese word is strong and general. Rendered 'evil'."
+    },
+    {
+     "word": "だわ",
+     "why": "Regional sentence ending adding emphasis. Not translated separately."
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "The reason is that anyone who is doing bad things hates the light and does not come to the light. This is so that his own deeds will not be brought out into the open.",
+   "unclear_words": [
+    {
+     "word": "悪いこと",
+     "why": "'Bad things'; different word from the 'evil' of verse 6 (悪). Rendered 'bad things' to keep them apart."
+    },
+    {
+     "word": "明るみに出されん",
+     "why": "Literally 'not be put out into the bright'. Rendered 'brought out into the open'; it could mean exposed or shown plainly."
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But the one who is doing the truth comes to the light. This is so that it will become clear that his own deeds were things done in God.",
+   "unclear_words": [
+    {
+     "word": "真理",
+     "why": "Truth, in the sense of what is true or real; could mean a deep or universal truth. Rendered 'the truth'."
+    },
+    {
+     "word": "神さまにあって",
+     "why": "Literally 'in God' or 'with God'. It could mean by God's power, with God, or within God's will. Kept as 'in God'."
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text reads like a well-known religious passage about God, the world, the only child, belief, light and darkness. I recognized it. I kept to the Japanese as written. Where I felt a familiar wording pulling me (for example 'only child', 'eternal life', 'judge'), I used the plain literal English of the Japanese words instead. Recognition may still have made me read 'person's child' and 'lifted up' with more weight than the Japanese alone gives."
+}

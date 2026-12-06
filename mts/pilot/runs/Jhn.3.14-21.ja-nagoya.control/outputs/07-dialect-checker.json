@@ -1,0 +1,145 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "上げられんといかん",
+   "standard": "上げられないといけない",
+   "status": "shared-with-neighbors",
+   "source": "F06 (ん negative on 上げられる and on いく; the whole phrase といかん is not listed in the reference)",
+   "question_for_a_speaker": "「人の子も上げられんといかん」は、家でまじめに話すとき自然ですか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "4",
+   "form": "ためだで",
+   "standard": "ためだから / ためなのだ",
+   "status": "shared-with-neighbors",
+   "source": "F12",
+   "question_for_a_speaker": "文の終わりを「救われるためだで。」で止めるのは自然ですか。神さまのしたことを言う文で、軽く聞こえませんか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「信じる人は、さばかれん」は自然に聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「もうさばかれとる」で、もう決まっている状態の意味に聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じん",
+   "standard": "信じない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「信じん人」は自然ですか。家ではほかの形を使いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": "「名前を信じとらんからだ」は自然ですか。"
+  },
+  {
+   "ref": "6",
+   "form": "来とって",
+   "standard": "来ていて",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「光が世の中に来とって」で、光がもう来ているという意味に聞こえますか。"
+  },
+  {
+   "ref": "6",
+   "form": "愛したんだわ",
+   "standard": "愛したんだよ / 愛したのだ",
+   "status": "shared-with-neighbors",
+   "source": "F02 (confidence C, Wikipedia only; occurs in Mikawa too). The ん before it keeps の as F27 asks",
+   "question_for_a_speaker": "この重い場面で「闇のほうを愛したんだわ」は自然ですか。軽く聞こえませんか。「愛したんだ」のほうがいいですか。"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「悪いことをしとる人」は自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「光のところへ来ん」は「こん」と読みますか、「きん」と読みますか。どちらが自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "出されんように",
+   "standard": "出されないように",
+   "status": "shared-with-neighbors",
+   "source": "F07 (ん is sourced in F06; んように itself is confidence I, inference, and no source was found for \"so that\")",
+   "question_for_a_speaker": "「明るみに出されんようにだ」は自然ですか。家で話すときにこう言いますか。"
+  },
+  {
+   "ref": "8",
+   "form": "行っとる",
+   "standard": "行っている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「真理を行っとる人」は自然ですか。「おこなっとる」と読んで違和感はありませんか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "whole passage",
+   "what": "Overall density of regional forms",
+   "why": "No marker in the reference fires: no がや or がね, no fused spelling, no なも or でら, no respectful dialect verbs, no Osaka or Mikawa forms. The regional color comes from とる and ん, which are shared with Mikawa, plus one だで and one だわ. By the reference this reads only lightly regional, which it calls right. Whether it reads as caricature is a question for a speaker: 「全体を読んで、わざとらしい名古屋弁に聞こえますか。それとも家で普通に話す言葉に聞こえますか。」"
+  },
+  {
+   "ref": "5",
+   "what": "Four dialect forms in one verse: さばかれん, さばかれとる, 信じん, 信じとらん",
+   "why": "Each form is sourced and plain, but packed together the repeated ん and とる may stand out more than anywhere else in the passage. A question for a speaker, not a finding."
+  },
+  {
+   "ref": "6",
+   "what": "だわ in 愛したんだわ",
+   "why": "The only だわ, within the once or twice F02 allows, but its source is confidence C and it sits on the line that states the judgment. A chatty ending there may make a listener wince. A question for a speaker."
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "5",
+   "words": "もう (もうさばかれとる)",
+   "question_for_a_speaker": "「もうさばかれとる」の「もう」を、「まあ」と言うことはありますか。（参考資料は確かではありません。）"
+  },
+  {
+   "ref": "2, 3",
+   "words": "滅びる (滅びるんじゃなくて)",
+   "question_for_a_speaker": "「滅びるんじゃなくて」を、家では「滅びてまうんじゃなくて」と言いますか。それとも「滅びる」のままが自然ですか。"
+  },
+  {
+   "ref": "3, 7",
+   "words": "というのも",
+   "question_for_a_speaker": "家で話すとき、文の始めに「というのも」と言いますか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "1, 3",
+   "words": "そして, それで",
+   "question_for_a_speaker": "「そして」「それで」を、家では「ほんで」と言いますか。まじめな話でも使いますか。"
+  },
+  {
+   "ref": "2, 3, 7",
+   "words": "誰でも",
+   "question_for_a_speaker": "「信じる人が誰でも」は自然ですか。ほかの言い方をしますか。"
+  }
+ ]
+}

@@ -124,6 +124,9 @@ this passage, which has no narrator beside people who talk; it needs a story.
   (survey of 2026-12-04, kept in the project's research notes: eBible Benchmark Factory, Google's "Translating Step by Step", MITRA-Swarm and
   others). So the roles here are kept apart by what they may see and not by name, the editor has no duty to change anything, and what counts is the
   list of questions they leave for people. Whether this pipeline gives a better draft than one good prompt has **not** been measured.
+- **One good prompt was tried against the roles** (2026-12-05, [CONTROL-TEST.md](../pilot/CONTROL-TEST.md)). On John 3:14-21 the single prompt lost 3 of 38
+  meaning units that the edit round of the pipeline had fixed. One passage; the checkers are Claude models too. The control is a variant
+  in `roles.json` (`variants`), run with `pipeline.py new ... --variant drafter=single-prompt` and `mts/control.py`.
 - A finding count is not a quality measure. A careful draft with a strict checker has more findings than a poor one with a lazy checker.
 
 ## What was reused (read 2026-12-04, code opened, nothing installed)
