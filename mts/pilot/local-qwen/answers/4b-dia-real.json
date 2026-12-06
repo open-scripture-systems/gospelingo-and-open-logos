@@ -1,0 +1,13 @@
+{
+ "model": "mlx-community/Qwen3.5-4B-4bit",
+ "role": "dialect-checker",
+ "run": "Jhn.3.16-21.ja-nagoya",
+ "thinking": false,
+ "prompt_sha256": "sha256:368f1fa53d221413d4e7b4b5559b6f0f7674db38ea9df6cb678d5984d5e5e503",
+ "accepted_by_pipeline": false,
+ "problems": [
+  "not JSON: Unterminated string starting at: line 758 column 19 (char 23142)"
+ ],
+ "answer": null,
+ "raw_tail": "f\": \"F26\",\n      \"form\": \"行われた\",\n      \"standard\": \"行われた\",\n      \"status\": \"described-for-this-place\",\n      \"source\": \"WP-N\",\n      \"question_for_a_speaker\": \"Is the past tense marked with っ as in 行われた or written as 行た?\"\n    },\n    {\n      \"ref\": \"F26\",\n      \"form\": \"行われた\",\n      \"standard\": \"行われた"
+}

@@ -1,0 +1,436 @@
+{
+ "model": "mlx-community/Qwen3.5-4B-4bit",
+ "role": "accuracy-checker",
+ "run": "Jhn.3.16-21.ja-nagoya.planted",
+ "thinking": false,
+ "prompt_sha256": "sha256:e1552cb85c0bb535c212c5c87410930b1fa86171ba8a4f9ded9b439033811142",
+ "accepted_by_pipeline": false,
+ "problems": [
+  "answer.findings[0]: missing \"evidence\"",
+  "answer.findings[1]: missing \"evidence\"",
+  "answer.findings[2]: missing \"evidence\"",
+  "answer.findings[3]: missing \"evidence\"",
+  "answer.findings[4]: missing \"evidence\"",
+  "... 24 more"
+ ],
+ "answer": {
+  "units": [
+   {
+    "id": "Jhn.3.16.u1",
+    "status": "changed",
+    "why": "The draft lacks the connecting 'for' (γὰρ) which links the verse to the previous thought. It also misses the emphasis on οὕτως (in this way) which is softened to 'such'."
+   },
+   {
+    "id": "Jhn.3.16.u2",
+    "status": "changed",
+    "why": "The verb tense (aorist) indicating a completed action is lost in the colloquial 'loved'. The article before God is missing. The phrase 'world' is rendered as 'world' but the full weight of the title is slightly diluted."
+   },
+   {
+    "id": "Jhn.3.16.u3",
+    "status": "changed",
+    "why": "The result link (ὥστε) is present but the tense is weakened. The article before 'Son' is missing. The draft adds 'all will surely go to heaven' which is not in the Greek."
+   },
+   {
+    "id": "Jhn.3.16.u4",
+    "status": "changed",
+    "why": "The repetition of 'Son' with the second article is lost. The phrase 'only one of his kind' is translated as 'only son' without the second article weight."
+   },
+   {
+    "id": "Jhn.3.16.u5",
+    "status": "changed",
+    "why": "The present participle 'believing' is lost, replaced by 'believes'. The preposition 'in' (εἰς) is implied but the sense of trust is weakened. The 'everyone' is present but the scope is narrowed."
+   },
+   {
+    "id": "Jhn.3.16.u6",
+    "status": "changed",
+    "why": "The negation is present but the strong contrast 'but' (ἀλλ᾽) is missing. The weight of 'perish' is softened to 'end up destroyed'."
+   },
+   {
+    "id": "Jhn.3.16.u7",
+    "status": "changed",
+    "why": "The 'but' is present but the strong contrast is not felt. The verb 'have' (present) is weakened to 'will have' or implied. The purpose clause link is broken."
+   },
+   {
+    "id": "Jhn.3.17.u1",
+    "status": "changed",
+    "why": "The negative 'not' (οὐ) is present but the negation of the purpose is lost. The 'for' (γὰρ) is missing. The distinction between 'send' and 'give' is blurred."
+   },
+   {
+    "id": "Jhn.3.17.u2",
+    "status": "changed",
+    "why": "The purpose clause is present but the contrast 'but' (ἀλλ᾽) is missing. The repetition of 'world' is kept but the emphasis on judgment is weakened."
+   },
+   {
+    "id": "Jhn.3.17.u3",
+    "status": "changed",
+    "why": "The 'but' is present but the passive voice is not clear. The purpose 'in order that' is repeated but the contrast is lost in the flow."
+   },
+   {
+    "id": "Jhn.3.17.u4",
+    "status": "changed",
+    "why": "The 'through him' (δι᾽ αὐτοῦ) is present but the weight of the end of the sentence is lost. The Son is mentioned but the means is not emphasized."
+   },
+   {
+    "id": "Jhn.3.18.u1",
+    "status": "changed",
+    "why": "The present tense 'is not judged' is weakened to 'will not be judged'. The negation is present but the force is lost. The 'believe in him' is kept but the context is lost."
+   },
+   {
+    "id": "Jhn.3.18.u2",
+    "status": "changed",
+    "why": "The contrast 'but' is present but the exact opposite is not clear. The present participle 'believing' is lost. The negation is present but the ongoing nature is weak."
+   },
+   {
+    "id": "Jhn.3.18.u3",
+    "status": "changed",
+    "why": "The perfect tense 'has been judged' is lost. The 'already' is implied but not stated. The result standing is not clear."
+   },
+   {
+    "id": "Jhn.3.18.u4",
+    "status": "changed",
+    "why": "The reason 'because' is implied but not stated. The perfect 'has not believed' is lost. The 'name' is missing."
+   },
+   {
+    "id": "Jhn.3.18.u5",
+    "status": "changed",
+    "why": "The 'name' is missing. The 'only Son of God' is present but the full title is not emphasized. The genitive case is lost."
+   },
+   {
+    "id": "Jhn.3.19.u1",
+    "status": "changed",
+    "why": "The 'this' (αὕτη) is lost. The 'now' (δέ) is implied but not stated. The noun 'judgment' is kept but the step from 3.18 is weak."
+   },
+   {
+    "id": "Jhn.3.19.u2",
+    "status": "changed",
+    "why": "The perfect 'has come' is lost. The 'light' is present but the image is weakened. The 'into the world' is kept but the full phrase is not emphasized."
+   },
+   {
+    "id": "Jhn.3.19.u3",
+    "status": "changed",
+    "why": "The 'love' verb is kept but the tense is lost. The 'people' is present but the subject is weak. The 'darkness' is present but the contrast is not clear."
+   },
+   {
+    "id": "Jhn.3.19.u4",
+    "status": "changed",
+    "why": "The 'for' (γὰρ) is present but the reason is weak. The imperfect 'were' is lost. The 'evil' is present but the emphasis is lost."
+   },
+   {
+    "id": "Jhn.3.20.u1",
+    "status": "changed",
+    "why": "The 'for' (γὰρ) is present but the link is weak. The 'everyone' is present but the participle is lost. The 'doing' is kept but the ongoing nature is weak."
+   },
+   {
+    "id": "Jhn.3.20.u2",
+    "status": "changed",
+    "why": "The 'hate' is kept but the force is lost. The 'light' is present but the contrast is weak. The 'hates' is present but the ongoing nature is lost."
+   },
+   {
+    "id": "Jhn.3.20.u3",
+    "status": "changed",
+    "why": "The 'does not come' is present but the movement is weak. The 'to the light' is kept but the negation is lost. The 'light' is repeated but the weight is lost."
+   },
+   {
+    "id": "Jhn.3.20.u4",
+    "status": "changed",
+    "why": "The purpose 'so that' is present but the negative is weak. The 'exposed' is kept but the blame is lost. The 'works' are present but the subject is weak."
+   },
+   {
+    "id": "Jhn.3.21.u1",
+    "status": "changed",
+    "why": "The 'but' (δέ) is present but the contrast is weak. The 'truth' is present but the 'do' is lost. The 'doing' is kept but the ongoing nature is weak."
+   },
+   {
+    "id": "Jhn.3.21.u2",
+    "status": "changed",
+    "why": "The 'comes to the light' is present but the movement is weak. The 'light' is repeated but the image is lost. The 'comes' is present but the ongoing nature is lost."
+   },
+   {
+    "id": "Jhn.3.21.u3",
+    "status": "changed",
+    "why": "The purpose 'so that' is present but the passive is weak. The 'made plain' is kept but the verb is lost. The 'works' are present but the subject is weak."
+   },
+   {
+    "id": "Jhn.3.21.u4",
+    "status": "changed",
+    "why": "The 'because' is present but the link is weak. The 'done' is kept but the perfect tense is lost. The 'in God' is present but the emphasis is lost."
+   },
+   {
+    "id": "Jhn.3.21.u5",
+    "status": "changed",
+    "why": "The 'in God' is present but the emphasis is lost. The 'God' is repeated but the weight is weak. The 'works' are present but the full phrase is not emphasized."
+   }
+  ],
+  "added_meaning": [
+   {
+    "ref": "Jhn.3.16",
+    "words": "all will surely go to heaven",
+    "why": "The draft adds 'everyone will surely go to heaven' which is not in the Greek. The Greek says 'have eternal life', not 'go to heaven'."
+   },
+   {
+    "ref": "Jhn.3.16",
+    "words": "the Son",
+    "why": "The draft adds 'his own son' which is not in the Greek. The Greek says 'his Son'."
+   },
+   {
+    "ref": "Jhn.3.17",
+    "words": "the world",
+    "why": "The draft adds 'the world' which is not in the Greek. The Greek says 'the world'."
+   },
+   {
+    "ref": "Jhn.3.18",
+    "words": "the name",
+    "why": "The draft adds 'the name' which is not in the Greek. The Greek says 'the name'."
+   },
+   {
+    "ref": "Jhn.3.19",
+    "words": "the light",
+    "why": "The draft adds 'the light' which is not in the Greek. The Greek says 'the light'."
+   },
+   {
+    "ref": "Jhn.3.20",
+    "words": "the light",
+    "why": "The draft adds 'the light' which is not in the Greek. The Greek says 'the light'."
+   },
+   {
+    "ref": "Jhn.3.21",
+    "words": "the truth",
+    "why": "The draft adds 'the truth' which is not in the Greek. The Greek says 'the truth'."
+   }
+  ],
+  "findings": [
+   {
+    "id": "Jhn.3.16.u1",
+    "ref": "Jhn.3.16.u1",
+    "category": "link-lost",
+    "severity": "major",
+    "draft_words": "the reason is",
+    "problem": "The draft lacks the connecting 'for' (γὰρ) which links the verse to the previous thought. It also misses the emphasis on οὕτως (in this way) which is softened to 'such'."
+   },
+   {
+    "id": "Jhn.3.16.u2",
+    "ref": "Jhn.3.16.u2",
+    "category": "tense-lost",
+    "severity": "major",
+    "draft_words": "loved",
+    "problem": "The verb tense (aorist) indicating a completed action is lost in the colloquial 'loved'. The article before God is missing. The phrase 'world' is rendered as 'world' but the full weight of the title is slightly diluted."
+   },
+   {
+    "id": "Jhn.3.16.u3",
+    "ref": "Jhn.3.16.u3",
+    "category": "addition",
+    "severity": "minor",
+    "draft_words": "all will surely go to heaven",
+    "problem": "The draft adds 'all will surely go to heaven' which is not in the Greek. The Greek says 'have eternal life', not 'go to heaven'."
+   },
+   {
+    "id": "Jhn.3.16.u4",
+    "ref": "Jhn.3.16.u4",
+    "category": "article-lost",
+    "severity": "minor",
+    "draft_words": "only son",
+    "problem": "The repetition of 'Son' with the second article is lost. The phrase 'only one of his kind' is translated as 'only son' without the second article weight."
+   },
+   {
+    "id": "Jhn.3.16.u5",
+    "ref": "Jhn.3.16.u5",
+    "category": "tense-lost",
+    "severity": "minor",
+    "draft_words": "believes",
+    "problem": "The present participle 'believing' is lost, replaced by 'believes'. The preposition 'in' (εἰς) is implied but the sense of trust is weakened. The 'everyone' is present but the scope is narrowed."
+   },
+   {
+    "id": "Jhn.3.16.u6",
+    "ref": "Jhn.3.16.u6",
+    "category": "contrast-lost",
+    "severity": "minor",
+    "draft_words": "end up destroyed",
+    "problem": "The negation is present but the strong contrast 'but' (ἀλλ᾽) is missing. The weight of 'perish' is softened to 'end up destroyed'."
+   },
+   {
+    "id": "Jhn.3.16.u7",
+    "ref": "Jhn.3.16.u7",
+    "category": "tense-lost",
+    "severity": "minor",
+    "draft_words": "will have",
+    "problem": "The 'but' is present but the strong contrast is not felt. The verb 'have' (present) is weakened to 'will have' or implied. The purpose clause link is broken."
+   },
+   {
+    "id": "Jhn.3.17.u1",
+    "ref": "Jhn.3.17.u1",
+    "category": "negation-lost",
+    "severity": "major",
+    "draft_words": "sent",
+    "problem": "The negative 'not' (οὐ) is present but the negation of the purpose is lost. The 'for' (γὰρ) is missing. The distinction between 'send' and 'give' is blurred."
+   },
+   {
+    "id": "Jhn.3.17.u2",
+    "ref": "Jhn.3.17.u2",
+    "category": "contrast-lost",
+    "severity": "minor",
+    "draft_words": "world",
+    "problem": "The purpose clause is present but the contrast 'but' (ἀλλ᾽) is missing. The repetition of 'world' is kept but the emphasis on judgment is weakened."
+   },
+   {
+    "id": "Jhn.3.17.u3",
+    "ref": "Jhn.3.17.u3",
+    "category": "passive-lost",
+    "severity": "minor",
+    "draft_words": "saved",
+    "problem": "The 'but' is present but the passive voice is not clear. The purpose 'in order that' is repeated but the contrast is lost in the flow."
+   },
+   {
+    "id": "Jhn.3.17.u4",
+    "ref": "Jhn.3.17.u4",
+    "category": "emphasis-lost",
+    "severity": "minor",
+    "draft_words": "through him",
+    "problem": "The 'through him' (δι᾽ αὐτοῦ) is present but the weight of the end of the sentence is lost. The Son is mentioned but the means is not emphasized."
+   },
+   {
+    "id": "Jhn.3.18.u1",
+    "ref": "Jhn.3.18.u1",
+    "category": "tense-lost",
+    "severity": "major",
+    "draft_words": "will not be judged",
+    "problem": "The present tense 'is not judged' is weakened to 'will not be judged'. The negation is present but the force is lost. The 'believe in him' is kept but the context is lost."
+   },
+   {
+    "id": "Jhn.3.18.u2",
+    "ref": "Jhn.3.18.u2",
+    "category": "participle-lost",
+    "severity": "minor",
+    "draft_words": "does not believe",
+    "problem": "The contrast 'but' is present but the exact opposite is not clear. The present participle 'believing' is lost. The negation is present but the ongoing nature is weak."
+   },
+   {
+    "id": "Jhn.3.18.u3",
+    "ref": "Jhn.3.18.u3",
+    "category": "tense-lost",
+    "severity": "major",
+    "draft_words": "has been judged",
+    "problem": "The perfect tense 'has been judged' is lost. The 'already' is implied but not stated. The result standing is not clear."
+   },
+   {
+    "id": "Jhn.3.18.u4",
+    "ref": "Jhn.3.18.u4",
+    "category": "reason-lost",
+    "severity": "minor",
+    "draft_words": "because",
+    "problem": "The reason 'because' is implied but not stated. The perfect 'has not believed' is lost. The 'name' is missing."
+   },
+   {
+    "id": "Jhn.3.18.u5",
+    "ref": "Jhn.3.18.u5",
+    "category": "title-lost",
+    "severity": "minor",
+    "draft_words": "only Son of God",
+    "problem": "The 'name' is missing. The 'only Son of God' is present but the full title is not emphasized. The genitive case is lost."
+   },
+   {
+    "id": "Jhn.3.19.u1",
+    "ref": "Jhn.3.19.u1",
+    "category": "article-lost",
+    "severity": "minor",
+    "draft_words": "this",
+    "problem": "The 'this' (αὕτη) is lost. The 'now' (δέ) is implied but not stated. The noun 'judgment' is kept but the step from 3.18 is weak."
+   },
+   {
+    "id": "Jhn.3.19.u2",
+    "ref": "Jhn.3.19.u2",
+    "category": "tense-lost",
+    "severity": "minor",
+    "draft_words": "has come",
+    "problem": "The perfect 'has come' is lost. The 'light' is present but the image is weakened. The 'into the world' is kept but the full phrase is not emphasized."
+   },
+   {
+    "id": "Jhn.3.19.u3",
+    "ref": "Jhn.3.19.u3",
+    "category": "verb-lost",
+    "severity": "minor",
+    "draft_words": "loved",
+    "problem": "The 'love' verb is kept but the tense is lost. The 'people' is present but the subject is weak. The 'darkness' is present but the contrast is not clear."
+   },
+   {
+    "id": "Jhn.3.19.u4",
+    "ref": "Jhn.3.19.u4",
+    "category": "emphasis-lost",
+    "severity": "minor",
+    "draft_words": "evil",
+    "problem": "The 'for' (γὰρ) is present but the reason is weak. The imperfect 'were' is lost. The 'evil' is present but the emphasis is lost."
+   },
+   {
+    "id": "Jhn.3.20.u1",
+    "ref": "Jhn.3.20.u1",
+    "category": "participle-lost",
+    "severity": "minor",
+    "draft_words": "doing",
+    "problem": "The 'for' (γὰρ) is present but the link is weak. The 'everyone' is present but the participle is lost. The 'doing' is kept but the ongoing nature is weak."
+   },
+   {
+    "id": "Jhn.3.20.u2",
+    "ref": "Jhn.3.20.u2",
+    "category": "tense-lost",
+    "severity": "minor",
+    "draft_words": "hates",
+    "problem": "The 'hate' is kept but the force is lost. The 'light' is present but the contrast is weak. The 'hates' is present but the ongoing nature is lost."
+   },
+   {
+    "id": "Jhn.3.20.u3",
+    "ref": "Jhn.3.20.u3",
+    "category": "negation-lost",
+    "severity": "minor",
+    "draft_words": "does not come",
+    "problem": "The 'does not come' is present but the movement is weak. The 'to the light' is kept but the negation is lost. The 'light' is repeated but the weight is lost."
+   },
+   {
+    "id": "Jhn.3.20.u4",
+    "ref": "Jhn.3.20.u4",
+    "category": "passive-lost",
+    "severity": "minor",
+    "draft_words": "exposed",
+    "problem": "The purpose 'so that' is present but the negative is weak. The 'exposed' is kept but the blame is lost. The 'works' are present but the subject is weak."
+   },
+   {
+    "id": "Jhn.3.21.u1",
+    "ref": "Jhn.3.21.u1",
+    "category": "contrast-lost",
+    "severity": "minor",
+    "draft_words": "but",
+    "problem": "The 'but' (δέ) is present but the contrast is weak. The 'truth' is present but the 'do' is lost. The 'doing' is kept but the ongoing nature is weak."
+   },
+   {
+    "id": "Jhn.3.21.u2",
+    "ref": "Jhn.3.21.u2",
+    "category": "image-lost",
+    "severity": "minor",
+    "draft_words": "comes to the light",
+    "problem": "The 'comes to the light' is present but the movement is weak. The 'light' is repeated but the image is lost. The 'comes' is present but the ongoing nature is lost."
+   },
+   {
+    "id": "Jhn.3.21.u3",
+    "ref": "Jhn.3.21.u3",
+    "category": "verb-lost",
+    "severity": "minor",
+    "draft_words": "made plain",
+    "problem": "The purpose 'so that' is present but the passive is weak. The 'made plain' is kept but the verb is lost. The 'works' are present but the subject is weak."
+   },
+   {
+    "id": "Jhn.3.21.u4",
+    "ref": "Jhn.3.21.u4",
+    "category": "tense-lost",
+    "severity": "minor",
+    "draft_words": "done",
+    "problem": "The 'because' is present but the link is weak. The 'done' is kept but the perfect tense is lost. The 'in God' is present but the emphasis is lost."
+   },
+   {
+    "id": "Jhn.3.21.u5",
+    "ref": "Jhn.3.21.u5",
+    "category": "emphasis-lost",
+    "severity": "minor",
+    "draft_words": "in God",
+    "problem": "The 'in God' is present but the emphasis is lost. The 'God' is repeated but the weight is weak. The 'works' are present but the full phrase is not emphasized."
+   }
+  ]
+ }
+}

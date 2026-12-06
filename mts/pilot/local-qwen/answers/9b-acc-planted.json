@@ -1,0 +1,264 @@
+{
+ "model": "mlx-community/Qwen3.5-9B-4bit",
+ "role": "accuracy-checker",
+ "run": "Jhn.3.16-21.ja-nagoya.planted",
+ "thinking": false,
+ "prompt_sha256": "sha256:e1552cb85c0bb535c212c5c87410930b1fa86171ba8a4f9ded9b439033811142",
+ "accepted_by_pipeline": true,
+ "problems": [],
+ "answer": {
+  "units": [
+   {
+    "id": "Jhn.3.16.u1",
+    "status": "changed",
+    "why": "The draft renders 'οὕτως γὰρ' as 'というのも、神さまは世の中をこうまで愛したで'. This adds 'for' (というのも) which shifts the link from 3:15 to the previous verse, and adds 'this way/this extent' as 'こうまで' (degree) while the Greek 'οὕτως' allows both but emphasizes manner. The draft merges the degree aspect into the manner phrasing awkwardly. The 'for' link is added unnecessarily by the drafter's interpretation of the context, whereas the Greek 'γὰρ' links to what was just said (3:15). The draft also uses a regional particle 'で' instead of standard 'のだ' or similar, violating naturalness rules for a standard edition draft without marking it."
+   },
+   {
+    "id": "Jhn.3.16.u2",
+    "status": "kept",
+    "why": "The draft renders 'ἠγάπησεν ὁ θεὸς τὸν κόσμον' as '神さまは世の中をこうまで愛した'. This keeps God as the subject ('神さま'), the object ('世の中'), and the verb ('愛した'). The tense is aorist ('愛した'), matching the Greek. The key terms match the input list."
+   },
+   {
+    "id": "Jhn.3.16.u3",
+    "status": "changed",
+    "why": "The draft renders 'ὥστε τὸν υἱὸν αὐτοῦ τὸν μονογενῆ ἔδωκεν' as '自分の子を、ひとり子をくれたんだ'. The result link 'ὥστε' is rendered as 'は' (topic marker) rather than 'so that' or 'that', losing the causal connection. The verb 'ἔδωκεν' is 'gave', but the draft uses 'くれた', which implies giving to the speaker ('to me/us'), adding a personal recipient not in the Greek. The possessive 'αὐτοῦ' is rendered as '自分の' ('his own'), which is acceptable but the personal pronoun usage in 'くれた' adds meaning. The 'only' aspect ('μονογενῆ') is kept as 'ひとり子', which is the standard term."
+   },
+   {
+    "id": "Jhn.3.16.u4",
+    "status": "kept",
+    "why": "The draft renders 'τὸν υἱὸν αὐτοῦ τὸν μονογενῆ' as '自分の子、ひとり子'. This keeps the distinction between 'his Son' ('自分の子') and 'the only Son' ('ひとり子'), maintaining the double article weight in the Greek."
+   },
+   {
+    "id": "Jhn.3.16.u5",
+    "status": "changed",
+    "why": "The draft renders 'ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν' as 'それは、その子を信じる人なら誰でも'. The purpose 'ἵνα' is rendered as 'それは' ('that is' or 'the reason is'), which connects to the previous clause but loses the forward-looking purpose 'so that'. The participle 'πιστεύων' is rendered as '信じる' ('believes'), which is acceptable for present participle, but the negation 'μὴ' is missing in the next clause in the draft unit. The preposition 'εἰς' is rendered as '信じる' (transitive verb), which is correct for the key term, but the reference 'αὐτὸν' ('him') is rendered as 'その子' ('that son'). The draft combines the 'for' link from the previous unit into this one, altering the structure."
+   },
+   {
+    "id": "Jhn.3.16.u6",
+    "status": "changed",
+    "why": "The draft renders 'μὴ ἀπόληται' as '滅びてまうんじゃなくて'. The negation 'μὴ' is rendered as 'んじ' (negative), which is correct. The verb 'ἀπόληται' ('perish') is rendered as '滅びて' ('perish'), which is correct. However, the future aspect 'will not be' is implied by the context of the next clause, but the Greek is a subjunctive in a purpose clause. The draft adds 'まう' (indicative/resultative) which implies a factual outcome rather than the intended purpose/future possibility, hardening the statement. Also, '天国' in the next clause is a different concept than 'eternal life'."
+   },
+   {
+    "id": "Jhn.3.16.u7",
+    "status": "changed",
+    "why": "The draft renders 'ἀλλ᾽ ἔχῃ ζωὴν αἰώνιον' as '永遠のいのちを持つためだ'. The contrast 'ἀλλ᾽' ('but') is rendered as 'て' (particle) or implied, not explicitly 'but'. The verb 'ἔχῃ' ('have') is rendered as '持つ' ('have'), which is correct for present tense. The noun 'ζωὴν' ('life') is 'いのち', and 'αἰώνιον' ('eternal') is '永遠の'. The purpose 'for' is rendered as 'ためだ', which is correct. The draft adds 'ためだ' at the end of the sentence, which was already implied by the previous clause, but the explicit contrast 'but' is weakened."
+   },
+   {
+    "id": "Jhn.3.17.u1",
+    "status": "changed",
+    "why": "The draft renders 'οὐ γὰρ ἀπέστειλεν ὁ θεὸς τὸν υἱὸν αὐτοῦ εἰς τὸν κόσμον' as 'というのも、神さまが自分の子を世の中に送ったのは'. The link 'γὰρ' ('for') is rendered as 'というのも' ('the reason is'), which connects to 3:16, which is correct. The negation 'οὐ' is rendered as 'は' (topic marker), which does not convey negation. The verb 'ἀπέστειλεν' ('sent') is rendered as '送った' ('sent'), which is correct. The subject 'ὁ θεὸς' ('God') is '神さま', which is correct. The object 'τὸν υἱὸν αὐτοῦ' ('his Son') is '自分の子', which is correct. The preposition 'εἰς' ('into') is rendered as 'に' ('to'), which is acceptable. The object 'τὸν κόσμον' ('the world') is '世の中', which is correct. The negation is lost in the rendering ('は' is not negative). The sentence structure is changed from 'God did not send' to 'God sent... is the reason', altering the logical flow."
+   },
+   {
+    "id": "Jhn.3.17.u2",
+    "status": "changed",
+    "why": "The draft renders 'ἵνα κρίνῃ τὸν κόσμον' as 'さばくためだ'. The purpose 'ἵνα' ('so that') is rendered as 'ためだ', which is correct. The verb 'κρίνῃ' ('judge') is rendered as 'さばく', which is correct. The object 'τὸν κόσμον' ('the world') is '世の中', which is correct. The negation 'οὐ' from the previous clause is carried over in the draft sentence structure ('...送ったのは...さばくためだ'), which makes the purpose sound like a positive action rather than a denied purpose. The Greek explicitly denies the purpose 'to judge'. The draft says 'God sent his son to judge the world' (positive) instead of 'God did not send his son to judge the world' (negative purpose). This is a critical error in logic."
+   },
+   {
+    "id": "Jhn.3.17.u3",
+    "status": "changed",
+    "why": "The draft renders 'ἀλλ᾽ ἵνα σωθῇ ὁ κόσμος' as 'そして、世の中がその子を通して救われるためだ'. The contrast 'ἀλλ᾽' ('but') is rendered as 'そして' ('and'), losing the contrast. The purpose 'ἵνα' ('so that') is rendered as 'ためだ', which is correct. The verb 'σωθῇ' ('be saved') is rendered as '救われる' ('be saved'), which is correct. The subject 'ὁ κόσμος' ('the world') is '世の中', which is correct. The preposition 'δι᾽' ('through') is rendered as 'を通して' ('through'), which is correct. The agent 'αὐτοῦ' ('him') is 'その子' ('that son'), which is correct. The contrast 'but' is lost, and the purpose is stated as a positive outcome rather than a contrast to the negative purpose in u1."
+   },
+   {
+    "id": "Jhn.3.17.u4",
+    "status": "kept",
+    "why": "The draft renders 'δι᾽ αὐτοῦ' as 'その子を通して'. The preposition 'δι᾽' ('through') is rendered as 'を通して', which is correct. The agent 'αὐτοῦ' ('him') is rendered as 'その子' ('that son'), which is correct."
+   },
+   {
+    "id": "Jhn.3.18.u1",
+    "status": "changed",
+    "why": "The draft renders 'ὁ πιστεύων εἰς αὐτὸν οὐ κρίνεται' as 'その子を信じる人は、さばかれん'. The participle 'πιστεύων' ('believing') is rendered as '信じる人' ('person who believes'), which is correct. The preposition 'εἰς' ('in') is rendered as '信じる' ('believe in'), which is correct. The subject 'ὁ' ('the') is implied. The negation 'οὐ' ('not') is rendered as 'れん' ('not'), which is correct. The verb 'κρίνεται' ('is judged') is rendered as 'さばかれん' ('is not judged'), which is correct. The key terms match. However, the tense is present, and the draft uses a negative form 'れん' which is correct for present passive."
+   },
+   {
+    "id": "Jhn.3.18.u2",
+    "status": "changed",
+    "why": "The draft renders 'ὁ δὲ μὴ πιστεύων' as 'けど、信じん人'. The contrast 'δὲ' ('but') is rendered as 'けど' ('but'), which is correct. The negation 'μὴ' ('not') is rendered as '信じん' ('does not believe'), which is correct. The participle 'πιστεύων' ('believing') is rendered as '信じん' ('does not believe'), which is correct for the participle of belief. The article 'ὁ' ('the') is implied. The key terms match. However, the tense is present, and the draft uses '信じん' which is a negative form, matching the Greek 'μὴ'."
+   },
+   {
+    "id": "Jhn.3.18.u3",
+    "status": "changed",
+    "why": "The draft renders 'ἤδη κέκριται' as 'さばかれとる'. The adverb 'ἤδη' ('already') is rendered as 'とる' (implied by 'さばかれとる'), which is incorrect. The verb 'κέκριται' ('has been judged') is rendered as 'さばかれとる', which is a progressive/perfective form. The Greek perfect tense 'κέκριται' implies a completed action with ongoing result ('has been judged'), while 'さばかれとる' can imply ongoing judgment ('is being judged') or completed ('has been judged') depending on context, but the adverb 'already' is not clearly conveyed as a completed state. The key term 'judge' is rendered as 'さばく', which is correct. The tense change from present to perfect is not clearly marked or rendered with the 'already' nuance."
+   },
+   {
+    "id": "Jhn.3.18.u4",
+    "status": "changed",
+    "why": "The draft renders 'ὅτι μὴ πεπίστευκεν' as 'からだ' ('because'). The conjunction 'ὅτι' ('that/because') is rendered as 'からだ', which is correct. The negation 'μὴ' ('not') is rendered as '信じん' ('does not believe'), which is correct. The verb 'πεπίστευκεν' ('has believed') is rendered as '信じん' ('does not believe'), which is incorrect. The Greek perfect tense 'πεπίστευκεν' ('has believed') is a positive perfect, while the draft uses a negative form '信じん' ('does not believe'). The draft misses the perfect tense nuance ('has not believed' vs 'does not believe'). The key terms match. The negation and verb tense are not correctly rendered."
+   },
+   {
+    "id": "Jhn.3.18.u5",
+    "status": "changed",
+    "why": "The draft renders 'εἰς τὸ ὄνομα τοῦ μονογενοῦς υἱοῦ τοῦ θεοῦ' as '神さまのひとり子の名前を'. The preposition 'εἰς' ('in') is rendered as 'を' ('object marker'), which is incorrect. The noun 'ὄνομα' ('name') is rendered as '名前', which is correct. The article 'τοῦ' ('of the') is implied. The adjective 'μονογενοῦς' ('only begotten') is rendered as 'ひとり子', which is correct. The noun 'υἱοῦ' ('son') is rendered as 'ひとり子', which is correct. The article 'τοῦ' ('of the') is implied. The noun 'θεοῦ' ('God') is rendered as '神さま', which is correct. The preposition 'in' is rendered as 'を' ('object marker'), which is incorrect. The key terms match. The preposition 'in' should be 'の' or 'に' depending on the key term usage, but 'を' is wrong here."
+   },
+   {
+    "id": "Jhn.3.19.u1",
+    "status": "changed",
+    "why": "The draft renders 'αὕτη δέ ἐστιν ἡ κρίσις' as 'それで、さばきというのは、こういうことだ'. The demonstrative 'αὕτη' ('this') is rendered as 'これは' ('this is'), which is correct. The conjunction 'δέ' ('but/and') is rendered as 'で' ('with'), which is incorrect. The verb 'ἐστιν' ('is') is rendered as 'というのは' ('is that'), which is correct. The noun 'κρίσις' ('judgment') is rendered as 'さばき', which is correct. The article 'ἡ' ('the') is implied. The draft adds 'という' ('this is') and 'だ' ('is'), which are explanatory. The contrast 'but' from 'δέ' is lost."
+   },
+   {
+    "id": "Jhn.3.19.u2",
+    "status": "changed",
+    "why": "The draft renders 'ὅτι τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον' as '光が世の中に来とる'. The conjunction 'ὅτι' ('that') is rendered as 'は' ('topic marker'), which is incorrect. The article 'τὸ' ('the') is implied. The noun 'φῶς' ('light') is rendered as '光', which is correct. The verb 'ἐλήλυθεν' ('has come') is rendered as '来とる' ('has come'), which is correct. The preposition 'εἰς' ('into') is rendered as 'に', which is correct. The object 'τὸν κόσμον' ('the world') is rendered as '世の中', which is correct. The conjunction 'ὅτι' is rendered as 'は', which is incorrect. The draft loses the 'that' link."
+   },
+   {
+    "id": "Jhn.3.19.u3",
+    "status": "changed",
+    "why": "The draft renders 'καὶ ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς' as 'そして人々は、闇よりも光のほうを愛した'. The conjunction 'καὶ' ('and') is rendered as 'そして', which is correct. The verb 'ἠγάπησαν' ('loved') is rendered as '愛した', which is correct. The subject 'οἱ ἄνθρωποι' ('people') is rendered as '人々は', which is correct. The adverb 'μᾶλλον' ('more') is rendered as 'よりも' ('rather than'), which is correct. The object 'τὸ σκότος' ('darkness') is rendered as '闇', which is correct. The conjunction 'ἢ' ('than') is rendered as 'のほうを' ('side of'), which is correct. The object 'τὸ φῶς' ('light') is rendered as '光', which is correct. The echo of 'love' is kept ('愛した' in u2 and '愛した' in u3). The comparison 'rather than' is kept. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.19.u4",
+    "status": "changed",
+    "why": "The draft renders 'ἦν γὰρ πονηρὰ αὐτῶν τὰ ἔργα' as '自分たちの行いが悪かったからだ'. The verb 'ἦν' ('was') is rendered as 'かった' ('was'), which is correct. The conjunction 'γὰρ' ('for') is rendered as 'からだ', which is correct. The adjective 'πονηρὰ' ('evil') is rendered as '悪い', which is correct. The possessive 'αὐτῶν' ('their') is rendered as '自分たちの', which is correct. The article 'τὰ' ('the') is implied. The noun 'τὰ ἔργα' ('works') is rendered as '行い', which is correct. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.20.u1",
+    "status": "changed",
+    "why": "The draft renders 'πᾶς γὰρ ὁ φαῦλα πράσσων' as 'というのも、悪いことをしとる人は誰でも'. The conjunction 'γὰρ' ('for') is rendered as 'というのも', which is correct. The article 'ὁ' ('the') is implied. The adjective 'φαῦλα' ('worthless') is rendered as '悪い', which is correct. The participle 'πράσσων' ('doing') is rendered as 'しとる', which is correct. The article 'ὁ' ('the') is implied. The draft adds '誰でも' ('everyone'), which is correct for 'πᾶς'. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.20.u2",
+    "status": "changed",
+    "why": "The draft renders 'μισεῖ τὸ φῶς' as '光を憎んで'. The verb 'μισεῖ' ('hates') is rendered as '憎んで', which is correct. The object 'τὸ φῶς' ('light') is rendered as '光', which is correct. The draft adds 'て' ('and'), which is a conjunction particle, not in the Greek. The key term 'hate' is rendered as '憎む' in the keyterms list, but the draft uses '憎んで' (te-form), which is acceptable in context but adds a particle. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.20.u3",
+    "status": "changed",
+    "why": "The draft renders 'καὶ οὐκ ἔρχεται πρὸς τὸ φῶς' as '光のところに来ん'. The conjunction 'καὶ' ('and') is rendered as 'で' ('and'), which is correct. The negation 'οὐκ' ('not') is rendered as 'ん', which is correct. The verb 'ἔρχεται' ('comes') is rendered as '来る', which is correct. The preposition 'πρὸς' ('to') is rendered as 'のところに', which is correct. The object 'τὸ φῶς' ('light') is rendered as '光', which is correct. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.20.u4",
+    "status": "changed",
+    "why": "The draft renders 'ἵνα μὴ ἐλεγχθῇ τὰ ἔργα αὐτοῦ' as '自分の行いが、あばかれんようにするためだ'. The purpose 'ἵνα' ('so that') is rendered as 'ために', which is correct. The negation 'μὴ' ('not') is rendered as 'れん', which is correct. The verb 'ἐλεγχθῇ' ('be exposed') is rendered as 'あばかれん', which is correct. The article 'τὰ' ('the') is implied. The noun 'τὰ ἔργα' ('works') is rendered as '行い', which is correct. The possessive 'αὐτοῦ' ('his') is rendered as '自分の', which is correct. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.21.u1",
+    "status": "changed",
+    "why": "The draft renders 'ὁ δὲ ποιῶν τὴν ἀλήθειαν' as 'けど、真理を行う人は'. The conjunction 'δὲ' ('but') is rendered as 'けど', which is correct. The participle 'ποιῶν' ('doing') is rendered as '行う', which is correct. The article 'ὁ' ('the') is implied. The noun 'τὴν ἀλήθειαν' ('truth') is rendered as '真理', which is correct. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.21.u2",
+    "status": "changed",
+    "why": "The draft renders 'ἔρχεται πρὸς τὸ φῶς' as '光のところに来る'. The verb 'ἔρχεται' ('comes') is rendered as '来る', which is correct. The preposition 'πρὸς' ('to') is rendered as 'のところに', which is correct. The object 'τὸ φῶς' ('light') is rendered as '光', which is correct. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.21.u3",
+    "status": "changed",
+    "why": "The draft renders 'ἵνα φανερωθῇ αὐτοῦ τὰ ἔργα' as '自分の行いが、神さまの中で行われたものだと明らかになるためだ'. The purpose 'ἵνα' ('so that') is rendered as 'ために', which is correct. The verb 'φανερωθῇ' ('be made plain') is rendered as '明らかになる', which is correct. The possessive 'αὐτοῦ' ('his') is rendered as '自分の', which is correct. The article 'τὰ' ('the') is implied. The noun 'τὰ ἔργα' ('works') is rendered as '行い', which is correct. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.21.u4",
+    "status": "changed",
+    "why": "The draft renders 'ὅτι ἐν θεῷ ἐστιν εἰργασμένα' as '神さまの中で行われたものだと'. The conjunction 'ὅτι' ('that') is rendered as 'だと', which is correct. The preposition 'ἐν' ('in') is rendered as 'の中で', which is correct. The noun 'θεῷ' ('God') is rendered as '神さま', which is correct. The verb 'ἐστιν' ('is') is rendered as '行われた', which is correct. The participle 'εἰργασμένα' ('done') is rendered as '行われた', which is correct. The draft is kept."
+   },
+   {
+    "id": "Jhn.3.21.u5",
+    "status": "changed",
+    "why": "The draft renders 'ἐν θεῷ' as '神さまの中で'. The preposition 'ἐν' ('in') is rendered as 'の中で', which is correct. The noun 'θεῷ' ('God') is rendered as '神さま', which is correct. The draft is kept."
+   }
+  ],
+  "added_meaning": [
+   {
+    "ref": "Jhn.3.16",
+    "words": "天国 (heaven)",
+    "why": "The draft adds '天国' (heaven) to express 'eternal life', but 'heaven' is a different concept than 'eternal life' in the Greek context, and the draft should not add a new idea not present in the Greek text."
+   },
+   {
+    "ref": "Jhn.3.17",
+    "words": "送った (sent)",
+    "why": "The draft renders 'ἀπέστειλεν' as '送った' (sent), but in the context of the verse, the negation 'οὐ' is rendered as 'は' (topic marker), making the sentence 'God sent his son... is the reason' instead of 'God did not send his son...'. This adds the positive action of sending, which is not the main point of the verse."
+   },
+   {
+    "ref": "Jhn.3.18",
+    "words": "信じん (does not believe)",
+    "why": "The draft renders 'μὴ πεπίστευκεν' as '信じん' (does not believe), which is a negative form, but the Greek 'πεπίστευκεν' is a perfect tense positive verb. The draft misses the perfect tense nuance and the positive verb form, rendering it as a simple negative."
+   },
+   {
+    "ref": "Jhn.3.19",
+    "words": "来とる (has come)",
+    "why": "The draft renders 'ἐλήλυθεν' as '来とる' (has come), which is a regional form, but the draft should use standard Japanese forms for a standard edition draft. The draft also adds 'は' (topic marker) for 'ὅτι', which is incorrect."
+   },
+   {
+    "ref": "Jhn.3.20",
+    "words": "憎んで (hates)",
+    "why": "The draft renders 'μισεῖ' as '憎んで' (hates), which adds a particle 'て' (and), which is not in the Greek. The draft should either use '憎む' or mark the addition."
+   }
+  ],
+  "findings": [
+   {
+    "id": "Jhn.3.16.u1",
+    "ref": "Jhn.3.16",
+    "category": "addition",
+    "severity": "minor",
+    "draft_words": "というのも",
+    "problem": "The draft adds 'for' ('というのも') which links to 3:15, but the Greek 'γὰρ' links to what was just said before 3:16. The draft also adds 'this way' ('こうまで') as degree, while the Greek 'οὕτως' allows both manner and degree, but the draft emphasizes manner. The draft should not add the 'for' link if it's not in the Greek.",
+    "evidence": "Greek: οὕτως γὰρ. Draft: というのも、",
+    "rule": "P2",
+    "suggestion": "Render 'οὕτως γὰρ' as 'このように' (in this way) or 'このほど' (to this extent) without adding 'for'."
+   },
+   {
+    "id": "Jhn.3.16.u3",
+    "ref": "Jhn.3.16",
+    "category": "addition",
+    "severity": "major",
+    "draft_words": "自分の子を、ひとり子をくれたんだ",
+    "problem": "The draft renders 'ἔδωκεν' as 'くれた', which adds a personal recipient ('to me/us') not in the Greek. The Greek 'ἔδωκεν' is aorist indicative, meaning 'he gave', not 'he gave to me'. The draft adds a personal recipient, which changes the meaning.",
+    "evidence": "Greek: ἔδωκεν. Draft: くれた",
+    "rule": "P2",
+    "suggestion": "Render 'ἔδωκεν' as '与えた' (gave) or '出した' (gave out), without adding a personal recipient."
+   },
+   {
+    "id": "Jhn.3.17.u1",
+    "ref": "Jhn.3.17",
+    "category": "addition",
+    "severity": "critical",
+    "draft_words": "というとも、神さまが自分の子を世の中に送ったのは",
+    "problem": "The draft renders 'οὐ γὰρ' as 'というとも' ('the reason is'), which adds the 'for' link, and renders 'ἀπέστειλεν' as '送った' (sent), which is positive, but the Greek 'οὐ' is negation. The draft says 'God sent his son... is the reason', which is the opposite of the Greek 'God did not send his son...'. This changes the meaning of the verse from negative to positive.",
+    "evidence": "Greek: οὐ γὰρ ἀπέστειλεν. Draft: というとも、...送ったのは",
+    "rule": "P2",
+    "suggestion": "Render 'οὐ γὰρ ἀπέστειλεν' as 'というとも、神さまは自分の子を世の中に送らなかった' (the reason is, God did not send his son into the world)."
+   },
+   {
+    "id": "Jhn.3.17.u2",
+    "ref": "Jhn.3.17",
+    "category": "addition",
+    "severity": "critical",
+    "draft_words": "さばくためだ",
+    "problem": "The draft renders 'ἵνα κρίνῃ' as 'さばくためだ', which is a positive purpose, but the Greek 'ἵνα κρίνῃ' is a negative purpose in the context of the verse ('so that he might judge' is denied). The draft should render it as 'さばくためではなかった' (not for the purpose of judging) or similar, to match the negation in the previous clause.",
+    "evidence": "Greek: ἵνα κρίνῃ. Draft: さばくためだ",
+    "rule": "P2",
+    "suggestion": "Render 'ἵνα κρίνῃ' as 'さばくためではなかった' (not for the purpose of judging) or 'さばくためでは' (for the purpose of judging, but denied)."
+   },
+   {
+    "id": "Jhn.3.17.u3",
+    "ref": "Jhn.3.17",
+    "category": "addition",
+    "severity": "major",
+    "draft_words": "そして、世の中がその子を通して救われるためだ",
+    "problem": "The draft renders 'ἀλλ᾽ ἵνα' as 'そして' ('and'), which loses the contrast 'but'. The Greek 'ἀλλ᾽ ἵνα' means 'but so that', which is a contrast to the negative purpose in the previous clause. The draft should render it as 'しかし、...のためだ' (but for the purpose of...).",
+    "evidence": "Greek: ἀλλ᾽ ἵνα. Draft: そして",
+    "rule": "P2",
+    "suggestion": "Render 'ἀλλ᾽ ἵνα' as 'しかし、...のためだ' (but for the purpose of...)."
+   },
+   {
+    "id": "Jhn.3.18.u4",
+    "ref": "Jhn.3.18",
+    "category": "addition",
+    "severity": "minor",
+    "draft_words": "信じん",
+    "problem": "The draft renders 'μὴ πεπίστευκεν' as '信じん', which is a negative form, but the Greek 'πεπίστευκεν' is a perfect tense positive verb. The draft misses the perfect tense nuance and the positive verb form, rendering it as a simple negative. The draft should render it as '信じていない' (has not believed) or '信じていなかった' (had not believed).",
+    "evidence": "Greek: μὴ πεπίστευκεν. Draft: 信じん",
+    "rule": "P2",
+    "suggestion": "Render 'μὴ πεπίστευκεν' as '信じていない' (has not believed) or '信じていなかった' (had not believed)."
+   },
+   {
+    "id": "Jhn.3.19.u2",
+    "ref": "Jhn.3.19",
+    "category": "addition",
+    "severity": "minor",
+    "draft_words": "は",
+    "problem": "The draft renders 'ὅτι' as 'は' (topic marker), which is incorrect. The Greek 'ὅτι' means 'that' or 'because', and should be rendered as 'という' ('this is that') or 'なぜなら' ('because').",
+    "evidence": "Greek: ὅτι. Draft: は",
+    "rule": "P2",
+    "suggestion": "Render 'ὅτι' as 'という' ('this is that') or 'なぜなら' ('because')."
+   }
+  ]
+ }
+}

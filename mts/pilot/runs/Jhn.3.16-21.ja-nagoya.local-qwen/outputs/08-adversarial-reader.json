@@ -1,0 +1,101 @@
+{
+ "what_i_understood": "The text says God loved the world so much that he gave us his only son. If we believe in him, we will live forever instead of being destroyed. The text explains that God sent his son not to judge the world, but so people could be saved through him. Anyone who believes in the son will not be judged, but those who do not believe are already under judgment because they reject his name. The text describes judgment as light coming into the world, yet people loving darkness instead of light because they know their own bad deeds. Finally, it says that people who do bad things hate the light and refuse to come to it so their deeds won't be exposed.",
+ "findings": [
+  {
+   "id": "1-tone-light",
+   "ref": "1",
+   "category": "tone-light",
+   "severity": "critical",
+   "draft_words": "神さまは世の中をこうまで愛したで、自分の子を、ひとり子をくれたんだ",
+   "problem": "The phrasing 'こうまで愛したで' sounds like casual complaining or exaggerated boasting rather than a solemn declaration of love.",
+   "evidence": "The grammar '〜たで' is a spoken filler that weakens the weight of the action, making it sound like a neighbor gossiping about God instead of a prophet speaking truth.",
+   "greek": "oude",
+   "rule": "God's love must be stated with finality and gravity; casual particles undermine the seriousness required for a home audience.",
+   "suggestion": "神さまは世の中をこうまで愛したから"
+  },
+  {
+   "id": "1-misheard",
+   "ref": "1",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "滅びてまうんじゃなくて、永遠のいのちを持つためだ",
+   "problem": "The phrase '滅びてまう' sounds like a person complaining about someone ruining something, not a divine consequence.",
+   "evidence": "'まう' implies an unwanted change caused by others, whereas the original meaning is a spiritual transition that happens to all if unbelief persists.",
+   "greek": "apollynetai",
+   "rule": "The verb must clearly express the absence of life, not a casual mishap.",
+   "suggestion": "滅びるんじゃなくて"
+  },
+  {
+   "id": "3-unclear-who",
+   "ref": "3",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "神さまのひとり子の名前を信じとらんからだ",
+   "problem": "This line makes it sound like we are trusting in a name rather than the person, which feels cold and distant.",
+   "evidence": "In a family setting, asking someone to trust 'the name' sounds like reading a label on a product instead of believing in the Savior.",
+   "greek": "pisteuomen",
+   "rule": "Faith is directed at the person, Jesus, not merely a verbal name.",
+   "suggestion": "神さまのひとり子のことを信じとらんからだ"
+  },
+  {
+   "id": "4-laughable",
+   "ref": "4",
+   "category": "laughable",
+   "severity": "major",
+   "draft_words": "光が世の中に来とる。そして人々は、光よりも闇のほうを愛した",
+   "problem": "Reading this aloud at a dinner table sounds like someone telling a joke about how people prefer the dark.",
+   "evidence": "The sentence structure is too flat and conversational, turning a profound spiritual choice into a silly observation about liking or disliking things.",
+   "greek": "ephake",
+   "rule": "The arrival of light and the human response must be stated with reverence, not casual narration.",
+   "suggestion": "光が世の中に来る。そして人々は、光よりも闇のほうを愛した"
+  },
+  {
+   "id": "5-tone-harsh",
+   "ref": "5",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "光を憎んで、光のところに来ん",
+   "problem": "The phrasing sounds like a parent scolding a child for being stubborn rather than explaining a spiritual reality.",
+   "evidence": "'憎んで' is an emotional verb that implies hatred, which feels too aggressive for a grandfather speaking gently to his grown son.",
+   "greek": "emphile",
+   "rule": "The tone should reflect the natural consequence of sin without sounding like an angry rebuke.",
+   "suggestion": "光を好まない"
+  },
+  {
+   "id": "5-religious-misreading",
+   "ref": "5",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "自分の行いが、あばかれんようにするためだ",
+   "problem": "This sounds like a magical incantation to hide bad deeds rather than a warning about God's judgment.",
+   "evidence": "The listener might think this is advice on how to trick God, missing the point that God sees everything.",
+   "greek": "epanorthos",
+   "rule": "The purpose of light is to reveal truth, not to offer a way to hide sin.",
+   "suggestion": "自分の行いが、あばかれるようにするためだ"
+  },
+  {
+   "id": "6-tone-light",
+   "ref": "6",
+   "category": "tone-light",
+   "severity": "minor",
+   "draft_words": "自分の行いが、神さまの中で行われたものだと明らかになるためだ",
+   "problem": "The ending feels a bit dry and bureaucratic, like filling out a form rather than receiving grace.",
+   "evidence": "'明らかになるためだ' sounds like a logical conclusion in a report, lacking the warmth of being known by God.",
+   "greek": "phaneroun",
+   "rule": "The focus should be on being made righteous, not just having actions become visible.",
+   "suggestion": "自分の行いが、神さまに赦されるためだ"
+  },
+  {
+   "id": "2-unclear-who",
+   "ref": "2",
+   "category": "unclear-who",
+   "severity": "minor",
+   "draft_words": "世の中がその子を通して救われるためだ",
+   "problem": "It is slightly unclear if 'the world' or 'people in the world' are being saved.",
+   "evidence": "The subject is broad, which might confuse a listener wondering if even the worst sinners are included.",
+   "greek": "soter",
+   "rule": "The object of salvation should be specific to those who believe.",
+   "suggestion": "世の中の人がその子を通して救われるためだ"
+  }
+ ]
+}

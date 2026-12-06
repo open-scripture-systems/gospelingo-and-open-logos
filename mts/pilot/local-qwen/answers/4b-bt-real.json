@@ -1,0 +1,83 @@
+{
+ "model": "mlx-community/Qwen3.5-4B-4bit",
+ "role": "back-translator",
+ "run": "Jhn.3.16-21.ja-nagoya",
+ "thinking": false,
+ "prompt_sha256": "sha256:826e60ffd5a7f695fd2c26bf246def93eeddb61374849c7b4c4d44dabc10cff8",
+ "accepted_by_pipeline": true,
+ "problems": [],
+ "answer": {
+  "verses": [
+   {
+    "n": "1",
+    "back_translation": "That is because God loved the world so much that He gave His own Son, His only Son. The reason is that anyone who believes in that Son will not perish, but will have eternal life.",
+    "unclear_words": [
+     {
+      "word": "世の中をこうまで愛したで",
+      "why": "The phrasing 'こうまで愛したで' appears to be a typo or dialectal variation of 'こうまで愛された' (loved so much) or '愛した' (loved). The 'で' at the end suggests a grammatical marker that doesn't fit standard modern Japanese for this context, possibly indicating a regional accent or a transcription error."
+     }
+    ]
+   },
+   {
+    "n": "2",
+    "back_translation": "That is because God sent His Son into the world not for judgment, but so that the world might be saved through Him.",
+    "unclear_words": [
+     {
+      "word": "さばく",
+      "why": "The word 'さばく' (sabu) is used here. In this context, it refers to judgment, but the Japanese word literally means 'to judge' or 'to arbitrate'. It is used consistently with the theme of judgment in verse 3."
+     }
+    ]
+   },
+   {
+    "n": "3",
+    "back_translation": "Anyone who believes in that Son will be judged, but anyone who does not believe will be condemned. This is because they have not believed in the name of God's only Son.",
+    "unclear_words": [
+     {
+      "word": "信じん",
+      "why": "The ending 'ん' (n) indicates a dialectal or archaic form of '信じる' (shinjiru). This suggests the text is not in standard modern Japanese but in a regional dialect or older vernacular style."
+     },
+     {
+      "word": "信じとらん",
+      "why": "The form '信じとらん' (shinjitoran) is a dialectal or archaic construction for '信じない' (shinjina-i), meaning 'do not believe' or 'will not believe'. It is not standard Japanese grammar."
+     }
+    ]
+   },
+   {
+    "n": "4",
+    "back_translation": "So, what judgment means is this: The light has come into the world. But people loved the darkness rather than the light. This is because their deeds were evil.",
+    "unclear_words": [
+     {
+      "word": "愛した",
+      "why": "The word '愛した' (aishita) means 'loved'. In this context, it clearly refers to preferring the darkness over the light, but the Japanese word itself means love. The oddness comes from the theological meaning rather than the word itself."
+     }
+    ]
+   },
+   {
+    "n": "5",
+    "back_translation": "That is because anyone who does evil hates the light and will not come to the light, so that their deeds may be exposed.",
+    "unclear_words": [
+     {
+      "word": "憎んで",
+      "why": "The word '憎んで' (nikunde) means 'hate' or 'dislike'. In this context, it refers to an active rejection of the light due to the evil nature of the deeds."
+     },
+     {
+      "word": "あばかれんように",
+      "why": "The word 'あばかれん' (akakaren) is a dialectal or archaic form of 'あらわれる' (arawaru), meaning 'to appear' or 'to be revealed'. The 'ん' ending indicates a non-standard form."
+     }
+    ]
+   },
+   {
+    "n": "6",
+    "back_translation": "But anyone who does the truth comes to the light, so that their deeds may be openly acknowledged as having been done in God.",
+    "unclear_words": [
+     {
+      "word": "行う",
+      "why": "The word '行う' (okou) means 'to do' or 'to perform'. In this context, it refers to doing good or the truth, but the word itself is neutral."
+     }
+    ]
+   }
+  ],
+  "recognized_the_text": "no",
+  "recognition_note": "The text contains numerous dialectal markers (e.g., 'ん', 'らん', 'あばかれん') and phrasing that deviates from standard modern Japanese grammar, suggesting it is not a direct translation from a standard Bible version but rather a vernacular or regional adaptation."
+ }
+}

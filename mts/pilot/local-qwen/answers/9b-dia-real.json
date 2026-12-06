@@ -1,0 +1,137 @@
+{
+ "model": "mlx-community/Qwen3.5-9B-4bit",
+ "role": "dialect-checker",
+ "run": "Jhn.3.16-21.ja-nagoya",
+ "thinking": false,
+ "prompt_sha256": "sha256:368f1fa53d221413d4e7b4b5559b6f0f7674db38ea9df6cb678d5984d5e5e503",
+ "accepted_by_pipeline": false,
+ "problems": [
+  "answer.forms[0]: missing \"question_for_a_speaker\"",
+  "answer.forms[1]: missing \"question_for_a_speaker\"",
+  "answer.forms[2]: missing \"question_for_a_speaker\"",
+  "answer.forms[3]: missing \"question_for_a_speaker\"",
+  "answer.forms[4]: missing \"question_for_a_speaker\"",
+  "... 4 more"
+ ],
+ "answer": {
+  "forms": [
+   {
+    "ref": "F12",
+    "form": "愛したで",
+    "standard": "愛したので",
+    "status": "described-for-this-place",
+    "source": "GAJ"
+   },
+   {
+    "ref": "F09",
+    "form": "くれたんだ",
+    "standard": "くれたんだ",
+    "status": "older-speech",
+    "source": "ABE2005"
+   },
+   {
+    "ref": "F11",
+    "form": "滅びてまう",
+    "standard": "滅びてしまう",
+    "status": "described-for-this-place",
+    "source": "GAJ"
+   },
+   {
+    "ref": "F09",
+    "form": "さばかれん",
+    "standard": "さばかれない",
+    "status": "older-speech",
+    "source": "ABE2005"
+   },
+   {
+    "ref": "F11",
+    "form": "さばかれとる",
+    "standard": "さばかれている",
+    "status": "described-for-this-place",
+    "source": "GAJ"
+   },
+   {
+    "ref": "F10",
+    "form": "信じとらん",
+    "standard": "信じていない",
+    "status": "described-for-this-place",
+    "source": "GAJ"
+   },
+   {
+    "ref": "F04",
+    "form": "来とる",
+    "standard": "来ている",
+    "status": "described-for-this-place",
+    "source": "GAJ"
+   },
+   {
+    "ref": "F11",
+    "form": "愛したで",
+    "standard": "愛したので",
+    "status": "described-for-this-place",
+    "source": "GAJ"
+   },
+   {
+    "ref": "F11",
+    "form": "行われたものだと",
+    "standard": "行われたものだと",
+    "status": "no-source-found",
+    "question_for_a_speaker": "Does this speaker say 行われたものだ or 行われたものだ？"
+   }
+  ],
+  "mixing": [
+   {
+    "ref": "K1",
+    "form": "愛したで",
+    "looks_like": "Osaka ending",
+    "source": "GAJ"
+   },
+   {
+    "ref": "K4",
+    "form": "まう",
+    "looks_like": "Osaka completion",
+    "source": "GAJ"
+   },
+   {
+    "ref": "K6",
+    "form": "んだ",
+    "looks_like": "copula や (Kansai/North Owari)",
+    "source": "GAJ"
+   }
+  ],
+  "caricature_risk": [
+   {
+    "ref": "C1",
+    "what": "愛したで",
+    "why": "The famous ending だで protests the statement. This passage states a fact about God, it does not protest."
+   },
+   {
+    "ref": "C3",
+    "what": "さばかれん",
+    "why": "The form せん/ん is standard negative, but かん/れん is slang or upper-town politeness found in old records, which does not fit the serious tone."
+   },
+   {
+    "ref": "C3",
+    "what": "さばかれとる",
+    "why": "The form てる is the more careful or younger choice. The profile asks for older speech suitable for a 60-year-old."
+   }
+  ],
+  "left_standard": [
+   {
+    "ref": "F11",
+    "words": "滅びてまう",
+    "question_for_a_speaker": "Does this speaker use the completion form てまう with a sense of finality, or do they use the standard しまう？"
+   },
+   {
+    "ref": "F11",
+    "words": "行われたものだと",
+    "question_for_a_speaker": "Does this speaker add the particle だ after ものだ in this context, or do they leave it out?"
+   },
+   {
+    "ref": "F11",
+    "words": "信じる人なら誰でも",
+    "question_for_a_speaker": "Does this speaker add a particle like に after 人，or do they leave it out as standard？"
+   }
+  ]
+ }
+}

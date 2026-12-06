@@ -1,0 +1,13 @@
+{
+ "model": "mlx-community/Qwen3.5-9B-4bit",
+ "role": "back-translator",
+ "run": "Jhn.3.16-21.ja-nagoya",
+ "thinking": false,
+ "prompt_sha256": "sha256:826e60ffd5a7f695fd2c26bf246def93eeddb61374849c7b4c4d44dabc10cff8",
+ "accepted_by_pipeline": false,
+ "problems": [
+  "not JSON: Unterminated string starting at: line 40 column 22 (char 1437)"
+ ],
+ "answer": null,
+ "raw_tail": ", n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n, n"
+}

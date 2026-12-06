@@ -1,0 +1,58 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Jhn.3.19",
+   "category": "key-term",
+   "severity": "major",
+   "draft_words": "悪かった",
+   "problem": "πονηρός should be 悪（悪だった）",
+   "evidence": "keyterms, pattern 悪(?![いかくけ])",
+   "rule": "P3"
+  },
+  {
+   "id": "S2",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "悪かった",
+   "problem": "πονηρός stands 1 time(s) in the Greek, the draft says it 0 time(s)",
+   "evidence": "TAGNT words πονηρὰ",
+   "rule": "P4"
+  },
+  {
+   "id": "S3",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "ἄνθρωπος stands 1 time(s) in the Greek, the draft says it 0 time(s)",
+   "evidence": "TAGNT words ἄνθρωποι",
+   "rule": "P4"
+  },
+  {
+   "id": "S4",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "来とる、来る、来ん",
+   "problem": "ἔρχομαι stands 3 times; the draft renders it: 来とる、来る、来ん",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  }
+ ],
+ "counts": {
+  "key_term_places": 43,
+  "key_term_places_kept": 41,
+  "linking_words": 21,
+  "linking_words_not_found": 0,
+  "added_spans": 0,
+  "characters": 341,
+  "dialect_forms": 18,
+  "dialect_forms_sourced": 16,
+  "dialect_forms_unsure": 2,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 7,
+  "negatives_found_in_draft": 7
+ }
+}

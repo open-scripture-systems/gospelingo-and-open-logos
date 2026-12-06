@@ -1,0 +1,13 @@
+{
+ "label": "DRAFT, NOT SCRIPTURE. A machine draft that no person has checked.",
+ "passage": "Jhn.3.16-21",
+ "profile": "ja-nagoya",
+ "open_standard_text": "jpnm",
+ "base": "Byz",
+ "stage_b": "pilot/stage_b/Jhn.3.16-21.Byz.json",
+ "context": "pilot/context/Jhn.3.16-21.Byz.json",
+ "profile_file": "profiles/ja-nagoya.json",
+ "preface": "TRANSLATORS-PREFACE.md",
+ "decisions": "pilot/review/decisions.jsonl",
+ "local_model_trial": "Roles after the drafter answered by a Qwen model on this computer (mts/ask_model.py), to compare with the Claude roles of Jhn.3.16-21.ja-nagoya. See docs/mts/local-qwen.md."
+}

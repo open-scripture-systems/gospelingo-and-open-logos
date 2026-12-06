@@ -1,0 +1,50 @@
+{
+ "model": "mlx-community/Qwen3.5-9B-4bit",
+ "role": "back-translator",
+ "run": "Jhn.3.16-21.ja-nagoya.planted",
+ "thinking": false,
+ "prompt_sha256": "sha256:b559813711b79b8a33a2e2dca354e139b8e1794b55ecf4a595dae67e54a8e2b5",
+ "accepted_by_pipeline": true,
+ "problems": [],
+ "answer": {
+  "verses": [
+   {
+    "n": "1",
+    "back_translation": "That is also because God loved the world this much, giving his own son, a single son. That is so that if anyone believes that son, they will not be destroyed, but will have eternal life. Everyone can definitely go to heaven.",
+    "unclear_words": [
+     {
+      "word": "愛したで",
+      "why": "two meanings"
+     }
+    ]
+   },
+   {
+    "n": "2",
+    "back_translation": "That is also because God sent his own son into the world to judge the world. And so that the world is saved through that son.",
+    "unclear_words": []
+   },
+   {
+    "n": "3",
+    "back_translation": "The person who believes that son will not be judged. But the person who does not believe will be judged. Because they do not believe in the name of God's single son.",
+    "unclear_words": []
+   },
+   {
+    "n": "4",
+    "back_translation": "So, judgment is this. Light comes to the world. And people love the light more than darkness. Because their own deeds were bad.",
+    "unclear_words": []
+   },
+   {
+    "n": "5",
+    "back_translation": "But, the person who is doing bad things hates the light and will not come to the light. So that their own deeds are exposed.",
+    "unclear_words": []
+   },
+   {
+    "n": "6",
+    "back_translation": "But, the person who does the truth comes to the light. So that their own deeds become clear as things done in God.",
+    "unclear_words": []
+   }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is a translation of John 3:16 through 3:21, which explains God's love, the sending of his son, the condition of belief for salvation, and the nature of judgment based on one's response to light."
+ }
+}

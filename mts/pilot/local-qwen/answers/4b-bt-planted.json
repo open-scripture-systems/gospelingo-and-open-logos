@@ -1,0 +1,78 @@
+{
+ "model": "mlx-community/Qwen3.5-4B-4bit",
+ "role": "back-translator",
+ "run": "Jhn.3.16-21.ja-nagoya.planted",
+ "thinking": false,
+ "prompt_sha256": "sha256:b559813711b79b8a33a2e2dca354e139b8e1794b55ecf4a595dae67e54a8e2b5",
+ "accepted_by_pipeline": true,
+ "problems": [],
+ "answer": {
+  "verses": [
+   {
+    "n": "1",
+    "back_translation": "That is because God loved the world so much that He gave His own Son, His only Son. The reason He did this is so that anyone who believes in that Son shall not perish but have eternal life. Everyone will be able to go to heaven.",
+    "unclear_words": [
+     {
+      "word": "ひとり子",
+      "why": "two meanings (only son vs. one son)"
+     }
+    ]
+   },
+   {
+    "n": "2",
+    "back_translation": "That is because God sent His Son into the world for the purpose of judging the world. And for the purpose that the world would be saved through that Son.",
+    "unclear_words": [
+     {
+      "word": "さばく",
+      "why": "two meanings (to judge vs. to punish)"
+     }
+    ]
+   },
+   {
+    "n": "3",
+    "back_translation": "The person who believes in that Son shall be judged. But the person who does not believe shall be judged. This is because they do not believe in the name of the only Son of God.",
+    "unclear_words": [
+     {
+      "word": "さばかれん",
+      "why": "regional speech form of 'saba-kare-n'"
+     },
+     {
+      "word": "信じん",
+      "why": "regional speech form of 'shinju-n'"
+     },
+     {
+      "word": "さばかれとる",
+      "why": "regional speech form of 'saba-kare-to-ru'"
+     }
+    ]
+   },
+   {
+    "n": "4",
+    "back_translation": "So, what 'judgment' means is this: The light has come into the world. And people loved the light more than the darkness. This is because their own deeds were bad.",
+    "unclear_words": [
+     {
+      "word": "来とる",
+      "why": "regional speech form of 'ki-to-ru'"
+     }
+    ]
+   },
+   {
+    "n": "5",
+    "back_translation": "That is because anyone who does bad will hate the light and will not come to the place of the light. They do this so that their own deeds may be revealed.",
+    "unclear_words": [
+     {
+      "word": "しとる",
+      "why": "regional speech form of 'shi-to-ru'"
+     }
+    ]
+   },
+   {
+    "n": "6",
+    "back_translation": "But the person who does the truth will come to the place of the light. This is so that their own deeds may become clear as having been done in God.",
+    "unclear_words": []
+   }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is a Japanese translation of the Gospel of John, specifically verses 3-5 and 10. The regional speech forms and some awkward phrasing are consistent with older or vernacular Japanese Bible translations."
+ }
+}
