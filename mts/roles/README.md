@@ -131,6 +131,9 @@ this passage, which has no narrator beside people who talk; it needs a story.
   a verse (term_map, links, dialect_forms, notes) had no place in version 1. Now it goes in `revised_verses` alone, with the text unchanged;
   `edits` holds only changes of the text. The message that hands a prompt to a model says only to read the prompt file and answer: rules
   belong in the versioned prompt, so the prompt file stays the whole record.
+- **The checkers move on their own** ([CHECKER-NOISE.md](../pilot/CHECKER-NOISE.md)). The accuracy checker, given the same prompt six times,
+  moved by up to 2 of 38 units. The back-translation moves more. A difference of 2 units or fewer is no measured difference, and a majority
+  of three answers halves the spread. A fixed temperature made the Qwen back-translator steady and steadily wrong.
 - A finding count is not a quality measure. A careful draft with a strict checker has more findings than a poor one with a lazy checker.
 
 ## What was reused (read 2026-12-04, code opened, nothing installed)

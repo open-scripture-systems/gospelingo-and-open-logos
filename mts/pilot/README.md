@@ -70,3 +70,5 @@ Control test (2026-12-05): [CONTROL-TEST.md](CONTROL-TEST.md), the role pipeline
 East Mikawa (2026-12-05): [EAST-MIKAWA.md](EAST-MIKAWA.md), the first draft of John 3:14-21 from the sourced East Mikawa reference, beside West Mikawa.
 
 Rerun with editor v2 (2026-12-05): [RERUN-V2.md](RERUN-V2.md), four earlier drafts run again from their first draft with editor version 2 and the number and name checks, old and new finals scored the same way.
+
+Checker noise (2026-12-05): [CHECKER-NOISE.md](CHECKER-NOISE.md). The accuracy checker was given the same prompt six times on two texts; it moved by up to 2 of 38 units. A majority of three halves that; a fixed temperature for Qwen made it steady and wrong. Differences are reported against this from now on.

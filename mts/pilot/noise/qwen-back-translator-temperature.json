@@ -1,0 +1,32 @@
+{
+ "default-1": {
+  "sha": "276ed0df092d",
+  "problems": [],
+  "line7": "For whoever does bad things hates the light and does not come to the light, so that their deeds might be exposed."
+ },
+ "default-2": {
+  "sha": "12f6df83c744",
+  "problems": [],
+  "line7": "For those who do evil hate the light and will not come to the light, so that their deeds may be exposed."
+ },
+ "default-3": {
+  "sha": "216d1486753d",
+  "problems": [],
+  "line7": "For those who do evil hate the light and do not come to it, so that their deeds might not be exposed."
+ },
+ "t0-1": {
+  "sha": "f2a9b53c2e07",
+  "problems": [],
+  "line7": "For whoever does evil hates the light and will not come to the light, so that their deeds might be exposed."
+ },
+ "t0-2": {
+  "sha": "f2a9b53c2e07",
+  "problems": [],
+  "line7": "For whoever does evil hates the light and will not come to the light, so that their deeds might be exposed."
+ },
+ "t0-3": {
+  "sha": "f2a9b53c2e07",
+  "problems": [],
+  "line7": "For whoever does evil hates the light and will not come to the light, so that their deeds might be exposed."
+ }
+}

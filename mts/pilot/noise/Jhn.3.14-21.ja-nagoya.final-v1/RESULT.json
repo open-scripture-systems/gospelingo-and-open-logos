@@ -1,0 +1,108 @@
+{
+ "run": "Jhn.3.14-21.ja-nagoya.final-v1",
+ "answers": 6,
+ "refused": {},
+ "units": 38,
+ "single": {
+  "units_kept": {
+   "min": 37,
+   "max": 38,
+   "range": 1,
+   "values": [
+    37,
+    38,
+    38,
+    38,
+    38,
+    38
+   ]
+  },
+  "verses_with_a_major_finding": {
+   "min": 0,
+   "max": 0,
+   "range": 0,
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "findings": {
+   "min": 6,
+   "max": 9,
+   "range": 3,
+   "values": [
+    7,
+    6,
+    8,
+    7,
+    7,
+    9
+   ]
+  }
+ },
+ "units_with_more_than_one_status": [
+  "Jhn.3.20.u4"
+ ],
+ "major_verses_seen_in_any_answer": [],
+ "majority_of_three": {
+  "sets": 20,
+  "units_kept": {
+   "min": 38,
+   "max": 38,
+   "range": 0,
+   "values": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+   ]
+  },
+  "verses_with_a_major_finding": {
+   "min": 0,
+   "max": 0,
+   "range": 0,
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

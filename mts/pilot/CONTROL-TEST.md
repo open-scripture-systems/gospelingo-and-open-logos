@@ -89,6 +89,11 @@ So BB alone would call them equal. The difference shows up only where a reader w
 unit. BB has no automatic measure for that in Japanese: it needs an open word alignment, which it does not have yet (RUBRIC,
 dimension 6).
 
+## Read against the measured noise
+
+[CHECKER-NOISE.md](CHECKER-NOISE.md) measured the accuracy checker on a fixed prompt: up to 2 units of 38 apart, and no major
+finding in twelve answers. The control's 35 against 38, with a major finding about a word only the control lacks, is outside that.
+
 ## What this shows, and what it does not
 
 - **Shows:** on this passage, the separate roles caught three losses of meaning that one prompt, told to check itself, kept. The

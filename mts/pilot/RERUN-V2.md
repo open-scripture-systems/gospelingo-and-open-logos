@@ -87,6 +87,16 @@ As in the control test, BB's automatic measures barely move. In the home version
   by itself. One run of each says little about the text; the run-to-run variation of the checkers is as large as any effect
   seen here.
 
+## Read against the measured noise
+
+[CHECKER-NOISE.md](CHECKER-NOISE.md) measured the accuracy checker on a fixed prompt. It moves by up to 2 units of 38, and
+the back-translation moves more. Under that rule:
+
+- **Within the noise:** Nagoya John, West Mikawa and Mark standard.
+- **Outside it:** Mark home, by three units.
+
+So the one text difference that stands is the better Mark home text.
+
 ## What this means for the pipeline
 
 - **Keep version 2.**

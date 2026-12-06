@@ -1,0 +1,109 @@
+{
+ "run": "Jhn.3.14-21.ja-mikawa-west.final-v1",
+ "answers": 6,
+ "refused": {},
+ "units": 38,
+ "single": {
+  "units_kept": {
+   "min": 36,
+   "max": 38,
+   "range": 2,
+   "values": [
+    38,
+    38,
+    37,
+    37,
+    36,
+    37
+   ]
+  },
+  "verses_with_a_major_finding": {
+   "min": 0,
+   "max": 0,
+   "range": 0,
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "findings": {
+   "min": 5,
+   "max": 8,
+   "range": 3,
+   "values": [
+    8,
+    6,
+    7,
+    5,
+    7,
+    7
+   ]
+  }
+ },
+ "units_with_more_than_one_status": [
+  "Jhn.3.18.u1",
+  "Jhn.3.19.u1"
+ ],
+ "major_verses_seen_in_any_answer": [],
+ "majority_of_three": {
+  "sets": 20,
+  "units_kept": {
+   "min": 37,
+   "max": 38,
+   "range": 1,
+   "values": [
+    38,
+    38,
+    38,
+    38,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37,
+    37
+   ]
+  },
+  "verses_with_a_major_finding": {
+   "min": 0,
+   "max": 0,
+   "range": 0,
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
