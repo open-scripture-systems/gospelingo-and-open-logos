@@ -386,7 +386,7 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みを作る理由', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みの理由', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Opening up Scripture, for any language', 'Open Scripture Systems | どの言語の人にも、聖書を開く'),
@@ -401,7 +401,7 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'languages/nagoya': ('Draft in the Nagoya dialect: John 3:14-21 | Open Scripture Systems', '名古屋弁の下書き：ヨハネ 3:14-21 | Open Scripture Systems'),
     'languages/mikawa': ('Draft in the West Mikawa dialect: John 3:14-21 | Open Scripture Systems', '西三河弁の下書き：ヨハネ 3:14-21 | Open Scripture Systems'),
     'lessons': ('Gospel lessons in your language | Open Scripture Systems', 'あなたのことばで福音のレッスンを | Open Scripture Systems'),
-    'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みを作る理由 | Open Scripture Systems'),
+    'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みの理由 | Open Scripture Systems'),
     'revival': ('What history shows about revival | Open Scripture Systems', 'リバイバルの歴史から言えること | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
@@ -412,7 +412,7 @@ DESCRIBE_JA = {
     'languages/nagoya': 'ヨハネによる福音書3章14節から21節の、名古屋弁の最初の下書きです。コンピュータが作り、人はまだ確かめていません。聖書本文ではありません。',
     'languages/mikawa': 'ヨハネによる福音書3章14節から21節の、西三河弁の最初の下書きです。コンピュータが作り、人はまだ確かめていません。聖書本文ではありません。',
     'lessons': '英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。いまあるのは「福音を伝える日本語」（下書き）だけです。',
-    'why': 'Open Scripture Systems のそれぞれの取り組みを作る理由、必要とされている公開の根拠、これまでの歩み、役立つ可能性のある人の数、反対の証拠をまとめました。',
+    'why': 'Open Scripture Systems のそれぞれの取り組みの理由、必要とされている公開の根拠、これまでの歩み、役立つ可能性のある人の数、懸念をまとめました。',
     'revival': '韓国、中国、ベトナムで教会が急に成長した歴史から、信徒が聖書を学ぶことについて言えること、言えないこと、日本のために作るものへの生かし方をまとめました。どの主張にも出典へのリンクがあります。',
     'design': 'Open Scripture Systems のデザインシステム。色、文字、ヘッダーの切り替えボタン、すべてのページに使う部品をまとめています。',
     'workshop': 'ギリシア語とヘブライ語で聖書のことばを学ぶための無料ツール集です。公開データだけで作っています。アカウント不要、無料、日本語で使えます。',

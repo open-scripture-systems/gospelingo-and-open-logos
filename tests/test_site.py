@@ -450,6 +450,16 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(s.count('data-lang="ja" lang="ja" aria-pressed="false">日本語</button>'), 1, folder)
             self.assertTrue(os.path.exists(os.path.join(SITE, 'ja', folder, 'index.html')), folder)
 
+    def test_review_page_is_built_with_the_shared_controls(self):
+        # built with every release since 2026-12-05; before that a hand-built copy on the live site kept the old one-button switch
+        s = page('jpnm-review')
+        self.assertEqual(s.count('data-ows-controls'), 1)
+        self.assertEqual(s.count('data-lang="ja" lang="ja" aria-pressed="false">日本語</button>'), 1)
+        self.assertIn('data-ows-control="big"', s)
+        rows = json.load(open(os.path.join(SITE, 'jpnm-review', 'data-mrk.json'), encoding='utf8'))
+        self.assertEqual(len(rows), 4)  # only the rows a native reader has reviewed
+        self.assertTrue(all(r.get('review_note') for r in rows))
+
     def test_every_static_link_and_asset_resolves(self):
         from html.parser import HTMLParser
         from urllib.parse import urlparse, unquote

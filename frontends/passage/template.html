@@ -29,6 +29,7 @@ h2 { font: 700 17px var(--greek); margin: 0 0 6px; }
 .lede { margin: 6px 0 0; color: var(--ink-2); max-width: 66ch; }
 .label { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-2); }
 .num { font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num.key { white-space: normal; display: inline-flex; flex-wrap: wrap; gap: 0 14px; } .num.key > span { white-space: nowrap; }
 select { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; }
 select:focus-visible, button:focus-visible, .v:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 18px; }
@@ -66,7 +67,7 @@ select:focus-visible, button:focus-visible, .v:focus-visible { outline: 2px soli
   <h1>Passage Companion</h1>
   <p class="lede">Read a passage with the margin open. Tap a verse to see where else Scripture speaks to it, notes on phrases that are hard to translate, and the people and places it names.</p>
   <div class="row"><label class="label" for="psg">Passage</label><select id="psg"></select>
-    <span class="num"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ot)"></i> Old Testament echo &nbsp; <i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--note)"></i> translation note</span></div>
+    <span class="num key"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ot)"></i> Old Testament echo</span> <span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--note)"></i> translation note</span></span></div>
   <div class="row" id="anyrow" hidden>
     <label class="label" for="abook">Or any chapter</label>
     <select id="abook" aria-label="Book"></select>

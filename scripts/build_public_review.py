@@ -59,7 +59,8 @@ NOTE_CSS = """[hidden]{display:none!important}
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_site import LANG_EARLY, LANG_JS, TEXT_BUTTON, TEXT_CSS, TEXT_EARLY, TEXT_JS  # noqa: E402  the same Larger text button as every page
 
-NAV = ('<nav class="a2bar" aria-label="Site">' + __import__('site_parts').HOME_BTN.format(home='../') + '<span class="a2name">Word of God Workshop</span>'<span>Free Bible study tools from open data</span>'
+NAV = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + __import__('site_parts').HOME_BTN.format(home='../')
+       + '<span class="a2name">Word of God Workshop</span><span>Free Bible study tools from open data</span></div>'
        + TEXT_BUTTON + '</nav>\n')
 FOOT = ('<footer><p class="a2foot">This is not an eBible.org page. '
         'Built from open data; see <a href="../sources/">sources and licences</a>.</p></footer>\n')
@@ -80,6 +81,7 @@ def main():
     i, j = s.index(LEDE_OLD_START), s.index(LEDE_OLD_END) + len(LEDE_OLD_END)
     s = s[:i] + LEDE_NEW + s[j:]
     s = swap(s, "</style>", NOTE_CSS)
+    s = s.replace(HEAD, HEAD + __import__('site_parts').TOKENS_STYLE, 1)  # the shared tokens first, so the page's own colors still win
     s = swap(s, '<div class="wrap">\n  <header', TEXT_CSS + LANG_EARLY + "</head>\n<body>\n" + NAV + '<main class="wrap">\n  <header')
     s = swap(s, "</div>\n\n<script>", "</main>\n" + FOOT + "\n<script>")
     s = swap(s, '<div class="bar">', '<div class="bar" hidden>')

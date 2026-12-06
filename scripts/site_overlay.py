@@ -3,7 +3,7 @@
     python3 scripts/site_overlay.py PATH_TO_open-word-study-site_CHECKOUT [--preview]
 
 Every page and data file the build has is copied over the live one. What the build does not have stays as it is
-(jpnm-review, README). If the build was made with --no-workspace, the workspace and every link to it are left out.
+(README). If the build was made with --no-workspace, the workspace and every link to it are left out.
 The run fails if a file would be deleted or a permanent link (links.json) would be missing.
 Run scripts/build_site.py first; this reads site/.
 """
@@ -50,7 +50,8 @@ def main():
         shutil.rmtree(os.path.join(live, 'workspace'))  # replaced whole, so a text left out of this build is gone from it
     shutil.copytree(SITE, live, dirs_exist_ok=True)
     shutil.copy(os.path.join(ROOT, 'LICENSE'), os.path.join(live, 'LICENSE'))
-    # The review page is built apart and stays as it is, except for the translation layer, which it shares with the tools
+    # The review page is built with the site now (build_site.py runs build_public_review.py); these steps still keep its
+    # translation layer the same as the tools' and are no-ops on a fresh build
     import re
     layer = re.compile(r'<script data-home="\.\./">.*?</script>\n', re.S)
     new_layer = layer.search(read(os.path.join(SITE, 'reader', 'index.html'))).group(0)
