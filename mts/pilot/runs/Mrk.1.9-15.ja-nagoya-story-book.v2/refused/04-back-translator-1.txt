@@ -1,0 +1,46 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "Those were the times. Jesus came from Nazareth in Galilee and was baptized by John in the [River].",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "And right away, he saw the sky tearing open and the Spirit coming down on him like a dove.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "And a voice came from the sky. 'You are my beloved son. I am glad about you.'",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "regional"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "back_translation": "And right away, the Spirit drove [Jesus] out into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "And [Jesus] stayed in that wilderness for forty days and was being tested by Satan. He was also with the wild beasts. And angels served [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": 6,
+   "back_translation": "Now, after John was handed over, Jesus came to Galilee. He announced the good news of God's kingdom,",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "And he said this. 'The time is filling up. And God's kingdom is coming close. Repent. And believe the good news.'",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a direct translation of the opening verses of the Gospel of Matthew (Matthew 3:13–17; 4:1–2, 4:12–17), though specific regional speech markers like '喜んどる' were preserved literally as instructed."
+}

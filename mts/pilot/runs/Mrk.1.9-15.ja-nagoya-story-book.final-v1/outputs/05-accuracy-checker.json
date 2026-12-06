@@ -1,0 +1,195 @@
+{
+ "units": [
+  {
+   "id": "Mrk.1.9.u1",
+   "status": "kept",
+   "why": "そのころのことだった is a common Japanese story opener that points forward to the event, and そのころ ties the scene to John's time told just before. The back-translation 'Those were the things that happened at that time' reads it backward, but the Japanese itself opens the new event."
+  },
+  {
+   "id": "Mrk.1.9.u2",
+   "status": "kept",
+   "why": "イエスがガリラヤのナザレから来て: Jesus as subject, both Nazareth and Galilee, and the verb 来る, which returns in 1.14 (ガリラヤに来た)."
+  },
+  {
+   "id": "Mrk.1.9.u3",
+   "status": "kept",
+   "why": "ヨルダン［川］でヨハネから洗礼を受けた keeps the passive (受けた), John as agent (ヨハネから) and the Jordan, with the added 川 marked. で takes the 'in the Jordan' reading of εἰς, which is the first reading the brief lists."
+  },
+  {
+   "id": "Mrk.1.10.u1",
+   "status": "kept",
+   "why": "そしてすぐ、水から上がって来るところで keeps εὐθὺς, the 'while coming up' of the present participle, and the upward movement, which pairs with 降りて来る later in the verse."
+  },
+  {
+   "id": "Mrk.1.10.u2",
+   "status": "kept",
+   "why": "天が裂けていくのを…見た: 裂ける is a tearing word, ていく shows it happening, no agent is named, and the same 天 returns in 1.11. Jesus is the implied one who sees."
+  },
+  {
+   "id": "Mrk.1.10.u3",
+   "status": "kept",
+   "why": "霊が鳩のように自分の上に降りて来る keeps the comparison word (ように), the dove, the downward movement onto Jesus (自分の上に), and the same 霊 as 1.12. Whether bare 霊 is heard as the definite Spirit is a question for the key-term list (see finding AC-6)."
+  },
+  {
+   "id": "Mrk.1.11.u1",
+   "status": "kept",
+   "why": "天から声がした: a real voice out of the same 天 that was torn in 1.10; the speaker is not named."
+  },
+  {
+   "id": "Mrk.1.11.u2",
+   "status": "kept",
+   "why": "おまえこそ、わたしの愛する子だ keeps direct second-person address with the emphasis of σύ (こそ), the present 'are', 'my' Son and 'beloved'. The second article (the beloved one as a title) is folded into one reading (see finding AC-4)."
+  },
+  {
+   "id": "Mrk.1.11.u3",
+   "status": "kept",
+   "why": "わたしは喜んどる keeps first person, the speaker's delight, and that it rests on the Son. The form 'you' as a separate sentence follows the wording of other editions (ἐν σοί) rather than Byz ἐν ᾧ (see finding AC-5)."
+  },
+  {
+   "id": "Mrk.1.12.u1",
+   "status": "kept",
+   "why": "そしてすぐ、霊が［イエス］を荒れ野へ追い出す keeps the second すぐ, the Spirit as actor, the forceful 追い出す, the vivid non-past tense in a past story, and the key term 荒れ野 repeated in 1.13."
+  },
+  {
+   "id": "Mrk.1.13.u1",
+   "status": "kept",
+   "why": "四十日のあいだそこの荒れ野にいて keeps forty days, the ongoing stay, 'there' (そこの) and 'in the wilderness' with the repeated 荒れ野."
+  },
+  {
+   "id": "Mrk.1.13.u2",
+   "status": "kept",
+   "why": "サタンに試されていた keeps the passive, Satan named as agent, and the ongoing testing (ていた). The forty days can still be heard with both the stay and the testing."
+  },
+  {
+   "id": "Mrk.1.13.u3",
+   "status": "kept",
+   "why": "野の獣たちといっしょにいた: wild beasts, 'with', and a second いた parallel to the first. It says nothing about danger or peace."
+  },
+  {
+   "id": "Mrk.1.13.u4",
+   "status": "kept",
+   "why": "天使たちが［イエス］に仕えていた keeps plural angels, ongoing serving (ていた) and Jesus as the one served."
+  },
+  {
+   "id": "Mrk.1.14.u1",
+   "status": "kept",
+   "why": "さて、ヨハネが引き渡されたあと keeps the time order, the turn of δέ (さて), the bare passive 引き渡される with no agent, and the same John."
+  },
+  {
+   "id": "Mrk.1.14.u2",
+   "status": "kept",
+   "why": "イエスはガリラヤに来た echoes 来て and ガリラヤ from 1.9, with Jesus as subject."
+  },
+  {
+   "id": "Mrk.1.14.u3",
+   "status": "kept",
+   "why": "神さまの国の福音を知らせ keeps the key terms, 'kingdom' from Byz, and ties the proclaiming to the speech in 1.15. The tie of 'came ... proclaiming' is loosened by the full stop after 来た, and the back-translation dropped this clause (see finding AC-3)."
+  },
+  {
+   "id": "Mrk.1.15.u1",
+   "status": "kept",
+   "why": "そしてこう言った joins the saying to 知らせ, so the speech is the proclamation, and the quotation closes at the end of the verse."
+  },
+  {
+   "id": "Mrk.1.15.u2",
+   "status": "kept",
+   "why": "時が満ちとる: with a change verb like 満ちる, とる gives the resulting state, so a completed fulfilment standing now. The back-translation heard 'The time is coming', so a speaker should confirm the ear (see finding AC-2)."
+  },
+  {
+   "id": "Mrk.1.15.u3",
+   "status": "unclear",
+   "why": "神さまの国が近づいとる keeps the kingdom of God as the one that moves and repeats it from 1.14, but 近づいとる is most easily heard as 'is approaching', an ongoing process, not the perfect 'has come near' with its result present. The back-translation heard 'is approaching' (see finding AC-1)."
+  },
+  {
+   "id": "Mrk.1.15.u4",
+   "status": "kept",
+   "why": "悔い改めるんだ is a command, with the full key term 悔い改める, spoken to the hearers."
+  },
+  {
+   "id": "Mrk.1.15.u5",
+   "status": "kept",
+   "why": "そして、福音を信じるんだ: a second command joined by そして, the key term 信じる, and the same 福音 as 1.14."
+  }
+ ],
+ "added_meaning": [
+  {
+   "ref": "Mrk.1.9",
+   "words": "［川］",
+   "why": "The Greek says only 'the Jordan'. 'River' is true and is marked in brackets as P10 asks."
+  }
+ ],
+ "findings": [
+  {
+   "id": "AC-1",
+   "ref": "Mrk.1.15",
+   "category": "softened",
+   "severity": "minor",
+   "draft_words": "神さまの国が近づいとる",
+   "problem": "The Greek perfect says the coming near has happened and its result stands now. 近づいとる is most naturally heard as an ongoing approach that has not yet arrived, which is a shade weaker.",
+   "evidence": "Greek ἤγγικεν (perfect active indicative) 'has come near'; draft 近づいとる; back-translation 'the kingdom of God is approaching'.",
+   "greek": "καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ",
+   "rule": "P2",
+   "suggestion": "近づいた, or another local form that says it has come near."
+  },
+  {
+   "id": "AC-2",
+   "ref": "Mrk.1.15",
+   "category": "softened",
+   "severity": "question",
+   "draft_words": "時が満ちとる",
+   "problem": "By Japanese grammar 満ちとる is the resulting state (the time is full), which keeps the perfect. The back-translator still heard 'The time is coming'. A speaker should say whether the ear hears a completed fulfilment.",
+   "evidence": "Greek πεπλήρωται (perfect passive) 'has been fulfilled'; draft 満ちとる; back-translation 'The time is coming'.",
+   "greek": "πεπλήρωται ὁ καιρὸς",
+   "rule": "D5",
+   "suggestion": "Keep if speakers hear 'is full'; otherwise 満ちた."
+  },
+  {
+   "id": "AC-3",
+   "ref": "Mrk.1.14",
+   "category": "link-lost",
+   "severity": "minor",
+   "draft_words": "イエスはガリラヤに来た。神さまの国の福音を知らせ、",
+   "problem": "In the Greek, κηρύσσων belongs to ἦλθεν: he came into Galilee proclaiming. The draft ends the sentence at 来た and leaves 知らせ hanging at the verse end; the back-translator dropped the proclaiming clause entirely, which shows a listener can miss it.",
+   "evidence": "Greek ἦλθεν ... κηρύσσων (present participle with the main verb); draft ガリラヤに来た。神さまの国の福音を知らせ、; back-translation 'Jesus came to Galilee.' with no proclaiming.",
+   "greek": "ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν κηρύσσων τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ",
+   "rule": "P2",
+   "suggestion": "ガリラヤに来て、神さまの国の福音を知らせ、"
+  },
+  {
+   "id": "AC-4",
+   "ref": "Mrk.1.11",
+   "category": "ambiguity-closed",
+   "severity": "minor",
+   "draft_words": "わたしの愛する子",
+   "problem": "The Greek has two articles, so 'the beloved' can stand as a second title beside 'my Son'. The draft takes only the reading 'my beloved Son' and gives no note.",
+   "evidence": "Greek ὁ υἱός μου ὁ ἀγαπητός; draft わたしの愛する子; back-translation 'my beloved son'.",
+   "greek": "σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός",
+   "rule": "P11",
+   "suggestion": "A note: 'my Son, the beloved one'."
+  },
+  {
+   "id": "AC-5",
+   "ref": "Mrk.1.11",
+   "category": "link-lost",
+   "severity": "minor",
+   "draft_words": "おまえのことを、わたしは喜んどる。",
+   "problem": "Byz has a relative clause, 'in whom', that hangs the delight on 'my beloved Son' in one sentence. The draft makes a second sentence addressed to 'you', which is the wording of editions that read ἐν σοί. The person meant is the same, but the form follows another edition with no note.",
+   "evidence": "Byz ἐν ᾧ εὐδόκησα 'in whom I am well pleased'; NA28 and others ἐν σοὶ; draft おまえのことを、わたしは喜んどる.",
+   "greek": "ἐν ᾧ εὐδόκησα",
+   "rule": "P1",
+   "suggestion": "A relative form such as わたしが喜んどる…子, or a note on the two editions."
+  },
+  {
+   "id": "AC-6",
+   "ref": "Mrk.1.10",
+   "category": "softened",
+   "severity": "question",
+   "draft_words": "霊が鳩のように (and 霊が［イエス］を in 1.12)",
+   "problem": "The Greek says 'the Spirit' with the article, the known Spirit who also acts in 1.12. Bare 霊 can be heard as 'a spirit' or a ghost; the back-translation wrote 'the spirit' in lower case both times. 霊 is the listed key term, so the drafter followed P3; whether the list needs 聖霊 or a note is for a person to decide.",
+   "evidence": "Greek τὸ πνεῦμα (1.10, 1.12); draft 霊; back-translation 'the spirit come down on him', 'the spirit drove [Jesus] out'.",
+   "greek": "τὸ πνεῦμα ὡσεὶ περιστερὰν καταβαῖνον ἐπ᾽ αὐτόν",
+   "rule": "P3",
+   "suggestion": "Decide on the key-term list, or add a note that this is God's Spirit."
+  }
+ ]
+}

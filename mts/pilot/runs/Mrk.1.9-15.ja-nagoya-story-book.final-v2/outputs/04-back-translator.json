@@ -1,0 +1,41 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "Those were the things that happened. Jesus came from Nazareth of Galilee, and was baptized by John in [River] Jordan.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "And right away, at the place where he was coming up from the water, he saw the sky splitting open, and he saw a spirit coming down like a dove on top of himself.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "And a voice came from the sky. \"You are my beloved son,\" it said. \"I am pleased with you.\"",
+   "unclear_words": []
+  },
+  {
+   "n": "4",
+   "back_translation": "And right away, the spirit drove [Jesus] out to the wasteland.",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "And [Jesus] was in that wasteland for forty days, and he was being tested by Satan. He was also with the beasts of the field. And angels were serving [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": "6",
+   "back_translation": "Now, after John was handed over, Jesus came to Galilee and announced the good news of God's kingdom,",
+   "unclear_words": []
+  },
+  {
+   "n": "7",
+   "back_translation": "And he said this. \"The time has filled up. And God's kingdom is near. Repent. And believe the good news.\"",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a fairly literal translation of the opening chapters of the Gospel of Matthew, but it uses non-standard phrasing and grammar (e.g., 'pleased with you' instead of 'beloved', 'time has filled up' instead of 'fulfilled') which suggests a back-translation from an English draft with specific stylistic choices or errors rather than a direct translation from the original Greek."
+}

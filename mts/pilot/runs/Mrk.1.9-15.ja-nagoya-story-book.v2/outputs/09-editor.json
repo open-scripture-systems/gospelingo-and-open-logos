@@ -1,0 +1,1180 @@
+{
+ "decisions": [
+  {
+   "finding": "shape-and-terms-1",
+   "decision": "fixed",
+   "reason": "Record only. The draft says 来る both times (1:9 来て, 1:14 来て after the 1:14 edit), so the repetition stands; term_map in 1:9 and 1:14 now lists G2064 with 来て."
+  },
+  {
+   "finding": "shape-and-terms-2",
+   "decision": "fixed",
+   "reason": "Record only. εὐθύς is すぐ in both 1:10 and 1:12 (already in links); term_map in 1:10 and 1:12 now lists G2112 with すぐ."
+  },
+  {
+   "finding": "shape-and-terms-3",
+   "decision": "fixed",
+   "reason": "Record only. term_map now lists G2250 in 1:9 (そのころ, for the time phrase 'in those days') and in 1:13 (四十日). The two renderings differ, so 1:9 'uncertain' now says so and leaves to a person whether the echo matters (P4). No text change."
+  },
+  {
+   "finding": "shape-and-terms-4",
+   "decision": "fixed",
+   "reason": "Record only. The links in 1:9 described the Japanese instead of quoting it. They now quote the words as they stand in the text: そのころのことだった for Καὶ (ἐγένετο) and 来て、 for καὶ (ἐβαπτίσθη)."
+  },
+  {
+   "finding": "shape-and-terms-5",
+   "decision": "fixed",
+   "reason": "Record only. The link for ὅτι in 1:15 was a description; it now quotes the opening quotation mark 「 that stands in the text."
+  },
+  {
+   "finding": "shape-and-terms-6",
+   "decision": "fixed",
+   "reason": "Record only. 1:15 dialect_forms listed two forms as one string; they are now two entries, 悔い改めるんだ and 信じるんだ, both in the text. The entry for 近づいとる is removed because the text now says 近づいた."
+  },
+  {
+   "finding": "back-translator-1",
+   "decision": "open-disagreement",
+   "reason": "The back-translation 'I am pleased with you' is right, so the meaning came through. Whether the とる ending sounds right in the voice from heaven is for speakers (D5). See D-toru."
+  },
+  {
+   "finding": "back-translator-2",
+   "decision": "open-disagreement",
+   "reason": "Joined with the other findings on 時が満ちとる. See D-time."
+  },
+  {
+   "finding": "back-translator-3",
+   "decision": "fixed",
+   "reason": "Fixed with accuracy-checker-14: 近づいとる is now 近づいた, so the non-standard ending is gone and the perfect is heard as done."
+  },
+  {
+   "finding": "accuracy-checker-1",
+   "decision": "open-disagreement",
+   "reason": "霊 is the listed key term (P3); a marked form is a decision for the list. See D-spirit."
+  },
+  {
+   "finding": "accuracy-checker-2",
+   "decision": "open-disagreement",
+   "reason": "Its point on the sentence break is corrected by the edit for accuracy-checker-12 (ガリラヤに来て、). Its point on 知らせ, the listed key term, stays open. See D-proclaim."
+  },
+  {
+   "finding": "accuracy-checker-3",
+   "decision": "open-disagreement",
+   "reason": "Joined with the other findings on 時が満ちとる. See D-time."
+  },
+  {
+   "finding": "accuracy-checker-4",
+   "decision": "fixed",
+   "reason": "Fixed with accuracy-checker-14: 近づいた."
+  },
+  {
+   "finding": "accuracy-checker-5",
+   "decision": "not-a-problem",
+   "reason": "［川］ is a short word added to explain, marked in full-width brackets and listed in 'added', as P10 asks. The source brief (Mrk.1.9.u3) asks that the Jordan river setting be kept. The drafter's 'uncertain' already offers bare ヨルダン with the river in a note."
+  },
+  {
+   "finding": "accuracy-checker-6",
+   "decision": "not-a-problem",
+   "reason": "The name stands for αὐτὸν, is marked and listed in 'added' (P10). Without it 霊が荒れ野へ追い出す has no object, and adversarial-reader-7 shows listeners already lose track of who is meant. The drafter lists leaving it unsaid in 'uncertain'."
+  },
+  {
+   "finding": "accuracy-checker-7",
+   "decision": "not-a-problem",
+   "reason": "Marked and listed in 'added' as P10 asks; Q12 allows naming him with a mark where he must be named."
+  },
+  {
+   "finding": "accuracy-checker-8",
+   "decision": "not-a-problem",
+   "reason": "Marked and listed in 'added' as P10 asks; the Greek αὐτῷ is Jesus, and the name keeps the angels' serving tied to him."
+  },
+  {
+   "finding": "accuracy-checker-10",
+   "decision": "not-a-problem",
+   "reason": "The note is already there: 1:11 note 2 says the two articles allow 愛する to stand as a second title, 'the Beloved'. Japanese has no capital letter, so 'small son' is not something the text can change."
+  },
+  {
+   "finding": "accuracy-checker-11",
+   "decision": "not-a-problem",
+   "reason": "The note is already there: 1:11 note 3 gives the Byzantine 'in whom' and the other editions' 'in you'. The finding's own suggestion is 'keep, with a note', which is the draft."
+  },
+  {
+   "finding": "accuracy-checker-12",
+   "decision": "fixed",
+   "reason": "P2: the Greek has one movement, ἦλθεν ... κηρύσσων. The sentence break after 来た split it. Smallest change, the one the role gave: 来た。 becomes 来て、."
+  },
+  {
+   "finding": "accuracy-checker-13",
+   "decision": "open-disagreement",
+   "reason": "知らせる is the listed key term (P3); only a person can change the list. See D-proclaim."
+  },
+  {
+   "finding": "accuracy-checker-14",
+   "decision": "fixed",
+   "reason": "ἤγγικεν is perfect: the coming near has happened and stands now (source brief Mrk.1.15.u3). With 近づく the とる form is heard as still approaching, and the back-translator heard exactly that. 近づいた is the role's correction, keeps the key term 近づく, and no role asks for 近づいとる. The dialect form entry is removed and 'uncertain' updated."
+  },
+  {
+   "finding": "accuracy-checker-15",
+   "decision": "open-disagreement",
+   "reason": "The role itself says speakers must say how they hear it. See D-time."
+  },
+  {
+   "finding": "accuracy-checker-9",
+   "decision": "open-disagreement",
+   "reason": "The role asks a person to decide an edition form; the key term is 霊 (P3). See D-spirit."
+  },
+  {
+   "finding": "doctrine-reader-1",
+   "decision": "open-disagreement",
+   "reason": "The note it asks for already stands in 1:10 (note 3). Whether a marked form is needed is for the list owner. See D-spirit."
+  },
+  {
+   "finding": "doctrine-reader-2",
+   "decision": "open-disagreement",
+   "reason": "The Q3 note already stands at 1:14 (note 1) and at 1:15 (note 3). What remains is how speakers hear 神さまの国. See D-kingdom."
+  },
+  {
+   "finding": "doctrine-reader-3",
+   "decision": "open-disagreement",
+   "reason": "The 1:14 note already says 国 is God's own reign as king. Whether a listener hears a place is for speakers (D5), as the role says. See D-kingdom."
+  },
+  {
+   "finding": "doctrine-reader-4",
+   "decision": "open-disagreement",
+   "reason": "The role asks speakers to choose (Q5, D5). See D-address."
+  },
+  {
+   "finding": "doctrine-reader-5",
+   "decision": "open-disagreement",
+   "reason": "Same concern as doctrine-reader-1. See D-spirit."
+  },
+  {
+   "finding": "doctrine-reader-6",
+   "decision": "open-disagreement",
+   "reason": "The Q3 note does stand at 1:14 (note 1). The remaining question is how 神さまの国 is heard. See D-kingdom."
+  },
+  {
+   "finding": "doctrine-reader-7",
+   "decision": "open-disagreement",
+   "reason": "The Q3 note does stand at 1:15 (note 3). The remaining question is how 神さまの国 is heard. See D-kingdom."
+  },
+  {
+   "finding": "doctrine-reader-8",
+   "decision": "open-disagreement",
+   "reason": "Same as doctrine-reader-3. See D-kingdom."
+  },
+  {
+   "finding": "doctrine-reader-9",
+   "decision": "open-disagreement",
+   "reason": "It is one side of whether a note on John's baptism should be added. See D-baptism."
+  },
+  {
+   "finding": "doctrine-reader-10",
+   "decision": "fixed",
+   "reason": "Record only. 1:11 gains a note on the echoes of Psalm 2:7 and Isaiah 42:1 that the role names. It settles nothing on which churches differ (P11). No text change."
+  },
+  {
+   "finding": "doctrine-reader-11",
+   "decision": "not-a-problem",
+   "reason": "It confirms that the draft keeps Satan and the angels as real agents, and the note it allows is already there: 1:13 note 3 says πειράζω can mean tempted toward wrong or tested."
+  },
+  {
+   "finding": "doctrine-reader-12",
+   "decision": "not-a-problem",
+   "reason": "Nothing to change in this passage: 引き渡される is the listed key term for the whole edition (P3), so later verses where Jesus is handed over get the same word."
+  },
+  {
+   "finding": "doctrine-reader-13",
+   "decision": "open-disagreement",
+   "reason": "It is one side of how 時が満ちとる is heard. See D-time."
+  },
+  {
+   "finding": "doctrine-reader-14",
+   "decision": "fixed",
+   "reason": "Record only. 1:15 gains a note that 信じる here is trusting the good news, not only agreeing it is true (source brief Mrk.1.15.u5). No text change."
+  },
+  {
+   "finding": "adversarial-reader-1",
+   "decision": "open-disagreement",
+   "reason": "Register of おまえ and こそ is for speakers (Q5, D5); other roles want the counterpart of the emphatic σύ kept. See D-address."
+  },
+  {
+   "finding": "adversarial-reader-2",
+   "decision": "open-disagreement",
+   "reason": "The commands must stay commands (CROSS-SIN-REPENT, P13); how んだ is heard is for speakers. See D-commands."
+  },
+  {
+   "finding": "adversarial-reader-3",
+   "decision": "not-a-problem",
+   "reason": "The note it asks for is already there: 1:15 note 4 says 悔い改める is a turning of the whole person back to God, not only feeling sorry. A bracketed gloss in the text would be an explanation that P10 sends to a note."
+  },
+  {
+   "finding": "adversarial-reader-4",
+   "decision": "fixed",
+   "reason": "Record only. The role keeps the listed term (P3) and asks for its plain meaning once in a note, for a reader who must follow it without help (profile reading level). 1:14 gains a note that 福音 means good news, drawn from the source brief (Mrk.1.14.u3). No text change."
+  },
+  {
+   "finding": "adversarial-reader-5",
+   "decision": "open-disagreement",
+   "reason": "A wording for 'reign' would change the key term 国 (P3); the doctrine reader keeps it and asks speakers. See D-kingdom."
+  },
+  {
+   "finding": "adversarial-reader-6",
+   "decision": "open-disagreement",
+   "reason": "Its point on bare 霊 is in D-spirit. Its points on 追い出す and the present tense meet the source brief, which asks for the strong verb and the present (Mrk.1.12.u1). See D-drive."
+  },
+  {
+   "finding": "adversarial-reader-7",
+   "decision": "open-disagreement",
+   "reason": "The Greek names no subject for εἶδεν; whether listeners know who saw is for speakers. See D-who. Its point on 霊 is in D-spirit."
+  },
+  {
+   "finding": "adversarial-reader-8",
+   "decision": "fixed",
+   "reason": "Record only. The role keeps the listed term and asks for a short note on who サタン is. 1:13 gains that note, from the source brief (Mrk.1.13.u2). The 試される point is already covered by 1:13 note 3. No text change."
+  },
+  {
+   "finding": "adversarial-reader-9",
+   "decision": "open-disagreement",
+   "reason": "Whether the line sounds comic read aloud is for speakers. See D-angels."
+  },
+  {
+   "finding": "adversarial-reader-10",
+   "decision": "not-a-problem",
+   "reason": "The note is already there: 1:14 note 2 says it is the bare passive and that Mark later tells John was put in prison (6:17). A bracket saying 'arrested' would do what the source brief warns against: reducing 'handed over' to 'arrested'."
+  },
+  {
+   "finding": "adversarial-reader-11",
+   "decision": "open-disagreement",
+   "reason": "Joined with the other findings on 時が満ちとる. See D-time."
+  },
+  {
+   "finding": "adversarial-reader-12",
+   "decision": "open-disagreement",
+   "reason": "A note on what baptism is touches a matter churches differ on (P11). See D-baptism."
+  },
+  {
+   "finding": "dialect-checker-1",
+   "decision": "open-disagreement",
+   "reason": "The role itself says it is a question for a speaker. See D-toru."
+  },
+  {
+   "finding": "dialect-checker-2",
+   "decision": "open-disagreement",
+   "reason": "The reference is silent on solemn text; a speaker judges. See D-time."
+  },
+  {
+   "finding": "dialect-checker-3",
+   "decision": "open-disagreement",
+   "reason": "No first-person form is in the dialect reference; a dialect question without a source goes to a person. See D-first-person."
+  },
+  {
+   "finding": "dialect-checker-4",
+   "decision": "open-disagreement",
+   "reason": "See D-address."
+  },
+  {
+   "finding": "dialect-checker-5",
+   "decision": "open-disagreement",
+   "reason": "See D-commands."
+  },
+  {
+   "finding": "dialect-checker-6",
+   "decision": "open-disagreement",
+   "reason": "No source in the reference gives a spoken 'and'; it goes to a person. そして stands twice inside the quote and once in the narration before it. See D-and."
+  }
+ ],
+ "disagreements": [
+  {
+   "id": "D-spirit",
+   "ref": "Mrk.1.10, Mrk.1.12",
+   "about": "Bare 霊 for τὸ πνεῦμα, the Spirit with the article (accuracy-checker-1, accuracy-checker-9, doctrine-reader-1, doctrine-reader-5, and the 霊 part of adversarial-reader-6 and adversarial-reader-7).",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "The Greek has the article, a definite and known Spirit. The back-translator heard 'a spirit', so the Spirit's identity is not clear to a listener. A person should decide an edition form such as 御霊 or ［神さまの］霊 in both 1:10 and 1:12."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "At home 霊 is also a ghost or a spirit of the dead. Personhood is kept by the verbs, identity is not marked. If the list keeps 霊, a note at the first occurrence; a marked form is a decision for the whole edition, not for one verse."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "霊 alone is heard as a ghost, and in 1:12 the same word throws Jesus out, so it can sound hostile. Say clearly that it is God's Spirit."
+    },
+    {
+     "role": "drafter",
+     "says": "霊 is the listed key term (P3). 1:10 already has a note that this is the Spirit, the same one as in 1:12, not a ghost or a person's own spirit."
+    }
+   ],
+   "kept_in_draft": "霊 in 1:10 and 1:12, with the note in 1:10.",
+   "question_for_a_person": "「霊が鳩のように自分の上に降りて来る」と聞いて、神さまの霊のことだとわかりますか。それとも、幽霊や何かの霊のように聞こえますか。"
+  },
+  {
+   "id": "D-who",
+   "ref": "Mrk.1.10",
+   "about": "Who sees, and on whom the Spirit comes: 自分の上に ... 見た with no named subject (adversarial-reader-7).",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "自分 can be read as the narrator, the spirit or Jesus, and 見た has no subject. Name イエス once instead of 自分 and shorten the sentence so it can be said in one breath."
+    },
+    {
+     "role": "drafter",
+     "says": "The Greek εἶδεν names no subject; it carries on from Jesus in 1:9. 自分 points back to the one who sees. The drafter's checkpoint concern already asks a person to check that a listener knows who sees."
+    }
+   ],
+   "kept_in_draft": "そしてすぐ、水から上がって来るところで、天が裂けていくのを、そして霊が鳩のように自分の上に降りて来るのを見た。",
+   "question_for_a_person": "この文を聞いて、見たのはイエスで、霊が降りて来たのもイエスの上だと、すぐわかりますか。"
+  },
+  {
+   "id": "D-address",
+   "ref": "Mrk.1.11",
+   "about": "おまえこそ and おまえのことを in the voice from heaven (doctrine-reader-4, adversarial-reader-1, dialect-checker-4).",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "おまえ twice sounds like a stern father talking down, and こそ sounds like a contest. Use a warmer address a parent really uses to a grown child, such as あんた or the name, and drop こそ unless the Greek stress is wanted."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "σὺ is emphatic, so a counterpart must stay. Greek σὺ has no register either way. List one or two other ways a Nagoya speaker of about 60 says 'you' as a loving father, and let speakers choose (Q5, D5)."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks speakers whether おまえ from a parent to a grown child sounds warm or too strong."
+    },
+    {
+     "role": "drafter",
+     "says": "おまえ is what a parent says to a grown child at home; あなた is more distant and at home can sound like a wife to a husband. こそ carries the emphatic σύ."
+    }
+   ],
+   "kept_in_draft": "おまえこそ、わたしの愛する子だ。おまえのことを、わたしは喜んどる。",
+   "question_for_a_person": "天からの声が「おまえこそ、わたしの愛する子だ」と言います。親が大人の子に言うことばとして、温かく聞こえますか。それとも、きつく聞こえますか。"
+  },
+  {
+   "id": "D-first-person",
+   "ref": "Mrk.1.11",
+   "about": "First person わたし in the voice from heaven (dialect-checker-3).",
+   "sides": [
+    {
+     "role": "dialect-checker",
+     "says": "Asks whether a Nagoya speaker of about 60, speaking seriously to family, says わたし or something else."
+    },
+    {
+     "role": "drafter",
+     "says": "The dialect reference describes no first-person form, so the standard わたし is used."
+    }
+   ],
+   "kept_in_draft": "わたし",
+   "question_for_a_person": "60歳くらいの名古屋の人が家族にまじめに話すとき、自分のことを「わたし」と言いますか。別の言い方をしますか。"
+  },
+  {
+   "id": "D-toru",
+   "ref": "Mrk.1.11, Mrk.1.15",
+   "about": "とる endings in the words of the voice from heaven and of Jesus, chiefly 喜んどる (back-translator-1, dialect-checker-1). 満ちとる is also in D-time.",
+   "sides": [
+    {
+     "role": "back-translator",
+     "says": "喜んどる is a non-standard ending and was marked unclear, though it was rendered 'I am pleased with you'."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No caricature marker is present and the text is restrained, as the reference asks. Whether とる in God's voice and Jesus' proclamation sounds homely or comic is a question for a speaker."
+    },
+    {
+     "role": "drafter",
+     "says": "とる is sourced (F04) and gives the state that stands now, which fits the aorist read as a present delight."
+    }
+   ],
+   "kept_in_draft": "わたしは喜んどる",
+   "question_for_a_person": "天からの声の「わたしは喜んどる」のように、神さまやイエスのことばに「とる」がつくと、まじめで温かく聞こえますか。それとも、軽く聞こえますか。"
+  },
+  {
+   "id": "D-drive",
+   "ref": "Mrk.1.12",
+   "about": "追い出す, in the present tense, for ἐκβάλλει (adversarial-reader-6).",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "追い出す is what is done to a bad tenant or an evil spirit, so Jesus may sound punished. The present tense breaks the past-tense narration. Choose a verb for sending or driving on purpose, in the past unless the present is meant."
+    },
+    {
+     "role": "drafter",
+     "says": "ἐκβάλλω is a strong word, the one Mark uses for driving out demons, and the Greek tells it in the present inside a past story. The source brief asks for both (Mrk.1.12.u1) and warns that it is often softened to 'led'. 'uncertain' lists 送り出す and the past 追い出した."
+    }
+   ],
+   "kept_in_draft": "そしてすぐ、霊が［イエス］を荒れ野へ追い出す。",
+   "question_for_a_person": "「霊が［イエス］を荒れ野へ追い出す。」と聞いて、神さまの霊が強く送り出したと聞こえますか。それとも、罰として追い出したように聞こえますか。"
+  },
+  {
+   "id": "D-angels",
+   "ref": "Mrk.1.13",
+   "about": "The wild animals and the angels serving, read aloud (adversarial-reader-9).",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "A short list of animals and then angels serving can sound comic, like a zoo and a hotel; 仕える sounds like servants in a period drama. Keep 仕える only if a plain word like 世話をする is worse."
+    },
+    {
+     "role": "drafter",
+     "says": "The three clauses are kept as the Greek has them; the source brief warns they are often merged. διακονέω is serving, and a note says it may include bringing food."
+    }
+   ],
+   "kept_in_draft": "また、野の獣たちといっしょにいた。そして、天使たちが［イエス］に仕えていた。",
+   "question_for_a_person": "「野の獣たちといっしょにいた。そして、天使たちが［イエス］に仕えていた。」を声に出して読むと、まじめに聞こえますか。それとも、おかしく聞こえますか。"
+  },
+  {
+   "id": "D-baptism",
+   "ref": "Mrk.1.9",
+   "about": "Whether 洗礼を受けた needs a note on what John's baptism was (adversarial-reader-12, doctrine-reader-9).",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "洗礼 may be heard as a rite for joining a church or as a cleansing of sin, which makes a listener ask what sin Jesus had. Add a note on what John's baptism was."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "Readers ask why Jesus is baptized, and orthodox readers answer in different ways. The draft adds nothing that takes a side, which is right, and a note should not settle it either."
+    }
+   ],
+   "kept_in_draft": "ヨハネから洗礼を受けた, with no note on baptism.",
+   "question_for_a_person": "「ヨハネから洗礼を受けた」と聞いて、説明の注がなくても、何のことかわかりますか。"
+  },
+  {
+   "id": "D-proclaim",
+   "ref": "Mrk.1.14",
+   "about": "知らせ for κηρύσσων, the listed key term (accuracy-checker-13, and the 知らせ part of accuracy-checker-2).",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "κηρύσσω is a herald's public announcement. 知らせる can be heard as simply letting people know, and the back-translator heard 'he brought the good news'. A person weighs 宣べ伝える for the key-term list."
+    },
+    {
+     "role": "drafter",
+     "says": "知らせる is the listed key term (P3), and a drafter may not vary it."
+    }
+   ],
+   "kept_in_draft": "神さまの国の福音を知らせ、",
+   "question_for_a_person": "「神さまの国の福音を知らせ」と聞いて、イエスが人々の前ではっきり告げたように聞こえますか。それとも、ただ伝えただけのように聞こえますか。"
+  },
+  {
+   "id": "D-kingdom",
+   "ref": "Mrk.1.14, Mrk.1.15",
+   "about": "How 神さまの国 is heard: God reigning, or a place or a land of gods (adversarial-reader-5, doctrine-reader-2, doctrine-reader-3, doctrine-reader-6, doctrine-reader-7, doctrine-reader-8).",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "A listener who thinks of many gods hears 'one god's country'; one who thinks of a Buddhist paradise hears a place after death coming close. Keep the term, add the note, and consider a wording that carries rule or reign rather than country."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "Keep 神さま (Q3) and 国 (key term, P3). The Q3 note must stand at the first occurrence, and a plain note can say 国 is God reigning as king. Speakers should say how they hear the line (D5)."
+    }
+   ],
+   "kept_in_draft": "神さまの国 in 1:14 and 1:15, with the notes in 1:14 (the one God; 国 is God's reign as king) and 1:15 (the one God).",
+   "question_for_a_person": "「神さまの国が近づいた」と聞いて、「神さまが王として治める時が来た」と聞こえますか。それとも、どこかの場所（死んだあとの所や、神々の国）のように聞こえますか。"
+  },
+  {
+   "id": "D-time",
+   "ref": "Mrk.1.15",
+   "about": "時が満ちとる for πεπλήρωται ὁ καιρὸς (back-translator-2, accuracy-checker-3, accuracy-checker-15, adversarial-reader-11, dialect-checker-2, doctrine-reader-13).",
+   "sides": [
+    {
+     "role": "accuracy-checker",
+     "says": "In grammar 満ちとる should be the completed state, but the back-translator heard 'the time is filling up', not yet full. If speakers hear it so, 満ちた."
+    },
+    {
+     "role": "back-translator",
+     "says": "Heard 'the time is filling up' and marked 満ちとる as unclear."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "満ちる is said of the tide, a pot or a deadline, so 時が満ちとる can be heard as 'time is up', a threat. Use an expression people really say for 'the time has come'."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "A set book phrase given a home ending may sound mismatched; the reference says nothing about solemn text, so a speaker decides."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "時が満ちとる keeps that God set the time and it has come, which ties the kingdom to the promises to Israel."
+    }
+   ],
+   "kept_in_draft": "時が満ちとる。",
+   "question_for_a_person": "「時が満ちとる」と聞いて、「神さまの決めた時が来た」と聞こえますか。それとも、「まだ満ちていくところ」や「もう手遅れ」のように聞こえますか。"
+  },
+  {
+   "id": "D-commands",
+   "ref": "Mrk.1.15",
+   "about": "The two commands 悔い改めるんだ and 信じるんだ (adversarial-reader-2, dialect-checker-5).",
+   "sides": [
+    {
+     "role": "adversarial-reader",
+     "says": "Two んだ commands in a row sound like a parent scolding or a sales push. Make it an invitation said with weight, and keep the two verbs parallel."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks whether people say するんだ when urging someone strongly, or another form such as しやあ. The reference lists やあ as gentle urging (F24) but marks it not for this profile."
+    },
+    {
+     "role": "drafter",
+     "says": "The Greek has two present imperatives; commands stay commands (CROSS-SIN-REPENT, P13). 'uncertain' lists the standard 悔い改めなさい, 信じなさい."
+    }
+   ],
+   "kept_in_draft": "悔い改めるんだ。そして、福音を信じるんだ。",
+   "question_for_a_person": "家の人にまじめに強くすすめるとき、「悔い改めるんだ」「信じるんだ」と言いますか。それとも、別の言い方をしますか。"
+  },
+  {
+   "id": "D-and",
+   "ref": "Mrk.1.15",
+   "about": "そして for καί inside Jesus' words (dialect-checker-6).",
+   "sides": [
+    {
+     "role": "dialect-checker",
+     "says": "People may not say そして again and again when they speak; ほんで or それで may be more natural."
+    },
+    {
+     "role": "drafter",
+     "says": "καί is 'and' (P2). The reference gives ほんで and それで as 'so, therefore' (F15), which would add a cause the Greek does not have."
+    }
+   ],
+   "kept_in_draft": "そして, twice inside the quote.",
+   "question_for_a_person": "話すとき、「そして」を一つの話の中で二回言いますか。それとも、別の言い方をしますか。"
+  }
+ ],
+ "edits": [
+  {
+   "ref": "Mrk.1.14",
+   "before": "イエスはガリラヤに来た。神さまの国の福音を知らせ、",
+   "after": "イエスはガリラヤに来て、神さまの国の福音を知らせ、",
+   "because_of": [
+    "accuracy-checker-12"
+   ],
+   "rule": "P2"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "before": "神さまの国が近づいとる。",
+   "after": "神さまの国が近づいた。",
+   "because_of": [
+    "accuracy-checker-14",
+    "accuracy-checker-4",
+    "back-translator-3"
+   ],
+   "rule": "P2"
+  }
+ ],
+ "revised_verses": [
+  {
+   "ref": "Mrk.1.9",
+   "text": "そのころのことだった。イエスがガリラヤのナザレから来て、ヨルダン［川］でヨハネから洗礼を受けた。",
+   "added": [
+    "［川］"
+   ],
+   "notes": [
+    "\"In those days\" are the days when John was baptizing in the wilderness (Mark 1:4-8).",
+    "ヨルダン is the river Jordan. The Greek εἰς can mean \"in\" the Jordan or \"into\" the Jordan; the draft says で (in)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek unit has a counterpart (the opener, the coming, both places, the passive baptism by John, the Jordan), and the one added word ［川］ is marked.",
+     "concern": "そのころのことだった carries Καὶ ἐγένετο with no separate word for \"and\"; a person should check that the narrative opener is heard."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Jesus, John, Nazareth, Galilee and the Jordan all stay in the text as real people and places.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "εἰς τὸν Ἰορδάνην: ヨルダン［川］で (in the river) or ヨルダン［川］に入って (into the river).",
+    "Narration verbs for Jesus are plain (来て, 受けた); the respectful standard forms would be 来られて, 受けられた (Q5).",
+    "ヨルダン［川］ or bare ヨルダン with the river only in a note.",
+    "ἡμέραις: そのころ renders the time phrase \"in those days\"; ἡμέρα comes again in 1:13 as 四十日. A person may judge whether the reader needs to hear the same word (P4)."
+   ],
+   "term_map": [
+    {
+     "strong": "G2424",
+     "words_in_draft": [
+      "イエス"
+     ]
+    },
+    {
+     "strong": "G3478",
+     "words_in_draft": [
+      "ナザレ"
+     ]
+    },
+    {
+     "strong": "G1056",
+     "words_in_draft": [
+      "ガリラヤ"
+     ]
+    },
+    {
+     "strong": "G0907",
+     "words_in_draft": [
+      "洗礼を受けた"
+     ]
+    },
+    {
+     "strong": "G2491",
+     "words_in_draft": [
+      "ヨハネ"
+     ]
+    },
+    {
+     "strong": "G2446",
+     "words_in_draft": [
+      "ヨルダン"
+     ]
+    },
+    {
+     "strong": "G2064",
+     "words_in_draft": [
+      "来て"
+     ]
+    },
+    {
+     "strong": "G2250",
+     "words_in_draft": [
+      "そのころ"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "Καὶ (ἐγένετο)",
+     "words_in_draft": "そのころのことだった"
+    },
+    {
+     "greek": "καὶ (ἐβαπτίσθη)",
+     "words_in_draft": "来て、"
+    }
+   ],
+   "dialect_forms": []
+  },
+  {
+   "ref": "Mrk.1.10",
+   "text": "そしてすぐ、水から上がって来るところで、天が裂けていくのを、そして霊が鳩のように自分の上に降りて来るのを見た。",
+   "added": [],
+   "notes": [
+    "天 is plural in the Greek (\"the heavens\"); Japanese does not show the plural. The same 天 is where the voice comes from in 1:11.",
+    "裂ける renders σχίζω, a strong word for tearing or ripping open, seen as it happens.",
+    "霊 here is the Spirit, the same Spirit who drives Jesus out in 1:12, not a ghost or a person's own spirit.",
+    "\"Like a dove\" may compare the way the Spirit came down, or the form that was seen."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Immediately, coming up from the water, seeing, the tearing heavens, the Spirit, like a dove, coming down upon him are all there, with nothing added.",
+     "concern": "The subject (Jesus) is left unspoken, carried from 1:9; a person should check that a listener still knows who sees."
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The Spirit is kept as 霊 with its own action (coming down), not turned into a force or mood.",
+     "concern": "Bare 霊 can be heard as a ghost by a reader with no church background; the note matters."
+    }
+   ],
+   "uncertain": [
+    "ἀναβαίνων (present participle): 上がって来るところで (while coming up) or 上がって来ると (as soon as he came up), which would place the vision after.",
+    "σχιζομένους: 裂けていく or 裂かれていく (keeps the passive more plainly).",
+    "ἐπ᾽ αὐτόν: 自分の上に (upon him) or 自分のほうへ (toward him).",
+    "The plain verb 見た for Jesus; respectful standard form ご覧になった (Q5)."
+   ],
+   "term_map": [
+    {
+     "strong": "G3772",
+     "words_in_draft": [
+      "天"
+     ]
+    },
+    {
+     "strong": "G4151",
+     "words_in_draft": [
+      "霊"
+     ]
+    },
+    {
+     "strong": "G2112",
+     "words_in_draft": [
+      "すぐ"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "καὶ (εὐθὺς)",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "εὐθὺς",
+     "words_in_draft": "すぐ"
+    },
+    {
+     "greek": "καὶ (τὸ πνεῦμα)",
+     "words_in_draft": "そして"
+    }
+   ],
+   "dialect_forms": []
+  },
+  {
+   "ref": "Mrk.1.11",
+   "text": "そして、天から声がした。「おまえこそ、わたしの愛する子だ。おまえのことを、わたしは喜んどる。」",
+   "added": [],
+   "notes": [
+    "The voice does not name itself; its words show that it is God speaking of his Son.",
+    "\"My Son, the beloved\" has two articles in the Greek; 愛する may describe the Son or stand as a second title, \"the Beloved\".",
+    "The Byzantine text reads \"in whom I am well pleased\"; several other editions read \"in you\". In Japanese both come out as おまえ.",
+    "The words of the voice echo Psalm 2:7, where God says to the king \"You are my son\", and Isaiah 42:1, the servant in whom God delights. The voice says who Jesus is; it does not make him Son at this moment (doctrine reader, cross references Ps 2:7 and Isa 42:1)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "The voice, its source in the heavens, the emphatic \"you\", my Son, the beloved and the speaker's pleasure are all there, with nothing added.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The speaker says \"my\" Son in the first person, the Son is addressed as \"you\", and the Spirit came down in 1:10, so all three stay persons.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "わたしの愛する子 is said by the voice from heaven to Jesus as who he is, not \"a son of a god\".",
+     "concern": "The weight of the two articles (\"the Son\", \"the beloved one\") is carried only by こそ and the setting; a person should check it is not heard as a plain \"my dear boy\"."
+    }
+   ],
+   "uncertain": [
+    "σὺ: おまえ (a parent to a grown child at home) or あなた (more distant, and at home can sound like a wife to a husband); おまえ may sound rough to some readers.",
+    "The emphatic σύ as こそ, or plain は.",
+    "εὐδόκησα: 喜んどる (a present state of delight) or 喜んだ (a past act of favor or choosing).",
+    "おまえのことを…喜んどる: whether 喜ぶ with を sounds natural here is for speakers to judge (D5).",
+    "First person わたし is standard; no first-person form is described in the dialect reference, so none is used."
+   ],
+   "term_map": [
+    {
+     "strong": "G3772",
+     "words_in_draft": [
+      "天"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子"
+     ]
+    },
+    {
+     "strong": "G0027",
+     "words_in_draft": [
+      "愛する"
+     ]
+    },
+    {
+     "strong": "G2106",
+     "words_in_draft": [
+      "喜んどる"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "καὶ (φωνὴ)",
+     "words_in_draft": "そして"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "だ",
+     "standard": "だ",
+     "reference": "F01",
+     "sure": "sourced",
+     "respectful_alternative": "none: God is speaking of his Son, not being spoken of",
+     "why": "The copula in home speech is だ, as in standard Japanese."
+    },
+    {
+     "form": "喜んどる",
+     "standard": "喜んでいる",
+     "reference": "F04",
+     "sure": "sourced",
+     "respectful_alternative": "none: God speaks of himself",
+     "why": "とる gives the state that stands now, which fits the aorist read as a present delight."
+    }
+   ]
+  },
+  {
+   "ref": "Mrk.1.12",
+   "text": "そしてすぐ、霊が［イエス］を荒れ野へ追い出す。",
+   "added": [
+    "［イエス］"
+   ],
+   "notes": [
+    "追い出す renders ἐκβάλλω, a strong word that Mark also uses for driving out demons. The Greek tells it in the present tense inside a past story.",
+    "霊 is the same Spirit who came down on Jesus in 1:10."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Immediately, the Spirit, driving out, him and the wilderness are all there; the name ［イエス］ stands for αὐτὸν and is marked.",
+     "concern": ""
+    },
+    {
+     "id": "TRINITY",
+     "answer": "The Spirit is the one who acts, kept as 霊 and as a person with a will.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "ἐκβάλλει: 追い出す (drive out, strong) or 送り出す (send out, milder).",
+    "The present tense 追い出す in a past story, or the past 追い出した.",
+    "αὐτὸν: ［イエス］を, or leave the object unsaid."
+   ],
+   "term_map": [
+    {
+     "strong": "G4151",
+     "words_in_draft": [
+      "霊"
+     ]
+    },
+    {
+     "strong": "G2048",
+     "words_in_draft": [
+      "荒れ野"
+     ]
+    },
+    {
+     "strong": "G2112",
+     "words_in_draft": [
+      "すぐ"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "Καὶ",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "εὐθὺς",
+     "words_in_draft": "すぐ"
+    }
+   ],
+   "dialect_forms": []
+  },
+  {
+   "ref": "Mrk.1.13",
+   "text": "そして［イエス］は四十日のあいだそこの荒れ野にいて、サタンに試されていた。また、野の獣たちといっしょにいた。そして、天使たちが［イエス］に仕えていた。",
+   "added": [
+    "［イエス］",
+    "［イエス］"
+   ],
+   "notes": [
+    "\"There\" (ἐκεῖ) is in the Byzantine text and missing from several other editions.",
+    "The Greek says only that he was \"with\" the wild animals; it does not say whether they were a danger or at peace with him.",
+    "πειράζω can mean being tempted toward wrong or being tested; 試される holds both.",
+    "The angels' serving may include bringing food; the Greek says it went on over a time.",
+    "サタン (Satan) is named with the article in the Greek: a real, personal adversary who stands against God, not an idea such as evil or temptation (source brief, Mrk.1.13.u2)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "There, the wilderness, forty days, being tested by Satan, the second \"he was\" with the wild animals, and the angels serving him are all there; the two names ［イエス］ are marked.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "Whether \"forty days\" goes with \"he was there\" or with \"being tested\"; the draft lets it cover both.",
+    "πειραζόμενος: 試されていた (keyterm) is kept; a person may ask whether \"tempted\" is heard.",
+    "θηρίων: 野の獣たち or 獣たち.",
+    "The plain verb いた for Jesus; respectful standard form おられた (Q5)."
+   ],
+   "term_map": [
+    {
+     "strong": "G2048",
+     "words_in_draft": [
+      "荒れ野"
+     ]
+    },
+    {
+     "strong": "G3985",
+     "words_in_draft": [
+      "試されていた"
+     ]
+    },
+    {
+     "strong": "G4567",
+     "words_in_draft": [
+      "サタン"
+     ]
+    },
+    {
+     "strong": "G0032",
+     "words_in_draft": [
+      "天使たち"
+     ]
+    },
+    {
+     "strong": "G2250",
+     "words_in_draft": [
+      "四十日"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "καὶ (ἦν ἐκεῖ)",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "καὶ (ἦν μετὰ)",
+     "words_in_draft": "また"
+    },
+    {
+     "greek": "καὶ (οἱ ἄγγελοι)",
+     "words_in_draft": "そして"
+    }
+   ],
+   "dialect_forms": []
+  },
+  {
+   "ref": "Mrk.1.14",
+   "text": "さて、ヨハネが引き渡されたあと、イエスはガリラヤに来て、神さまの国の福音を知らせ、",
+   "added": [],
+   "notes": [
+    "神さま here is the one God who made everything, not one god among many.",
+    "引き渡される is the bare passive of the Greek; Mark tells later that John was put in prison (6:17).",
+    "The Byzantine text reads \"the good news of the kingdom of God\"; several other editions read \"the good news of God\".",
+    "国 means God's own reign as king, not a country on a map.",
+    "福音 means good news: an announcement of what God has done and is doing, not advice (source brief, Mrk.1.14.u3). The same word comes again in 1:15."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "The turn (δέ), John handed over, Jesus coming into Galilee and proclaiming the good news of the kingdom of God are all there, with nothing added.",
+     "concern": "The verse ends on 知らせ、 so that 1:15 carries on the same proclamation; a person should check that the line between verses reads well."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "John, Jesus and Galilee stay as real people and a real region, and John's handing over stays an event.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神さま is used, with a note that it is the one God who made all things.",
+     "concern": "Without the note 神さま can still be heard as one of many gods."
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "福音 is news that is announced, and 神さまの国 is God's own reign.",
+     "concern": "国 alone may be heard as a nation; the note matters."
+    }
+   ],
+   "uncertain": [
+    "δέ: さて (a plain turn) or ところが (a light contrast between John's end and Jesus' start).",
+    "παραδοθῆναι: 引き渡された (keyterm, bare) or 捕らえられた (arrested), which the Greek does not say.",
+    "The plain verbs 来て and 知らせ for Jesus; respectful standard forms 来られて, 知らせられ (Q5)."
+   ],
+   "term_map": [
+    {
+     "strong": "G3860",
+     "words_in_draft": [
+      "引き渡された"
+     ]
+    },
+    {
+     "strong": "G2491",
+     "words_in_draft": [
+      "ヨハネ"
+     ]
+    },
+    {
+     "strong": "G2424",
+     "words_in_draft": [
+      "イエス"
+     ]
+    },
+    {
+     "strong": "G1056",
+     "words_in_draft": [
+      "ガリラヤ"
+     ]
+    },
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神さま"
+     ]
+    },
+    {
+     "strong": "G0932",
+     "words_in_draft": [
+      "国"
+     ]
+    },
+    {
+     "strong": "G2098",
+     "words_in_draft": [
+      "福音"
+     ]
+    },
+    {
+     "strong": "G2784",
+     "words_in_draft": [
+      "知らせ"
+     ]
+    },
+    {
+     "strong": "G2064",
+     "words_in_draft": [
+      "来て"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "δὲ",
+     "words_in_draft": "さて"
+    },
+    {
+     "greek": "μετὰ",
+     "words_in_draft": "あと"
+    }
+   ],
+   "dialect_forms": []
+  },
+  {
+   "ref": "Mrk.1.15",
+   "text": "そしてこう言った。「時が満ちとる。そして、神さまの国が近づいた。悔い改めるんだ。そして、福音を信じるんだ。」",
+   "added": [],
+   "notes": [
+    "Jesus' words end at the end of this verse.",
+    "時 is the time God set, not clock time. The two verbs say that something has already happened and still stands now.",
+    "神さま here is the one God who made everything.",
+    "悔い改める is a turning of the whole person back to God, not only feeling sorry.",
+    "信じる here is trusting the good news, putting one's trust in it, not only agreeing that it is true (source brief, Mrk.1.15.u5)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Saying, the fulfilled time, the kingdom of God come near, and both commands joined by \"and\" are all there, with nothing added.",
+     "concern": "こう in こう言った frames the quotation and is not marked as added; a person may judge whether it should be."
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神さま is used, with a note that it is the one God.",
+     "concern": ""
+    },
+    {
+     "id": "CROSS-SIN-REPENT",
+     "answer": "悔い改めるんだ and 信じるんだ are plain commands to all who hear, not wishes or polite invitations.",
+     "concern": "Speakers should judge whether the んだ command is heard as a command and not as an explanation."
+    },
+    {
+     "id": "GOSPEL-KINGDOM",
+     "answer": "God's reign is the subject that comes near, and 福音 is the same word as in 1:14.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "πεπλήρωται: 満ちとる (the state that stands now) or 満ちた (has been fulfilled).",
+    "ἤγγικεν: 近づいた (has come near; the editor changed it from 近づいとる, which was heard as \"is still coming\") or 来とる (has arrived).",
+    "The imperatives: 悔い改めるんだ, 信じるんだ (plain home command) or 悔い改めなさい, 信じなさい (standard, gentler).",
+    "ὅτι is rendered as the opening of a direct quotation, not as reported speech."
+   ],
+   "term_map": [
+    {
+     "strong": "G4137",
+     "words_in_draft": [
+      "満ちとる"
+     ]
+    },
+    {
+     "strong": "G2540",
+     "words_in_draft": [
+      "時"
+     ]
+    },
+    {
+     "strong": "G1448",
+     "words_in_draft": [
+      "近づいた"
+     ]
+    },
+    {
+     "strong": "G0932",
+     "words_in_draft": [
+      "国"
+     ]
+    },
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神さま"
+     ]
+    },
+    {
+     "strong": "G3340",
+     "words_in_draft": [
+      "悔い改める"
+     ]
+    },
+    {
+     "strong": "G4100",
+     "words_in_draft": [
+      "信じる"
+     ]
+    },
+    {
+     "strong": "G2098",
+     "words_in_draft": [
+      "福音"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "καὶ (λέγων)",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "ὅτι",
+     "words_in_draft": "「"
+    },
+    {
+     "greek": "καὶ (ἤγγικεν)",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "καὶ (πιστεύετε)",
+     "words_in_draft": "そして"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "満ちとる",
+     "standard": "満ちている",
+     "reference": "F04",
+     "sure": "sourced",
+     "respectful_alternative": "none: the subject is the time, not God or Jesus",
+     "why": "とる gives the state that remains, which fits the Greek perfect."
+    },
+    {
+     "form": "悔い改めるんだ",
+     "standard": "悔い改めるのだ",
+     "reference": "F27",
+     "sure": "sourced",
+     "respectful_alternative": "none: the hearers are the subject",
+     "why": "The ん of んだ is kept, as the reference asks; the form is also standard speech and works as a plain command."
+    },
+    {
+     "form": "信じるんだ",
+     "standard": "信じるのだ",
+     "reference": "F27",
+     "sure": "sourced",
+     "respectful_alternative": "none: the hearers are the subject",
+     "why": "The ん of んだ is kept, as the reference asks; the form is also standard speech and works as a plain command."
+    }
+   ]
+  }
+ ]
+}

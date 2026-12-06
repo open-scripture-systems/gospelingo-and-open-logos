@@ -1,0 +1,46 @@
+{
+  "verses": [
+    {
+      "n": "1",
+      "back_translation": "Those are the things of that time. Jesus came from Nazareth in Galilee, and was baptized by John at the [River].",
+      "unclear_words": []
+    },
+    {
+      "n": "2",
+      "back_translation": "Then, at the place where he came up out of the water, I saw right away. The sky was torn open and a spirit came down on him like a dove.",
+      "unclear_words": []
+    },
+    {
+      "n": "3",
+      "back_translation": "Then a voice came from the sky. \"You are my child, [son] that I love, the one in whom I am pleased.\"",
+      "unclear_words": [
+      {
+        "word": "喜んどる",
+        "why": "Two meanings (pleased vs enjoying) or regional dialect"
+      }
+    ]
+  },
+    {
+      "n": "4",
+      "back_translation": "And right after that, a spirit drove [Jesus] out into the wilderness.",
+      "unclear_words": []
+    },
+    {
+      "n": "5",
+      "back_translation": "And he was there in that wilderness for forty days, being tempted by Satan. Also, he was with the beasts. And angels were serving him.",
+      "unclear_words": []
+    },
+    {
+      "n": "6",
+      "back_translation": "These are the things after John was handed over. Jesus came to Galilee and brought news of the kingdom of God.",
+      "unclear_words": []
+    },
+    {
+      "n": "7",
+      "back_translation": "And so, he said these things. \"The time is fulfilled. The kingdom of God has come near. Repent. And believe the good news.\"",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is the account of Jesus' baptism, temptation in the wilderness, and his initial preaching ministry as found in Matthew 3:13–17, 4:1–11, and Mark 1:9–11, with additional details matching Luke's version (Mark 1:14–15)."
+}

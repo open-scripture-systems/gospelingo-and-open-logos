@@ -1,0 +1,51 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "Those were the things that happened at that time. Jesus came from Nazareth in Galilee and was baptized by John in the river [river].",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "And immediately after coming up from the water, he saw the sky tearing open and a spirit descending like a dove on top of him.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "And a voice came from the sky saying. You are my beloved son. I am pleased with you.",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "dialect"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "back_translation": "And immediately after, the spirit drove [Jesus] out into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "And [Jesus] was there in the wilderness for forty days and was being tempted by Satan. He was also with the wild beasts. And angels served [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": 6,
+   "back_translation": "Now after John was handed over, Jesus came to Galilee and announced the good news of God's kingdom,",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "And he said this. The time is filling up. And the kingdom of God has come near. Repent and believe the good news.",
+   "unclear_words": [
+    {
+     "word": "満ちとる",
+     "why": "dialect"
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text matches the account of Jesus' baptism and temptation, followed by his initial ministry as described in the New Testament."
+}

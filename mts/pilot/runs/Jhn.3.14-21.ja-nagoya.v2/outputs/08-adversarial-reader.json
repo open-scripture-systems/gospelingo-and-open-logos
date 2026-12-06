@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "A man called the Son of Man has to be lifted up high, the way Moses lifted a snake in the wilderness. Anyone who trusts him will not be lost but will have life that lasts. God loved the world so much that he gave his one child, and he sent him to save the world, not to judge it. Whoever trusts is not judged, and whoever does not is already judged. Light has come, people loved the dark because their deeds were bad, and those who do bad things hate the light and stay away, while those who do the truth come to the light so it shows their deeds were done with God.",
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "2-3",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "2. それは、［人の子］を信じる人ならだれでも、滅びてまうんじゃなくて、永遠のいのちを持つためだ。 / 3. ... それは、［そのひとり子］を信じる人ならだれでも、滅びてまうんじゃなくて、永遠のいのちを持つためだ。",
+   "problem": "The same sentence is said twice in a row, once about 人の子 and once about そのひとり子. A listener hears a stutter or a mistake, and may think two different people are meant.",
+   "evidence": "Read aloud, line 2 and the end of line 3 are word for word the same except for the bracket. At a family table someone says 'you said that already'.",
+   "greek": "",
+   "rule": "Keep the number of times a word is repeated; a repeat that is not in the source reads as a copy error.",
+   "suggestion": "Check against the source that the sentence really occurs twice. If the split of verses causes it, merge or mark the repeat so a reader does not hear a loop."
+  },
+  {
+   "id": "F2",
+   "ref": "2-5",
+   "category": "unsayable",
+   "severity": "major",
+   "draft_words": "［人の子］ ［そのひとり子］ ［神さまの子］",
+   "problem": "Square brackets cannot be spoken. Read aloud, the added word is either dropped, which leaves 'believe' with no object, or the reader stumbles. The text is meant to be read aloud.",
+   "evidence": "Line 5 starts ［神さまの子］を信じる人は and a reader has to decide what to do with the brackets while speaking.",
+   "greek": "",
+   "rule": "Readable aloud without help; added words go in 全角角括弧 and are listed in added.",
+   "suggestion": "Keep the brackets for the checker only, and give a plain spoken version of the same line without them."
+  },
+  {
+   "id": "F3",
+   "ref": "1",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "モーセが荒れ野で蛇を高く上げたのと同じで",
+   "problem": "A snake lifted up high sounds like snake worship or a charm, which a person who thinks of many gods may take as a shrine object. The text never says why the snake was raised or that it healed people. Also 蛇 can stand for a lucky or a feared spirit in local belief.",
+   "evidence": "Nothing in the line links the snake to rescue, so a listener hears 'a man held up a snake' and then 'the Son must be held up like that'.",
+   "greek": "",
+   "rule": "Do not leave an image that can be heard as the opposite of its meaning.",
+   "suggestion": "Say in a note, or by a short added clause, that the raised snake was how people who were dying were saved. Do not change the image."
+  },
+  {
+   "id": "F4",
+   "ref": "1",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "人の子も、そんなふうに高く上げられなければならん",
+   "problem": "高く上げられる sounds like being honored or promoted, a good thing. A listener does not hear a death. 人の子 sounds like 'a person's child' and not a title. ならん alone can be heard as 'must not'.",
+   "evidence": "'Lifted up high' with 'must' sounds like someone being raised in rank, which is almost the opposite of the cross.",
+   "greek": "",
+   "rule": "Keep key terms as listed; may explain in notes who is speaking.",
+   "suggestion": "Keep the words and add a note that the lifting is a death on a cross, and that 人の子 is Jesus' own name for himself. Use なければならん in full so it is not heard as 'must not'."
+  },
+  {
+   "id": "F5",
+   "ref": "3",
+   "category": "tone-light",
+   "severity": "major",
+   "draft_words": "自分の子を、ひとり子をくれたんだ",
+   "problem": "くれる is what you say when you hand over a present or a snack. It makes the giving of a son sound casual, like a gift passed across a table, with no cost and no death. Also 自分の子を、ひとり子を puts two nouns side by side and a listener may hear two different children.",
+   "evidence": "A cousin could say 'he gave us his kid, like a souvenir'. 'そんなふうに世の中を愛したで' is also very light before such a heavy sentence.",
+   "greek": "",
+   "rule": "Serious and warm; no stage effect.",
+   "suggestion": "Use a heavier verb for giving up (差し出した or 与えた in plain form) and say 自分のひとり子 once."
+  },
+  {
+   "id": "F6",
+   "ref": "3",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "そんなふうに世の中を愛したで",
+   "problem": "そんなふうに points back to something said before, but nothing before it shows how. It sounds like 'that kind of way' with no way given, and 'loved the 世の中' sounds like loving society or the worldly life, not people. 愛したで joined to くれたんだ is a stack of two endings that a listener loses.",
+   "evidence": "Line 1 also uses そんなふうに for the snake. Two uses in three lines make the word empty.",
+   "greek": "",
+   "rule": "One breath per sentence; plain home speech.",
+   "suggestion": "Split into two sentences, and use 世の中の人 or add a note that the people of the world are meant. Say 'so much' (こんなに) if the Greek means degree."
+  },
+  {
+   "id": "F7",
+   "ref": "2-3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "永遠のいのち / 滅びてまう",
+   "problem": "永遠のいのち can be heard as never dying in this body, or as reincarnation and an endless wheel, which is a burden and not a gift for someone who thinks in karma. 滅びてまう with てまう sounds like 'ends up wrecked by accident', a mishap, not a loss with a cause.",
+   "evidence": "A listener who knows 輪廻 hears 'endless life' and asks 'why would I want that'. てまう is used for spilling a drink.",
+   "greek": "",
+   "rule": "Hears 神 as one of many gods unless told otherwise; てまう where the meaning has finality.",
+   "suggestion": "Keep the key term, and explain in a note that it is life with God that does not end. Check that てまう carries enough weight here, or use a plain 滅びる."
+  },
+  {
+   "id": "F8",
+   "ref": "4",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "世の中をさばくためじゃなくて",
+   "problem": "さばく is the word for gutting a fish, and ひとり子... 世の中をさばく sounds like 'to carve up the world'. In home speech 'sabaku' for judging is rare and heard as a court word.",
+   "evidence": "Said three times (4, 5, 6) so the fish sense gets a chance to come up at a table.",
+   "greek": "",
+   "rule": "Common words; readable aloud without help.",
+   "suggestion": "Consider 裁く with the kanji in the written text and a plain spoken word like 罪に定める if the key term list allows."
+  },
+  {
+   "id": "F9",
+   "ref": "5",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "信じとらん人は、もうさばかれとる。神さまのひとり子の名前を、信じとらんからだ。",
+   "problem": "Said by an older family member to a grown relative, this is a threat: 'you are already judged'. It lands as scolding, with no warmth. 名前を信じる is also odd: a listener hears 'believe the name', as if it were about a spelling or a charm.",
+   "evidence": "The harshest line in the text, and it follows right after the warm line about love.",
+   "greek": "",
+   "rule": "Serious and warm, not scolding.",
+   "suggestion": "Keep the content but soften the form, for example 信じん人は、もう自分で裁きの中におる, and note that 名前 means the person himself."
+  },
+  {
+   "id": "F10",
+   "ref": "6-7",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "悪いことをしとる人はだれでも、光を憎むからだ / その人たちの行いが、悪かったからだ",
+   "problem": "'Everyone who does bad things hates the light' is heard as a charge against the listener, or against a neighbor. Someone who wants to use the text wrongly can point it at a person: 'you hate the light'. 光よりも闇のほうを愛した sounds like they chose evil on purpose.",
+   "evidence": "No line shows a way back, so a church visitor hears 'bad people stay away from God' and feels shut out.",
+   "greek": "",
+   "rule": "Do not turn a statement about people into a verdict on a person.",
+   "suggestion": "Keep the Greek force but use a general voice (そういう人は) and avoid a direct 'you' reading."
+  },
+  {
+   "id": "F11",
+   "ref": "6",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "光が世の中に来とる",
+   "problem": "Who or what the light is is not said. A listener hears a plain lamp or the sun coming into town, or a spirit. 来とる (is here now) also lets a listener ask who brought it. Nothing ties the light to the Son.",
+   "evidence": "The preceding lines are about the Son and God, then 光 appears with no link.",
+   "greek": "",
+   "rule": "Keep images of light and darkness; may explain who is speaking and who is meant in notes.",
+   "suggestion": "Keep 光 as is and add in a note that the light is Jesus. Do not replace the image."
+  },
+  {
+   "id": "F12",
+   "ref": "7-8",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "真理を行う人 / 暴かれんように / 神さまにあって行われたもの",
+   "problem": "真理を行う is a written phrase that nobody says at home, and 行う for truth sounds like 'practice a doctrine'. 暴かれん is a news word for exposing a crime. 神さまにあって is church talk that a listener hears as 'in the presence of' or 'by the gods' and not as done in union with God. This line also leans on 'plain home speech' least.",
+   "evidence": "Line 8 is the longest sentence and has three written words, so it cannot be said in one breath.",
+   "greek": "",
+   "rule": "Sentences that can be said in one breath; common words; plain home speech.",
+   "suggestion": "Use a home phrase for 'one who lives by the truth', for example 本当のことのとおりに生きとる人, and split line 8 into two sentences."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "Those were the things that happened at that time. Jesus came from Nazareth in Galilee and was baptized by John in the [river].",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "And immediately, as he was coming up out of the water, he saw the sky tearing open and saw the spirit come down on him like a dove.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "And a voice came from heaven, \"You are my beloved son. I am pleased with you.\"",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "dialect"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "And immediately, the spirit drove [Jesus] out into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "And [Jesus] was in that wilderness for forty days and was being tempted by Satan. He was also with the wild beasts. And angels served [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": "6",
+   "back_translation": "Now, after John was handed over, Jesus came to Galilee.",
+   "unclear_words": []
+  },
+  {
+   "n": "7",
+   "back_translation": "And he said, \"The time is coming. And the kingdom of God is approaching. Repent. And believe the gospel.\"",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is the opening account of Jesus' ministry and baptism from Matthew 3:13-17 and Mark 1:9-11, with verses 6-7 appearing to be a summary or parallel account of the subsequent proclamation."
+}

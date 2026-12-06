@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Moses once lifted up a snake in the wilderness, and in the same way the Son of Man has to be lifted up. Whoever trusts him will not be lost but will have life that does not end. God loved the world so much that he gave his only son, and he sent him not to condemn the world but to save it. Whoever trusts is not judged, and whoever does not trust is already judged. The judging is this: light has come, people loved the dark because their deeds were bad, and those who do bad hate the light so it will not show them up, while those who do the truth come to the light.",
+ "findings": [
+  {
+   "id": "f1",
+   "ref": "3",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "神さまはそうやって世の中を愛したんだ",
+   "problem": "そうやって points at nothing the listener has just heard. It sounds like God loved the world by some method, not that he loved it this much. The line carries the center of the passage and its force is lost.",
+   "evidence": "A listener asks 'そうやってって、どうやって?' because the only thing before it is the snake lifted up in verse 1, so the love seems tied to the snake.",
+   "greek": "houtos ... hoste: so much that",
+   "rule": "keep the meaning of degree, say what the text says without a pointer that has no target",
+   "suggestion": "Say the degree plainly, for example 神さまは世の中を、それほどまでに愛した。"
+  },
+  {
+   "id": "f2",
+   "ref": "1",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "モーセが荒れ野で蛇を上げたように",
+   "problem": "In Japan the snake is a sacred or luck-bringing animal (白蛇, 弁天さま). A listener hears a snake being raised up and worshipped, and the passage looks like it praises a snake.",
+   "evidence": "A grandmother who keeps a white snake charm hears 蛇を上げる as an offering to a snake spirit. No line says it was a bronze snake that healed those who looked.",
+   "greek": "ton ophin en te eremo: the snake in the wilderness",
+   "rule": "may_explain_in_notes; added words go in full-width brackets",
+   "suggestion": "Keep 蛇 but give the reason in a bracketed addition or a note, that Moses lifted it on a pole so people who looked at it lived."
+  },
+  {
+   "id": "f3",
+   "ref": "1,2",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "人の子も、そうやって上げられる",
+   "problem": "人の子 sounds like 'a person's child' or 'somebody's kid'. 上げられる sounds like being raised up in honor or being lifted into the air, not being put on a cross. A cousin would joke that it sounds like a toddler being held up.",
+   "evidence": "The bracket ［人の子］ in verse 2 is spoken aloud as the same plain words, so a listener cannot tell it is a title.",
+   "greek": "ho huios tou anthropou hypsothenai",
+   "rule": "key terms as listed; may explain in notes who is speaking",
+   "suggestion": "Keep the term but add a bracketed pointer that this is Jesus speaking of himself, and note that lifted up means on the cross and also in glory."
+  },
+  {
+   "id": "f4",
+   "ref": "3",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "自分の子を、ひとり子を、与えた",
+   "problem": "与えた is the word for giving a gift or handing over. A listener may hear that God gave his child away, like giving up a child, with no hint of cost or death. The doubled 自分の子を、ひとり子を also sounds like a stammer at a table.",
+   "evidence": "The pause after 子を, then ひとり子を, reads aloud as a person correcting himself.",
+   "greek": "ton huion ton monogene edoken",
+   "rule": "keep the number of times a word is repeated",
+   "suggestion": "Keep the repeat, but join it so it is one breath, and mark with a note that 与えた here means given up to death."
+  },
+  {
+   "id": "f5",
+   "ref": "5,6",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "さばかれん。けど、信じん人は、もうさばかれとる ... そのさばきというのは",
+   "problem": "さばき sounds like a court sentence or a punishment, not a verdict. Said at home, 'もうさばかれとる' sounds like 'he is already condemned', which is harsh and fits a scolding parent.",
+   "evidence": "A listener hears 信じん人は、もうさばかれとる as 'you who do not believe are already damned', said to him.",
+   "greek": "krinein, krisis",
+   "rule": "tone: serious and warm, not scolding",
+   "suggestion": "Hold the word but keep the tone even, and say once in a note that さばき here means the verdict that is made clear by what a person does with the light."
+  },
+  {
+   "id": "f6",
+   "ref": "3,4",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "世の中",
+   "problem": "世の中 means society or the way the world goes, as in 世の中は厳しい. A listener hears that God loved society, or the times, not people. 世の中を送る・救う also sounds odd for a thing that is not a person.",
+   "evidence": "世の中が［神さまの子］を通して救われる sounds like the age gets rescued, not people.",
+   "greek": "kosmos",
+   "rule": "key terms as listed (preface P3)",
+   "suggestion": "If the key term list allows it, keep 世の中 and give the meaning 'all the people in it' in a note."
+  },
+  {
+   "id": "f7",
+   "ref": "all",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さま",
+   "problem": "神さま with さま is how people speak of any kami: a shrine god, an ancestor, a field god. Without explanation the listener hears one of many gods, and 神さまの子 sounds like a child of a shrine god, like a local deity's child.",
+   "evidence": "In verse 4, 神さまが自分の子を世の中に送った sounds like a god sending a son to people, as in folk tales.",
+   "greek": "ho theos",
+   "rule": "may_explain_in_notes that 神さま here is the one God who made everything",
+   "suggestion": "Say it in the note, and consider one early bracketed addition in verse 3."
+  },
+  {
+   "id": "f8",
+   "ref": "7",
+   "category": "tone-harsh",
+   "severity": "minor",
+   "draft_words": "自分の行いが、あばかれんようにだ",
+   "problem": "あばく is used for digging up graves and exposing scandals (秘密をあばく). A listener hears people hiding crimes, and the line sounds like a newspaper headline, not like a quiet home.",
+   "evidence": "'あばかれん' sounds like 'so it will not be exposed', shamefully, as a scandal.",
+   "greek": "elegchthe: be exposed, shown up",
+   "rule": "readable aloud without help; common words",
+   "suggestion": "Use a common word such as 明るみに出されんように."
+  },
+  {
+   "id": "f9",
+   "ref": "8",
+   "category": "unsayable",
+   "severity": "major",
+   "draft_words": "真理を行う人は ... 神さまにあって行われたものだと",
+   "problem": "真理を行う is book talk that nobody says at a table; 神さまにあって行われた is a translation form with no home use, and a listener cannot tell who did the deed: the person or God. The last line cannot be said in one breath.",
+   "evidence": "A grandmother hears 行われた as passive and asks 'who did it?'",
+   "greek": "poion ten aletheian; en theo eirgasmena",
+   "rule": "sentences that can be said in one breath; common kanji",
+   "suggestion": "Say it with the person as doer, and show that God works through it, in a note or bracket."
+  },
+  {
+   "id": "f10",
+   "ref": "6",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "自分たちの行いが悪かったで",
+   "problem": "で at the end of a clause is the West Mikawa 'because', but a listener may hear it as the sentence-final で, an emphatic address as in 'that's how it is, you know', which turns the reason into a claim aimed at the hearer.",
+   "evidence": "光より、闇のほうを愛した。自分たちの行いが悪かったで。 stops on で and sounds like a remark thrown out.",
+   "greek": "en gar auton ponera ta erga",
+   "rule": "dialect_strength light; keep grammar people really use",
+   "suggestion": "Use からだ, as in the other verses, or put the reason before the claim."
+  },
+  {
+   "id": "f11",
+   "ref": "2,3",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "滅びるんじゃなくて、永遠のいのちを持つ",
+   "problem": "滅びる sounds like a country or a species dying out, not a person. 永遠のいのち sounds like Buddhist rebirth, or like a pill that stops aging, and a listener thinking of karma hears a cycle.",
+   "evidence": "A family member jokes 永遠のいのち sounds like a health supplement.",
+   "greek": "apoletai; zoen aionion",
+   "rule": "key terms as listed",
+   "suggestion": "Keep the terms, with a note that this is life with God that does not end, not rebirth."
+  },
+  {
+   "id": "f12",
+   "ref": "2,3",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "それは、［そのひとり子］を信じる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。",
+   "problem": "Verse 2 and verse 3 end with exactly the same clause, and the repeat plus the brackets, read aloud, sounds like a ledger or a legal clause. A cousin would say it back as a joke, and the brackets cannot be said.",
+   "evidence": "Spoken, the line is a long chain of 〜んじゃなくて ... 〜ためだ with no pause, twice.",
+   "greek": "hina pas ho pisteuon ... echei zoen aionion",
+   "rule": "keep the number of times a word is repeated; one breath",
+   "suggestion": "Keep both, but cut each sentence so it can be spoken in two breaths."
+  }
+ ]
+}

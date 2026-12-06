@@ -1,0 +1,491 @@
+{
+ "units": [
+  {
+   "id": "Mrk.1.9.u1",
+   "ref": "Mrk.1.9",
+   "greek": "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις",
+   "meaning": "And it happened in those days: a narrative opener that ties this scene to the time of John's preaching and baptizing told just before.",
+   "must_keep": [
+    "the time link 'in those days' (the days of John's work), not a vague 'once upon a time'",
+    "the opening 'and it happened' marks the start of a new event in an ongoing story"
+   ]
+  },
+  {
+   "id": "Mrk.1.9.u2",
+   "ref": "Mrk.1.9",
+   "greek": "ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας",
+   "meaning": "Jesus came from Nazareth, a town in Galilee.",
+   "must_keep": [
+    "Jesus is the one who comes (aorist, a single real movement)",
+    "both place names: the town Nazareth and the region Galilee it belongs to",
+    "the verb 'came' (ἦλθεν), which returns in 1.14 when Jesus comes into Galilee"
+   ]
+  },
+  {
+   "id": "Mrk.1.9.u3",
+   "ref": "Mrk.1.9",
+   "greek": "καὶ ἐβαπτίσθη ὑπὸ Ἰωάννου εἰς τὸν Ἰορδάνην",
+   "meaning": "and he was baptized by John in (or into) the Jordan river.",
+   "must_keep": [
+    "passive voice: Jesus receives baptism, John is the one who baptizes (ὑπό, 'by')",
+    "John named as the agent",
+    "the place: the Jordan river, with the water setting that 1.10 picks up ('coming up from the water')"
+   ]
+  },
+  {
+   "id": "Mrk.1.10.u1",
+   "ref": "Mrk.1.10",
+   "greek": "καὶ εὐθὺς ἀναβαίνων ἀπὸ τοῦ ὕδατος",
+   "meaning": "and immediately, as he was coming up out of the water,",
+   "must_keep": [
+    "εὐθὺς 'immediately': the sudden pace, the first of two in this passage (again in 1.12)",
+    "present participle: the vision happens while he is still coming up, not after he has left the water",
+    "upward movement (ἀνα-), set against the Spirit's downward movement (κατα-) in the same verse"
+   ]
+  },
+  {
+   "id": "Mrk.1.10.u2",
+   "ref": "Mrk.1.10",
+   "greek": "εἶδεν σχιζομένους τοὺς οὐρανοὺς",
+   "meaning": "he saw the heavens being torn open.",
+   "must_keep": [
+    "σχίζω is a violent word: tear, rip, split, not a gentle 'open'",
+    "present participle: the tearing is seen as it is happening",
+    "passive with no agent named: the heavens are torn, the text does not say by whom",
+    "'heavens' is plural in the Greek, and the same word returns in 1.11 as the source of the voice",
+    "he (Jesus) is the one who sees"
+   ]
+  },
+  {
+   "id": "Mrk.1.10.u3",
+   "ref": "Mrk.1.10",
+   "greek": "καὶ τὸ πνεῦμα ὡσεὶ περιστερὰν καταβαῖνον ἐπ᾽ αὐτόν",
+   "meaning": "and the Spirit, like a dove, coming down upon him.",
+   "must_keep": [
+    "'the Spirit' with the article: a definite, known Spirit, not 'a spirit' or 'some breath'",
+    "the comparison word ὡσεὶ ('like, as'): the Spirit is compared to a dove, not said to be a bird",
+    "the dove image itself",
+    "downward movement onto Jesus (ἐπ᾽ αὐτόν), matching his upward movement",
+    "the Spirit here is the same Spirit who acts in 1.12"
+   ]
+  },
+  {
+   "id": "Mrk.1.11.u1",
+   "ref": "Mrk.1.11",
+   "greek": "καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν",
+   "meaning": "and a voice came out of the heavens.",
+   "must_keep": [
+    "the voice comes 'out of' (ἐκ) the heavens just torn open in 1.10",
+    "the speaker is not named; the speech itself shows who speaks ('my Son')",
+    "a real voice, an event, not a feeling or impression"
+   ]
+  },
+  {
+   "id": "Mrk.1.11.u2",
+   "ref": "Mrk.1.11",
+   "greek": "σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός",
+   "meaning": "You are my Son, the beloved one.",
+   "must_keep": [
+    "spoken directly to Jesus in the second person ('you'), with an emphatic σύ",
+    "present tense 'are': a statement of who he is",
+    "'my Son' with the article: the Son, a title of identity, not 'a son' or 'a godly man'",
+    "'beloved' with its own article: the beloved one, a weighty word, not 'dear' as a mere endearment",
+    "the speaker calls Jesus 'my' Son: Father and Son both present as persons, with the Spirit in 1.10"
+   ]
+  },
+  {
+   "id": "Mrk.1.11.u3",
+   "ref": "Mrk.1.11",
+   "greek": "ἐν ᾧ εὐδόκησα",
+   "meaning": "in whom I am well pleased (or: in whom I have taken delight, on whom I have set my favor).",
+   "must_keep": [
+    "the speaker's own delight and approval directed at the Son",
+    "first person 'I': the voice speaks of itself",
+    "the relative 'whom' points back to the Son, so the pleasure rests on his person"
+   ]
+  },
+  {
+   "id": "Mrk.1.12.u1",
+   "ref": "Mrk.1.12",
+   "greek": "Καὶ εὐθὺς τὸ πνεῦμα αὐτὸν ἐκβάλλει εἰς τὴν ἔρημον.",
+   "meaning": "And immediately the Spirit drives him out into the wilderness.",
+   "must_keep": [
+    "εὐθὺς 'immediately' again, the second in the passage",
+    "the Spirit is the one who acts; Jesus is the one moved",
+    "ἐκβάλλω is a strong word: drive out, throw out, send out with force (the same verb Mark uses for casting out demons)",
+    "present tense in a past story: a vivid 'drives', not a flat 'led'",
+    "'the wilderness' (ἔρημος), the empty, uninhabited land, a word repeated in 1.13"
+   ]
+  },
+  {
+   "id": "Mrk.1.13.u1",
+   "ref": "Mrk.1.13",
+   "greek": "καὶ ἦν ἐκεῖ ἐν τῇ ἐρήμῳ ἡμέρας τεσσεράκοντα",
+   "meaning": "and he was there in the wilderness forty days.",
+   "must_keep": [
+    "the number forty, kept as a number of days",
+    "imperfect 'was': an ongoing stay over the whole period",
+    "'there' and 'in the wilderness' both mark the place (ἐκεῖ is in Byz, absent from several other editions)",
+    "the word 'wilderness' repeated from 1.12"
+   ]
+  },
+  {
+   "id": "Mrk.1.13.u2",
+   "ref": "Mrk.1.13",
+   "greek": "πειραζόμενος ὑπὸ τοῦ σατανᾶ",
+   "meaning": "being tempted (or tested) by Satan.",
+   "must_keep": [
+    "present participle: the testing goes on over the period, not one moment",
+    "passive: Jesus is the one tested, Satan is the agent (ὑπό, 'by')",
+    "Satan named as a real personal adversary, with the article ('the Satan'), not an abstraction like 'evil' or 'temptation'"
+   ]
+  },
+  {
+   "id": "Mrk.1.13.u3",
+   "ref": "Mrk.1.13",
+   "greek": "καὶ ἦν μετὰ τῶν θηρίων",
+   "meaning": "and he was with the wild animals.",
+   "must_keep": [
+    "θηρία are wild beasts, not domestic animals or 'creatures' in general",
+    "'with' (μετά): Jesus is among them; the text does not say they attack him or that they are tame",
+    "a second 'he was' (ἦν), parallel to the first in this verse"
+   ]
+  },
+  {
+   "id": "Mrk.1.13.u4",
+   "ref": "Mrk.1.13",
+   "greek": "καὶ οἱ ἄγγελοι διηκόνουν αὐτῷ",
+   "meaning": "and the angels were serving him.",
+   "must_keep": [
+    "'the angels' are real beings, plural, named with the article",
+    "imperfect: ongoing or repeated serving, not a single act",
+    "διακονέω is serving, waiting on, caring for (it can include providing food); Jesus is the one served"
+   ]
+  },
+  {
+   "id": "Mrk.1.14.u1",
+   "ref": "Mrk.1.14",
+   "greek": "μετὰ δὲ τὸ παραδοθῆναι τὸν Ἰωάννην",
+   "meaning": "Now after John was handed over (put in custody),",
+   "must_keep": [
+    "the time order: what follows happens after John's handing over",
+    "δέ marks a turn to a new stage of the story",
+    "παραδίδωμι 'hand over, deliver up': John is handed over to others; passive with no agent named",
+    "John named again, the same John who baptized Jesus in 1.9"
+   ]
+  },
+  {
+   "id": "Mrk.1.14.u2",
+   "ref": "Mrk.1.14",
+   "greek": "ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν",
+   "meaning": "Jesus came into Galilee.",
+   "must_keep": [
+    "the verb 'came' (ἦλθεν), echoing 1.9 where Jesus came from Nazareth of Galilee",
+    "Galilee named again as a real region: he returns to where he came from",
+    "Jesus is the subject"
+   ]
+  },
+  {
+   "id": "Mrk.1.14.u3",
+   "ref": "Mrk.1.14",
+   "greek": "κηρύσσων τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ",
+   "meaning": "proclaiming the good news of the kingdom of God.",
+   "must_keep": [
+    "κηρύσσω: to announce publicly as a herald, not to discuss or teach privately",
+    "present participle: proclaiming as he goes, ongoing",
+    "εὐαγγέλιον is good news, an announcement of something that has happened or is happening, not advice",
+    "'kingdom of God': God's own reign, God the one Creator (τῆς βασιλείας is in Byz; several editions read 'the good news of God')",
+    "'good news' and 'kingdom of God' both return in 1.15"
+   ]
+  },
+  {
+   "id": "Mrk.1.15.u1",
+   "ref": "Mrk.1.15",
+   "greek": "καὶ λέγων ὅτι",
+   "meaning": "and saying: (introduces the words of his proclamation).",
+   "must_keep": [
+    "a second participle parallel to 'proclaiming': the saying is the content of the proclamation",
+    "Jesus is the speaker of what follows, and the speech closes at the end of 1.15"
+   ]
+  },
+  {
+   "id": "Mrk.1.15.u2",
+   "ref": "Mrk.1.15",
+   "greek": "πεπλήρωται ὁ καιρὸς",
+   "meaning": "The time is fulfilled: the appointed time has been filled up and has now come.",
+   "must_keep": [
+    "perfect tense: a completed fulfilment whose result stands now",
+    "passive 'has been fulfilled': the time is brought to fullness, not by human effort",
+    "καιρός is a decisive, appointed time, not just clock time or a season of the year"
+   ]
+  },
+  {
+   "id": "Mrk.1.15.u3",
+   "ref": "Mrk.1.15",
+   "greek": "καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ",
+   "meaning": "and the kingdom of God has come near.",
+   "must_keep": [
+    "perfect tense: the coming near has happened and its result is present now",
+    "the kingdom is the subject that moves: God's reign approaches, people do not build it",
+    "'of God': it is God's own reign",
+    "'kingdom of God' repeated from 1.14"
+   ]
+  },
+  {
+   "id": "Mrk.1.15.u4",
+   "ref": "Mrk.1.15",
+   "greek": "μετανοεῖτε",
+   "meaning": "Repent: turn around, change your whole mind and way back to God.",
+   "must_keep": [
+    "an imperative: a command, not a suggestion or wish",
+    "second person plural: addressed to all the hearers",
+    "present tense: a turning to begin and keep living in",
+    "the full weight of repentance, a turning of the whole person, not regret or a change of opinion"
+   ]
+  },
+  {
+   "id": "Mrk.1.15.u5",
+   "ref": "Mrk.1.15",
+   "greek": "καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ",
+   "meaning": "and believe in the good news (put your trust in it).",
+   "must_keep": [
+    "a second imperative, joined to 'repent' by 'and': two commands, both kept",
+    "second person plural, present tense",
+    "πιστεύω is trust and faith, not only agreeing that something is true",
+    "the object is 'the good news', the same word as in 1.14"
+   ]
+  }
+ ],
+ "ambiguities": [
+  {
+   "ref": "Mrk.1.9",
+   "greek": "εἰς τὸν Ἰορδάνην",
+   "readings": [
+    "'in the Jordan': εἰς used with the sense of ἐν, giving the place of the baptism",
+    "'into the Jordan': movement into the water as part of the act of baptism"
+   ]
+  },
+  {
+   "ref": "Mrk.1.10",
+   "greek": "εἶδεν",
+   "readings": [
+    "Jesus saw: the subject carries on from 'Jesus' in 1.9 and the nominative participle ἀναβαίνων, so the vision is told from his side",
+    "the verb itself names no subject, so a reader may ask whether others saw too; the Greek states only that 'he' saw"
+   ]
+  },
+  {
+   "ref": "Mrk.1.10",
+   "greek": "ὡσεὶ περιστερὰν",
+   "readings": [
+    "the Spirit came down in the manner a dove comes down (the comparison is with the movement)",
+    "the Spirit came down in a form like a dove (the comparison is with what was seen)"
+   ]
+  },
+  {
+   "ref": "Mrk.1.10",
+   "greek": "ἐπ᾽ αὐτόν",
+   "readings": [
+    "upon him: coming to rest on him",
+    "toward him / onto him: the direction of the descent"
+   ]
+  },
+  {
+   "ref": "Mrk.1.11",
+   "greek": "ὁ υἱός μου ὁ ἀγαπητός",
+   "readings": [
+    "my beloved Son: 'beloved' describes the Son",
+    "my Son, the Beloved: 'the beloved' as a second title standing beside 'my Son'",
+    "ἀγαπητός with the sense 'only, dearly loved' as of an only son"
+   ]
+  },
+  {
+   "ref": "Mrk.1.11",
+   "greek": "ἐν ᾧ εὐδόκησα",
+   "readings": [
+    "'in whom I am well pleased': the aorist read as a present state of delight",
+    "'in whom I took delight / whom I have chosen': the aorist read as a past act of favor or choosing"
+   ]
+  },
+  {
+   "ref": "Mrk.1.12",
+   "greek": "ἐκβάλλει",
+   "readings": [
+    "drives out, forces out: the strong, compelling sense of the verb",
+    "sends out: a milder sense the verb can also carry"
+   ]
+  },
+  {
+   "ref": "Mrk.1.13",
+   "greek": "ἡμέρας τεσσεράκοντα πειραζόμενος",
+   "readings": [
+    "'forty days' goes with 'he was there': he stayed forty days, and was tempted during that time",
+    "'forty days' goes with 'being tempted': the tempting went on throughout the forty days"
+   ]
+  },
+  {
+   "ref": "Mrk.1.13",
+   "greek": "πειραζόμενος",
+   "readings": [
+    "being tempted: enticed toward wrong",
+    "being tested: put to the proof"
+   ]
+  },
+  {
+   "ref": "Mrk.1.13",
+   "greek": "ἦν μετὰ τῶν θηρίων",
+   "readings": [
+    "with the wild animals as a danger around him",
+    "with the wild animals at peace with him",
+    "simply a statement of where he was; the Greek says only 'with'"
+   ]
+  },
+  {
+   "ref": "Mrk.1.13",
+   "greek": "οἱ ἄγγελοι διηκόνουν αὐτῷ",
+   "readings": [
+    "the angels were serving him throughout the forty days",
+    "the angels served him at the end of the testing",
+    "the serving includes providing food",
+    "the serving is care and help in general"
+   ]
+  },
+  {
+   "ref": "Mrk.1.14",
+   "greek": "παραδοθῆναι",
+   "readings": [
+    "was arrested / put in prison: John handed over to the authorities",
+    "was handed over / delivered up: the bare passive, without naming who handed him over"
+   ]
+  },
+  {
+   "ref": "Mrk.1.14",
+   "greek": "τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ",
+   "readings": [
+    "the good news about the kingdom of God (the kingdom is the content)",
+    "the good news that belongs to or comes from God's kingdom"
+   ]
+  },
+  {
+   "ref": "Mrk.1.14",
+   "greek": "βασιλεία",
+   "readings": [
+    "reign, kingship: God ruling as king",
+    "kingdom, realm: the domain where God rules"
+   ]
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "λέγων ὅτι",
+   "readings": [
+    "ὅτι introduces his words directly, as a quotation (no English 'that' needed)",
+    "ὅτι introduces reported speech: 'saying that the time is fulfilled'"
+   ]
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "πεπλήρωται ὁ καιρὸς",
+   "readings": [
+    "the appointed time has been fulfilled (what was promised is now coming to pass)",
+    "the time is complete, the waiting period is over"
+   ]
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "ἤγγικεν",
+   "readings": [
+    "has come near: close at hand, about to arrive",
+    "has arrived: is here now"
+   ]
+  },
+  {
+   "ref": "Mrk.1.15",
+   "greek": "πιστεύετε ἐν τῷ εὐαγγελίῳ",
+   "readings": [
+    "believe in the good news: the good news is what is trusted",
+    "believe on the basis of the good news, or in the sphere of the good news"
+   ]
+  },
+  {
+   "ref": "Mrk.1.14",
+   "greek": "μετὰ δὲ",
+   "readings": [
+    "'Now after' or 'And after': δέ as a plain transition to a new stage",
+    "'But after': δέ with a light contrast between John's ending and Jesus' beginning"
+   ]
+  }
+ ],
+ "easily_lost": [
+  {
+   "ref": "Mrk.1.10",
+   "what": "σχιζομένους is 'being torn, ripped open', a violent and vivid word; it is often smoothed to 'opened' or 'parted'."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "what": "εὐθύς 'immediately' appears in 1.10 and again in 1.12 on purpose (it is typical of this author and sets the pace); one or both are often dropped or varied."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "what": "The up and down movement: Jesus comes up (ἀναβαίνων) as the Spirit comes down (καταβαῖνον). Translations that use unrelated verbs lose the pairing."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "what": "'Heavens' is plural in 1.10 and 1.11, and the same heavens that are torn are the source of the voice; the link is lost if two different words are used."
+  },
+  {
+   "ref": "Mrk.1.12",
+   "what": "The same πνεῦμα who came down on Jesus in 1.10 is the one who drives him out in 1.12; using different words for 'Spirit', or reducing it to 'a spirit' or 'his spirit', breaks the link and the Spirit's personhood."
+  },
+  {
+   "ref": "Mrk.1.12",
+   "what": "ἐκβάλλει is forceful ('drives out', the verb used for casting out demons) and is in the present tense; it is often softened to 'led' and flattened into a plain past."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "what": "'Wilderness' (ἔρημος) appears in 1.12 and 1.13; 'he was' (ἦν) is said twice in 1.13; the three clauses of 1.13 (tested by Satan, with the wild animals, served by angels) are often merged or shortened."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "what": "The imperfect διηκόνουν (ongoing serving) and the present participle πειραζόμενος (ongoing testing) are often rendered as single completed acts."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "what": "The emphatic σύ ('you yourself') and the two articles in ὁ υἱός μου ὁ ἀγαπητός ('my Son, the beloved') are often smoothed into a plain 'my dear son', which loses the title weight."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "what": "Edition difference: Byz reads ἐν ᾧ ('in whom'); several other editions read ἐν σοί ('in you'). A rendering drawn from another edition may silently change the person addressed."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "what": "ἦλθεν 'came' and 'Galilee' appear in 1.9 and again in 1.14, framing the passage: he came from Galilee to be baptized, and comes back into Galilee to proclaim. Varying the verb or dropping the place hides the frame."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "what": "παραδοθῆναι is 'handed over', a word with weight in this Gospel; it is often reduced to 'arrested' or 'put in prison', losing the bare 'handed over'."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "what": "Edition difference: Byz has τῆς βασιλείας ('the good news of the kingdom of God'); several other editions read 'the good news of God'. A rendering must not drop 'kingdom' here when working from Byz."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "what": "'Good news' (εὐαγγέλιον) and 'kingdom of God' each appear in 1.14 and again in 1.15; using a different word the second time hides that the proclamation and the command are about the same news."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "what": "The two perfect tenses (πεπλήρωται, ἤγγικεν) state something already done whose result stands now; they are often turned into a future ('will come', 'is about to be') or a vague present."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "what": "The two commands μετανοεῖτε and πιστεύετε are plural present imperatives joined by 'and'; renderings often soften them into invitations or polite wishes, or drop one."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "what": "The two participles κηρύσσων ('proclaiming') and λέγων ('saying') belong together: 1.15 gives the words of the proclamation in 1.14. Splitting them into unrelated sentences loses that the speech is the proclamation."
+  },
+  {
+   "ref": "Mrk.1.9",
+   "what": "Καὶ ἐγένετο ('and it happened') with 'in those days' is a narrative opener tying the scene to John's time; it is often dropped entirely, losing the time link."
+  }
+ ]
+}

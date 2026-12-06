@@ -41,6 +41,24 @@ def final_as_draft(src, out, when=None):
     return out
 
 
+def same_draft(src, out, when=None):
+    """A run folder that starts from the first draft of the run src (its source brief and its drafter's answer, as they were), so the
+    roles after the drafter can be run again with today's prompts and checks: for example editor version 2 and the number and name
+    checks (mts/pilot/RERUN-V2.md)."""
+    if os.path.exists(out):
+        raise ValueError('%s exists' % out)
+    man = pl.load(os.path.join(src, 'run.json'))
+    name = os.path.basename(os.path.normpath(src))
+    pl.dump(dict({k: v for k, v in man.items() if k != 'deviation'}, copied_from=name, label='RERUN. ' + man['label']), os.path.join(out, 'run.json'))
+    for rid in ('source-reader', 'drafter'):
+        data = pl.output(src, rid)
+        pl.dump(data, pl.output_path(out, rid))
+        pl.log(out, {'role': rid, 'version': pl.role(rid)['version'], 'type': 'script', 'author': 'mts/control.py', 'timestamp': when or pl.now(),
+                     'accepted': True, 'problems': [], 'note': 'copied from %s, the %s as it was there' % (name, 'first draft' if rid == 'drafter' else 'source brief'),
+                     'output_sha256': pl.sha(json.dumps(data, ensure_ascii=False, sort_keys=True))})
+    return out
+
+
 def summary(run):
     """Findings of the checking roles and the script, by role and by severity (or by kind where a role gives no severity), the
     accuracy checker's unit statuses, and the script's counts."""
@@ -78,11 +96,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('final-as-draft'); p.add_argument('src'); p.add_argument('out')
+    p = sub.add_parser('same-draft'); p.add_argument('src'); p.add_argument('out')
     p = sub.add_parser('compare'); p.add_argument('control'); p.add_argument('final')
     p = sub.add_parser('bench'); p.add_argument('run'); p.add_argument('target')
     a = ap.parse_args(argv)
     if a.cmd == 'final-as-draft':
         print(final_as_draft(a.src, a.out))
+    elif a.cmd == 'same-draft':
+        print(same_draft(a.src, a.out))
     elif a.cmd == 'bench':
         print('%d verses written' % bench(a.run, a.target))
     else:

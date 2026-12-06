@@ -1,0 +1,66 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up a serpent in the wilderness, so the Son of Man must be lifted up in that way.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that everyone who believes in the [Son of Man] will not perish, but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "滅びるんじゃなくて",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "That is also because God loved the world in that way. So, He gave His own son, a one-and-only son. That is so that everyone who believes in [that one-and-only son] will not perish, but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "ひとり子",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "That is also because God sent His own son into the world not to judge the world, but so that the world might be saved through [God's son].",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in [God's son] will not be judged. But whoever does not believe is already judged, because they do not believe in the name of God's one-and-only son.",
+   "unclear_words": []
+  },
+  {
+   "n": "6",
+   "back_translation": "So, that judgment means this. Light came into the world. And people loved darkness more than light. Their deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "愛した",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "That is also because people who do evil things hate light and do not come to the light, so that their deeds might be exposed.",
+   "unclear_words": [
+    {
+     "word": "あばかれん",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But people who do truth come to the light, so that their deeds might be clearly seen as having been done by God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a translation of John 3:14-21, but the Japanese uses modern dialect and some non-standard phrasing (e.g., 'n' endings, 'tohan' for 'did'), which affects the literalness of the translation."
+}

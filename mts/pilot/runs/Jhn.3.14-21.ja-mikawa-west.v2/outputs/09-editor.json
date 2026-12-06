@@ -1,0 +1,850 @@
+{
+ "decisions": [
+  {
+   "finding": "shape-and-terms-1",
+   "decision": "fixed",
+   "reason": "The key-term list gives πονηρός as 悪（悪だった）, and the draft says 悪かった. Smallest change: 悪かったで becomes 悪だったで in 3:19 (P3). Record of 3:19 brought up to date: term_map G4190, the γὰρ link, the dialect form, the note and the uncertain line now say 悪だったで."
+  },
+  {
+   "finding": "shape-and-terms-2",
+   "decision": "fixed",
+   "reason": "The count of πονηρός was 0 because 悪かった did not match the key term. After the same edit (悪だったで), πονηρός is said once, as in the Greek (P4)."
+  },
+  {
+   "finding": "shape-and-terms-3",
+   "decision": "not-a-problem",
+   "reason": "ἔρχομαι stands in 3:19, 3:20 and 3:21, and the draft uses forms of the one verb 来る each time (来とる, 来ん, 来る), as the term_map of each verse shows. The repetition is kept, which is what P4 and the brief ask; the drafter also notes in 3:20 that 来る is kept over 行かん for this link."
+  },
+  {
+   "finding": "back-translator-1",
+   "decision": "open-disagreement",
+   "reason": "Same words as doctrine-reader-2: whether ［神さまの子］ at the start of 3:18 and ひとり子 at its end are heard as one person. See D10."
+  },
+  {
+   "finding": "back-translator-2",
+   "decision": "open-disagreement",
+   "reason": "The sentence-final reason で in 3:19 is a dialect question with no source for this use. See D12."
+  },
+  {
+   "finding": "accuracy-checker-1",
+   "decision": "fixed",
+   "reason": "Same mistake as shape-and-terms-1 and accuracy-checker-7: 悪かった departs from the key term 悪（悪だった）. Fixed by the one edit in 3:19 (悪だったで)."
+  },
+  {
+   "finding": "accuracy-checker-2",
+   "decision": "open-disagreement",
+   "reason": "それで for δέ in 3:19: the drafter means it only to move the talk on; the checker hears a result. Two replacements are offered and the dialect checker asks about ほいで, so a speaker must judge. See D11."
+  },
+  {
+   "finding": "accuracy-checker-3",
+   "decision": "not-a-problem",
+   "reason": "The finding itself says this is a marked explicitation of αὐτὸν naming the Son of Man of 3:14, not a new thought. It is in ［］ and listed in added, as P10 and Q12 ask. How 人の子 is heard aloud is a separate question in D3."
+  },
+  {
+   "finding": "accuracy-checker-4",
+   "decision": "not-a-problem",
+   "reason": "Marked explicitation of αὐτὸν with ［そのひとり子］, as Q12 recommends; it is in ［］ and listed in added (P10)."
+  },
+  {
+   "finding": "accuracy-checker-5",
+   "decision": "not-a-problem",
+   "reason": "Marked explicitation of δι᾽ αὐτοῦ with ［神さまの子］ right after 自分の子, as Q12 recommends; it is in ［］ and listed in added (P10)."
+  },
+  {
+   "finding": "accuracy-checker-6",
+   "decision": "not-a-problem",
+   "reason": "The marking is correct: ［神さまの子］ is in ［］, listed in added, and follows Q12 because the Greek has just said his Son (3:17). Whether these words are heard as the unique Son is the separate question in D10."
+  },
+  {
+   "finding": "accuracy-checker-7",
+   "decision": "fixed",
+   "reason": "Key term P3 and P13: πονηρός is 悪（悪だった）. Edit in 3:19: 自分たちの行いが悪かったで becomes 自分たちの行いが悪だったで, the checker's own suggestion. Record changed in 3:19 (term_map, link, dialect form, note, uncertain) and, with the text of 3:20 unchanged, the record of 3:20: its note now says 19節の「悪」 in place of 19節の「悪い」, and its uncertain line no longer says that 悪いこと shares 悪い with 3:19."
+  },
+  {
+   "finding": "accuracy-checker-8",
+   "decision": "open-disagreement",
+   "reason": "Same words as accuracy-checker-2 (それで in 3:19). See D11."
+  },
+  {
+   "finding": "accuracy-checker-9",
+   "decision": "not-a-problem",
+   "reason": "The suggestion is to keep そうやって and give the degree reading in a note. The 3:16 note already does this: 「そうやって」のギリシャ語は、「そのようなやり方で」とも「それほどまでに」とも読める. Whether the wording itself should change is the separate question in D2."
+  },
+  {
+   "finding": "accuracy-checker-10",
+   "decision": "open-disagreement",
+   "reason": "The that reading of ὅτι is in the text and the because reading is already in a 3:21 note (「行われたものだと」は、「行われたものだから」とも読める). The checker asks a person to decide, and other roles raise the same words. See D15."
+  },
+  {
+   "finding": "doctrine-reader-1",
+   "decision": "open-disagreement",
+   "reason": "Whether 必要がある carries the must of δεῖ is for a speaker; the drafter found no sourced local must form. See D1."
+  },
+  {
+   "finding": "doctrine-reader-2",
+   "decision": "open-disagreement",
+   "reason": "The draft follows Q12 (the Greek has just said his Son), and the doctrine reader asks a person to choose between ［神さまの子］ and ［神さまのひとり子］ or ［そのひとり子］. See D10."
+  },
+  {
+   "finding": "adversarial-reader-1",
+   "decision": "open-disagreement",
+   "reason": "そうやって keeps the echo with 3:14 and the manner reading (with the degree reading in a note); the adversarial reader wants the degree said plainly. The Greek allows both. See D2."
+  },
+  {
+   "finding": "adversarial-reader-2",
+   "decision": "not-a-problem",
+   "reason": "The suggestion is a bracket or a note saying that Moses lifted the snake on a pole and those who looked lived. The 3:14 note already says this: モーセがさおの上に上げた青銅の蛇を見ると生きのびた (Numbers 21:4-9). A bracket of that length would break P10, which sends longer explanations to notes."
+  },
+  {
+   "finding": "adversarial-reader-3",
+   "decision": "open-disagreement",
+   "reason": "The notes on 人の子 and on 上げる already exist; what remains is the request for a bracketed pointer in the text, against P10 and the drafter's choice to keep the title with a note. See D3."
+  },
+  {
+   "finding": "adversarial-reader-4",
+   "decision": "open-disagreement",
+   "reason": "The doubled 自分の子を、ひとり子を follows the Greek's second article; whether it sounds like a stammer is for a speaker. A note saying 与えた means given up to death would close a reading the brief leaves open. See D4."
+  },
+  {
+   "finding": "adversarial-reader-5",
+   "decision": "open-disagreement",
+   "reason": "The word and its weight stay (P13, Q14), as the role also asks; whether the verse sounds like a scolding at home is for a speaker (D5 of the dialect rules). Joined with dialect-checker-1 on the same words. See D9."
+  },
+  {
+   "finding": "adversarial-reader-6",
+   "decision": "open-disagreement",
+   "reason": "世の中 is the listed key term (P3, Q7), and only a person can change the list. A note giving only 'all the people in it' would pick one of the readings the brief lists for κόσμος. See D6."
+  },
+  {
+   "finding": "adversarial-reader-7",
+   "decision": "open-disagreement",
+   "reason": "The note at 3:16 already says 神さま is the one God who made everything, as Q3 and the profile ask. The added bracket the role asks a person to consider is a choice for a person. See D5."
+  },
+  {
+   "finding": "adversarial-reader-8",
+   "decision": "open-disagreement",
+   "reason": "あばかれる keeps exposure with blame, as the brief asks for ἐλεγχθῇ; 明るみに出される keeps the coming to light and may lose the blame. A speaker must judge how it sounds. See D14."
+  },
+  {
+   "finding": "adversarial-reader-9",
+   "decision": "open-disagreement",
+   "reason": "The suggestion to make the person the doer would drop the passive that the brief asks to keep (the person is not praised as the doer), and 神さまにあって follows Q13. Whether the verse can be followed aloud is for a speaker. See D15."
+  },
+  {
+   "finding": "adversarial-reader-10",
+   "decision": "open-disagreement",
+   "reason": "Same words as back-translator-2 and dialect-checker-3: the sentence-final reason で in 3:19. See D12."
+  },
+  {
+   "finding": "adversarial-reader-11",
+   "decision": "open-disagreement",
+   "reason": "The role keeps the key terms; the note it asks for (life with God) would pick one reading of ζωὴν αἰώνιον, and the 3:15 note already gives the two readings. How the words are heard at home is for a speaker. Joined with dialect-checker-11. See D8."
+  },
+  {
+   "finding": "adversarial-reader-12",
+   "decision": "open-disagreement",
+   "reason": "The repetition of 3:15 in 3:16 is kept (P4), as the role also asks; whether the sentence needs a break to be said is for a speaker. Joined with dialect-checker-10. See D7."
+  },
+  {
+   "finding": "doctrine-reader-3",
+   "decision": "open-disagreement",
+   "reason": "This summary points to doctrine-reader-1 on 必要がある. See D1."
+  },
+  {
+   "finding": "doctrine-reader-4",
+   "decision": "not-a-problem",
+   "reason": "A summary that finds 滅びる and 永遠のいのち kept at full weight in 3:15; it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-5",
+   "decision": "not-a-problem",
+   "reason": "A summary that finds 3:16 keeps God's love for the whole world and 滅びる unsoftened; it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-6",
+   "decision": "not-a-problem",
+   "reason": "A summary that finds 3:17 keeps 送った and states no more than the Greek; it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-7",
+   "decision": "not-a-problem",
+   "reason": "A summary that finds 3:18 keeps the full weight of もうさばかれとる as P13 and Q14 ask; it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-8",
+   "decision": "open-disagreement",
+   "reason": "The role asks for a note that John's readers hear Jesus in the light. The brief lists two readings (the image left open, or a name for the Son), and the 3:19 note now points to John 1:4-9 without choosing. Whether to say more is for a person. See D13."
+  },
+  {
+   "finding": "doctrine-reader-9",
+   "decision": "not-a-problem",
+   "reason": "A summary that finds 憎む and あばかれる keep the weight in 3:20; it asks for no change."
+  },
+  {
+   "finding": "doctrine-reader-10",
+   "decision": "not-a-problem",
+   "reason": "The role asks that the note on 'in God' take no side. The 3:21 note lists 「神さまとつながって」「神さまの力で」「神さまの前で」 and says どれか一つには決めていない, which is what it asks."
+  },
+  {
+   "finding": "doctrine-reader-11",
+   "decision": "not-a-problem",
+   "reason": "The draft opens no quotation mark and the 3:16 note says who is speaking is read two ways, as Q4 recommends and as the role says."
+  },
+  {
+   "finding": "dialect-checker-1",
+   "decision": "open-disagreement",
+   "reason": "Density of local forms in 3:18 is for a speaker (D1, D5 of the dialect rules); joined with adversarial-reader-5 on the same words. See D9."
+  },
+  {
+   "finding": "dialect-checker-2",
+   "decision": "open-disagreement",
+   "reason": "Density of local forms in 3:20 is for a speaker; joined with adversarial-reader-8 on the same verse and words (あばかれん). See D14."
+  },
+  {
+   "finding": "dialect-checker-3",
+   "decision": "open-disagreement",
+   "reason": "Reason で is described (M08), but not as a stand-alone sentence end; a dialect question without a source goes to a person. See D12."
+  },
+  {
+   "finding": "dialect-checker-4",
+   "decision": "open-disagreement",
+   "reason": "Whether the whole passage sounds like a caricature can only be judged by a speaker (D5). See D18."
+  },
+  {
+   "finding": "dialect-checker-5",
+   "decision": "open-disagreement",
+   "reason": "Same words as doctrine-reader-1 (上げられる必要がある). See D1."
+  },
+  {
+   "finding": "dialect-checker-6",
+   "decision": "open-disagreement",
+   "reason": "Same words as adversarial-reader-1 (そうやって). See D2."
+  },
+  {
+   "finding": "dialect-checker-7",
+   "decision": "open-disagreement",
+   "reason": "A dialect question with no source for というのも in home speech goes to a person. See D16."
+  },
+  {
+   "finding": "dialect-checker-8",
+   "decision": "open-disagreement",
+   "reason": "M16 (dropping の) has confidence B only and the profile allows it at most once, marked unsure; a speaker chooses. See D17."
+  },
+  {
+   "finding": "dialect-checker-9",
+   "decision": "open-disagreement",
+   "reason": "Same words as accuracy-checker-2 and -8 (それで). ほいで is sourced (M10) but the reference calls それで safe; a speaker chooses. See D11."
+  },
+  {
+   "finding": "dialect-checker-10",
+   "decision": "open-disagreement",
+   "reason": "No source was found for a local purpose form; a dialect question without a source goes to a person. Joined with adversarial-reader-12. See D7."
+  },
+  {
+   "finding": "dialect-checker-11",
+   "decision": "open-disagreement",
+   "reason": "The reference has no source for these words in home speech, and they are key terms (P3, Q6). Joined with adversarial-reader-11. See D8."
+  },
+  {
+   "finding": "dialect-checker-12",
+   "decision": "open-disagreement",
+   "reason": "Same words as accuracy-checker-10 and adversarial-reader-9 (3:21, 神さまにあって行われた, 見えるようにだ). See D15."
+  }
+ ],
+ "disagreements": [
+  {
+   "id": "D1",
+   "ref": "Jhn.3.14",
+   "about": "上げられる必要がある for δεῖ, the must of the Son of Man being lifted up (doctrine-reader-1, doctrine-reader-3, dialect-checker-5).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "必要がある states plain necessity without a negative form, as the Greek does. The spoken 上げられんといかん uses two negatives and is not described in the dialect reference as a way to say must."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "δεῖ in John is what must happen in God's plan; 必要がある can be heard as a practical need, which weakens the must of the cross. Ask speakers for a must form, or add a note."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks whether people say 上げられる必要がある at home when speaking seriously, or say it another way."
+    }
+   ],
+   "kept_in_draft": "人の子も、そうやって上げられる必要がある。",
+   "question_for_a_person": "家でまじめに話すとき、「人の子も、そうやって上げられる必要がある」は「どうしてもそうならんといかん」という強さで聞こえますか。ふだんならどう言いますか。"
+  },
+  {
+   "id": "D2",
+   "ref": "Jhn.3.14, Jhn.3.16",
+   "about": "そうやって for οὕτως (adversarial-reader-1, dialect-checker-6; accuracy-checker-9 is met by the existing note).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "そうやって keeps the echo of οὕτως in 3:14 and the reading 'in this way'; それほど would close that reading and break the echo. The 3:16 note gives both readings."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "そうやって points at nothing the listener has just heard except the snake, so it sounds like a method, and the force of 'so much' is lost. Say the degree plainly, for example それほどまでに愛した."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks whether そうやって is natural as it is, or whether people say it another way."
+    }
+   ],
+   "kept_in_draft": "神さまはそうやって世の中を愛したんだ (3:16); 人の子も、そうやって上げられる必要がある (3:14)",
+   "question_for_a_person": "16節の「神さまはそうやって世の中を愛したんだ」を聞いて、どういう意味に聞こえますか。「それほどまでに愛した」のほうが伝わりますか。"
+  },
+  {
+   "id": "D3",
+   "ref": "Jhn.3.14, Jhn.3.15",
+   "about": "人の子 and ［人の子］ heard as 'somebody's child', and 上げられる heard as honor or being held up (adversarial-reader-3).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "人の子 keeps the title with both words, son and man. A note says it is the name Jesus uses for himself and does not mean another family's child; another note gives both senses of 上げる and John 12:32-33. The drafter asks a person whether the note is enough."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "Heard aloud, 人の子 sounds like a person's child and the bracket cannot be heard as a title. Add a bracketed pointer in the text that Jesus speaks of himself."
+    }
+   ],
+   "kept_in_draft": "人の子も、そうやって上げられる必要がある (3:14); ［人の子］を信じる人がみんな (3:15)",
+   "question_for_a_person": "「人の子」と聞いて、イエスが自分のことを言っているとわかりますか。注があれば足りますか。"
+  },
+  {
+   "id": "D4",
+   "ref": "Jhn.3.16",
+   "about": "自分の子を、ひとり子を、与えた: the doubled Son and the verb 与えた (adversarial-reader-4).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "The Son is said twice, as the Greek does with its second article, so the weight falls on who was given. 与えた, not くれた, because the Greek names no receiver. The shorter 自分のひとり子を与えた is listed as the other option."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "Read aloud, the pause after 子を sounds like a person correcting himself, and 与えた sounds like giving a child away with no cost. Join it into one breath and add a note that 与えた means given up to death."
+    }
+   ],
+   "kept_in_draft": "それで、自分の子を、ひとり子を、与えた。",
+   "question_for_a_person": "「自分の子を、ひとり子を、与えた」を声に出すと、言い直しているように聞こえますか。"
+  },
+  {
+   "id": "D5",
+   "ref": "Jhn.3.16-21",
+   "about": "神さま heard as one of many kami (adversarial-reader-7).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "神さま is the fixed key term for this edition (Q3), and the 3:16 note says it is the one God who made everything, with John 1:3 and 17:3."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "神さま is how people speak of any shrine god or ancestor, so 神さまの子 can sound like a local deity's child. Say it in the note, and consider one early bracketed addition in 3:16."
+    }
+   ],
+   "kept_in_draft": "神さま, with the note at 3:16",
+   "question_for_a_person": "16節の「神さま」を聞いて、すべてを造ったただひとりの神さまだとわかりますか。注だけで足りますか。"
+  },
+  {
+   "id": "D6",
+   "ref": "Jhn.3.16-19",
+   "about": "世の中 for κόσμος heard as society or the times (adversarial-reader-6).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "世の中 is the listed key term for the home edition (Q7), because it is the word people say and it can stand all five times."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "世の中 means society or the way things go, so God seems to love society, and the age gets rescued, not people. Keep it if the list allows, with a note that it means all the people in it."
+    }
+   ],
+   "kept_in_draft": "世の中 (five times)",
+   "question_for_a_person": "「神さまは世の中を愛した」「世の中が救われる」と聞いて、世の中の「人たち」のことに聞こえますか、それとも「社会」や「時代」のことに聞こえますか。"
+  },
+  {
+   "id": "D7",
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.17",
+   "about": "The repeated clause ending 滅びるんじゃなくて、永遠のいのちを持つためだ, and the forms 〜じゃなくて and 〜ためだ (adversarial-reader-12, dialect-checker-10).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "3:16 repeats 3:15 word for word, as the Greek does (P4). それは starts a new sentence for breath. じゃなくて carries not and but in one turn."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "The same long clause twice, with brackets that cannot be said, sounds like a ledger. Keep both, but cut each so it can be said in two breaths."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No local form for 'so that' was found; asks whether 〜じゃなくて and 〜ためだ are natural as they are."
+    }
+   ],
+   "kept_in_draft": "それは、［人の子］を信じる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。 (3:15, and the same in 3:16)",
+   "question_for_a_person": "15節と16節の「…信じる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。」は、家で声に出してそのまま言えますか。"
+  },
+  {
+   "id": "D8",
+   "ref": "Jhn.3.15-19",
+   "about": "Key terms 信じる, 愛する, さばく, 滅びる and 永遠のいのち in home speech (adversarial-reader-11, dialect-checker-11).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "These are the listed key terms (P3, Q6). The 3:15 note gives two readings of 永遠のいのち."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "滅びる sounds like a country or species dying out, and 永遠のいのち like rebirth or a health supplement. Keep the terms, with a note that it is life with God that does not end."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No source was found for these words in home speech; asks whether people say them as they are."
+    }
+   ],
+   "kept_in_draft": "信じる, 愛した, さばく, 滅びる, 永遠のいのち",
+   "question_for_a_person": "「信じる」「愛する」「さばく」「滅びる」「永遠のいのち」は、家で聞いてそのままの意味でわかりますか。ちがう意味に聞こえる言葉はありますか。"
+  },
+  {
+   "id": "D9",
+   "ref": "Jhn.3.18",
+   "about": "How 3:18 sounds at home: the weight of もうさばかれとる and four local endings in one verse (adversarial-reader-5, dialect-checker-1).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "もうさばかれとる keeps the Greek perfect at full weight (P13, Q14), with 3:17 standing before it. さばかれん, 信じん and さばかれとる are sourced; 信じとらん is marked unsure."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "At home, 信じん人は、もうさばかれとる sounds like 'you are already damned', said by a scolding parent. Keep the word but keep the tone even, with a note on what さばき means."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "3:14 to 3:17 have no local forms and 3:18 has four, so the jump may stand out when read aloud."
+    }
+   ],
+   "kept_in_draft": "［神さまの子］を信じる人は、さばかれん。けど、信じん人は、もうさばかれとる。神さまのひとり子の名前を信じとらんからだ。",
+   "question_for_a_person": "18節を家族の前で声に出して読むと、叱っているように、またはわざとらしく聞こえるところはありますか。"
+  },
+  {
+   "id": "D10",
+   "ref": "Jhn.3.18",
+   "about": "［神さまの子］ at the start of 3:18 and ひとり子 at its end (doctrine-reader-2, back-translator-1).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "Q12: where the Son must be named, say そのひとり子 or 神さまの子, whichever the Greek has just said. The Greek has just said his Son (3:17), so ［神さまの子］."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "At the start of a verse, 神さまの子 can be heard as 'a child of God' in the general sense, not the unique Son. A person should choose between ［神さまの子］ and ［神さまのひとり子］ or ［そのひとり子］."
+    },
+    {
+     "role": "back-translator",
+     "says": "The verse switches between 'God's child' and 'single child', and it is unclear whether they are the same one."
+    }
+   ],
+   "kept_in_draft": "［神さまの子］を信じる人は、さばかれん。 ... 神さまのひとり子の名前を信じとらんからだ。",
+   "question_for_a_person": "18節の始めの「［神さまの子］を信じる人は」を聞いて、ただひとりの神さまの子のことだとわかりますか、それとも「神さまの子ども」一般に聞こえますか。"
+  },
+  {
+   "id": "D11",
+   "ref": "Jhn.3.19, Jhn.3.16",
+   "about": "それで at the start of 3:19 for δέ, and whether home speech says ほいで there or for ὥστε in 3:16 (accuracy-checker-2, accuracy-checker-8, dialect-checker-9).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "それで for δέ only moves the talk on; そして is kept for καὶ later in the verse."
+    },
+    {
+     "role": "accuracy-checker",
+     "says": "Heard as 'and so', それで makes the judgment a result of 3:18, which δέ does not say. Use で、 or さて、."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks whether people say ほいで or ほいだで (M10) where the draft has それで in 3:16 and 3:19."
+    }
+   ],
+   "kept_in_draft": "それで、そのさばきというのは、こういうことだ。 (3:19); それで、自分の子を、ひとり子を、与えた。 (3:16)",
+   "question_for_a_person": "19節の始めの「それで」は「だから」の意味に聞こえますか。家では、ここを「ほいで」「で」「さて」などと言いますか。"
+  },
+  {
+   "id": "D12",
+   "ref": "Jhn.3.19",
+   "about": "The reason で ending 3:19 as a stand-alone sentence (back-translator-2, adversarial-reader-10, dialect-checker-3). The key term was fixed to 悪だった; the で is kept.",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "で ends the verse with the reason, as the Greek does; M08 describes reason で on the plain form. Whether it can close a sentence is for a speaker."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "A listener may hear the sentence-final で as an emphatic remark aimed at the hearer. Use からだ as in 3:18, or put the reason first."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "The reference gives no source for reason で as a stand-alone afterthought in a serious statement; it may sound like casual talk."
+    },
+    {
+     "role": "back-translator",
+     "says": "The ending で is colloquial; it was read as 'because' with a spoken feel."
+    }
+   ],
+   "kept_in_draft": "自分たちの行いが悪だったで。",
+   "question_for_a_person": "「自分たちの行いが悪だったで。」と「で」で文を終えると、「だから」という理由に聞こえますか、それとも投げかける一言に聞こえますか。"
+  },
+  {
+   "id": "D13",
+   "ref": "Jhn.3.19",
+   "about": "Whether the note on the light should say that John's readers hear Jesus in it (doctrine-reader-8).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "The light stays an image in the text (P5). The note points to John 1:4-9, where the light comes into the world, without choosing a reading."
+    },
+    {
+     "role": "doctrine-reader",
+     "says": "The light is not explained as a person in the text, so the note should say that John's readers hear Jesus in it."
+    }
+   ],
+   "kept_in_draft": "光が世の中に来とる, with the note on John 1:4-9",
+   "question_for_a_person": "19節の「光」に、「この光はイエスのことだとも読める」という注があったほうがわかりやすいですか。"
+  },
+  {
+   "id": "D14",
+   "ref": "Jhn.3.20",
+   "about": "あばかれんように, and four local endings in one verse (adversarial-reader-8, dialect-checker-2).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "あばかれる keeps exposure with blame, which the brief asks for ἐλεγχθῇ; とがめられる would keep the blame and lose the coming to light."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "あばく is used for digging up graves and exposing scandals, so the line sounds like a newspaper headline. Use a common word such as 明るみに出されんように."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "しとる, 憎んどって, 来ん and あばかれん in one verse, after a standard first half of the passage, may read as uneven."
+    }
+   ],
+   "kept_in_draft": "というのも、悪いことをしとる人はみんな、光を憎んどって、光のほうへ来ん。自分の行いが、あばかれんようにだ。",
+   "question_for_a_person": "20節を声に出して読むと、「あばかれんように」が強すぎたり、「しとる」「憎んどって」「来ん」が多すぎると感じたりするところはありますか。"
+  },
+  {
+   "id": "D15",
+   "ref": "Jhn.3.21",
+   "about": "真理を行う, 神さまにあって行われたものだと, and the ending 見えるようにだ (adversarial-reader-9, accuracy-checker-10, dialect-checker-12).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "真理を行う keeps the unusual Greek wording; 神さまにあって follows Q13; 行われた keeps the family of 行い and the passive. The that reading of ὅτι is in the text and the because reading is in a note."
+    },
+    {
+     "role": "adversarial-reader",
+     "says": "真理を行う is book talk and 神さまにあって行われた has no home use; a listener cannot tell who did the deed, and the line cannot be said in one breath. Make the person the doer and show God's part in a note or bracket."
+    },
+    {
+     "role": "accuracy-checker",
+     "says": "ものだと gives only the that reading of ὅτι and closes the because reading; a person decides."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks whether 神さまにあって行われた is understood in home speech, and whether ending a sentence with 見えるようにだ is natural."
+    }
+   ],
+   "kept_in_draft": "けど、真理を行う人は、光のほうへ来る。自分の行いが、神さまにあって行われたものだと、はっきり見えるようにだ。",
+   "question_for_a_person": "21節を声に出して聞いて、「真理を行う」と「神さまにあって行われたものだと、はっきり見えるようにだ」の意味がわかりますか。わかりにくいのはどこですか。"
+  },
+  {
+   "id": "D16",
+   "ref": "Jhn.3.16, Jhn.3.17, Jhn.3.20",
+   "about": "というのも for γὰρ, three times (dialect-checker-7).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "というのも keeps each 'for' (P2), with the same word each time."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks whether というのも is said in home speech, and whether three uses stand out."
+    }
+   ],
+   "kept_in_draft": "というのも (3:16, 3:17, 3:20)",
+   "question_for_a_person": "「というのも」は家の話し言葉で言いますか。三回出てきて気になりますか。"
+  },
+  {
+   "id": "D17",
+   "ref": "Jhn.3.16",
+   "about": "愛したんだ or 愛しただ (dialect-checker-8).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "愛したんだ keeps の as んだ; M16 (dropping の) has confidence B and the profile allows it at most once, marked unsure."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "Asks which of 愛したんだ and 愛しただ is more natural (M16)."
+    }
+   ],
+   "kept_in_draft": "神さまはそうやって世の中を愛したんだ。",
+   "question_for_a_person": "「愛したんだ」と「愛しただ」では、どちらが自然ですか。"
+  },
+  {
+   "id": "D18",
+   "ref": "Jhn.3.14-21",
+   "about": "Whether the whole passage sounds like a caricature of Mikawa speech (dialect-checker-4).",
+   "sides": [
+    {
+     "role": "drafter",
+     "says": "Only the common shared grammar is used (とる, ん, で), with no じゃん, だら or りん, as the profile asks."
+    },
+    {
+     "role": "dialect-checker",
+     "says": "No other-place or famous forms were found, but a Mikawa verse once made a church laugh on sight, and no speaker has checked this text."
+    }
+   ],
+   "kept_in_draft": "the whole draft",
+   "question_for_a_person": "この文章を声に出して読んで、笑いそうになったり、わざとらしく聞こえたりするところはありますか。"
+  }
+ ],
+ "edits": [
+  {
+   "ref": "Jhn.3.19",
+   "before": "自分たちの行いが悪かったで。",
+   "after": "自分たちの行いが悪だったで。",
+   "because_of": [
+    "shape-and-terms-1",
+    "shape-and-terms-2",
+    "accuracy-checker-1",
+    "accuracy-checker-7"
+   ],
+   "rule": "P3"
+  }
+ ],
+ "revised_verses": [
+  {
+   "ref": "Jhn.3.19",
+   "text": "それで、そのさばきというのは、こういうことだ。光が世の中に来とる。そして人は、光より、闇のほうを愛した。自分たちの行いが悪だったで。",
+   "added": [],
+   "notes": [
+    "「光が世の中に来とる」は、光がもう来て、今ここにあるということ。この福音書の初めのほう（1章4節から9節）にも、世に来る光の話がある。",
+    "「愛した」は、16節で神さまが世の中を「愛した」というのと同じ言葉。",
+    "最後の「悪だったで」は「悪だったから」という意味で、人が闇を愛した理由を言っている。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Nothing is added; light is said twice, and 'and', 'rather than' and 'for' each have a counterpart.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "悪だったで ends the verse with the reason, as the Greek does. Outside Aichi this で can be heard as mere emphasis; the other options are 悪だったからだ, or putting the reason first in the sentence.",
+    "来とる for ἐλήλυθεν means 'has come and is here'. It could be heard as 'is on its way'; the other option is 来た, which can sound as if the light came and left.",
+    "それで for δέ only moves the talk on. The other option is そして, which is kept here for καὶ.",
+    "こういうことだ carries 'this is' and 'that' together. The other reading of ὅτι, 'because', is not shown.",
+    "人は for οἱ ἄνθρωποι means people in general; the other option is 人々は, which sounds written."
+   ],
+   "term_map": [
+    {
+     "strong": "G2920",
+     "words_in_draft": [
+      "さばき"
+     ]
+    },
+    {
+     "strong": "G5457",
+     "words_in_draft": [
+      "光",
+      "光"
+     ]
+    },
+    {
+     "strong": "G2064",
+     "words_in_draft": [
+      "来とる"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛した"
+     ]
+    },
+    {
+     "strong": "G0444",
+     "words_in_draft": [
+      "人"
+     ]
+    },
+    {
+     "strong": "G4655",
+     "words_in_draft": [
+      "闇"
+     ]
+    },
+    {
+     "strong": "G4190",
+     "words_in_draft": [
+      "悪だった"
+     ]
+    },
+    {
+     "strong": "G2041",
+     "words_in_draft": [
+      "行い"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "δέ",
+     "words_in_draft": "それで"
+    },
+    {
+     "greek": "ὅτι",
+     "words_in_draft": "こういうことだ"
+    },
+    {
+     "greek": "καὶ",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "ἢ",
+     "words_in_draft": "より"
+    },
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "悪だったで"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "来とる",
+     "standard": "来ている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "The state that remains: it came and is here. The light stays an image, so no respectful form is offered."
+    },
+    {
+     "form": "悪だったで",
+     "standard": "悪だったから",
+     "reference": "M08",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Reason on the plain form. That it can close a sentence is for a speaker to confirm."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.20",
+   "text": "というのも、悪いことをしとる人はみんな、光を憎んどって、光のほうへ来ん。自分の行いが、あばかれんようにだ。",
+   "added": [],
+   "notes": [
+    "「悪いこと」は、19節の「悪」とは別のギリシャ語で、「値打ちのないこと、くだらないこと」という意味もある。",
+    "「あばかれる」のギリシャ語には、隠れていたものが明るみに出ることと、それは悪いと示されることの両方の意味がある。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Nothing is added; both negations, both uses of 'light' and the purpose are rendered.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "あばかれる for ἐλεγχθῇ keeps exposure with blame. The other option is とがめられる, which keeps the blame and loses the coming to light.",
+    "悪いこと (φαῦλα) and 悪 (πονηρὰ, 3:19) follow the key-term list, so the two Greek words stay two words here too; the note says how they differ.",
+    "憎んどって joins 'hates' and 'does not come' in one breath. The other option is two sentences: 光を憎んどる。そして、光のほうへ来ん。",
+    "光のほうへ来ん: Japanese might say 行かん here. 来る is kept because it links 3:19, 3:20 and 3:21."
+   ],
+   "term_map": [
+    {
+     "strong": "G5337",
+     "words_in_draft": [
+      "悪いこと"
+     ]
+    },
+    {
+     "strong": "G3404",
+     "words_in_draft": [
+      "憎んどって"
+     ]
+    },
+    {
+     "strong": "G5457",
+     "words_in_draft": [
+      "光",
+      "光"
+     ]
+    },
+    {
+     "strong": "G2064",
+     "words_in_draft": [
+      "来ん"
+     ]
+    },
+    {
+     "strong": "G2041",
+     "words_in_draft": [
+      "行い"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "καὶ",
+     "words_in_draft": "憎んどって"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "ようにだ"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "しとる",
+     "standard": "している",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Going on as a way of acting, as the Greek present participle says."
+    },
+    {
+     "form": "憎んどって",
+     "standard": "憎んでいて",
+     "reference": "M03",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "The joining form of とる; the reference lists とる and とった but not this form."
+    },
+    {
+     "form": "来ん",
+     "standard": "来ない",
+     "reference": "M04",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Plain negative, named in the reference. Read こん."
+    },
+    {
+     "form": "あばかれんように",
+     "standard": "あばかれないように",
+     "reference": "M07",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "Built from ん with the standard ように; the reference has it by inference."
+    }
+   ]
+  }
+ ]
+}

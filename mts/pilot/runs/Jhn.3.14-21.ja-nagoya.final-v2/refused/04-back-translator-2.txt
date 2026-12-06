@@ -1,0 +1,78 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "And just as Moses lifted up the snake in the wilderness, so must the Son of Man be lifted up in such a way.",
+   "unclear_words": [
+    {
+     "word": "蛇",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "back_translation": "It is because whoever believes in the [Son of Man] will not perish but shall have eternal life.",
+   "unclear_words": [],
+   "why": ""
+  },
+  {
+   "n": 3,
+   "back_translation": "For God loved the world in such a way that he gave his only son. It is because whoever believes in [that only son] will not perish but shall have eternal life.",
+   "unclear_words": [
+    {
+     "word": "世の中",
+     "why": "two meanings"
+    },
+    {
+     "word": "滅びてまうんじゃなくて",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "back_translation": "For God sent his son into the world. It is not to judge the world but so that the world may be saved through [God's son].",
+   "unclear_words": [],
+   "why": ""
+  },
+  {
+   "n": 5,
+   "back_translation": "Whoever believes in [God's son] will not be judged. But whoever does not believe has already been judged, because they do not believe in the name of God's only son.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "two meanings"
+    },
+    {
+     "word": "さばかれとる",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "back_translation": "That judgment is this. The light has come into the world. And people loved darkness rather than the light, because their deeds were evil.",
+   "unclear_words": [],
+   "why": ""
+  },
+  {
+   "n": 7,
+   "back_translation": "Why is that? Because whoever does evil hates the light. And they do not come to the light so that their deeds may not be exposed.",
+   "unclear_words": [
+    {
+     "word": "暴かれんように",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "back_translation": "But whoever practices the truth comes to the light. That is so that their deeds may be clearly seen as having been done in God.",
+   "unclear_words": [],
+   "why": ""
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a vernacular Japanese translation of John 3:14-21, likely from the Kojien or similar Bible versions with regional dialect markers such as 'まうんじゃ' and 'さばかれん'. The translation attempts to render the meaning literally while preserving these specific grammatical forms and vocabulary choices."
+}

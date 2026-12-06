@@ -1,0 +1,113 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "そのころのことだわ",
+   "standard": "そのころのことだよ",
+   "status": "shared-with-neighbors",
+   "source": "F02 (WP-N, confidence C; occurs in Mikawa too)",
+   "question_for_a_speaker": "家で家族に話を始めるとき、「そのころのことだわ」と言いますか。それとも「そのころのことだ」や「そのころの話だけど」のほうが自然ですか。"
+  },
+  {
+   "ref": "3",
+   "form": "喜んどる",
+   "standard": "喜んでいる",
+   "status": "shared-with-neighbors",
+   "source": "F04 (GAJ, ABE2005); marker S2 (どる)",
+   "question_for_a_speaker": "神さまの声を家族に伝えるとき、「喜んどる」と言いますか。「喜んでる」のほうが合いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "おって",
+   "standard": "いて",
+   "status": "shared-with-neighbors",
+   "source": "F03 (GAJ); marker S1",
+   "question_for_a_speaker": "「荒れ野におって」は自然ですか。"
+  },
+  {
+   "ref": "5",
+   "form": "試されとった",
+   "standard": "試されていた",
+   "status": "shared-with-neighbors",
+   "source": "F04 (GAJ, ABE2005); marker S2",
+   "question_for_a_speaker": "「サタンに試されとった」は自然ですか。"
+  },
+  {
+   "ref": "5",
+   "form": "おった",
+   "standard": "いた",
+   "status": "shared-with-neighbors",
+   "source": "F03 (GAJ); marker S1",
+   "question_for_a_speaker": "「獣と一緒におった」は自然ですか。"
+  },
+  {
+   "ref": "5",
+   "form": "仕えとった",
+   "standard": "仕えていた",
+   "status": "shared-with-neighbors",
+   "source": "F04 (GAJ, ABE2005); marker S2",
+   "question_for_a_speaker": "「天使たちが仕えとった」は、天使の話として言っても変ではありませんか。"
+  },
+  {
+   "ref": "6",
+   "form": "知らせとった",
+   "standard": "知らせていた",
+   "status": "shared-with-neighbors",
+   "source": "F04 (GAJ, ABE2005); marker S2",
+   "question_for_a_speaker": "「福音を知らせとった」は自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "言っとった",
+   "standard": "言っていた",
+   "status": "shared-with-neighbors",
+   "source": "F04 (GAJ, ABE2005); F26 (言った with っ, WP-N, WP-M); marker S2",
+   "question_for_a_speaker": "「こう言っとった」は自然ですか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "1",
+   "what": "だわ as the first words of the passage",
+   "why": "The reference gives だわ as a plain, not feminine, Nagoya statement (F02), but only at confidence C, and it is the most visible marker in the text. Readers from outside Aichi may hear it as feminine speech. It is used once, within the limit F02 sets."
+  },
+  {
+   "ref": "5-7",
+   "what": "Five とる/とった forms and two おる forms close together",
+   "why": "All are shared forms (F03, F04) and never count as mixing, but verses 5 to 7 carry most of the regional marking. Ask a speaker whether this density sounds like a person really talking or like a performance."
+  },
+  {
+   "ref": "all",
+   "what": "Whole text, as a question for a speaker",
+   "why": "No famous endings (がや, がね, なも), no fused spelling, no Osaka or Mikawa markers, no respectful dialect forms. On the reference alone the whole reads as a low caricature risk. Question for a speaker: この話し方は、名古屋の六十歳くらいの人が家族に話している感じに聞こえますか。わざとらしいところはありますか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "3",
+   "words": "おまえ, わたし",
+   "question_for_a_speaker": "神さまの声を家で引用するとき、「おまえ」「わたし」で自然ですか。別の言い方をしますか。"
+  },
+  {
+   "ref": "2, 4, 7",
+   "words": "見たんだ, 追い出すんだ, 満ちたんだ, 近づいたんだ (のだ kept as ん, F27)",
+   "question_for_a_speaker": "「んだ」が何度も出てきますが、家で話すとき、この言い方で自然ですか。"
+  },
+  {
+   "ref": "7",
+   "words": "悔い改めなさい, 信じなさい",
+   "question_for_a_speaker": "イエスの言葉を家族に伝えるとき、「〜なさい」と言いますか。別の言い方をしますか。(F24 の「〜やあ」はこの訳では使わない方針です。)"
+  },
+  {
+   "ref": "2, 7",
+   "words": "そしたら, そうやって",
+   "question_for_a_speaker": "話をつなぐ言葉として「そしたら」「そうやって」は自然ですか。「ほんで」「それで」のほうが合いますか。"
+  },
+  {
+   "ref": "1",
+   "words": "洗礼を受けた",
+   "question_for_a_speaker": "「洗礼を受けた」は家で話すときもこのままですか。"
+  }
+ ]
+}

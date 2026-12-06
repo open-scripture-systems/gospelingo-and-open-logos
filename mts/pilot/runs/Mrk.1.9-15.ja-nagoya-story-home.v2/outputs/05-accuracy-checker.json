@@ -1,0 +1,193 @@
+{
+ "units": [
+  {
+   "id": "Mrk.1.9.u1",
+   "status": "kept",
+   "why": "そのころのことだわ gives the time link 'in those days' and opens a new event; the listener hears 'from that time' (back-translation), tied to the time just told."
+  },
+  {
+   "id": "Mrk.1.9.u2",
+   "status": "kept",
+   "why": "イエスがガリラヤのナザレから来て: Jesus as subject, both place names, and the verb 来る that returns in 1.14 (ガリラヤに来て)."
+  },
+  {
+   "id": "Mrk.1.9.u3",
+   "status": "kept",
+   "why": "ヨハネから洗礼を受けた keeps Jesus as the one who receives and John as the one who baptizes; ヨルダン［川］で gives the place, and 1.10 水から picks up the water setting. で takes the 'in' reading of εἰς, one of the listed readings."
+  },
+  {
+   "id": "Mrk.1.10.u1",
+   "status": "kept",
+   "why": "すぐ is there (first of two), and 上がってくる keeps the upward movement set against 降りてくる. Shade: 上がってくるとすぐ is heard as 'right after he came up' (back-translation), not 'while still coming up'; see finding F3."
+  },
+  {
+   "id": "Mrk.1.10.u2",
+   "status": "unclear",
+   "why": "引き裂かれていって keeps the violent tearing as it happens, passive with no agent, and 天 returns in 1.11. But 見たんだ has no subject and is said in the narrator's ～んだ voice; the back-translator heard 'I saw it', so the listener does not get that Jesus is the one who sees. See finding F1."
+  },
+  {
+   "id": "Mrk.1.10.u3",
+   "status": "unclear",
+   "why": "鳩のように keeps the comparison and the dove, and 降りてくる ... 自分の上に keeps the downward movement onto him. But bare 霊 was heard as 'a spirit' (back-translation), so the definite, known Spirit of τὸ πνεῦμα does not reach the listener; and 自分 points to whoever 見た, which the listener took as the narrator. See findings F1 and F2."
+  },
+  {
+   "id": "Mrk.1.11.u1",
+   "status": "kept",
+   "why": "天から声がした: a real voice out of the same 天 just torn open; the speaker is not named."
+  },
+  {
+   "id": "Mrk.1.11.u2",
+   "status": "kept",
+   "why": "おまえはわたしの子だ speaks directly to Jesus, with は carrying the stress on 'you'; わたしの子 keeps the speaker calling him 'my' Son, and 愛する［子］ keeps 'the beloved' as its own title beside it, with the added 子 marked."
+  },
+  {
+   "id": "Mrk.1.11.u3",
+   "status": "kept",
+   "why": "わたしが喜んどる［子］だ keeps the speaker's own delight, first person わたし, resting on the Son (marked ［子］ points back to him); the back-translator heard 'I am pleased with you'."
+  },
+  {
+   "id": "Mrk.1.12.u1",
+   "status": "kept",
+   "why": "それからすぐ keeps the second 'immediately'; 霊 is the same word as in 1.10, so the back-reference makes it 'the spirit' here; 追い出すんだ keeps the forceful verb in a vivid present; 荒れ野 is the key term and repeats in 1.13. The bare 霊 question in F2 applies here too."
+  },
+  {
+   "id": "Mrk.1.13.u1",
+   "status": "kept",
+   "why": "四十日 as a number of days, おって for the ongoing stay, そこの荒れ野 keeps both 'there' and 'in the wilderness', with 荒れ野 repeated from 1.12."
+  },
+  {
+   "id": "Mrk.1.13.u2",
+   "status": "kept",
+   "why": "サタンに試されとった: passive, Satan named as the agent, progressive とった for testing that goes on over the period; the forty days stand before both clauses, so both readings of the order stay open."
+  },
+  {
+   "id": "Mrk.1.13.u3",
+   "status": "kept",
+   "why": "獣と一緒におった keeps a second おった parallel to the first and a neutral 'with'. Shade: 獣 has no plural mark and was heard as 'the beast'; see finding F4."
+  },
+  {
+   "id": "Mrk.1.13.u4",
+   "status": "kept",
+   "why": "天使たちが仕えとった: angels plural, ongoing serving with とった, Jesus the one served."
+  },
+  {
+   "id": "Mrk.1.14.u1",
+   "status": "kept",
+   "why": "ヨハネが引き渡されてからのことだ keeps the time order, the bare passive 'handed over' with no agent, the same ヨハネ as 1.9, and a new sentence marks the turn of δέ."
+  },
+  {
+   "id": "Mrk.1.14.u2",
+   "status": "kept",
+   "why": "イエスはガリラヤに来て repeats 来る and ガリラヤ from 1.9, with Jesus as subject."
+  },
+  {
+   "id": "Mrk.1.14.u3",
+   "status": "kept",
+   "why": "神さまの国の福音 keeps 'kingdom' from Byz and God's own reign, both repeated in 1.15; 知らせとった keeps the ongoing action. 知らせる is the listed key term, but the back-translator heard 'brought the gospel', so the public herald's announcement is lighter than κηρύσσω; see finding F5."
+  },
+  {
+   "id": "Mrk.1.15.u1",
+   "status": "kept",
+   "why": "そうやって、こう言っとった joins the saying to the proclaiming just told, and Jesus is the speaker; the quotation closes at the end of 1.15."
+  },
+  {
+   "id": "Mrk.1.15.u2",
+   "status": "kept",
+   "why": "時が満ちたんだ: a completed fulfilment that stands now, with 時 the listed key term for καιρός."
+  },
+  {
+   "id": "Mrk.1.15.u3",
+   "status": "kept",
+   "why": "神さまの国が近づいたんだ: perfect sense, the kingdom is the subject that comes near, 'of God' kept, 神さまの国 repeated from 1.14."
+  },
+  {
+   "id": "Mrk.1.15.u4",
+   "status": "kept",
+   "why": "悔い改めなさい is a plain command to the hearers, with the full term 悔い改める."
+  },
+  {
+   "id": "Mrk.1.15.u5",
+   "status": "kept",
+   "why": "そして福音を信じなさい: a second command joined by そして, 福音 the same word as 1.14, 信じる the listed key term."
+  }
+ ],
+ "added_meaning": [
+  {
+   "ref": "Mrk.1.9",
+   "words": "ヨルダン［川］",
+   "why": "The Greek says only 'the Jordan'; 'river' is true and marked."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "words": "愛する［子］、わたしが喜んどる［子］",
+   "why": "The Greek has υἱός once; the second and third 子 make 'the beloved' and 'in whom' into 'son' explicitly. True and marked."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "words": "そうやって",
+   "why": "The Greek has only καὶ λέγων; 'in that way' spells out that the saying is how he proclaimed. It fits the sense of the two participles but is a link the Greek leaves to the grammar."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "Mrk.1.10",
+   "category": "mistranslation",
+   "severity": "major",
+   "draft_words": "水から上がってくるとすぐ、見たんだ。... 自分の上に降りてくるのを。",
+   "problem": "The one who sees is not named, and the storyteller's ～んだ makes the listener hear the narrator as the one who saw. The back-translation reads 'I saw it'. Then 自分の上に can be heard as 'upon me'. The vision is no longer told from Jesus' side.",
+   "evidence": "Greek: ἀναβαίνων ... εἶδεν (nominative participle and verb, subject Jesus from 1.9). Draft: 見たんだ with no subject. Back-translation: 'right after he came up from the water, I saw it.'",
+   "greek": "καὶ εὐθὺς ἀναβαίνων ἀπὸ τοῦ ὕδατος εἶδεν",
+   "rule": "P2",
+   "suggestion": "Name the seer, for example ［イエスは］見たんだ."
+  },
+  {
+   "id": "F2",
+   "ref": "Mrk.1.10",
+   "category": "mistranslation",
+   "severity": "question",
+   "draft_words": "霊が鳩のように",
+   "problem": "Bare 霊 was heard as 'a spirit'. The Greek has the definite τὸ πνεῦμα, the known Spirit who acts again in 1.12 (TRINITY checkpoint). 霊 is the listed key term, so the drafter may not change it; a person decides whether the edition's term or a marked form should carry 'the Spirit'.",
+   "evidence": "Greek: τὸ πνεῦμα ὡσεὶ περιστερὰν καταβαῖνον. Draft: 霊が鳩のように. Back-translation: 'a spirit came down upon him like a dove.'",
+   "greek": "τὸ πνεῦμα",
+   "rule": "P3",
+   "suggestion": "Person decides: keep 霊, or allow a form such as ［聖］霊 or 御霊 for this edition."
+  },
+  {
+   "id": "F3",
+   "ref": "Mrk.1.10",
+   "category": "mistranslation",
+   "severity": "minor",
+   "draft_words": "水から上がってくるとすぐ",
+   "problem": "The present participle puts the vision while he is still coming up; 上がってくるとすぐ is heard as after he has come up.",
+   "evidence": "Greek: ἀναβαίνων (present participle). Back-translation: 'right after he came up from the water'.",
+   "greek": "ἀναβαίνων ἀπὸ τοῦ ὕδατος",
+   "rule": "P2",
+   "suggestion": "上がってくるときすぐ, or 上がってくるそのとき"
+  },
+  {
+   "id": "F4",
+   "ref": "Mrk.1.13",
+   "category": "mistranslation",
+   "severity": "minor",
+   "draft_words": "獣と一緒におった",
+   "problem": "θηρία are wild beasts, plural; 獣 without a plural or 'wild' was heard as one creature, 'the beast'.",
+   "evidence": "Greek: μετὰ τῶν θηρίων (genitive plural). Back-translation: 'he was with the beast.'",
+   "greek": "μετὰ τῶν θηρίων",
+   "rule": "P2",
+   "suggestion": "獣たち or 野の獣"
+  },
+  {
+   "id": "F5",
+   "ref": "Mrk.1.14",
+   "category": "softened",
+   "severity": "question",
+   "draft_words": "神さまの国の福音を知らせとった",
+   "problem": "κηρύσσω is a herald's public announcement. The listed key term 知らせる is lighter ('let people know'), and the back-translator heard 'brought the gospel'. The drafter followed the key-term list, so this is for a person to decide for the edition.",
+   "evidence": "Greek: κηρύσσων τὸ εὐαγγέλιον. Draft: 福音を知らせとった. Back-translation: 'brought the gospel of God's kingdom.'",
+   "greek": "κηρύσσων",
+   "rule": "P3",
+   "suggestion": "Person decides: keep 知らせる, or list 宣べ伝える or 知らせて回る."
+  }
+ ]
+}

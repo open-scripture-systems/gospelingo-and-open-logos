@@ -1,0 +1,171 @@
+{
+ "units": [
+  {
+   "id": "Mrk.1.9.u1",
+   "status": "kept",
+   "why": "そのころのことだわ opens the scene and そのころ points back to the time of John's work told just before. The back-translation reads it as 'those are the things that happened around that time', but in the Japanese it stands first and works as a story opener."
+  },
+  {
+   "id": "Mrk.1.9.u2",
+   "status": "kept",
+   "why": "イエスがガリラヤのナザレから来て: Jesus is the subject, both place names stay, and 来て is the same verb used again in 1.14."
+  },
+  {
+   "id": "Mrk.1.9.u3",
+   "status": "kept",
+   "why": "ヨハネから洗礼を受けた keeps Jesus as the one who receives and John as the one who baptizes. ヨルダン［川］で gives the water setting that 1.10 picks up; 'in' is one of the two listed readings of εἰς."
+  },
+  {
+   "id": "Mrk.1.10.u1",
+   "status": "kept",
+   "why": "すぐ keeps εὐθὺς (and is the same word as in 1.12). 上がってくるところで keeps the present participle: the vision comes while he is still coming up. 上がって and 降りて keep the up and down pairing."
+  },
+  {
+   "id": "Mrk.1.10.u2",
+   "status": "unclear",
+   "why": "天が引き裂かれていって keeps the violent σχίζω, the ongoing tearing and the unnamed agent, and 天 returns in 1.11. But 見たんだ has no subject, and the back-translator heard 'I saw': the listener cannot tell that Jesus is the one who sees."
+  },
+  {
+   "id": "Mrk.1.10.u3",
+   "status": "unclear",
+   "why": "鳩のように keeps the comparison and the dove, 降りてくる keeps the downward movement, 自分の上に keeps 'upon him'. But bare 霊 was heard as 'a spirit': the definite, known Spirit (τὸ πνεῦμα) does not reach the listener."
+  },
+  {
+   "id": "Mrk.1.11.u1",
+   "status": "kept",
+   "why": "天から声がした: a real voice out of the same 天 that was torn in 1.10; the speaker is not named."
+  },
+  {
+   "id": "Mrk.1.11.u2",
+   "status": "kept",
+   "why": "おまえはわたしの子だ。愛する［子］ keeps the direct second person, the present 'are', 'my', and 'the beloved' as a second title standing beside 'my Son', with the added 子 marked. 子 is the listed key term; see the question on whether it carries the title weight."
+  },
+  {
+   "id": "Mrk.1.11.u3",
+   "status": "kept",
+   "why": "わたしが喜んどる［子］だ keeps the first person speaker and puts the delight on the Son himself (the relative ᾧ is carried by the marked ［子］). The present-state reading of the aorist is one of the listed readings."
+  },
+  {
+   "id": "Mrk.1.12.u1",
+   "status": "unclear",
+   "why": "すぐ (second εὐθὺς), 追い出す (forceful ἐκβάλλω, present tense kept), 荒れ野 and the same word 霊 as 1.10 are all kept. But 霊 was again heard as 'a spirit', so the listener may not know which spirit drives Jesus out."
+  },
+  {
+   "id": "Mrk.1.13.u1",
+   "status": "kept",
+   "why": "四十日、そこの荒れ野におって keeps forty days, both 'there' and 'in the wilderness', the ongoing stay, and 荒れ野 repeated from 1.12."
+  },
+  {
+   "id": "Mrk.1.13.u2",
+   "status": "kept",
+   "why": "サタンに試されとった keeps the passive, Satan as the named agent, and the ongoing testing (とった). 'Tested' is the listed key term and one of the listed readings."
+  },
+  {
+   "id": "Mrk.1.13.u3",
+   "status": "changed",
+   "why": "獣と一緒におった keeps the second おった and the wild beasts, but the back-translator heard 'a beast' (the plural is not heard), and 一緒に leans toward companionship where the Greek says only μετά."
+  },
+  {
+   "id": "Mrk.1.13.u4",
+   "status": "kept",
+   "why": "天使たちが仕えとった keeps the angels as plural beings, the ongoing serving (imperfect) and Jesus as the one served."
+  },
+  {
+   "id": "Mrk.1.14.u1",
+   "status": "kept",
+   "why": "ヨハネが引き渡されてからのことだ keeps the time order, the turn to a new stage, the bare passive 'handed over' with no agent, and John named again."
+  },
+  {
+   "id": "Mrk.1.14.u2",
+   "status": "kept",
+   "why": "イエスはガリラヤに来て echoes 来て and ガリラヤ from 1.9; Jesus is the subject."
+  },
+  {
+   "id": "Mrk.1.14.u3",
+   "status": "kept",
+   "why": "神さまの国の福音を知らせとった keeps the ongoing proclaiming, 福音 and 神さまの国 (both repeated in 1.15), and 'kingdom' as in Byz. 知らせる is the listed key term."
+  },
+  {
+   "id": "Mrk.1.15.u1",
+   "status": "kept",
+   "why": "そうやって、こう言っとった ties the saying to the proclaiming of 1.14, Jesus is the speaker, and the quotation closes at the end of 1.15."
+  },
+  {
+   "id": "Mrk.1.15.u2",
+   "status": "kept",
+   "why": "時が満ちたんだ: the completed 満ちた keeps the perfect, and the time is filled, not made by people. 時 is the listed key term."
+  },
+  {
+   "id": "Mrk.1.15.u3",
+   "status": "kept",
+   "why": "神さまの国が近づいたんだ keeps the perfect 'has come near', the kingdom as the subject that moves, 'of God', and the same 神さまの国 as 1.14."
+  },
+  {
+   "id": "Mrk.1.15.u4",
+   "status": "kept",
+   "why": "悔い改めなさい is a command addressed to the hearers, with the listed key term."
+  },
+  {
+   "id": "Mrk.1.15.u5",
+   "status": "kept",
+   "why": "そして福音を信じなさい is a second command joined by そして, with 信じる and the same 福音 as 1.14."
+  }
+ ],
+ "added_meaning": [
+  {
+   "ref": "Mrk.1.9",
+   "words": "ヨルダン［川］",
+   "why": "The Greek says only τὸν Ἰορδάνην; 'river' is true and is marked in brackets as P10 asks."
+  }
+ ],
+ "findings": [
+  {
+   "id": "acc-1",
+   "ref": "Mrk.1.10",
+   "category": "omission",
+   "severity": "major",
+   "draft_words": "水から上がってくるところで、すぐ、見たんだ",
+   "problem": "The third person subject of εἶδεν is not carried. With no subject, the listener heard the narrator as the one who saw ('right away, I saw'), so the vision is no longer told from Jesus' side.",
+   "evidence": "Greek: ἀναβαίνων ... εἶδεν (he saw, the participle and verb both refer to Jesus). Draft: 見たんだ. Back-translation: 'right away, I saw.'",
+   "greek": "εἶδεν",
+   "rule": "P2",
+   "suggestion": "［イエスは］見たんだ"
+  },
+  {
+   "id": "acc-2",
+   "ref": "Mrk.1.10; Mrk.1.12",
+   "category": "mistranslation",
+   "severity": "major",
+   "draft_words": "霊が鳩のように自分の上に降りてくる; 霊が［イエス］を荒れ野へ追い出すんだ",
+   "problem": "Bare 霊 was heard as 'a spirit' both times. The Greek has the article: the known Spirit, the one John said would come (1.8), and a person beside the Father and the Son. In 1.12 a listener may even hear some unnamed spirit driving Jesus out. The draft follows the key-term list, so the fix is for a person to decide on the list.",
+   "evidence": "Greek: τὸ πνεῦμα (1.10), τὸ πνεῦμα (1.12). Draft: 霊, 霊. Back-translation: 'a spirit came down', 'a spirit drove [Jesus] out'.",
+   "greek": "τὸ πνεῦμα",
+   "rule": "P3; TRINITY checkpoint",
+   "suggestion": "A person decides on the list, for example 聖霊 or ［神さまの］霊, the same word in 1.10 and 1.12."
+  },
+  {
+   "id": "acc-3",
+   "ref": "Mrk.1.13",
+   "category": "ambiguity-closed",
+   "severity": "minor",
+   "draft_words": "獣と一緒におった",
+   "problem": "The plural is not heard (back-translation 'a beast'), and 一緒に leans toward peaceful company, one of three readings the Greek leaves open; μετά says only that he was among them.",
+   "evidence": "Greek: ἦν μετὰ τῶν θηρίων (plural, 'with'). Draft: 獣と一緒におった. Back-translation: 'he was with a beast.'",
+   "greek": "μετὰ τῶν θηρίων",
+   "rule": "P2",
+   "suggestion": "獣らの中におった"
+  },
+  {
+   "id": "acc-4",
+   "ref": "Mrk.1.11",
+   "category": "softened",
+   "severity": "question",
+   "draft_words": "おまえはわたしの子だ",
+   "problem": "子 (the listed key term) was heard as 'my child'. A person should judge whether 子 at a home table carries ὁ υἱός as a title of who Jesus is, or whether a note is needed.",
+   "evidence": "Greek: σὺ εἶ ὁ υἱός μου. Draft: わたしの子. Back-translation: 'You are my child.'",
+   "greek": "ὁ υἱός μου",
+   "rule": "P3; MESSIAH-SON checkpoint",
+   "suggestion": "Keep 子; a note on 'the Son' as a title."
+  }
+ ]
+}

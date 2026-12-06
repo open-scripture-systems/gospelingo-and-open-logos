@@ -1,0 +1,188 @@
+{
+ "answers": [
+  {
+   "ref": "Mrk.1.9",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そのころのことだった renders Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις; イエスがガリラヤのナザレから来て renders ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας; ヨハネから洗礼を受けた renders ἐβαπτίσθη ὑπὸ Ἰωάννου; ヨルダン［川］で renders εἰς τὸν Ἰορδάνην, and the added 川 is bracketed. No Greek clause is left without a counterpart."
+  },
+  {
+   "ref": "Mrk.1.9",
+   "checkpoint": "KEEP-HISTORY",
+   "answer": "kept",
+   "why": "Jesus, John, Nazareth, Galilee and the Jordan all stay in the text by name, and そのころ keeps 'those days' as a real time. Nothing is turned into an abstraction or moved to a local setting."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そしてすぐ (καὶ εὐθὺς), 水から上がって来るところで (ἀναβαίνων ἀπὸ τοῦ ὕδατος), 天が裂けていくのを (σχιζομένους τοὺς οὐρανοὺς), 霊が鳩のように (τὸ πνεῦμα ὡσεὶ περιστερὰν), 自分の上に降りて来るのを (καταβαῖνον ἐπ᾽ αὐτόν), 見た (εἶδεν). Every word has a counterpart and nothing unbracketed is added."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "checkpoint": "TRINITY",
+   "answer": "concern",
+   "why": "The Spirit is kept as one who comes down upon Jesus, and 鳩のように keeps the dove as a likeness, not the Spirit's nature, so personhood is not reduced. The concern is identity: bare 霊 is the word a home reader also uses for a ghost or any spirit, and the draft gives no sign that this is the Spirit of God (Greek τὸ πνεῦμα, 'the Spirit'). See finding DR-1."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そして、天から声がした renders καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν; おまえこそ keeps the emphatic σὺ; わたしの愛する子だ renders εἶ ὁ υἱός μου ὁ ἀγαπητός; おまえのことを、わたしは喜んどる renders ἐν ᾧ εὐδόκησα, with おまえのことを as the counterpart of ᾧ. Nothing is added; the speaker is not named, as in the Greek."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "checkpoint": "TRINITY",
+   "answer": "kept",
+   "why": "The voice speaks as a person (わたし, わたしの愛する子, わたしは喜んどる) to Jesus as a person (おまえ), with the Spirit just come down in 1:10. None of the three is reduced to a force, a mood or another's title. The draft does not name the Father where Mark does not, which is right."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "kept",
+   "why": "わたしの愛する子 is the rendering Japanese Bibles share, and with the voice from heaven and わたしの it reads as the one Son of the speaker, not 'a kid' or 'a godly man'. The present 'you are' is kept (おまえこそ ... 子だ), so the words declare who Jesus is and do not read as his becoming Son at the baptism. 'Christ' does not occur in this verse. The register of おまえ is raised as a question in finding DR-4."
+  },
+  {
+   "ref": "Mrk.1.12",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そしてすぐ (Καὶ εὐθὺς), 霊が (τὸ πνεῦμα), ［イエス］を (αὐτὸν, named and bracketed), 荒れ野へ (εἰς τὴν ἔρημον), 追い出す (ἐκβάλλει, present tense kept). Nothing is missing and the one added word is marked."
+  },
+  {
+   "ref": "Mrk.1.12",
+   "checkpoint": "TRINITY",
+   "answer": "kept",
+   "why": "The Spirit is the subject who acts on Jesus (霊が［イエス］を ... 追い出す), so the Spirit stays a person who acts, not a force or mood. 追い出す keeps the strength of ἐκβάλλει; a note from the sources may say the Spirit sends him out and does not act against his will, so the Spirit is not heard as opposed to the Son. The identity question on bare 霊 from 1:10 applies here too (DR-1)."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "［イエス］は ... いて (ἦν, subject bracketed), そこの荒れ野に (ἐκεῖ ἐν τῇ ἐρήμῳ, the Byz ἐκεῖ kept), 四十日のあいだ (ἡμέρας τεσσεράκοντα), サタンに試されていた (πειραζόμενος ὑπὸ τοῦ σατανᾶ), 野の獣たちといっしょにいた (ἦν μετὰ τῶν θηρίων), 天使たちが［イエス］に仕えていた (οἱ ἄγγελοι διηκόνουν αὐτῷ). Each word has a counterpart; added names are bracketed."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "さて (δὲ), ヨハネが引き渡されたあと (μετὰ τὸ παραδοθῆναι τὸν Ἰωάννην, passive kept), イエスはガリラヤに来た (ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν), 神さまの国の福音を知らせ (κηρύσσων τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ, with the Byz τῆς βασιλείας kept as 国). 知らせ is a lighter verb than 'proclaim', but the announcement is still there."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "KEEP-HISTORY",
+   "answer": "kept",
+   "why": "John's being handed over is kept as an event in time (ヨハネが引き渡されたあと), and Jesus comes into Galilee by name. Who handed John over is left to a note, as P6 and the sources suggest, not written into the text."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "concern",
+   "why": "神さま follows the Q3 recommendation for a home edition, but 神さま is also what people say of kami, and Japanese marks no singular, so 神さまの国 can be heard as 'the land of the gods'. Q3 says the word needs a note that this is the one God who made all things; that note is not in the draft text, and this is the first place 神さま occurs. See finding DR-2."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "GOSPEL-KINGDOM",
+   "answer": "kept",
+   "why": "福音 keeps the good news as news, and 神さまの国の福音 keeps it as news about God's kingdom, not human effort or a party. Jesus is the one bringing it (イエスは ... 知らせ). The question of how 国 is heard is raised at 1:15, where 'has drawn near' makes it matter."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そしてこう言った (καὶ λέγων ὅτι), 時が満ちとる (πεπλήρωται ὁ καιρὸς, the perfect kept by the resultative とる), そして、神さまの国が近づいとる (καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ), 悔い改めるんだ (μετανοεῖτε), そして、福音を信じるんだ (καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ). Both 'and' links are kept; nothing is added."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "concern",
+   "why": "Same word and same risk as 1:14: 神さまの国 can be heard as a land of kami unless the Q3 note stands with it. The context of 1:9-13 (one voice from heaven, the Spirit, Satan, angels) helps a singular reading, but the draft words alone do not settle it. See DR-2."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "CROSS-SIN-REPENT",
+   "answer": "kept",
+   "why": "悔い改める is the word Japanese Bibles share for μετανοέω, not 反省 or a change of opinion, so the weight is kept. Both imperatives stay commands: 悔い改めるんだ and 信じるんだ are firm instructions, not suggestions. A home reader may hear 悔い as 'regret'; the source notes on turning from sin to God could go in a note, but the text itself is not softened."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "GOSPEL-KINGDOM",
+   "answer": "concern",
+   "why": "The words are right and are the shared rendering, but in home speech 国 is first a country or a place, so 神さまの国が近づいとる may be heard as a place (heaven after death, or a land of the gods) coming closer, rather than God's own reign as king arriving. This is a question for speakers and a note, not a change of the key term. See DR-3."
+  }
+ ],
+ "not_covered_by_checkpoints": [
+  {
+   "ref": "Mrk.1.9",
+   "what": "Jesus receives John's baptism, which Mark has called a baptism of repentance (1:4). Readers ask why he is baptized; orthodox readers answer in different ways (standing with his people, fulfilling righteousness, beginning his work). The draft adds nothing that takes a side, which is right; a note should not settle it either."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "what": "The Son's eternal identity against an adoptionist reading: the voice declares who Jesus is (present 'you are'), it does not make him Son at the baptism. The draft keeps this. The echoes of Ps 2:7 (the King) and Isa 42:1 (the servant God delights in) belong in a note."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "what": "Satan as a real, personal adversary and angels as real servants of God. The draft keeps サタン as a named agent (サタンに試されていた) and 天使たち as acting beings, not images of inner struggle. πειράζω covers both test and tempt; 試す keeps 'test', and a note may give 'tempt to do wrong' as the other side of the same word."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "what": "παραδίδωμι, 'handed over', is used of John here and later of Jesus himself (Mark 9:31, 10:33, 14:41). John's fate points ahead to the cross. The same word 引き渡す should be used when Jesus is handed over, so the echo stands (P4)."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "what": "Fulfillment of God's appointed time: 時が満ちとる keeps that God has set the time and it has come, which ties the kingdom to the promises to Israel. The call to repent also implies accountability before God, the judgment the passage does not name but assumes."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "what": "Faith as trust: πιστεύετε ἐν τῷ εὐαγγελίῳ is believing in, trusting the news, not only agreeing with facts. 福音を信じる keeps the words; a note from the sources may say what 'believe in' means."
+  }
+ ],
+ "findings": [
+  {
+   "id": "DR-1",
+   "ref": "Mrk.1.10",
+   "category": "creed",
+   "severity": "question",
+   "draft_words": "霊が鳩のように自分の上に降りて来る",
+   "problem": "Bare 霊 in home speech is also the word for a ghost or a spirit of the dead, or any spirit. The draft gives no sign that this is the Spirit of God, whom the creeds confess as the Holy Spirit. Personhood is kept by the verbs; identity is not marked.",
+   "evidence": "Greek has the article, τὸ πνεῦμα, 'the Spirit'. The source notes say these terms 'all refer to the Holy Spirit, who is God'. The same 霊 is the subject again in 1:12.",
+   "greek": "τὸ πνεῦμα",
+   "rule": "TRINITY",
+   "suggestion": "Check what the key-term list gives for πνεῦμα (P3). If it is 霊, a note at the first occurrence can say this is the Spirit of God, the Holy Spirit. If the list owner prefers a marked form such as 御霊, or a bracketed addition, that is a decision for the list for the whole edition, not for this verse alone."
+  },
+  {
+   "id": "DR-2",
+   "ref": "Mrk.1.14",
+   "category": "one-god",
+   "severity": "minor",
+   "draft_words": "神さまの国の福音",
+   "problem": "神さま is also said of kami, and Japanese does not mark one or many, so 神さまの国 can be heard as 'the land of the gods'. This is the first occurrence of the word in the passage (also 1:15). Q3 recommends 神さま at home only with a note that this is the one God who made all things; that note is not shown with the draft text.",
+   "evidence": "Q3: 'Both need a note that this is the one God who made all things.' The checkpoint names kami as the watched risk.",
+   "greek": "τοῦ θεοῦ",
+   "rule": "NIC-ONE-GOD",
+   "suggestion": "Keep 神さま as Q3 recommends, and make sure the Q3 note stands at 1:14, the first occurrence, saying 神さま here is the one God, maker of all things. Speakers may say whether 神さまの国 is heard as a land of gods."
+  },
+  {
+   "id": "DR-3",
+   "ref": "Mrk.1.15",
+   "category": "creed",
+   "severity": "question",
+   "draft_words": "神さまの国が近づいとる",
+   "problem": "In home speech 国 is first a country or a place. A reader may hear a place drawing near (heaven after death, or a land of the gods) rather than God's own reign as king arriving in Jesus. The words are the shared rendering and should stay; the question is how they are heard.",
+   "evidence": "βασιλεία here is God's rule; the source notes say the kingdom of God 'refer[s] to God's rule and authority over his people and over all creation', and that 'has drawn near' is near in time.",
+   "greek": "ἤγγικεν ἡ βασιλεία τοῦ θεοῦ",
+   "rule": "GOSPEL-KINGDOM",
+   "suggestion": "Keep 神さまの国 (key term, P3). Add a note in plain words that 国 here means God reigning as king, and that it has come near in time. Ask speakers how they hear the line (D5)."
+  },
+  {
+   "id": "DR-4",
+   "ref": "Mrk.1.11",
+   "category": "son",
+   "severity": "question",
+   "draft_words": "おまえこそ、わたしの愛する子だ。おまえのことを、わたしは喜んどる。",
+   "problem": "おまえ, said twice by the voice from heaven to Jesus, may be heard at home as a father's warmth or as talking down. If it is heard as talking down, it works against the honor of the beloved Son that the verse declares. The Greek σὺ carries no register either way, and a model's sense of this is not a source.",
+   "evidence": "Q5 sets plain forms in the first draft with the respectful form listed beside each; D5 says only speakers judge naturalness. σὺ is emphatic, so a counterpart must stay.",
+   "greek": "σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός, ἐν ᾧ εὐδόκησα",
+   "rule": "MESSIAH-SON",
+   "suggestion": "Keep a counterpart for σὺ and ᾧ, as now. List one or two other ways a Nagoya speaker of about 60 would say 'you' from a loving father beside おまえ, and let speakers choose (Q5, D5)."
+  }
+ ]
+}

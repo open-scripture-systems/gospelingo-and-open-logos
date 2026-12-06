@@ -1,0 +1,56 @@
+{
+  "verses": [
+    {
+      "n": 1,
+      "back_translation": "And so, just as Moses lifted up the snake in the wilderness, the Son of Man also needs to be lifted up like that.",
+      "unclear_words": []
+    },
+    {
+      "n": 2,
+      "back_translation": "That is so that everyone who believes in the [Son of Man] will not perish but will have eternal life.",
+      "unclear_words": []
+    },
+    {
+      "n": 3,
+      "back_translation": "For this reason, God loved the world like that. So he gave his own son, his one and only son. That is so that everyone who believes in the [that one and only son] will not perish but will have eternal life.",
+      "unclear_words": [
+        {
+          "word": "ひとり子",
+          "why": "regional"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "back_translation": "For this reason, God sent his own son into the world not to judge the world but so that the world might be saved through the [Son of God].",
+      "unclear_words": []
+    },
+    {
+      "n": 5,
+      "back_translation": "The person who believes in the [Son of God] will not be judged. But a person who does not believe is already judged because they do not believe the name of God's one and only son.",
+      "unclear_words": [
+        {
+          "word": "ひとり子",
+          "why": "regional"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "back_translation": "And so, this judgment is like this. Light came into the world. And people loved darkness more than light because their deeds were bad.",
+      "unclear_words": []
+    },
+    {
+      "n": 7,
+      "back_translation": "For this reason, everyone who does bad things hates the light and will not come to the light. So that their deeds might be exposed.",
+      "unclear_words": []
+    },
+    {
+      "n": 8,
+      "back_translation": "But a person who does truth comes to the light. So that their deeds might be clearly seen as being done in God.",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is the Gospel of John, chapter 3, verses 14-18 and 5-8 (though the input combines verse 3 twice and skips 4-6 in standard numbering, it follows John 3:14-21 structure with verse 5 inserted). Recognizing this biblical source caused me to translate proper nouns like 'Moses', 'Son of Man', and 'God' using standard English biblical terms rather than literal translations of the Japanese phrasing, which aligns with the expected meaning but deviates slightly from strict word-for-word literalness in places like 'one and only son' for 'ひとり子'."
+}

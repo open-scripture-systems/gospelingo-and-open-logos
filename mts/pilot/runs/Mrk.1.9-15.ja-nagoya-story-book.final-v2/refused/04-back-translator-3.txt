@@ -1,0 +1,41 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "It was the time of that. Jesus came from Nazareth in Galilee, and received baptism from John at the [river].",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "And immediately, as he was coming up from the water, he saw the sky tearing open, and that the spirit came down upon him like a dove.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "And a voice came from the sky. \"You are indeed my beloved son. I am glad about you.\"",
+   "unclear_words": []
+  },
+  {
+   "n": 4,
+   "back_translation": "And immediately, the spirit drove [Jesus] out to the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "And [Jesus] was there in that wilderness for forty days, and was being tempted by Satan. He was also with the wild beasts. And angels served [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": 6,
+   "back_translation": "Now, after John was handed over, Jesus came to Galilee, and announced the good news of God's kingdom,",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "And he said this. \"The time is being fulfilled. And the kingdom of God has come near. Repent. And believe the good news.\"",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text contains phrasing and vocabulary typical of the Japanese Bible, specifically the use of regional dialect in verse 3 ('喜んどる') and archaic phrasing like '引き渡された' (handed over) in verse 6, which suggests a translation from an older or specific version of the New Testament."
+}

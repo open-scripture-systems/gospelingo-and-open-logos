@@ -1,0 +1,63 @@
+{
+ "forms": [
+  {
+   "ref": "3",
+   "form": "喜んどる",
+   "standard": "喜んでいる",
+   "status": "shared-with-neighbors",
+   "source": "F04; S2",
+   "question_for_a_speaker": "天からの声が「わたしは喜んどる」と言うのは、まじめで温かく聞こえますか。それとも「喜んでる」（F05）のほうが自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "満ちとる",
+   "standard": "満ちている",
+   "status": "shared-with-neighbors",
+   "source": "F04; S2",
+   "question_for_a_speaker": "家族にまじめに話すとき、「時が満ちとる」と言いますか。「満ちた」や「満ちてる」のほうが自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "近づいとる",
+   "standard": "近づいている",
+   "status": "shared-with-neighbors",
+   "source": "F04; S2",
+   "question_for_a_speaker": "「神さまの国が近づいとる」は自然に聞こえますか。別の言い方をしますか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "3, 7 (whole draft)",
+   "what": "Three とる forms in two short quotes; no がや, がね, なも, no fused spelling, no respectful forms; every narrating sentence (1, 2, 4, 5, 6) is standard.",
+   "why": "No C1, C2 or C3 marker is present and the reference says a restrained text that looks only lightly regional is right. Low risk on the page. Whether とる in God's voice and in Jesus' proclamation sounds homely or comic is a question for a speaker, not a finding."
+  },
+  {
+   "ref": "7",
+   "what": "時が満ちとる: a set book phrase (時が満ちる) given a home ending.",
+   "why": "A fixed solemn phrase with a dialect ending may sound mismatched to a speaker. The reference is silent on solemn text, so this is a question for a speaker."
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "3",
+   "words": "わたし",
+   "question_for_a_speaker": "60歳くらいの名古屋の人が家族にまじめに話すとき、自分のことを「わたし」と言いますか。別の言い方をしますか。"
+  },
+  {
+   "ref": "3",
+   "words": "おまえ",
+   "question_for_a_speaker": "親が大人の子に「おまえ」と言うのは、温かく聞こえますか。それとも強すぎますか。"
+  },
+  {
+   "ref": "7",
+   "words": "悔い改めるんだ, 信じるんだ",
+   "question_for_a_speaker": "人に強くすすめるとき、「するんだ」と言いますか。それとも別の言い方（たとえば「しやあ」）をしますか。"
+  },
+  {
+   "ref": "7",
+   "words": "そして (said three times inside the quote)",
+   "question_for_a_speaker": "話すときに「そして」を何度も言いますか。「ほんで」や「それで」のほうが自然ですか。"
+  }
+ ]
+}

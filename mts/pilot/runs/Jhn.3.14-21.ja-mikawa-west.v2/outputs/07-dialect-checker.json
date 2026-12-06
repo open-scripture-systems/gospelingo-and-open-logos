@@ -1,0 +1,149 @@
+{
+ "forms": [
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": "「さばかれん」は「さばかれない」と同じ意味で、まじめな話でも自然に聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じん (人)",
+   "standard": "信じない (人)",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": "「信じん人」はふだん言いますか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": "「もうさばかれとる」は「もうさばきが決まっている」という意味に聞こえますか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "M05 (confidence I for Mikawa; GAJ, WP-N)",
+   "question_for_a_speaker": "「信じとらん」は西三河で言いますか。資料では名古屋の形としてしか確かめられていません。"
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": "「光が世の中に来とる」は「来て、今もここにある」という意味に聞こえますか。"
+  },
+  {
+   "ref": "6",
+   "form": "悪かったで (reason で, ending the sentence)",
+   "standard": "悪かったから",
+   "status": "shared-with-neighbors",
+   "source": "M08",
+   "question_for_a_speaker": "文の終わりに「悪かったで。」と理由だけを置く言い方は、まじめな話でも自然ですか。軽く聞こえませんか。"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": "「悪いことをしとる人」は自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "憎んどって",
+   "standard": "憎んでいて",
+   "status": "shared-with-neighbors",
+   "source": "M03; marker S2 (どる)",
+   "question_for_a_speaker": "「光を憎んどって」は自然ですか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": "「光のほうへ来ん」は自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "あばかれんように",
+   "standard": "あばかれないように",
+   "status": "shared-with-neighbors",
+   "source": "M07 (confidence I)",
+   "question_for_a_speaker": "「あばかれんように」は言いますか。「あばかれんようにだ。」と文を終える言い方は自然ですか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "5",
+   "what": "Four non-standard endings in one verse: さばかれん, 信じん, さばかれとる, 信じとらん.",
+   "why": "Verses 1 to 4 have no local forms at all, so the jump in density here may stand out when read aloud. One of the four (信じとらん) is marked as inference for Mikawa in the reference."
+  },
+  {
+   "ref": "7",
+   "what": "Four non-standard endings in one verse: しとる, 憎んどって, 来ん, あばかれん.",
+   "why": "Same density jump as verse 5; the text is standard in its first half and local in its second half, which may read as uneven."
+  },
+  {
+   "ref": "6",
+   "what": "Sentence ending 悪かったで。 standing alone as a reason.",
+   "why": "Reason で is described (M08), but the reference gives no source for it as a stand-alone afterthought in a serious statement; it may sound like casual talk."
+  },
+  {
+   "ref": "all",
+   "what": "Whether the whole passage reads as a caricature.",
+   "why": "None of the famous three (じゃん, だら, りん), no stage or respectful forms, no sound spelling, no other-place markers found. The forms used are the common shared grammar. Still, the reference records a Mikawa Bible verse that made church members laugh on sight, and no speaker has checked this. Question for a speaker: この文章を声に出して読んで、笑いそうになったり、わざとらしく聞こえたりするところはありますか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "1",
+   "words": "上げられる必要がある",
+   "question_for_a_speaker": "家でまじめに話すとき「上げられる必要がある」と言いますか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "1, 3",
+   "words": "そうやって",
+   "question_for_a_speaker": "「そうやって」はこのまま自然ですか。ほかの言い方をしますか。"
+  },
+  {
+   "ref": "3, 4, 7",
+   "words": "というのも",
+   "question_for_a_speaker": "「というのも」は家の話し言葉で言いますか。三回出てきますが、気になりますか。"
+  },
+  {
+   "ref": "3",
+   "words": "愛したんだ",
+   "question_for_a_speaker": "「愛したんだ」と「愛しただ」では、どちらが自然ですか。（資料には「の」を落とす言い方があると書かれています：M16）"
+  },
+  {
+   "ref": "3, 6",
+   "words": "それで",
+   "question_for_a_speaker": "「それで」のところで「ほいで」や「ほいだで」と言いますか。（資料：M10）"
+  },
+  {
+   "ref": "2, 3, 4",
+   "words": "滅びるんじゃなくて, さばくためじゃなくて, 持つためだ, 救われるためだ",
+   "question_for_a_speaker": "「〜じゃなくて」「〜ためだ」はこのまま自然ですか。資料には「〜のために」にあたる地元の言い方が見つかっていません。"
+  },
+  {
+   "ref": "2, 3, 5, 6",
+   "words": "信じる, 愛した, さばく, 滅びる",
+   "question_for_a_speaker": "「信じる」「愛する」「さばく」「滅びる」は、家で話すときもこのまま言いますか。資料には見つかっていません。"
+  },
+  {
+   "ref": "8",
+   "words": "神さまにあって行われた, はっきり見えるようにだ",
+   "question_for_a_speaker": "「神さまにあって行われた」は家の話し言葉としてわかりますか。「見えるようにだ。」と文を終える言い方は自然ですか。"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "A man named イエス came from Nazareth and was baptized by ヨハネ in the Jordan. As he came up out of the water, someone saw the sky tear open and a spirit come down on him like a dove, and a voice from the sky said he was its beloved child and it was pleased with him. Right away the spirit drove him out into the wild land, where he stayed forty days, was tested by サタン, was with wild animals, and was served by angels. After ヨハネ was handed over, イエス came to Galilee and told people the good news about 神さま's kingdom. He said the time was full, the kingdom was near, and people should turn around and trust the good news.",
+ "findings": [
+  {
+   "id": "f1",
+   "ref": "7",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "悔い改めなさい。そして福音を信じなさい。",
+   "problem": "The whole text is plain home speech, then the key command suddenly switches to なさい. A listener hears a teacher or parent scolding, or a street preacher, not a warm family telling. The two commands in a row sound like an order.",
+   "evidence": "なさい is the form of a mother telling a child to do homework. Every other line speaks as one family member to another, so the jump to なさい breaks the voice at the most important line.",
+   "greek": "μετανοεῖτε καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ (two present imperatives)",
+   "rule": "register: plain style in home speech, seriousness and warmth carried by tone, no stage effect",
+   "suggestion": "Keep the command but in the same plain home speech as the rest (for example a plain imperative or an invitation form), and let a person from Nagoya decide which sounds serious without sounding like a scolding."
+  },
+  {
+   "id": "f2",
+   "ref": "7",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "悔い改めなさい",
+   "problem": "悔い改め is church talk. A listener who has not read a Bible hears 反省 or an apology for wrongdoing, a shame word, not a turning of the whole life toward God. Said aloud at home it is stiff.",
+   "evidence": "Someone with no church would hear 'feel sorry and say sorry'. The word is written, not spoken, in home speech.",
+   "greek": "μετανοεῖτε (change of mind and direction)",
+   "rule": "reading level: readable aloud without help; key terms as listed in the preface",
+   "suggestion": "Follow the key term table for ja-home. If 悔い改め is the listed term, mark it as needing a note; otherwise use a spoken word for turning back and changing direction."
+  },
+  {
+   "id": "f3",
+   "ref": "3",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "おまえはわたしの子だ。",
+   "problem": "おまえ sounds rough or angry in many homes, like a father shouting at a child, and a bit possessive. The warm line of approval can be heard as a scolding or an order.",
+   "evidence": "A grandmother would say 'a father who says おまえ to his child in that way is angry'. The following 愛する and 喜んどる are warm, so the first word fights the rest.",
+   "greek": "σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός, ἐν σοὶ εὐδόκησα",
+   "rule": "register: serious and warm; no scolding tone",
+   "suggestion": "Use a second-person form that is warm in home speech, or leave the pronoun out, and have a Nagoya speaker check it."
+  },
+  {
+   "id": "f4",
+   "ref": "3",
+   "category": "unsayable",
+   "severity": "minor",
+   "draft_words": "愛する［子］、わたしが喜んどる［子］だ。",
+   "problem": "The repeated ［子］ with a comma and then だ is stiff to say aloud. A speaker has to pause strangely, and 'the child I am pleased with' sounds like a long relative clause hanging on a comma.",
+   "evidence": "Read aloud, 愛する［子］、わたしが喜んどる［子］だ breaks the one-breath rule and the bracket adds a repeated noun that no speaker would say twice.",
+   "greek": "ὁ ἀγαπητός, ἐν σοὶ εὐδόκησα (beloved; in you I am pleased)",
+   "rule": "sentences that can be said in one breath; added words in ［］ only where grammar needs them",
+   "suggestion": "Say it in one run: you are my child, the one I love, the one I am pleased with, with only one added word if needed."
+  },
+  {
+   "id": "f5",
+   "ref": "2",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "見たんだ。天が引き裂かれていって、霊が鳩のように自分の上に降りてくるのを。",
+   "problem": "Nobody is named as the one who saw, and 自分 can mean the speaker, not イエス. A listener can take it that the storyteller saw the sky open on himself. Also the verse order puts 見たんだ first and the thing seen last, so a listener loses the thread before it arrives.",
+   "evidence": "Verse 1 and 2 have イエス as the one coming up from the water, but 見たんだ has no subject and 自分の上 points to the last-named person only by grammar, not clearly.",
+   "greek": "εἶδεν σχιζομένους τοὺς οὐρανοὺς καὶ τὸ πνεῦμα ... καταβαῖνον εἰς αὐτόν",
+   "rule": "added words that grammar needs are not marked; but unclear who did what must be fixed",
+   "suggestion": "Name イエス as the one who saw, or say plainly that the sky opened over him, and drop 自分."
+  },
+  {
+   "id": "f6",
+   "ref": "4",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "霊が［イエス］を荒れ野へ追い出すんだ。",
+   "problem": "追い出す is what is done to a troublemaker or a lodger, so a listener hears that the Spirit threw イエス out in anger just after blessing him. Also the sudden present form んだ in a past telling jumps the tense.",
+   "evidence": "Verse 3 is warm, verse 4 begins with それからすぐ and a harsh verb, so a family member would ask 'why did the spirit throw him out?'",
+   "greek": "ἐκβάλλει (drives out, sends out with force; a strong word but not anger)",
+   "rule": "past forms in the narration; tone must not turn harsh by word choice",
+   "suggestion": "Use a verb that carries force and purpose without expelling, such as pushing or sending out into the wild land, in the past form."
+  },
+  {
+   "id": "f7",
+   "ref": "4",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "霊が鳩のように ... 霊が［イエス］を荒れ野へ",
+   "problem": "霊 alone is a ghost or a dead person's spirit for many Japanese listeners. A spirit that comes down and then drives a man into the wilderness sounds like spirit possession or a haunting, not God's own Spirit.",
+   "evidence": "A person who thinks of many gods and ancestors would hear 霊 as a spirit of the dead or a local spirit. Nothing in the text says it is God's.",
+   "greek": "τὸ πνεῦμα (the Spirit; in verse 12 τὸ πνεῦμα, with God's voice just before)",
+   "rule": "keep key terms as listed; may explain in notes that this is God's Spirit",
+   "suggestion": "Follow the ja-home key term for the Holy Spirit and add a note that it is God's own Spirit; do not leave bare 霊 without a marker."
+  },
+  {
+   "id": "f8",
+   "ref": "5",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "それに、獣と一緒におった。",
+   "problem": "獣と一緒におった, said at a family table, sounds either like a comic line (he lived with the animals like a pet owner) or like he was a beast himself. It is not clear if the animals were a danger or a comfort.",
+   "evidence": "With 一緒に, the nearest picture is friendly company; with 獣 it is a rough word. Listeners will laugh or be unsure of the mood, and it sits between 'tested by サタン' and 'served by angels' with a flat それに.",
+   "greek": "ἦν μετὰ τῶν θηρίων (he was with the wild animals)",
+   "rule": "images kept as they are; no local jokes",
+   "suggestion": "Keep the image but let the tone stay level with the line before and after, perhaps a plain 'among wild animals'; ask a Nagoya speaker whether 一緒に is too cozy."
+  },
+  {
+   "id": "f9",
+   "ref": "5",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "サタンに試されとった",
+   "problem": "試される is what happens in an exam or a trial of a product. A listener with no Bible hears that サタン gave him a test to see if he passes, or hears 'tried out'. サタン itself may be unknown or heard as a cartoon devil.",
+   "evidence": "試す means to try or test, as in 試食 or 試験. A grandmother would not hear temptation or a struggle against evil.",
+   "greek": "πειραζόμενος ὑπὸ τοῦ σατανᾶ (being tempted or tested by the Satan)",
+   "rule": "key terms as listed; may explain in notes",
+   "suggestion": "Keep サタン as the listed form and add a short note on what is tested and what サタン is; consider a verb that carries 'pressed to do wrong'."
+  },
+  {
+   "id": "f10",
+   "ref": "6",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "ヨハネが引き渡されてからのことだ。",
+   "problem": "引き渡される gives no one who handed him over or to whom. A listener hears he was turned over, maybe to the police, maybe to a family, but with no one doing it. It is also unclear whether this is a betrayal or an arrest.",
+   "evidence": "No agent is named in the draft, and a person who has not read the Bible does not know ヨハネ was put in prison; 引き渡す alone could be about goods.",
+   "greek": "παραδοθῆναι τὸν Ἰωάννην (John was handed over, by an unnamed agent)",
+   "rule": "words that Japanese grammar needs are not marked; added explanation goes in ［］",
+   "suggestion": "Say that ヨハネ was arrested or given into the hands of the authorities, using an added word in ［］ if needed, and keep the unnamed agent only if the Greek leaves it unnamed."
+  },
+  {
+   "id": "f11",
+   "ref": "6",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "神さまの国の福音を知らせとった",
+   "problem": "福音 is a written church word, and 知らせる is 'notify', as in an announcement from the town office or a delivery notice. 神さまの国 can be heard as a country or a place on a map, and 神さま as one of many gods.",
+   "evidence": "A person who thinks of many gods hears 'one more god's land' unless told which God. 福音を知らせとった sounds like a flyer or a sales pitch.",
+   "greek": "κηρύσσων τὸ εὐαγγέλιον τοῦ θεοῦ (proclaiming the good news of God)",
+   "rule": "may explain in notes that 神さま here is the one God who made everything; keep key terms as listed",
+   "suggestion": "Keep the listed key terms, but choose a spoken verb for proclaiming and add a note on 神さま and on 国 as God's rule, not a land."
+  },
+  {
+   "id": "f12",
+   "ref": "7",
+   "category": "tone-light",
+   "severity": "minor",
+   "draft_words": "そうやって、こう言っとった。「時が満ちたんだ。神さまの国が近づいたんだ。」 / そのころのことだわ。",
+   "problem": "そうやって sounds like 'doing it like this' and so lightens the serious announcement. だわ at the very start is a soft sentence-end that many hear as a woman's or an old gossip's, for a man of 60 telling something grave. The んだ ending twice in a row sounds like explaining to a child.",
+   "evidence": "After a heavy line about the kingdom, 時が満ちたんだ and 近づいたんだ both end in んだ, so the pair sounds chatty. The opening だわ colors the whole telling as light chat.",
+   "greek": "πεπλήρωται ὁ καιρὸς καὶ ἤγγικεν ἡ βασιλεία τοῦ θεοῦ",
+   "rule": "speaker is a man of about 60, calm and serious; plain forms, no stage effect",
+   "suggestion": "Drop そうやって, use a plain ending that a man of 60 uses in Nagoya for serious news, and have the speaker panel judge だわ."
+  }
+ ]
+}

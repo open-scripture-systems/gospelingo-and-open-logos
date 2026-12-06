@@ -1,0 +1,56 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "Then, just like Moses lifted up a snake in the wilderness, the Son of Man must be lifted up that way.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that everyone who believes in [the Son of Man] does not perish but has eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world like that. And he gave his own Son, a single child. That is so that everyone who believes in [that single child] does not perish but has eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his own Son into the world not to judge the world, but so that the world may be saved through [God's child].",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in [God's child] will not be judged. But whoever does not believe is already judged, because they did not believe in the name of God's single child.",
+   "unclear_words": [
+    {
+     "word": "ひとり子",
+     "why": "The text switches between 'God's child' and 'single child'. It is unclear if 'single child' refers to the same entity or emphasizes uniqueness."
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And so, that judgment is this: light has come into the world. And people loved darkness more than light, because their deeds were bad.",
+   "unclear_words": [
+    {
+     "word": "悪かったで",
+     "why": "The ending 'de' is colloquial/dialectal. Standard translation would be 'bad', but this keeps the spoken feel."
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "For whoever does bad things hates the light and does not come to the light, so that their deeds may be exposed.",
+   "unclear_words": []
+  },
+  {
+   "n": "8",
+   "back_translation": "But whoever does the truth comes to the light, so that their deeds may be seen clearly as belonging to God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a vernacular Japanese translation of John 3:14-21, specifically using dialectal markers like 'n' and 'toru' forms in the input. This dialect likely influenced the literal phrasing, such as 'saba-karentoru' being translated as 'already judged'. The content matches the biblical passage almost exactly in meaning."
+}

@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Jesus came from Nazareth and was baptized by John in the Jordan. As he came up out of the water, the sky split open and the Spirit came down on him like a dove, and a voice from heaven called him a loved son. The Spirit then pushed him out into the wilderness, where he stayed forty days, was tested by Satan, was among wild animals, and angels looked after him. After John was handed over, Jesus came to Galilee and told people the good news of God's kingdom. He said the time is full, the kingdom is near, and people should turn around and believe the good news.",
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "Mrk 1:11 (line 3)",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "おまえこそ、わたしの愛する子だ。おまえのことを、わたしは喜んどる。",
+   "problem": "おまえ said twice by the voice from heaven sounds like a stern father talking down, or like a rough man addressing a young one. こそ makes it sound like a contest: you, and not the others.",
+   "evidence": "A grandmother hears おまえ in a Nagoya home as what a father says when he is angry or lecturing. The warm sentence reads as a verdict or a comparison. A cousin could joke that it sounds like an exam result being announced.",
+   "greek": "Mark 1:11 has 'you are my beloved son', with no contrast and no rough address.",
+   "rule": "profile: serious and warm, no stage effect",
+   "suggestion": "Use a warmer address that a parent really uses to a grown child (for example あんた or the name), and drop こそ unless the Greek stress is wanted."
+  },
+  {
+   "id": "F2",
+   "ref": "Mrk 1:15 (line 7)",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "悔い改めるんだ。そして、福音を信じるんだ。",
+   "problem": "Two んだ commands in a row sound like a parent scolding or an order shouted at a crowd. The good news is turned into a telling-off.",
+   "evidence": "Heard at a family table, 悔い改めるんだ sounds like 'say sorry, now', and 信じるんだ like a sales push or a pressure to join.",
+   "greek": "metanoeite and pisteuete are two plain imperatives in a short call, not a scolding.",
+   "rule": "profile: serious and warm",
+   "suggestion": "Soften the ending so it is an invitation said with weight, and keep the two verbs parallel so it is not heard as a threat."
+  },
+  {
+   "id": "F3",
+   "ref": "Mrk 1:15 (line 7)",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "悔い改める",
+   "problem": "To someone who thinks of karma or temple practice, 悔い改める means feeling sorry and making up for wrongs, which is not the same as turning around and changing direction.",
+   "evidence": "A listener hears a request to do penance or to apologise, and may hear it as 'fix your karma first, then the kingdom comes'.",
+   "greek": "metanoeite means to change one's mind and direction.",
+   "rule": "keep key terms as listed, but a note may explain",
+   "suggestion": "Keep the listed term, and add a short note or a plain gloss in brackets about turning back toward God."
+  },
+  {
+   "id": "F4",
+   "ref": "Mrk 1:14-15 (lines 6-7)",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "福音",
+   "problem": "福音 is a church word. Outside church it is heard as 'a Christian thing', or only from the name of a TV show or a pop song, and says nothing about good news.",
+   "evidence": "A person who has never read a Bible cannot say in one breath what 福音 is. It appears twice, so the listener stops twice.",
+   "greek": "euangelion means good news.",
+   "rule": "reading level: common words, readable aloud without help",
+   "suggestion": "Keep the listed term if the key-term list requires it, and give the plain meaning once in a note."
+  },
+  {
+   "id": "F5",
+   "ref": "Mrk 1:14-15 (lines 6-7)",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまの国が近づいとる",
+   "problem": "A listener who thinks of many gods hears 'one god's country', and one who thinks of Buddhist paradise hears a place after death that is coming close, which could sound like death is near.",
+   "evidence": "近づいとる with 国 can be heard as a place or a person approaching, or as a warning. Nothing says this God is the one who made everything.",
+   "greek": "basileia tou theou is God's rule, not only a place.",
+   "rule": "may explain in notes that 神さま is the one God who made everything",
+   "suggestion": "Keep the term, add the note, and consider a wording that carries rule or reign rather than country."
+  },
+  {
+   "id": "F6",
+   "ref": "Mrk 1:12 (line 4)",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "霊が［イエス］を荒れ野へ追い出す。",
+   "problem": "霊 alone can be heard as a ghost or a spirit of the dead, and 追い出す is what is done to a bad tenant or an evil spirit. A listener could think the spirit is hostile and Jesus is being thrown out as a punishment.",
+   "evidence": "Line 2 has 霊 coming down gently like a dove, and line 4 has the same 霊 throwing him out. The same word sounds good and then bad. The present tense also breaks the past-tense narration of the other lines.",
+   "greek": "ekballei is strong, but it is the Spirit of God, and the verb is in the present (historic present).",
+   "rule": "narration is plain standard written Japanese, a storybook read aloud",
+   "suggestion": "Say clearly it is God's Spirit (the same one as in line 2) and choose a verb that means sent or driven on purpose, in the past tense unless the present is meant."
+  },
+  {
+   "id": "F7",
+   "ref": "Mrk 1:10 (line 2)",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "霊が鳩のように自分の上に降りて来るのを見た",
+   "problem": "自分 is unclear: it can be read as the narrator, the spirit, or Jesus. Also 霊 as a word for a ghost, and 鳩 as the dove of peace or a shrine bird.",
+   "evidence": "A careful grandmother asks 'whose self?'. The listener cannot tell whether Jesus or John saw it, because 見た has no named subject.",
+   "greek": "autos / eis auton: he saw, and it came into him.",
+   "rule": "sentences can be said in one breath",
+   "suggestion": "Name イエス once in this line instead of 自分, and shorten the sentence so it can be said in one breath."
+  },
+  {
+   "id": "F8",
+   "ref": "Mrk 1:13 (line 5)",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "サタンに試されていた",
+   "problem": "試される is what is done to a person in an exam or a product test. サタン is unknown to many listeners, or known only from games and anime.",
+   "evidence": "A joking cousin hears 'Jesus was being tested by a game boss for forty days'. A grandmother does not know who サタン is.",
+   "greek": "peirazomenos hypo tou satana: being tempted or put to the test by the adversary.",
+   "rule": "keep key terms as listed; may explain in notes",
+   "suggestion": "Keep the term and add a short note saying who サタン is, the enemy of God."
+  },
+  {
+   "id": "F9",
+   "ref": "Mrk 1:5 (line 5)",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "野の獣たちといっしょにいた。そして、天使たちが［イエス］に仕えていた。",
+   "problem": "A short plain list of animals followed by angels serving can sound comic read aloud: Jesus with the beasts, then waited on like a guest at an inn. 天使 can be heard as the cupid or a decoration.",
+   "evidence": "A cousin could joke about it as a zoo and a hotel. 仕える sounds like servants in a period drama.",
+   "greek": "meta ton therion and diekonoun auto: with the wild animals, and the angels were looking after him.",
+   "rule": "no stage effect",
+   "suggestion": "Say it flat and slowly, and keep 仕える only if a plain word like 世話をする is worse."
+  },
+  {
+   "id": "F10",
+   "ref": "Mrk 1:14 (line 6)",
+   "category": "unclear-who",
+   "severity": "minor",
+   "draft_words": "ヨハネが引き渡されたあと",
+   "problem": "Handed over by whom, and to whom? A listener hears an official turning someone over, or may think John gave something away.",
+   "evidence": "A listener who has not read the story cannot tell if John was arrested, killed, or moved. 引き渡される alone gives no guilty party.",
+   "greek": "paradothenai: John being handed over (arrested).",
+   "rule": "may explain in notes",
+   "suggestion": "Add a short bracket such as that John was arrested, or a note, without adding a doer the text does not give."
+  },
+  {
+   "id": "F11",
+   "ref": "Mrk 1:15 (line 7)",
+   "category": "unsayable",
+   "severity": "minor",
+   "draft_words": "時が満ちとる",
+   "problem": "満ちる in speech is used of the tide, of a pot filling, or a deadline passing. 時が満ちとる can be heard as 'time is up' or 'the term is over', a threat.",
+   "evidence": "A grandmother hears 'it is too late' where the Greek says the right moment has come. The とる ending with 満ち is also hard to say smoothly in one breath.",
+   "greek": "peplerotai ho kairos: the appointed time is fulfilled.",
+   "rule": "readable aloud without help",
+   "suggestion": "Use an expression people really say for 'the time has come', and keep the sense of a good time arriving."
+  },
+  {
+   "id": "F12",
+   "ref": "Mrk 1:9 (line 1)",
+   "category": "religious-misreading",
+   "severity": "question",
+   "draft_words": "ヨハネから洗礼を受けた",
+   "problem": "洗礼 may be heard as a church rite for becoming a member, or as a cleansing of sin, which might make a listener ask what sin Jesus had.",
+   "evidence": "A church person hears the sacrament. A person from a temple family hears a purification rite like misogi. Both fit the word, neither is explained.",
+   "greek": "ebaptisthe hypo Ioanou: he was baptized by John.",
+   "rule": "may explain in notes",
+   "suggestion": "Keep the term and add a note on what John's baptism was, a washing that marked turning back to God."
+  }
+ ]
+}

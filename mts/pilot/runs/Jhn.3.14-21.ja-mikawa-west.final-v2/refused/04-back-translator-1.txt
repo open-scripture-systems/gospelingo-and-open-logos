@@ -1,0 +1,61 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "And just as Moses raised up a snake in the wilderness, so also must the Son of Man be raised up in the same way.",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "It is so that whoever believes in [the Son of Man] shall not perish but shall have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "For God loved the world like that. So He gave His only begotten son. It is so that whoever believes in [that only one] shall not perish but shall have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": 4,
+   "back_translation": "For God sent His own son into the world not to judge the world, but so that the world might be saved through [God's son].",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "Whoever believes in [God's son] will not be judged. But whoever does not believe has already been judged, because they did not believe in the name of God's only begotten son.",
+   "unclear_words": []
+  },
+  {
+   "n": 6,
+   "back_translation": "And so that judgment is this: Light came into the world. And people loved darkness rather than light, because their works were evil.",
+   "unclear_words": [
+    {
+     "word": "行い",
+     "why": "two meanings: actions or works (deeds)"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "back_translation": "For everyone doing evil hates light and does not come to the light, so that their works may be exposed.",
+   "unclear_words": [
+    {
+     "word": "あばかれん",
+     "why": "two meanings: be judged or be exposed/shamed"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "back_translation": "But whoever does the truth comes to the light, so that their works may be clearly seen as having been done in God.",
+   "unclear_words": [
+    {
+     "word": "行い",
+     "why": "two meanings: actions or works (deeds)"
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a direct translation of John 3:14-21 from the Japanese New Testament (likely the Holman Bible or similar traditional translation) into Japanese. The dialect used is Kansai-ben (Western Japanese), which affects the translation of verbs and particles, making some lines sound odd in standard English."
+}

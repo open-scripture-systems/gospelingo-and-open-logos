@@ -1,0 +1,46 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "Those were the things that happened at that time. Jesus came from Nazareth in Galilee, and he was baptized by John in the [River] Jordan.",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "And immediately, as he was coming up from the water, he saw the sky tearing open, and he saw the Spirit come down upon him like a dove.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "And a voice came from heaven. \"You are my beloved son, and I am pleased with you.\"",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "colloquial/contraction of 喜んでる"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "back_translation": "And immediately, the Spirit drove [Jesus] out into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "And [Jesus] was in that wilderness for forty days and nights, being tempted by Satan. He was also with the wild beasts. And angels were serving [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": 6,
+   "back_translation": "Now, after John was handed over, Jesus came to Galilee and announced the good news of God's kingdom,",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "And he said this. \"The time is fulfilled. And the kingdom of God is near. Repent, and believe the good news.\"",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is the opening narrative of the Gospel of Matthew, including the baptism and temptation of Jesus."
+}

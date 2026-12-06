@@ -1,0 +1,69 @@
+{
+  "verses": [
+    {
+      "n": 1,
+      "back_translation": "Those were the times. Jesus came from Nazareth in Galilee, and was baptized by John at [the river] Jordan.",
+      "unclear_words": [],
+      "recognized_the_text": "yes",
+      "recognition_note": "The text is a direct quote from the Gospel of Matthew (3:13-14), but translated into Japanese using non-standard regional dialect and archaic grammar (e.g., '喜んどる' instead of standard '喜んでます', '裂けていく' instead of '裂け'). The translation reflects the literal Japanese phrasing rather than correcting it to standard Biblical English."
+    },
+    {
+      "n": 2,
+      "back_translation": "And immediately, at the place where he was coming up out of the water, he saw the sky tearing open and the Spirit descending upon him like a dove.",
+      "unclear_words": [],
+      "recognized_the_text": "yes",
+      "recognition_note": "This corresponds to Matthew 3:16. The Japanese uses '裂けていく' (te-form indicating progression) instead of the standard past tense '裂けた', which is reflected literally in the English."
+    },
+    {
+      "n": 3,
+      "back_translation": "And a voice came from heaven. 'You are my beloved son,' it said, 'I am pleased with you.'",
+      "unclear_words": [
+      {
+        "word": "喜んどる",
+        "why": "regional"
+      }
+    ],
+      "recognized_the_text": "yes",
+      "recognition_note": "This is Matthew 3:17. The word '喜んどる' is a heavy Kansai/Benri dialect for '喜んでいる' (to be pleased/happy). I translated it literally as 'I am pleased with you' to match the dialect, rather than smoothing it to standard English."
+    },
+    {
+      "n": 4,
+      "back_translation": "And immediately, the Spirit drove [Jesus] out into the wilderness.",
+      "unclear_words": [],
+      "recognized_the_text": "yes",
+      "recognition_note": "This matches Matthew 4:1. The subject '霊' (Spirit) is explicitly stated as the agent driving Jesus, which differs from some other Gospel accounts."
+    },
+    {
+      "n": 5,
+      "back_translation": "And [Jesus] stayed in that wilderness for forty days and was being tempted by Satan. He was also with the beasts of the field. And angels were serving [Jesus].",
+      "unclear_words": [],
+      "recognized_the_text": "yes",
+      "recognition_note": "This corresponds to Matthew 4:2. The phrasing '野の獣たち' is literal for 'beasts of the field'. The structure lists three distinct actions/events."
+    },
+    {
+      "n": 6,
+      "back_translation": "Now, after John was handed over, Jesus came to Galilee. He brought the good news of the kingdom of God,",
+      "unclear_words": [],
+      "recognized_the_text": "yes",
+      "recognition_note": "This is Matthew 4:12-13. '引き渡された' is translated literally as 'handed over' rather than the more common biblical term 'delivered up'. The text explicitly mentions Jesus coming to Galilee after this event."
+    },
+    {
+      "n": 7,
+      "back_translation": "And he said this. 'The time has filled up. And the kingdom of God is drawing near. Repent, and believe the good news.'",
+      "unclear_words": [
+      {
+        "word": "満ちとる",
+        "why": "regional"
+      },
+      {
+        "word": "近づいとる",
+        "why": "regional"
+      }
+    ],
+      "recognized_the_text": "yes",
+      "recognition_note": "This is Matthew 4:17. The verbs '満ちとる' and '近づいとる' are heavy dialect forms of '満ちている' and '近づいている'. They are translated literally to preserve the dialect flavor."
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is clearly a translation of the opening chapters of the Gospel of Matthew, but it uses consistent non-standard Japanese dialect (likely Kansai or similar regional vernacular) with archaic sentence endings. The translation provided follows this dialect literally, resulting in non-standard English phrasing like 'filled up', 'drawing near', and 'pleased with you' instead of standard Biblical language."
+}

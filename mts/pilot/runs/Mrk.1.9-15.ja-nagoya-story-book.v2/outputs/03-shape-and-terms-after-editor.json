@@ -1,0 +1,32 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Mrk.1.13",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "そのころ、四十日",
+   "problem": "ἡμέρα stands 2 times; the draft renders it: そのころ、四十日",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  }
+ ],
+ "counts": {
+  "key_term_places": 34,
+  "key_term_places_kept": 34,
+  "linking_words": 14,
+  "linking_words_not_found": 0,
+  "added_spans": 4,
+  "characters": 299,
+  "dialect_forms": 5,
+  "dialect_forms_sourced": 5,
+  "dialect_forms_unsure": 0,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 0,
+  "negatives_found_in_draft": 0,
+  "numbers_in_greek": 1,
+  "numbers_found_in_draft": 1,
+  "names_in_greek": 8,
+  "names_found_in_draft": 8
+ }
+}

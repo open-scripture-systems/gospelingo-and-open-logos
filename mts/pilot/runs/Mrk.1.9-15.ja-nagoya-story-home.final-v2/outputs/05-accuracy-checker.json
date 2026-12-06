@@ -1,0 +1,195 @@
+{
+ "units": [
+  {
+   "id": "Mrk.1.9.u1",
+   "status": "kept",
+   "why": "そのころのことだわ opens a new event and ties it to 'those days' of John just told; the back-translation hears 'the things that happened then', so the time link and the opener both reach the listener."
+  },
+  {
+   "id": "Mrk.1.9.u2",
+   "status": "kept",
+   "why": "イエスがガリラヤのナザレから来て: Jesus is the subject, both places are named (town Nazareth in the region Galilee), and 来て is the same verb that returns in 1.14 (ガリラヤに来て)."
+  },
+  {
+   "id": "Mrk.1.9.u3",
+   "status": "kept",
+   "why": "ヨハネから洗礼を受けた keeps Jesus as the one who receives and John as the agent; ヨルダン［川］ keeps the river setting, with the added 川 marked. The back-translation left out the name Jordan, but the draft has it."
+  },
+  {
+   "id": "Mrk.1.10.u1",
+   "status": "kept",
+   "why": "すぐ and 水から上がってくる keep the sudden pace and the upward movement, which pairs with 降りてくる later in the verse. Small shade: 上がってくるとすぐ says 'as soon as he came up', not 'while he was still coming up' (finding A2)."
+  },
+  {
+   "id": "Mrk.1.10.u2",
+   "status": "kept",
+   "why": "天が引き裂かれていって keeps the violent 'torn', the passive with no agent, and the tearing seen as it happens; 天 is the same word as the source of the voice in 1.11, and ［イエスは］見たんだ keeps Jesus as the one who sees."
+  },
+  {
+   "id": "Mrk.1.10.u3",
+   "status": "unclear",
+   "why": "The comparison (鳩のように), the dove image and the descent onto Jesus (自分の上に降りてくる) are kept. But bare 霊 has nothing for the article of τὸ πνεῦμα, and the back-translator heard 'a spirit', so a listener cannot tell that this is the Spirit (finding A1)."
+  },
+  {
+   "id": "Mrk.1.11.u1",
+   "status": "kept",
+   "why": "天から声がした: a real voice out of the same 天 just torn; the speaker is not named, as in the Greek."
+  },
+  {
+   "id": "Mrk.1.11.u2",
+   "status": "kept",
+   "why": "おまえはわたしの子だ speaks to Jesus directly, with the pronoun stated as in the emphatic σύ, present 'are', and 'my Son'; 愛する［子］ keeps 'the beloved' as a second title standing beside 'my Son', with the added 子 marked."
+  },
+  {
+   "id": "Mrk.1.11.u3",
+   "status": "kept",
+   "why": "わたしが喜んどる［子］ keeps the speaker's own first-person delight resting on the Son; the back-translation heard 'I am pleased with you'. The back-translator marked 喜んどる as having two meanings, and the wording fixes the aorist as a present feeling (finding A3)."
+  },
+  {
+   "id": "Mrk.1.12.u1",
+   "status": "kept",
+   "why": "それからすぐ repeats the same すぐ as 1.10; 追い出すんだ keeps the forceful verb and the vivid present; 霊 acts and Jesus is moved; 荒れ野 is the key term and returns in 1.13. The same 霊 as 1.10 keeps the link, with the definiteness question of finding A1."
+  },
+  {
+   "id": "Mrk.1.13.u1",
+   "status": "kept",
+   "why": "四十日 kept as a number of days, そこの荒れ野 carries both ἐκεῖ and 'in the wilderness', 荒れ野 repeats 1.12, and おって gives the ongoing stay."
+  },
+  {
+   "id": "Mrk.1.13.u2",
+   "status": "kept",
+   "why": "サタンに試されとった: passive with Satan named as the agent, and the progressive とった keeps the testing going on over the period."
+  },
+  {
+   "id": "Mrk.1.13.u3",
+   "status": "kept",
+   "why": "獣と一緒におった keeps 'with' without saying danger or peace, and a second おった parallel to the first. The plural of θηρίων is not heard (the back-translation says 'a beast'), and それに adds a 'what is more' tone (findings A4, A5)."
+  },
+  {
+   "id": "Mrk.1.13.u4",
+   "status": "kept",
+   "why": "天使たちが仕えとった keeps the angels plural, the ongoing serving (とった), and Jesus as the one served."
+  },
+  {
+   "id": "Mrk.1.14.u1",
+   "status": "kept",
+   "why": "ヨハネが引き渡されてからのことだ keeps the time order, the bare passive 'handed over' with no agent, John named again, and the new sentence marks the turn of δέ."
+  },
+  {
+   "id": "Mrk.1.14.u2",
+   "status": "kept",
+   "why": "イエスはガリラヤに来て repeats 来て and ガリラヤ from 1.9, so the frame of the passage stands, with Jesus the subject."
+  },
+  {
+   "id": "Mrk.1.14.u3",
+   "status": "kept",
+   "why": "神さまの国の福音 keeps 'good news', 'kingdom' (Byz) and 'of God', all repeated in 1.15; 知らせとった keeps the ongoing action. The key term 知らせる is milder than a herald's public proclamation; the back-translation hears 'telling' (finding A6)."
+  },
+  {
+   "id": "Mrk.1.15.u1",
+   "status": "kept",
+   "why": "そうやって、こう言っとった ties the saying to the proclaiming of 1.14 and opens a quotation from Jesus that closes at the end of 1.15."
+  },
+  {
+   "id": "Mrk.1.15.u2",
+   "status": "kept",
+   "why": "時が満ちたんだ: a completed fulfilment whose result stands now, with no human agent; 時 is the key term for καιρός."
+  },
+  {
+   "id": "Mrk.1.15.u3",
+   "status": "kept",
+   "why": "神さまの国が近づいたんだ: perfect sense with present result, the kingdom is the subject that moves, and 神さまの国 repeats 1.14."
+  },
+  {
+   "id": "Mrk.1.15.u4",
+   "status": "kept",
+   "why": "悔い改めなさい is a command with the key term at full weight, spoken to the hearers."
+  },
+  {
+   "id": "Mrk.1.15.u5",
+   "status": "kept",
+   "why": "そして福音を信じなさい is a second command joined by 'and', with 福音 the same word as 1.14 and the key term 信じる."
+  }
+ ],
+ "added_meaning": [
+  {
+   "ref": "Mrk.1.13",
+   "words": "それに",
+   "why": "The Greek has plain καί. それに means 'what is more, on top of that', which can make the wild animals sound like one more hardship piled on the testing; the Greek says only that he was with them."
+  }
+ ],
+ "findings": [
+  {
+   "id": "A1",
+   "ref": "Mrk.1.10",
+   "category": "omission",
+   "severity": "question",
+   "draft_words": "霊が鳩のように自分の上に降りてくる (and 霊が［イエス］を荒れ野へ追い出すんだ in 1.12)",
+   "problem": "The article that makes this the Spirit has no counterpart, and bare 霊 at home can be heard as 'a spirit' or a ghost. The back-translator heard 'a spirit' in both 1.10 and 1.12, so the listener may not hear the person of the Spirit beside the Father and the Son.",
+   "evidence": "Greek τὸ πνεῦμα ... καταβαῖνον ἐπ᾽ αὐτόν and τὸ πνεῦμα αὐτὸν ἐκβάλλει; draft 霊が...降りてくる, 霊が［イエス］を...追い出す; back-translation 'a spirit came down', 'a spirit drove [Jesus] out'.",
+   "greek": "τὸ πνεῦμα",
+   "rule": "P3 (key term 霊 fixed in the list), TRINITY checkpoint",
+   "suggestion": "A person decides whether the home edition's key term needs a definite form, for example a marked 神さまの霊."
+  },
+  {
+   "id": "A2",
+   "ref": "Mrk.1.10",
+   "category": "mistranslation",
+   "severity": "minor",
+   "draft_words": "水から上がってくるとすぐ",
+   "problem": "The present participle puts the vision while he is still coming up; 上がってくるとすぐ places it just after he came up.",
+   "evidence": "Greek εὐθὺς ἀναβαίνων ἀπὸ τοῦ ὕδατος εἶδεν; draft 水から上がってくるとすぐ、［イエスは］見たんだ; back-translation 'as soon as he came up out of the water'.",
+   "greek": "ἀναβαίνων",
+   "rule": "P2",
+   "suggestion": "A 'while coming up' form, such as 上がってくるところで."
+  },
+  {
+   "id": "A3",
+   "ref": "Mrk.1.11",
+   "category": "ambiguity-closed",
+   "severity": "question",
+   "draft_words": "わたしが喜んどる［子］",
+   "problem": "The back-translator marked 喜んどる as having two meanings, so the approval may be heard as being merely glad or happy. It also fixes the aorist as a present feeling, one of the two readings the brief lists (the other is a past act of favor or choosing).",
+   "evidence": "Greek ἐν ᾧ εὐδόκησα (aorist); draft わたしが喜んどる［子］だ; back-translation unclear_words: 喜んどる, 'two meanings'.",
+   "greek": "εὐδόκησα",
+   "rule": "P3 (key term 喜ぶ), P11 (other reading in a note)",
+   "suggestion": "Keep the key term; a note gives the 'took delight, chose' reading."
+  },
+  {
+   "id": "A4",
+   "ref": "Mrk.1.13",
+   "category": "omission",
+   "severity": "minor",
+   "draft_words": "獣と一緒におった",
+   "problem": "θηρίων is plural; 獣 does not mark number and the back-translator heard 'a beast', one animal.",
+   "evidence": "Greek μετὰ τῶν θηρίων (genitive plural); draft 獣と一緒におった; back-translation 'he was with a beast'.",
+   "greek": "τῶν θηρίων",
+   "rule": "P2",
+   "suggestion": "A plural form such as 獣たち."
+  },
+  {
+   "id": "A5",
+   "ref": "Mrk.1.13",
+   "category": "addition",
+   "severity": "minor",
+   "draft_words": "それに、獣と一緒におった",
+   "problem": "それに ('what is more') stands for plain καί and can lean the clause toward the 'danger' reading, which the Greek leaves open.",
+   "evidence": "Greek καὶ ἦν μετὰ τῶν θηρίων; draft それに、獣と一緒におった; back-translation 'Besides, he was with a beast'.",
+   "greek": "καὶ",
+   "rule": "P2 (links between sentences stay close to the Greek)",
+   "suggestion": "A plain そして, as the draft uses for the next clause."
+  },
+  {
+   "id": "A6",
+   "ref": "Mrk.1.14",
+   "category": "softened",
+   "severity": "question",
+   "draft_words": "神さまの国の福音を知らせとった",
+   "problem": "κηρύσσω is a herald's public announcement; 知らせる is 'let people know, inform', and the back-translator heard 'telling'. The word is the listed key term, so the change is a person's decision.",
+   "evidence": "Greek κηρύσσων τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ; draft 神さまの国の福音を知らせとった; back-translation 'started telling the good news of God's kingdom'.",
+   "greek": "κηρύσσων",
+   "rule": "P3 (key term 知らせる)",
+   "suggestion": "A person reviews the key term, for example 告げ知らせる."
+  }
+ ]
+}

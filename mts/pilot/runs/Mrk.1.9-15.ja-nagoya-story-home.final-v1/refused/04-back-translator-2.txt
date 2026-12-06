@@ -1,0 +1,46 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "Those were the things at that time. Jesus came from Nazareth in Galilee, and he was baptized by John in the [river].",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "Then, as he was coming up out of the water, immediately he saw it. The sky was torn apart, and the spirit came down upon him like a dove.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "Then a voice came from the sky. \"You are my child, the beloved [child], and I am pleased with you.\"",
+   "unclear_words": []
+  },
+  {
+   "n": 4,
+   "back_translation": "Then immediately the spirit drove [Jesus] out to the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "And for forty days he was there in that wilderness and was tested by Satan. Besides, he was with a beast. And angels were serving him.",
+   "unclear_words": [
+    {
+     "word": "試されとった",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "back_translation": "These were things after John was handed over. Jesus came to Galilee and announced the gospel of God's kingdom.",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "In that way, he said these things. \"The time has come. The kingdom of God is near. Repent and believe the gospel.\"",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a vernacular Japanese translation of the opening verses of the Gospel of Matthew, likely using Kansai-ben dialect features (e.g., 'とった', '喜んどる') and specific phrasing like '荒れ野' for wilderness."
+}

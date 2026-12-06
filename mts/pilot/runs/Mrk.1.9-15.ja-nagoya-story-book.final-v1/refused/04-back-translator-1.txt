@@ -1,0 +1,55 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "That was the time. Jesus came from Nazareth in Galilee, and he was baptized by John in the [River].",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "And right away, where he was coming up out of the water, the sky tore open, and he saw the spirit come down on him like a dove.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "And a voice came from heaven. \"You are my beloved son. I am pleased with you.\"",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "regional"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "back_translation": "And right away, the spirit drove [Jesus] out into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "And [Jesus] was in that wilderness for forty days and he was being tempted by Satan. Also, he was with the beasts of the field. And angels served [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": 6,
+   "back_translation": "Now, after John was handed over, Jesus came to Galilee. He announced the good news of God's kingdom,",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "And he said this. \"The time is filling up. And God's kingdom is coming near. Repent. And believe the good news.\"",
+   "unclear_words": [
+    {
+     "word": "満ちとる",
+     "why": "regional"
+    },
+    {
+     "word": "近づいとる",
+     "why": "regional"
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text contains specific phrases like 'baptized by John', 'sky tore open', and 'beloved son' which match a known biblical narrative, but the language uses regional dialect forms like '喜んどる', '満ちとる', and '近づいとる' which are not standard modern Japanese."
+}

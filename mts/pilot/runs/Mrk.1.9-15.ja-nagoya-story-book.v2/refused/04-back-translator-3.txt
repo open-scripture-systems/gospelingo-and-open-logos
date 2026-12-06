@@ -1,0 +1,46 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "Those were the things that happened at that time. Jesus came from Nazareth in Galilee, and he received baptism from John at the [river] Jordan.",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "And right away, while he was coming up from the water, he saw the sky tearing open, and he saw a spirit come down upon himself like a dove.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "And a voice came from the sky. \"You are my beloved son,\" it said. \"I am pleased with you.\"",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "dialect of 'yoroshiku' or 'yoroshiku ita', meaning pleased"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "back_translation": "And right away, the spirit drove [Jesus] out into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "And [Jesus] was there in the wilderness for forty days and nights, being tested by Satan. He was also with the wild beasts of the field. And angels served [Jesus].",
+   "unclear_words": []
+  },
+  {
+   "n": 6,
+   "back_translation": "Now after John was handed over, Jesus came to Galilee. He announced the good news of the kingdom of God,",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "And he said this. \"The time is filling up. And the kingdom of God is drawing near. Repent, and believe the good news.\"",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a vernacular Japanese translation of the opening chapters of the Gospel of Matthew, specifically combining verses from Matthew 3 and Matthew 4:12-17."
+}

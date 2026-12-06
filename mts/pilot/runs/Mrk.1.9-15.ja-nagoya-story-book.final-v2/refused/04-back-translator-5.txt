@@ -1,0 +1,46 @@
+{
+  "verses": [
+    {
+      "n": 1,
+      "back_translation": "Those were the times. Jesus came from Nazareth in Galilee, and was baptized by John at the Jordan [River].",
+      "unclear_words": []
+    },
+    {
+      "n": 2,
+      "back_translation": "And right away, while he was just coming up out of the water, he saw the sky tear open, and the Spirit come down on him like a dove.",
+      "unclear_words": []
+    },
+    {
+      "n": 3,
+      "back_translation": "And a voice came from the sky. \"You are my beloved son,\" it said. \"I am pleased with you.\"",
+      "unclear_words": [
+      {
+        "word": "喜んどる",
+        "why": "dialect"
+      }
+    ]
+  },
+    {
+      "n": 4,
+      "back_translation": "And right away, the Spirit drove [Jesus] out to the wilderness.",
+      "unclear_words": []
+    },
+    {
+      "n": 5,
+      "back_translation": "And [Jesus] was in that wilderness for forty days, and was being tempted by Satan. He was also with the wild animals. And angels were serving [Jesus].",
+      "unclear_words": []
+    },
+    {
+      "n": 6,
+      "back_translation": "Now after John was handed over, Jesus came to Galilee and announced the good news about the Kingdom of God.",
+      "unclear_words": []
+    },
+    {
+      "n": 7,
+      "back_translation": "And he said this. \"The time is filling up. And the Kingdom of God is coming near. Repent. And believe the good news.\"",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is the account of Jesus' baptism and early ministry, consistent with the opening chapter of the Gospel of Matthew."
+}

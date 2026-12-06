@@ -1,0 +1,66 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up the snake in the wilderness, so must the Son of Man be lifted up.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "For whoever believes in [the Son of Man] will not perish but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "まうんじゃなくて",
+     "why": "two meanings: could be 'instead of' or 'and not'"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world so much that he gave his one and only Son. This is so that whoever believes in [that one and only Son] will not perish but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "ひとりを",
+     "why": "two meanings: could be 'one and only' or just 'one'"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his Son into the world. This is not to judge the world but so that the world may be saved through [God's Son].",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in [God's Son] will not be judged. But whoever does not believe is already judged, because they do not believe the name of God's one and only Son.",
+   "unclear_words": [
+    {
+     "word": "ひとりを",
+     "why": "two meanings: could be 'one and only' or just 'one'"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "This judgment is this: the light came into the world, and people loved darkness rather than light. Their deeds were evil.",
+   "unclear_words": []
+  },
+  {
+   "n": "7",
+   "back_translation": "Why? Because anyone who does evil hates the light. And they do not come to the light so their deeds will not be exposed.",
+   "unclear_words": [
+    {
+     "word": "暴かれんように",
+     "why": "two meanings: could be 'so they are not exposed' or 'so they might be exposed'"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But whoever does the truth comes to the light. This is so that their deeds may clearly be seen as having been done in God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a translation of John 3:14-21, but the Japanese dialect used (likely Kansai or Osaka) is very colloquial and inconsistent with standard Bible Japanese, causing some ambiguity in the translation."
+}

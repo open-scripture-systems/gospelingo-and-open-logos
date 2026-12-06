@@ -68,3 +68,5 @@ Narration test (2026-12-05): [NARRATION-TEST.md](NARRATION-TEST.md), Mark 1:9-15
 Control test (2026-12-05): [CONTROL-TEST.md](CONTROL-TEST.md), the role pipeline against one good prompt on John 3:14-21 for Nagoya, checked by the same roles and scored with BB.
 
 East Mikawa (2026-12-05): [EAST-MIKAWA.md](EAST-MIKAWA.md), the first draft of John 3:14-21 from the sourced East Mikawa reference, beside West Mikawa.
+
+Rerun with editor v2 (2026-12-05): [RERUN-V2.md](RERUN-V2.md), four earlier drafts run again from their first draft with editor version 2 and the number and name checks, old and new finals scored the same way.

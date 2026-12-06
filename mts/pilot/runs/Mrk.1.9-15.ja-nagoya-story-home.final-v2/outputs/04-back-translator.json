@@ -1,0 +1,46 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "Those are the things that happened then. Jesus came from Nazareth in Galilee, and he was baptized by John in the [river].",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "Then, as soon as he came up out of the water, [Jesus] saw this. The sky was torn apart and a spirit came down like a dove on him.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "Then a voice came from the sky. It said, 'You are my son, the [beloved] son, and I am pleased with you.'",
+   "unclear_words": [
+    {
+     "word": "喜んどる",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "Right after that, a spirit drove [Jesus] out into the wilderness.",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "And for forty days, he stayed in that wilderness and was tested by Satan. Besides, he was with a beast. And angels were serving him.",
+   "unclear_words": []
+  },
+  {
+   "n": "6",
+   "back_translation": "These are things that happened after John was handed over. Jesus came to Galilee and started telling the good news of God's kingdom.",
+   "unclear_words": []
+  },
+  {
+   "n": "7",
+   "back_translation": "He said all these things like this. 'The time has come. God's kingdom is near. Repent and believe the good news.'",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a vernacular translation of the biblical account of Jesus' baptism and early ministry, specifically matching the Gospel of Matthew in its structure but using non-standard or regional phrasing for some verbs."
+}

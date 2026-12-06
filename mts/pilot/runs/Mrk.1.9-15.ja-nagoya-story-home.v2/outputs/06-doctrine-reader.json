@@ -1,0 +1,172 @@
+{
+ "answers": [
+  {
+   "ref": "Mrk.1.9",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そのころのことだわ carries Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις; イエスがガリラヤのナザレから来て carries ἦλθεν Ἰησοῦς ἀπὸ Ναζαρὲτ τῆς Γαλιλαίας; ヨハネから洗礼を受けた carries καὶ ἐβαπτίσθη ὑπὸ Ἰωάννου; ヨルダン［川］で carries εἰς τὸν Ἰορδάνην, and the added 川 is bracketed. No Greek word is left without a counterpart."
+  },
+  {
+   "ref": "Mrk.1.9",
+   "checkpoint": "KEEP-HISTORY",
+   "answer": "kept",
+   "why": "Jesus, John, Nazareth, Galilee and the Jordan all stay in the text by their usual Japanese names (P7), and the time frame そのころ stays. Nothing is turned into an image or moved to a local place."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そしたら (καὶ), すぐ (εὐθὺς), 水から上がってくる (ἀναβαίνων ἀπὸ τοῦ ὕδατος), 見たんだ (εἶδεν), 天が引き裂かれていって (σχιζομένους τοὺς οὐρανοὺς), 霊が鳩のように (τὸ πνεῦμα ὡσεὶ περιστερὰν), 自分の上に降りてくる (καταβαῖνον ἐπ᾽ αὐτόν). Every word traces to the Byz text, and the Byz readings ἀπὸ, ὡσεὶ and ἐπ᾽ are the ones followed."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "checkpoint": "TRINITY",
+   "answer": "concern",
+   "why": "The Spirit acts (comes down upon Jesus), so it is not made a mood. But the Greek τὸ πνεῦμα, the Spirit, is rendered bare 霊 with no mark that this is God's Spirit. In Japanese home speech bare 霊 is often heard as a ghost or a spirit of the dead, so a listener may not hear the Holy Spirit as a person here. See finding DR-1."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "すると、天から声がした carries καὶ φωνὴ ἐγένετο ἐκ τῶν οὐρανῶν; おまえはわたしの子だ carries σὺ εἶ ὁ υἱός μου; 愛する［子］ carries ὁ ἀγαπητός; わたしが喜んどる［子］だ carries ἐν ᾧ εὐδόκησα. Both added 子 are bracketed. Splitting the one Greek sentence into two Japanese sentences changes the form, not the content."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "checkpoint": "TRINITY",
+   "answer": "kept",
+   "why": "The voice from heaven speaks in the first person (わたし, わたしの子, わたしが喜んどる), so the Father is a person who speaks and loves; the Son is addressed as おまえ, a person; the Spirit has just come down in verse 10. None of the three is made a title of another."
+  },
+  {
+   "ref": "Mrk.1.11",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "kept",
+   "why": "わたしの子 is spoken by the voice from heaven to Jesus, so it reads as the Son of the one speaking from heaven, not 'a son of a god' or 'a godly man'. Christ does not occur in this passage. The Greek article in ὁ υἱός (the Son, one and only) cannot show in Japanese; a note on Ps 2:7 and Isa 42:1 can carry it. Whether the Father's おまえ fits the edition is a respect question for speakers (Q5), not a doctrine one."
+  },
+  {
+   "ref": "Mrk.1.12",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "それからすぐ (Καὶ εὐθὺς), 霊が (τὸ πνεῦμα), ［イエス］を (αὐτὸν, the name added in brackets as Q12 asks), 荒れ野へ (εἰς τὴν ἔρημον), 追い出すんだ (ἐκβάλλει, kept in the present tense and kept strong)."
+  },
+  {
+   "ref": "Mrk.1.12",
+   "checkpoint": "TRINITY",
+   "answer": "concern",
+   "why": "The Spirit is the one who acts (追い出す), which keeps the Spirit as an agent, but it is again bare 霊, with the same risk of being heard as a ghost or a spirit among many as in verse 10. See finding DR-1."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "四十日 (ἡμέρας τεσσεράκοντα), そこの荒れ野におって (ἦν ἐκεῖ ἐν τῇ ἐρήμῳ, with the Byz word ἐκεῖ kept as そこの), サタンに試されとった (πειραζόμενος ὑπὸ τοῦ σατανᾶ), 獣と一緒におった (ἦν μετὰ τῶν θηρίων), 天使たちが仕えとった (οἱ ἄγγελοι διηκόνουν). αὐτῷ (to him) is left implicit, which P9 allows since Jesus is plain from the context."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "ヨハネが引き渡されてからのことだ carries μετὰ δὲ τὸ παραδοθῆναι τὸν Ἰωάννην, with δὲ carried by the new sentence; イエスはガリラヤに来て carries ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν; 神さまの国の福音を知らせとった carries κηρύσσων τὸ εὐαγγέλιον τῆς βασιλείας τοῦ θεοῦ, keeping the Byz words τῆς βασιλείας that NA28 lacks."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "KEEP-HISTORY",
+   "answer": "kept",
+   "why": "John's being handed over stays an event in time (引き渡されてから), and Jesus comes into Galilee, a real place. The passive is kept as the Greek has it; who arrested John (Herod, Mark 6:17) is left to a note, not added to the text."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "cannot-tell",
+   "why": "θεοῦ is 神さま, the edition word Q3 recommends. 神さま is also the everyday word for any kami, and nothing in the text of verses 14 and 15 marks it as the one Creator. Q3 says the word needs a note that this is the one God who made all things; the notes are not in what I was given, so I cannot tell from the draft alone. See finding DR-2."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "checkpoint": "GOSPEL-KINGDOM",
+   "answer": "concern",
+   "why": "福音 stays good news that is announced (知らせとった), so the gospel is news, not advice. But 神さまの国 in home speech is easily heard as a place, the land where God or the dead are, rather than God's own reign arriving. See finding DR-3."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "そうやって、こう言っとった (καὶ λέγων ὅτι), 時が満ちたんだ (πεπλήρωται ὁ καιρὸς), 神さまの国が近づいたんだ (ἤγγικεν ἡ βασιλεία τοῦ θεοῦ), 悔い改めなさい (μετανοεῖτε), そして福音を信じなさい (καὶ πιστεύετε ἐν τῷ εὐαγγελίῳ). The καὶ between the two perfect clauses is carried by setting the two sentences side by side."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "cannot-tell",
+   "why": "Same word 神さま as in verse 14. Its sense as the one Creator rests on the Q3 note, which I cannot see. See finding DR-2."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "CROSS-SIN-REPENT",
+   "answer": "kept",
+   "why": "μετανοεῖτε is 悔い改めなさい, the full word for turning to God, not 反省 (reflection), 後悔 (regret) or 考え直す (change of opinion). Both present imperatives stay commands (悔い改めなさい, 信じなさい); the warm narrator voice (言っとった) does not soften them (P13)."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "checkpoint": "GOSPEL-KINGDOM",
+   "answer": "concern",
+   "why": "時が満ちたんだ keeps God's appointed time as fulfilled, and 福音を信じなさい keeps the good news as something to trust. But 神さまの国が近づいたんだ can be heard at a family table as 'the land of God (heaven, where the dead go) is near', which misses God's reign arriving in Jesus and can even sound like death drawing near. See finding DR-3."
+  }
+ ],
+ "not_covered_by_checkpoints": [
+  {
+   "ref": "Mrk.1.9",
+   "what": "Jesus, who in Mark needs no repentance, receives John's baptism, which Mark 1:4 calls a baptism of repentance for the forgiveness of sins. The text keeps the plain event. 洗礼 is the word Japanese churches use for Christian baptism; a note may say that John's baptism is meant here. How Jesus' baptism relates to Christian baptism is a question on which orthodox readers explain differently, and a note should not settle it (P11)."
+  },
+  {
+   "ref": "Mrk.1.10",
+   "what": "The heavens are torn (σχίζω). Mark uses the same verb once more, when the temple curtain is torn at Jesus' death (15:38). If the edition keeps one rendering of σχίζω through the book (P4), 引き裂かれて here should match that verse."
+  },
+  {
+   "ref": "Mrk.1.13",
+   "what": "Satan is a real, personal adversary, and Jesus is really put to the test for forty days, which belongs to his true humanity. πειράζω means both 'test' and 'tempt'; 試されとった carries the testing side more than the enticement to sin. Both senses are held by orthodox readers, so this is for a note, not a change."
+  },
+  {
+   "ref": "Mrk.1.14",
+   "what": "παραδίδωμι, John 'handed over', is the verb Mark later uses for Jesus being handed over (9:31, 10:33, 14:41, 15:1, 15:15). The forerunner's fate points to the Lord's. Keeping 引き渡す for each occurrence keeps that line visible (P4)."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "what": "The time fulfilled (πεπλήρωται ὁ καιρὸς) teaches that God has an appointed time and keeps his promise; the kingdom is God's act, not human effort. Faith is trust placed in the good news (πιστεύετε ἐν), joined to repentance as one response."
+  }
+ ],
+ "findings": [
+  {
+   "id": "DR-1",
+   "ref": "Mrk.1.10",
+   "category": "creed",
+   "severity": "minor",
+   "draft_words": "霊が鳩のように自分の上に降りてくる (also 1.12: 霊が［イエス］を荒れ野へ追い出す)",
+   "problem": "τὸ πνεῦμα, the Spirit, is rendered bare 霊 with nothing in the text to show it is God's Holy Spirit. In everyday Japanese, and most of all in home speech, bare 霊 is commonly heard as a ghost, an ancestor's spirit or one spirit among many. The creed confesses the Holy Spirit as Lord, a person; a listener may hear something else here.",
+   "evidence": "The Greek has the article (the Spirit, a definite one). The unfoldingWord note says these terms refer to the Holy Spirit, who is God. In 1.11 the Father speaks and in 1.10 the Spirit comes down on the Son, so this is the first place the three appear together in Mark.",
+   "greek": "τὸ πνεῦμα (G4151), 1.10 and 1.12",
+   "rule": "TRINITY",
+   "suggestion": "Use whatever keyterms/ja.json lists for πνεῦμα (P3). If the listed word is bare 霊, mark it as the Spirit, for example 「霊」 or ［神さまの］霊 with the added word in brackets, or give a note at its first occurrence that this is God's Holy Spirit. Ask speakers how bare 霊 is heard aloud (D5)."
+  },
+  {
+   "id": "DR-2",
+   "ref": "Mrk.1.14",
+   "category": "one-god",
+   "severity": "question",
+   "draft_words": "神さまの国の福音 (also 1.15: 神さまの国が近づいたんだ)",
+   "problem": "神さま is the edition word Q3 recommends, but it is the same word people say for any kami. Nothing in the text of 1.14 or 1.15 marks it as the one Creator, and Q3 itself says the word needs a note. I could not see whether that note is present.",
+   "evidence": "Q3: 神さま at home, 'Both need a note that this is the one God who made all things.' P8: theos always means the one Creator.",
+   "greek": "τοῦ θεοῦ (G2316), 1.14 and 1.15",
+   "rule": "NIC-ONE-GOD",
+   "suggestion": "Check that the Q3 note stands at the first 神さま of this passage (1.14), saying in plain words that this is the one God who made all things."
+  },
+  {
+   "id": "DR-3",
+   "ref": "Mrk.1.15",
+   "category": "other",
+   "severity": "question",
+   "draft_words": "神さまの国が近づいたんだ (also 1.14: 神さまの国の福音)",
+   "problem": "In home speech 神さまの国 is often what families say for the place where the dead go ('grandma went to 神さまの国'). Heard that way, 'the 神さまの国 has come near' becomes a place, or even death, drawing near, not God's own reign arriving in Jesus.",
+   "evidence": "The unfoldingWord note: the kingdom of God refers to God's rule and authority over his people and over all creation. The Greek βασιλεία is reign as much as realm, and ἤγγικεν is near in time.",
+   "greek": "ἡ βασιλεία τοῦ θεοῦ (G0932), 1.15; τῆς βασιλείας τοῦ θεοῦ, 1.14",
+   "rule": "GOSPEL-KINGDOM",
+   "suggestion": "Keep the key term as listed (P3) and add a note at 1.14 that 国 here means God's reign, God beginning to rule, not a place after death. Ask speakers how 神さまの国が近づいた sounds read aloud at home (D5); if it is heard as death or heaven, raise it with the key-term owner for the whole edition."
+  }
+ ]
+}

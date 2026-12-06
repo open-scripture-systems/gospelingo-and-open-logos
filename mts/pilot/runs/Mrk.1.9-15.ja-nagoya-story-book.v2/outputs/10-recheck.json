@@ -1,0 +1,15 @@
+{
+ "edits": [
+  {
+   "ref": "Mrk.1.14",
+   "verdict": "better",
+   "why": "In the Greek, κηρύσσων is a present participle hanging on ἦλθεν: Jesus came into Galilee proclaiming. The before text ended the sentence at 来た and left 神さまの国の福音を知らせ、 as a separate clause with no main verb, which cut the coming from the proclaiming. The after text 来て、神さまの国の福音を知らせ、 joins them again and runs on into 1.15 (そしてこう言った), so the two participles κηρύσσων and λέγων stay together as the brief asks. ἦλθεν is still 来, so the echo of 1.9 (来て) stays; Galilee, 福音 and 神さまの国 are unchanged. Nothing was lost."
+  },
+  {
+   "ref": "Mrk.1.15",
+   "verdict": "better",
+   "why": "ἤγγικεν is a perfect: the coming near has happened and its result stands now. With a movement verb like 近づく, the ている form (Nagoya 近づいとる) is most often heard as a process still going on, 'is getting closer', the vague present the brief warns about. 近づいた states the coming near as done, which fits the perfect better, and it still says 'near', not 'has arrived', so the ambiguity of ἤγγικεν stays open. 神さまの国 is kept, repeated from 1.14. One cost: the two perfects πεπλήρωται and ἤγγικεν, joined by καί, now have different forms (満ちとる and 近づいた). Each form suits its own verb (満ちとる is a state, not a process), so the meaning of both is kept, but the outward pairing is weaker. Whether 近づいた is heard as 'has come near and is near now' in home speech is for Nagoya speakers to say (D5)."
+  }
+ ],
+ "findings": []
+}

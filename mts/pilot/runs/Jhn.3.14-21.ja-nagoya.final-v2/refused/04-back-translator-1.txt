@@ -1,0 +1,64 @@
+{
+ "verses": [
+  {
+   "n": 1,
+   "back_translation": "And just as Moses lifted up the snake in the wilderness, so must the Son of Man be lifted up in that same way.",
+   "unclear_words": []
+  },
+  {
+   "n": 2,
+   "back_translation": "It is because whoever believes in the [Son of Man] will not be destroyed, but will have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": 3,
+   "back_translation": "For this is because God loved the world so much that he gave his own one and only Son. It is because whoever believes in [that one and only Son] will not be destroyed, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "滅びてまうんじゃなくて",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "back_translation": "For this is because God sent his own Son into the world. It was not for judging the world, but for the world to be saved through [God's Son].",
+   "unclear_words": []
+  },
+  {
+   "n": 5,
+   "back_translation": "Whoever believes in [God's Son] will not be judged. But whoever does not believe is already being judged, because they do not believe in the name of God's one and only Son.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "two meanings"
+    },
+    {
+     "word": "信じとらん",
+     "why": "two meanings"
+    },
+    {
+     "word": "さばかれとる",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "back_translation": "This judgment is this: light came into the world. And people loved darkness more than the light, because their works were evil.",
+   "unclear_words": []
+  },
+  {
+   "n": 7,
+   "back_translation": "Why is that? Because everyone who does evil hates the light. And they do not come to the light, so that their works will not be exposed.",
+   "unclear_words": []
+  },
+  {
+   "n": 8,
+   "back_translation": "But whoever does the truth comes to the light. That is so that their works may be clearly seen as having been done in God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a translation of John 3:14-21, but the Japanese shows regional speech patterns (e.g., 'まうんじゃなくて', 'とる') which makes the meaning slightly ambiguous in places."
+}

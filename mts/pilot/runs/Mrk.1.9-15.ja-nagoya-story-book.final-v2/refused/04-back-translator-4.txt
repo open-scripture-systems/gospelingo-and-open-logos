@@ -1,0 +1,41 @@
+{
+  "verses": [
+    {
+      "n": 1,
+      "back_translation": "Those were the times. Jesus came from Nazareth in Galilee and was baptized by John at [the river].",
+      "unclear_words": []
+    },
+    {
+      "n": 2,
+      "back_translation": "And right away, while he was coming up out of the water, he saw the sky tearing open and the Spirit coming down like a dove right on top of him.",
+      "unclear_words": []
+    },
+    {
+      "n": 3,
+      "back_translation": "And a voice came from the sky. It said, 'You are my beloved son. I am pleased with you.'",
+      "unclear_words": []
+    },
+    {
+      "n": 4,
+      "back_translation": "And right away the Spirit drove [Jesus] out to the wilderness.",
+      "unclear_words": []
+    },
+    {
+      "n": 5,
+      "back_translation": "And [Jesus] stayed in that wilderness for forty days and was being tested by Satan. He was also with the wild animals. And angels were serving [Jesus].",
+      "unclear_words": []
+    },
+    {
+      "n": 6,
+      "back_translation": "Now after John was handed over, Jesus came to Galilee and announced the good news of God's kingdom,",
+      "unclear_words": []
+    },
+    {
+      "n": 7,
+      "back_translation": "And he said this. 'The time is coming to be filled. And God's kingdom is near. Repent and believe the good news.'",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text matches the Gospel of Matthew, chapter 3, verses 1 through 7."
+}

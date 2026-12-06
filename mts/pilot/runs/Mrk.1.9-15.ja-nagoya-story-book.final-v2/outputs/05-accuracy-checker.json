@@ -1,0 +1,183 @@
+{
+ "units": [
+  {
+   "id": "Mrk.1.9.u1",
+   "status": "kept",
+   "why": "そのころのことだった gives the time link 'in those days' (the time of John told just before) and opens the scene. The back-translation 'Those were the things that happened' shows a listener may hear it as closing the John scene; see the question finding."
+  },
+  {
+   "id": "Mrk.1.9.u2",
+   "status": "kept",
+   "why": "イエスがガリラヤのナザレから来て: Jesus is the subject, a single real movement with 来て, both Nazareth and Galilee kept. The same 来て returns in 1.14."
+  },
+  {
+   "id": "Mrk.1.9.u3",
+   "status": "kept",
+   "why": "ヨルダン［川］でヨハネから洗礼を受けた: Jesus receives baptism (洗礼を受ける, the key term), John is the agent (ヨハネから), the place is the Jordan with the water setting picked up in 1.10. 'in' the Jordan is one listed reading of εἰς."
+  },
+  {
+   "id": "Mrk.1.10.u1",
+   "status": "kept",
+   "why": "そしてすぐ keeps εὐθὺς; 上がって来るところで keeps 'while he was still coming up' (present participle); 上がって来る and 降りて来る keep the up and down pairing. The back-translation heard ところ as 'place', but the Japanese reads as 'just as'."
+  },
+  {
+   "id": "Mrk.1.10.u2",
+   "status": "kept",
+   "why": "天が裂けていくのを...見た: 裂ける is a tearing word, not a gentle 'open'; ていく shows it happening; no agent named; Jesus is the one who sees. 天 is the key term and returns in 1.11 as the source of the voice."
+  },
+  {
+   "id": "Mrk.1.10.u3",
+   "status": "unclear",
+   "why": "The dove comparison (鳩のように), the downward movement onto Jesus (自分の上に降りて来る) and the link to 1.12 (same 霊) are kept. But bare 霊 does not tell a listener this is the definite, known Spirit: the back-translator heard 'a spirit coming down'. See the finding."
+  },
+  {
+   "id": "Mrk.1.11.u1",
+   "status": "kept",
+   "why": "天から声がした: a real voice out of the same 天 just torn in 1.10; the speaker is not named."
+  },
+  {
+   "id": "Mrk.1.11.u2",
+   "status": "kept",
+   "why": "「おまえこそ、わたしの愛する子だ」: second person to Jesus, こそ carries the emphatic σύ, present 'are' (だ), 'my Son' with the key terms 子 and 愛する. The two articles are read as 'my beloved Son', one listed reading; see the minor finding."
+  },
+  {
+   "id": "Mrk.1.11.u3",
+   "status": "kept",
+   "why": "わたしは喜んどる: the speaker's own delight, first person, with 喜ぶ the key term; the pleasure rests on the Son's person (おまえのことを). The relative 'whom' is turned into a second 'you'; see the minor finding."
+  },
+  {
+   "id": "Mrk.1.12.u1",
+   "status": "kept",
+   "why": "そしてすぐ repeats the εὐθὺς of 1.10 with the same words; 霊 acts and Jesus is moved; 追い出す keeps the forceful ἐκβάλλω; the present tense 追い出す keeps the vivid present in a past story; 荒れ野 is the key term and returns in 1.13."
+  },
+  {
+   "id": "Mrk.1.13.u1",
+   "status": "kept",
+   "why": "四十日のあいだそこの荒れ野にいて: the number forty, an ongoing stay, both 'there' (そこの) and 'in the wilderness', and 荒れ野 repeated from 1.12. Forty days goes with the stay, one listed reading."
+  },
+  {
+   "id": "Mrk.1.13.u2",
+   "status": "kept",
+   "why": "サタンに試されていた: passive with Satan named as agent, ていた gives ongoing testing over the period. 試される is the key term and takes the 'tested' reading of πειράζω."
+  },
+  {
+   "id": "Mrk.1.13.u3",
+   "status": "kept",
+   "why": "野の獣たちといっしょにいた: wild beasts, 'with' only (no danger or peace added), and a second いた parallel to いて in the same verse."
+  },
+  {
+   "id": "Mrk.1.13.u4",
+   "status": "kept",
+   "why": "天使たちが［イエス］に仕えていた: angels, plural, real beings; ていた gives ongoing serving; Jesus is the one served."
+  },
+  {
+   "id": "Mrk.1.14.u1",
+   "status": "kept",
+   "why": "さて marks the turn of δέ; ヨハネが引き渡されたあと keeps the time order, the bare passive 'handed over' (key term 引き渡される) with no agent, and John named again."
+  },
+  {
+   "id": "Mrk.1.14.u2",
+   "status": "kept",
+   "why": "イエスはガリラヤに来て: the same 来て as 1.9 and Galilee named again, so the frame stands; Jesus is the subject."
+  },
+  {
+   "id": "Mrk.1.14.u3",
+   "status": "kept",
+   "why": "神さまの国の福音を知らせ: good news (福音) of the kingdom of God (神さまの国), with 'kingdom' kept as Byz reads; both return in 1.15. 知らせる is the key term for κηρύσσω. The ongoing participle becomes a step in a chain; see the minor finding."
+  },
+  {
+   "id": "Mrk.1.15.u1",
+   "status": "kept",
+   "why": "そしてこう言った joins the saying to 知らせ with 'and', as καὶ λέγων does, and the quotation that follows is Jesus' speech, closed at the end of 1.15."
+  },
+  {
+   "id": "Mrk.1.15.u2",
+   "status": "kept",
+   "why": "時が満ちとる: the stative とる keeps the completed fulfilment whose result stands now; 時 and 満ちる are the key terms."
+  },
+  {
+   "id": "Mrk.1.15.u3",
+   "status": "kept",
+   "why": "神さまの国が近づいた: the kingdom is the subject that moves, 近づいた gives a coming near that has happened; 神さまの国 repeated from 1.14."
+  },
+  {
+   "id": "Mrk.1.15.u4",
+   "status": "kept",
+   "why": "悔い改めるんだ is a command, not a wish, addressed to the hearers, with the key term 悔い改める at full weight."
+  },
+  {
+   "id": "Mrk.1.15.u5",
+   "status": "kept",
+   "why": "そして、福音を信じるんだ: a second command joined by 'and', 信じる the key term, and 福音 the same word as in 1.14. 福音を信じる takes the good news as what is trusted, one listed reading."
+  }
+ ],
+ "added_meaning": [
+  {
+   "ref": "Mrk.1.9",
+   "words": "ヨルダン［川］",
+   "why": "The Greek says only 'the Jordan'; 'river' is added for clarity and is marked in brackets as P10 asks."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "ref": "Mrk.1.10",
+   "category": "omission",
+   "severity": "major",
+   "draft_words": "霊が鳩のように自分の上に降りて来る",
+   "problem": "The Greek names the definite, known Spirit (τὸ πνεῦμα, with the article). Bare 霊 can be heard as 'a spirit' or a ghost, and the blind reader heard exactly that. The same word carries the Spirit who acts in 1.12, so the Spirit's identity as a person beside the Father and the Son (1.11) is weak for a listener.",
+   "evidence": "Greek: καὶ τὸ πνεῦμα ὡσεὶ περιστερὰν καταβαῖνον ἐπ᾽ αὐτόν. Draft: 霊が鳩のように自分の上に降りて来る. Back-translation: 'he saw a spirit coming down like a dove on top of himself'.",
+   "greek": "τὸ πνεῦμα",
+   "rule": "P3 (key term 霊); TRINITY checkpoint",
+   "suggestion": "A person decides the key term for this edition, for example ［神さまの］霊 or 聖霊 with a note."
+  },
+  {
+   "id": "F2",
+   "ref": "Mrk.1.11",
+   "category": "mistranslation",
+   "severity": "minor",
+   "draft_words": "おまえのことを、わたしは喜んどる。",
+   "problem": "Byz reads a relative clause 'in whom' (ἐν ᾧ) attached to 'my beloved Son'. The draft makes a new sentence addressed to 'you', which is the wording of the other editions (ἐν σοί). The person meant is the same, but the draft follows the other edition's form without a note.",
+   "evidence": "Greek (Byz): ὁ υἱός μου ὁ ἀγαπητός, ἐν ᾧ εὐδόκησα; other editions: ἐν σοὶ. Draft: 「おまえこそ、わたしの愛する子だ。おまえのことを、わたしは喜んどる。」",
+   "greek": "ἐν ᾧ εὐδόκησα",
+   "rule": "P1 (follow the base, give the other reading in a note)",
+   "suggestion": "Keep the relative, e.g. わたしの喜ぶ、愛する子, or keep the wording and add a note on ἐν σοί."
+  },
+  {
+   "id": "F3",
+   "ref": "Mrk.1.11",
+   "category": "ambiguity-closed",
+   "severity": "minor",
+   "draft_words": "わたしの愛する子",
+   "problem": "The two articles (ὁ υἱός μου ὁ ἀγαπητός) allow 'my Son, the Beloved' as a second title. The draft takes 'my beloved Son' only, which is a listed reading, but the title weight of 'the Beloved' is not offered in a note.",
+   "evidence": "Greek: σὺ εἶ ὁ υἱός μου ὁ ἀγαπητός. Draft: おまえこそ、わたしの愛する子だ. Back-translation: 'You are my beloved son'.",
+   "greek": "ὁ υἱός μου ὁ ἀγαπητός",
+   "rule": "P11 (a note gives the other reading); MESSIAH-SON checkpoint",
+   "suggestion": "A note giving 'my Son, the Beloved one'."
+  },
+  {
+   "id": "F4",
+   "ref": "Mrk.1.14",
+   "category": "omission",
+   "severity": "minor",
+   "draft_words": "神さまの国の福音を知らせ、そしてこう言った",
+   "problem": "κηρύσσων and λέγων are present participles: Jesus came into Galilee proclaiming and saying, as he went. The draft turns them into steps in a sequence ending in a one-time past 言った, so the ongoing proclaiming is a shade lost.",
+   "evidence": "Greek: ἦλθεν ὁ Ἰησοῦς εἰς τὴν Γαλιλαίαν κηρύσσων ... καὶ λέγων. Draft: イエスはガリラヤに来て、神さまの国の福音を知らせ、そしてこう言った. Back-translation: 'came to Galilee and announced ... And he said this.'",
+   "greek": "κηρύσσων ... καὶ λέγων",
+   "rule": "P2 (content of the sentence stays close to the Greek)",
+   "suggestion": "e.g. 知らせながら, or 言っとった."
+  },
+  {
+   "id": "F5",
+   "ref": "Mrk.1.9",
+   "category": "ambiguity-closed",
+   "severity": "question",
+   "draft_words": "そのころのことだった。",
+   "problem": "Standing as its own sentence, the opener can be heard as closing the John scene rather than opening a new event in his days. The blind reader heard 'Those were the things that happened'. Whether a listener hears it as an opener is for speakers to judge.",
+   "evidence": "Greek: Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις ἦλθεν Ἰησοῦς. Draft: そのころのことだった。イエスが...来て. Back-translation: 'Those were the things that happened.'",
+   "greek": "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις",
+   "rule": "P2 (links between sentences kept); D5 (speakers judge)",
+   "suggestion": "A speaker checks it; e.g. joined as そのころ、イエスが..."
+  }
+ ]
+}

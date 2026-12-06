@@ -107,6 +107,12 @@ class Registry(unittest.TestCase):
             pl.prepare(a, 'drafter')
             self.assertEqual(pl.record(a, 'drafter', json.dumps(fake_draft(), ensure_ascii=False), 'test-model', when=WHEN), [])
             control.final_as_draft(a, f, when=WHEN)
+            # a rerun starts from the first draft as it was (mts/pilot/RERUN-V2.md)
+            g = os.path.join(d, 'g')
+            control.same_draft(a, g, when=WHEN)
+            self.assertEqual(pl.output(g, 'drafter'), pl.output(a, 'drafter'))
+            self.assertEqual(pl.output(g, 'source-reader'), pl.output(a, 'source-reader'))
+            self.assertEqual(pl.verify(g), [])
             self.assertEqual([v['text'] for v in pl.output(f, 'drafter')['verses']], [v['text'] for v in pl.current_verses(a)])
             self.assertEqual(pl.verify(f), [])
 

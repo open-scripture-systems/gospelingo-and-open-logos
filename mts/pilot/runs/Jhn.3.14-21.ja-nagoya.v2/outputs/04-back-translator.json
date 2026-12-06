@@ -1,0 +1,70 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just like Moses lifted up the snake in the wilderness, so must the Son of Man be lifted up this way.",
+   "unclear_words": [
+    {
+     "word": "蛇",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "It is so that whoever believes in the [Son of Man] will not perish but have eternal life.",
+   "unclear_words": [],
+   "why": ""
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world this way and gave his own Son, a one-only son. It is so that whoever believes in [that one-only son] will not perish but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "ひとり子",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his own Son into the world. It is not for judging the world but so that the world may be saved through [God's Son].",
+   "unclear_words": [],
+   "why": ""
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in [God's Son] will not be judged. But whoever does not believe has already been judged, because they do not believe the name of God's one-only son.",
+   "unclear_words": [
+    {
+     "word": "さばかれとる",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "This judgment means this: Light came into the world. And people loved darkness more than light. That is because their deeds were bad.",
+   "unclear_words": [],
+   "why": ""
+  },
+  {
+   "n": "7",
+   "back_translation": "Why? Because whoever does bad things hates light. And they will not come to the light so that their deeds may not be exposed.",
+   "unclear_words": [
+    {
+     "word": "暴かれん",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But whoever does truth will come to the light. That is so that their deeds may be seen clearly as having been done by God.",
+   "unclear_words": [],
+   "why": ""
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a Japanese translation of John 3:14-21. The dialect appears to be Kansai-ben, which influences word choice and sentence endings, making some phrases sound more colloquial or slightly different from standard written Japanese."
+}

@@ -1,0 +1,147 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "上げられなければならん",
+   "standard": "上げられなければならない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「なければならん」は、名古屋の家の話し方として自然ですか。ふだんは別の言い方をしますか。"
+  },
+  {
+   "ref": "2",
+   "form": "滅びてまう",
+   "standard": "滅びてしまう",
+   "status": "described-for-this-place",
+   "source": "F11",
+   "question_for_a_speaker": "「滅びてまう」は、まじめな話の中で聞いて、軽く聞こえませんか。残念な気持ちが強すぎませんか。"
+  },
+  {
+   "ref": "3",
+   "form": "愛したで",
+   "standard": "愛したから",
+   "status": "shared-with-neighbors",
+   "source": "F12",
+   "question_for_a_speaker": "「神さまは、そんなふうに世の中を愛したで、」の「で」は、理由として自然に聞こえますか。「愛したから」のほうがいいですか。"
+  },
+  {
+   "ref": "3",
+   "form": "滅びてまう",
+   "standard": "滅びてしまう",
+   "status": "described-for-this-place",
+   "source": "F11",
+   "question_for_a_speaker": "2節と同じ「滅びてまう」が二回出てきます。くり返して聞いて、くどくありませんか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「さばかれん」は自然ですか。"
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん (二回)",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": "「信じとらん人」「信じとらんから」は、六十歳くらいの人が家でまじめに話すときに使いますか。「信じてない」のほうが近いですか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「もうさばかれとる」は自然ですか。一つの節に「ん」「とらん」「とる」が四つ続きますが、多すぎませんか。"
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「光が世の中に来とる」は自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「悪いことをしとる人」は自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "暴かれんように",
+   "standard": "暴かれないように",
+   "status": "shared-with-neighbors",
+   "source": "F07 (the reference marks んように as inference, confidence I)",
+   "question_for_a_speaker": "「暴かれんように」と言いますか。それとも「暴かれないように」と言いますか。"
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「光のほうには来ん」は自然ですか。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "5",
+   "what": "Four regional negatives and とる forms in one verse: さばかれん, 信じとらん, さばかれとる, 信じとらん.",
+   "why": "The forms are all described or shared, but the density is highest here and may sound heavier than the light to middle strength the profile asks for. 一つの節にこれだけ続いて、わざとらしく聞こえませんか。"
+  },
+  {
+   "ref": "2, 3",
+   "what": "滅びてまう twice, the one form in the passage that marks Owari most clearly.",
+   "why": "F11 says しまう adds regret or finality. Repeated in a solemn line it may stand out as a dialect marker. 二回目も「てまう」で、目立ちすぎませんか。"
+  },
+  {
+   "ref": "whole passage",
+   "what": "No がや, がね, なも, fused vowel spelling, でら or Kansai and Mikawa markers were found.",
+   "why": "By the reference the whole reads as lightly regional, not a caricature. 全体として、名古屋の人が聞いて笑ったり、いやな感じがしたりするところはありますか。"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "1, 6, 7",
+   "words": "そして",
+   "question_for_a_speaker": "「そして」は、家で話すときにも使いますか。「それで」や別の言い方になりますか。"
+  },
+  {
+   "ref": "3, 4",
+   "words": "というのも",
+   "question_for_a_speaker": "「というのも」は、家の話し方として硬すぎませんか。"
+  },
+  {
+   "ref": "7",
+   "words": "なぜかと言うと",
+   "question_for_a_speaker": "「なぜかと言うと」は、ふだんの話し方で自然ですか。"
+  },
+  {
+   "ref": "1, 2, 3, 4, 6",
+   "words": "だ at sentence end (ためだ, ことだ, からだ)",
+   "question_for_a_speaker": "文の終わりがみな「だ」です。どこかで「だわ」のように言うほうが自然なところはありますか。"
+  },
+  {
+   "ref": "2, 3, 4",
+   "words": "んじゃなくて, ためじゃなくて",
+   "question_for_a_speaker": "「じゃなくて」は自然ですか。家では別の言い方をしますか。"
+  },
+  {
+   "ref": "5, 8",
+   "words": "でも",
+   "question_for_a_speaker": "「でも」は自然ですか。「けど」で始めるほうが近いですか。"
+  },
+  {
+   "ref": "8",
+   "words": "はっきり見えるようになる",
+   "question_for_a_speaker": "「はっきり見えるようになる」は、家で話すときに自然ですか。"
+  }
+ ]
+}
