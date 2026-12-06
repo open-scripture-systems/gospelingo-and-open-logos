@@ -1,0 +1,87 @@
+{
+  "verses": [
+    {
+      "n": "1",
+      "back_translation": "And just as Moses lifted up the snake in the wilderness, so must the Son of Man be lifted up in that way.",
+      "unclear_words": []
+    },
+    {
+      "n": "2",
+      "back_translation": "For whoever believes in the [Son of Man] will not perish, but shall have eternal life.",
+      "unclear_words": [
+        {
+          "word": "まうんじゃ",
+          "why": "contraction of future tense marker"
+        }
+      ]
+    },
+    {
+      "n": "3",
+      "back_translation": "For God loved the world so much that he gave his own Son, a one-time-only child. For whoever believes in the [that one-time-only child] will not perish, but shall have eternal life.",
+      "unclear_words": [
+        {
+          "word": "ひとり子",
+          "why": "two meanings: a unique child or a specific single child"
+        },
+        {
+          "word": "そんなふうに",
+          "why": "regional speech"
+        }
+      ]
+    },
+    {
+      "n": "4",
+      "back_translation": "For God sent his own Son into the world not to judge it, but so that the world might be saved through the [God's child].",
+      "unclear_words": []
+    },
+    {
+      "n": "5",
+      "back_translation": "Whoever believes in [God's child] will not be judged. But whoever does not believe has already been judged, because they do not believe in the name of God's one-time-only child.",
+      "unclear_words": [
+        {
+          "word": "さばかれとる",
+          "why": "dialect"
+        },
+        {
+          "word": "信じとらん",
+          "why": "dialect"
+        }
+      ]
+    },
+    {
+      "n": "6",
+      "back_translation": "But the judgment is like this. Light has come into the world, and yet people loved darkness rather than the light, because their deeds were evil.",
+      "unclear_words": [
+        {
+          "word": "来とる",
+          "why": "dialect"
+        }
+      ]
+    },
+    {
+      "n": "7",
+      "back_translation": "Why? Because whoever does evil deeds hates the light. And they do not come to the light so that their deeds might not be exposed.",
+      "unclear_words": [
+        {
+          "word": "しとる",
+          "why": "dialect"
+        },
+        {
+          "word": "憎む",
+          "why": "two meanings: hate or dislike"
+        },
+        {
+          "word": "来ん",
+          "why": "dialect"
+        }
+      ]
+    },
+    {
+      "n": "8",
+      "back_translation": "But whoever does the truth comes to the light. That is so that the person's deeds might be seen clearly as having been done in God.",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is from the Gospel of John, chapters 3 and 5-7, but written in a modern Japanese dialect (likely Kansai-ben) with regional contractions like 'まうんじゃ', '来とる', and 'しとる'. The dialect usage affects the tone, making it sound more colloquial than standard formal Japanese, but does not change the core meaning."
+}

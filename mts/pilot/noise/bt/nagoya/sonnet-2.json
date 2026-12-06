@@ -1,0 +1,76 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up a snake high in the wilderness, the Son of Man too must be lifted up high in that same way.",
+   "unclear_words": [
+    {"word": "人の子", "why": "Literally 'child of a person'; could be a title or a generic phrase, and it is unclear who is meant."},
+    {"word": "荒れ野", "why": "Literally 'rough field'; meaning a wild, barren land."},
+    {"word": "ならん", "why": "Regional speech form meaning 'must not fail to be' (must be)."}
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that everyone who believes in [the Son of Man] will not be ruined, but will have eternal life.",
+   "unclear_words": [
+    {"word": "滅びてまう", "why": "Regional form; 'end up perishing or being ruined', with a sense of regret or finality."},
+    {"word": "いのち", "why": "Could mean life in a physical or a deeper sense."}
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world in that way, so he gave his own child, his only child. That is so that everyone who believes in [that only child] will not be ruined, but will have eternal life.",
+   "unclear_words": [
+    {"word": "神さま", "why": "Respectful word for God; could in general mean a god or deity, though context points to one God."},
+    {"word": "世の中", "why": "Literally 'inside the world'; could mean the world, society, or the people in it."},
+    {"word": "したで", "why": "Regional form meaning 'because' or 'so'."}
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his own child into the world, not to judge the world, but so that the world would be saved through [God's child].",
+   "unclear_words": [
+    {"word": "さばく", "why": "Could mean to judge or to condemn."},
+    {"word": "救われる", "why": "Could mean rescued or saved; the kind of rescue is not stated."}
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "A person who believes in [God's child] will not be judged. But a person who does not believe has already been judged. It is because they have not believed in the name of God's only child.",
+   "unclear_words": [
+    {"word": "さばかれん", "why": "Regional negative form; 'will not be judged'."},
+    {"word": "信じとらん", "why": "Regional form of 'is not believing / has not believed'."},
+    {"word": "さばかれとる", "why": "Regional form of 'is already judged / has been judged'."}
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "This judging is like this: light has come into the world. And people loved darkness more than light. It is because their deeds were evil.",
+   "unclear_words": [
+    {"word": "来とる", "why": "Regional form of 'has come / is here'."},
+    {"word": "さばき", "why": "Could mean judgment or condemnation."},
+    {"word": "行い", "why": "Could mean actions, conduct, or works."}
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "If you ask why: everyone who is doing bad things hates the light. And so that their own deeds will not be exposed, they do not come toward the light.",
+   "unclear_words": [
+    {"word": "暴かれん", "why": "Regional negative form; 'will not be exposed or laid bare'."},
+    {"word": "来ん", "why": "Regional negative form; 'does not come'."},
+    {"word": "しとる", "why": "Regional form of 'is doing'."}
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But a person who does truth comes toward the light. That is so that it will become clearly visible that that person's deeds were done in God.",
+   "unclear_words": [
+    {"word": "真理を行う", "why": "Literally 'do truth'; an unusual phrase, kept literal."},
+    {"word": "神さまにあって", "why": "Could mean 'in God', 'with God', or 'through God'; the exact relation is not clear."},
+    {"word": "はっきり見えるようになる", "why": "Could mean visible to the eye or plain to understand; who sees is not stated."}
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "I recognized this as a well-known passage about being lifted up, God's love for the world, light and darkness. I tried to translate only what stands in the Japanese and not fill in from memory. It may have nudged my wording in places, for example 'only child', 'eternal life', and 'lifted up'."
+}

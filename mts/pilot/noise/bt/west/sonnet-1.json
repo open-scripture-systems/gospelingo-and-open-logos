@@ -1,0 +1,79 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up a snake in the wilderness, the Son of Man too needs to be lifted up in that same way.",
+   "unclear_words": [
+    {"word": "人の子", "why": "Literally 'child of a person'; it may be a title for a particular figure, or a general phrase. The text does not say who is meant."},
+    {"word": "荒れ野", "why": "Literally 'wild/rough field'; could be wilderness or wasteland."},
+    {"word": "上げられる", "why": "Passive of 'raise/lift up'; could mean physically lifted, or exalted."}
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that everyone who believes in [the Son of Man] will not perish, but will have eternal life.",
+   "unclear_words": [
+    {"word": "いのち", "why": "Written in kana; could mean life or lifespan."},
+    {"word": "信じる", "why": "Could mean believe or trust."}
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world in that way. And so he gave his child, his only child. That is so that everyone who believes in [that only child] will not perish, but will have eternal life.",
+   "unclear_words": [
+    {"word": "神さま", "why": "A respectful, soft word for God or a god; the text does not say which."},
+    {"word": "世の中", "why": "Literally 'inside the world'; could mean the world, society, or people in general."},
+    {"word": "ひとり子", "why": "Literally 'single child'; could mean only child."}
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his child into the world not in order to judge the world, but so that the world would be saved through [God's child].",
+   "unclear_words": [
+    {"word": "さばく", "why": "Could mean judge, condemn, or sentence."},
+    {"word": "救われる", "why": "Could mean be saved or be rescued."}
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "A person who believes in [God's child] will not be judged. But a person who does not believe has already been judged. It is because they have not believed in the name of God's only child.",
+   "unclear_words": [
+    {"word": "さばかれん", "why": "Regional negative form; read as 'will not be judged'."},
+    {"word": "信じん", "why": "Regional negative form; read as 'does not believe'."},
+    {"word": "さばかれとる", "why": "Regional form of 'is being / has been judged'; could be a present state or a completed one."},
+    {"word": "信じとらん", "why": "Regional negative progressive; read as 'has not believed / is not believing'."}
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And so, that judging is this: Light has come into the world. And people loved the darkness more than the light. Because their own deeds were evil.",
+   "unclear_words": [
+    {"word": "来とる", "why": "Regional form; read as 'has come / is here'."},
+    {"word": "だったで", "why": "Regional ending giving a reason; read as 'because it was'."},
+    {"word": "行い", "why": "Could mean deeds, conduct, or actions."},
+    {"word": "悪", "why": "Could mean evil or bad; broad."}
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "For everyone who is doing bad things hates the light and does not come toward the light. It is so that their own deeds will not be exposed.",
+   "unclear_words": [
+    {"word": "しとる", "why": "Regional form of 'is doing'."},
+    {"word": "憎んどって", "why": "Regional form; read as 'is hating and'."},
+    {"word": "来ん", "why": "Regional negative; read as 'does not come'."},
+    {"word": "あばかれん", "why": "Regional negative passive; read as 'be exposed / uncovered'. 'あばく' can mean expose or dig up."}
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But a person who does the truth comes toward the light. It is so that it will be clearly seen that their own deeds were done in God.",
+   "unclear_words": [
+    {"word": "真理", "why": "Could mean truth or reality."},
+    {"word": "神さまにあって", "why": "Literally 'being in God'; could mean in God, by God, or in God's presence or sphere."},
+    {"word": "行う", "why": "Could mean do, practice, or carry out."}
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "I recognized this as a well-known religious passage with a speech about a lifted snake, the Son of Man, God's only child, light and darkness. I kept to the Japanese as written and tried not to fill in familiar phrasing, but recognition may have nudged word choices such as 'eternal life', 'perish', 'judge' and 'only child'."
+}

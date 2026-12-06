@@ -80,24 +80,25 @@ class AskModel(unittest.TestCase):
 
     def test_a_broken_answer_is_refused_kept_and_asked_again(self):
         Stub.bad_first.add('back-translator')
-        self.assertEqual(self.main(*[self.run, 'back-translator', '--model', 'qwen-test', '--endpoint', self.endpoint]), 0)
+        self.assertEqual(self.main(*[self.run, 'back-translator', '--model', 'qwen-test', '--endpoint', self.endpoint, '--any-role']), 0)
         log = [e for e in pl.read_log(self.run) if e['role'] == 'back-translator']
         self.assertEqual([e['accepted'] for e in log], [False, True])
         self.assertTrue(os.path.exists(os.path.join(self.run, 'refused', '04-back-translator-1.txt')))
 
     def test_a_role_that_must_stay_strong_is_refused_unless_asked(self):
-        for rid in ('accuracy-checker', 'adversarial-reader'):
+        for rid in ('accuracy-checker', 'adversarial-reader', 'back-translator'):  # back-translator since 2026-12-05
             with self.assertRaises(SystemExit):
                 self.main(*[self.run, rid, '--model', 'q', '--endpoint', self.endpoint])
         self.assertEqual(Stub.seen, [])
 
-    def test_a_measured_role_alone_is_logged_as_plain_local(self):
-        self.assertEqual(self.main(*[self.run, 'back-translator', '--model', 'q', '--endpoint', self.endpoint]), 0)
-        self.assertEqual(pl.read_log(self.run)[-1]['note'], 'local model')
+    def test_no_role_is_local_by_default_now(self):
+        self.assertEqual(ask_model.LOCAL_OK, ())
+        self.assertEqual(self.main(*[self.run, 'back-translator', '--model', 'q', '--endpoint', self.endpoint, '--any-role']), 0)
+        self.assertEqual(pl.read_log(self.run)[-1]['note'], 'local model; not a measured local role')
 
     def test_only_this_computer_unless_remote(self):
         with self.assertRaises(ValueError):
-            self.main(*[self.run, 'back-translator', '--model', 'q', '--endpoint', 'http://example.org/v1'])
+            self.main(*[self.run, 'back-translator', '--model', 'q', '--endpoint', 'http://example.org/v1', '--any-role'])
         ask_model.check_endpoint('http://example.org/v1', remote=True)
         for ok in ('http://127.0.0.1:8080/v1', 'http://localhost:11434/v1', 'http://[::1]:8080/v1'):
             ask_model.check_endpoint(ok)

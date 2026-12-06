@@ -1,0 +1,74 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up a snake high in the wilderness, the Son of Man too must be lifted up high in that same way.",
+   "unclear_words": [
+    {"word": "人の子", "why": "Literally 'child of a person'; it may be a title or just 'a human being'. Rendered 'the Son of Man' as a title, but the Japanese alone does not settle it."},
+    {"word": "荒れ野", "why": "Literally 'rough field/wasteland'; rendered 'wilderness'."},
+    {"word": "ならん", "why": "Regional (Nagoya-type) speech for 'must / has to'; rendered 'must'."}
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that anyone who believes in [the Son of Man] will have eternal life, and not be destroyed.",
+   "unclear_words": [
+    {"word": "滅びてまう", "why": "Regional form meaning 'end up perishing/being destroyed'; the 'てまう' adds a sense of regret or completion."},
+    {"word": "いのち", "why": "Life; could mean physical life or life in a deeper sense."}
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world in that way, so he gave his own child, his only child. That is so that anyone who believes in [that only child] will have eternal life, and not be destroyed.",
+   "unclear_words": [
+    {"word": "神さま", "why": "Respectful word for 'God'; could also be read as 'a god', but here it is clearly the one God."},
+    {"word": "世の中", "why": "Literally 'the middle of the world/society'; may mean the world or the people in it."},
+    {"word": "愛したで", "why": "Regional 'で' meaning 'because / so'; the cause link is a little loose."}
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his own child into the world, not in order to judge the world, but so that the world would be saved through [God's child].",
+   "unclear_words": [
+    {"word": "さばく", "why": "Can mean 'judge' or 'condemn'; rendered 'judge'."}
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "A person who believes in [God's child] is not judged. But a person who does not believe is already judged, because they do not believe in the name of God's only child.",
+   "unclear_words": [
+    {"word": "さばかれん", "why": "Regional negative of 'be judged'."},
+    {"word": "信じとらん", "why": "Regional 'is not believing'."},
+    {"word": "さばかれとる", "why": "Regional 'is (already) judged'."}
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "This judging is as follows: the light has come into the world. And people loved the darkness more than the light, because their deeds were evil.",
+   "unclear_words": [
+    {"word": "来とる", "why": "Regional 'has come / is here'."},
+    {"word": "行い", "why": "Deeds or conduct; could be single acts or a way of living."},
+    {"word": "闇", "why": "Darkness; may be literal or figurative."}
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "The reason is that everyone who is doing bad things hates the light. And so that their deeds will not be exposed, they do not come toward the light.",
+   "unclear_words": [
+    {"word": "暴かれん", "why": "Regional negative of 'be exposed/uncovered'; 'ように' gives purpose, 'so that ... not'."},
+    {"word": "来ん", "why": "Regional negative of 'come'."}
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But a person who does the truth comes toward the light. That is so that it becomes clearly visible that that person's deeds were done in God.",
+   "unclear_words": [
+    {"word": "真理を行う", "why": "'Do the truth' is literal; 真理 may mean truth or reality."},
+    {"word": "神さまにあって", "why": "Literally 'being in God'; could mean 'in God', 'by God' or 'in union with God'. Rendered 'in God'."},
+    {"word": "はっきり見えるようになる", "why": "Who sees it is not stated; rendered as 'becomes clearly visible'."}
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "I recognized this as a passage about the lifted-up serpent, God loving the world, and light and darkness, which I know from memory. I tried to translate only what stands in the Japanese, but familiarity may have led me to choose terms like 'Son of Man', 'eternal life' and 'wilderness' more confidently than the Japanese alone would justify."
+}

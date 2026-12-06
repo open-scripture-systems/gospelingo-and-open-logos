@@ -6,13 +6,13 @@ hands the reply to pipeline.record(), so the log carries the model's name, the t
 any other answer. Nothing about the roles changes: the same prompt, the same shape check, the same refusals.
 
   python3 -m mlx_lm server --model mlx-community/Qwen3.5-9B-4bit --port 8080      # in another terminal (pip install mlx-lm)
-  python3 -I mts/ask_model.py RUN back-translator --model mlx-community/Qwen3.5-9B-4bit
   python3 -I mts/ask_model.py RUN2 back-translator adversarial-reader --any-role --model ...   # a second voice, in a run folder of its own
 
 - Roles named together run at the same time (one thread each); the server batches them on one loaded model. Name only roles whose
   inputs are already there: prepare() refuses otherwise.
 - Only roles in LOCAL_OK are accepted, because those are the ones measured as good enough on a small model
-  (docs/mts/local-qwen.md). --any-role overrides that, and the log says so in its note.
+  (docs/mts/local-qwen.md). Since 2026-12-05 there are none: the back-translator was taken off after it lost the "not" of John 3:20 in
+  9 of 14 samples (mts/pilot/BACK-TRANSLATOR.md). --any-role overrides that, and the log says so in its note.
 - Only a server on this computer (127.0.0.1, ::1, localhost) is accepted, unless --remote is given.
 - A refused answer is kept in refused/ by pipeline.record(); the role is asked again up to --tries times.
 
@@ -25,8 +25,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pipeline  # noqa: E402
 
-# Measured on John 3:16-21 for Nagoya (docs/mts/local-qwen.md). Every other role stays on a strong model.
-LOCAL_OK = ('back-translator',)
+# No role is good enough on a small model alone. The back-translator was, on John 3:16-21 (docs/mts/local-qwen.md), and was taken off
+# on 2026-12-05: on John 3:14-21 it lost the negative of 3:20 in 9 of 14 samples, and a majority of three did not fix it
+# (mts/pilot/BACK-TRANSLATOR.md). A local model is still welcome as a second voice, in a run folder of its own, with --any-role.
+LOCAL_OK = ()
 LOOPBACK = ('127.0.0.1', '::1', 'localhost')
 _log_lock = threading.Lock()
 

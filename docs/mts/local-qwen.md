@@ -2,11 +2,17 @@
 
 Question (Kentaro, 2026-12-05): can a cheap Qwen on our own computer do the translation roles, with many Qwen workers at once?
 
+**Changed on 2026-12-06: the back-translator is no longer a local role.** On John 3:14-21 (Nagoya and West Mikawa) Qwen lost the "not" of
+3:20 in 9 of 14 samples, a majority of three did not fix it, and at temperature 0 it gave the same wrong line every time; Claude Sonnet
+made no such error in 6 samples ([mts/pilot/BACK-TRANSLATOR.md](../../mts/pilot/BACK-TRANSLATOR.md)). `LOCAL_OK` in `mts/ask_model.py` is now
+empty: Qwen is a second voice in a run folder of its own (`--any-role`), not the back-translator of a run. The measurements below are
+kept as they were made.
+
 **Answer, from one passage and one try per role (John 3:16-21, Nagoya speech, 2026-12-05):**
 
 - **Cheap and local: yes.** Qwen3.5-9B at 4 bits runs on the M4 Pro with 24 GB at about 48 tokens a second for one request, and about
   157 tokens a second in all with six requests at once on one loaded model. It uses 6 to 9.4 GB. No account, no token bill.
-- **Good enough for one role: the back-translator.** It translated four planted errors as they stand and repaired none of them from memory
+- **Good enough for one role, on this passage: the back-translator** (taken back on 2026-12-06, see above). It translated four planted errors as they stand and repaired none of them from memory
   (Claude Sonnet repaired two of the four). It is also a second model family in a blind role, which answers the weak point in
   `mts/roles/README.md`: "All model roles are Claude models. They share training and can be wrong together." It still lost the meaning
   of the Nagoya negative ん once in three tries.
@@ -166,7 +172,7 @@ flowchart LR
 ```
 pip install mlx-lm                                                        # once; MIT
 python3 -m mlx_lm server --model mlx-community/Qwen3.5-9B-4bit --port 8080   # loads the model once
-python3 -I mts/ask_model.py RUN back-translator --model mlx-community/Qwen3.5-9B-4bit
+python3 -I mts/ask_model.py RUN2 back-translator --any-role --model mlx-community/Qwen3.5-9B-4bit   # RUN2: a second voice, own run folder
 ```
 
 A run has one answer per role, so a local adversarial reader would take the place of the strong one. As a second voice it goes in a run folder
@@ -175,7 +181,7 @@ Sending each verse as its own request is not built: the prompts are made per run
 
 - It sends the prompt file that `pipeline.py prepare` wrote and hands the answer to `pipeline.record()`, so the log names the model and
   keeps both sha256 sums, and a wrong shape is refused and asked again (`--tries`, default 2). Nothing about the roles or their barriers changes.
-- It accepts only the role measured as good enough (`LOCAL_OK`, the back-translator); `--any-role` overrides that and says so in the log. It sends only to a
+- It accepts only roles measured as good enough (`LOCAL_OK`, empty since 2026-12-06); `--any-role` overrides that and says so in the log. It sends only to a
   server on this computer unless `--remote` is given.
 - Several passages or several roles at once: one `ask_model.py` per run folder, or several roles in one call; the server batches all of them. Three to six requests at a time is where
   the measurement above stops.

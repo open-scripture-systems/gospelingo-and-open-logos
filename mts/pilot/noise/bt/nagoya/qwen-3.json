@@ -1,0 +1,56 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And just as Moses lifted up the snake in the wilderness, so must the Son of Man be lifted up in such a way.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "It is so that whoever believes in the [Son of Man] will not be destroyed but will possess eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world in such a way, giving his own Son, his one and only child. It is so that whoever believes in the [one and only child] will not be destroyed but will possess eternal life.",
+   "unclear_words": [
+    {
+     "word": "ひとり子",
+     "why": "two meanings; could mean only child or unique son depending on context"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his own Son into the world not to judge the world, but so that the world might be saved through the [Son of God].",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in the [Son of God] will not be judged. But those who do not believe have already been judged, because they did not believe in the name of God's one and only child.",
+   "unclear_words": [
+    {
+     "word": "さばかれとる",
+     "why": "two meanings; could mean already judged or in the process of being judged"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "That judgment means this. The light has come into the world. And people loved darkness rather than the light, because their deeds were evil.",
+   "unclear_words": []
+  },
+  {
+   "n": "7",
+   "back_translation": "Why is that? Because anyone who does evil hates the light. And they do not come to the light so that their deeds might be exposed.",
+   "unclear_words": []
+  },
+  {
+   "n": "8",
+   "back_translation": "But whoever does the truth comes to the light. That is so that it becomes clearly visible that the person's deeds were done in God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a direct translation of John 3:14-21. Recognizing it as biblical text means the translator likely used standard theological phrasing, which sometimes masks the literal meaning of specific Japanese words (like 'ひとり子' or 'さばかれとる'), making a strictly literal back-translation feel slightly odd compared to the original Japanese nuances."
+}

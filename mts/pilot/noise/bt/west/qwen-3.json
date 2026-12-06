@@ -1,0 +1,59 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And just as Moses lifted up a snake in the wilderness, so must the Son of Man be lifted up in that way.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that whoever believes in the [Son of Man] will not perish but have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world like that. So he gave his own son, the only one. That is so that whoever believes in [that only one] will not perish but have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his own son into the world not to judge the world, but so that the world might be saved through [God's son].",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in God's son will not be judged. But whoever does not believe has already been judged, because they did not believe in the name of God's only one.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "two meanings: will not be judged or will not get judged"
+    },
+    {
+     "word": "信じん",
+     "why": "two meanings: does not believe or will not believe"
+    },
+    {
+     "word": "さばかれとる",
+     "why": "two meanings: has been judged or is being judged"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And so, that judgment is like this. Light has come into the world. And people loved darkness more than light, because their deeds were evil.",
+   "unclear_words": []
+  },
+  {
+   "n": "7",
+   "back_translation": "For those doing evil things hate the light and do not come to it, so that their deeds might be exposed.",
+   "unclear_words": []
+  },
+  {
+   "n": "8",
+   "back_translation": "But those who do the truth come to the light, so that their deeds might be seen clearly as having been done in God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a translation of John 3:14 through 8:12. The Japanese uses regional or archaic speech patterns (e.g., 'とる', 'で') and specific religious phrasing that might make a literal translation sound slightly odd or formal to a modern English reader, but the meaning is direct."
+}

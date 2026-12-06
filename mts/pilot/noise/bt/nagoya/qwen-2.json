@@ -1,0 +1,79 @@
+{
+  "verses": [
+    {
+      "n": "1",
+      "back_translation": "And, just like Moses raised the snake high in the wilderness, so must the Son of Man be raised up that way.",
+      "unclear_words": []
+    },
+    {
+      "n": "2",
+      "back_translation": "It is because whoever believes in the [Son of Man] will not perish, but have eternal life.",
+      "unclear_words": [
+        {
+          "word": "まうんじゃなくて",
+          "why": "colloquial ending"
+        }
+      ]
+    },
+    {
+      "n": "3",
+      "back_translation": "For God loved the world that way, and gave his own Son, one only one. It is because whoever believes in the [that one only one] will not perish, but have eternal life.",
+      "unclear_words": [
+        {
+          "word": "ひとり子",
+          "why": "two meanings"
+        }
+      ]
+    },
+    {
+      "n": "4",
+      "back_translation": "For God sent his own Son into the world not to judge the world, but because the world might be saved through the [Son of God].",
+      "unclear_words": []
+    },
+    {
+      "n": "5",
+      "back_translation": "Whoever believes in the [Son of God] will not be judged. But whoever does not believe is already judged, because they do not believe the name of God's one only one.",
+      "unclear_words": [
+        {
+          "word": "ひとり子",
+          "why": "two meanings"
+        }
+      ]
+    },
+    {
+      "n": "6",
+      "back_translation": "This judgment is this. The light came into the world. And people loved darkness more than the light. That is because their works were evil.",
+      "unclear_words": [
+        {
+          "word": "来とる",
+          "why": "colloquial ending"
+        },
+        {
+          "word": "愛した",
+          "why": "colloquial ending"
+        }
+      ]
+    },
+    {
+      "n": "7",
+      "back_translation": "Why? Because whoever does evil hates the light. And they do not come to the light, so that their works might be exposed.",
+      "unclear_words": [
+        {
+          "word": "暴かれん",
+          "why": "colloquial ending"
+        },
+        {
+          "word": "来ん",
+          "why": "colloquial ending"
+        }
+      ]
+    },
+    {
+      "n": "8",
+      "back_translation": "But whoever does the truth comes to the light. That is so that what the person did might be seen clearly, that it was done in God.",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is a vernacular Japanese translation of John 3:14-21. The use of specific phrases like 'Son of Man', 'eternal life', and the structure of the judgment passage confirms this. The translation uses colloquial dialect (e.g., 'まうんじゃなくて', '来とる') and archaic/variant readings (e.g., 'ひとり子' for 'monogenes'), which affects the naturalness of the English but does not change the core meaning."
+}

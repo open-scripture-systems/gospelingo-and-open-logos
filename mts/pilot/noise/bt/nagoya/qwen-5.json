@@ -1,0 +1,51 @@
+{
+  "verses": [
+    {
+      "n": "1",
+      "back_translation": "And just as Moses raised up a snake in the wilderness, so must the Son of Man be lifted up in such a way.",
+      "unclear_words": []
+    },
+    {
+      "n": "2",
+      "back_translation": "It is so that whoever believes in [the Son of Man] will not perish but have eternal life.",
+      "unclear_words": []
+    },
+    {
+      "n": "3",
+      "back_translation": "For this is because God loved the world in such a way, that he gave his one and only Son. It is so that whoever believes in [that one and only Son] will not perish but have eternal life.",
+      "unclear_words": [
+        {
+          "word": "愛したで",
+          "why": "two meanings"
+        }
+      ]
+    },
+    {
+      "n": "4",
+      "back_translation": "For this is because God sent his own Son into the world, not to judge the world, but so that the world may be saved through [God's Son].",
+      "unclear_words": []
+    },
+    {
+      "n": "5",
+      "back_translation": "Whoever believes in [God's Son] will not be judged. But whoever does not believe has already been judged, because they do not believe the name of God's one and only Son.",
+      "unclear_words": []
+    },
+    {
+      "n": "6",
+      "back_translation": "This judgment is this thing: the light came into the world, and people loved the darkness rather than the light. It is because their deeds were evil.",
+      "unclear_words": []
+    },
+    {
+      "n": "7",
+      "back_translation": "Why is this? It is because whoever does evil things hates the light. And they do not come to the light so that their deeds may not be exposed.",
+      "unclear_words": []
+    },
+    {
+      "n": "8",
+      "back_translation": "But whoever does the truth comes to the light. It is so that the person's deeds may be seen clearly as having been done in God.",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "The text is a translation of John 3:14-21, recognizable by the specific phrasing regarding Moses and the snake, the Son of Man, and the contrast between light and judgment."
+}

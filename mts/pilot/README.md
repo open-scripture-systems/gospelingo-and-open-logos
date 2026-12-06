@@ -72,3 +72,5 @@ East Mikawa (2026-12-05): [EAST-MIKAWA.md](EAST-MIKAWA.md), the first draft of J
 Rerun with editor v2 (2026-12-05): [RERUN-V2.md](RERUN-V2.md), four earlier drafts run again from their first draft with editor version 2 and the number and name checks, old and new finals scored the same way.
 
 Checker noise (2026-12-05): [CHECKER-NOISE.md](CHECKER-NOISE.md). The accuracy checker was given the same prompt six times on two texts; it moved by up to 2 of 38 units. A majority of three halves that; a fixed temperature for Qwen made it steady and wrong. Differences are reported against this from now on.
+
+Back-translator (2026-12-06): [BACK-TRANSLATOR.md](BACK-TRANSLATOR.md). Local Qwen against Claude Sonnet on the same two prompts; Qwen lost the "not" of John 3:20 in 9 of 14 samples, Sonnet in none of 6. The default is the strong model; Qwen is a second voice only.

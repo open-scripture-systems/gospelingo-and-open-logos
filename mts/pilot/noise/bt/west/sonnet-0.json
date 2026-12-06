@@ -1,0 +1,76 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up a snake in the wilderness, the Son of Man too needs to be lifted up in that way.",
+   "unclear_words": [
+    {"word": "人の子", "why": "Literally 'child of a person'; could be a title or a general phrase. Here it stands for a particular figure, but the line does not say who."},
+    {"word": "荒れ野", "why": "Wild or barren open land; could be 'wilderness' or 'wasteland'."}
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that everyone who believes in [the Son of Man] will not perish but have eternal life.",
+   "unclear_words": [
+    {"word": "いのち", "why": "Written in kana; means life, and could be read as life in general or as a life of a special kind."},
+    {"word": "滅びる", "why": "Perish, be destroyed, or come to ruin; the exact sense is not fixed."}
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For this is how God loved the world. So he gave his child, his only child. That was so that everyone who believes in [that only child] will not perish but have eternal life.",
+   "unclear_words": [
+    {"word": "神さま", "why": "A polite or affectionate word for God; 'God' is used here for it."},
+    {"word": "世の中", "why": "Literally 'inside the world'; can mean the world, society or the people in it."},
+    {"word": "そうやって", "why": "'In that way'; it points back to the previous line, but it could also point forward."}
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his child into the world not in order to judge the world, but so that the world would be saved through [God's child].",
+   "unclear_words": [
+    {"word": "さばく", "why": "Judge, condemn or pass sentence on; two possible meanings."}
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "The person who believes in [God's child] is not judged (regional form). But the one who does not believe (regional form) is already judged (regional form). It is because he has not believed in the name of God's only child.",
+   "unclear_words": [
+    {"word": "さばかれん", "why": "Regional negative form; read as 'is not judged'."},
+    {"word": "信じん", "why": "Regional negative form; read as 'does not believe'."},
+    {"word": "さばかれとる", "why": "Regional form of 'is being judged' or 'has been judged'; the tense is not certain."},
+    {"word": "信じとらん", "why": "Regional negative form; read as 'has not believed' or 'is not believing'."}
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And this judging is like this: the light has come (regional form) into the world. And people loved the darkness more than the light. Because their own deeds were evil (regional ending).",
+   "unclear_words": [
+    {"word": "来とる", "why": "Regional form of 'has come' or 'is here'."},
+    {"word": "行い", "why": "Deeds, conduct or actions; who does them is only 'their own'."},
+    {"word": "で", "why": "Regional sentence-ending particle giving the reason; read as 'because'."},
+    {"word": "さばき", "why": "Judging or judgment; it could be the act or the result."}
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "For everyone who is doing bad things hates the light and does not come (regional form) toward the light. So that their own deeds will not be exposed.",
+   "unclear_words": [
+    {"word": "あばかれん", "why": "Regional negative of 'be exposed' or 'be uncovered'; could also mean 'be shown up'."},
+    {"word": "しとる", "why": "Regional form of 'is doing'."},
+    {"word": "憎んどって", "why": "Regional form of 'is hating and ...'."}
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But the person who does truth comes toward the light. So that it will be clearly seen that his own deeds were done in God.",
+   "unclear_words": [
+    {"word": "真理を行う", "why": "'Do truth'; literal. Could mean practice what is true or act truthfully."},
+    {"word": "神さまにあって", "why": "'In God' or 'with God'; the relationship is not clear (by God, in God's presence, in union with God)."},
+    {"word": "はっきり見える", "why": "Becomes clearly visible; unclear to whom it is visible."}
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "I recognized this as a regional-speech rendering of a well-known religious passage about light, judgment and belief. I tried to translate only what the Japanese says and not fill in from memory, but the recognition may have nudged my wording of the lifted-up figure, the only child and the judging lines toward familiar phrasing."
+}

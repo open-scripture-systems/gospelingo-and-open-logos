@@ -1,0 +1,74 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And just as Moses lifted up a snake in the wilderness, the Son of Man too needs to be lifted up in that way.",
+   "unclear_words": [
+    {"word": "荒れ野", "why": "Literally 'wild/rough field'; could mean wilderness or desert."},
+    {"word": "人の子", "why": "Literally 'child of a person'; it is not clear from the line alone whether this is a title or a general phrase, so I rendered it as 'Son of Man'."}
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that everyone who believes in [the Son of Man] will not perish but will have eternal life.",
+   "unclear_words": [
+    {"word": "いのち", "why": "Means life; could be biological life or a deeper sense of life, the line does not say."}
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For God loved the world in that way. So he gave his child, his only child. That is so that everyone who believes in [that only child] will not perish but will have eternal life.",
+   "unclear_words": [
+    {"word": "神さま", "why": "A polite, soft word for God ('Mr./Lord God'); I rendered it as 'God'."},
+    {"word": "世の中", "why": "Literally 'the middle of the world'; could mean the world, society or people in general."}
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For God sent his child into the world not to judge the world, but so that the world would be saved through [God's child].",
+   "unclear_words": [
+    {"word": "さばく", "why": "Can mean judge, condemn or sentence; I rendered it as 'judge'."}
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "A person who believes in [God's child] will not be judged. But a person who does not believe has already been judged. It is because they have not believed in the name of God's only child.",
+   "unclear_words": [
+    {"word": "さばかれん", "why": "Regional (western) negative form; read as 'will not be judged'."},
+    {"word": "信じん", "why": "Regional negative form; read as 'does not believe'."},
+    {"word": "さばかれとる", "why": "Regional progressive/resultative form; read as 'has already been judged' or 'is already judged'."},
+    {"word": "信じとらん", "why": "Regional negative progressive; read as 'have not believed' or 'are not believing'."}
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And this judgment is like this. The light has come into the world. And people loved the darkness more than the light. Because their deeds were evil.",
+   "unclear_words": [
+    {"word": "来とる", "why": "Regional form; read as 'has come' or 'is here'."},
+    {"word": "悪だったで", "why": "Regional 'で' meaning 'because'; read as 'because they were evil'."},
+    {"word": "行い", "why": "Means deeds, actions or conduct; I kept 'deeds' throughout."}
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "For everyone who is doing bad things hates the light and does not come toward the light. So that their deeds will not be exposed.",
+   "unclear_words": [
+    {"word": "しとる", "why": "Regional progressive; read as 'is doing'."},
+    {"word": "憎んどって", "why": "Regional progressive linked form; read as 'is hating and'."},
+    {"word": "来ん", "why": "Regional negative; read as 'does not come'."},
+    {"word": "あばかれん", "why": "Regional negative of 'exposed/uncovered'; read as 'will not be exposed'."}
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But a person who does the truth comes toward the light. So that it will be clearly seen that their deeds were things done in God.",
+   "unclear_words": [
+    {"word": "真理", "why": "Means truth; could be 'truth' in a general or a deeper sense."},
+    {"word": "神さまにあって", "why": "Literally 'being in God'; could mean in God, by God, or in union with God. Rendered 'in God'."},
+    {"word": "はっきり見える", "why": "Could mean 'be clearly seen' (by others) or 'become clear'; who sees is not stated."}
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The passage about lifting up a snake in the wilderness, the only child given, the world loved, and light against darkness reads like a well-known Bible passage (John chapter 3). I tried to translate only what the Japanese says, but knowing this may have nudged my wording of 'Son of Man', 'only child', 'eternal life' and 'world' toward familiar phrasing."
+}

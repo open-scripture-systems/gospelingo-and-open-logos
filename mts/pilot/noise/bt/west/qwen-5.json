@@ -1,0 +1,51 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And so, just as Moses lifted up a snake in the wilderness, so also must the Son of Man be lifted up like that.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "It is for this reason that whoever believes in the Son of Man will not perish, but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "人の子",
+     "why": "two meanings"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "This is because God loved the world in that way. So, he gave his own Son, a one-and-only child. It is for this reason that whoever believes in the Son of Man will not perish, but have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "4",
+   "back_translation": "This is because God sent his own Son into the world not to judge the world, but so that the world might be saved through the Son of God.",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in the Son of God will not be judged. But whoever does not believe is already judged, because they did not believe in the name of God's one-and-only child.",
+   "unclear_words": []
+  },
+  {
+   "n": "6",
+   "back_translation": "So, that judgment is this: light came into the world. And people loved darkness rather than light, because their works were evil.",
+   "unclear_words": []
+  },
+  {
+   "n": "7",
+   "back_translation": "This is because whoever does evil hates light and will not come to the light, so that their works might not be exposed.",
+   "unclear_words": []
+  },
+  {
+   "n": "8",
+   "back_translation": "But whoever does the truth comes to the light, so that their works might be clearly seen as done in God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text contains direct phrasing and structure from John 3:14-21, including specific references to Moses, the Son of Man/Son of God, and the light/darkness judgment passage."
+}

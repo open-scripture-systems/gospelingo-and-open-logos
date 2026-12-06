@@ -1,0 +1,51 @@
+{
+  "verses": [
+    {
+      "n": "1",
+      "back_translation": "And, like Moses raised a snake in the wilderness, so also must the Son of Man be raised up.",
+      "unclear_words": []
+    },
+    {
+      "n": "2",
+      "back_translation": "It is so that everyone who believes in [the Son of Man] will not perish, but have eternal life.",
+      "unclear_words": []
+    },
+    {
+      "n": "3",
+      "back_translation": "For God loved the world like that. So He gave His own Son, one and only Son. It is so that everyone who believes in [that one and only Son] will not perish, but have eternal life.",
+      "unclear_words": []
+    },
+    {
+      "n": "4",
+      "back_translation": "For God sent His own Son into the world not to judge the world, but so that the world might be saved through [God's Son].",
+      "unclear_words": []
+    },
+    {
+      "n": "5",
+      "back_translation": "Whoever believes in [God's Son] will not be judged. But whoever does not believe is already judged, because they did not believe in the name of God's one and only Son.",
+      "unclear_words": []
+    },
+    {
+      "n": "6",
+      "back_translation": "And so, that judgment is like this. Light came into the world. And people loved darkness more than light. Their deeds were evil.",
+      "unclear_words": [
+      {
+        "word": "自分たちの行いが悪だったで",
+        "why": "two meanings: 'were evil' or 'was bad'; regional particle 'de'"
+      }
+    ]
+  },
+    {
+      "n": "7",
+      "back_translation": "For those who do evil things hate light and do not come to the light, so that their deeds might be exposed.",
+      "unclear_words": []
+    },
+    {
+      "n": "8",
+      "back_translation": "But those who do the truth come to the light, so that their deeds might be seen clearly as done by God.",
+      "unclear_words": []
+    }
+  ],
+  "recognized_the_text": "yes",
+  "recognition_note": "This is John 3:14-21 with some regional speech patterns (e.g., 'de' in line 6, 'toru' in line 5). Recognizing the biblical source caused me to translate phrases like 'saba-kare' as 'judged' rather than the literal 'being judged', which slightly alters the nuance of the original Japanese."
+}

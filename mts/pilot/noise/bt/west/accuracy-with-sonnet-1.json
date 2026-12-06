@@ -1,0 +1,51 @@
+{
+ "units": [
+  {"id": "Jhn.3.14.u1", "status": "kept", "why": "そして keeps καὶ with no contrast; モーセが...ように opens the comparison that そうやって completes; Moses is the doer; 上げた is a past fact with the same verb that returns. Japanese has no article, so 'the known snake' cannot be marked; the back-translation hears 'a snake', which is a limit of the language, not a loss in the draft."},
+  {"id": "Jhn.3.14.u2", "status": "kept", "why": "荒れ野で stands inside the Moses clause, so it goes with what Moses did, as a real place."},
+  {"id": "Jhn.3.14.u3", "status": "kept", "why": "そうやって上げられる: the second half of the comparison, the same verb 上げる as for the snake, passive with no doer named, and the image of raising is not explained away. The back-translation hears 'in that same way'."},
+  {"id": "Jhn.3.14.u4", "status": "kept", "why": "必要がある states necessity in the present, with no reason given. It is a little softer than 'must' (see finding F1), but a listener still hears that it has to happen."},
+  {"id": "Jhn.3.14.u5", "status": "kept", "why": "人の子 keeps both words and the third person. The back-translator was unsure whether it is a title, which is the known difficulty of the title, not a change by the draft."},
+  {"id": "Jhn.3.15.u1", "status": "kept", "why": "3.14 ends with a full stop, but それは...ためだ states the purpose of the lifting up in plain words, so the link is kept. みんな keeps everyone; 信じる人 keeps the believer; ［人の子］ is a marked addition for αὐτὸν and points to the person, as the Greek does."},
+  {"id": "Jhn.3.15.u2", "status": "kept", "why": "滅びる keeps the full weight of ruin, with the negation; the words are present here as in 3.16."},
+  {"id": "Jhn.3.15.u3", "status": "kept", "why": "じゃなくて gives the sharp turn; 永遠のいのちを持つ keeps have, life and eternal."},
+  {"id": "Jhn.3.16.u1", "status": "kept", "why": "というのも keeps for; そうやって keeps οὕτως and echoes そうやって in 3.14, so the echo is heard. It reads as manner only (see finding F2)."},
+  {"id": "Jhn.3.16.u2", "status": "kept", "why": "神さま is the one who loves, 世の中 is the whole world loved, 愛した is a past fact and is the same verb as in 3.19."},
+  {"id": "Jhn.3.16.u3", "status": "kept", "why": "それで carries the result of the love into the giving across a sentence break; 自分の子を、ひとり子を keeps his Son and only, with the Son named before the verb and set out in two phrases, so the weight falls on who was given."},
+  {"id": "Jhn.3.16.u4", "status": "kept", "why": "与えた: God gives, a completed act, give and not send, with no receiver or manner added."},
+  {"id": "Jhn.3.16.u5", "status": "kept", "why": "The same wording as 3.15, with ［そのひとり子］ marked for αὐτὸν, as Q12 recommends; purpose, everyone and continuing trust are kept."},
+  {"id": "Jhn.3.16.u6", "status": "kept", "why": "滅びるんじゃなくて, the same verb and weight as in 3.15."},
+  {"id": "Jhn.3.16.u7", "status": "kept", "why": "永遠のいのちを持つ, the same words as in 3.15, with the contrast kept."},
+  {"id": "Jhn.3.17.u1", "status": "kept", "why": "というのも keeps for; the cleft 送ったのは...ためじゃなくて puts the not on the purpose, so God did send him; 自分の子 keeps his; 送った is a different verb from 与えた in 3.16."},
+  {"id": "Jhn.3.17.u2", "status": "kept", "why": "世の中に keeps the movement into the world, the first of three."},
+  {"id": "Jhn.3.17.u3", "status": "kept", "why": "世の中をさばくため keeps the denied purpose, the verb さばく used again in 3.18, and the world named again."},
+  {"id": "Jhn.3.17.u4", "status": "kept", "why": "じゃなくて...救われるため keeps the strong but, a parallel purpose clause, the passive, and the world named a third time as subject."},
+  {"id": "Jhn.3.17.u5", "status": "kept", "why": "［神さまの子］を通して keeps the Son as the one through whom the saving comes, with the added words marked. Japanese verb order moves the phrase before 救われる, so it loses its place at the end; that is the grammar of the sentence (P2), not a loss of meaning."},
+  {"id": "Jhn.3.18.u1", "status": "kept", "why": "No linking word opens the verse; ［神さまの子］を信じる人 keeps one believer trusting him; さばかれん keeps the negation and the verb judge. The non-past can be heard as present or future (the back-translation chose 'will not'), which is how Japanese states a present general truth, and the next clause with もう shows the present frame."},
+  {"id": "Jhn.3.18.u2", "status": "kept", "why": "けど turns to the opposite person; 信じん人 is the same form with not added."},
+  {"id": "Jhn.3.18.u3", "status": "kept", "why": "もう keeps already; さばかれとる is a resulting state, judged and standing judged, passive with no judge named, the same verb."},
+  {"id": "Jhn.3.18.u4", "status": "kept", "why": "からだ keeps the reason; 信じとらん keeps the negation and a settled state of not believing; believe is heard a third time in the verse."},
+  {"id": "Jhn.3.18.u5", "status": "kept", "why": "神さまのひとり子の名前 keeps name, only (the same word as 3.16), and the full title Son of God, not shortened to him."},
+  {"id": "Jhn.3.19.u1", "status": "kept", "why": "そのさばきというのは、こういうことだ keeps this pointing forward, the noun さばき in the same family as さばく, and is in the present. The opening それで adds a 'so' that δέ does not have (see finding F3)."},
+  {"id": "Jhn.3.19.u2", "status": "kept", "why": "こういうことだ。光が... gives the content of the judgment; 光 stays an image and acts as one who comes; 来とる keeps the perfect, came and is here (the back-translation hears 'has come / is here'); 世の中に is the same as in 3.17."},
+  {"id": "Jhn.3.19.u3", "status": "kept", "why": "そして keeps the plain and; 人 is people, not men; 愛した is the same verb as God loved in 3.16, told as a fact."},
+  {"id": "Jhn.3.19.u4", "status": "kept", "why": "光より、闇のほうを愛した keeps the preference, both images as opposites, and the light named again."},
+  {"id": "Jhn.3.19.u5", "status": "kept", "why": "だったで keeps for as a reason; 悪 keeps evil; 自分たちの行い keeps their deeds, the word that returns in 3.20 and 3.21. Japanese order cannot put evil first; that is grammar."},
+  {"id": "Jhn.3.20.u1", "status": "kept", "why": "というのも keeps for; みんな keeps everyone; しとる keeps a habit; 悪いこと is a different word from 悪 in 3.19, so the two Greek words stay two."},
+  {"id": "Jhn.3.20.u2", "status": "kept", "why": "光を憎んどって keeps the full strength of hate, a standing attitude, and the light."},
+  {"id": "Jhn.3.20.u3", "status": "kept", "why": "光のほうへ来ん keeps the negation, the verb come, the movement toward, and the light named again."},
+  {"id": "Jhn.3.20.u4", "status": "kept", "why": "あばかれんように keeps the purpose, the negation, the passive with the deeds as subject, and あばく is exposure of what is hidden and blameworthy, not only being seen."},
+  {"id": "Jhn.3.21.u1", "status": "kept", "why": "けど keeps the contrast; 真理を行う keeps truth as something done; 行う is a different verb from しとる in 3.20."},
+  {"id": "Jhn.3.21.u2", "status": "kept", "why": "光のほうへ来る: the same words as in 3.20, now without not, present."},
+  {"id": "Jhn.3.21.u3", "status": "kept", "why": "はっきり見えるように keeps purpose parallel to 3.20, a passive, and a verb without blame that stands against あばかれん; 行い is the same deeds word."},
+  {"id": "Jhn.3.21.u4", "status": "kept", "why": "神さまにあって (Q13) stands first in its clause; 行われた keeps the passive and the family of 行い, so the person is not praised as the doer. The draft reads ὅτι only as 'that' (see finding F4)."}
+ ],
+ "added_meaning": [
+  {"ref": "Jhn.3.19", "words": "それで", "why": "Makes the judgment a consequence of 3.18 ('and so'); the Greek δέ only moves the thought on."}
+ ],
+ "findings": [
+  {"id": "F1", "ref": "Jhn.3.14", "category": "softened", "severity": "minor", "draft_words": "上げられる必要がある", "problem": "δεῖ is a binding must. 必要がある is a plain 'there is a need', which can be heard as a practical need rather than something that must happen.", "evidence": "Greek: οὕτως ὑψωθῆναι δεῖ; draft: そうやって上げられる必要がある; back-translation: 'needs to be lifted up'.", "greek": "δεῖ", "rule": "P13", "suggestion": "a 'must' form in the edition's dialect, with a source (D4)"},
+  {"id": "F2", "ref": "Jhn.3.16", "category": "ambiguity-closed", "severity": "question", "draft_words": "神さまはそうやって世の中を愛したんだ", "problem": "そうやって gives the manner sense only and keeps the echo of 3.14, but the degree sense ('so much') is closed with no note.", "evidence": "Greek: οὕτως γὰρ ἠγάπησεν ὁ θεὸς; draft: そうやって...愛したんだ; back-translation: 'God loved the world in that way'.", "greek": "οὕτως", "rule": "P11", "suggestion": "keep そうやって; a note giving 'so much'"},
+  {"id": "F3", "ref": "Jhn.3.19", "category": "addition", "severity": "minor", "draft_words": "それで、そのさばきというのは", "problem": "それで adds a result link ('and so') between 3.18 and 3.19. δέ only moves the thought on, with no cause.", "evidence": "Greek: αὕτη δέ ἐστιν ἡ κρίσις; draft: それで、そのさばきというのは、こういうことだ; back-translation: 'And so, that judging is this'.", "greek": "δέ", "rule": "P2", "suggestion": "そして, or no link word"},
+  {"id": "F4", "ref": "Jhn.3.21", "category": "ambiguity-closed", "severity": "question", "draft_words": "神さまにあって行われたものだと、はっきり見えるように", "problem": "The draft reads ὅτι only as 'that' (what is made plain is that the deeds were done in God). The 'because' reading is closed with no note.", "evidence": "Greek: ἵνα φανερωθῇ αὐτοῦ τὰ ἔργα ὅτι ἐν θεῷ ἐστιν εἰργασμένα; draft: 行いが、神さまにあって行われたものだと、はっきり見える; back-translation: 'it will be clearly seen that their own deeds were done in God'.", "greek": "ὅτι", "rule": "P11", "suggestion": "a note giving the 'because' reading"}
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And just as Moses raised a snake in the wilderness, so the Son of Man also needs to be raised that way.",
+   "unclear_words": []
+  },
+  {
+   "n": "2",
+   "back_translation": "It is so that everyone who believes in [the Son of Man] will not be destroyed, but will have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "This is because God loved the world that way. And he gave his own son, his only son. It is so that everyone who believes in [that only son] will not be destroyed, but will have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "4",
+   "back_translation": "This is because God sent his own son into the world not to judge the world, but so that the world might be saved through [God's son].",
+   "unclear_words": []
+  },
+  {
+   "n": "5",
+   "back_translation": "Whoever believes in [God's son] will not be judged. But whoever does not believe is already judged, because they did not believe in the name of God's only son.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "two meanings (will not be judged / will not be judged anymore)"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And this judgment is like this. Light has come into the world. And people loved darkness rather than light, because their deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "来とる",
+     "why": "two meanings (has come / is coming)"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "This is because people who are doing evil hate the light and do not come to the light, so that their deeds might be exposed.",
+   "unclear_words": [
+    {
+     "word": "憎んどって",
+     "why": "two meanings (hate / are hateful to)"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But whoever does the truth comes to the light, so that their deeds may be seen clearly as being done in God.",
+   "unclear_words": []
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The text is a translation of John 3:14-21, but the Japanese uses modern Kansai-ben (Kansai dialect) and colloquial phrasing, which makes some words ambiguous regarding tense or aspect."
+}
