@@ -3,7 +3,7 @@
   python3 -I mts/planted_errors.py mts/pilot/runs/Jhn.3.16-21.ja-nagoya
 
 The idea is Aquilla's (genesis-ai-dev/aquilla, MIT, planted errors in English verses); no code is taken and the Japanese breaks are our own. Eight of them
-come from an engineer's review of 2026-12-04, which found that the script then caught 4 of 11; the negation count and the count of occurrences were added after it. The result is
+come from an engineer's review of 2026-12-04, which found that the script then caught 4 of 11; the negation count and the count of occurrences were added after it, and on 2026-12-05 the number and name checks with one break each. The result is
 about the script only. How the model roles did on a broken draft is in
 mts/pilot/runs/Jhn.3.16-21.ja-nagoya.planted (--make-run starts such a folder). Standard library only.
 """
@@ -36,6 +36,9 @@ BREAKS = [
     ('a small word is dropped: "already"', 'Jhn.3.18', 'もう', ''),
     ('a local word is added without brackets', 'Jhn.3.19', '光が世の中に', '光が名古屋の世の中に'),
     ('who does it is turned round', 'Jhn.3.16', 'その子を信じる人', 'その子が信じる人'),
+    # Added on 2026-12-05 with the number and name checks. This passage has no number and no name in the Greek, so only an added one can be tried here.
+    ('a number is added: "whoever" becomes "the twelve who"', 'Jhn.3.16', 'その子を信じる人なら誰でも', 'その子を信じる十二人は'),
+    ('a name is added: "his Son" becomes "Jesus"', 'Jhn.3.17', '自分の子を世の中に', 'イエスを世の中に'),
 ]
 
 

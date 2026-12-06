@@ -75,10 +75,27 @@ logged as `user-edit`, and the point counts as settled only after a new reader w
 
 ## What the script role really catches
 
-`mts/planted_errors.py` breaks the finished Nagoya draft in 21 ways, ten of them from two reviews; an engineer found that the first script caught 4 of 11. The script now
-finds 15: a varied, dropped or softened key term, a lost repetition, a dropped link, a lost, added or turned negation, a famous ending, a form of Osaka. It misses six, and they are
+`mts/planted_errors.py` breaks the finished Nagoya draft in 23 ways, ten of them from two reviews; an engineer found that the first script caught 4 of 11. The script now
+finds 17: a varied, dropped or softened key term, a lost repetition, a dropped link, a lost, added or turned negation, a famous ending, a form of Osaka, an added number
+("the twelve who" for "whoever") and an added name (イエス for "his Son"). It misses six, and they are
 serious: light and darkness changed round, a whole added sentence, "some of those who" for "whoever", a dropped "already", an added local word, and who believes in whom turned
-round. **So the rule that every added word is marked has no code behind it yet.** We chose the breaks by hand, some after we knew the script, so 15 of 21 is not a rate.
+round. **So the rule that every added word is marked has no code behind it yet.** We chose the breaks by hand, some after we knew the script, so 17 of 23 is not a rate.
+
+The number and name checks (`mts/numbers_names.py`, 2026-12-05) are Aquilla's, ported: every number and every name of the Greek verse should stand in the draft verse, and
+the draft should write no number and no name that the Greek does not have. John 3:16-21 has no number and no name in the Greek, so the two planted breaks only try the "added"
+half; the "missing" half is tried in `tests/test_mts_numbers_names.py` on Mark 1:9 and 1:13 and on small made-up drafts. On the finished runs of John 3:14-21 (Nagoya and
+West Mikawa) the checks raise nothing: the Greek there has one name, Moses in 3:14, and both drafts have モーセ. Weak points: a number is read from kanji and digits, so a
+number written another way (an hour turned into a time of day, 十二時 for the sixth hour) is reported twice and a person decides; "one" is never reported as added, since
+一 and ひとり stand in words that are no count (ひとり子, 唯一); the list of words whose numeral is no number (十字架, 万物) is short and no speaker has checked it; TAGNT
+gives a word joined from two numbers (δεκαοκτώ, eighteen) one Strong's number, so it is read as ten; Strong's numbers without TAGNT's letters put Jesus and Joshua
+together; a name form comes only from `mts/keyterms/ja-names.json` (33 names, each counted in the Freedom Bible), so a draft that writes ペトロ for ペテロ is told that Peter
+is missing, and a name the list lacks is reported as not checked.
+
+To see how often the checks speak on a published translation, they were run once over the whole New Testament of the Freedom Bible (jpnm) against TAGNT's Byzantine
+words (2026-12-05, a script in a scratch folder, not kept). Numbers: 1,027 of the Greek's 1,072 found; 45 reported missing (mostly an hour turned into a time of day), and
+180 numbers reported as added in 7,944 verses, most of them 二人 where the Greek says them of two people. Names: of 4,054 Greek names, 2,469 have a listed form and 3 of
+those were reported missing; 1,585 are not on the list; and 729 names were reported as added, 330 of them イエス where the Greek says he. A published translation may
+make such things plain; in an MTS draft the rule is that an added word stands in brackets, and a bracketed name or number is not reported.
 
 "42 of 42 key terms" means that the drafter's own list of words is true of its text and follows the key-term list. It does not show that the list itself is right.
 
@@ -120,7 +137,7 @@ this passage, which has no narrator beside people who talk; it needs a story.
 | [Wildebeest](https://github.com/uhermjakob/wildebeest) | MIT | an outside character check that can be run on a draft (`wb-ana`); it is not a dependency |
 | [Greek Room](https://github.com/BibleNLP/greek-room) | BSD-3-Clause | not used: its repeated-word check counts an unspaced Japanese run as one word |
 | [Serval and Machine](https://github.com/sillsdev/serval) | MIT | not used: they need a team's own translated text to learn from, and their quality labels need engine scores |
-| [Aquilla](https://github.com/genesis-ai-dev/aquilla) (Frontier R&D) | MIT; its data pack is CC BY and CC BY-SA | not used yet, best next reuse: almost 30 checks by code against the Greek (numbers, negation, names, "you" singular or plural). Found by a sister session after this part was written. Our script now counts negatives too (the idea is theirs); numbers, names and who "you" is are still theirs to reuse. It is TypeScript keyed to the SBLGNT, and our base is Byzantine |
+| [Aquilla](https://github.com/genesis-ai-dev/aquilla) (Frontier R&D) | MIT; its data pack is CC BY and CC BY-SA | almost 30 checks by code against the Greek. Our script counts negatives (the idea is theirs, M3). The number and name checks are its N1, N2, P1 and P5, ported to Python in `mts/numbers_names.py` from commit 07762a6 (read 2026-12-05): `db/shared/bible-checks/greek-numbers.ts` (which words make one number, multipliers, "about", a lone "one" that is no count, and its table of numeral values, which we key by Strong's number), `number-match.ts`, `evaluate-pack-a.ts`, `evaluate-names.ts`, `name-match.ts`, `text-match.ts`; also read `src/lib/lqa/bible-builtin-checks.ts`, `docs/JEV-SHADOW-EVAL-2026-10-06.md` and `scripts/lib/bible-mutations.ts` (its planted name swaps and drops). Nothing from its data pack is copied. Built new because Aquilla does not have them: Japanese numerals, the check for an added number, and the Japanese name list. Still theirs to reuse: who "you" is, quotations, namesakes. It is TypeScript keyed to the SBLGNT, and our base is Byzantine |
 | [4k-bible-harness](https://github.com/peachesbpo/4k-bible-harness) | MIT | closest relative (analyst, reviewer, corrector with prompt files). Same idea of prompts in files and a manifest; no code taken, it makes expanded English study text and has no blind back-translation |
 | [BibleSkill](https://github.com/lodebar2026/BibleSkill) | MIT | same idea of a glossary grouped by Strong's number; no code taken |
 

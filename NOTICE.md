@@ -55,6 +55,17 @@ MIT, copyright 2013 WaniKani Community Github), copied unchanged to frontends/wo
 review gaps follow the interval ladder of Verse Mastery (MIT). Speech is the reader's own device voice (Web Speech API);
 no audio is shipped.
 
+## Code from other projects
+
+mts/numbers_names.py (the number and name checks of the MTS script role) is a Python port of checks in Aquilla,
+https://github.com/genesis-ai-dev/aquilla, Copyright (c) 2026 Frontier R&D, MIT licence, from commit
+07762a685ec32265a5863d7c7c2320cb545247a9: db/shared/bible-checks/greek-numbers.ts, number-match.ts,
+evaluate-pack-a.ts, evaluate-names.ts, name-match.ts and text-match.ts. The idea of counting negatives in
+mts/pipeline.py and of planting errors in mts/planted_errors.py is also Aquilla's. Its table of Greek numeral values is
+in its MIT code (greek-numbers.ts), not in its data pack; we key it by Strong's number. Nothing is copied from Aquilla's
+Bible data pack, which is under CC BY and CC BY-SA. The Japanese name forms in mts/keyterms/ja-names.json are names
+as the Freedom Bible (eBible.org jpnm, public domain) writes them, each counted against STEPBible TAGNT (CC BY 4.0).
+
 ## Code licence
 
 The code in this repository is under the MIT licence (see LICENSE). The data above keeps its own terms;

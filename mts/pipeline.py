@@ -26,6 +26,7 @@ import argparse, datetime, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import numbers_names  # noqa: E402
 import passage_context  # noqa: E402
 import render  # noqa: E402
 import review  # noqa: E402
@@ -520,7 +521,7 @@ NEGATIVES = {'ja': r'(?:ない|なかっ|なく|ません|ずに|ぬ(?=[。、])
 
 
 def script_findings(run, verses, man):
-    """Consistency, key terms, repetition, links, dialect markers and human decisions: what a script can see."""
+    """Consistency, key terms, repetition, links, dialect markers, human decisions, negatives, numbers and names: what a script can see."""
     sb = load(os.path.join(HERE, man['stage_b']))
     prof = load(os.path.join(HERE, man['profile_file']))
     ctx = load(os.path.join(HERE, man['context']))
@@ -613,13 +614,25 @@ def script_findings(run, verses, man):
             neg_greek, neg_draft = neg_greek + greek, neg_draft + here
             if here != greek:
                 add(v['ref'], 'negation', 'question', '', '%d negatives in the Greek, %d found in the draft' % (greek, here), 'TAGNT: %s' % ', '.join(sorted(NEGATORS)), 'P13')
+    # Numbers and names: each number and each name of the Greek verse stands in the draft verse, and the draft adds none. Aquilla's
+    # checks N1, N2, P1 and P5 (MIT), ported in mts/numbers_names.py. Japanese only so far: the numerals and the name forms are Japanese.
+    nn_counts = {'numbers_in_greek': 0, 'numbers_found_in_draft': 0, 'names_in_greek': 0, 'names_found_in_draft': 0}
+    if prof['language_code'].split('-')[0] == 'ja':
+        table = numbers_names.load_names('ja')
+        words = [[w for c in v['stage_b']['clauses'] for w in c['words']] for v in sb['verses']]
+        for i, v in enumerate(sb['verses']):
+            near = {w['strong'] for k in (i - 1, i + 1) if 0 <= k < len(words) for w in words[k]}
+            found, got = numbers_names.verse_findings(words[i], by.get(v['ref'], {}), table, near)
+            for f in found:
+                add(v['ref'], f['category'], 'question', f['draft_words'], f['problem'], f['evidence'], f['rule'])
+            nn_counts = {k: nn_counts[k] + got[k] for k in nn_counts}
     forms = [f for v in verses for f in v.get('dialect_forms', [])]
     chars = sum(len(re.sub(r'[。、，．「」\s]', '', review.plain(v['text']))) for v in verses)
     counts = {'key_term_places': checked, 'key_term_places_kept': kept, 'linking_words': links, 'linking_words_not_found': missing_links,
               'added_spans': sum(len(v['added']) for v in verses), 'characters': chars,
               'dialect_forms': len(forms), 'dialect_forms_sourced': sum(f['sure'] == 'sourced' for f in forms),
               'dialect_forms_unsure': sum(f['sure'] == 'unsure' for f in forms), 'dialect_marker_hits': len(mix),
-              'negatives_in_greek': neg_greek, 'negatives_found_in_draft': neg_draft}
+              'negatives_in_greek': neg_greek, 'negatives_found_in_draft': neg_draft, **nn_counts}
     return {'findings': out, 'counts': counts}
 
 
