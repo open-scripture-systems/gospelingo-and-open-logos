@@ -127,6 +127,10 @@ this passage, which has no narrator beside people who talk; it needs a story.
 - **One good prompt was tried against the roles** (2026-12-05, [CONTROL-TEST.md](../pilot/CONTROL-TEST.md)). On John 3:14-21 the single prompt lost 3 of 38
   meaning units that the edit round of the pipeline had fixed. One passage; the checkers are Claude models too. The control is a variant
   in `roles.json` (`variants`), run with `pipeline.py new ... --variant drafter=single-prompt` and `mts/control.py`.
+- **Editor version 2 (2026-12-05).** Two editors were refused for the same cause: a fix the script asked for that changes only the record of
+  a verse (term_map, links, dialect_forms, notes) had no place in version 1. Now it goes in `revised_verses` alone, with the text unchanged;
+  `edits` holds only changes of the text. The message that hands a prompt to a model says only to read the prompt file and answer: rules
+  belong in the versioned prompt, so the prompt file stays the whole record.
 - A finding count is not a quality measure. A careful draft with a strict checker has more findings than a poor one with a lazy checker.
 
 ## What was reused (read 2026-12-04, code opened, nothing installed)

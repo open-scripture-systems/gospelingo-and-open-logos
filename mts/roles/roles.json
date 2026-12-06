@@ -948,7 +948,7 @@
   },
   {
    "id": "editor",
-   "version": 1,
+   "version": 2,
    "order": 9,
    "kind": "model",
    "does": "Goes through every finding. Corrects plain mistakes once, and writes down every disagreement with both reasons.",

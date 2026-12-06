@@ -52,4 +52,5 @@ whether it is right at home.
 - **No speaker has heard this draft.**
 - **The editor was asked twice.** Its first answer listed verses as revised whose text did not change, and the pipeline refused
   it; the log line says so. Both times the message that handed over the prompt also restated the pipeline's own rule for edits.
-  The editor prompt has no place for a change that touches only the notes on a verse. That is worth a new version of the prompt.
+  The editor prompt had no place for a change that touches only the record of a verse. Editor version 2 (PR 71) gives it one,
+  and tests/test_mts_editor_shape.py replays both refused answers.

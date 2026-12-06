@@ -482,14 +482,20 @@ def answer_problems(run, rid, data):
         if sorted(want) != sorted(got):
             out.append('findings without exactly one decision: %s; unknown: %s'
                        % (sorted(set(want) - set(got)) + sorted({g for g in got if got.count(g) > 1}), sorted(set(got) - set(want))))
-        edited, revised = {e['ref'] for e in data['edits']}, {v.get('ref') for v in data['revised_verses']}
-        if edited != revised:
-            out.append('"edits" %s and "revised_verses" %s are not the same verses' % (sorted(edited), sorted(revised)))
+        # A fix changes the verse text (an edit, and the verse in revised_verses) or only its record: term_map, links, dialect_forms,
+        # notes, uncertain (the verse in revised_verses with its text unchanged, and no edit). Editor prompt version 2 says so.
+        edited, revised = {e['ref'] for e in data['edits']}, {v.get('ref'): v for v in data['revised_verses']}
         drafted = {v['ref']: v for v in output(run, 'drafter')['verses']}
-        for v in data['revised_verses']:
-            out += shape_problems(v, role('drafter')['output']['properties']['verses']['items'], 'revised %s' % v.get('ref'))
+        if edited - set(revised):
+            out.append('"edits" change %s, which "revised_verses" does not hold' % sorted(edited - set(revised)))
+        for ref, v in revised.items():
+            out += shape_problems(v, role('drafter')['output']['properties']['verses']['items'], 'revised %s' % ref)
+            if ref not in edited and ref in drafted and v.get('text') != drafted[ref]['text']:
+                out.append('%s: the verse text changed but "edits" does not say how' % ref)
         for e in data['edits']:
-            if e['ref'] in drafted and e['before'] not in drafted[e['ref']]['text']:
+            if e['ref'] in revised and e['ref'] in drafted and revised[e['ref']].get('text') == drafted[e['ref']]['text']:
+                out.append('%s: the verse text is unchanged, so this is not an edit; a fix to the record only goes in "revised_verses" alone' % e['ref'])
+            elif e['ref'] in drafted and e['before'] not in drafted[e['ref']]['text']:
                 out.append('%s: "before" is not in the draft' % e['ref'])
         if any(len(d['sides']) < 2 for d in data['disagreements']):
             out.append('a disagreement needs two sides')
