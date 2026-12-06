@@ -65,22 +65,7 @@
   "ja/languages/nagoya/",
   "ja/languages/mikawa/"
  ],
- "not_live_yet": [
-  "lab/",
-  "lab/translation-benchmark/",
-  "lab/translation-system/",
-  "ja/lab/",
-  "ja/lab/translation-benchmark/",
-  "ja/lab/translation-system/",
-  "design/",
-  "ja/design/",
-  "lessons/",
-  "ja/lessons/",
-  "languages/nagoya/",
-  "languages/mikawa/",
-  "ja/languages/nagoya/",
-  "ja/languages/mikawa/"
- ],
+ "not_live_yet": [],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",
