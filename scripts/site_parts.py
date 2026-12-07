@@ -386,7 +386,7 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みの理由', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みの理由', 'read': '全体を読む', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Opening up Scripture, for any language', 'Open Scripture Systems | どの言語の人にも、聖書を開く'),
@@ -401,6 +401,7 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'languages/nagoya': ('Draft in the Nagoya dialect: John 3:14-21 | Open Scripture Systems', '名古屋弁の下書き：ヨハネ 3:14-21 | Open Scripture Systems'),
     'languages/mikawa': ('Draft in the West Mikawa dialect: John 3:14-21 | Open Scripture Systems', '西三河弁の下書き：ヨハネ 3:14-21 | Open Scripture Systems'),
     'lessons': ('Gospel lessons in your language | Open Scripture Systems', 'あなたのことばで福音のレッスンを | Open Scripture Systems'),
+    'read': ('Read: the whole story | Open Scripture Systems', '全体を読む | Open Scripture Systems'),
     'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みの理由 | Open Scripture Systems'),
     'revival': ('What history shows about revival | Open Scripture Systems', 'リバイバルの歴史から言えること | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Word of God Workshop', 'スタディ・ワークスペース（試作） | みことば工房'),
@@ -412,6 +413,7 @@ DESCRIBE_JA = {
     'languages/nagoya': 'ヨハネによる福音書3章14節から21節の、名古屋弁の最初の下書きです。コンピュータが作り、人はまだ確かめていません。聖書本文ではありません。',
     'languages/mikawa': 'ヨハネによる福音書3章14節から21節の、西三河弁の最初の下書きです。コンピュータが作り、人はまだ確かめていません。聖書本文ではありません。',
     'lessons': '英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。いまあるのは「福音を伝える日本語」（下書き）だけです。',
+    'read': 'Open Scripture Systems の全体を一ページにまとめました。ビジョンとミッション、一緒に作れるもの、なぜ行うのか、すべての取り組み、新着、だれが決めるのか。ホームは短い案内です。',
     'why': 'Open Scripture Systems のそれぞれの取り組みの理由、必要とされている公開の根拠、これまでの歩み、役立つ可能性のある人の数、懸念をまとめました。',
     'revival': '韓国、中国、ベトナムで教会が急に成長した歴史から、信徒が聖書を学ぶことについて言えること、言えないこと、日本のために作るものへの生かし方をまとめました。どの主張にも出典へのリンクがあります。',
     'design': 'Open Scripture Systems のデザインシステム。色、文字、ヘッダーの切り替えボタン、すべてのページに使う部品をまとめています。',
@@ -455,7 +457,7 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') or folder in ('languages', 'lessons') or folder.startswith('languages/') else 'WebApplication'
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') or folder in ('languages', 'lessons', 'read') or folder.startswith('languages/') else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
           'alternateName': (['Word of God Workshop', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,
@@ -495,7 +497,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     """sitemap.xml, robots.txt and llms.txt. Since the move to open-scripture-systems.github.io (2026-11-19) this site is the
     root of its host, so crawlers do read robots.txt here (before, it was a project path under another owner's host)."""
     open(os.path.join(site, 'robots.txt'), 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE_URL)
-    folders = ['', 'languages', 'languages/nagoya', 'languages/mikawa', 'workshop', 'join', 'revival', 'why', 'gospel-japanese', 'lessons', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
+    folders = ['', 'languages', 'languages/nagoya', 'languages/mikawa', 'workshop', 'join', 'read', 'revival', 'why', 'gospel-japanese', 'lessons', 'lab', 'lab/translation-benchmark', 'lab/translation-system'] + (['workspace'] if with_workspace else []) + [f for f, _, _ in TOOLS]
     rows = []
     for f in folders:
         u = SITE_URL + (f + '/' if f else '')
@@ -510,6 +512,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     en['languages'] = 'Local languages and dialects: where each one stands, and how to propose one'
     en['languages/nagoya'], en['languages/mikawa'] = 'Machine draft in the Nagoya dialect, not checked', 'Machine draft in the West Mikawa dialect, not checked'
     en['lessons'] = 'Gospel lessons in your language: how to write and propose them'
+    en['read'] = 'Read: the whole story on one page (vision, mission, every project, who decides)'
     en['why'] = 'Why we build each project: evidence, progress and what speaks against it'
     en['revival'] = 'What history shows about revival, with sources'
     en['gospel-japanese'] = 'Gospel Japanese (beta): lessons for English speakers to talk about Jesus in Japanese'

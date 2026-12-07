@@ -337,7 +337,7 @@ LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-sys
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'),
                ('frontends/home/revival.html', 'revival'), ('frontends/home/why.html', 'why'), ('frontends/home/languages.html', 'languages'),
-               ('frontends/home/lessons.html', 'lessons')) + tuple((None, f) for f in dialect_pages.PAGES)  # made from the runs' hand-over files
+               ('frontends/home/lessons.html', 'lessons'), ('frontends/home/read.html', 'read')) + tuple((None, f) for f in dialect_pages.PAGES)  # made from the runs' hand-over files
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Opening up Scripture, for any language. We help everyday Christians open it up for a language, a culture, a church or one person\'s ministry, beside the translations that churches trust. Free and open. We began with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
@@ -348,6 +348,7 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'lessons': 'How to write short gospel lessons in your language for English speakers: what to write, where Bible verses come from, who checks them, and how to propose them. No programming. Today there is one set, Gospel Japanese, a draft.',
     'languages/nagoya': 'A first draft of John 3:14-21 in the Nagoya dialect of Japanese, made by a computer. No person has checked it, and it is not Scripture. Please tell us what is wrong.',
     'languages/mikawa': 'A first draft of John 3:14-21 in the West Mikawa dialect of Japanese, made by a computer. No person has checked it, and it is not Scripture. Please tell us what is wrong.',
+    'read': 'The whole story of Open Scripture Systems on one page: vision and mission, what we could make together, why we do this, every project, what is new, and who decides. The home page is the short version.',
     'why': 'Why each Open Scripture Systems project exists: public evidence that someone needs it, what has happened so far, the size of each group it could serve, and what speaks against it.',
     'revival': 'What the history of fast-growing churches in Korea, China and Vietnam shows about ordinary believers learning Scripture, what it does not show, and how it shapes what we build for Japan. Every claim has a link to its source.',
     'lab': 'The draft projects of Open Scripture Systems are listed with its other projects on the home page, marked as drafts.',
@@ -515,10 +516,12 @@ def main():
                 s = bench_section.apply(s)
             if folder == 'lab/translation-system':
                 s = mts_preview.insert(s)
-        elif plain == 'group':  # the Strong's draft is shown in the workspace; a build without it sends the reader to Join us
+        elif plain == 'group':  # the short front door (Glance): nothing to fill in; the long page is read/
+            pass
+        elif folder == 'read':  # the Strong's draft is shown in the workspace; a build without it sends the reader to Join us
             assert s.count('__STRONGS__') == 1 and s.count('__LATEST__\n') == 1
-            s = s.replace('__LATEST__\n', site_parts.latest_updates())
-            s = s.replace('__STRONGS__', './workspace/?word=G746#kougo-draft' if with_ws else './join/')  # one word's draft renderings in Word Study
+            s = s.replace('__LATEST__\n', site_parts.latest_updates().replace('href="./updates/"', 'href="../updates/"'))
+            s = s.replace('__STRONGS__', '../workspace/?word=G746#kougo-draft' if with_ws else '../join/')  # one word's draft renderings in Word Study
         else:  # the form's address is in frontends/join.json; until it is there the page says the form is not open yet
             assert s.count('__FORM__') == 1
             # two forms, one per language: the page shows the one that matches the language it is read in (html.owsja)

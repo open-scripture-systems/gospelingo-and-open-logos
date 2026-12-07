@@ -23,10 +23,29 @@ class SiteTests(unittest.TestCase):
         self.assertLess(s.index('Every source and its licence'), s.index('class="tool"'))
         self.assertLess(s.index('Free tools'), s.index('class="tool"'))
 
+    def test_home_is_the_short_walk_and_offers_the_long_page(self):
+        # 2026-12-07: the home page is Glance (a short description, two groups, how to contribute, the form); the long text is read/
+        home, read = page(), page('read')
+        body = home.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
+        self.assertIn('<a class="ows-btn ows-btn-main" href="#glance">Glance: one minute</a><a class="ows-btn" href="./read/">Read: the whole story</a>', body)
+        self.assertLess(body.index('href="#glance"'), body.index('id="glance"'))  # the choice comes first
+        self.assertEqual(body.count('<li class="ows-card">'), 2)  # two groups only
+        for href in ('./gospel-japanese/', './workshop/', './join/#form', './join/#propose', './sources/'):
+            self.assertIn('href="%s"' % href, body, href)
+        self.assertGreater(body.rindex('href="./read/"'), body.index('id="find"'))  # at its end it offers Read
+        for s in (body, read):  # the groups we work beside, and where else to find us
+            self.assertIn('<a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>', s)
+            self.assertIn('<a href="https://www.linkedin.com/company/open-scripture-systems/">Open Scripture Systems on LinkedIn</a>', s)
+        self.assertIn('href="../#glance"', read)
+        words = len(re.sub(r'<[^>]+>', ' ', body.split('id="glance"')[0]).split())
+        self.assertLess(words, 60, words)  # fewer words on the first screen
+        for word in ('Gospelingo', 'consult', 'Kentaro', 'Vadney', 'Acts 2', 'Acts2', 'Gracepoint', '@gmail', 'mailto:', '\u2014', '\u2013'):
+            self.assertNotIn(word, body, word)
+
     def test_group_home_and_join_page_say_who_decides_and_name_no_person_or_church(self):
-        home, join = page(), page('join')
-        self.assertIn('href="./join/"', home)
-        self.assertIn('href="./workshop/"', home)
+        home, join = page('read'), page('join')  # the long page; the home page is the short one
+        self.assertIn('href="../join/"', home)
+        self.assertIn('href="../workshop/"', home)
         for s in (home, join):
             self.assertIn('Volunteers check and suggest. They do not change any translation.', s)
             self.assertIn('review committee is being formed', s)
@@ -49,7 +68,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('html.owsja a.form-en, html:not(.owsja) a.form-ja { display: none; }', join)
 
     def test_group_home_starts_with_the_statement_and_cards_say_what_they_are(self):
-        home, shelf = page(), page('workshop')
+        home, shelf = page('read'), page('workshop')  # since 2026-12-07 the statement and the cards are on read/
         body = home.split('<div class="wrap"', 1)[1]
         first = 'People of every language meeting Jesus through His Word, and churches equipped to lead them. We began with Japan, and we still pray for a revival there.'  # Kentaro chose option A, 2026-12-04
         self.assertIn('<p class="ows-statement-main"><span class="ows-label">Vision</span> %s</p>' % first, body)
@@ -65,8 +84,8 @@ class SiteTests(unittest.TestCase):
         self.assertLess(body.index('>Mission<'), body.index('id="make"'))
         self.assertLess(body.index('id="make"'), body.index('id="projects"'))
         self.assertIn('The answer may be no, or not now.', body)
-        self.assertIn('href="./languages/"', body)
-        self.assertIn('href="./join/#propose"', body)
+        self.assertIn('href="../languages/"', body)
+        self.assertIn('href="../join/#propose"', body)
         self.assertIn('id="propose"', page('join'))
         # Freedom Bible Review: its proper name, what it is reviewed against, who checks, and the source
         for part in ('Japanese Freedom Bible (eBible.org id jpnm)', 'Byzantine Greek text', 'a person checks each row',
@@ -76,7 +95,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<span class="ows-label ows-label-draft">Being built</span>', body)
         self.assertIn('“draft, unverified”', body)
         # one line for other teams, and a button to a contact path that already exists (no address, no promise)
-        self.assertIn('<a class="ows-btn" href="./join/#form">Collaborate with us</a>', body)
+        self.assertIn('<a class="ows-btn" href="../join/#form">Collaborate with us</a>', body)
         self.assertIn('id="form"', page('join'))
         for word in ('partner', 'Advised by', 'advisor', 'Michael'):
             self.assertNotIn(word, body, word)
@@ -89,7 +108,7 @@ class SiteTests(unittest.TestCase):
     def test_revival_page_gives_a_source_for_each_claim_and_says_its_limits(self):
         s = page('revival')
         body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
-        self.assertIn('href="./revival/"', page())
+        self.assertIn('href="../revival/"', page('read'))
         for part in ('It was not the only cause.', 'We found no study showing that Bible study alone caused this growth',
                      'These are our aims, not results.', 'No historian has reviewed it.'):
             self.assertIn(part, body)
@@ -103,12 +122,12 @@ class SiteTests(unittest.TestCase):
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
-        body = page().split('<div class="wrap"', 1)[1]
+        body = page('read').split('<div class="wrap"', 1)[1]
         news = body[body.index('<ul class="news">'):body.index('>All updates</a>')]
         self.assertEqual(news.count('<li class="ows-en">'), 3)
         self.assertEqual(news.count('<li class="ows-ja" lang="ja">'), 3)
         self.assertIn('<time datetime="%s">' % site_parts.updates()[0]['date'], news)
-        self.assertIn('href="./updates/"', news)
+        self.assertIn('href="../updates/"', news)
 
     def test_languages_page_claims_nothing_that_does_not_exist(self):
         s = page('languages')
@@ -196,7 +215,7 @@ class SiteTests(unittest.TestCase):
         ids = re.findall(r'<h2 id="([\w-]+)"><a ', body)
         self.assertEqual(ids, ['workshop', 'strongs', 'freedom-bible', 'gospel-japanese', 'benchmark', 'system'])
         for i in ids:
-            self.assertIn('href="./why/#%s"' % i, page(), i)
+            self.assertIn('href="../why/#%s"' % i, page('read'), i)
         for part in ('Evidence of need', 'So far', 'Against it, and what we do not know'):
             self.assertEqual(body.count('<h3>%s</h3>' % part), 6, part)
         for needs in re.findall(r'<h3>Evidence of need</h3>(.*?)<h3>', body, re.S):  # no need is claimed without a source
@@ -206,13 +225,14 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn(word, body, word)
 
     def test_lab_pages_say_under_construction_and_promise_nothing(self):
-        home, shelf, lab = page(), page('workshop'), page('lab')
+        home, shelf, lab = page('read'), page('workshop'), page('lab')
         # the Lab has no page of its own (2026-11-28): its projects are in the home page's list, each marked as a draft,
         # and the old address, which is permanent, forwards there
-        for name, href in (('Translation Benchmark', './lab/translation-benchmark/'), ('Translation System', './lab/translation-system/')):
+        for name, href in (('Translation Benchmark', '../lab/translation-benchmark/'), ('Translation System', '../lab/translation-system/')):
             self.assertIn('<a href="%s">%s</a> <span class="ows-label ows-label-draft">Draft</span>' % (href, name), home)
         self.assertIn('id="projects"', home)
-        self.assertNotIn('href="./lab/"', home)
+        self.assertNotIn('href="../lab/"', home)
+        self.assertIn('id="projects"', page())  # the permanent /#projects address lands on the two groups of the short home
         self.assertIn('href="../#projects"', shelf)
         self.assertIn("location.replace('../' + location.search + '#projects')", lab)
         for folder in LAB[1:]:  # each draft project page lists the work that exists, with links that are on the site
@@ -430,7 +450,7 @@ class SiteTests(unittest.TestCase):
     def test_japanese_strings_match_the_pages(self):
         import html
         ja = json.load(open(os.path.join(SITE, 'i18n', 'ja.json'), encoding='utf8'))
-        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design', 'revival', 'why', 'languages'])
+        raw = ' '.join(page(f) for f in GROUP + LAB + TOOLS + ['sources', 'updates', 'design', 'revival', 'why', 'languages', 'read'])
         flat = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', raw)))
         raw = html.unescape(raw)
         for key in ja['blocks']:
@@ -546,7 +566,7 @@ class LatinSearchTests(unittest.TestCase):
             self.assertIn('"%s"' % folder, ws)  # the rail lists every tool
             self.assertIn('href="../workspace/"', page(folder), folder)  # and every tool links to the workspace
         self.assertIn('href="../workspace/"', page('workshop'))
-        self.assertIn('href="./workspace/?word=G746#kougo-draft"', page())  # the Japanese Strong's card opens its draft for one word
+        self.assertIn('href="../workspace/?word=G746#kougo-draft"', page('read'))  # the Japanese Strong's card opens its draft for one word
         self.assertNotIn('claude.ai', ws)
         self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'c')))  # commentaries: printing not traced
         with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
@@ -611,7 +631,7 @@ class LatinSearchTests(unittest.TestCase):
         self.assertEqual('workspace/' in ll, has_ws)
         self.assertEqual('href="../workspace/"' in page('reader'), has_ws)  # no link to a page that is not there
         self.assertEqual('href="../workspace/"' in page('workshop'), has_ws)
-        self.assertEqual('href="./workspace/?word=G746#kougo-draft"' in page(), has_ws)
+        self.assertEqual('href="../workspace/?word=G746#kougo-draft"' in page('read'), has_ws)
         for church in ('Acts 2', 'Acts2', 'Gracepoint'):
             self.assertNotIn(church, ll + page() + page('workshop') + page('join'))
         if has_ws:
