@@ -34,9 +34,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="%s"' % href, body, href)
         self.assertGreater(body.rindex('href="./read/"'), body.index('id="find"'))  # at its end it offers Read
         for s in (body, read):  # the groups we work beside, and where else to find us
-            self.assertIn('<a href="https://faithtech.com">FaithTech</a>', s)
-            # another group is named only after it has said yes (Un-dark was named for a few hours on 2026-12-07, then taken off)
-            self.assertNotIn('un-dark', s.lower())
+            self.assertIn('<a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>', s)  # Kentaro, 2026-12-07: "keep Undark on the site"
             self.assertIn('<a href="https://www.linkedin.com/company/open-scripture-systems/">Open Scripture Systems on LinkedIn</a>', s)
         self.assertIn('href="../#glance"', read)
         # the two groups are shown by their marks (the ring with a G, the ring with a W), each a way into the same link
