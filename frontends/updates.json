@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-07",
+  "en": "Corrections. Four verse cards in the source named a person as their checker, though nobody had signed them; the name is removed, and the Gospel Japanese note no longer says the verses were checked piece by piece: the wording is the 口語訳 unchanged, and how each verse is cut and read has not been checked by a second person yet. The furigana note in the Study Workspace now says that the 文語訳 also starts without furigana, because the two share one switch. Our own test browsers no longer make sound.",
+  "ja": "訂正です。ソースの中の聖句カード四枚に、確認者として人の名前が書かれていましたが、だれも署名していませんでした。名前を消し、「福音を伝える日本語」の注から「区切りごとに確認済み」という言い方をなくしました。言葉は口語訳のままで、節の区切り方と読みは、まだ二人目の人が確かめていません。スタディ・ワークスペースのふりがなの注には、スイッチが共通なので文語訳も初めはふりがななしになることを書きました。自動テストのブラウザから音が出ないようにしました。"
+ },
+ {
+  "date": "2026-12-07",
   "en": "The home page shows our two groups of work by their marks, the ring with a G and the ring with a W: click one to go in. The Join us page offers the same two paths, Glance and Read, first. In the Study Workspace the furigana of the Kougo-yaku now starts switched off, with a note saying why: it comes from a volunteer text and has not yet been checked against the printed edition. A fault is fixed: pressing a step number in the Guided study no longer breaks the verse shown at the top.",
   "ja": "ホームに、二つの取り組みのまとまりを印で示しました。輪の中に G と、輪の中に W です。押すとそれぞれに入れます。「参加する」のページにも、最初に「ひと目で」と「じっくり読む」の二つの道を置きました。スタディ・ワークスペースでは、口語訳のふりがなを初めは消してあります。理由も書きました。有志の電子テキストによるもので、印刷版とまだ照らし合わせていないためです。不具合も直しました。学びの手引きで段階の番号を押しても、上の節の表示が崩れなくなりました。"
  },

@@ -15,7 +15,7 @@
  "licence": "MIT",
  "review": {
   "status": "draft",
-  "note": {"en": "Draft. The phrases, romaji and notes have not been checked by a native Japanese speaker yet. The Bible verses are from the 口語訳 (Kougo-yaku, 1954/1955), checked piece by piece.", "ja": "下書きです。フレーズ、ローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。聖句は口語訳（1954/1955年）で、区切りごとに確認済みです。"}
+  "note": {"en": "Draft. The phrases, romaji and notes have not been checked by a native Japanese speaker yet. The Bible verses are from the 口語訳 (Kougo-yaku, 1954/1955), with the wording unchanged; how each verse is cut into pieces, and the reading of each piece, have not been checked by a second person yet.", "ja": "下書きです。フレーズ、ローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。聖句は口語訳（1954/1955年）で、言葉は変えていません。節の区切り方と、区切りごとの読みは、まだ二人目の人が確かめていません。"}
  },
  "bible": {
   "version": "口語訳",

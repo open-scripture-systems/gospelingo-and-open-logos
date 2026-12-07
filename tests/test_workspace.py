@@ -12,6 +12,10 @@ import unicodedata
 import unittest
 from pathlib import Path
 
+# No sound from automated runs (Kentaro, 2026-12-07). --mute-audio does not silence speechSynthesis on macOS (the text goes to the
+# system speech service), so speak() and media play() are replaced before any page script runs; calls are kept in window.__silenced.
+SILENT = '(() => { try { const log = window.__silenced = []; if (window.speechSynthesis) { const s = window.speechSynthesis; s.speak = function (u) { log.push(["speak", u && u.text]); setTimeout(() => { try { u.dispatchEvent(new Event("end")); } catch (e) {} }, 0); }; } if (window.HTMLMediaElement) HTMLMediaElement.prototype.play = function () { log.push(["play", this.currentSrc || this.src]); return Promise.resolve(); }; } catch (e) {} })();'
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "frontends" / "workspace"
 DATA = SITE / "data"
@@ -50,6 +54,7 @@ needs_draft = unittest.skipUnless(draft_built(), "built without --draft-alignmen
 
 
 @unittest.skipUnless((DATA / "manifest.json").exists(), "run scripts/build_workspace.py first")
+
 class DataLayer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -422,7 +427,7 @@ class Page(unittest.TestCase):
         cls.url = f"http://127.0.0.1:{cls.httpd.server_address[1]}/index.html"
         cls.pw = sync_playwright().start()
         try:
-            cls.browser = cls.pw.chromium.launch()
+            cls.browser = cls.pw.chromium.launch(args=["--mute-audio"])
         except Exception:  # no Chromium for this Playwright version: use any cached headless shell
             cache = Path.home() / "Library" / "Caches" / "ms-playwright"
             shells = sorted(cache.glob("chromium_headless_shell-*/*/chrome-headless-shell"))
@@ -430,7 +435,7 @@ class Page(unittest.TestCase):
                 cls.pw.stop()
                 cls.httpd.shutdown()
                 raise unittest.SkipTest("no Chromium found; run: playwright install chromium")
-            cls.browser = cls.pw.chromium.launch(executable_path=str(shells[-1]))
+            cls.browser = cls.pw.chromium.launch(executable_path=str(shells[-1]), args=["--mute-audio"])
 
     @classmethod
     def tearDownClass(cls):
@@ -440,6 +445,7 @@ class Page(unittest.TestCase):
 
     def open(self, width=1440, wait=".il .iw", layout="nichiei", **ctx):
         page = self.browser.new_page(viewport={"width": width, "height": 900 if width > 900 else 740}, **ctx)
+        page.add_init_script(SILENT)  # no sound from tests: see SILENT
         if layout == "nichiei":
             page.add_init_script(CLASSIC)
         self.errors = []

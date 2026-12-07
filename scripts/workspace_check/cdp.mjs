@@ -21,6 +21,9 @@ export async function launch() {
   ws.addEventListener('message', ev => { const d = JSON.parse(ev.data); if (d.id && pend[d.id]) pend[d.id](d); else events.push(d); });
   await new Promise(r => ws.addEventListener('open', r));
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
+  // No sound from automated runs (Kentaro, 2026-12-07): --mute-audio does not silence speechSynthesis on macOS, so speak() and
+  // media play() are replaced before any page script runs; calls are kept in window.__silenced.
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: '(() => { try { const log = window.__silenced = []; if (window.speechSynthesis) { const s = window.speechSynthesis; s.speak = function (u) { log.push(["speak", u && u.text]); setTimeout(() => { try { u.dispatchEvent(new Event("end")); } catch (e) {} }, 0); }; } if (window.HTMLMediaElement) HTMLMediaElement.prototype.play = function () { log.push(["play", this.currentSrc || this.src]); return Promise.resolve(); }; } catch (e) {} })();' });
   const evalJS = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); return r.result?.result?.value ?? { error: r.result?.exceptionDetails?.exception?.description || JSON.stringify(r.result) }; };
   const shot = async (file) => { const s = await send('Page.captureScreenshot', { format: 'jpeg', quality: 60 }); fs.writeFileSync(file, Buffer.from(s.result.data, 'base64')); };
   return { send, evalJS, shot, events, close: () => { try { ws.close(); } catch {} chrome.kill(); } };

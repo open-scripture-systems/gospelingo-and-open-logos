@@ -3,7 +3,7 @@
  "cards": [
   {
    "ref": "Gen.1.1",
-   "checked_by": "Kentaro Vadney",
+   "checked_by": "",
    "pieces": [
     {
      "ja": "はじめに",
@@ -80,7 +80,7 @@
   },
   {
    "ref": "Rom.6.23",
-   "checked_by": "Kentaro Vadney",
+   "checked_by": "",
    "pieces": [
     {
      "ja": "罪の",
@@ -213,7 +213,7 @@
   },
   {
    "ref": "Jhn.3.16",
-   "checked_by": "Kentaro Vadney",
+   "checked_by": "",
    "yomi_differs": [
     {
      "piece": 1,
@@ -357,7 +357,7 @@
   },
   {
    "ref": "Mat.6.9",
-   "checked_by": "Kentaro Vadney",
+   "checked_by": "",
    "pieces": [
     {
      "ja": "だから、あなたがたはこう祈りなさい、",

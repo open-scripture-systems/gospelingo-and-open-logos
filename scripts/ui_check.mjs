@@ -195,6 +195,9 @@ let id = 0; const pend = {}; const send = (method, params = {}) => new Promise(r
 ws.addEventListener('message', ev => { const d = JSON.parse(ev.data); if (d.id && pend[d.id]) pend[d.id](d); });
 await new Promise(r => ws.addEventListener('open', r));
 await send('Page.enable'); await send('Runtime.enable');
+// No sound from automated runs (Kentaro, 2026-12-07). --mute-audio does not silence speechSynthesis on macOS (the text goes to
+// the system speech service), so speak() and media play() are replaced before any page script runs; calls are kept in window.__silenced.
+await send('Page.addScriptToEvaluateOnNewDocument', { source: '(() => { try { const log = window.__silenced = []; if (window.speechSynthesis) { const s = window.speechSynthesis; s.speak = function (u) { log.push(["speak", u && u.text]); setTimeout(() => { try { u.dispatchEvent(new Event("end")); } catch (e) {} }, 0); }; } if (window.HTMLMediaElement) HTMLMediaElement.prototype.play = function () { log.push(["play", this.currentSrc || this.src]); return Promise.resolve(); }; } catch (e) {} })();' });
 
 const all = []; const KINDS = ['hscroll', 'clipped', 'wrapped', 'iconText', 'covered', 'overlap', 'mixedHead', 'untranslated'];
 const slug = s => s.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'root';

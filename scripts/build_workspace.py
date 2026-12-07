@@ -179,8 +179,8 @@ KOUGO_RUBY_NOTE = {
     "en": "The furigana of this text, and the romaji made from it, come from a volunteer digital text. They have not yet been checked against the ruby of the Japan Bible Society's printed edition. Please use them as a reading aid.",
     "ja": "この訳のふりがなと、そこから作るローマ字は、有志が作った電子テキストによるものです。日本聖書協会の印刷版のルビとは、まだ照らし合わせていません。読みの助けとしてお使いください。"}
 KOUGO_RUBY_OFF_NOTE = {
-    "en": " For that reason furigana starts switched off. You can turn it on under Display.",
-    "ja": "そのため、ふりがなは初めは消してあります。「表示」で付けられます。"}
+    "en": " For that reason furigana starts switched off, for the 文語訳 too, because the two share one switch. You can turn it on under Display.",
+    "ja": "そのため、ふりがなは初めは消してあります。スイッチが共通なので、文語訳も同じです。「表示」で付けられます。"}
 
 
 def kougo_ruby_text(mode=None):
