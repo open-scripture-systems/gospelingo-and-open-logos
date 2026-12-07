@@ -167,6 +167,35 @@ TEXTS = {
              "note": {"en": "A public domain translation from eBible.org that is still a draft. Its words have no links to the Greek or Hebrew.",
                       "ja": "eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。語とギリシア語・ヘブライ語の対応はありません。"}},
 }
+# 口語訳 furigana: the readings are copied unchanged from the volunteer digital file (seven1m/open-bibles jpn-kougo.osis.xml)
+# and nobody has checked them against a printed copy yet. Until someone has, the page says so wherever they are shown.
+# ONE switch, two values:
+#   "label"      the note is shown and furigana stays on by default (today's behaviour plus the note)
+#   "label_off"  the note is shown and furigana starts switched off; a reader can turn it on under Display.
+#                The workspace has one Furigana switch for every Japanese text, so this also starts 文語訳 without furigana.
+# A reader who already chose on or off keeps that choice either way. The Bible text itself is never touched.
+KOUGO_RUBY_UNCHECKED = "label"
+KOUGO_RUBY_NOTE = {
+    "en": "The furigana of this text, and the romaji made from it, come from a volunteer digital text. They have not yet been checked against the ruby of the Japan Bible Society's printed edition. Please use them as a reading aid.",
+    "ja": "この訳のふりがなと、そこから作るローマ字は、有志が作った電子テキストによるものです。日本聖書協会の印刷版のルビとは、まだ照らし合わせていません。読みの助けとしてお使いください。"}
+KOUGO_RUBY_OFF_NOTE = {
+    "en": " For that reason furigana starts switched off. You can turn it on under Display.",
+    "ja": "そのため、ふりがなは初めは消してあります。「表示」で付けられます。"}
+
+
+def kougo_ruby_text(mode=None):
+    """The 口語訳 entry of TEXTS with the note about its readings, for KOUGO_RUBY_UNCHECKED or the mode given."""
+    mode = KOUGO_RUBY_UNCHECKED if mode is None else mode
+    assert mode in ("label", "label_off"), mode
+    off = mode == "label_off"
+    info = dict(TEXTS["kougo"], note={k: v + (KOUGO_RUBY_OFF_NOTE[k] if off else "") for k, v in KOUGO_RUBY_NOTE.items()})
+    info.pop("ruby_default", None)
+    if off:
+        info["ruby_default"] = False
+    return info
+
+
+TEXTS["kougo"] = kougo_ruby_text()
 # The Urdu Bible of Biblica (eBible.org urdoucv), CC BY-SA 4.0: its text stays in its own folder (t/urd/), unchanged, and the
 # interface around it stays English or Japanese until a person who reads Urdu has read any Urdu we would add.
 TEXTS["urd"] = {"short": "اردو", "en": "Urdu (Biblica Open Urdu Contemporary Version)", "ja": "ウルドゥー語（Biblica Open Urdu Contemporary Version）",
@@ -201,7 +230,7 @@ SOURCES = [
      "license_url": "https://www.bible.or.jp/read/bible_copyright.html",
      "url": "https://github.com/seven1m/open-bibles",
      "credit": "日本聖書協会 1954/1955 text, digitized in seven1m/open-bibles (jpn-kougo.osis.xml)",
-     "changes": "None to the wording. Furigana kept as ruby."},
+     "changes": "None to the wording. Furigana kept as ruby, as the volunteer digital file has it; not yet checked against the printed edition, so it is a reading aid. Romaji is made from that furigana by WanaKana."},
     {"id": "bsb", "name": "Berean Standard Bible (BSB)", "used": "English text",
      "license": "Public domain since 2023-04-30", "license_url": "https://berean.bible/terms.htm",
      "url": "https://github.com/scrollmapper/bible_databases",
