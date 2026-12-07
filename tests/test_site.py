@@ -34,8 +34,8 @@ class SiteTests(unittest.TestCase):
         for href in ('./learn/', './workshop/', './join/#form', './join/#propose', './join/#roles', './sources/'):
             self.assertIn('href="%s"' % href, body, href)
         self.assertGreater(body.rindex('href="./read/"'), body.index('id="find"'))  # at its end it offers Read
-        # each project is shown by its mark (the ring with a G, the ring with a W), large, and the mark is a way into the same link
-        for letter, href, name in (('g', './learn/', 'Gospelingo'), ('w', './workshop/', 'Open Logos')):
+        # each project is shown by its mark (the ring with a G, the ring with an O), large, and the mark is a way into the same link
+        for letter, href, name in (('g', './learn/', 'Gospelingo'), ('o', './workshop/', 'Open Logos')):
             self.assertIn('<a class="plogo" href="%s" tabindex="-1" aria-hidden="true">' % href, body)
             self.assertIn('<img src="./brand/mark-%s.svg" width="128" height="128" alt=""' % letter, body)
             self.assertIn('<h3><a href="%s">%s</a>' % (href, name), body)
@@ -54,7 +54,7 @@ class SiteTests(unittest.TestCase):
         seen = re.sub(r'<details.*?</details>|<svg.*?</svg>', ' ', body, flags=re.S)  # what a visitor reads without opening anything
         words = len(re.sub(r'<[^>]+>', ' ', seen).split())
         self.assertLess(words, 130, words)  # it was 250 before the pictures
-        for name in ('mark-g.svg', 'mark-g-dark.svg', 'mark-w.svg', 'mark-w-dark.svg'):
+        for name in ('mark-g.svg', 'mark-g-dark.svg', 'mark-o.svg', 'mark-o-dark.svg'):
             self.assertTrue(os.path.exists(os.path.join(SITE, 'brand', name)), name)
         # someone who arrives on Join us (the printed QR codes lead there) is offered the same two paths first
         join = page('join').split('<div class="wrap"', 1)[1]
