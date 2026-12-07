@@ -63,12 +63,11 @@
   "languages/nagoya/",
   "languages/mikawa/",
   "ja/languages/nagoya/",
-  "ja/languages/mikawa/"
- ],
- "not_live_yet": [
+  "ja/languages/mikawa/",
   "read/",
   "ja/read/"
  ],
+ "not_live_yet": [],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",

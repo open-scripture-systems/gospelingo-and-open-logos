@@ -425,7 +425,7 @@ window.WS = (function () {
   }
   function wireClicks(root, self) {
     root.addEventListener('click', function (ev) {
-      var w = ev.target.closest('[data-i]');
+      var w = ev.target.closest('[data-i][data-v]');  /* a word carries its verse; other buttons with data-i (the guide's step numbers) are not words */
       if (w) { selectWord(+w.dataset.v, +w.dataset.i, w.dataset.s, self); return; }
       var v = ev.target.closest('[data-verse]');
       if (v) selectVerse(+v.dataset.verse, self);
