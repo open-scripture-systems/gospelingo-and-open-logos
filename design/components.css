@@ -172,7 +172,7 @@ html:lang(ja) .ows-track h3, html.owsja .ows-track h3 { font-family: var(--displ
 
 /* ---- Steps: the lessons of a unit as rows. A row is one link or button; its mark says to do, done or due for review. ---- */
 .ows-steps { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-2); }
-.ows-step { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); text-align: start;
+.ows-step { box-sizing: border-box; display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); text-align: start;
   background: var(--sheet); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--r-md); font: inherit; text-decoration: none; cursor: pointer; }
 .ows-page .wrap a.ows-step { color: var(--ink); }
 .ows-step:hover { border-color: var(--accent); }
@@ -196,7 +196,7 @@ html:lang(ja) .ows-track h3, html.owsja .ows-track h3 { font-family: var(--displ
 /* ---- Choice: one answer among several. Picked: accent border and tint. After the check: a mark and a word on the
         right one and on a wrong pick (.ows-choice-word), with the border; never the color alone. ---- */
 .ows-choices { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0 0; }
-.ows-choice { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); text-align: start;
+.ows-choice { box-sizing: border-box; display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: var(--tap); padding: var(--sp-3) var(--sp-4); text-align: start;
   background: var(--sheet); color: var(--ink); border: 2px solid var(--field-line); border-radius: var(--r-md); font: inherit; line-height: 1.4; cursor: pointer;
   transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease; }
 .ows-choice:hover { border-color: var(--ink); }
