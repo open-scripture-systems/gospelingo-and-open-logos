@@ -290,7 +290,7 @@ class TestPages(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'ja', 'learn', 'check', 'index.html')))
         links = json.loads(read('links.json'))
         for p in ('learn/', 'learn/check/', 'ja/learn/', 'ja/learn/check/'):
-            self.assertIn(p, links['not_live_yet'])  # not announced as live until it is released
+            self.assertNotIn(p, links['not_live_yet'])  # live since the release of 2026-12-07, so the link check reads it
 
 
 if __name__ == '__main__':
