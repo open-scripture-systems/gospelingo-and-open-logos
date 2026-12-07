@@ -1,0 +1,191 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help check the lessons</title>
+<style>
+/* Layout of the verifier page only (built to /learn/check/). Colors, type and sizes come from design/tokens.css; the
+   parts from design/components.css. The items are put in by scripts/learn_pack.py. lc- is this page's prefix; the lr-
+   classes are the ones the shared script (common.js) writes. */
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: var(--fs-base)/var(--lh-body) var(--body); }
+.wrap { max-width: var(--col-max); margin: 0 auto; padding-block: var(--sp-5) var(--sp-8);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { margin: var(--sp-3) 0 0; }
+h2 { font-size: var(--fs-lg); margin: var(--sp-6) 0 0; }
+h3 { font-size: var(--fs-md); margin: var(--sp-5) 0 0; }
+p { max-width: var(--measure); margin: var(--sp-3) 0 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+[lang="ja"] { font-family: var(--ja-sans); }
+button { font: inherit; }
+.lr-small { display: block; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.lr-say { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-3) 0 0; }
+.lr-rec { margin: var(--sp-3) 0 0; }
+.lr-rec audio { display: block; width: 100%; max-width: 420px; margin-top: var(--sp-1); }
+.lr-text { display: block; width: 100%; min-height: var(--tap); margin-top: var(--sp-1); padding: var(--sp-2) var(--sp-3); font: inherit; color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--field-line); border-radius: var(--r-sm); resize: vertical; }
+.lc-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; margin: var(--sp-4) 0 0; }
+.lc-bar label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font: 600 var(--fs-sm)/1.3 var(--font-ui); }
+html.owsja .lc-bar label, html.owsja .lc-label { font-family: var(--font-ui), var(--ja-sans); }
+.lc-list { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: grid; gap: var(--sp-2); }
+.lc-item { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-md); }
+.lc-item > summary { flex-wrap: wrap; padding-block: var(--sp-2); row-gap: var(--sp-1); }
+.lc-item > summary .lc-ja { font: 600 var(--fs-md)/1.4 var(--ja-sans); overflow-wrap: anywhere; min-width: 0; }
+.lc-item > summary .lc-mine { margin-left: auto; font: 650 var(--fs-sm)/1.3 var(--font-ui), var(--ja-sans); color: var(--accent); }
+.lc-item.is-target { border: 2px solid var(--accent); }
+.lc-body { padding: 0 var(--sp-4) var(--sp-4); }
+.lc-body dl { margin: var(--sp-2) 0 0; display: grid; gap: var(--sp-2); }
+.lc-body dt { font: 600 var(--fs-sm)/1.3 var(--font-ui); color: var(--ink-2); }
+.lc-body dd { margin: 0; overflow-wrap: anywhere; }
+.lc-body dd.lc-text { font: 600 var(--fs-lg)/1.5 var(--ja-sans); }
+.lc-label { display: block; margin: var(--sp-4) 0 0; font: 600 var(--fs-sm)/1.4 var(--font-ui); }
+.lc-verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin: var(--sp-1) 0 0; }
+.lc-verdicts .ows-choice { justify-content: center; text-align: center; }
+@media (max-width: 600px) { .lc-verdicts { grid-template-columns: minmax(0, 1fr); } }
+.lc-out p { font-weight: 600; }
+/* opened at one item (from "Help check this"): the page's opening lines and the About block make way for the item */
+html.lc-one .lc-chrome { display: none !important; }
+/* On a phone the site's Feedback button is not fixed on these two pages: fixed, it passed over lesson buttons and track
+   titles. It sits in the flow at the end of the page, the same button with the same panel. Wider screens keep it fixed.
+   Only this page's own style says so; the shared button (site_parts.FEEDBACK) is unchanged for every other page. */
+@media (max-width: 600px) {
+  html body .owsfb-btn { position: static; display: block; min-height: var(--tap); margin: var(--sp-4) auto var(--sp-6); }
+  html body .owsfb-btn[hidden] { display: none; }
+}
+</style>
+
+<div class="wrap">
+  <p class="lc-chrome"><span class="ows-label ows-label-beta"><span class="ows-en">Under construction, beta</span><span class="ows-ja" lang="ja">準備中（ベータ版）</span></span></p>
+  <h1 class="ows-en">Help check the lessons</h1>
+  <h1 class="ows-ja" lang="ja">レッスンの確認を手伝う</h1>
+  <p class="lc-chrome ows-lede ows-en">For people who read Japanese well. Every phrase, verse piece and word of the <a href="../">__NAME__</a> lessons is listed here with its state. Open one, say how it sounds, and send your mark.</p>
+  <p class="lc-chrome ows-lede ows-ja" lang="ja">日本語がよく読める方のためのページです。<a href="../">__NAME_JA__</a> のレッスンのフレーズ、聖句の区切り、ことばを、状態と一緒にすべて並べています。一つ開いて、どう聞こえるかを選び、送ってください。</p>
+  <div class="ows-note">
+    <p class="ows-en">No name is asked, and none is needed. Your marks do not change a lesson by themselves: a maintainer reads them and edits the lesson, and only then does an item become "Checked by a person". The Bible text itself (口語訳) is not changed here; for a verse, the question is whether the pieces, readings and meanings are right.</p>
+    <p class="ows-ja" lang="ja">お名前はお聞きしませんし、必要ありません。いただいた印だけでレッスンが変わることはありません。管理者が読んでレッスンを直し、そのとき初めて「人が確認済み」になります。聖書本文（口語訳）そのものはここでは変えません。聖句については、区切り、読み、意味が正しいかどうかを見てください。</p>
+  </div>
+  <noscript><p>This page needs JavaScript. このページには JavaScript が必要です。</p></noscript>
+  <div id="lc-app"></div>
+
+  <div class="lc-chrome">
+  <div id="voice"></div>
+  <h2 class="ows-en">About voice memos</h2>
+  <h2 class="ows-ja" lang="ja">音声メモについて</h2>
+  <p class="ows-en">You can record how a phrase should sound and play it back. This site itself cannot receive audio: a recording stays in this page on your device and is gone when you leave. To keep it, save it as a file with the button under the recording.</p>
+  <p class="ows-ja" lang="ja">フレーズの正しい言い方を録音して、聞き直すことができます。このサイト自体は音声を受け取れません。録音はこの端末のこのページの中だけにあり、ページを離れると消えます。残すには、録音の下のボタンでファイルとして保存してください。</p>
+  <p id="lc-voice-about"></p>
+  </div>
+</div>
+
+<script id="lc-data" type="application/json">__DATA__</script>
+<script>
+__COMMON__
+</script>
+<script>
+(function () {
+  'use strict';
+  var C = window.owsLearn, JA = C.JA, esc = C.esc, B = C.B;
+  var DATA = JSON.parse(document.getElementById('lc-data').textContent), LNG = DATA.language, TL = ' lang="' + LNG.code + '"';
+  var S = {
+    show: ['Show', '表示'], all: ['Everything', 'すべて'], items: ['items', '件'], marked: ['marked by you', '件に印を付けました'],
+    sendAll: ['Send all my marks', '付けた印をまとめて送る'], none: ['You have not marked anything yet.', 'まだ何も印を付けていません。'],
+    kind: { phrase: ['Phrase', 'フレーズ'], verse: ['Verse', '聖句'], piece: ['Piece of a verse', '聖句の区切り'], word: ['Word', 'ことば'], conversation: ['Conversation', '会話'] },
+    text: ['Japanese', '日本語'], reading: ['Reading', '読み'], romaji: ['Romaji', 'ローマ字'], meaning: ['Meaning given to the learner', '学ぶ人に示す意味'],
+    how: ['How does it sound to you?', 'どう聞こえますか？'],
+    v: { natural: ['Natural', '自然'], stiff: ['Understandable but stiff', '分かるが硬い'], wrong: ['Wrong', '間違い'] },
+    comment: ['Comment (what would you say instead?)', 'コメント（どう言い換えますか？）'], sendOne: ['Send this mark', 'この印を送る'],
+    pick: ['Choose one of the three first, or write a comment.', '先に三つのうち一つを選ぶか、コメントを書いてください。'],
+    memo: ['Voice memo', '音声メモ'], memoNote: ['Record, listen, and save the recording as a file if you want to keep it.', '録音して聞き直し、残したい場合はファイルとして保存してください。'],
+    notOpen: ['Sending recordings is not open yet. Your mark and comment still go as text with the button above.', '録音の送信はまだ始まっていません。印とコメントは、上のボタンから文章として送れます。'],
+    openForm: ['Open the form for recordings', '録音を送るフォームを開く'],
+    formNote: ['Recordings go through a Google Form. It opens with this item filled in; attach the file you saved there. Google will ask you to sign in and will record your address with what you send.', '録音は Google フォームで受け付けます。この項目が入力された状態で開くので、保存したファイルをそこで添付してください。Google へのログインが求められ、送信内容と一緒にあなたのアドレスが記録されます。'],
+    noRec: ['This browser cannot record, so there is no voice memo here.', 'このブラウザでは録音できないため、音声メモは使えません。'],
+    yours: ['Your mark', 'あなたの印']
+  };
+  function T(k) { return S[k][JA ? 1 : 0]; }
+  function TT(g, k) { return S[g][k][JA ? 1 : 0]; }
+  var app = document.getElementById('lc-app'), vc = C.voice(LNG.speech);
+  var FORM = /^https:\/\/docs\.google\.com\/forms\//.test(DATA.voice.form) ? DATA.voice.form : '', ENTRY = /^entry\.\d+$/.test(DATA.voice.entry) ? DATA.voice.entry : '';
+  document.getElementById('lc-voice-about').textContent = T(FORM ? 'formNote' : 'notOpen');
+  var KEY = 'ows-learn-check', M = {};
+  try { M = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) {} }
+  var BY = {}; DATA.items.forEach(function (it, i) { BY[it.id] = it; it.n = i; });
+  var want = (/[?&]item=([^&#]+)/.exec(location.search) || [])[1];
+  want = want ? decodeURIComponent(want) : '';
+  var filter = 'all';
+  try { if (!want) filter = sessionStorage.getItem(KEY + '-filter') || 'all'; } catch (e) {}
+
+  function report(it) {  /* the text that is sent for one item; English labels, so the reader of the form needs one language */
+    var m = M[it.id] || {};
+    return it.id + ' [' + it.state + '] ' + it.where.en + '\n  ' + it.text + '\n  ' + it.meaning + '\n  verdict: ' + (m.v ? S.v[m.v][0] : 'none') + (m.c ? '\n  comment: ' + m.c.trim() : '');
+  }
+  function mine(it) { var m = M[it.id]; return m && (m.v || m.c) ? T('yours') + (m.v ? ': ' + TT('v', m.v) : '') : ''; }
+
+  function draw() {
+    var shown = DATA.items.filter(function (it) { return filter === 'all' || it.state === filter; }), n = Object.keys(M).filter(function (id) { return BY[id] && (M[id].v || M[id].c); }).length;
+    var o = function (v, label) { return '<option value="' + v + '"' + (filter === v ? ' selected' : '') + '>' + label + '</option>'; };
+    var h = '<div class="lc-bar"><label>' + T('show') + ' <select class="ows-select" id="lc-filter">' + o('all', T('all')) + o('draft', C.T('draft')) + o('review', C.T('review')) + o('checked', C.T('checked')) + '</select></label>' +
+            '<span class="lr-small" id="lc-count" role="status">' + shown.length + ' ' + T('items') + (JA ? '、' : ', ') + n + ' ' + T('marked') + '</span></div>' +
+            '<div class="lr-say"><button type="button" class="ows-btn" id="lc-all">' + T('sendAll') + '</button></div><div class="lc-out" id="lc-all-out"></div>';
+    var where = '';
+    shown.forEach(function (it) {
+      if (B(it.where) !== where) { h += (where ? '</ul>' : '') + '<h3>' + esc(where = B(it.where)) + '</h3><ul class="lc-list">'; }
+      h += '<li><details class="ows-more lc-item" data-id="' + esc(it.id) + '"><summary>' + C.stateLabel(it.state) + ' <span class="lr-small">' + TT('kind', it.kind) + '</span> <span class="lc-ja"' + TL + '>' + esc(it.text) + '</span>' +
+           '<span class="lc-mine">' + esc(mine(it)) + '</span></summary><div class="lc-body"></div></details></li>';
+    });
+    app.innerHTML = h + (where ? '</ul>' : '');
+    document.getElementById('lc-filter').addEventListener('change', function (e) { filter = e.target.value; try { sessionStorage.setItem(KEY + '-filter', filter); } catch (x) {} draw(); document.getElementById('lc-filter').focus(); });
+    document.getElementById('lc-all').addEventListener('click', function () {
+      var ids = Object.keys(M).filter(function (id) { return BY[id] && (M[id].v || M[id].c); }).sort(function (a, b) { return BY[a].n - BY[b].n; }), out = document.getElementById('lc-all-out');
+      if (!ids.length) { out.innerHTML = '<p role="status">' + T('none') + '</p>'; return; }
+      C.send('[learn check] ' + ids.length + ' item(s)\n' + ids.map(function (id) { return report(BY[id]); }).join('\n'), out);
+    });
+    [].forEach.call(app.querySelectorAll('details.lc-item'), function (d) { d.addEventListener('toggle', function () { if (d.open) fill(d); }); });
+  }
+
+  function fill(d) {  /* the inside of one item, made when it is first opened */
+    var body = d.querySelector('.lc-body'), it = BY[d.getAttribute('data-id')], m = M[it.id] || {};
+    if (body.firstChild) return;
+    var n = it.n;
+    body.innerHTML = '<dl><div><dt>' + T('text') + '</dt><dd class="lc-text"' + TL + '>' + esc(it.text) + '</dd></div>' +
+      (it.reading && it.reading !== it.text ? '<div><dt>' + T('reading') + '</dt><dd' + TL + '>' + esc(it.reading) + '</dd></div>' : '') +
+      (it.pronunciation ? '<div><dt>' + T('romaji') + '</dt><dd>' + esc(it.pronunciation) + '</dd></div>' : '') +
+      '<div><dt>' + T('meaning') + '</dt><dd lang="en">' + esc(it.meaning) + '</dd></div></dl>' + C.sayButtons(vc, it.text.replace(/ \/ /g, '。')) +
+      '<span class="lc-label" id="lc-h' + n + '">' + T('how') + '</span><div class="lc-verdicts" role="group" aria-labelledby="lc-h' + n + '">' +
+      ['natural', 'stiff', 'wrong'].map(function (v) { return '<button type="button" class="ows-choice" data-v="' + v + '" aria-pressed="' + (m.v === v) + '"><span>' + TT('v', v) + '</span></button>'; }).join('') + '</div>' +
+      '<label class="lc-label" for="lc-c' + n + '">' + T('comment') + '</label><textarea class="lr-text" id="lc-c' + n + '" rows="2" maxlength="600"></textarea>' +
+      '<div class="lr-say"><button type="button" class="ows-btn ows-btn-main" data-send>' + T('sendOne') + '</button></div><div class="lc-out" data-out></div>' +
+      '<span class="lc-label">' + T('memo') + '</span><p class="lr-small">' + T(C.canRecord() ? 'memoNote' : 'noRec') + '</p><div data-memo></div>' +
+      (FORM ? '<p class="lr-small">' + T('formNote') + '</p><div class="lr-say"><a class="ows-btn" target="_blank" rel="noopener" href="' + esc(FORM + (ENTRY ? (FORM.indexOf('?') < 0 ? '?' : '&') + 'usp=pp_url&' + encodeURIComponent(ENTRY) + '=' + encodeURIComponent(it.id) : '')) + '">' + T('openForm') + '</a></div>'
+            : '<p class="lr-small">' + T('notOpen') + '</p>');
+    var note = body.querySelector('textarea'), out = body.querySelector('[data-out]'), tag = d.querySelector('.lc-mine');
+    note.value = m.c || '';
+    function keep() {
+      if (m.v || (m.c && m.c.trim())) M[it.id] = m; else delete M[it.id];
+      save(); tag.textContent = mine(it);
+    }
+    [].forEach.call(body.querySelectorAll('[data-v]'), function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        m.v = m.v === v ? '' : v;  /* a second tap takes the mark off */
+        [].forEach.call(body.querySelectorAll('[data-v]'), function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === m.v)); });
+        keep();
+      });
+    });
+    note.addEventListener('input', function () { m.c = note.value; keep(); });
+    body.querySelector('[data-send]').addEventListener('click', function () {
+      if (!m.v && !(m.c && m.c.trim())) { out.innerHTML = '<p role="status">' + T('pick') + '</p>'; return; }
+      C.send('[learn check]\n' + report(it), out);
+    });
+    var rec = C.recorder({ save: true, name: 'check-' + it.id.replace(/[^A-Za-z0-9.-]+/g, '-') });
+    if (rec) body.querySelector('[data-memo]').appendChild(rec);
+  }
+
+  draw();
+  if (want && BY[want]) {
+    document.documentElement.classList.add('lc-one');  /* opened from "Help check this" under an exercise: that item, open and in view */
+    var t = [].filter.call(app.querySelectorAll('details.lc-item'), function (d) { return d.getAttribute('data-id') === want; })[0];
+    if (t) { t.open = true; fill(t); t.classList.add('is-target'); t.scrollIntoView({ block: 'start' }); t.querySelector('summary').focus({ preventScroll: true }); }
+  }
+})();
+</script>

@@ -96,6 +96,14 @@
   --gap-ctl: 8px;            /* space between controls in a bar, and between the rows of a bar */
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
   --focus-width: 3px; --focus-offset: 2px;
+
+  /* ---- Motion: two speeds, both zero when the reader asks for less motion. Fast: a note that appears, a pressed
+          state. Slow: a progress bar that grows. Nothing bounces. ---- */
+  --motion-fast: 150ms;
+  --motion-slow: 300ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-slow: 0ms; }
 }
 
 /* Phones: thinner controls, the same touch area. A button is drawn 36 pixels high with less padding and less space

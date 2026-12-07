@@ -180,6 +180,7 @@ __PRONOUNCE__<script>
   else if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener('voiceschanged', pickVoice); setTimeout(function () { if (!voice) { pickVoice(); if (!voice) document.getElementById('gj-voice-note').textContent = T('noVoice'); } }, 1500); }
   else document.getElementById('gj-voice-note').textContent = T('noVoice');
   function speak(text, slow) {
+    if (navigator.webdriver) { (window.__spoken = window.__spoken || []).push({ text: text, lang: LNG.speech }); return; }  /* a browser driven by a test never speaks; a person's browser is not affected */
     if (!synth || !voice) return;
     synth.cancel();
     var u = new SpeechSynthesisUtterance(text); u.lang = LNG.speech; u.voice = voice; u.rate = slow ? 0.6 : 0.9;

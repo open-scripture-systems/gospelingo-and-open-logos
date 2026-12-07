@@ -6,6 +6,8 @@
 """
 import html, json, os, re, shutil
 
+import learn_pack  # the working name of the learning app, in one place (learn_pack.NAME)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'frontends')
 WS = os.path.join(F, 'workspace')
@@ -195,6 +197,13 @@ FEEDBACK = """<!-- ows-feedback -->
       }, function () { out.textContent = s('fail'); });
     });
   });
+  /* A page can open this panel with a text already in it (the learning app's suggestions and the verifier's marks).
+     Nothing is sent until the reader presses Send here, so they see what goes and where. */
+  window.owsFeedback = function (text) {
+    if (!box) btn.click();
+    var m = document.getElementById('owsfb-m');
+    if (m) { m.value = String(text).slice(0, 4000); m.focus(); }
+  };
 })();
 </script>
 """
@@ -398,6 +407,8 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'lab/translation-benchmark': ('Translation Benchmark (beta) | Open Scripture Systems', '翻訳ベンチマーク（ベータ） | Open Scripture Systems'),
     'lab/translation-system': ('Translation System (beta) | Open Scripture Systems', '翻訳システム（ベータ） | Open Scripture Systems'),
     'gospel-japanese': ('Gospel Japanese (beta) | Open Scripture Systems', '福音を伝える日本語（ベータ） | Open Scripture Systems'),
+    'learn': (learn_pack.NAME + ': read, speak, help translate (beta) | Open Scripture Systems', learn_pack.NAME_JA + '：読む・話す・翻訳を手伝う（ベータ） | Open Scripture Systems'),  # the name is written in one place: learn_pack.NAME
+    'learn/check': ('Help check the lessons | Open Scripture Systems', 'レッスンの確認を手伝う | Open Scripture Systems'),
     'languages': ('Local languages and dialects | Open Scripture Systems', '地域のことばと方言 | Open Scripture Systems'),
     'languages/nagoya': ('Draft in the Nagoya dialect: John 3:14-21 | Open Scripture Systems', '名古屋弁の下書き：ヨハネ 3:14-21 | Open Scripture Systems'),
     'languages/mikawa': ('Draft in the West Mikawa dialect: John 3:14-21 | Open Scripture Systems', '西三河弁の下書き：ヨハネ 3:14-21 | Open Scripture Systems'),
@@ -409,6 +420,8 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'workspace': ('Study Workspace (prototype) | Open Logos', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
+    'learn': learn_pack.NAME_JA + '：イエス・キリストを指し示す無料の語学コース。日本語で聖書を読み、日本人の友だちと福音について話し、公開されている聖書翻訳の確認を手伝えるように学びます。アカウント不要。下書き。',
+    'learn/check': '日本語がよく読める方へ。レッスンのフレーズ、聖句の区切り、ことばを一つずつ確かめ、どう聞こえるかを知らせるページです。お名前は不要です。',
     '': 'どの言語の人にも、聖書を開く。普通のクリスチャンが、言語、文化、教会、一人ひとりの働きのために聖書を開いていくのを手伝います。無料でオープンです。日本語から始めました。',
     'gospel-japanese': '日本語をまだ知らない英語話者のための毎日の短いレッスン。日本人の友だちとイエスさまについて初めて話すときのフレーズ、聖句、質問を学びます。無料、アカウント不要。下書き。',
     'languages': '家で話すことばで聖書を。地域のことばや方言のいまの段階、本文の作り方と確かめ方、提案のしかたをまとめました。始まったばかりで、あるのは、だれも確かめていない一か所の機械の下書き二つだけです。',

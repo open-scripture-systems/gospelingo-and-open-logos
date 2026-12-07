@@ -67,9 +67,18 @@
   "read/",
   "ja/read/",
   "tract/",
-  "ja/tract/"
+  "ja/tract/",
+  "learn/",
+  "learn/check/",
+  "ja/learn/",
+  "ja/learn/check/"
  ],
- "not_live_yet": [],
+ "not_live_yet": [
+  "learn/",
+  "learn/check/",
+  "ja/learn/",
+  "ja/learn/check/"
+ ],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",

@@ -11,6 +11,7 @@ import bench_section
 import dialect_pages
 import site_parts
 import lesson_pack
+import learn_pack  # the learning app (/learn/) and its verifier page (/learn/check/)
 import mts_preview  # one MTS passage on the Translation System page; off unless mts_preview.SHOW
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -234,7 +235,7 @@ LANG_JS = """<script data-home="__HOME__">
     }
     var t0 = tr(norm(document.title)); if (t0) document.title = t0;
     var bar = document.querySelector('.a2bar');
-    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
+    if (bar && D.note && ['', 'join', 'lab', 'translation-benchmark', 'translation-system', 'gospel-japanese', 'learn', 'check'].indexOf(page) < 0 && !document.body.classList.contains('ows-page')) {  /* the group's own pages have no English data on them */
       var note = document.createElement('p'); note.className = 'owsja-note';
       note.textContent = D.note + (D.pageNote && D.pageNote[page] ? ' ' + D.pageNote[page] : '');
       bar.parentNode.insertBefore(note, bar.nextSibling);
@@ -337,13 +338,16 @@ LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-sys
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'),
                ('frontends/home/revival.html', 'revival'), ('frontends/home/why.html', 'why'), ('frontends/home/languages.html', 'languages'),
-               ('frontends/home/lessons.html', 'lessons'), ('frontends/home/read.html', 'read'), ('frontends/home/tract.html', 'tract')) + tuple((None, f) for f in dialect_pages.PAGES)  # made from the runs' hand-over files
+               ('frontends/home/lessons.html', 'lessons'), ('frontends/home/read.html', 'read'), ('frontends/home/tract.html', 'tract'),
+               ('frontends/learn/index.html', 'learn'), ('frontends/learn/check.html', 'learn/check')) + tuple((None, f) for f in dialect_pages.PAGES)  # made from the runs' hand-over files
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Opening up Scripture, for any language. We help everyday Christians open it up for a language, a culture, a church or one person\'s ministry, beside the translations that churches trust. Free and open. We began with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
     'join': 'For people who read Japanese, people who read Greek, and designers: help make open Bible translations and study tools trustworthy and easy to use. Volunteers suggest; the editors of each translation decide.',
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
     'gospel-japanese': 'Short daily lessons for English speakers with no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend. Free, no account. A draft.',
+    'learn': learn_pack.NAME + ', a free language course that points to Jesus Christ: learn to read Scripture in Japanese, to talk about the Gospel with a Japanese friend, and to help check open Bible translations. No account. A draft; every lesson says who has checked it.',
+    'learn/check': 'For people who read Japanese well: check the phrases, verse pieces and words of the lessons one at a time and say how each sounds. No name is asked.',
     'languages': 'Scripture in the words people speak at home: local languages and dialects, where each one stands, how a text is made and checked, and how to propose one. A beginning: two machine drafts of one passage, which nobody has checked.',
     'tract': 'A free card to give a new friend: the good news of Jesus with Bible verses on the front, a type matchup chart for a mobile creature-battle game on the back. Japanese and English, business card and postcard sizes. Not for sale.',
     'lessons': 'How to write short gospel lessons in your language for English speakers: what to write, where Bible verses come from, who checks them, and how to propose them. No programming. Today there is one set, Gospel Japanese, a draft.',
@@ -503,12 +507,16 @@ def main():
         s = dialect_pages.page(folder) if folder in dialect_pages.PAGES else open(os.path.join(ROOT, plain) if plain.endswith('.html') else os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
         if folder == 'gospel-japanese':
             s = s.replace('__TITLE__', lesson_pack.load(lesson_pack.JAPANESE)['title']['en'])  # the head is made from the title below
+        if folder == 'learn':
+            s = s.replace('<title>__NAME__</title>', '<title>%s</title>' % learn_pack.NAME)  # the name is written in one place
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
         if folder == 'design':  # the gallery shows a copy of the header controls next to its description
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
             s = gospel_japanese(s, ja == 'kougo')
+        elif folder in ('learn', 'learn/check'):  # the app's data: the Gospel Japanese pack, the checked verse cards (Kougo-yaku), the two measures
+            s = learn_pack.fill(s, 'check' if folder == 'learn/check' else 'app', verses=ja == 'kougo')
         elif folder in ('revival', 'why', 'languages', 'lessons', 'tract') or folder in dialect_pages.PAGES:  # plain text with links to its sources; nothing to fill in
             pass
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
@@ -540,7 +548,19 @@ def main():
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
         if folder == 'tract':  # the card files (scripts/build_tract.py)
             shutil.copytree(os.path.join(F, 'tract', 'cards'), os.path.join(SITE, folder, 'cards'))
-        if folder == 'gospel-japanese':
+        if folder == 'learn':  # installable and usable offline: its own manifest in place of the site's, and a worker for this folder only
+            page_file = os.path.join(SITE, folder, 'index.html')
+            s = open(page_file, encoding='utf8').read()
+            for old, new in (('<link rel="manifest" href="/site.webmanifest">', '<link rel="manifest" href="./manifest.webmanifest">'),
+                             ('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="apple-touch-icon" href="./apple-touch-icon.png">')):
+                assert s.count(old) == 1, old
+                s = s.replace(old, new)
+            open(page_file, 'w', encoding='utf8').write(s)
+            for name in learn_pack.ASSETS:  # the app's icons and mark
+                shutil.copy(os.path.join(F, 'learn', name), os.path.join(SITE, folder, name))
+            open(os.path.join(SITE, folder, 'manifest.webmanifest'), 'w', encoding='utf8').write(learn_pack.manifest())
+            shutil.copy(os.path.join(F, 'learn', 'sw.js'), os.path.join(SITE, folder, 'sw.js'))
+        if folder in ('gospel-japanese', 'learn'):
             shutil.copy(os.path.join(F, 'workspace', 'vendor', 'wanakana', 'wanakana.min.js'), os.path.join(SITE, folder, 'wanakana.min.js'))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer
     for plain in ('sources', 'updates'):

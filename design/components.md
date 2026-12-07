@@ -183,6 +183,103 @@ card on the tool shelf). At most one per page.
 `<div class="ows-en">...</div><div class="ows-ja" lang="ja">...</div>`: the language switch shows one. Use only when the
 strings file (`frontends/i18n/ja.json`) cannot hold the text, such as a page written first in Japanese.
 
+## Learning parts (the learn page)
+
+The parts of a lesson app. They share three rules: a state is a word and a mark, never color alone; every control is a
+real button or link, 44 pixels high at least; movement uses `--motion-fast` (150 ms) and `--motion-slow` (300 ms), which
+are zero when the reader asks for less motion. No new color: navy `--brand` for action, `--ok` only for "right" and
+"checked", `--conflict` only for "not quite".
+
+### State
+
+```html
+<span class="ows-state">Draft</span>
+<span class="ows-state ows-state-review">In review</span>
+<span class="ows-state ows-state-checked">Checked by a person</span>
+```
+
+Who has checked a lesson, a phrase or a verse. Three states only, each with its own mark (pencil, dots, check) and its
+word. On every exercise, beside the thing it describes. Never a person's name.
+
+### Track
+
+```html
+<ul class="ows-tracks">
+  <li class="ows-track"><span class="ows-track-num">1</span><h3>Reading</h3><p>One line.</p>
+    <p><span class="ows-state ows-state-checked">Checked by a person</span></p>
+    <a class="ows-btn ows-btn-main" href="#reading">Open</a></li>
+</ul>
+```
+
+A way into a course on the app home: number, name, one line, state, one button. Three at most in a row; they stack
+under 600 pixels. The numbers recommend an order; they lock nothing.
+
+### Steps
+
+```html
+<ol class="ows-steps">
+  <li><a class="ows-step is-done" href="#..."><span class="ows-step-mark" aria-hidden="true"></span>
+    <span class="ows-step-text"><b>Genesis 1:1</b><span>God made everything.</span></span>
+    <span class="ows-step-word">Done</span></a></li>
+</ol>
+```
+
+The lessons of a unit as rows. A row is one link or one button, 44 pixels high at least. The mark and the word say the
+state together: to do (empty ring, no word needed beyond the lesson name), `is-done` (check, "Done"), `is-due`
+(turning arrow, "Review due").
+
+### Progress
+
+```html
+<p>Step 3 of 12</p>
+<div class="ows-progress" aria-hidden="true"><span style="width: 25%"></span></div>
+```
+
+How far through a lesson: 8 pixels, `--brand`. Always beside the same fact in words, so the bar itself is hidden from
+screen readers. It grows in `--motion-slow`.
+
+### Choice and result
+
+```html
+<div class="ows-choices" role="group" aria-label="Answers">
+  <button type="button" class="ows-choice" aria-pressed="false"><span>God</span><span class="ows-choice-word">Right</span></button>
+</div>
+<div class="ows-result is-right" role="status"><p>Right.</p><p>...</p></div>
+```
+
+One answer among several, one question a screen. Picked: `aria-pressed="true"` (accent border and tint). After the
+check, add `is-right` to the right one and `is-wrong` to a wrong pick: each shows its word (`ows-choice-word`) and a
+mark, and the wrong one a dashed border. The result note under the question says "Right." or "Not quite. The answer:"
+with the answer; `role="status"` so it is read out. A wrong answer costs nothing.
+
+### Tiles
+
+```html
+<div class="ows-tiles ows-tiles-answer" aria-label="Your answer"></div>
+<div class="ows-tiles"><button type="button" class="ows-tile">...</button></div>
+```
+
+Words or pieces to put in order. Two boxes: the answer (dashed) and the pool. A tile is a button: a tap, Enter or Space
+moves it to the other box, and the focus stays on it. No dragging is needed.
+
+### Meter
+
+```html
+<div class="ows-meter">
+  <div class="ows-meter-cols">
+    <div class="ows-meter-col"><h3>Natural</h3><p>How easily it reads today</p>
+      <dl><div><dt>Characters a sentence</dt><dd>32.1</dd></div></dl></div>
+    <div class="ows-meter-col"><h3>Preserves the original</h3><p>How closely it follows the Greek and Hebrew</p>
+      <dl><div><dt>Greek words with a link</dt><dd class="is-none">not measured</dd></div></dl></div>
+  </div>
+  <p class="ows-meter-foot">Measured by a computer. A draft until people rate it.</p>
+</div>
+```
+
+Two measures side by side, each a heading, one sentence, and a short list of measured numbers with plain names. Never
+one score, never a bar, never the two added together, and never the word "accurate". A number that is missing says
+"not measured" (`is-none`). The foot line says who measured it. The columns stack on a phone.
+
 ## Footer, feedback button, updates notice (built in)
 
 The build adds the footer (sources and licences, no data collected, updates, the group's name), the feedback button

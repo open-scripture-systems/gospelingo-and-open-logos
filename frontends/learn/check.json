@@ -1,0 +1,5 @@
+{
+ "_readme": "Where a checker sends a voice memo from the verifier page (/learn/check/): a Google Form with a file upload, which makes Google ask the checker to sign in and records their address. voice_form is the form's viewform address; item_entry is the name of its question for the item id (like entry.123456), so the form opens with the id filled in. Leave voice_form empty while the form does not exist: the page then says that sending recordings is not open yet, and marks and comments still go as text through the feedback form.",
+ "voice_form": "",
+ "item_entry": ""
+}
