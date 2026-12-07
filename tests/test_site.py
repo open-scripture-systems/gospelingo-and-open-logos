@@ -37,6 +37,17 @@ class SiteTests(unittest.TestCase):
             self.assertIn('<a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>', s)
             self.assertIn('<a href="https://www.linkedin.com/company/open-scripture-systems/">Open Scripture Systems on LinkedIn</a>', s)
         self.assertIn('href="../#glance"', read)
+        # the two groups are shown by their marks (the ring with a G, the ring with a W), each a way into the same link
+        for letter, href in (('g', './gospel-japanese/'), ('w', './workshop/')):
+            self.assertIn('<a class="plogo" href="%s" tabindex="-1" aria-hidden="true">' % href, body)
+            self.assertIn('<img src="./brand/mark-%s.svg" width="96" height="96" alt=""' % letter, body)
+            for name in ('mark-%s.svg' % letter, 'mark-%s-dark.svg' % letter):
+                with open(os.path.join(SITE, 'brand', name), encoding='utf8') as f:
+                    self.assertNotIn('ospelingo', f.read(), name)  # the working name is not public
+        # someone who arrives on Join us (the printed QR codes lead there) is offered the same two paths first
+        join = page('join').split('<div class="wrap"', 1)[1]
+        self.assertLess(join.index('href="../#glance"'), join.index('id="short"'))
+        self.assertLess(join.index('href="../read/"'), join.index('id="short"'))
         words = len(re.sub(r'<[^>]+>', ' ', body.split('id="glance"')[0]).split())
         self.assertLess(words, 60, words)  # fewer words on the first screen
         for word in ('Gospelingo', 'consult', 'Kentaro', 'Vadney', 'Acts 2', 'Acts2', 'Gracepoint', '@gmail', 'mailto:', '\u2014', '\u2013'):

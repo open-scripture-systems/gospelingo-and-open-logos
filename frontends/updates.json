@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-07",
+  "en": "The home page shows our two groups of work by their marks, the ring with a G and the ring with a W: click one to go in. The Join us page offers the same two paths, Glance and Read, first. In the Study Workspace the furigana of the Kougo-yaku now starts switched off, with a note saying why: it comes from a volunteer text and has not yet been checked against the printed edition. A fault is fixed: pressing a step number in the Guided study no longer breaks the verse shown at the top.",
+  "ja": "ホームに、二つの取り組みのまとまりを印で示しました。輪の中に G と、輪の中に W です。押すとそれぞれに入れます。「参加する」のページにも、最初に「ひと目で」と「じっくり読む」の二つの道を置きました。スタディ・ワークスペースでは、口語訳のふりがなを初めは消してあります。理由も書きました。有志の電子テキストによるもので、印刷版とまだ照らし合わせていないためです。不具合も直しました。学びの手引きで段階の番号を押しても、上の節の表示が崩れなくなりました。"
+ },
+ {
+  "date": "2026-12-07",
   "en": "The home page is now short: what this is, two groups of work, how to contribute, and the join form. It offers two paths, Glance (the short walk) and Read (everything that was on the home page, now on its own page). The groups we work beside are named, FaithTech and Un-dark, and there is a link to our LinkedIn page.",
   "ja": "ホームを短くしました。これは何か、二つの取り組みのまとまり、参加のしかた、参加フォームだけです。「ひと目で」（短い案内）と「じっくり読む」（これまでホームにあった内容。別のページになりました）の二つの道を選べます。並んで働いている団体として FaithTech と Un-dark の名前を書き、LinkedIn のページへのリンクも加えました。"
  },

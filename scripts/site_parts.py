@@ -49,7 +49,8 @@ def copy_brand(site):
         shutil.copyfile(os.path.join(src, name), os.path.join(site, name))
     # the pages show the small-size export (oss-mark-sm, same drawing, a third of the bytes); the full files stay for
     # anyone who links to them
-    for name in ('oss-mark.svg', 'oss-mark-dark.svg', 'oss-mark-sm.svg', 'oss-mark-sm-dark.svg'):
+    # mark-g and mark-w: the ring with one letter, the marks of the two groups of work on the home page (2026-12-07)
+    for name in ('oss-mark.svg', 'oss-mark-dark.svg', 'oss-mark-sm.svg', 'oss-mark-sm-dark.svg', 'mark-g.svg', 'mark-g-dark.svg', 'mark-w.svg', 'mark-w-dark.svg'):
         shutil.copyfile(os.path.join(src, name), os.path.join(site, 'brand', name))
 
 

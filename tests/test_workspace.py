@@ -557,17 +557,19 @@ class Page(unittest.TestCase):
             page.fill("#cmdBox", typed)
             page.press("#cmdBox", "Enter")
             page.wait_for_function("w => { const s = WS.state; return s.book === w[0] && s.ch === w[1] && s.v === w[2]; }", arg=want)
-        page.wait_for_selector('.t-ja[data-verse="16"] rt')
+        page.wait_for_selector('.t-ja[data-verse="16"] rt', state="attached")  # the readings are in the page, hidden at first
         # grammar terms in Japanese
         page.click('.iw[data-g="3:16"]')
         page.wait_for_selector(".ws .rend, .ws .draft, .ws h2")
         self.assertRegex(page.inner_text(".ws"), "動詞|名詞|接続詞|副詞|冠詞|代名詞|前置詞|小辞|形容詞")
-        # furigana off and on
-        self.assertTrue(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display !== 'none'"))
-        page.click("#rail [data-ruby]")
+        # furigana starts off (2026-12-07: the 口語訳 readings are not yet checked against the printed edition), then on and off
         self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display"), "none")
         self.assertEqual(page.get_attribute("#rail [data-ruby]", "aria-pressed"), "false")
         page.click("#rail [data-ruby]")
+        self.assertTrue(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display !== 'none'"))
+        self.assertEqual(page.get_attribute("#rail [data-ruby]", "aria-pressed"), "true")
+        page.click("#rail [data-ruby]")
+        self.assertEqual(page.evaluate("getComputedStyle(document.querySelector('.t-ja rt')).display"), "none")
         # a Japanese word is looked for in the 口語訳 of the book in view, as written or as read
         page.fill("#cmdBox", "栄光")
         page.press("#cmdBox", "Enter")
