@@ -306,3 +306,19 @@ their last visit, until read; a first visit only remembers the latest entry). Th
 - A closed draft notice is never gone: its `ows-label-draft` chip stays in view, and pressing it opens the notice again.
 - The close button is drawn `--ctl` and touches as `--tap`; focus moves to the chip on close and back to the close
   button on reopen.
+
+## Pictures before words (2026-12-07)
+
+The owner of the group asked (2026-12-07) that the site be "a lot more image-based and visual ... less wordy but still have the same amount of good
+content". Three parts carry that on the home page; use them before writing a paragraph.
+
+- **Two products** (`ows-duo`): a list of two `ows-card` items, each with its mark (the ring with one letter) at 128
+  pixels, its name as the link, one line (`ows-tag`), and the detail inside `ows-more` ("What is inside"). The mark is a
+  second way into the same link, hidden from assistive technology so the link is not read twice.
+- **Path** (`ows-path`; `ows-steps` is the lesson list of the learning app): an ordered list of at most four steps, each a small one-colour drawing (`ows-pic`, drawn for
+  this site, `aria-hidden`), one bold word and a few more words. Use it only when the order is real.
+- **Find us** (`ows-social`): a list of buttons, each the other site's own mark (`ows-ic`, inline SVG, `aria-hidden`) and
+  its name as text, with an `aria-label` that says whose page opens. The marks are LinkedIn's and GitHub's; they are
+  black on the light theme and white on the dark one (`--other-mark`), never tinted or altered, and smaller than our own ring. A mark is never shown without its name beside it or an accessible name.
+
+Words that explain stay one step away (`ows-more`, or the Read page), never deleted.

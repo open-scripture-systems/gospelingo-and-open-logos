@@ -261,3 +261,29 @@ html:lang(ja) .ows-meter h3, html.owsja .ows-meter h3 { font-family: var(--displ
 
 /* ---- Larger text: the whole page is zoomed by the build's text-size rules; components only add room ---- */
 html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { line-height: 1.75; }
+
+/* ---- Pictures before words (2026-12-07): the home page and the footer ---- */
+/* Two products side by side, each a large mark over its name; one column on phones. */
+.ows-duo { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.ows-duo > .ows-card { display: grid; justify-items: center; text-align: center; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4); }
+.ows-duo .plogo { display: block; border-radius: 50%; } .ows-duo .plogo img { display: block; width: 128px; height: 128px; }
+.ows-duo h3 { margin: 0; font-size: var(--fs-lg); } .ows-duo p { margin: 0; }
+.ows-tag { font-size: var(--fs-md); }
+.ows-duo .ows-more { justify-self: stretch; text-align: left; } .ows-duo .ows-more > summary { justify-content: center; }
+.ows-duo .ows-more > p { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--ink-2); max-width: none; }
+@media (max-width: 600px) { .ows-duo { grid-template-columns: minmax(0, 1fr); } .ows-duo .plogo img { width: 96px; height: 96px; } }
+/* A short path of steps, each a small drawing, one word and a few more; the order is real, so it is an ordered list. */
+.ows-path { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); counter-reset: step; }
+.ows-path > li { display: grid; justify-items: center; text-align: center; gap: 2px; padding: var(--sp-3); border-top: 3px solid var(--brand); background: var(--sheet); border-radius: 0 0 var(--r-md) var(--r-md); }
+.ows-path b { font: 700 var(--fs-md) var(--display); } .ows-path b::before { counter-increment: step; content: counter(step) ". "; }
+.ows-path span { font-size: var(--fs-sm); color: var(--ink-2); }
+.ows-pic { display: block; color: var(--accent); }
+@media (max-width: 480px) { .ows-path { grid-template-columns: minmax(0, 1fr); } .ows-path > li { grid-template-columns: 40px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: var(--sp-3); align-items: center; } .ows-path .ows-pic { grid-row: span 2; } }
+/* Where to find us: the other site's own mark and its name, as buttons. Each mark is black on the light theme and white
+   on the dark one (--other-mark), which is what both owners ask for; never tinted, stretched or joined to another drawing.
+   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is the widely used outline of its mark; LinkedIn
+   asks sites to take the artwork from its own download page, which needs its terms accepted by the group's owner. */
+.ows-social { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ows-social .ows-btn, .ows-page .wrap .ows-social a.ows-btn { color: var(--ink); gap: var(--sp-2); }
+.ows-ic { display: block; flex: none; color: var(--other-mark); }
+.a2foot .ows-social { margin: 0; } .a2foot .ows-social a.ows-btn { min-height: var(--tap); padding: 0 var(--sp-2); border-color: transparent; background: none; color: inherit; }

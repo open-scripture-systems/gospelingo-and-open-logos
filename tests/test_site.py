@@ -24,33 +24,43 @@ class SiteTests(unittest.TestCase):
         self.assertLess(s.index('Free tools'), s.index('class="tool"'))
 
     def test_home_is_the_short_walk_and_offers_the_long_page(self):
-        # 2026-12-07: the home page is Glance (a short description, two groups, how to contribute, the form); the long text is read/
+        # 2026-12-07: the home page is Glance, told with pictures and few words; the long text is read/
         home, read = page(), page('read')
         body = home.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
         self.assertIn('<a class="ows-btn ows-btn-main" href="#glance">Glance: one minute</a><a class="ows-btn" href="./read/">Read: the whole story</a>', body)
         self.assertLess(body.index('href="#glance"'), body.index('id="glance"'))  # the choice comes first
-        self.assertEqual(body.count('<li class="ows-card">'), 2)  # two groups only
-        for href in ('./gospel-japanese/', './workshop/', './join/#form', './join/#propose', './sources/'):
+        self.assertEqual(body.count('<li class="ows-card">'), 2)  # two projects only
+        self.assertIn('id="projects"', body)
+        for href in ('./learn/', './workshop/', './join/#form', './join/#propose', './join/#roles', './sources/'):
             self.assertIn('href="%s"' % href, body, href)
         self.assertGreater(body.rindex('href="./read/"'), body.index('id="find"'))  # at its end it offers Read
+        # each project is shown by its mark (the ring with a G, the ring with a W), large, and the mark is a way into the same link
+        for letter, href, name in (('g', './learn/', 'Gospelingo'), ('w', './workshop/', 'Open Logos')):
+            self.assertIn('<a class="plogo" href="%s" tabindex="-1" aria-hidden="true">' % href, body)
+            self.assertIn('<img src="./brand/mark-%s.svg" width="128" height="128" alt=""' % letter, body)
+            self.assertIn('<h3><a href="%s">%s</a>' % (href, name), body)
+        self.assertEqual(body.count('<details class="ows-more"><summary>What is inside</summary>'), 2)  # the detail is one step away, not gone
+        self.assertEqual(body.count('<svg class="ows-pic"'), 3)  # the three steps are drawings with one word each
         for s in (body, read):  # the groups we work beside, and where else to find us
             self.assertIn('<a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>', s)  # Kentaro, 2026-12-07: "keep Undark on the site"
-            self.assertIn('<a href="https://www.linkedin.com/company/open-scripture-systems/">Open Scripture Systems on LinkedIn</a>', s)
+            # the other sites' own marks, each with its name as text and a name for screen readers
+            self.assertIn('href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic"', s)
+            self.assertIn('href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic"', s)
+            self.assertIn('<span>LinkedIn</span>', s)
+            self.assertIn('<span>GitHub</span>', s)
+        for folder in ('join', 'workshop', 'reader', 'sources'):  # and in the footer of every page
+            self.assertIn('aria-label="Open Scripture Systems on LinkedIn"', page(folder).split('<footer', 1)[1], folder)
         self.assertIn('href="../#glance"', read)
-        # the two groups are shown by their marks (the ring with a G, the ring with a W), each a way into the same link
-        for letter, href in (('g', './gospel-japanese/'), ('w', './workshop/')):
-            self.assertIn('<a class="plogo" href="%s" tabindex="-1" aria-hidden="true">' % href, body)
-            self.assertIn('<img src="./brand/mark-%s.svg" width="96" height="96" alt=""' % letter, body)
-            for name in ('mark-%s.svg' % letter, 'mark-%s-dark.svg' % letter):
-                with open(os.path.join(SITE, 'brand', name), encoding='utf8') as f:
-                    self.assertNotIn('ospelingo', f.read(), name)  # the working name is not public
+        seen = re.sub(r'<details.*?</details>|<svg.*?</svg>', ' ', body, flags=re.S)  # what a visitor reads without opening anything
+        words = len(re.sub(r'<[^>]+>', ' ', seen).split())
+        self.assertLess(words, 130, words)  # it was 250 before the pictures
+        for name in ('mark-g.svg', 'mark-g-dark.svg', 'mark-w.svg', 'mark-w-dark.svg'):
+            self.assertTrue(os.path.exists(os.path.join(SITE, 'brand', name)), name)
         # someone who arrives on Join us (the printed QR codes lead there) is offered the same two paths first
         join = page('join').split('<div class="wrap"', 1)[1]
         self.assertLess(join.index('href="../#glance"'), join.index('id="short"'))
         self.assertLess(join.index('href="../read/"'), join.index('id="short"'))
-        words = len(re.sub(r'<[^>]+>', ' ', body.split('id="glance"')[0]).split())
-        self.assertLess(words, 60, words)  # fewer words on the first screen
-        for word in ('Gospelingo', 'consult', 'Kentaro', 'Vadney', 'Acts 2', 'Acts2', 'Gracepoint', '@gmail', 'mailto:', '\u2014', '\u2013'):
+        for word in ('consult', 'Kentaro', 'Vadney', 'Acts 2', 'Acts2', 'Gracepoint', '@gmail', 'mailto:', '\u2014', '\u2013'):
             self.assertNotIn(word, body, word)
 
     def test_group_home_and_join_page_say_who_decides_and_name_no_person_or_church(self):
