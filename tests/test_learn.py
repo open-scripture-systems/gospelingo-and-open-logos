@@ -241,6 +241,62 @@ class TestPages(unittest.TestCase):
         self.assertIn('s.speak = function', ui)
         self.assertIn('quiet(', read('scripts', 'learn_walk.py'))
 
+    def test_manifest_is_whole_and_agrees_with_the_name_the_icons_and_the_tokens(self):
+        import struct
+        man = json.loads(learn_pack.manifest())
+        self.assertEqual((man['name'], man['short_name']), (learn_pack.NAME, learn_pack.NAME))
+        self.assertLessEqual(len(man['short_name']), 12)  # a home screen cuts a longer name
+        self.assertEqual((man['id'], man['start_url'], man['scope'], man['display']), ('./', './', './', 'standalone'))  # all inside /learn/
+        tokens = read('design', 'tokens.css')
+        light = tokens[tokens.index(':root {'):tokens.index('}', tokens.index(':root {'))]
+        self.assertEqual(man['background_color'], re.search(r'--paper:\s*(#[0-9a-f]{6})', light).group(1))
+        self.assertEqual(man['theme_color'], re.search(r'--brand:\s*(#[0-9a-f]{6})', light).group(1))
+        sizes = {}
+        for icon in man['icons']:
+            self.assertTrue(icon['src'].startswith('./') and icon['type'] == 'image/png', icon)
+            name = icon['src'][2:]
+            self.assertIn(name, learn_pack.ASSETS)  # the build copies it beside the page
+            with open(os.path.join(LEARN, name), 'rb') as f:
+                head = f.read(24)
+            self.assertEqual(head[:8], b'\x89PNG\r\n\x1a\n', name)
+            w, h = struct.unpack('>II', head[16:24])
+            self.assertEqual('%dx%d' % (w, h), icon['sizes'], name)  # the file is the size the manifest says
+            sizes.setdefault(icon['purpose'], set()).add(icon['sizes'])
+        self.assertEqual(sizes['any'], {'192x192', '512x512'})
+        self.assertIn('512x512', sizes['maskable'])
+        for name in ('apple-touch-icon.png', 'mark.svg', 'mark-dark.svg'):
+            self.assertTrue(os.path.exists(os.path.join(LEARN, name)), name)
+        for tag in ('<meta name="apple-mobile-web-app-capable" content="yes">', '<meta name="apple-mobile-web-app-title" content="__NAME__">', 'viewport-fit=cover', 'env(safe-area-inset-left'):
+            self.assertIn(tag, APP, tag)
+
+    def test_the_worker_keeps_only_the_app_and_has_a_version(self):
+        sw = read('frontends', 'learn', 'sw.js')
+        self.assertEqual(sw.count("var CACHE = 'ows-learn-__BUILD__';"), 1)  # the build puts a hash of the kept files here
+        files = re.findall(r"'(\.\.?/[^']*)'", re.search(r'var FILES = \[(.*?)\];', sw, flags=re.S).group(1))
+        outside = [f for f in files if not f.startswith('./')]
+        self.assertEqual(outside, ['../i18n/ja.json'])  # the one file outside /learn/: the Japanese strings of the shared header
+        for name in ('./', './check/', './wanakana.min.js', './manifest.webmanifest') + tuple('./' + a for a in learn_pack.ASSETS):
+            self.assertIn(name, files, name)  # every file the app needs offline is kept from the start
+        self.assertIn('url.origin !== self.location.origin', sw)  # nothing from another site is kept
+        self.assertIn("url.pathname.indexOf(SCOPE) !== 0 && !strings", sw)  # nothing of the rest of this site but the strings
+        self.assertIn("k.indexOf('ows-learn-') === 0 && k !== CACHE", sw)  # an older version's cache is thrown away, and only ours
+        self.assertNotIn('scope:', APP)  # the page registers ./sw.js with no wider scope, so the worker stays in /learn/
+        self.assertIn("navigator.serviceWorker.register('./sw.js')", APP)
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:  # the version follows the content: change a kept file and it changes
+            site = os.path.join(tmp, 'learn')
+            os.makedirs(os.path.join(site, 'check')); os.makedirs(os.path.join(tmp, 'i18n'))
+            for f in files:
+                path = os.path.normpath(os.path.join(site, f, 'index.html' if f.endswith('/') else ''))
+                with open(path, 'w', encoding='utf8') as out:
+                    out.write('one ' + f)
+            first = learn_pack.worker(site)
+            self.assertRegex(first, r"var CACHE = 'ows-learn-[0-9a-f]{12}';")
+            self.assertEqual(first, learn_pack.worker(site))
+            with open(os.path.join(site, 'check', 'index.html'), 'w', encoding='utf8') as out:
+                out.write('two')
+            self.assertNotEqual(first, learn_pack.worker(site))
+
     def test_filled_pages_hold_the_data_and_nothing_is_left_to_fill(self):
         for src, page in ((APP, 'app'), (CHECK, 'check')):
             s = learn_pack.fill(src, page)
@@ -285,6 +341,7 @@ class TestPages(unittest.TestCase):
         self.assertIn('<link rel="manifest" href="./manifest.webmanifest">', s)
         self.assertNotIn('/site.webmanifest', s)
         self.assertIn('<link rel="apple-touch-icon" href="./apple-touch-icon.png">', s)
+        self.assertRegex(read('site', 'learn', 'sw.js'), r"var CACHE = 'ows-learn-[0-9a-f]{12}';")  # the built worker carries its version
         for name in ('manifest.webmanifest', 'sw.js', 'wanakana.min.js') + learn_pack.ASSETS:
             self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'learn', name)), name)
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'ja', 'learn', 'check', 'index.html')))

@@ -13,7 +13,7 @@ checked (text, readings or meanings), so everything made from them is a draft: R
 
     python3 scripts/learn_pack.py     print a count of what the data holds
 """
-import json, os, re
+import hashlib, json, os, re
 
 import check_lessons  # WHO: what counts as a mark in checked_by (a role with a number, lessons/README.md)
 import lesson_pack
@@ -230,9 +230,25 @@ def manifest():
     """The web app manifest of /learn/ (installable, opens on its own). The colors are the paper and navy of design/tokens.css;
     the icons are the app's own (the Open Scripture Systems ring with a G), beside the page."""
     icon = lambda size, purpose='any': {'src': './icon-%s.png' % size, 'sizes': '%s' % size.split('-')[0] + 'x' + size.split('-')[0], 'type': 'image/png', 'purpose': purpose}
-    return json.dumps({'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in Japanese. Free, no account. A draft.',
+    return json.dumps({'id': './', 'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in Japanese. Free, no account. A draft.',
                        'start_url': './', 'scope': './', 'display': 'standalone', 'lang': 'en', 'background_color': '#f3f1f1', 'theme_color': '#1f3a5f',
                        'icons': [icon('192'), icon('512'), icon('512-maskable', 'maskable')]}, ensure_ascii=False, indent=1) + '\n'
+
+
+def worker(site_learn):
+    """The service worker for a built site: frontends/learn/sw.js with a version in its cache name. The version is a hash of
+    the files the worker keeps (FILES in sw.js), read from the built folder, so every release that changes the app changes
+    the worker, and the browser then replaces the whole cache. Call it after both pages are built."""
+    with open(os.path.join(ROOT, 'frontends', 'learn', 'sw.js'), encoding='utf8') as f:
+        s = f.read()
+    assert s.count('__BUILD__') == 1
+    files = re.findall(r"'(\.\.?/[^']*)'", re.search(r'var FILES = \[(.*?)\];', s, flags=re.S).group(1))
+    h = hashlib.sha256(s.encode())
+    for name in files:
+        path = os.path.normpath(os.path.join(site_learn, name, 'index.html' if name.endswith('/') else ''))
+        with open(path, 'rb') as f:
+            h.update(name.encode() + b'\0' + f.read())
+    return s.replace('__BUILD__', h.hexdigest()[:12])
 
 
 # The files that go beside the page: the app's icons and its mark in light and dark.

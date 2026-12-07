@@ -560,7 +560,6 @@ def main():
             for name in learn_pack.ASSETS:  # the app's icons and mark
                 shutil.copy(os.path.join(F, 'learn', name), os.path.join(SITE, folder, name))
             open(os.path.join(SITE, folder, 'manifest.webmanifest'), 'w', encoding='utf8').write(learn_pack.manifest())
-            shutil.copy(os.path.join(F, 'learn', 'sw.js'), os.path.join(SITE, folder, 'sw.js'))
         if folder in ('gospel-japanese', 'learn'):
             shutil.copy(os.path.join(F, 'workspace', 'vendor', 'wanakana', 'wanakana.min.js'), os.path.join(SITE, folder, 'wanakana.min.js'))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer
@@ -605,6 +604,9 @@ def main():
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
     if with_ws:
         site_parts.build_workspace(SITE, draft, preview, ja)
+    # The learning app's service worker, last: its version is a hash of the built files it keeps (both pages, the Japanese strings)
+    with open(os.path.join(SITE, 'learn', 'sw.js'), 'w', encoding='utf8') as f:
+        f.write(learn_pack.worker(os.path.join(SITE, 'learn')))
     site_parts.copy_brand(SITE)
     site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE), with_ws, draft, ja)
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))

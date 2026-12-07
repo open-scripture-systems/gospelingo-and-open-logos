@@ -19,3 +19,38 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
   (`?word=`) or a shared study, not a verse.
 - **Fill the gap in romaji or hiragana**: where a word is read differently inside its piece, the whole piece is the gap.
 - **Voice memos cannot be sent yet.** The form address in `check.json` is empty.
+
+## Installing the app and using it offline (checked 2026-12-07)
+
+How it was checked: `scripts/learn_pwa_check.py`, a silent headless desktop Chromium, against the live site over https
+and against a build served from this computer. **No real phone and no simulator was used.** Nothing below says how it
+behaves on an iPhone or an Android phone; that is still to be tried by a person.
+
+What was seen:
+- The service worker registers, activates and controls `/learn/` and `/learn/check/`. Its scope is `/learn/`; the site
+  home is not controlled by it.
+- Chromium reports no manifest errors and no installability errors. Name and short name are the app's name, the start
+  address and scope are `/learn/`, display is standalone, icons 192 and 512 plus a maskable 512, colors from the tokens.
+- Offline, both pages load in English and in Japanese, and the whole of Reading lesson 1 can be done and is saved.
+- A new release replaces the cache: the worker's cache name carries a hash of the files it keeps, written by the build.
+  Checked on a local build by changing the page and the worker as a release would (`--update`): the first load online
+  shows the new page, the old cache is gone, and offline the new page comes back.
+
+Found on the live site and changed here: the first worker did not keep `icon-512.png`, `icon-512-maskable.png` or
+`apple-touch-icon.png`, kept the Japanese strings of the header only after a second visit, and had a fixed cache name.
+It did not serve a stale page (it asked the network first), but it never cleared anything.
+
+What does not work offline, or was not tried:
+- **Web fonts.** The site loads its fonts from Google Fonts. The worker does not keep files from another host, so
+  offline the browser uses its own copy if it has one and the device's fonts if not. The page stands either way.
+- **The group's mark in the shared header and footer** (`/brand/oss-mark-sm.svg`) is outside `/learn/` and is not kept;
+  offline it can be missing.
+- **Sending** a suggestion or a checker's mark needs the network (the feedback form is at Google). Offline the form
+  says it could not send and keeps the text. Not tried: no test sends anything to the live form.
+- **The device voice** offline depends on the device; headless Chromium cannot tell.
+- **iOS.** The pages have an apple-touch-icon, `apple-mobile-web-app-capable`, a title and a status bar style, and
+  `viewport-fit=cover` with safe-area insets at the left and right. Whether "Add to Home Screen" on an iPhone opens it
+  on its own, keeps it offline and shows the right icon was not tried. The bottom safe-area inset is not handled
+  apart from the page's own bottom padding.
+- **Android install prompt** and the installed window were not tried on a phone.
+- Speaking lessons, Translating and the verifier's recording were not walked offline; they use the same page and data.

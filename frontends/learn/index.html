@@ -1,6 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__NAME__</title>
+<!-- added to a phone's home screen it opens on its own, without the browser's bars (the manifest says the same for other browsers) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="__NAME__">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* Layout of the learning app only. Colors, type and sizes come from design/tokens.css; buttons, cards and the learning
    parts (ows-track, ows-steps, ows-choice, ows-tiles, ows-progress, ows-meter, ows-state, ows-result) from
@@ -728,6 +733,7 @@ __COMMON__
   route();
 
   /* lessons work offline once the page has been opened: a small service worker for this folder only (sw.js) */
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(function () {});
+  /* on https only, so a preview on this computer is never kept; ?sw=test turns it on there for scripts/learn_pwa_check.py */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=test\b/.test(location.search))) navigator.serviceWorker.register('./sw.js').catch(function () {});
 })();
 </script>
