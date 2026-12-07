@@ -34,7 +34,9 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="%s"' % href, body, href)
         self.assertGreater(body.rindex('href="./read/"'), body.index('id="find"'))  # at its end it offers Read
         for s in (body, read):  # the groups we work beside, and where else to find us
-            self.assertIn('<a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>', s)
+            self.assertIn('<a href="https://faithtech.com">FaithTech</a>', s)
+            # another group is named only after it has said yes (Un-dark was named for a few hours on 2026-12-07, then taken off)
+            self.assertNotIn('un-dark', s.lower())
             self.assertIn('<a href="https://www.linkedin.com/company/open-scripture-systems/">Open Scripture Systems on LinkedIn</a>', s)
         self.assertIn('href="../#glance"', read)
         # the two groups are shown by their marks (the ring with a G, the ring with a W), each a way into the same link
@@ -86,7 +88,7 @@ class SiteTests(unittest.TestCase):
         self.assertLess(body.index('>Vision<'), body.index('>Mission<'))  # vision first, then mission
         self.assertIn('<a href="https://faithtech.com">FaithTech</a>', body)
         self.assertNotIn('Our vision: to bring to Japan', body)  # that paragraph is the Workshop's intro now
-        self.assertIn('The Word of God Workshop is here to bring to Japan', shelf)
+        self.assertIn('Open Logos is here to bring to Japan', shelf)
         self.assertLess(body.index(first), body.index('class="ows-btn'))  # the statement comes before any button
         self.assertEqual(body.count('class="ows-statement"'), 1)
         self.assertEqual(body.count('<li class="ows-card">'), 6)  # with Gospel Japanese (2026-12-01)
@@ -110,11 +112,14 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="form"', page('join'))
         for word in ('partner', 'Advised by', 'advisor', 'Michael'):
             self.assertNotIn(word, body, word)
-        # "Logos for Japan" is quoted and said to be a comparison, on the home page and on the Study Workspace card
+        # 2026-12-07: the product is named Open Logos. "Logos for Japan" would read as a second name, so it is gone, and the
+        # line that says we are not that company stands near the name, on the long page and on the product's own page
         for s in (home, shelf):
-            self.assertIn('“Logos for Japan”', s)
-            self.assertIn('is only a comparison', s)
-            self.assertIn('We are not affiliated with Logos Bible Software', s)
+            self.assertNotIn('Logos for Japan', s)
+            self.assertIn('not affiliated with Logos Bible Software or Faithlife', s)
+            self.assertNotIn('Word of God Workshop</a>', s)
+        self.assertIn('<h1>Open Logos</h1>', shelf)
+        self.assertIn('Formerly Word of God Workshop, and before that Open Word Study.', shelf)
 
     def test_revival_page_gives_a_source_for_each_claim_and_says_its_limits(self):
         s = page('revival')
@@ -278,7 +283,7 @@ class SiteTests(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(SITE, 'demo')))
 
     def test_home_demo_videos_never_autoplay_and_files_exist(self):
-        s = page('workshop')  # the videos sit on the Word of God Workshop page; the site root is the group home
+        s = page('workshop')  # the videos sit on the Open Logos page; the site root is the group home
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
@@ -625,7 +630,7 @@ class LatinSearchTests(unittest.TestCase):
             self.assertEqual(s.count('<link rel="canonical" href="%s">' % url), 1, folder)
             self.assertIn('hreflang="ja" href="%s?lang=ja"' % url, s, folder)
             self.assertIn('application/ld+json', s, folder)
-            self.assertIn({'': 'Open Scripture Systems | ', 'workshop': 'Word of God Workshop | ', 'join': ' | Open Scripture Systems'}.get(folder, ' | Word of God Workshop'), re.search(r'<title>(.*?)</title>', s).group(1), folder)
+            self.assertIn({'': 'Open Scripture Systems | ', 'workshop': 'Open Logos | ', 'join': ' | Open Scripture Systems'}.get(folder, ' | Open Logos'), re.search(r'<title>(.*?)</title>', s).group(1), folder)
             if folder != 'workspace':  # its description depends on the build (which Japanese text, draft links or not)
                 self.assertIn(site_parts.DESCRIBE_JA[folder], s, folder)
             self.assertNotIn('noindex', s, folder)

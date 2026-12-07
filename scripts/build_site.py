@@ -78,7 +78,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 CONTROLS = site_parts.CONTROLS
 TEXT_BUTTON = CONTROLS
 # One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
-BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Word of God Workshop</span>' + site_parts.WS_LINK +
+BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Open Logos</span>' + site_parts.WS_LINK +
        '<span>Free Bible study tools from open data</span></div>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 # The group's own pages (the home page is the site root, Join us is join/): the group's name, not the workshop's
@@ -316,7 +316,7 @@ TEXT_JS = """<script>
 """
 FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
-        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Word of God Workshop (みことば工房), by Open Scripture Systems</span></p></footer>\n')
+        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>\n')
 
 
 def gospel_japanese(s, kougo=True):
@@ -365,8 +365,8 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'reader': 'Read the Bible in English with the Greek or Hebrew word under each English word. No Greek or Hebrew needed.',
     'compare': 'See how three open English translations say the same New Testament verse, and trace differences back to the Greek.',
     'factbook': 'The people, places and things the New Testament names, with every mention.',
-    'updates': 'What has been added or changed on Word of God Workshop, newest first.',
-    'sources': 'Every dataset behind Word of God Workshop, with its licence and how it was changed.',
+    'updates': 'What has been added or changed on Open Logos, newest first.',
+    'sources': 'Every dataset behind Open Logos, with its licence and how it was changed.',
 }
 ERROR = """<script>
 addEventListener('error', function (e) {
