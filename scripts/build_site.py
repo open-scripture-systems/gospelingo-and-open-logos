@@ -337,7 +337,7 @@ LAB = (('lab', 'lab'), ('lab-benchmark', 'lab/translation-benchmark'), ('lab-sys
 # controls and footer as the group's pages. The design system's live examples are published at /design/.
 OTHER_PAGES = (('design/gallery.html', 'design'), ('frontends/gospel-japanese/index.html', 'gospel-japanese'),
                ('frontends/home/revival.html', 'revival'), ('frontends/home/why.html', 'why'), ('frontends/home/languages.html', 'languages'),
-               ('frontends/home/lessons.html', 'lessons'), ('frontends/home/read.html', 'read')) + tuple((None, f) for f in dialect_pages.PAGES)  # made from the runs' hand-over files
+               ('frontends/home/lessons.html', 'lessons'), ('frontends/home/read.html', 'read'), ('frontends/home/tract.html', 'tract')) + tuple((None, f) for f in dialect_pages.PAGES)  # made from the runs' hand-over files
 DESCRIBE = {  # folder -> what the page says when the link is shared
     '': 'Opening up Scripture, for any language. We help everyday Christians open it up for a language, a culture, a church or one person\'s ministry, beside the translations that churches trust. Free and open. We began with Japanese.',
     'workshop': 'Free Bible word study tools for Greek and Hebrew. No account, no cost. Every source and its licence is listed on the sources page.',
@@ -345,6 +345,7 @@ DESCRIBE = {  # folder -> what the page says when the link is shared
     'design': 'The design system of Open Scripture Systems: colors, type, header controls and the parts every page is built from.',
     'gospel-japanese': 'Short daily lessons for English speakers with no Japanese: the phrases, Bible verses and questions of a first conversation about Jesus with a Japanese friend. Free, no account. A draft.',
     'languages': 'Scripture in the words people speak at home: local languages and dialects, where each one stands, how a text is made and checked, and how to propose one. A beginning: two machine drafts of one passage, which nobody has checked.',
+    'tract': 'A free card to give a new friend: the good news of Jesus with Bible verses on the front, a type matchup chart for a mobile creature-battle game on the back. Japanese and English, business card and postcard sizes. Not for sale.',
     'lessons': 'How to write short gospel lessons in your language for English speakers: what to write, where Bible verses come from, who checks them, and how to propose them. No programming. Today there is one set, Gospel Japanese, a draft.',
     'languages/nagoya': 'A first draft of John 3:14-21 in the Nagoya dialect of Japanese, made by a computer. No person has checked it, and it is not Scripture. Please tell us what is wrong.',
     'languages/mikawa': 'A first draft of John 3:14-21 in the West Mikawa dialect of Japanese, made by a computer. No person has checked it, and it is not Scripture. Please tell us what is wrong.',
@@ -508,7 +509,7 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
             s = gospel_japanese(s, ja == 'kougo')
-        elif folder in ('revival', 'why', 'languages', 'lessons') or folder in dialect_pages.PAGES:  # plain text with links to its sources; nothing to fill in
+        elif folder in ('revival', 'why', 'languages', 'lessons', 'tract') or folder in dialect_pages.PAGES:  # plain text with links to its sources; nothing to fill in
             pass
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
             assert 'Under construction, beta' in s, plain
@@ -537,6 +538,8 @@ def main():
         os.makedirs(os.path.join(SITE, folder), exist_ok=True)
         open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
         print('%-12s %8d bytes' % (folder or '(home)', len(s.encode())))
+        if folder == 'tract':  # the card files (scripts/build_tract.py)
+            shutil.copytree(os.path.join(F, 'tract', 'cards'), os.path.join(SITE, folder, 'cards'))
         if folder == 'gospel-japanese':
             shutil.copy(os.path.join(F, 'workspace', 'vendor', 'wanakana', 'wanakana.min.js'), os.path.join(SITE, folder, 'wanakana.min.js'))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer

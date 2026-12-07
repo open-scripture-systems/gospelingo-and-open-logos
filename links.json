@@ -65,7 +65,9 @@
   "ja/languages/nagoya/",
   "ja/languages/mikawa/",
   "read/",
-  "ja/read/"
+  "ja/read/",
+  "tract/",
+  "ja/tract/"
  ],
  "not_live_yet": [],
  "artifacts": [

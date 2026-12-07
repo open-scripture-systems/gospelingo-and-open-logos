@@ -1,0 +1,83 @@
+{
+ "about": "The gospel text printed on the front of the tract card, as Kentaro approved it on 2026-12-06 (commit e485453, the four steps with the lordship lines in step 4 and the prayer). Verses are quoted unaltered: Kougo-yaku 1954/1955 (Japanese, ruby removed) and the Berean Standard Bible (English). tests/test_tract.py checks every verse against its source and every card against this file.",
+ "ja": {
+  "steps": [
+   {
+    "heading": "神さまは、あなたを愛しています",
+    "body": "神さまは、世界とわたしたちを造った方です。そして、わたしたち一人ひとりを大切に思っています。",
+    "ref": "John.3.16",
+    "ref_label": "ヨハネ3:16",
+    "verse": "神はそのひとり子を賜わったほどに、この世を愛して下さった。それは御子を信じる者がひとりも滅びないで、永遠の命を得るためである。",
+    "cite": "ヨハネによる福音書 3:16、口語訳"
+   },
+   {
+    "heading": "けれども、罪がわたしたちを神さまから離しています",
+    "body": "聖書の言う「罪」は、法律を破ることだけではありません。神さまに背を向けて、自分中心に生きることです。だれにでもあります。罪は神さまとの関係をこわし、死をもたらします。",
+    "ref": "Rom.6.23",
+    "ref_label": "ローマ6:23",
+    "verse": "罪の支払う報酬は死である。しかし神の賜物は、わたしたちの主キリスト・イエスにおける永遠のいのちである。",
+    "cite": "ローマ人への手紙 6:23、口語訳"
+   },
+   {
+    "heading": "イエスさまが、わたしたちの代わりに死んで、よみがえりました",
+    "body": "神の子イエスさまは、わたしたちの罪のために十字架で死にました。そして葬られ、三日目によみがえりました（コリント人への第一の手紙 15:3-4）。",
+    "ref": "Rom.5.8",
+    "ref_label": "ローマ5:8 / Iコリント15:3-4",
+    "verse": "しかし、まだ罪人であった時、わたしたちのためにキリストが死んで下さったことによって、神はわたしたちに対する愛を示されたのである。",
+    "cite": "ローマ人への手紙 5:8、口語訳"
+   },
+   {
+    "heading": "イエスさまを信じる人は、ゆるされて、永遠のいのちを受けます",
+    "body": "これは、がんばって手に入れるものではありません。神さまからの贈り物です。イエスさまを救い主として信じる、人生の主としてお従いするなら、だれでも受け取ることができます。",
+    "ref": "Rom.10.9",
+    "ref_label": "ローマ10:9",
+    "verse": "すなわち、自分の口で、イエスは主であると告白し、自分の心で、神が死人の中からイエスをよみがえらせたと信じるなら、あなたは救われる。",
+    "cite": "ローマ人への手紙 10:9、口語訳"
+   }
+  ],
+  "prayer": "神さま、わたしは神さまに背を向けて生きてきました。イエスさまがわたしのために死んで、よみがえってくださったことを信じます。わたしの罪をゆるしてください。これからはイエスさまを主として従います。これからの人生を導いてください。イエスさまのお名前で祈ります。アーメン。",
+  "title": "よい知らせ",
+  "last": "もっと知りたいときは、このカードをくれた人に聞いてください。",
+  "bible": "聖句：口語訳（1954/1955年、日本聖書協会）。著作権の保護期間が終了しています。"
+ },
+ "en": {
+  "steps": [
+   {
+    "heading": "God loves you",
+    "body": "God made the world and us. He cares about each one of us.",
+    "ref": "John.3.16",
+    "ref_label": "John 3:16",
+    "verse": "For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.",
+    "cite": "John 3:16, Berean Standard Bible"
+   },
+   {
+    "heading": "But sin keeps us apart from God",
+    "body": "In the Bible, sin is more than breaking the law. It is turning our back on God and living for ourselves. Everyone does. Sin breaks our relationship with God and brings death.",
+    "ref": "Rom.6.23",
+    "ref_label": "Romans 6:23",
+    "verse": "For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.",
+    "cite": "Romans 6:23, Berean Standard Bible"
+   },
+   {
+    "heading": "Jesus died in our place and rose again",
+    "body": "Jesus, the Son of God, died on the cross for our sins. He was buried, and on the third day he rose again (1 Corinthians 15:3-4).",
+    "ref": "Rom.5.8",
+    "ref_label": "Romans 5:8 / 1 Corinthians 15:3-4",
+    "verse": "But God proves His love for us in this: While we were still sinners, Christ died for us.",
+    "cite": "Romans 5:8, Berean Standard Bible"
+   },
+   {
+    "heading": "Whoever believes in Jesus is forgiven and receives eternal life",
+    "body": "We cannot earn it. It is a gift from God. Anyone who trusts Jesus as their Savior and follows him as Lord can receive it.",
+    "ref": "Rom.10.9",
+    "ref_label": "Romans 10:9",
+    "verse": "that if you confess with your mouth, “Jesus is Lord,” and believe in your heart that God raised Him from the dead, you will be saved.",
+    "cite": "Romans 10:9, Berean Standard Bible"
+   }
+  ],
+  "prayer": "God, I have lived with my back turned to you. I believe that Jesus died for me and rose again. Please forgive my sins. From now on I will follow Jesus as Lord. Please lead my life from now on. I pray in Jesus' name. Amen.",
+  "title": "The good news",
+  "last": "If you want to know more, ask the person who gave you this card.",
+  "bible": "Scripture: the Berean Standard Bible (BSB), public domain."
+ }
+}

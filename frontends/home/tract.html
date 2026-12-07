@@ -1,0 +1,89 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A card for a new friend</title>
+<style>
+/* Layout: one reading page for a Christian who plays a mobile creature-battle game and wants a card to give new friends.
+   What the card is, the files, how to print, where the facts come from. Both languages are in the page (ows-en, ows-ja).
+   The card names no game, company, character or logo; neither does this page (tests/test_tract.py checks both).
+   The files are made by scripts/build_tract.py and copied to tract/cards/ by build_site.py. */
+* { box-sizing: border-box; }
+.crumb { font-size: var(--fs-sm); }
+h1 { margin: var(--sp-3) 0 0; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); margin-top: var(--sp-4); max-width: var(--col-max); }
+.pair figure { margin: 0; }
+.pair img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); }
+.pair figcaption { font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--sp-2); }
+ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measure); display: grid; gap: var(--sp-2); }
+</style>
+
+<body class="ows-page">
+<div class="wrap">
+  <p class="crumb"><a href="../">Open Scripture Systems</a></p>
+
+  <div class="ows-en">
+    <h1>A card for a new friend</h1>
+    <p class="ows-lede">For Christians who play a mobile game where creatures battle by type. Give this card to a friend you meet at a play day. The front tells the good news of Jesus in four short steps, with the Bible verses. The back has a type matchup chart they can use in the game. There is no link or code on the card: it is a gift, and the conversation is with you.</p>
+  </div>
+  <div class="ows-ja" lang="ja">
+    <h1>新しい友だちに渡すカード</h1>
+    <p class="ows-lede">タイプで戦うモンスターのスマホゲームをしているクリスチャンのためのカードです。イベントの日に会った友だちに渡してください。表には、イエスさまの「よい知らせ」を4つにまとめ、聖句と一緒にのせています。裏には、ゲームで使えるタイプ相性表があります。カードにはリンクも QR コードもありません。贈り物として渡し、続きはあなたとの会話で。</p>
+  </div>
+
+  <div class="pair">
+    <figure><img src="cards/card-meishi-ja-front.png" width="1075" height="650" alt="Card front: the title よい知らせ (good news), the four steps of the good news with their Bible references, and a line asking the reader to talk with the person who gave the card." loading="lazy"><figcaption><span class="ows-en">Front, business card size, Japanese</span><span class="ows-ja" lang="ja">表（名刺サイズ、日本語）</span></figcaption></figure>
+    <figure><img src="cards/card-meishi-ja-back.png" width="1075" height="650" alt="Card back: each attack type and the types it is strong against." loading="lazy"><figcaption><span class="ows-en">Back, business card size, Japanese</span><span class="ows-ja" lang="ja">裏（名刺サイズ、日本語）</span></figcaption></figure>
+  </div>
+
+  <div class="ows-en">
+    <h2>The files</h2>
+    <p>Each PDF has two pages: page 1 is the front, page 2 is the back. The PNG files are 300 dpi, one per side.</p>
+    <div class="ows-table-wrap"><table class="ows-table">
+      <caption>Cards to print</caption>
+      <thead><tr><th scope="col">Size</th><th scope="col">Japanese</th><th scope="col">English</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Business card, 91 × 55 mm</th><td><a href="cards/card-meishi-ja.pdf">PDF</a>, <a href="cards/card-meishi-ja-front.png">front PNG</a>, <a href="cards/card-meishi-ja-back.png">back PNG</a></td><td><a href="cards/card-meishi-en.pdf">PDF</a>, <a href="cards/card-meishi-en-front.png">front PNG</a>, <a href="cards/card-meishi-en-back.png">back PNG</a></td></tr>
+        <tr><th scope="row">Postcard, 148 × 100 mm, full chart</th><td><a href="cards/card-hagaki-ja.pdf">PDF</a>, <a href="cards/card-hagaki-ja-front.png">front PNG</a>, <a href="cards/card-hagaki-ja-back.png">back PNG</a></td><td><a href="cards/card-hagaki-en.pdf">PDF</a>, <a href="cards/card-hagaki-en-front.png">front PNG</a>, <a href="cards/card-hagaki-en-back.png">back PNG</a></td></tr>
+      </tbody>
+    </table></div>
+    <h2>Printing</h2>
+    <ul class="facts">
+      <li>Print on both sides. Check that the front and the back are the same way up.</li>
+      <li>The card is white to the edge, so a print shop needs no bleed.</li>
+      <li>The business card front has the four steps with their Bible references and a sentence on receiving the gift by trusting Jesus as Savior and following him as Lord. The postcard front quotes the four verses in full and has a prayer. The business card back lists each attack type and the types it is strong against. The postcard back has the whole chart, with the weak and very weak matchups too.</li>
+      <li>Free to print and give away. Please do not sell it.</li>
+    </ul>
+    <h2>Where the facts come from</h2>
+    <ul class="facts">
+      <li>The type chart comes from the open <a href="https://github.com/PokeAPI/pokeapi">PokeAPI</a> type table (BSD 3-Clause licence). The multipliers (1.6, 0.625 and 0.39) are the ones the mobile game uses; they are facts about the game, written into our code.</li>
+      <li>The card uses no game name, logo, character, official icon or official colors. It is not affiliated with any game company.</li>
+      <li>The Bible verses on the card are quoted unaltered: the 口語訳 (Kougo-yaku, 1954/1955) in Japanese and the Berean Standard Bible in English. See <a href="../sources/">sources</a>.</li>
+      <li>Font: BIZ UDPGothic (SIL Open Font License). Japanese line breaks: BudouX (Google, Apache 2.0).</li>
+    </ul>
+  </div>
+  <div class="ows-ja" lang="ja">
+    <h2>ファイル</h2>
+    <p>PDF は2ページです。1ページ目が表、2ページ目が裏です。PNG は 300 dpi で、表と裏が別のファイルです。</p>
+    <div class="ows-table-wrap"><table class="ows-table">
+      <caption>印刷用のカード</caption>
+      <thead><tr><th scope="col">サイズ</th><th scope="col">日本語</th><th scope="col">英語</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">名刺（91 × 55 mm）</th><td><a href="cards/card-meishi-ja.pdf">PDF</a>、<a href="cards/card-meishi-ja-front.png">表 PNG</a>、<a href="cards/card-meishi-ja-back.png">裏 PNG</a></td><td><a href="cards/card-meishi-en.pdf">PDF</a>、<a href="cards/card-meishi-en-front.png">表 PNG</a>、<a href="cards/card-meishi-en-back.png">裏 PNG</a></td></tr>
+        <tr><th scope="row">はがき（148 × 100 mm、全体の表）</th><td><a href="cards/card-hagaki-ja.pdf">PDF</a>、<a href="cards/card-hagaki-ja-front.png">表 PNG</a>、<a href="cards/card-hagaki-ja-back.png">裏 PNG</a></td><td><a href="cards/card-hagaki-en.pdf">PDF</a>、<a href="cards/card-hagaki-en-front.png">表 PNG</a>、<a href="cards/card-hagaki-en-back.png">裏 PNG</a></td></tr>
+      </tbody>
+    </table></div>
+    <h2>印刷のしかた</h2>
+    <ul class="facts">
+      <li>両面に印刷します。表と裏の上下の向きがそろっているか確かめてください。</li>
+      <li>白地で、ふちまで色がないので、印刷所での塗り足しはいりません。</li>
+      <li>名刺の表は、4つのステップと聖句の箇所、そしてイエスさまを救い主として信じ、主としてお従いする人が受け取る贈り物についての一文です。はがきの表は、4つの聖句をそのまま引用し、祈りの例ものせています。名刺の裏は、こうげきのタイプごとに、よく効く相手を並べています。はがきの裏は、いまひとつの相手と、ほとんど効かない相手も入った全体の表です。</li>
+      <li>自由に印刷して配ってください。販売はしないでください。</li>
+    </ul>
+    <h2>情報の出典</h2>
+    <ul class="facts">
+      <li>タイプ相性は、公開されている <a href="https://github.com/PokeAPI/pokeapi">PokeAPI</a> のタイプ表（BSD 3-Clause ライセンス）から作りました。倍率（1.6、0.625、0.39）はスマホゲームで使われている値で、ゲームについての事実としてコードに書いています。</li>
+      <li>ゲームの名前、ロゴ、キャラクター、公式のアイコンや色は使っていません。どのゲーム会社とも関係ありません。</li>
+      <li>カードの聖句は、日本語は口語訳（1954/1955年）、英語は Berean Standard Bible を、そのまま引用しています。<a href="../sources/">出典</a>を見てください。</li>
+      <li>フォント：BIZ UDPゴシック（SIL Open Font License）。日本語の改行位置：BudouX（Google、Apache 2.0）。</li>
+    </ul>
+  </div>
+</div>
