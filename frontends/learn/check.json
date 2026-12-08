@@ -1,5 +1,6 @@
 {
- "_readme": "Where a checker sends a voice memo from the verifier page (/learn/check/): a Google Form with a file upload, which makes Google ask the checker to sign in and records their address. voice_form is the form's viewform address; item_entry is the name of its question for the item id (like entry.123456), so the form opens with the id filled in. Leave voice_form empty while the form does not exist: the page then says that sending recordings is not open yet, and marks and comments still go as text through the feedback form.",
+ "_readme": "Where a checker sends a voice memo from the verifier page (/learn/check/): a Google Form with a file upload, which makes Google ask the checker to sign in and records their address. voice_form is the form's viewform address. item_entry is the name of its question for the item id (like entry.123456), and language_entry the name of its question for the item's language, filled with the English name of the language (Japanese or Urdu). The form then opens with both filled in; a name that is not entry.<digits> is left out. Leave voice_form empty while the form does not exist: the page then says that sending recordings is not open yet, and marks and comments still go as text through the feedback form. For Urdu items the page shows the safety note of the languages page above the send buttons, and the way with no sign-in (the feedback form, or copying the text) comes before this form.",
  "voice_form": "",
- "item_entry": ""
+ "item_entry": "",
+ "language_entry": ""
 }

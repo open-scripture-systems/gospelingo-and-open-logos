@@ -16,7 +16,9 @@ window.owsLearn = (function () {
     sentPanel: ['The feedback form is open with your text in it. Read it, then press Send there.', 'ご意見フォームに文面を入れて開きました。確かめてから、フォームの「送信」を押してください。'],
     copied: ['The feedback form is not connected in this copy of the site, so nothing was sent. Your text was copied; it is also in the box below.', 'このサイトの写しにはご意見フォームがつながっていないため、送信されていません。文面をコピーしました。下の枠にもあります。'],
     notCopied: ['The feedback form is not connected in this copy of the site, so nothing was sent. Your text is in the box below; copy it from there.', 'このサイトの写しにはご意見フォームがつながっていないため、送信されていません。文面は下の枠にあります。そこからコピーしてください。'],
-    yourText: ['Your text', 'あなたの文面']
+    yourText: ['Your text', 'あなたの文面'],
+    kept: ['Copied. Nothing was sent. Your text is also in the box below.', 'コピーしました。何も送信されていません。下の枠にも文面があります。'],
+    notKept: ['Nothing was sent. Your text is in the box below; copy it from there.', '何も送信されていません。文面は下の枠にあります。そこからコピーしてください。']
   };
   function T(k) { return S[k][JA ? 1 : 0]; }
   function B(o) { return o ? o[JA ? 'ja' : 'en'] : ''; }
@@ -115,15 +117,30 @@ window.owsLearn = (function () {
       if (out) out.innerHTML = '<p role="status">' + T('sentPanel') + '</p>';
       return 'panel';
     }
-    function show(ok) {
+    keep(text, out, 'copied', 'notCopied');
+    return 'copy';
+  }
+  /* ---------- copy a text and show it, sending nothing: the way that needs no form and no sign-in at all ---------- */
+  function keep(text, out, ok, no) {
+    function show(done) {
       if (!out) return;
-      out.innerHTML = '<p role="status">' + T(ok ? 'copied' : 'notCopied') + '</p><label class="lr-small" for="lr-copy">' + T('yourText') + '</label><textarea id="lr-copy" class="lr-text" readonly rows="6"></textarea>';
+      out.innerHTML = '<p role="status">' + T(done ? ok : no) + '</p><label class="lr-small" for="lr-copy">' + T('yourText') + '</label><textarea id="lr-copy" class="lr-text" readonly rows="6"></textarea>';
       out.querySelector('textarea').value = text;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { show(true); }, function () { show(false); });
     else show(false);
-    return 'copy';
+  }
+  function copy(text, out) { keep(text, out, 'kept', 'notKept'); return 'copy'; }
+  /* ---------- the address of the verifier's Google Form (frontends/learn/check.json), with the item and its language filled
+     in. v is {form, entry, lang}: the viewform address and the names of two of its questions (entry.123456). An address that
+     is not a Google Form gives '' (the form is not open); a question name that is not entry.<digits> is left out. ---------- */
+  function formHref(v, id, lang) {
+    var form = v && /^https:\/\/docs\.google\.com\/forms\//.test(v.form || '') ? v.form : '', q = [];
+    if (!form) return '';
+    function add(entry, value) { if (/^entry\.\d+$/.test(entry || '') && value) q.push(encodeURIComponent(entry) + '=' + encodeURIComponent(value)); }
+    add(v.entry, id); add(v.lang, lang);
+    return q.length ? form + (form.indexOf('?') < 0 ? '?' : '&') + 'usp=pp_url&' + q.join('&') : form;
   }
 
-  return { JA: JA, T: T, B: B, esc: esc, stateLabel: stateLabel, voice: voice, sayButtons: sayButtons, canRecord: canRecord, recorder: recorder, send: send };
+  return { JA: JA, T: T, B: B, esc: esc, stateLabel: stateLabel, voice: voice, sayButtons: sayButtons, canRecord: canRecord, recorder: recorder, send: send, copy: copy, formHref: formHref };
 })();

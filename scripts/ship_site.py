@@ -131,8 +131,35 @@ def push_stage(live, head):
     return pushed
 
 
+PAGES_RUN = 'pages build and deployment'  # the name of the Actions run that GitHub starts for every Pages push
+
+
+def pages_verdict(sha, latest, runs):
+    """Whether GitHub Pages has built this commit: True (built), False (errored) or None (not yet, keep waiting). A pure
+    function of two answers, so it is tested without the network.
+    latest: the builds API's latest build as (commit, status), or None. It is the first signal.
+    runs: the Actions runs of the repo (dicts with name, head_sha, status, conclusion, and created_at or run_number).
+    The builds API can file the build of a push under the commit before it (2026-12-08: the build of 10f7d25 was filed
+    under 280b7f8 while its Actions run had succeeded in about a minute, and the release was rolled back after 25 minutes),
+    so a successful "pages build and deployment" run for this head sha also counts as built. Only a run that concludes
+    failure counts as errored; cancelled alone does not, since a later push can cancel it."""
+    if latest and len(latest) == 2 and latest[0] == sha:
+        if latest[1] == 'built':
+            return True
+        if latest[1] == 'errored':
+            return False
+    mine = [r for r in runs or [] if r.get('name') == PAGES_RUN and r.get('head_sha') == sha]
+    if any(r.get('status') == 'completed' and r.get('conclusion') == 'success' for r in mine):
+        return True
+    mine.sort(key=lambda r: (r.get('created_at') or '', r.get('run_number') or 0))
+    if mine and mine[-1].get('status') == 'completed' and mine[-1].get('conclusion') == 'failure':
+        return False
+    return None
+
+
 def wait_for_pages(sha, minutes=25, slug=LIVE_SLUG):
-    """True once GitHub Pages reports a finished build of this commit; False if it errors or takes too long."""
+    """True once GitHub Pages reports a finished build of this commit; False if it errors or takes too long. Each poll reads
+    the builds API and the Actions runs for this head sha; pages_verdict decides."""
     env = gh_env()
     end = time.time() + minutes * 60
     while time.time() < end:
@@ -140,13 +167,19 @@ def wait_for_pages(sha, minutes=25, slug=LIVE_SLUG):
         r = subprocess.run(['gh', 'api', 'repos/%s/pages/builds/latest' % slug, '--jq', '.commit + " " + .status'],
                            capture_output=True, text=True, env=env)
         got = r.stdout.split()
-        if len(got) == 2 and got[0] == sha:
-            if got[1] == 'built':
-                print('pages built', sha[:7], flush=True)
-                return True
-            if got[1] == 'errored':
-                print('pages build errored for', sha[:7], flush=True)
-                return False
+        a = subprocess.run(['gh', 'api', 'repos/%s/actions/runs?head_sha=%s&per_page=50' % (slug, sha), '--jq', '.workflow_runs'],
+                           capture_output=True, text=True, env=env)
+        try:
+            runs = json.loads(a.stdout) if a.returncode == 0 and a.stdout.strip() else []
+        except ValueError:
+            runs = []
+        done = pages_verdict(sha, tuple(got) if len(got) == 2 else None, runs if isinstance(runs, list) else [])
+        if done is True:
+            print('pages built', sha[:7], flush=True)
+            return True
+        if done is False:
+            print('pages build errored for', sha[:7], flush=True)
+            return False
     print('pages did not finish building', sha[:7], 'in', minutes, 'minutes', flush=True)
     return False
 

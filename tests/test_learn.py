@@ -1,6 +1,7 @@
 """The learning app (frontends/learn, built to /learn/ and /learn/check/): its data is built only from what the repo already
 holds, every item says who has checked it, no person's name leaves the build, and every string is in both languages."""
 import json, os, re, shutil, subprocess, sys, unittest
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -664,3 +665,186 @@ class TestUrdu(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# A small stand-in for the page (no browser): it runs the verifier page's two scripts in node with just enough of a
+# document to catch what they write, opens one item as "Help check this" does (?item=), and prints the list's top and
+# that item's inside as JSON.
+CHECK_HARNESS = r"""
+const vm = require('vm'), fs = require('fs');
+const [common, page, data, search] = JSON.parse(fs.readFileSync(0, 'utf8'));
+function el() { return { innerHTML: '', textContent: '', value: '', firstChild: null, className: '', classList: { add() {}, contains() { return false; } },
+  addEventListener() {}, setAttribute() {}, getAttribute() { return null; }, focus() {}, appendChild() {}, scrollIntoView() {},
+  querySelector() { return el(); }, querySelectorAll() { return []; } }; }
+const app = el(), els = {}, opened = {};
+app.querySelectorAll = function (sel) {
+  if (sel !== 'details.lc-item') return [];
+  return [...this.innerHTML.matchAll(/data-id="([^"]*)"/g)].map(function (m) {
+    const id = m[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), d = el(), body = el();
+    d.getAttribute = function (a) { return a === 'data-id' ? id : null; };
+    d.querySelector = function (s) { return s === '.lc-body' ? body : el(); };
+    opened[id] = body;
+    return d;
+  });
+};
+const store = { getItem() { return null; }, setItem() {} };
+const ctx = { console, setTimeout, JSON, encodeURIComponent, decodeURIComponent, localStorage: store, sessionStorage: store,
+  navigator: {}, location: { search: search, hash: '' },
+  document: { documentElement: el(), addEventListener() {}, querySelectorAll() { return []; }, createElement: el,
+    getElementById(id) { return id === 'lc-data' ? { textContent: data } : id === 'lc-app' ? app : (els[id] = els[id] || el()); } } };
+ctx.window = ctx;
+vm.createContext(ctx);
+vm.runInContext(common, ctx);
+vm.runInContext(page, ctx);
+const want = decodeURIComponent((/[?&]item=([^&#]+)/.exec(search) || [])[1] || '');
+process.stdout.write(JSON.stringify({ top: app.innerHTML, item: want && opened[want] ? opened[want].innerHTML : null }));
+"""
+
+# Urdu items as the build marks them (scripts/learn_pack.py, fill), made up here so the test needs no built Urdu text
+FAKE_URDU = {
+    'language': {'code': 'ur', 'name': {'en': 'Urdu', 'ja': 'ウルドゥー語'}, 'speech': 'ur-PK', 'direction': 'rtl'},
+    'bible': {'credit': {'en': 'Test credit', 'ja': 'テスト'}, 'licence': 'CC BY-SA 4.0', 'licence_url': '../sources/', 'changes': {'en': 'Cut into pieces.', 'ja': '区切りました。'}},
+    'roman': {'name': {'en': 'Roman Urdu', 'ja': 'ローマ字'}},
+}
+FAKE_UR_ITEM = {'id': 'ur-word:test', 'kind': 'word', 'where': {'en': 'Urdu reading, test', 'ja': 'ウルドゥー語：テスト'}, 'text': 'محبت', 'reading': '',
+                'pronunciation': 'mahabbat', 'meaning': 'love', 'state': 'draft', 'lang': 'ur'}
+TEST_FORM = {'form': 'https://docs.google.com/forms/d/e/TEST/viewform', 'entry': 'entry.111', 'lang': 'entry.222'}
+
+
+@unittest.skipUnless(shutil.which('node'), 'node not installed')
+class TestCheckerSafety(unittest.TestCase):
+    """The verifier page sends a checker's mark through the site's feedback form (no sign-in) and, once check.json has one,
+    a recording through a Google Form that makes Google ask for sign-in and records the address. For Urdu items the page
+    shows the languages page's safety note above the ways to send, and offers the way with no sign-in first. For Japanese
+    items nothing changes."""
+
+    def run_page(self, urdu=True, voice=None, item=''):
+        s = learn_pack.fill(CHECK, 'check', urdu=False)
+        data = json.loads(re.search(r'<script id="lc-data" type="application/json">(.*?)</script>', s, flags=re.S).group(1).replace('<\\/', '</'))
+        if urdu:
+            data['urdu'] = FAKE_URDU
+            data['items'] = data['items'] + [FAKE_UR_ITEM]
+        if voice is not None:
+            data['voice'] = voice
+        common, page = [js.replace('<\\/', '</') for js in re.findall(r'<script>(.*?)</script>', s, flags=re.S)]
+        r = subprocess.run(['node', '-e', CHECK_HARNESS], input=json.dumps([common, page, json.dumps(data), '?item=' + item if item else '']),
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+        return json.loads(r.stdout)
+
+    def note(self):
+        """The two halves of the note, English and Japanese, as the languages page writes them."""
+        page = read('frontends', 'home', 'languages.html')
+        en, ja = [re.search(r'<div class="ows-note"><p><strong>(%s[^<]*)</strong>([^<]*)</p></div>' % k, page) for k in ('If being known', 'このことで')]
+        return en.group(1), en.group(2).strip(), ja.group(1), ja.group(2).strip()
+
+    def test_the_note_is_the_languages_page_wording(self):
+        en1, en2, ja1, ja2 = self.note()
+        self.assertIn("danger: ['%s', '%s']" % (en1, ja1), CHECK)
+        self.assertIn("dangerMore: ['%s', '%s']" % (en2, ja2), CHECK)
+        self.assertIn('We do not publish where helpers live', en2)
+        self.assertIn("'<div class=\"ows-note\" role=\"note\" data-danger><p><strong>' + T('danger') + '</strong> ' + T('dangerMore')", CHECK)  # the site's note part
+
+    def test_urdu_items_show_the_note_above_the_ways_to_send_and_no_sign_in_comes_first(self):
+        en1, en2 = self.note()[:2]
+        for voice in ({'form': '', 'entry': '', 'lang': ''}, TEST_FORM):
+            body = self.run_page(voice=voice, item=FAKE_UR_ITEM['id'])['item']
+            self.assertIsNotNone(body)
+            self.assertEqual(body.count('data-danger'), 1)
+            self.assertIn(en1, body)
+            self.assertIn(en2, body)
+            order = [body.index(x) for x in ('data-danger', 'data-nosignin', 'data-send', 'data-copy')]
+            self.assertEqual(order, sorted(order))  # the note, then the line on no sign-in, then send, then copy
+            self.assertIn('needs no sign-in. Its email box is optional; leave it empty.', body)
+            self.assertIn('Copy the text instead', body)
+            if voice['form']:
+                self.assertLess(body.index('data-copy'), body.index('Open the form for recordings'))  # the form only second
+            else:
+                self.assertNotIn('Open the form for recordings', body)
+
+    def test_japanese_items_are_as_before(self):
+        jp = DATA['items'][0]['id']
+        for urdu in (True, False):
+            body = self.run_page(urdu=urdu, item=jp)['item']
+            self.assertIsNotNone(body)
+            for needle in ('data-danger', 'data-nosignin', 'data-copy', self.note()[0], 'needs no sign-in'):
+                self.assertNotIn(needle, body, (urdu, needle))
+            self.assertIn('data-send', body)
+        self.assertNotIn('data-danger', self.run_page(urdu=False)['top'])  # no Urdu in the list: the bar above "Send all" is as before
+        top = self.run_page(urdu=True)['top']  # Urdu items in the list: the note is above "Send all", which sends them too
+        self.assertLess(top.index('data-danger'), top.index('id="lc-all"'))
+        self.assertNotIn('data-danger', self.run_page(urdu=True, item=jp)['top'])  # opened at a Japanese item, the top is as before too
+        self.assertIn('data-danger', self.run_page(urdu=True, item=FAKE_UR_ITEM['id'])['top'])
+        self.assertIn('id="lc-all-copy"', top)
+
+    def test_the_form_opens_with_the_item_and_its_language_filled_in(self):
+        jp = DATA['items'][0]['id']
+        for item, lang in ((jp, DATA['language']['name']['en']), (FAKE_UR_ITEM['id'], 'Urdu')):
+            body = self.run_page(voice=TEST_FORM, item=item)['item']
+            href = re.search(r'href="([^"]*docs\.google\.com[^"]*)"', body).group(1).replace('&amp;', '&')
+            self.assertEqual(href, TEST_FORM['form'] + '?usp=pp_url&entry.111=' + quote(item, safe='') + '&entry.222=' + quote(lang, safe=''))
+        self.assertEqual(lang, 'Urdu')
+        self.assertEqual(DATA['language']['name']['en'], 'Japanese')
+        # empty keys: as today, no form button, the line that recordings are not open yet
+        for voice in ({'form': '', 'entry': '', 'lang': ''}, {'form': '', 'entry': 'entry.111', 'lang': 'entry.222'}):
+            body = self.run_page(voice=voice, item=jp)['item']
+            self.assertNotIn('docs.google.com', body)
+            self.assertIn('Sending recordings is not open yet', body)
+        # a form with no question names opens plain; a name that is not entry.<digits> is left out
+        body = self.run_page(voice={'form': TEST_FORM['form'], 'entry': '', 'lang': 'x'}, item=jp)['item']
+        self.assertIn('href="%s"' % TEST_FORM['form'], body)
+
+    def test_check_json_documents_its_keys_and_holds_no_address(self):
+        conf = json.loads(read('frontends', 'learn', 'check.json'))
+        self.assertEqual(set(conf), {'_readme', 'voice_form', 'item_entry', 'language_entry'})
+        for k in ('voice_form', 'item_entry', 'language_entry'):
+            self.assertIn(k, conf['_readme'])
+        self.assertEqual((conf['voice_form'], conf['item_entry'], conf['language_entry']), ('', '', ''))  # no form exists yet
+        self.assertEqual(learn_pack.fill(CHECK, 'check').count('"voice":{"form":"","entry":"","lang":""}'), 1)
+
+
+class TestTranslatingIsHonest(unittest.TestCase):
+    """The Translating screen shows the Kougo-yaku, a fixed text with no editors who take suggestions. It does not say a
+    suggestion goes to the editors of the translation, who decide."""
+
+    def pairs(self):
+        return dict((k, (en, ja)) for k, en, ja in re.findall(r"(\w+): \[('(?:[^'\\]|\\.)*'), ('(?:[^'\\]|\\.)*')\]", APP))
+
+    def test_the_old_promise_is_gone(self):
+        p = self.pairs()
+        screen = ' '.join(p['trLede'] + p['goes'] + p['trNot'])
+        self.assertNotRegex(screen, r'(?i)editors?\b[^.]*\bdecide')
+        for gone in ('翻訳の編集者', '編集者が決め', '決めるのは'):
+            self.assertNotIn(gone, screen)
+        self.assertNotRegex(APP, r'(?i)editors of (each|the) translation')
+        self.assertIn('This is not a translation editor.', p['trNot'][0])  # this line stays: it is true
+
+    def test_it_says_what_is_true(self):
+        p = self.pairs()
+        for needle in ('Kougo-yaku', 'practice answer'):
+            self.assertIn(needle, p['trLede'][0])
+        self.assertIn('口語訳', p['trLede'][1])
+        self.assertIn('練習の答え', p['trLede'][1])
+        self.assertIn('the people who maintain __NAME__', p['goes'][0])
+        self.assertIn('is not changed', p['goes'][0])
+        self.assertIn('__NAME_JA__の管理者', p['goes'][1])
+        self.assertIn('口語訳そのものは', p['goes'][1])
+        filled = learn_pack.fill(APP)
+        self.assertIn('the people who maintain %s,' % learn_pack.NAME, filled)
+        self.assertIn('%sの管理者' % learn_pack.NAME_JA, filled)
+
+
+class TestOpeningLine(unittest.TestCase):
+    """The opening line names no one language now that Urdu is offered too, and shows for every course."""
+
+    def test_the_lede_is_language_neutral(self):
+        en = re.search(r'<p class="([^"]*)ows-lede ows-en">(.*?)</p>', APP)
+        ja = re.search(r'<p class="([^"]*)ows-lede ows-ja" lang="ja">(.*?)</p>', APP)
+        self.assertEqual(en.group(2), 'A free language course that points to Jesus Christ. Learn to read Scripture in another language, to talk about the Gospel with a friend in that language, and then to help check and improve open Bible translations.')
+        self.assertNotIn('Japanese', en.group(2))
+        self.assertNotIn('日本', ja.group(2))
+        self.assertIn('ほかの国の言葉で聖書を読み', ja.group(2))
+        for m in (en, ja):
+            self.assertNotIn('lr-jaonly', m.group(1))  # shown for the Urdu course too
+        self.assertIn('Japanese came first; an Urdu draft followed.', APP)
+        self.assertNotIn('Japanese friend', APP + read('scripts', 'build_site.py').split("'learn':")[1].split('\n')[0])

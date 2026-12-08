@@ -18,7 +18,12 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
 - **"Study this verse in Open Logos" opens the Study Workspace, not the verse.** The workspace address takes a word
   (`?word=`) or a shared study, not a verse.
 - **Fill the gap in romaji or hiragana**: where a word is read differently inside its piece, the whole piece is the gap.
-- **Voice memos cannot be sent yet.** The form address in `check.json` is empty.
+- **Voice memos cannot be sent yet.** The form address in `check.json` is empty. When it is filled (`voice_form`, with
+  `item_entry` and `language_entry` for the two questions), the form opens with the item and its language filled in.
+  That form makes Google ask for sign-in and records the checker's address.
+- **Translating uses the 口語訳, which has no editors; suggestions to a living open translation (the Freedom Bible, jpnm) need verse cards for that text and its editor's yes first.**
+  Until then the screen says what is true: a suggestion is a practice answer that goes to the people who maintain the
+  app, and the 口語訳 itself is not changed by it.
 
 ## Urdu Reading unit 1 (published as a labelled draft; OWS_URDU=0 builds without it)
 
@@ -35,6 +40,10 @@ Left out on purpose, because a computer should not guess them:
   each letter alone, with its name and sound.
 - **"Which letter is it?" (R2) and "compare 3:16 and 3:17" (R7).** These exercise types do not exist in the app yet.
 - **Speaking and Translating for Urdu.** Each says in one line that it is not made.
+- **No safe way to receive a message from a checker at risk.** On the verifier page every Urdu item, and the "Send all"
+  bar when Urdu items are listed, shows the safety note of the languages page above the send buttons, and offers the
+  way with no sign-in first (the feedback form, or copying the text and sending nothing). The note asks people at risk
+  not to send; it does not make sending safe.
 - **The two measures.** No measurement has been run for the Urdu text; both places say "not measured yet".
 - **The second word of the verb pairs** (the Urdu for "did", "brings", "gets") and other words of the two verses that are
   not in the word list: they appear only inside pieces, with the meaning of the whole piece.
@@ -54,7 +63,7 @@ For the first Urdu reader to look at, most doubtful first:
 - **The Japanese of every Urdu screen** was written by a machine and is unchecked, like the rest of the app's Japanese.
 
 Known limits of the screens: in Roman-first mode the Urdu line is small and cannot be enlarged by a tap (change the
-script in the lesson bar instead); the page's opening line still speaks of Japanese while a language is being chosen; the
+script in the lesson bar instead); the
 single vowel marks on the script cards are drawn on a short line in the Naskh face.
 
 ## Installing the app and using it offline (checked 2026-12-07)

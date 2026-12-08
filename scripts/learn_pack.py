@@ -318,7 +318,7 @@ def fill(s, page='app', verses=True, urdu=None):
     if page == 'check':  # the verifier page needs the items, and where a voice memo can be sent (empty: not open yet)
         conf = lesson_pack.load(CHECK_CONF)
         course = data.get('urdu')
-        data = dict({k: data[k] for k in ('name', 'language', 'items')}, voice={'form': conf.get('voice_form', ''), 'entry': conf.get('item_entry', '')})
+        data = dict({k: data[k] for k in ('name', 'language', 'items')}, voice={'form': conf.get('voice_form', ''), 'entry': conf.get('item_entry', ''), 'lang': conf.get('language_entry', '')})
         if course:  # the Urdu items after the Japanese ones, each marked with its language, and the credit of the Urdu text
             data['items'] = data['items'] + course['items']
             data['urdu'] = {k: course[k] for k in ('language', 'bible', 'roman')}
@@ -344,7 +344,7 @@ def manifest():
     """The web app manifest of /learn/ (installable, opens on its own). The colors are the paper and navy of design/tokens.css;
     the icons are the app's own (the Open Scripture Systems ring with a G), beside the page."""
     icon = lambda size, purpose='any': {'src': './icon-%s.png' % size, 'sizes': '%s' % size.split('-')[0] + 'x' + size.split('-')[0], 'type': 'image/png', 'purpose': purpose}
-    return json.dumps({'id': './', 'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in Japanese. Free, no account. A draft.',
+    return json.dumps({'id': './', 'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in another language. Free, no account. A draft.',
                        'start_url': './', 'scope': './', 'display': 'standalone', 'lang': 'en', 'background_color': '#f3f1f1', 'theme_color': '#1f3a5f',
                        'icons': [icon('192'), icon('512'), icon('512-maskable', 'maskable')]}, ensure_ascii=False, indent=1) + '\n'
 
