@@ -104,7 +104,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('it stands beside the translations that churches trust.', body)
         self.assertLess(body.index('>Mission<'), body.index('id="make"'))
         self.assertLess(body.index('id="make"'), body.index('id="projects"'))
-        self.assertIn('The answer may be no, or not now.', body)
+        self.assertNotIn('The answer may be no', body)  # Kentaro, 2026-12-07: take it out
         self.assertIn('href="../languages/"', body)
         self.assertIn('href="../join/#propose"', body)
         self.assertIn('id="propose"', page('join'))
