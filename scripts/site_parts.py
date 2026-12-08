@@ -251,6 +251,11 @@ def early_draft_notice(m):
 
 KOUGO_RISK_EN = 'Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.'
 KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。'
+# The faces of Urdu text for the learning app when a build carries the Urdu unit (learn_pack.SHOW_URDU): Nastaliq, and Naskh
+# for its "clearer letters" switch (both SIL Open Font License). Loaded like the Study Workspace loads its Urdu face below:
+# print, then all, so the stylesheet does not hold up the first paint, and the browser downloads a font file only when
+# Urdu in that face is on screen.
+URDU_FONTS = '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Noto+Naskh+Arabic&display=swap">\n'
 HELD_VCARD = ['vcard.js', 'cards.json']  # the verse card for learners: not on the public site until approved (--with vcard)
 HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる). To hold the Freedom Bible back: ['jpnm']
 WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']

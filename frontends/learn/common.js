@@ -26,10 +26,14 @@ window.owsLearn = (function () {
     return '<span class="ows-state' + (k === 'draft' ? '' : ' ows-state-' + k) + '">' + T(k) + '</span>';
   }
 
-  /* ---------- the device's own voice (Web Speech API); the pages work without one ---------- */
-  function voice(speech, onChange) {
+  /* ---------- the device's own voice (Web Speech API); the pages work without one. A page with two languages (the
+     verifier page with Urdu items) makes a second voice with a scope: that voice answers only the buttons that carry
+     data-voice with its scope, and the first voice only the buttons that carry none. ---------- */
+  function voice(speech, onChange, scope) {
+    scope = scope || '';
+    var mine = function (b) { return (b.getAttribute('data-voice') || '') === scope; };
     var v = null, synth = speech ? window.speechSynthesis : null, RX = new RegExp('^' + String(speech || 'x').split('-')[0] + '(-|_|$)', 'i'), told = false;
-    function tell() { [].forEach.call(document.querySelectorAll('[data-say]'), function (b) { b.disabled = !v; }); if (onChange) onChange(!!v, told); }
+    function tell() { [].forEach.call(document.querySelectorAll('[data-say]'), function (b) { if (mine(b)) b.disabled = !v; }); if (onChange) onChange(!!v, told); }
     function pick() {
       if (!synth) return;
       var vs = synth.getVoices().filter(function (x) { return RX.test(x.lang); });
@@ -51,13 +55,13 @@ window.owsLearn = (function () {
     }
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-say]');
-      if (b && !b.disabled) speak(b.getAttribute('data-say'), b.hasAttribute('data-slow'));
+      if (b && !b.disabled && mine(b)) speak(b.getAttribute('data-say'), b.hasAttribute('data-slow'));
     });
-    return { speak: speak, has: function () { return !!v; }, on: !!speech };
+    return { speak: speak, has: function () { return !!v; }, on: !!speech, scope: scope };
   }
   function sayButtons(vc, text) {
     if (!vc.on) return '';
-    var d = esc(text), off = vc.has() ? '' : ' disabled';
+    var d = esc(text) + (vc.scope ? '" data-voice="' + esc(vc.scope) : ''), off = vc.has() ? '' : ' disabled';
     return '<div class="lr-say"><button type="button" class="ows-btn" data-say="' + d + '"' + off + '>' + T('listen') + '</button>' +
            '<button type="button" class="ows-btn" data-say="' + d + '" data-slow="1"' + off + '>' + T('slow') + '</button></div>';
   }

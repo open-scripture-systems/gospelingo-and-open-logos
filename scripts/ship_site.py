@@ -22,7 +22,7 @@ LIVE_SLUG = 'open-scripture-systems/open-scripture-systems.github.io'
 STAGE_SLUG = 'open-scripture-systems/staging'
 STAGE_REPO = 'https://github.com/%s.git' % STAGE_SLUG
 STAGE_SITE = 'https://open-scripture-systems.github.io/staging/'
-FLAG_VARS = ('OWS_DRAFT', 'OWS_WITH', 'OWS_WORKSPACE', 'OWS_JA', 'OWS_REMOVE')
+FLAG_VARS = ('OWS_DRAFT', 'OWS_WITH', 'OWS_WORKSPACE', 'OWS_JA', 'OWS_REMOVE', 'OWS_URDU')  # OWS_URDU=0 leaves the Urdu lessons out (learn_pack.SHOW_URDU); unset, they are in
 STAGE_BAR = ('<div id="ows-staging-bar" style="background:#7a1f1f;color:#fff;font:600 14px/1.4 system-ui,sans-serif;'
              'padding:6px 16px;text-align:center">STAGING: not the live site. Live: '
              '<a style="color:#fff" href="https://open-scripture-systems.github.io/">open-scripture-systems.github.io</a></div>')

@@ -1,0 +1,249 @@
+{
+ "_readme": [
+  "MACHINE DRAFT. NO URDU READER HAS SEEN ANY OF THIS FILE.",
+  "Urdu Reading unit 1 of the learning app (frontends/learn), John 3:16-17. Read by scripts/learn_pack.py. It is published as a labelled draft (decided 2026-12-07): every screen made from it says that it is a draft and that no Urdu reader has checked it. OWS_URDU=0 builds the app without it.",
+  "What is NOT in this file: the Bible text. Every Urdu word of the verses is read at build time from the built text of the Biblica Open Urdu Contemporary Version (frontends/workspace/data/t/urd/Jhn/3.json, CC BY-SA 4.0), by the number of the word in its verse. Nothing of the verses is typed here, so nothing can be mistyped.",
+  "What IS in this file, all of it made by a computer and unchecked: where each verse is cut into pieces (a count of words for each piece) and the English meaning of each piece; the Roman Urdu line (one Roman word for each word of the verse, in order); the word list with English meanings; the lessons; the short notes on the script (the only Urdu characters typed here are the single letters and marks of those notes).",
+  "Every item made from this file gets the state in 'state' below (draft) and a 'Help check this' link in the app.",
+  "Roman Urdu has no fixed spelling. The scheme in 'roman' is ONE simple choice, used for every word here. It is a draft for a verifier to change.",
+  "Safety (binding): no name, initial, town or church of any helper or checker goes into this file, its history or any page made from it. Nothing here is about any other religion, and nothing may be added that is."
+ ],
+ "state": "draft",
+ "text": "urd",
+ "source": "urdoucv",
+ "language": {
+  "code": "ur",
+  "name": {"en": "Urdu", "ja": "ウルドゥー語"},
+  "listener": {"en": "an Urdu listener", "ja": "ウルドゥー語を話す人"},
+  "direction": "rtl",
+  "speech": "ur-PK"
+ },
+ "bible": {
+  "id": "oucv",
+  "version": "Biblica Open Urdu Contemporary Version",
+  "year": "2024",
+  "note": {"en": "The one open Urdu Bible in Urdu script. Its word helps here are a machine draft that no Urdu reader has checked.", "ja": "ウルドゥー文字で書かれた、自由に使える唯一のウルドゥー語聖書です。ここでのことばの手引きは機械による下書きで、ウルドゥー語を読める人の確認を受けていません。"},
+  "others": {"en": "Other Urdu Bibles exist, but they may not be changed or reused here, or they are printed in Devanagari letters for readers in India.", "ja": "ほかにもウルドゥー語の聖書はありますが、ここで変更や再利用が許されていないか、インドの読者向けにデーヴァナーガリー文字で印刷されたものです。"},
+  "changes": {"en": "Changes made here, which are ours and not Biblica's: the verse is cut into pieces, a word is left blank in some exercises, and a line in Roman letters, made by a computer, is shown beside the text. The wording itself is not changed. Not a product of Biblica, which does not necessarily endorse this page.", "ja": "ここで加えた変更（Biblica ではなく私たちによるもの）：節を区切りに分け、一部の練習でことばを空欄にし、コンピュータで作ったローマ字の行を本文のそばに表示しています。本文のことば自体は変えていません。Biblica の製品ではなく、Biblica がこのページを承認しているとは限りません。"}
+ },
+ "roman": {
+  "name": {"en": "Roman Urdu", "ja": "ローマ字のウルドゥー語"},
+  "note": {"en": "Roman Urdu has no fixed spelling, and people write the same word in several ways. The spelling here is one simple scheme made by a computer. It is a draft that no Urdu reader has checked.", "ja": "ローマ字のウルドゥー語には決まったつづりがなく、同じことばでも人によって書き方が違います。ここのつづりは、コンピュータで作った一つの簡単な方式です。ウルドゥー語を読める人の確認を受けていない下書きです。"},
+  "rules": [
+   {"en": "Short vowels: a, i, u. Long vowels are written twice: aa, ee, oo. The vowels e and o are always long. Two vowels that glide together: ai, au.", "ja": "短い母音は a, i, u。長い母音は二つ重ねて aa, ee, oo。e と o はいつも長い音です。続けて発音する二重の母音は ai, au。"},
+   {"en": "A vowel said through the nose has n after it (men, naheen).", "ja": "鼻に抜ける母音は、後ろに n を書きます（men, naheen）。"},
+   {"en": "kh, sh, ch are single sounds. An h after another consonant (bh) is a puff of breath with it.", "ja": "kh, sh, ch はそれぞれ一つの音です。ほかの子音の後ろの h（bh）は、息を強く出して発音するしるしです。"},
+   {"en": "Capital T, D and R are said with the tongue curled back. Every other letter is lower case, names too.", "ja": "大文字の T, D, R は舌を後ろに巻いて発音します。それ以外は、名前も含めてすべて小文字です。"},
+   {"en": "A last letter he that is not said as h is written as the vowel that is said (na, ke).", "ja": "語の終わりの he で、h と発音しないものは、発音する母音で書きます（na, ke）。"},
+   {"en": "Where the Bible text prints a vowel mark, the spelling follows the mark (mahabbat). Where it prints none, the spelling follows the usual way the word is said.", "ja": "聖書本文に母音のしるしがあるところは、そのしるしに従います（mahabbat）。しるしがないところは、ふつうの発音に従います。"}
+  ]
+ },
+ "scripts": [
+  {"id": "roman", "name": {"en": "Roman Urdu first", "ja": "まずローマ字"}, "note": {"en": "Latin letters you know, with the Urdu script shown small above.", "ja": "知っているラテン文字で読みます。ウルドゥー文字を上に小さく表示します。"}},
+  {"id": "urdu", "name": {"en": "Urdu script (Nastaliq)", "ja": "ウルドゥー文字（ナスタアリーク体）"}, "note": {"en": "Right to left, as Urdu is printed, with Roman letters one tap away.", "ja": "ウルドゥー語の印刷と同じく右から左へ。ローマ字はボタン一つで表示できます。"}}
+ ],
+ "unit": {"en": "God so loved the world", "ja": "神は世を愛された"},
+ "verses": [
+  {
+   "ref": "Jhn.3.16",
+   "reference": {"en": "John 3:16", "ja": "ヨハネによる福音書 3:16"},
+   "roman": "kyonke khudaa ne dunyaa se is qadar mahabbat kee ke apnaa iklautaa beTaa bakhsh diyaa taake jo koee beTe par eemaan laae halaak na ho balke abadee zindagee paae",
+   "pieces": [
+    [1, "For"],
+    [2, "God (the one who did it)"],
+    [6, "loved the world so much"],
+    [6, "that he gave his only Son,"],
+    [7, "so that whoever believes in the Son"],
+    [3, "would not perish"],
+    [4, "but have eternal life."]
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "reference": {"en": "John 3:17", "ja": "ヨハネによる福音書 3:17"},
+   "roman": "kyonke khudaa ne beTe ko dunyaa men is liye naheen bhejaa ke dunyaa ko sazaa kaa hukm sunaae balke is liye ke dunyaa ko beTe ke waseela se najaat bakhshe",
+   "pieces": [
+    [1, "For"],
+    [2, "God (the one who did it)"],
+    [4, "the Son, into the world,"],
+    [4, "did not send for this reason:"],
+    [7, "to pass a sentence of punishment on the world,"],
+    [3, "but for this reason:"],
+    [9, "to give the world salvation through the Son."]
+   ]
+  }
+ ],
+ "words": [
+  {"id": "khudaa", "at": ["Jhn.3.16", 2, 2], "meaning": "God"},
+  {"id": "dunyaa", "at": ["Jhn.3.16", 4, 4], "meaning": "world"},
+  {"id": "betaa", "at": ["Jhn.3.16", 13, 13], "meaning": "son", "avoid": ["bete"]},
+  {"id": "bete", "at": ["Jhn.3.16", 19, 19], "meaning": "son, in the form used before a small word", "avoid": ["betaa"]},
+  {"id": "apnaa", "at": ["Jhn.3.16", 11, 11], "meaning": "his own (one's own)"},
+  {"id": "ne", "at": ["Jhn.3.16", 3, 3], "meaning": "marks the one who did it (no English word)"},
+  {"id": "se", "at": ["Jhn.3.16", 5, 5], "meaning": "from, with (here it marks who is loved)"},
+  {"id": "ke", "at": ["Jhn.3.16", 10, 10], "meaning": "that"},
+  {"id": "jo", "at": ["Jhn.3.16", 17, 17], "meaning": "who, whoever"},
+  {"id": "na", "at": ["Jhn.3.16", 24, 24], "meaning": "not"},
+  {"id": "ho", "at": ["Jhn.3.16", 25, 25], "meaning": "be (may be)"},
+  {"id": "par", "at": ["Jhn.3.16", 20, 20], "meaning": "on (here: believe on, in)"},
+  {"id": "eemaan", "at": ["Jhn.3.16", 21, 21], "meaning": "faith"},
+  {"id": "zindagee", "at": ["Jhn.3.16", 28, 28], "meaning": "life"},
+  {"id": "abadee", "at": ["Jhn.3.16", 27, 27], "meaning": "eternal"},
+  {"id": "mahabbat", "at": ["Jhn.3.16", 8, 8], "meaning": "love"},
+  {"id": "halaak", "at": ["Jhn.3.16", 23, 23], "meaning": "perished, destroyed"},
+  {"id": "bakhsh-diyaa", "at": ["Jhn.3.16", 14, 15], "meaning": "gave, granted"},
+  {"id": "iklautaa", "at": ["Jhn.3.16", 12, 12], "meaning": "only (one and only)"},
+  {"id": "kyonke", "at": ["Jhn.3.16", 1, 1], "meaning": "because, for", "avoid": ["taake", "balke"]},
+  {"id": "taake", "at": ["Jhn.3.16", 16, 16], "meaning": "so that", "avoid": ["ke"]},
+  {"id": "balke", "at": ["Jhn.3.16", 26, 26], "meaning": "but rather"},
+  {"id": "najaat", "at": ["Jhn.3.17", 29, 29], "meaning": "salvation"},
+  {"id": "sazaa", "at": ["Jhn.3.17", 15, 15], "meaning": "punishment"},
+  {"id": "bhejaa", "at": ["Jhn.3.17", 11, 11], "meaning": "sent"}
+ ],
+ "lessons": [
+  {
+   "id": "ur-r1", "verse": "Jhn.3.16",
+   "title": {"en": "God and the world", "ja": "神と世"},
+   "why": {"en": "The first two words of the verse, and the first five letters.", "ja": "この節の最初の二つのことばと、最初の五つの文字。"},
+   "words": ["khudaa", "dunyaa"],
+   "do": ["script", "meet", "meaning", "say", "listen"],
+   "script": {
+    "points": [
+     {"en": "Urdu is written and read from right to left.", "ja": "ウルドゥー語は右から左へ書き、右から左へ読みます。"},
+     {"en": "Most letters join to the letter after them. Alif and daal do not: the letter after them starts fresh.", "ja": "ほとんどの文字は次の文字につながります。alif と daal はつながらず、次の文字は新しく書き始めます。"},
+     {"en": "Short vowels are small marks above or below a letter. Most Urdu print leaves them out; this Bible prints many of them.", "ja": "短い母音は、文字の上か下に付ける小さなしるしです。ウルドゥー語の印刷ではふつう省かれますが、この聖書は多くを印刷しています。"}
+    ],
+    "letters": [
+     {"letter": "ا", "name": "alif", "sound": {"en": "a or aa", "ja": "a または aa"}},
+     {"letter": "د", "name": "daal", "sound": {"en": "d, with the tongue on the teeth", "ja": "d（舌を歯に付ける）"}},
+     {"letter": "ن", "name": "noon", "sound": {"en": "n", "ja": "n"}},
+     {"letter": "ی", "name": "chhoTee ye", "sound": {"en": "y, or a long vowel", "ja": "y、または長い母音"}},
+     {"letter": "خ", "name": "khe", "sound": {"en": "kh, a rough sound at the back of the mouth", "ja": "kh（のどの奥でこする音）"}}
+    ],
+    "marks": [
+     {"mark": "ُ", "name": "pesh", "sound": {"en": "short u, above the letter", "ja": "短い u（文字の上）"}, "example": ["Jhn.3.16", 2, 2]}
+    ]
+   }
+  },
+  {
+   "id": "ur-r2", "verse": "Jhn.3.16",
+   "title": {"en": "The Son", "ja": "御子"},
+   "why": {"en": "One word in two forms, and a family of letters that share one shape.", "ja": "二つの形を持つ一つのことばと、同じ形を分け合う文字の仲間。"},
+   "words": ["betaa", "bete", "apnaa"],
+   "do": ["script", "meet", "meaning", "say", "listen"],
+   "script": {
+    "points": [
+     {"en": "These three letters share one shape. Only what sits above or below it changes.", "ja": "この三つの文字は同じ形です。違うのは、上か下に付くものだけです。"},
+     {"en": "There are two letters ye. ChhoTee ye is used anywhere in a word. BaRee ye is written only at the end of a word.", "ja": "ye には二つの文字があります。chhoTee ye は語のどこにでも使います。baRee ye は語の終わりにだけ書きます。"}
+    ],
+    "letters": [
+     {"letter": "ب", "name": "be", "sound": {"en": "b (one dot below)", "ja": "b（下に点が一つ）"}},
+     {"letter": "پ", "name": "pe", "sound": {"en": "p (three dots below)", "ja": "p（下に点が三つ）"}},
+     {"letter": "ٹ", "name": "Te", "sound": {"en": "T, with the tongue curled back (a small mark above)", "ja": "T（舌を後ろに巻く。上に小さなしるし）"}},
+     {"letter": "ے", "name": "baRee ye", "sound": {"en": "e or ai, at the end of a word", "ja": "e または ai（語の終わり）"}}
+    ],
+    "marks": [
+     {"mark": "َ", "name": "zabar", "sound": {"en": "short a, above the letter", "ja": "短い a（文字の上）"}, "example": ["Jhn.3.16", 11, 11]}
+    ]
+   }
+  },
+  {
+   "id": "ur-r3", "verse": "Jhn.3.16",
+   "title": {"en": "The little words that hold it together", "ja": "文をつなぐ小さなことば"},
+   "why": {"en": "Seven small words. In Urdu they come after the word they belong to.", "ja": "七つの小さなことば。ウルドゥー語では、かかることばの後ろに置きます。"},
+   "words": ["ne", "se", "ke", "jo", "na", "ho", "par"],
+   "do": ["script", "meet", "gapwords", "listen"],
+   "script": {
+    "points": [
+     {"en": "One idea of grammar: many of these small words come after the word they belong to. English says \"on the Son\"; Urdu says \"the Son on\".", "ja": "文法のポイントを一つ：こうした小さなことばの多くは、かかることばの後ろに置きます。英語は on the Son、ウルドゥー語は「御子・on」の順です。"},
+     {"en": "Waao and re, like alif and daal, do not join to the letter after them.", "ja": "waao と re も、alif や daal と同じく、次の文字につながりません。"}
+    ],
+    "letters": [
+     {"letter": "س", "name": "seen", "sound": {"en": "s", "ja": "s"}},
+     {"letter": "ک", "name": "kaaf", "sound": {"en": "k", "ja": "k"}},
+     {"letter": "ج", "name": "jeem", "sound": {"en": "j", "ja": "j"}},
+     {"letter": "و", "name": "waao", "sound": {"en": "w, or the vowels o, oo, au", "ja": "w、または母音 o, oo, au"}},
+     {"letter": "ر", "name": "re", "sound": {"en": "r", "ja": "r"}},
+     {"letter": "ہ", "name": "chhoTee he", "sound": {"en": "h; at the end of a word often only a short vowel", "ja": "h。語の終わりでは、短い母音だけになることが多い"}}
+    ],
+    "marks": []
+   }
+  },
+  {
+   "id": "ur-r4", "verse": "Jhn.3.16",
+   "title": {"en": "Faith and life", "ja": "信仰といのち"},
+   "why": {"en": "Three words of the promise, then two pieces of the verse.", "ja": "約束の三つのことば、それから節の二つの区切り。"},
+   "words": ["eemaan", "zindagee", "abadee"],
+   "do": ["script", "meet", "meaning", "pieces"],
+   "pieces": [5, 7],
+   "script": {
+    "points": [
+     {"en": "Gaaf is kaaf with a second stroke on top.", "ja": "gaaf は、kaaf の上に線をもう一本加えた形です。"}
+    ],
+    "letters": [
+     {"letter": "م", "name": "meem", "sound": {"en": "m", "ja": "m"}},
+     {"letter": "ز", "name": "ze", "sound": {"en": "z", "ja": "z"}},
+     {"letter": "گ", "name": "gaaf", "sound": {"en": "g, as in go", "ja": "g（go の g）"}}
+    ],
+    "marks": [
+     {"mark": "ِ", "name": "zer", "sound": {"en": "short i, below the letter", "ja": "短い i（文字の下）"}, "example": ["Jhn.3.16", 6, 6]}
+    ]
+   }
+  },
+  {
+   "id": "ur-r5", "verse": "Jhn.3.16",
+   "title": {"en": "Love, perish, gave", "ja": "愛・滅び・与えた"},
+   "why": {"en": "The words of the first half of the verse, then its first four pieces.", "ja": "節の前半のことば、それから最初の四つの区切り。"},
+   "words": ["mahabbat", "halaak", "bakhsh-diyaa", "iklautaa", "kyonke", "taake", "balke"],
+   "do": ["script", "meet", "pieces", "meaning"],
+   "pieces": [1, 2, 3, 4],
+   "script": {
+    "points": [
+     {"en": "This Bible writes the hamza on ye in two ways, as one sign or as two. They mean the same thing: a small break between two vowels.", "ja": "この聖書は、ye の上の hamza を二通り（一つの記号、または二つの記号）で書いています。意味は同じで、二つの母音の間の小さな切れ目です。"}
+    ],
+    "letters": [
+     {"letter": "ح", "name": "baRee he", "sound": {"en": "h", "ja": "h"}},
+     {"letter": "ت", "name": "te", "sound": {"en": "t, with the tongue on the teeth (two dots above)", "ja": "t（舌を歯に付ける。上に点が二つ）"}},
+     {"letter": "ل", "name": "laam", "sound": {"en": "l", "ja": "l"}}
+    ],
+    "marks": [
+     {"mark": "ّ", "name": "shadda", "sound": {"en": "the letter under it is said twice", "ja": "下の文字を二度発音する"}, "example": ["Jhn.3.16", 8, 8]},
+     {"mark": "ٔ", "name": "hamza", "sound": {"en": "a small break between two vowels", "ja": "二つの母音の間の小さな切れ目"}, "example": ["Jhn.3.16", 18, 18]}
+    ]
+   }
+  },
+  {
+   "id": "ur-r6", "verse": "Jhn.3.16",
+   "title": {"en": "Build John 3:16", "ja": "ヨハネ3:16を組み立てる"},
+   "why": {"en": "Put the seven pieces in order.", "ja": "七つの区切りを正しい順に並べます。"},
+   "words": [],
+   "do": ["build", "gap", "listenpiece"]
+  },
+  {
+   "id": "ur-r7", "verse": "Jhn.3.17",
+   "title": {"en": "Why the Son came: John 3:17", "ja": "御子が来られた理由：ヨハネ3:17"},
+   "why": {"en": "The next verse, mostly in words you know, and three new ones.", "ja": "次の節。ほとんどが知っていることばで、新しいことばは三つです。"},
+   "words": ["najaat", "sazaa", "bhejaa"],
+   "do": ["script", "meet", "pieces", "say"],
+   "pieces": [1, 2, 3, 4, 5, 6, 7],
+   "script": {
+    "points": [
+     {"en": "This letter has no sound of its own. Written after a consonant, it adds a puff of breath to it.", "ja": "この文字自体には音がありません。子音の後ろに書くと、その子音に息を強く出す音を加えます。"}
+    ],
+    "letters": [
+     {"letter": "ھ", "name": "do-chashmee he", "sound": {"en": "a puff of breath: b with it is bh", "ja": "息を強く出す音：b に付くと bh"}}
+    ],
+    "marks": [],
+    "example": ["Jhn.3.17", 11, 11]
+   }
+  },
+  {
+   "id": "ur-r8", "verse": "Jhn.3.16",
+   "title": {"en": "Read it aloud", "ja": "声に出して読む"},
+   "why": {"en": "All of John 3:16, aloud, and your own voice played back.", "ja": "ヨハネ3:16の全体を声に出して読み、自分の声を聞き直します。"},
+   "words": [],
+   "do": ["aloud"],
+   "pray": {"en": "Thank God, in your own words, that he gave his only Son. Then pray for one Urdu-speaking friend by name.", "ja": "ひとり子をお与えになった神に、自分の言葉で感謝しましょう。それから、ウルドゥー語を話す友だち一人の名前を挙げて祈りましょう。"}
+  }
+ ]
+}

@@ -3,9 +3,14 @@ conversation, the script choice, Translating, the verifier page; in English and 
 text once. Checks as it goes (sideways scroll, 44 pixel targets, state labels, what is saved, what the feedback form
 receives) and saves screenshots. Silent: the browser is muted and speech only records its calls (scripts/quiet_browser.py).
 
-    python3 scripts/learn_walk.py http://127.0.0.1:8795 OUT_DIR [en-375 ja-1280 ...]
+    python3 scripts/learn_walk.py http://127.0.0.1:8795 OUT_DIR [en-375 ja-1280 ur-375 ur-1280 ...]
 
 Needs the built site served at the address (scripts/build_site.py --draft, then python3 -m http.server) and Playwright.
+
+ur-375 and ur-1280 walk the Urdu unit: onboarding with Urdu, all of lesson R1 in Roman letters, R6 (build the verse) in
+Urdu script, the read-aloud screen, the Reading list with its two measures, the verifier page. They need a build that
+carries Urdu (the normal build; OWS_URDU=0 leaves it out) and are not run unless named. The four Japanese walks
+pass on a build with Urdu and on one without: they read from the page whether Urdu is there.
 """
 import os, sys
 from playwright.sync_api import sync_playwright
@@ -22,7 +27,7 @@ ORDER_JS = '''() => {
   const tiles = [...document.querySelectorAll('#lr-pool .ows-tile')].map(b => b.dataset.t);
   const key = a => a.slice().sort().join('|');
   const cands = [];
-  D.verses.forEach(v => { const t = v.pieces.map(p => p.text); for (let i = 0; i + tiles.length <= t.length; i++) cands.push(t.slice(i, i + tiles.length)); });
+  D.verses.concat(D.urdu ? D.urdu.verses : []).forEach(v => { const t = v.pieces.map(p => p.text); for (let i = 0; i + tiles.length <= t.length; i++) cands.push(t.slice(i, i + tiles.length)); });
   D.speaking.forEach(L => L.phrases.forEach(p => cands.push(p.parts.map(x => x[0]))));
   const hit = cands.find(c => c.length === tiles.length && key(c) === key(tiles));
   return hit || null; }'''
@@ -48,7 +53,36 @@ def checks(page, tag, where):
     if page.evaluate("() => { const f = document.querySelector('.owsfb-btn'); if (!f) return false; const fixed = getComputedStyle(f).position === 'fixed'; return innerWidth <= 600 ? fixed : !fixed; }"):
         note(tag, 'the Feedback button is fixed on a phone, or not fixed on a wide screen, at %s' % where)
 
-def lesson(page, tag, shots, lang, width, maxsteps=120):
+# Urdu: the credit of the Bible text and its licence are on the screen, and so is the draft label with the plain sentence
+CREDIT_JS = """() => { const c = [...document.querySelectorAll('#lr-app [data-credit]')].filter(e => e.offsetParent).map(e => e.textContent).join(' ');
+  const a = document.querySelector('#lr-app [data-credit] a[rel~=license]');
+  return /Biblica/.test(c) && /Open Urdu Contemporary Version/.test(c) && c.indexOf('CC BY-SA 4.0') >= 0 && !!a && a.href.indexOf('creativecommons.org/licenses/by-sa/4.0') >= 0; }"""
+# right to left: in every row of tiles, a tile that comes later in the page lies to the left of the one before it
+RTL_JS = """(sel) => { const box = document.querySelector(sel); if (!box || box.getAttribute('dir') !== 'rtl') return 'the row of tiles is not marked right to left';
+  const t = [...box.querySelectorAll('.ows-tile')].map(b => b.getBoundingClientRect());
+  for (let i = 1; i < t.length; i++) if (Math.abs(t[i].top - t[i - 1].top) < 4 && t[i].right > t[i - 1].left + 1) return 'tile ' + (i + 1) + ' is not to the left of tile ' + i;
+  return ''; }"""
+
+# Urdu: the Draft label and the sentence that no Urdu reader has checked it, on the screen; near the top on a phone
+FLAG_JS = """(top) => { const f = [...document.querySelectorAll('#lr-app [data-urflag], #lc-app [data-urflag]')].filter(e => e.offsetParent);
+  const ok = f.filter(e => /Draft|下書き/.test(e.textContent) && /No Urdu reader has checked|ウルドゥー語を読める人は、まだ誰も確認していません/.test(e.textContent));
+  if (!ok.length) return 'no Draft label with the sentence that no Urdu reader has checked it';
+  if (top) { const r = ok[0].getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) return 'the Draft label and its sentence are not on the first screen (top ' + Math.round(r.top) + ', bottom ' + Math.round(r.bottom) + ' of ' + innerHeight + ')'; }
+  return ''; }"""
+
+def flag(page, tag, where, top=False):
+    r = page.evaluate(FLAG_JS, top)
+    if r: note(tag, '%s at %s' % (r, where))
+
+def urdu_checks(page, tag, where):
+    flag(page, tag, where)
+    if not page.evaluate(CREDIT_JS): note(tag, 'no credit and licence of the Urdu Bible text at %s' % where)
+    bad = page.evaluate("""() => [...document.querySelectorAll('#lr-app [lang=ur]')].filter(e => e.offsetParent && (getComputedStyle(e).direction !== 'rtl' || getComputedStyle(e).unicodeBidi !== 'isolate')).length""")
+    if bad: note(tag, '%d Urdu text(s) not right to left and isolated at %s' % (bad, where))
+    clip = page.evaluate("""() => [...document.querySelectorAll('#lr-app [lang=ur]')].filter(e => e.offsetParent && parseFloat(getComputedStyle(e).lineHeight) < 1.9 * parseFloat(getComputedStyle(e).fontSize)).length""")
+    if clip: note(tag, '%d Urdu text(s) with lines too low for Nastaliq at %s' % (clip, where))
+
+def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False):
     seen = {'fb': False, 'build': False, 'conv': False, 'wrong': 0, 'right': 0, 'steps': 0, 'kinds': set()}
     for i in range(maxsteps):
         page.wait_for_timeout(120)
@@ -57,11 +91,16 @@ def lesson(page, tag, shots, lang, width, maxsteps=120):
         seen['steps'] += 1
         q = (page.inner_text('#lr-body .lr-q') if page.query_selector('#lr-body .lr-q') else '')
         checks(page, tag, 'step "%s"' % q[:40])
+        if urdu:
+            urdu_checks(page, tag, 'step "%s"' % q[:40])
+            flag(page, tag, 'step "%s"' % q[:40], top=True)
+            if 'No Urdu reader has checked this' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no Urdu reader has checked it: ' + q[:40])
         btn = page.query_selector('#lr-go')
         if page.evaluate("() => [...document.querySelectorAll('.lr-chrome')].some(e => e.offsetParent)"): note(tag, 'the page lede or About shows inside a lesson')
         if page.query_selector('#lr-body .lr-gap'):
             seen['kinds'].add('gap')
-            if not page.query_selector('#lr-body .lr-big.lr-latin .lr-gap'): note(tag, 'fill the gap is not in romaji for a romaji learner')
+            if not urdu and not page.query_selector('#lr-body .lr-big.lr-latin .lr-gap'): note(tag, 'fill the gap is not in romaji for a romaji learner')
+            if urdu and page.locator('#lr-body .lr-gap').count() != 2: note(tag, 'fill the gap: the blank is not in both lines (Urdu and Roman)')
         if page.query_selector('#lr-pool'):
             seen['kinds'].add('order')
             order = page.evaluate(ORDER_JS)
@@ -71,12 +110,19 @@ def lesson(page, tag, shots, lang, width, maxsteps=120):
                 page.click('#lr-pool .ows-tile[data-t="%s"]' % first)
                 page.screenshot(path=OUT + 'build-verse-%s-%s.png' % (lang, width)); seen['build'] = True
                 page.click('#lr-ans .ows-tile[data-t="%s"]' % first)
+            if urdu and 'rtl' in shots:
+                r = page.evaluate(RTL_JS, '#lr-pool')
+                if r: note(tag, 'pieces to use: ' + r)
             # keyboard for the first tile: focus and Enter
             for k, t in enumerate(order):
                 loc = page.locator('#lr-pool .ows-tile[data-t="%s"]' % t).first
                 if k == 0: loc.focus(); page.keyboard.press('Enter')
                 else: loc.click()
             if btn.is_disabled(): note(tag, 'check still disabled after tiles')
+            if urdu and 'rtl' in shots:
+                r = page.evaluate(RTL_JS, '#lr-ans')
+                if r: note(tag, 'your answer: ' + r)
+                page.screenshot(path=OUT + 'urdu-build-verse-done-%s.png' % width, full_page=True)
             btn.click(); page.wait_for_timeout(250)
             if not page.query_selector('.ows-result.is-right'): note(tag, 'order judged wrong: %s' % q)
             else: seen['right'] += 1
@@ -117,8 +163,13 @@ def run(lang, width):
         q = '?lang=' + lang
         page.goto(BASE + '/learn/' + q); page.wait_for_selector('#lr-app .ows-choice'); page.wait_for_timeout(1200)
         page.screenshot(path=OUT + 'onboarding-1-%s-%s.png' % (lang, width)); checks(page, tag, 'onboarding 1')
+        n_urdu = page.evaluate("() => { const u = JSON.parse(document.getElementById('lr-data').textContent).urdu; return u ? u.items.length : -1; }")  # -1: a build without Urdu
         urdu = page.locator('#lr-app .ows-choice').nth(1); urdu.click(force=True)
-        if urdu.get_attribute('aria-pressed') == 'true': note(tag, 'Urdu could be picked')
+        if n_urdu < 0 and urdu.get_attribute('aria-pressed') == 'true': note(tag, 'Urdu could be picked in a build without it')
+        if n_urdu < 0 and 'Being prepared' not in urdu.inner_text() and '準備中' not in urdu.inner_text(): note(tag, 'Urdu does not say "Being prepared"')
+        if n_urdu >= 0:  # a build with Urdu: it can be picked; this walk goes on in Japanese
+            if urdu.get_attribute('aria-pressed') != 'true': note(tag, 'Urdu could not be picked in a build with it')
+            page.locator('#lr-app .ows-choice').nth(0).click()
         for k in range(3):
             page.click('#lr-next'); page.wait_for_timeout(150); checks(page, tag, 'onboarding %d' % (k + 2))
             if k == 1:
@@ -207,7 +258,7 @@ def run(lang, width):
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
         if not v or 'phrase:konnichiwa' not in v or 'Understandable but stiff' not in v or 'test comment' not in v: note(tag, 'verifier mark not in the feedback panel: %r' % v)
         n = page.locator('.lc-item').count()
-        if n != 90: note(tag, 'verifier lists %d items, expected 90' % n)
+        if n != 90 + max(n_urdu, 0): note(tag, 'verifier lists %d items, expected %d' % (n, 90 + max(n_urdu, 0)))
         txt = page.inner_text('body')
         if '__' in txt: note(tag, 'visible text has a placeholder left')
         if lang == 'ja':
@@ -238,9 +289,196 @@ def run(lang, width):
             dark.close()
         b.close()
 
+def run_urdu(width):
+    """The Urdu unit, with the page in English: needs a build that carries Urdu (the normal build)."""
+    tag = 'ur-%s' % width
+    shot = lambda page, name, **kw: page.screenshot(path=OUT + 'urdu-%s-%s.png' % (name, width), **kw)
+    with sync_playwright() as p:
+        b = launch(p, ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'])
+        ctx = quiet(b.new_context(viewport={'width': width, 'height': 800}, permissions=['microphone']))
+        page = ctx.new_page()
+        page.on('pageerror', lambda e: note(tag, 'page error: %s' % e))
+        page.on('console', lambda m: note(tag, 'console %s: %s' % (m.type, m.text)) if m.type == 'error' else None)
+        page.goto(BASE + '/learn/?lang=en'); page.wait_for_selector('#lr-app .ows-choice'); page.wait_for_timeout(1200)
+        U = page.evaluate("() => JSON.parse(document.getElementById('lr-data').textContent).urdu || null")
+        if not U: note(tag, 'this build does not carry Urdu: build without OWS_URDU=0'); b.close(); return
+        # onboarding: Urdu can be picked and says what it is
+        urdu = page.locator('#lr-app .ows-choice').nth(1)
+        if urdu.get_attribute('aria-disabled') == 'true': note(tag, 'Urdu cannot be picked')
+        if 'no Urdu reader has checked' not in urdu.inner_text(): note(tag, 'the Urdu choice does not say it is an unchecked draft')
+        if 'Draft' not in urdu.locator('.ows-state').inner_text(): note(tag, 'the Urdu choice has no Draft label')
+        if page.locator('#lr-urline').is_visible(): note(tag, 'the line on the Urdu draft shows before Urdu is picked')
+        urdu.click()
+        if urdu.get_attribute('aria-pressed') != 'true': note(tag, 'Urdu was not picked')
+        line = "The Urdu lessons are a computer's draft. No Urdu reader has checked them yet. The Bible text is Biblica's Open Urdu Contemporary Version, unchanged."
+        if not page.locator('#lr-urline').is_visible() or line not in page.inner_text('#lr-urline'): note(tag, 'no line on the Urdu draft under the language choice')
+        flag(page, tag, 'onboarding 1')
+        shot(page, 'onboarding-language'); checks(page, tag, 'onboarding 1')
+        page.click('#lr-next'); page.wait_for_timeout(200)
+        names = page.locator('#lr-app .ows-choice b').all_inner_texts()
+        if names != ['Roman Urdu first', 'Urdu script (Nastaliq)']: note(tag, 'script choices are %r' % names)
+        txt = page.inner_text('#lr-app')
+        if 'no fixed spelling' not in txt or 'draft' not in txt: note(tag, 'the script screen does not say that Roman spelling varies and is a draft')
+        shot(page, 'onboarding-script'); checks(page, tag, 'onboarding 2'); flag(page, tag, 'onboarding 2')
+        page.click('#lr-next'); page.wait_for_timeout(200)
+        txt = page.inner_text('#lr-app')
+        if page.locator('#lr-app .ows-choice').count() != 1 or 'Biblica Open Urdu Contemporary Version' not in txt: note(tag, 'the Bible screen does not show the one open text')
+        if 'CC BY-SA 4.0' not in txt or 'Other Urdu Bibles exist' not in txt: note(tag, 'the Bible screen lacks the licence or the honest line')
+        shot(page, 'onboarding-bible'); checks(page, tag, 'onboarding 3'); flag(page, tag, 'onboarding 3')
+        page.click('#lr-next'); page.wait_for_timeout(200); checks(page, tag, 'onboarding 4')
+        page.click('#lr-next')  # the page loads again as the Urdu course and starts lesson R1
+        page.wait_for_function("() => location.hash === '#lesson/ur-r1' && !!document.getElementById('lr-go') && document.documentElement.classList.contains('lr-urdu-on')", timeout=10000)
+        page.wait_for_timeout(1500)  # the Nastaliq face
+        if page.evaluate("() => [...document.querySelectorAll('.lr-jaonly')].some(e => e.offsetParent)"): note(tag, 'page text about Japanese shows in the Urdu course')
+        # R1: the card on the script, then a word in both scripts and in the clearer face
+        if 'Meet the script' not in page.inner_text('#lr-body'): note(tag, 'R1 does not open with the card on the script')
+        if page.locator('#lr-body .lr-letters tbody tr').count() != 6: note(tag, 'the R1 script card does not list five letters and one mark')
+        shot(page, 'r1-script-card', full_page=True); checks(page, tag, 'script card'); urdu_checks(page, tag, 'script card')
+        page.click('#lr-go'); page.wait_for_timeout(300)
+        if not page.query_selector('#lr-body .lr-big.lr-latin') or not page.query_selector('#lr-body .lr-ur.lr-ursmall'): note(tag, 'Roman first: the Roman line is not the large one')
+        shot(page, 'r1-word-roman'); checks(page, tag, 'word card, Roman')
+        page.select_option('#lr-script', 'urdu'); page.wait_for_timeout(600)
+        face = page.evaluate("() => { const e = document.querySelector('#lr-body .lr-ur.lr-big'); return e ? getComputedStyle(e).fontFamily + ' | ' + e.getAttribute('dir') + ' | ' + e.getAttribute('lang') : ''; }")
+        if 'Noto Nastaliq Urdu' not in face.split(',')[0] or '| rtl | ur' not in face: note(tag, 'Urdu script: the large line is not Nastaliq, right to left: %r' % face)
+        if not page.evaluate("(t) => document.fonts.check('28px \"Noto Nastaliq Urdu\"', t)", U['words'][0]['text']): note(tag, 'the Nastaliq face is not loaded')
+        if page.locator('#lr-romaji').is_hidden(): note(tag, 'no "Show Roman letters" button in Urdu script')
+        shot(page, 'r1-word-urdu-script'); checks(page, tag, 'word card, Urdu script'); urdu_checks(page, tag, 'word card, Urdu script')
+        # the page's own controls, as on every page: larger text pressed once on an Urdu step, then off again
+        big = page.locator('[data-ows-control="big"]').first
+        if not big.is_visible() or page.locator('[data-ows-controls] [data-lang="en"]').count() < 1 or page.locator('[data-ows-controls] [data-lang="ja"]').count() < 1: note(tag, 'the EN, Japanese and larger text controls are not on the Urdu step')
+        big.click(); page.wait_for_timeout(500)
+        if big.get_attribute('aria-pressed') != 'true': note(tag, 'larger text was not turned on')
+        checks(page, tag, 'word card, Urdu script, larger text pressed'); urdu_checks(page, tag, 'word card, larger text pressed'); shot(page, 'r1-word-larger-text')
+        big.click(); page.wait_for_timeout(300)
+        if big.get_attribute('aria-pressed') != 'false': note(tag, 'larger text was not turned off')
+        page.click('#lr-romaji'); page.wait_for_timeout(100)
+        if not page.locator('#lr-body .lr-tap').first.is_visible(): note(tag, 'Roman letters did not show on tap')
+        page.click('#lr-naskh'); page.wait_for_timeout(600)
+        face = page.evaluate("() => getComputedStyle(document.querySelector('#lr-body .lr-ur.lr-big')).fontFamily")
+        if 'Nastaliq' in face or 'Naskh' not in face: note(tag, 'clearer letters: the face is still %r' % face)
+        if page.get_attribute('#lr-naskh', 'aria-pressed') != 'true' or not page.evaluate("() => JSON.parse(localStorage.getItem('ows-learn')).setup.naskh === true"): note(tag, 'clearer letters is not pressed or not kept')
+        shot(page, 'r1-word-naskh'); checks(page, tag, 'word card, Naskh')
+        page.click('#lr-naskh'); page.select_option('#lr-script', 'roman'); page.wait_for_timeout(200)
+        s = lesson(page, tag, (), 'en', width, urdu=True)
+        print(tag, 'R1:', {k: (sorted(v) if isinstance(v, set) else v) for k, v in s.items()}, flush=True)
+        if s['right'] + s['wrong'] < 4: note(tag, 'R1 asked fewer than four questions')
+        end = page.inner_text('#lr-app')
+        if 'You can now read these words' not in end or 'www.biblica.com' not in end or 'Changes made here' not in end: note(tag, 'the R1 end screen lacks the words, the full credit or the list of changes')
+        shot(page, 'r1-end', full_page=True); checks(page, tag, 'R1 end'); urdu_checks(page, tag, 'R1 end')
+        if not page.evaluate("() => JSON.parse(localStorage.getItem('ows-learn')).done['ur-r1'] === true"): note(tag, 'R1 is not saved as done')
+        # the same step in Japanese: the label and the sentence are there in Japanese
+        page.goto(BASE + '/learn/?lang=ja#lesson/ur-r2'); page.wait_for_selector('#lr-go'); page.wait_for_timeout(400)
+        ja = page.inner_text('#lr-app')
+        if 'ウルドゥー語を読める人は、まだ誰も確認していません' not in ja or '下書き' not in ja: note(tag, 'the Japanese Urdu step lacks the draft label or its sentence')
+        flag(page, tag, 'Japanese step', top=True); checks(page, tag, 'Japanese step'); shot(page, 'r2-japanese-interface')
+        # the home and the Reading list
+        page.goto(BASE + '/learn/?lang=en#home'); page.wait_for_selector('.ows-tracks'); page.wait_for_timeout(500)
+        home = page.inner_text('#lr-app')
+        for needle in ('Speaking lessons in Urdu are not made yet', 'The Translating screen for Urdu is not made yet', 'No one who reads Urdu has checked these lessons', 'Do you read Urdu well'):
+            if needle not in home: note(tag, 'the home lacks: ' + needle)
+        if page.locator('.ows-tracks a.ows-btn').count() != 1: note(tag, 'a track that is not made has an Open button')
+        if 'dialect' in home or page.evaluate("() => [...document.querySelectorAll('.lr-jaonly')].some(e => e.offsetParent)"): note(tag, 'the Urdu home shows Japanese-only parts')
+        shot(page, 'home', full_page=True); checks(page, tag, 'home'); urdu_checks(page, tag, 'home')
+        page.click('a[href="#reading"]'); page.wait_for_selector('.ows-steps'); page.wait_for_timeout(200)
+        if page.locator('.ows-step').count() != 8 or page.locator('.ows-step.is-done').count() != 1: note(tag, 'the Reading list does not show eight lessons with one done')
+        if page.locator('.ows-meter dd.is-none').all_inner_texts() != ['not measured yet', 'not measured yet']: note(tag, 'the two measures do not both say "not measured yet"')
+        if page.locator('.ows-state-checked').count(): note(tag, 'something in the Urdu course says checked')
+        shot(page, 'reading-list', full_page=True); checks(page, tag, 'reading list'); urdu_checks(page, tag, 'reading list')
+        for h, line in (('speaking', 'Speaking lessons in Urdu are not made yet'), ('translating', 'The Translating screen for Urdu is not made yet')):
+            page.goto(BASE + '/learn/?lang=en#' + h); page.wait_for_timeout(250)
+            if line not in page.inner_text('#lr-app') or page.query_selector('#lr-app .ows-steps'): note(tag, 'the %s track does not say in one line that it is not made' % h)
+            flag(page, tag, 'the %s track' % h)
+        page.goto(BASE + '/learn/?lang=en#credit'); page.wait_for_timeout(250)
+        cr = page.inner_text('#lr-app')
+        if 'www.biblica.com and open.bible' not in cr or 'How the Roman letters are spelled' not in cr or page.locator('#lr-app .lr-points li').count() != len(U['roman']['rules']): note(tag, 'the credit page lacks the full credit or the Roman scheme')
+        checks(page, tag, 'credit page'); flag(page, tag, 'credit page')
+        # R6 in Urdu script: the pieces run right to left
+        page.goto(BASE + '/learn/?lang=en#lesson/ur-r6'); page.wait_for_selector('#lr-pool'); page.select_option('#lr-script', 'urdu'); page.wait_for_selector('#lr-pool[dir="rtl"]'); page.wait_for_timeout(600)
+        if page.locator('#lr-pool .ows-tile').count() != 7: note(tag, 'build the verse does not show seven pieces')
+        shot(page, 'build-verse', full_page=True)
+        s = lesson(page, tag, ('rtl',), 'en', width, urdu=True)
+        print(tag, 'R6:', {k: (sorted(v) if isinstance(v, set) else v) for k, v in s.items()}, flush=True)
+        if 'order' not in s['kinds'] or 'gap' not in s['kinds']: note(tag, 'R6 lacks build the verse or fill the gap')
+        if 'You can now read this verse' not in page.inner_text('#lr-app'): note(tag, 'R6 does not end on the verse')
+        # the same in Roman letters: left to right
+        page.goto(BASE + '/learn/?lang=en#reading'); page.wait_for_selector('.ows-steps')
+        page.goto(BASE + '/learn/?lang=en#lesson/ur-r6'); page.wait_for_selector('#lr-pool'); page.select_option('#lr-script', 'roman'); page.wait_for_timeout(300)
+        if page.get_attribute('#lr-pool', 'dir'): note(tag, 'Roman first: the tiles are marked right to left')
+        shot(page, 'build-verse-roman', full_page=True); checks(page, tag, 'build the verse, Roman')
+        # R3: the small words, a blank in the piece
+        page.goto(BASE + '/learn/?lang=en#lesson/ur-r3'); page.wait_for_selector('#lr-go')
+        for k in range(8): page.click('#lr-go'); page.wait_for_timeout(100)
+        if page.locator('#lr-body .lr-gap').count() != 2: note(tag, 'R3: no blank for a small word')
+        shot(page, 'r3-small-word', full_page=True); checks(page, tag, 'R3 gap'); urdu_checks(page, tag, 'R3 gap')
+        # R8: read aloud in Urdu script, record and play back, the end of the unit
+        page.goto(BASE + '/learn/?lang=en#lesson/ur-r8'); page.wait_for_selector('#lr-go'); page.select_option('#lr-script', 'urdu'); page.wait_for_timeout(600)
+        if 'Read it aloud' not in page.inner_text('#lr-body'): note(tag, 'R8 is not the read-aloud screen')
+        whole = page.inner_text('#lr-body .lr-ur.lr-big')
+        if whole != U['verses'][0]['text']: note(tag, 'the verse on the read-aloud screen is not the built text')
+        rec = page.query_selector('#lr-body [data-rec]')
+        if not rec: note(tag, 'no record control on the read-aloud screen')
+        else:
+            rec.click(); page.wait_for_selector('#lr-body [data-rec][aria-pressed="true"]', timeout=8000); page.wait_for_timeout(800); rec.click(); page.wait_for_timeout(700)
+            if not page.evaluate("() => { const a = document.querySelector('#lr-body audio'); return !!a && a.src.indexOf('blob:') === 0 && !a.closest('[hidden]'); }"): note(tag, 'recording did not produce playback')
+        shot(page, 'read-aloud', full_page=True); checks(page, tag, 'read aloud'); urdu_checks(page, tag, 'read aloud')
+        page.evaluate("() => { window.__spoken.length = 0; document.querySelectorAll('#lr-body [data-say]').forEach(b => { b.disabled = false; }); }")
+        page.click('#lr-body [data-say]')
+        said = page.evaluate('() => window.__spoken')
+        if said != [{'text': U['verses'][0]['text'], 'lang': 'ur-PK'}]: note(tag, 'Listen asked for %r' % said)
+        if not page.evaluate('() => navigator.webdriver && /record|__spoken/.test(String(window.speechSynthesis.speak))'): note(tag, 'speech is not stubbed in this browser')
+        page.select_option('#lr-script', 'roman'); page.wait_for_timeout(200)
+        shot(page, 'read-aloud-roman', full_page=True); checks(page, tag, 'read aloud, Roman')
+        page.click('#lr-go'); page.wait_for_timeout(300)
+        end = page.inner_text('#lr-app')
+        if 'Pray' not in end or 'www.biblica.com' not in end or 'Changes made here' not in end: note(tag, 'the end of the unit lacks the prayer line, the full credit or the changes')
+        shot(page, 'unit-end', full_page=True); checks(page, tag, 'unit end'); urdu_checks(page, tag, 'unit end')
+        if width == 375:  # larger text on a phone: a word card in Urdu script and build the verse
+            page.goto(BASE + '/learn/?lang=en&text=large#lesson/ur-r2'); page.wait_for_selector('#lr-go'); page.select_option('#lr-script', 'urdu'); page.click('#lr-go'); page.wait_for_timeout(500)
+            shot(page, 'larger-text-word'); checks(page, tag, 'word card, larger text')
+            page.goto(BASE + '/learn/?lang=en&text=large#lesson/ur-r6'); page.wait_for_selector('#lr-pool'); page.wait_for_timeout(400)
+            shot(page, 'larger-text-build', full_page=True); checks(page, tag, 'build the verse, larger text')
+            page.select_option('#lr-script', 'roman')
+        # the verifier page: the Urdu items are listed, each a draft, with the credit
+        first = 'word:ur:khudaa'
+        page.goto(BASE + '/learn/check/?lang=en&item=' + first.replace(':', '%3A')); page.wait_for_selector('.lc-item[open]'); page.wait_for_timeout(1200)
+        checks(page, tag, 'verifier item')
+        it = page.evaluate("""() => { const d = document.querySelector('.lc-item[open]'), t = d.querySelector('dd.lc-text'), c = d.querySelector('[data-credit]');
+          return { dir: getComputedStyle(t).direction, lang: t.getAttribute('lang'), face: getComputedStyle(t).fontFamily, credit: c ? c.textContent : '', say: [...d.querySelectorAll('[data-say]')].map(b => b.getAttribute('data-voice')), dt: [...d.querySelectorAll('dt')].map(x => x.textContent) }; }""")
+        if it['dir'] != 'rtl' or it['lang'] != 'ur' or 'Nastaliq' not in it['face']: note(tag, 'verifier: the Urdu text is not right to left in the Urdu face: %r' % it)
+        if 'Biblica' not in it['credit'] or 'CC BY-SA 4.0' not in it['credit']: note(tag, 'verifier: no credit on an Urdu item')
+        if not page.evaluate("() => { const f = document.querySelector('.lc-item[open] [data-urflag]'); return !!f && /Draft/.test(f.textContent) && /No Urdu reader has checked this/.test(f.textContent); }"): note(tag, 'verifier: the Urdu item lacks the Draft label and its sentence')
+        if it['say'] != ['ur', 'ur'] or it['dt'][:2] != ['Urdu', 'Roman Urdu (our draft)']: note(tag, 'verifier: the Urdu item lacks its own voice buttons or labels: %r' % it)
+        page.click('.lc-item[open] [data-v="wrong"]'); page.fill('.lc-item[open] textarea', 'test comment')
+        page.evaluate("() => document.querySelector('.lc-item[open]').scrollIntoView()"); page.wait_for_timeout(200)
+        shot(page, 'verifier-item', full_page=False)
+        page.click('.lc-item[open] [data-send]'); page.wait_for_timeout(400)
+        v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
+        if not v or 'word:ur:khudaa' not in v or 'Wrong' not in v or 'test comment' not in v: note(tag, 'verifier mark for an Urdu item not in the feedback panel: %r' % v)
+        page.goto(BASE + '/learn/check/?lang=en'); page.wait_for_selector('#lc-urdu'); page.wait_for_timeout(900)
+        ids = page.evaluate("() => [...document.querySelectorAll('.lc-item')].map(d => [d.dataset.id, d.querySelector('.ows-state').textContent, !!d.querySelector('summary .lc-ur')])")
+        got = [i for i in ids if i[2]]
+        if [i[0] for i in got] != [i['id'] for i in U['items']]: note(tag, 'verifier lists %d Urdu items, the data has %d' % (len(got), len(U['items'])))
+        if any(i[1] != 'Draft' for i in got): note(tag, 'an Urdu item on the verifier page is not marked Draft')
+        if len(ids) != 90 + len(U['items']): note(tag, 'verifier lists %d items, expected %d' % (len(ids), 90 + len(U['items'])))
+        if 'No one who reads Urdu has checked any of them' not in page.inner_text('#lc-urdu') or 'No Urdu reader has checked this' not in page.inner_text('#lc-urdu'): note(tag, 'verifier: no draft note above the Urdu items')
+        page.evaluate("() => document.getElementById('lc-urdu').scrollIntoView()"); page.wait_for_timeout(300)
+        shot(page, 'verifier-list'); checks(page, tag, 'verifier list')
+        # back to Japanese: the page loads again with the Japanese course
+        page.goto(BASE + '/learn/?lang=en#start'); page.wait_for_selector('#lr-app .ows-choice')
+        page.locator('#lr-app .ows-choice').nth(0).click()
+        for k in range(4): page.click('#lr-next'); page.wait_for_timeout(200)
+        page.wait_for_function("() => !document.documentElement.classList.contains('lr-urdu-on') && /^#lesson\\/read-Gen\\.1\\.1$/.test(location.hash) && !!document.getElementById('lr-go')", timeout=10000)
+        if page.locator('#lr-app [lang=ur]').count(): note(tag, 'Urdu text shows after going back to Japanese')
+        b.close()
+
+
 for lang in ('en', 'ja'):
     for width in (375, 1280):
         if only and '%s-%s' % (lang, width) not in only: continue
         try: run(lang, width)
         except Exception as e: note('%s-%s' % (lang, width), 'walk stopped: %r' % e)
+for width in (375, 1280):
+    if 'ur-%s' % width in only:
+        try: run_urdu(width)
+        except Exception as e: note('ur-%s' % width, 'walk stopped: %r' % e)
 print('PROBLEMS: %d' % len(problems)); [print(' -', x) for x in problems]

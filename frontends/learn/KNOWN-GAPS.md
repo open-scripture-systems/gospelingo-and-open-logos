@@ -19,3 +19,82 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
   (`?word=`) or a shared study, not a verse.
 - **Fill the gap in romaji or hiragana**: where a word is read differently inside its piece, the whole piece is the gap.
 - **Voice memos cannot be sent yet.** The form address in `check.json` is empty.
+
+## Urdu Reading unit 1 (published as a labelled draft; OWS_URDU=0 builds without it)
+
+**Nothing in the Urdu unit has been seen by a person who reads Urdu.** It is a machine draft (`urdu-unit1.json`). The Bible
+text itself is read from the built Open Urdu Contemporary Version and is not typed or changed.
+
+Left out on purpose, because a computer should not guess them:
+
+- **The notes on "what an Urdu listener hears"** (the word for God, how "Son" is heard, "believes in the Son"). They are
+  to be written by or with an Urdu reader. Lesson R8 has none.
+- **A reading voice.** Only the device's own Urdu voice is used, and most devices have none; then Listen is off and the
+  listening questions are left out. No recorded or generated audio is in the app.
+- **The four shapes of each letter** (alone, first, middle, last) and the whole letter families. The script cards show
+  each letter alone, with its name and sound.
+- **"Which letter is it?" (R2) and "compare 3:16 and 3:17" (R7).** These exercise types do not exist in the app yet.
+- **Speaking and Translating for Urdu.** Each says in one line that it is not made.
+- **The two measures.** No measurement has been run for the Urdu text; both places say "not measured yet".
+- **The second word of the verb pairs** (the Urdu for "did", "brings", "gets") and other words of the two verses that are
+  not in the word list: they appear only inside pieces, with the meaning of the whole piece.
+
+For the first Urdu reader to look at, most doubtful first:
+
+- **The Roman spelling scheme as a whole** (`roman.rules` in the file): doubled long vowels (aa, ee, oo), capital T for
+  the letter said with the tongue curled back, n for a vowel through the nose (men, naheen).
+- **Roman words where the text prints no vowel mark and the spelling follows how the word is usually said**: kyonke,
+  qadar, dunyaa, waseela (before se it may be said waseele), ke for the word "that", naheen, liye, laae, paae, sunaae.
+- **mahabbat** follows the marks printed in the text; many people say it with another first vowel.
+- **The meanings given for the small words** ne, se, par, ho, and for bakhsh diyaa ("gave, granted") and halaak
+  ("perished, destroyed").
+- **Where the two verses are cut**, and the English given for each piece, above all pieces 4 and 5 of John 3:17.
+- **The notes on the script**: the letter names in Roman letters, the sounds, and the sentence on the two ways the text
+  writes the hamza.
+- **The Japanese of every Urdu screen** was written by a machine and is unchecked, like the rest of the app's Japanese.
+
+Known limits of the screens: in Roman-first mode the Urdu line is small and cannot be enlarged by a tap (change the
+script in the lesson bar instead); the page's opening line still speaks of Japanese while a language is being chosen; the
+single vowel marks on the script cards are drawn on a short line in the Naskh face.
+
+## Installing the app and using it offline (checked 2026-12-07)
+
+How it was checked: `scripts/learn_pwa_check.py`, a silent headless desktop Chromium, against the live site over https
+and against a build served from this computer. **No real phone and no simulator was used.** Nothing below says how it
+behaves on an iPhone or an Android phone; that is still to be tried by a person.
+
+What was seen:
+- The service worker registers, activates and controls `/learn/` and `/learn/check/`. Its scope is `/learn/`; the site
+  home is not controlled by it.
+- Chromium reports no manifest errors and no installability errors. Name and short name are the app's name, the start
+  address and scope are `/learn/`, display is standalone, icons 192 and 512 plus a maskable 512, colors from the tokens.
+- Offline, both pages load in English and in Japanese, and the whole of Reading lesson 1 can be done and is saved.
+- A new release replaces the cache: the worker's cache name carries a hash of the files it keeps, written by the build.
+  Checked on a local build by changing the page and the worker as a release would (`--update`): the first load online
+  shows the new page, the old cache is gone, and offline the new page comes back.
+
+Found on the live site and changed here: the first worker did not keep `icon-512.png`, `icon-512-maskable.png` or
+`apple-touch-icon.png`, kept the Japanese strings of the header only after a second visit, and had a fixed cache name.
+It did not serve a stale page (it asked the network first), but it never cleared anything.
+
+What does not work offline, or was not tried:
+- **Web fonts.** The site loads its fonts from Google Fonts. The worker does not keep files from another host, so
+  offline the browser uses its own copy if it has one and the device's fonts if not. The page stands either way.
+- **The group's mark in the shared header and footer** (`/brand/oss-mark-sm.svg`) is outside `/learn/` and is not kept;
+  offline it can be missing.
+- **Sending** a suggestion or a checker's mark needs the network (the feedback form is at Google). Offline the form
+  says it could not send and keeps the text. Not tried: no test sends anything to the live form.
+- **The device voice** offline depends on the device; headless Chromium cannot tell.
+- **iOS.** The pages have an apple-touch-icon, `apple-mobile-web-app-capable`, a title and a status bar style, and
+  `viewport-fit=cover` with safe-area insets at the left and right. Whether "Add to Home Screen" on an iPhone opens it
+  on its own, keeps it offline and shows the right icon was not tried. The bottom safe-area inset is not handled
+  apart from the page's own bottom padding.
+- **Android install prompt** and the installed window were not tried on a phone.
+- Speaking lessons, Translating and the verifier's recording were not walked offline; they use the same page and data.
+
+## Urdu offline (checked 2026-12-07 on a local build)
+
+The Urdu lessons are in the page itself, so they open offline like the Japanese ones. The Nastaliq and Naskh faces come
+from Google Fonts and are not kept by the worker: offline, a device that has never loaded them shows the Urdu in its own
+Arabic-script font, which is readable but not Nastaliq. The offline check ran the Japanese lesson; an offline walk with
+Urdu chosen was not run.

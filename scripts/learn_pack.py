@@ -5,6 +5,7 @@ Nothing is typed here that exists elsewhere in the repo. The data is put togethe
   the Gospel Japanese pack     frontends/gospel-japanese/lessons.json, through lesson_pack.with_cards (Speaking track)
   the verse cards              frontends/workspace/cards.json (Reading and Translating tracks); the file is not changed
   the Translation Benchmark    bench/text/results/kougo.json (the two measures; a number that is missing is "not measured")
+  Urdu, unless turned off      frontends/learn/urdu-unit1.json (a machine draft) and the built Urdu Bible text; see SHOW_URDU
 
 Every lesson and every item carries a state: "draft", "review" or "checked". "checked" needs a mark in checked_by that is a
 role with a number ("speaker 1", as lessons/README.md says). A personal name is not a mark: it says nothing about what
@@ -13,7 +14,7 @@ checked (text, readings or meanings), so everything made from them is a draft: R
 
     python3 scripts/learn_pack.py     print a count of what the data holds
 """
-import json, os, re
+import hashlib, json, os, re, sys
 
 import check_lessons  # WHO: what counts as a mark in checked_by (a role with a number, lessons/README.md)
 import lesson_pack
@@ -31,6 +32,20 @@ BENCH = os.path.join(ROOT, 'bench', 'text', 'results', 'kougo.json')
 # (bench_section.SHOW_BENCH_RESULTS), his earlier hold. False here too: the Translating screen then says in one line that
 # the measures are not shown yet. The ows-meter component stays in the design gallery.
 SHOW_MEASURES = False
+# Urdu Reading unit 1 (John 3:16-17) is a machine draft that no Urdu reader has seen. Kentaro decided on 2026-12-07 to
+# publish it, clearly labelled: every Urdu screen says it is a draft and that no Urdu reader has checked it. So it is on
+# in a normal build, a plain make stage and make ship included. To build without it:
+#
+#     OWS_URDU=0 python3 scripts/build_site.py --draft        a build with no Urdu in the app
+#     OWS_URDU=0 make stage, then OWS_URDU=0 OWS_SHIP=yes make ship        a release without it (stage and ship must agree)
+#
+# Off, the app shows Urdu as "Being prepared" and no Urdu data is in the page. The Urdu verse text is not in the repo: it
+# is read from the built workspace data (frontends/workspace/data, made by scripts/build_workspace.py). Where that is
+# missing, Urdu is left out with a message and the rest of the app is built as usual.
+SHOW_URDU = os.environ.get('OWS_URDU') != '0'
+URDU_UNIT = os.path.join(ROOT, 'frontends', 'learn', 'urdu-unit1.json')
+WS_DATA = os.path.join(ROOT, 'frontends', 'workspace', 'data')
+URDU_STOP = chr(0x06D4)  # the Urdu full stop, taken off a word that ends its verse
 
 # Reading, unit 1: the Gospel in four verses, in this order. "why" is the one line under the lesson name; "pray" is the
 # one-line prayer prompt at the end of the lesson. Both are the app's own words, not Bible text.
@@ -138,9 +153,100 @@ def measures(path=BENCH):
     }
 
 
-def build(verses=True):
+def urdu_course(data=WS_DATA, unit=URDU_UNIT):
+    """Urdu Reading unit 1 as the app needs it, or None (with a message) when the built Urdu text is not there.
+
+    Every Urdu word of the verses comes from the built text of the Biblica Open Urdu Contemporary Version (t/urd), by its
+    place in the verse: the unit file gives numbers and never the words. The credit and the licence come from the
+    workspace manifest, as scripts/build_workspace.py wrote them. Everything else (pieces, meanings, the Roman line, the
+    notes on the script) is the unit file's machine draft, and every item carries its state, "draft"."""
+    U = lesson_pack.load(unit)
+    man, st = os.path.join(data, 'manifest.json'), U['state']
+    if not os.path.exists(man) or not os.path.exists(os.path.join(data, 't', U['text'], 'Jhn', '3.json')):
+        print('learn_pack: the built Urdu text is not in %s. Urdu is left out of this build. '
+              'Run scripts/build_workspace.py first (it needs data/raw/urdoucv, see scripts/fetch_data.sh).' % os.path.relpath(data, ROOT), file=sys.stderr)
+        return None
+    m = lesson_pack.load(man)
+    src = next(x for x in m['sources'] if x['id'] == U['source'])
+    note = m['texts'][U['text']]['note']
+    short = {'en': note['en'].split(' Footnotes')[0], 'ja': note['ja'].split('脚注')[0]}  # the name, the copyright line and the licence
+    licence = src['license'].split(':')[0]
+    assert all(licence in short[k] and 'Biblica' in short[k] for k in short) and licence.startswith('CC BY-SA'), short
+    assert st == 'draft', 'the Urdu unit is a machine draft until a person who reads Urdu has checked it'
+    lang, name = U['language'], U['language']['name']
+
+    verses, tokens, items = [], {}, []
+    for V in U['verses']:
+        book, ch, n = V['ref'].split('.')
+        text = ''.join(seg[0] for seg in lesson_pack.load(os.path.join(data, 't', U['text'], book, ch + '.json'))['v'][n])
+        words, roman = text.split(' '), V['roman'].split(' ')
+        assert len(words) == len(roman), (V['ref'], len(words), len(roman))  # one Roman word for each word of the verse
+        assert sum(k for k, _ in V['pieces']) == len(words), V['ref']
+        tokens[V['ref']] = (words, roman)
+        pieces, at = [], 0
+        for i, (k, meaning) in enumerate(V['pieces']):
+            pieces.append({'id': 'piece:ur:%s:%d' % (V['ref'], i + 1), 'text': ' '.join(words[at:at + k]), 'reading': '', 'pronunciation': ' '.join(roman[at:at + k]),
+                           'meaning': meaning, 'from': at, 'to': at + k, 'state': st})
+            at += k
+        assert ' '.join(p['text'] for p in pieces) == text, V['ref']  # the pieces are the verse, exactly
+        verses.append({'id': 'verse:ur:' + V['ref'], 'ref': V['ref'], 'reference': V['reference'], 'text': text,
+                       'tokens': [{'t': w, 'r': r} for w, r in zip(words, roman)], 'pieces': pieces, 'state': st})
+        where = {'en': '%s, Reading: %s' % (name['en'], V['reference']['en']), 'ja': '%s・読む：%s' % (name['ja'], V['reference']['ja'])}
+        items.append({'id': 'verse:ur:' + V['ref'], 'kind': 'verse', 'lang': lang['code'], 'where': where, 'text': text, 'reading': '', 'pronunciation': V['roman'],
+                      'meaning': ' '.join(p['meaning'] for p in pieces), 'state': st})
+        items += [{'id': p['id'], 'kind': 'piece', 'lang': lang['code'], 'where': where, 'text': p['text'], 'reading': '', 'pronunciation': p['pronunciation'],
+                   'meaning': p['meaning'], 'state': st} for p in pieces]
+
+    def span(at):  # the words of a verse from the first number to the last, counted from 1, without the full stop
+        ref, a, b = at
+        words, roman = tokens[ref]
+        assert 1 <= a <= b <= len(words), at
+        return ' '.join(words[a - 1:b]).rstrip(URDU_STOP), ' '.join(roman[a - 1:b])
+
+    words = {}
+    for W in U['words']:
+        text, roman = span(W['at'])
+        words[W['id']] = {'id': 'ur:' + W['id'], 'text': text, 'reading': '', 'pronunciation': roman, 'meaning': W['meaning'], 'ref': W['at'][0], 'from': W['at'][1] - 1,
+                          'to': W['at'][2], 'avoid': ['ur:' + x for x in W.get('avoid', [])], 'state': st}
+    assert len({w['meaning'] for w in words.values()}) == len(words)  # no two words share a meaning, so every choice has one answer
+
+    lessons, used = [], set()
+    for n, L in enumerate(U['lessons'], 1):
+        assert L['verse'] in tokens and all(w in words for w in L['words']), L['id']
+        card = None
+        if L.get('script'):
+            sc = L['script']
+            ex = lambda at: dict(zip(('text', 'pronunciation'), span(at)))
+            card = {'id': 'script:' + L['id'], 'points': sc['points'], 'letters': sc['letters'],
+                    'marks': [dict({k: v for k, v in mk.items() if k != 'example'}, example=ex(mk['example'])) for mk in sc['marks']],
+                    'example': ex(sc['example']) if sc.get('example') else None, 'state': st}
+        lessons.append({'id': L['id'], 'n': n, 'ref': L['verse'], 'title': L['title'], 'why': L['why'], 'words': ['ur:' + w for w in L['words']], 'do': L['do'],
+                        'pieces': L.get('pieces', []), 'script': card, 'pray': L.get('pray'), 'state': st})
+        where = {'en': '%s, Reading R%d: %s' % (name['en'], n, L['title']['en']), 'ja': '%s・読む R%d：%s' % (name['ja'], n, L['title']['ja'])}
+        for w in L['words']:
+            assert w not in used, w  # a word is met in one lesson
+            used.add(w)
+            x = words[w]
+            items.append({'id': 'word:' + x['id'], 'kind': 'word', 'lang': lang['code'], 'where': where, 'text': x['text'], 'reading': '', 'pronunciation': x['pronunciation'],
+                          'meaning': x['meaning'], 'state': st})
+        if card:
+            rows = ['%s %s: %s' % (c['letter'], c['name'], c['sound']['en']) for c in card['letters']] + ['%s: %s' % (c['name'], c['sound']['en']) for c in card['marks']]
+            items.append({'id': card['id'], 'kind': 'script', 'lang': lang['code'], 'where': where, 'text': ' '.join(c['letter'] for c in card['letters']), 'reading': '',
+                          'pronunciation': ' '.join(c['name'] for c in card['letters']), 'meaning': ' '.join(p['en'] for p in card['points']) + ' ' + '; '.join(rows), 'state': st})
+    assert used == set(words), set(words) - used
+    b = U['bible']
+    return {
+        'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')}, 'state': st,
+        'bible': {'version': b['version'], 'credit': short, 'full': src['credit'], 'licence': licence, 'licence_url': src['license_url'], 'changes': b['changes']},
+        'bibles': [{'id': b['id'], 'name': {'en': b['version'], 'ja': b['version']}, 'year': b['year'], 'ready': True, 'note': b['note']}], 'bible_note': b['others'],
+        'roman': U['roman'], 'scripts': U['scripts'], 'unit': U['unit'], 'verses': verses, 'words': [words[w['id']] for w in U['words']], 'reading': lessons, 'items': items,
+    }
+
+
+def build(verses=True, urdu=None):
     """Everything the two pages need, as one dict. verses=False (a build without the Kougo-yaku text) leaves the Bible verses
-    out: the Reading and Translating tracks are then empty and say so, and the Speaking track is whole."""
+    out: the Reading and Translating tracks are then empty and say so, and the Speaking track is whole. urdu=None follows
+    SHOW_URDU; with Urdu off, or its text missing, the data is what it was before Urdu existed, with no key added."""
     pack = lesson_pack.with_cards(lesson_pack.load(lesson_pack.JAPANESE))
     status = pack['review']['status']
     lang = pack['language']
@@ -192,22 +298,30 @@ def build(verses=True):
                       'meaning': ' / '.join(text[pid]['meaning'] for _, pid in c['turns']), 'state': 'draft'})
 
     bible = pack.get('bible') or {}
-    return {
+    out = {
         'name': NAME, 'name_ja': NAME_JA, 'old_key': 'ows-' + pack['id'],
         'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')},
         'bible': {'version': bible.get('version', ''), 'credit': bible.get('credit')} if verses else None,
         'bibles': BIBLES, 'verses': out_verses, 'reading': reading, 'speaking': speaking, 'conversations': conversations,
         'measures': measures(), 'items': items,
     }
+    course = urdu_course() if (SHOW_URDU if urdu is None else urdu) else None
+    if course:
+        out['urdu'] = course
+    return out
 
 
-def fill(s, page='app', verses=True):
+def fill(s, page='app', verses=True, urdu=None):
     """A page of the app (frontends/learn/index.html or check.html) with the name, the data, the shared script and, for the
     app, the pack's own pronunciation helper in it."""
-    data = build(verses)
+    data = build(verses, urdu)
     if page == 'check':  # the verifier page needs the items, and where a voice memo can be sent (empty: not open yet)
         conf = lesson_pack.load(CHECK_CONF)
+        course = data.get('urdu')
         data = dict({k: data[k] for k in ('name', 'language', 'items')}, voice={'form': conf.get('voice_form', ''), 'entry': conf.get('item_entry', '')})
+        if course:  # the Urdu items after the Japanese ones, each marked with its language, and the credit of the Urdu text
+            data['items'] = data['items'] + course['items']
+            data['urdu'] = {k: course[k] for k in ('language', 'bible', 'roman')}
     with open(os.path.join(ROOT, 'frontends', 'learn', 'common.js'), encoding='utf8') as f:
         common = f.read()
     helper = ''
@@ -230,9 +344,25 @@ def manifest():
     """The web app manifest of /learn/ (installable, opens on its own). The colors are the paper and navy of design/tokens.css;
     the icons are the app's own (the Open Scripture Systems ring with a G), beside the page."""
     icon = lambda size, purpose='any': {'src': './icon-%s.png' % size, 'sizes': '%s' % size.split('-')[0] + 'x' + size.split('-')[0], 'type': 'image/png', 'purpose': purpose}
-    return json.dumps({'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in Japanese. Free, no account. A draft.',
+    return json.dumps({'id': './', 'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in Japanese. Free, no account. A draft.',
                        'start_url': './', 'scope': './', 'display': 'standalone', 'lang': 'en', 'background_color': '#f3f1f1', 'theme_color': '#1f3a5f',
                        'icons': [icon('192'), icon('512'), icon('512-maskable', 'maskable')]}, ensure_ascii=False, indent=1) + '\n'
+
+
+def worker(site_learn):
+    """The service worker for a built site: frontends/learn/sw.js with a version in its cache name. The version is a hash of
+    the files the worker keeps (FILES in sw.js), read from the built folder, so every release that changes the app changes
+    the worker, and the browser then replaces the whole cache. Call it after both pages are built."""
+    with open(os.path.join(ROOT, 'frontends', 'learn', 'sw.js'), encoding='utf8') as f:
+        s = f.read()
+    assert s.count('__BUILD__') == 1
+    files = re.findall(r"'(\.\.?/[^']*)'", re.search(r'var FILES = \[(.*?)\];', s, flags=re.S).group(1))
+    h = hashlib.sha256(s.encode())
+    for name in files:
+        path = os.path.normpath(os.path.join(site_learn, name, 'index.html' if name.endswith('/') else ''))
+        with open(path, 'rb') as f:
+            h.update(name.encode() + b'\0' + f.read())
+    return s.replace('__BUILD__', h.hexdigest()[:12])
 
 
 # The files that go beside the page: the app's icons and its mark in light and dark.
@@ -244,3 +374,6 @@ if __name__ == '__main__':
     count = lambda st: sum(1 for i in d['items'] if i['state'] == st)
     print('%s: %d verses, %d speaking lessons, %d conversations, %d items (%d checked, %d in review, %d draft)' % (
         d['name'], len(d['verses']), len(d['speaking']), len(d['conversations']), len(d['items']), count('checked'), count('review'), count('draft')))
+    u = d.get('urdu')
+    print('Urdu: %s' % ('%d verses, %d lessons, %d words, %d items, all %s' % (len(u['verses']), len(u['reading']), len(u['words']), len(u['items']), u['state']) if u else
+                        'off (OWS_URDU=0)' if not SHOW_URDU else 'left out: its text is not built'))

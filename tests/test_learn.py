@@ -4,7 +4,10 @@ import json, os, re, shutil, subprocess, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-import learn_pack, lesson_pack, site_parts  # noqa: E402
+import learn_pack, lesson_pack, site_parts, urdu_letters  # noqa: E402
+
+# These tests say themselves when Urdu is in the data (urdu=True); the switch of the build (OWS_URDU) does not reach them.
+learn_pack.SHOW_URDU = False
 
 LEARN = os.path.join(ROOT, 'frontends', 'learn')
 PACK = lesson_pack.load(lesson_pack.JAPANESE)
@@ -241,6 +244,62 @@ class TestPages(unittest.TestCase):
         self.assertIn('s.speak = function', ui)
         self.assertIn('quiet(', read('scripts', 'learn_walk.py'))
 
+    def test_manifest_is_whole_and_agrees_with_the_name_the_icons_and_the_tokens(self):
+        import struct
+        man = json.loads(learn_pack.manifest())
+        self.assertEqual((man['name'], man['short_name']), (learn_pack.NAME, learn_pack.NAME))
+        self.assertLessEqual(len(man['short_name']), 12)  # a home screen cuts a longer name
+        self.assertEqual((man['id'], man['start_url'], man['scope'], man['display']), ('./', './', './', 'standalone'))  # all inside /learn/
+        tokens = read('design', 'tokens.css')
+        light = tokens[tokens.index(':root {'):tokens.index('}', tokens.index(':root {'))]
+        self.assertEqual(man['background_color'], re.search(r'--paper:\s*(#[0-9a-f]{6})', light).group(1))
+        self.assertEqual(man['theme_color'], re.search(r'--brand:\s*(#[0-9a-f]{6})', light).group(1))
+        sizes = {}
+        for icon in man['icons']:
+            self.assertTrue(icon['src'].startswith('./') and icon['type'] == 'image/png', icon)
+            name = icon['src'][2:]
+            self.assertIn(name, learn_pack.ASSETS)  # the build copies it beside the page
+            with open(os.path.join(LEARN, name), 'rb') as f:
+                head = f.read(24)
+            self.assertEqual(head[:8], b'\x89PNG\r\n\x1a\n', name)
+            w, h = struct.unpack('>II', head[16:24])
+            self.assertEqual('%dx%d' % (w, h), icon['sizes'], name)  # the file is the size the manifest says
+            sizes.setdefault(icon['purpose'], set()).add(icon['sizes'])
+        self.assertEqual(sizes['any'], {'192x192', '512x512'})
+        self.assertIn('512x512', sizes['maskable'])
+        for name in ('apple-touch-icon.png', 'mark.svg', 'mark-dark.svg'):
+            self.assertTrue(os.path.exists(os.path.join(LEARN, name)), name)
+        for tag in ('<meta name="apple-mobile-web-app-capable" content="yes">', '<meta name="apple-mobile-web-app-title" content="__NAME__">', 'viewport-fit=cover', 'env(safe-area-inset-left'):
+            self.assertIn(tag, APP, tag)
+
+    def test_the_worker_keeps_only_the_app_and_has_a_version(self):
+        sw = read('frontends', 'learn', 'sw.js')
+        self.assertEqual(sw.count("var CACHE = 'ows-learn-__BUILD__';"), 1)  # the build puts a hash of the kept files here
+        files = re.findall(r"'(\.\.?/[^']*)'", re.search(r'var FILES = \[(.*?)\];', sw, flags=re.S).group(1))
+        outside = [f for f in files if not f.startswith('./')]
+        self.assertEqual(outside, ['../i18n/ja.json'])  # the one file outside /learn/: the Japanese strings of the shared header
+        for name in ('./', './check/', './wanakana.min.js', './manifest.webmanifest') + tuple('./' + a for a in learn_pack.ASSETS):
+            self.assertIn(name, files, name)  # every file the app needs offline is kept from the start
+        self.assertIn('url.origin !== self.location.origin', sw)  # nothing from another site is kept
+        self.assertIn("url.pathname.indexOf(SCOPE) !== 0 && !strings", sw)  # nothing of the rest of this site but the strings
+        self.assertIn("k.indexOf('ows-learn-') === 0 && k !== CACHE", sw)  # an older version's cache is thrown away, and only ours
+        self.assertNotIn('scope:', APP)  # the page registers ./sw.js with no wider scope, so the worker stays in /learn/
+        self.assertIn("navigator.serviceWorker.register('./sw.js')", APP)
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:  # the version follows the content: change a kept file and it changes
+            site = os.path.join(tmp, 'learn')
+            os.makedirs(os.path.join(site, 'check')); os.makedirs(os.path.join(tmp, 'i18n'))
+            for f in files:
+                path = os.path.normpath(os.path.join(site, f, 'index.html' if f.endswith('/') else ''))
+                with open(path, 'w', encoding='utf8') as out:
+                    out.write('one ' + f)
+            first = learn_pack.worker(site)
+            self.assertRegex(first, r"var CACHE = 'ows-learn-[0-9a-f]{12}';")
+            self.assertEqual(first, learn_pack.worker(site))
+            with open(os.path.join(site, 'check', 'index.html'), 'w', encoding='utf8') as out:
+                out.write('two')
+            self.assertNotEqual(first, learn_pack.worker(site))
+
     def test_filled_pages_hold_the_data_and_nothing_is_left_to_fill(self):
         for src, page in ((APP, 'app'), (CHECK, 'check')):
             s = learn_pack.fill(src, page)
@@ -285,12 +344,322 @@ class TestPages(unittest.TestCase):
         self.assertIn('<link rel="manifest" href="./manifest.webmanifest">', s)
         self.assertNotIn('/site.webmanifest', s)
         self.assertIn('<link rel="apple-touch-icon" href="./apple-touch-icon.png">', s)
+        self.assertRegex(read('site', 'learn', 'sw.js'), r"var CACHE = 'ows-learn-[0-9a-f]{12}';")  # the built worker carries its version
         for name in ('manifest.webmanifest', 'sw.js', 'wanakana.min.js') + learn_pack.ASSETS:
             self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'learn', name)), name)
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'ja', 'learn', 'check', 'index.html')))
         links = json.loads(read('links.json'))
         for p in ('learn/', 'learn/check/', 'ja/learn/', 'ja/learn/check/'):
             self.assertNotIn(p, links['not_live_yet'])  # live since the release of 2026-12-07, so the link check reads it
+
+
+URDU_UNIT = json.loads(read('frontends', 'learn', 'urdu-unit1.json'))
+URDU_BUILT = os.path.exists(os.path.join(learn_pack.WS_DATA, 't', 'urd', 'Jhn', '3.json'))
+ARABIC = re.compile('[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]')
+needs_urdu = unittest.skipUnless(URDU_BUILT, 'no built Urdu text (frontends/workspace/data is not in git): run scripts/build_workspace.py')
+
+
+class TestUrduOff(unittest.TestCase):
+    """Without the switch nothing of Urdu is in the app, and the Japanese data is what it is with Urdu beside it."""
+
+    def test_urdu_is_on_unless_the_build_turns_it_off(self):
+        """Published as a labelled draft (2026-12-07): a build with no variables has Urdu in it, and so does a plain stage and ship."""
+        code = 'import sys; sys.path.insert(0, "scripts"); import learn_pack; print(learn_pack.SHOW_URDU)'
+        env = {k: v for k, v in os.environ.items() if k != 'OWS_URDU'}
+        self.assertEqual(subprocess.run([sys.executable, '-c', code], cwd=ROOT, env=env, capture_output=True, text=True).stdout.strip(), 'True')
+        self.assertEqual(subprocess.run([sys.executable, '-c', code], cwd=ROOT, env=dict(env, OWS_URDU='1'), capture_output=True, text=True).stdout.strip(), 'True')
+        self.assertEqual(subprocess.run([sys.executable, '-c', code], cwd=ROOT, env=dict(env, OWS_URDU='0'), capture_output=True, text=True).stdout.strip(), 'False')
+        ship = read('scripts', 'ship_site.py')
+        self.assertNotIn("sys.exit('refusing: OWS_URDU", ship)  # a release does not refuse Urdu
+        self.assertNotIn("os.environ.get('OWS_URDU')", ship)     # and needs no variable for it
+        self.assertIn("'OWS_URDU')", ship.split('FLAG_VARS = ')[1].split('\n')[0])  # unset at stage and at ship, the flags agree; OWS_URDU=0 must be given to both
+        self.assertIn("return {k: os.environ.get(k, '') for k in FLAG_VARS}", ship)
+
+    def test_off_there_is_no_urdu_in_the_data_or_the_pages(self):
+        self.assertNotIn('urdu', DATA)
+        self.assertNotIn('urdu', learn_pack.build())  # the switch is off in these tests
+        for src, page in ((APP, 'app'), (CHECK, 'check')):
+            s = learn_pack.fill(src, page)
+            self.assertFalse(ARABIC.search(s), page)
+            self.assertNotIn('"urdu":', s, page)
+        self.assertIn("{ v: 'ur', off: true, h: '<b>' + T('urdu') + '</b><span class=\"lr-small\">' + T('prepared') + '</span>' }", APP)  # "Being prepared", and it cannot be picked
+        for name, src in (('index.html', APP), ('check.html', CHECK), ('common.js', COMMON), ('learn_pack.py', read('scripts', 'learn_pack.py')), ('learn_walk.py', read('scripts', 'learn_walk.py'))):
+            self.assertFalse(ARABIC.search(src), name)  # no Urdu is typed into the app; it comes from the data
+
+    @needs_urdu
+    def test_japanese_data_is_the_same_with_urdu_on(self):
+        on = learn_pack.build(urdu=True)
+        self.assertIn('urdu', on)
+        self.assertEqual({k: v for k, v in on.items() if k != 'urdu'}, DATA)
+        self.assertEqual(json.dumps({k: v for k, v in on.items() if k != 'urdu'}, ensure_ascii=False), json.dumps(DATA, ensure_ascii=False))  # byte for byte, in the same order
+        check = json.loads(re.search(r'<script id="lc-data" type="application/json">(.*?)</script>', learn_pack.fill(CHECK, 'check', urdu=True), flags=re.S).group(1).replace('<\\/', '</'))
+        self.assertEqual(check['items'][:len(DATA['items'])], DATA['items'])  # the Japanese items first, unchanged
+
+    def test_urdu_is_left_out_with_a_message_when_its_text_is_not_built(self):
+        import contextlib, io, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertIsNone(learn_pack.urdu_course(data=tmp))
+            self.assertIn('Urdu is left out of this build', err.getvalue())
+            self.assertIn('build_workspace.py', err.getvalue())
+        keep = learn_pack.urdu_course
+        learn_pack.urdu_course = lambda: None
+        try:
+            self.assertEqual(learn_pack.build(urdu=True), DATA)  # asked for, text missing: the app as it is without Urdu
+            self.assertFalse(ARABIC.search(learn_pack.fill(APP, urdu=True)))
+        finally:
+            learn_pack.urdu_course = keep
+
+
+@needs_urdu
+class TestUrduSaysWhatItIs(unittest.TestCase):
+    """Urdu is published as a draft. Every Urdu view says so, in English and in Japanese: the Draft label and the sentence
+    that no Urdu reader has checked it. The strings are in the built pages, and each view's code puts them on the screen;
+    scripts/learn_walk.py (ur-375, ur-1280) looks for them on the screen itself."""
+    EN, JA = 'No Urdu reader has checked this.', 'ウルドゥー語を読める人は、まだ誰も確認していません。'
+    PICK = "The Urdu lessons are a computer\\'s draft. No Urdu reader has checked them yet. The Bible text is Biblica\\'s Open Urdu Contemporary Version, unchanged."
+    PICK_JA = 'ウルドゥー語のレッスンは、コンピュータによる下書きです。ウルドゥー語を読める人は、まだ誰も確認していません。聖書本文は Biblica の Open Urdu Contemporary Version で、変更していません。'
+
+    def pages(self):
+        out = [('filled app', learn_pack.fill(APP, urdu=True)), ('filled check', learn_pack.fill(CHECK, 'check', urdu=True))]
+        for folder in ('learn', 'learn/check'):
+            f = os.path.join(ROOT, 'site', folder, 'index.html')
+            if os.path.exists(f) and '"urdu":{' in read('site', folder, 'index.html'):
+                out.append(('site/' + folder, read('site', folder, 'index.html')))
+        return out
+
+    def test_the_strings_are_in_the_built_pages(self):
+        for name, s in self.pages():
+            for needle in (self.EN, self.JA, "draft: ['Draft', '下書き']"):
+                self.assertIn(needle, s, (name, needle))
+            if 'check' not in name:
+                self.assertIn(self.PICK, s, name)
+                self.assertIn(self.PICK_JA, s, name)
+
+    def test_every_urdu_view_shows_them(self):
+        flag = APP[APP.index('  function urFlag() {'):]
+        flag = flag[:flag.index('\n')]
+        self.assertIn("C.stateLabel('draft')", flag)
+        self.assertIn("T('urNoReader')", flag)
+        views = {  # the view, and the line of the app that draws its top
+            'every lesson step': "T('step') + ' ' + n + ' ' + T('of') + ' ' + total + '</p>' + (UR ? urFlag() : '') +",
+            'under every lesson step': "C.stateLabel(c.state) + (UR ? ' <span class=\"lr-muted\">' + T('urNoReader') + '</span>' : '')",
+            'the unit list': "h += urFlag() + '<div class=\"ows-draft\" role=\"note\"><p>' + T('urDraft')",
+            'the end of a lesson with words': "T('youCanWords') + '</h2>' + urFlag()",
+            'the end of the unit': "T('youCanRead') + '</h2>' + urFlag()",
+            'the home': "T('tracks') + '</h2>' + (UR ? urFlag() : '')",
+            'a track that is not made': "T(name) + '</h2>' + urFlag()",
+            'the credit page': "T('creditTitle') + '</h2>' + urFlag()",
+            'the Urdu option of the language choice': "T('urdu') + '</b> ' + C.stateLabel('draft') + '<span class=\"lr-small\">' + T('urTag')",
+            'under the language choice when Urdu is picked': "id=\"lr-urline\" data-urflag' + (pick.lang === 'ur' ? '' : ' hidden') + '>' + C.stateLabel('draft') + ' <span>' + T('urPick')",
+        }
+        for view, code in views.items():
+            self.assertEqual(APP.count(code), 1, view)
+        for view, code in (('above the Urdu items of the verifier page', "id=\"lc-urdu\"><p data-urflag>' + C.stateLabel('draft') + ' ' + T('urNoReader')"),
+                           ('every Urdu item of the verifier page', "(ur ? '<p class=\"lr-small\" data-urflag>' + C.stateLabel(it.state) + ' <b>' + T('urNoReader')"),
+                           ('the row of every item', "<summary>' + C.stateLabel(it.state)")):
+            self.assertEqual(CHECK.count(code), 1, view)
+        self.assertIn('A draft that no Urdu reader has checked', APP)
+        walk = read('scripts', 'learn_walk.py')
+        for needle in ("flag(page, tag, 'step \"%s\"' % q[:40], top=True)", "ウルドゥー語を読める人は、まだ誰も確認していません", '[data-ows-control="big"]', "The Urdu lessons are a computer's draft."):
+            self.assertIn(needle, walk)
+
+    def test_the_public_pages_say_it_too(self):
+        page = read('frontends', 'home', 'sources.html')
+        en = 'The learning app shows John 3:16-17 of this text in its Urdu lessons'
+        self.assertEqual(page.count(en), 1)
+        para = page[page.index(en):]
+        para = para[:para.index('</p>')]
+        for needle in ('cut into pieces', 'left blank', 'Roman letters made by a computer', 'The wording is not changed', 'a draft that no Urdu reader has checked'):
+            self.assertIn(needle, para)
+        self.assertIn('ウルドゥー語を読める人はまだ誰も確認していません', json.loads(read('frontends', 'i18n', 'ja.json'))['text'][para])
+        log = json.loads(read('frontends', 'updates.json'))
+        entry = [u for u in log if 'Urdu reading unit' in u['en']]
+        self.assertEqual(len(entry), 1)
+        self.assertIn('a draft made by a computer, which no Urdu reader has checked yet', entry[0]['en'])
+        self.assertIn('ウルドゥー語を読める人はまだ誰も確認していません', entry[0]['ja'])
+
+
+@needs_urdu
+class TestUrdu(unittest.TestCase):
+    """Urdu Reading unit 1: the verse text is the built Open Urdu Contemporary Version exactly, everything else is a draft."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.U = learn_pack.urdu_course()
+        cls.built = json.loads(read('frontends', 'workspace', 'data', 't', 'urd', 'Jhn', '3.json'))['v']
+
+    def test_the_verse_text_is_the_built_text_exactly(self):
+        self.assertEqual([v['ref'] for v in self.U['verses']], ['Jhn.3.16', 'Jhn.3.17'])
+        for v in self.U['verses']:
+            text = ''.join(seg[0] for seg in self.built[v['ref'].split('.')[2]])
+            self.assertEqual(v['text'], text, v['ref'])
+            self.assertEqual(' '.join(p['text'] for p in v['pieces']), text, v['ref'])  # the pieces, joined, are the verse
+            self.assertEqual(' '.join(t['t'] for t in v['tokens']), text, v['ref'])
+            self.assertEqual(len(v['pieces']), 7, v['ref'])  # seven meaning pieces, as the outline cuts John 3:16
+            for p in v['pieces']:
+                self.assertEqual(p['text'], ' '.join(t['t'] for t in v['tokens'][p['from']:p['to']]))
+                self.assertEqual(p['pronunciation'], ' '.join(t['r'] for t in v['tokens'][p['from']:p['to']]))
+                self.assertTrue(p['meaning'].strip())
+        by_ref = {v['ref']: v for v in self.U['verses']}
+        for w in self.U['words']:  # a word is the verse's own word at that place, without the full stop
+            toks = by_ref[w['ref']]['tokens'][w['from']:w['to']]
+            self.assertEqual(w['text'], ' '.join(t['t'] for t in toks).rstrip(learn_pack.URDU_STOP), w['id'])
+            self.assertEqual(w['pronunciation'], ' '.join(t['r'] for t in toks), w['id'])
+
+    def test_no_verse_text_is_typed(self):
+        unit = read('frontends', 'learn', 'urdu-unit1.json')
+        self.assertFalse(re.search('[\u0600-\u06FF]{2}', unit))  # single letters and marks of the script cards only; never a word
+        typed = set(ARABIC.findall(unit))
+        cards = {c['letter'] for L in URDU_UNIT['lessons'] if L.get('script') for c in L['script']['letters']}
+        cards |= {c['mark'] for L in URDU_UNIT['lessons'] if L.get('script') for c in L['script']['marks']}
+        self.assertEqual(typed, cards)
+        for v in self.U['verses']:
+            for src in (APP, CHECK, COMMON, unit, read('scripts', 'learn_pack.py')):
+                self.assertNotIn(v['text'][:12], src)
+
+    def test_every_urdu_item_is_a_draft(self):
+        U = self.U
+        self.assertEqual(U['state'], 'draft')
+        for group in (U['verses'], U['words'], U['reading'], U['items'], [p for v in U['verses'] for p in v['pieces']], [L['script'] for L in U['reading'] if L['script']]):
+            self.assertTrue(group)
+            for x in group:
+                self.assertEqual(x['state'], 'draft', x['id'])
+        ids = [i['id'] for i in U['items']]
+        self.assertEqual(len(ids), len(set(ids)))
+        cards = [L['script'] for L in U['reading'] if L['script']]
+        self.assertEqual(len(ids), sum(1 + len(v['pieces']) for v in U['verses']) + len(U['words']) + len(cards))  # the verifier page lists everything
+        self.assertTrue(all(i['lang'] == 'ur' for i in U['items']))
+        self.assertFalse(set(ids) & {i['id'] for i in DATA['items']})
+        self.assertFalse({'ur:' + w['id'] for w in URDU_UNIT['words']} & {w['id'] for v in DATA['verses'] for w in v['words']})  # progress of the two courses never meets
+        head = ' '.join(URDU_UNIT['_readme'])
+        for needle in ('MACHINE DRAFT', 'NO URDU READER HAS SEEN', 'no fixed spelling', 'No name'.lower()):
+            self.assertIn(needle.lower(), head.lower())
+
+    def test_urdu_strings_have_urdu_letters_only(self):
+        U = self.U
+        strings = [v['text'] for v in U['verses']] + [p['text'] for v in U['verses'] for p in v['pieces']] + [w['text'] for w in U['words']] + [i['text'] for i in U['items']]
+        for L in U['reading']:
+            if L['script']:
+                strings += [c['letter'] for c in L['script']['letters']] + [c['mark'] for c in L['script']['marks']] + [c['example']['text'] for c in L['script']['marks']]
+                strings += [L['script']['example']['text']] if L['script']['example'] else []
+        self.assertGreater(len(strings), 100)
+        for s in strings:
+            self.assertEqual(urdu_letters.urdu_letters(s), [], s)  # no Arabic look-alike letter, no Latin punctuation or letter, no direction mark
+            self.assertTrue(ARABIC.search(s), s)
+        self.assertTrue(urdu_letters.urdu_letters(chr(0x064A)) and urdu_letters.urdu_letters('a.') and urdu_letters.urdu_letters(chr(0x200F)))  # the checker does flag them
+        self.assertTrue(urdu_letters.same(chr(0x0626), chr(0x06CC) + chr(0x0654)))
+
+    def test_the_roman_line_keeps_one_scheme(self):
+        U, seen = self.U, {}
+        for v in U['verses']:
+            for t in v['tokens']:
+                self.assertRegex(t['r'], r'^[a-zTDR]+$', t['r'])  # lower case, and capitals only for the three sounds the scheme names
+                self.assertEqual(seen.setdefault(t['t'].rstrip(learn_pack.URDU_STOP), t['r']), t['r'], t['t'])  # one word, one spelling
+        self.assertGreater(len(seen), 35)
+        self.assertGreaterEqual(len(U['roman']['rules']), 4)
+        for x in [U['roman']['note']] + U['roman']['rules'] + [m['note'] for m in U['scripts']]:
+            self.assertTrue(x['en'] and x['ja'])
+        self.assertIn('no fixed spelling', U['roman']['note']['en'])
+        self.assertIn('draft', U['roman']['note']['en'])
+        self.assertIn("esc(B(u.roman.note))", APP)  # said on the screen where the script is chosen
+        self.assertEqual([m['id'] for m in U['scripts']], ['roman', 'urdu'])
+        self.assertEqual([m['name']['en'] for m in U['scripts']], ['Roman Urdu first', 'Urdu script (Nastaliq)'])
+
+    def test_lessons_r1_to_r8(self):
+        U = self.U
+        self.assertEqual([L['id'] for L in U['reading']], ['ur-r%d' % n for n in range(1, 9)])
+        words = {w['id']: w for w in U['words']}
+        kinds = {'script', 'meet', 'meaning', 'say', 'listen', 'gapwords', 'gap', 'pieces', 'build', 'listenpiece', 'aloud'}
+        for L in U['reading']:
+            self.assertTrue(L['title']['en'] and L['title']['ja'] and L['why']['en'] and L['why']['ja'], L['id'])
+            self.assertTrue(set(L['do']) <= kinds, L['id'])
+            for k in L['do']:
+                self.assertIn("kind === '%s'" % k, APP, k)  # the app knows every step a lesson asks for
+            self.assertTrue(all(w in words for w in L['words']))
+            if L['script']:
+                letters = ''.join(words[w]['text'] for w in L['words'])
+                for c in L['script']['letters']:
+                    self.assertEqual(len(c['letter']), 1)
+                    self.assertIn(c['letter'], letters, (L['id'], c['name']))  # a letter is taught where a word of the lesson has it
+                    self.assertTrue(c['name'] and c['sound']['en'] and c['sound']['ja'])
+                for c in L['script']['marks']:
+                    self.assertIn(c['mark'], c['example']['text'], (L['id'], c['name']))
+                for pt in L['script']['points']:
+                    self.assertTrue(pt['en'] and pt['ja'])
+        self.assertEqual(U['reading'][5]['do'][0], 'build')
+        self.assertEqual(U['reading'][7]['do'], ['aloud'])
+        self.assertTrue(U['reading'][7]['pray']['en'] and U['reading'][7]['pray']['ja'])
+        for w in U['words']:
+            self.assertTrue(all(a in words for a in w['avoid']), w['id'])
+
+    def test_credit_and_licence_are_on_every_urdu_screen(self):
+        b = self.U['bible']
+        for k in ('en', 'ja'):
+            self.assertIn('Biblica® Open Urdu Contemporary Version™', b['credit'][k])
+            self.assertIn('CC BY-SA 4.0', b['credit'][k])
+            self.assertIn('Biblica', b['changes'][k])
+        self.assertIn('The original Work by its copyright holders is available for free at www.biblica.com and open.bible', b['full'])  # the credit line the licence text asks for
+        self.assertEqual((b['licence'], b['licence_url']), ('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'))
+        for needle in ('cut into pieces', 'left blank', 'Roman letters', 'wording itself is not changed', 'Not a product of Biblica'):
+            self.assertIn(needle, b['changes']['en'])  # our changes, said plainly
+        self.assertIn("foot(st.check) + creditLine();", APP)        # under every step of a lesson
+        self.assertIn("creditFull() + endButtons('#reading')", APP)  # the whole credit and the changes at the end of a lesson
+        self.assertIn("creditLine() + meterNone()", APP)             # on the list of lessons
+        self.assertIn("(ur ? creditLine() + C.sayButtons(vcU, it.text)", CHECK)  # on every Urdu item of the verifier page
+        fn = APP[APP.index('  function creditLine() {'):APP.index('  function creditFull() {')]
+        for needle in ("B(DATA.bible.credit)", "licenceLink()", "T('changedShort')", 'href="#credit"'):
+            self.assertIn(needle, fn)
+        src = read('SOURCES.md')
+        row = next(line for line in src.split('\n') if 'Open Urdu Contemporary Version' in line)
+        for needle in ('cut into pieces', 'left blank', 'Roman letters', 'OWS_URDU=0', 'draft label on every screen'):
+            self.assertIn(needle, row)
+
+    def test_the_app_with_urdu(self):
+        s = learn_pack.fill(APP, urdu=True)
+        d = json.loads(re.search(r'<script id="lr-data" type="application/json">(.*?)</script>', s, flags=re.S).group(1).replace('<\\/', '</'))
+        self.assertEqual(d['urdu'], self.U)
+        c = json.loads(re.search(r'<script id="lc-data" type="application/json">(.*?)</script>', learn_pack.fill(CHECK, 'check', urdu=True), flags=re.S).group(1).replace('<\\/', '</'))
+        self.assertEqual(c['items'][len(DATA['items']):], self.U['items'])  # the verifier page lists the Urdu items too
+        self.assertEqual(set(c['urdu']), {'language', 'bible', 'roman'})
+        self.assertEqual((self.U['language']['code'], self.U['language']['direction'], self.U['language']['speech']), ('ur', 'rtl', 'ur-PK'))
+        css = APP[:APP.index('</style>')]
+        rule = css[css.index('.lr-ur, '):]
+        rule = rule[:rule.index('}')]
+        for needle in ('font-family: var(--urdu)', 'line-height: 2.5', 'direction: rtl', 'unicode-bidi: isolate'):
+            self.assertIn(needle, rule)  # as .t-ur of the Study Workspace
+        self.assertIn('html.lr-naskh .lr-ur', css)
+        self.assertIn('font-family: var(--urdu-naskh)', css)
+        tokens = read('design', 'tokens.css')
+        self.assertIn('--urdu-naskh: "Noto Naskh Arabic"', tokens)
+        self.assertNotIn('Nastaliq', tokens.split('--urdu-naskh:')[1].split(';')[0])
+        for needle in ('lang="ur" dir="rtl"', "T('naskh')", "(rtl() ? ' dir=\"rtl\"' : '')", "'urSpeak'", "'urTrans'", "T('notMeasuredYet')", "T('urNoReader')", "T('urDraft')"):
+            self.assertIn(needle, APP, needle)
+        self.assertNotIn("classList.add('lr-ur')", APP)  # the class of Urdu text is never put on the page itself: it would turn the whole page right to left
+        for needle in ('family=Noto+Nastaliq+Urdu', 'family=Noto+Naskh+Arabic', 'media="print"'):
+            self.assertIn(needle, site_parts.URDU_FONTS)  # loaded as the workspace loads its Urdu face, and only in a build with Urdu
+        self.assertIn("if '\"urdu\":{' in s:", read('scripts', 'build_site.py'))
+
+    def test_nothing_about_another_religion_and_no_person(self):
+        """The safety rules of the Urdu work: no content about Islam, the Quran or the Prophet, test data included."""
+        blob = (read('frontends', 'learn', 'urdu-unit1.json') + json.dumps(self.U, ensure_ascii=False) + APP + CHECK + read('scripts', 'learn_walk.py') + read('frontends', 'learn', 'KNOWN-GAPS.md')).lower()
+        for word in ('islam', 'muslim', 'quran', 'koran', 'qur', 'prophet', 'muhammad', 'mohammad', 'mosque', 'allah', 'pakistan', 'checked_by', 'whatsapp'):
+            self.assertNotIn(word, blob, word)
+        for src in (read('frontends', 'learn', 'urdu-unit1.json'), read('scripts', 'urdu_letters.py'), read('scripts', 'learn_walk.py'), read('frontends', 'learn', 'KNOWN-GAPS.md')):
+            self.assertNotRegex(src, '[%s%s]' % (chr(0x2013), chr(0x2014)))  # no em or en dash
+
+    @unittest.skipUnless(shutil.which('node'), 'node not installed')
+    def test_page_scripts_parse_with_urdu(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for n, (src, page) in enumerate(((APP, 'app'), (CHECK, 'check'))):
+                for k, js in enumerate(re.findall(r'<script>(.*?)</script>', learn_pack.fill(src, page, urdu=True), flags=re.S)):
+                    f = os.path.join(tmp, 's%d-%d.js' % (n, k))
+                    with open(f, 'w', encoding='utf8') as out:
+                        out.write(js)
+                    r = subprocess.run(['node', '--check', f], capture_output=True, text=True)
+                    self.assertEqual(r.returncode, 0, r.stderr[:600])
 
 
 if __name__ == '__main__':
