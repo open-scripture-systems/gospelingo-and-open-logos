@@ -96,7 +96,7 @@ class SiteTests(unittest.TestCase):
         self.assertLess(body.index('>Vision<'), body.index('>Mission<'))  # vision first, then mission
         self.assertIn('<a href="https://faithtech.com">FaithTech</a>', body)
         self.assertNotIn('Our vision: to bring to Japan', body)  # that paragraph is the Workshop's intro now
-        self.assertIn('Open Logos is here to bring to Japan', shelf)
+        self.assertIn('Open Logos is for seminaries among unreached people groups', shelf)
         self.assertLess(body.index(first), body.index('class="ows-btn'))  # the statement comes before any button
         self.assertEqual(body.count('class="ows-statement"'), 1)
         self.assertEqual(body.count('<li class="ows-card">'), 6)  # with Gospel Japanese (2026-12-01)
