@@ -3,14 +3,17 @@
 Nothing is typed here that exists elsewhere in the repo. The data is put together at build time from:
 
   the Gospel Japanese pack     frontends/gospel-japanese/lessons.json, through lesson_pack.with_cards (Speaking track)
-  the verse cards              frontends/workspace/cards.json (Reading and Translating tracks); the file is not changed
+  the Freedom Bible cards      frontends/learn/cards-jpnm.json (Reading and Translating tracks: the Japanese Bible of the app),
+                               with the verse text read from the built Freedom Bible (frontends/workspace/data/t/jpnm)
+  the verse cards              frontends/workspace/cards.json (the Kougo-yaku: off, see SHOW_KOUGO); the file is not changed
   the Translation Benchmark    bench/text/results/kougo.json (the two measures; a number that is missing is "not measured")
   Urdu, unless turned off      frontends/learn/urdu-unit1.json (a machine draft) and the built Urdu Bible text; see SHOW_URDU
 
 Every lesson and every item carries a state: "draft", "review" or "checked". "checked" needs a mark in checked_by that is a
 role with a number ("speaker 1", as lessons/README.md says). A personal name is not a mark: it says nothing about what
 was checked, and it never leaves this file. The verse cards carry a name written into the file and no record of what was
-checked (text, readings or meanings), so everything made from them is a draft: Reading and Translating are drafts.
+checked (text, readings or meanings), so everything made from them is a draft: Reading and Translating are drafts. The
+Freedom Bible cards were made by a computer and have an empty checked_by: every item made from them is a draft too.
 
     python3 scripts/learn_pack.py     print a count of what the data holds
 """
@@ -45,6 +48,18 @@ SHOW_MEASURES = False
 SHOW_URDU = os.environ.get('OWS_URDU') != '0'
 URDU_UNIT = os.path.join(ROOT, 'frontends', 'learn', 'urdu-unit1.json')
 WS_DATA = os.path.join(ROOT, 'frontends', 'workspace', 'data')
+# The Japanese Bible of Reading and Translating: the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), Kentaro's
+# decision of 2026-12-08. Its cards (pieces, readings, romaji, meanings, notes) are a machine draft; the verse text is read
+# from the built workspace data, never typed. Where that text is not built, the Freedom Bible is left out with a message.
+JPNM_CARDS = os.path.join(ROOT, 'frontends', 'learn', 'cards-jpnm.json')
+# The Kougo-yaku (口語訳) as a second choice. Off since 2026-12-08: the Japan Bible Society asked that readings shown with the
+# 口語訳 match the ruby of the printed edition, and the readings of our 口語訳 cards are volunteer and machine data, not the
+# paper ruby. Off, the 口語訳 is listed in onboarding as not selectable with the line KOUGO_OFF, none of its verses or items
+# are in the app, and a learner whose saved choice was the 口語訳 is moved to the Freedom Bible. Its cards and this code
+# path stay; to offer it again once the readings are checked against the printed edition, set this to True (one line).
+SHOW_KOUGO = False
+KOUGO_OFF = {'en': '口語訳 (Kougo-yaku, 1955): coming back once its readings are checked against the printed edition.',
+             'ja': '口語訳（1955年）：読みがなを紙の版と照らし合わせたあとで、また使えるようにします。'}
 URDU_STOP = chr(0x06D4)  # the Urdu full stop, taken off a word that ends its verse
 
 # Reading, unit 1: the Gospel in four verses, in this order. "why" is the one line under the lesson name; "pray" is the
@@ -68,12 +83,14 @@ CONVERSATIONS = [
     {'id': 'who-is-god', 'lesson': 'questions', 'title': {'en': 'Who is God? Who is Jesus?', 'ja': '神さまはだれ？ イエスさまはだれ？'},
      'turns': [['friend', 'kamisama-dare'], ['you', 'tsukutta-kata'], ['friend', 'iesu-dare'], ['you', 'kami-no-ko']]},
 ]
-# Open-licence Japanese Bibles (SOURCES.md). A lesson needs verse cards (word helps), and only the Kougo-yaku has them.
+# Open-licence Japanese Bibles (SOURCES.md), in the order onboarding lists them. A lesson needs verse cards (word helps).
+# "ready" is worked out by build(): the Freedom Bible when its text is built, the Kougo-yaku when SHOW_KOUGO is on.
 BIBLES = [
+    {'id': 'jpnm', 'name': {'en': 'フリーダム・バイブル Freedom Bible', 'ja': 'フリーダム・バイブル'}, 'year': '', 'ready': True,
+     'note': {'en': 'Freedom Bible (フリーダム・バイブル): a modern Japanese translation in the public domain, still being revised by its translator.',
+              'ja': 'フリーダム・バイブル：パブリックドメインの現代日本語訳で、翻訳者がいまも改訂を続けています。'}},
     {'id': 'kougo', 'name': {'en': '口語訳 Kougo-yaku', 'ja': '口語訳'}, 'year': '1954/1955', 'ready': True,
      'note': {'en': 'Word helps made, as a draft that no one has checked yet.', 'ja': 'ことばの手引きがあります（下書きで、まだ誰も確認していません）。'}},
-    {'id': 'jpnm', 'name': {'en': 'フリーダム・バイブル Freedom Bible', 'ja': 'フリーダム・バイブル'}, 'year': '', 'ready': False,
-     'note': {'en': 'Word helps not made yet.', 'ja': 'ことばの手引きがまだありません。'}},
     {'id': 'bungo', 'name': {'en': '文語訳 Bungo-yaku', 'ja': '文語訳'}, 'year': '1917', 'ready': False,
      'note': {'en': 'Word helps not made yet.', 'ja': 'ことばの手引きがまだありません。'}},
 ]
@@ -243,10 +260,53 @@ def urdu_course(data=WS_DATA, unit=URDU_UNIT):
     }
 
 
-def build(verses=True, urdu=None):
-    """Everything the two pages need, as one dict. verses=False (a build without the Kougo-yaku text) leaves the Bible verses
-    out: the Reading and Translating tracks are then empty and say so, and the Speaking track is whole. urdu=None follows
-    SHOW_URDU; with Urdu off, or its text missing, the data is what it was before Urdu existed, with no key added."""
+def jpnm_course(data=None, cards=None):
+    """Reading unit 1 in the Freedom Bible, or None (with a message) when its built text is not there.
+
+    Every verse is read from the built Freedom Bible text (t/jpnm, made by scripts/build_workspace.py from the eBible.org
+    USFM), and the pieces of the card must join back into it exactly. The cuts, readings, romaji, meanings, words and notes
+    are the card file's machine draft; every item carries its state, a draft until a role with a number is in checked_by.
+    The ids carry "jpnm", so nothing a learner keeps for one Bible (the review ladder, what was written) is mixed with another."""
+    data, C = data or WS_DATA, lesson_pack.load(cards or JPNM_CARDS)
+    if not os.path.exists(os.path.join(data, 't', C['text'], 'Jhn', '3.json')):
+        print('learn_pack: the built Freedom Bible text is not in %s. The Freedom Bible is left out of this build. '
+              'Run scripts/build_workspace.py first (it needs data/raw/jpnm, see scripts/fetch_data.sh).' % os.path.relpath(data, ROOT), file=sys.stderr)
+        return None
+    by_card = {c['ref']: c for c in C['cards']}
+    refs = {v['ref']: v['reference'] for v in lesson_pack.load(lesson_pack.JAPANESE)['verses']}  # the app's own names of the four verses
+    verses, reading, items = [], [], []
+    for ref, why, pray in READING:
+        c, (book, ch, n) = by_card[ref], ref.split('.')
+        text = ''.join(seg[0] for seg in lesson_pack.load(os.path.join(data, 't', C['text'], book, ch + '.json'))['v'][n])
+        assert ''.join(p['ja'] for p in c['pieces']) == text, '%s: the pieces of the Freedom Bible card are not the verse' % ref
+        st = state(c.get('checked_by'))
+        pieces = [{'id': 'piece:jpnm:%s:%d' % (ref, i + 1), 'text': p['ja'], 'reading': p['yomi'], 'pronunciation': p['romaji'], 'meaning': p['en'],
+                   'ruby': ruby(p['ja'], p['yomi']), 'state': st} for i, p in enumerate(c['pieces'])]
+        words = [{'id': 'jpnm:%s:%s' % (ref, w['ja']), 'text': w['ja'], 'reading': w['yomi'], 'meaning': w['en'], 'ruby': ruby(w['ja'], w['yomi']), 'state': st}
+                 for w in c['words']]
+        verses.append({'id': 'verse:jpnm:' + ref, 'ref': ref, 'reference': refs[ref], 'text': text, 'pieces': pieces, 'words': words, 'hear': c.get('hear'), 'state': st})
+        reading.append({'id': 'read-' + ref, 'ref': ref, 'why': why, 'pray': pray, 'state': st})
+        where = {'en': 'Reading (Freedom Bible), ' + refs[ref]['en'], 'ja': '読む（フリーダム・バイブル）：' + refs[ref]['ja']}
+        items.append({'id': 'verse:jpnm:' + ref, 'kind': 'verse', 'where': where, 'text': text, 'reading': ' '.join(p['reading'] for p in pieces),
+                      'pronunciation': ' '.join(p['pronunciation'] for p in pieces), 'meaning': ' '.join(p['meaning'] for p in pieces), 'state': st})
+        items += [{'id': p['id'], 'kind': 'piece', 'where': where, 'text': p['text'], 'reading': p['reading'], 'pronunciation': p['pronunciation'],
+                   'meaning': p['meaning'], 'state': st} for p in pieces]
+        items += [{'id': 'word:' + w['id'], 'kind': 'word', 'where': where, 'text': w['text'], 'reading': w['reading'], 'pronunciation': '',
+                   'meaning': w['meaning'], 'state': st} for w in words]
+    bible = {'version': 'フリーダム・バイブル', 'credit': {'en': 'Freedom Bible (フリーダム・バイブル), eBible.org, public domain', 'ja': 'フリーダム・バイブル（eBible.org、パブリックドメイン）'}}  # the licence and the source are on the sources page (../sources/), linked beside the credit
+    return {'bible': bible, 'verses': verses, 'reading': reading, 'items': items}
+
+
+def build(verses=True, urdu=None, kougo=None):
+    """Everything the two pages need, as one dict. The Japanese Bible of Reading and Translating is the Freedom Bible
+    (jpnm_course). kougo=None follows SHOW_KOUGO: on, the Kougo-yaku verses are in the data as well (the top-level verses,
+    as before) and the Freedom Bible is under 'jpnm', and the page loads the one the learner picked; off, the top-level
+    verses are the Freedom Bible's and nothing of the Kougo-yaku is in the data. verses=False (a build without the
+    Kougo-yaku text) leaves the Kougo-yaku verses out. With no Bible text at all the Reading and Translating tracks are
+    empty and say so, and the Speaking track is whole. urdu=None follows SHOW_URDU; with Urdu off, or its text missing,
+    no key is added for it."""
+    kougo = SHOW_KOUGO if kougo is None else kougo
+    verses = verses and kougo
     pack = lesson_pack.with_cards(lesson_pack.load(lesson_pack.JAPANESE))
     status = pack['review']['status']
     lang = pack['language']
@@ -298,13 +358,24 @@ def build(verses=True, urdu=None):
                       'meaning': ' / '.join(text[pid]['meaning'] for _, pid in c['turns']), 'state': 'draft'})
 
     bible = pack.get('bible') or {}
+    jp = jpnm_course()
+    bibles = [dict(b, ready=bool(jp) if b['id'] == 'jpnm' else bool(verses) if b['id'] == 'kougo' else b['ready']) for b in BIBLES]
+    if not kougo:
+        bibles = [dict(b, note=KOUGO_OFF, year='') if b['id'] == 'kougo' else b for b in bibles]  # the line gives the year
     out = {
         'name': NAME, 'name_ja': NAME_JA, 'old_key': 'ows-' + pack['id'],
         'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')},
-        'bible': {'version': bible.get('version', ''), 'credit': bible.get('credit')} if verses else None,
-        'bibles': BIBLES, 'verses': out_verses, 'reading': reading, 'speaking': speaking, 'conversations': conversations,
+        'bible': dict({'version': bible.get('version', ''), 'credit': bible.get('credit')}, id='kougo') if verses else None,
+        'bibles': bibles, 'verses': out_verses, 'reading': reading, 'speaking': speaking, 'conversations': conversations,
         'measures': measures(), 'items': items,
     }
+    if jp:
+        jbible = dict(jp['bible'], id='jpnm')
+        if verses:  # both Bibles: the Kougo-yaku at the top as before, the Freedom Bible beside it; its items go first on the verifier page
+            out['jpnm'] = {'bible': jbible, 'verses': jp['verses'], 'reading': jp['reading']}
+            out['items'] = jp['items'] + items
+        else:  # the Freedom Bible alone
+            out.update(bible=jbible, verses=jp['verses'], reading=jp['reading'], items=jp['items'] + items)
     course = urdu_course() if (SHOW_URDU if urdu is None else urdu) else None
     if course:
         out['urdu'] = course

@@ -13,7 +13,10 @@ learn_pack.SHOW_URDU = False
 LEARN = os.path.join(ROOT, 'frontends', 'learn')
 PACK = lesson_pack.load(lesson_pack.JAPANESE)
 CARDS = {c['ref']: c for c in lesson_pack.load(learn_pack.CARDS)['cards']}
-DATA = learn_pack.build()
+JCARDS = lesson_pack.load(learn_pack.JPNM_CARDS)
+JPNM_BUILT = os.path.exists(os.path.join(learn_pack.WS_DATA, 't', 'jpnm', 'Jhn', '3.json'))
+DATA = learn_pack.build()                # as published: the Freedom Bible (the Kougo-yaku is off, learn_pack.SHOW_KOUGO)
+KDATA = learn_pack.build(kougo=True)     # the switch on: the Kougo-yaku at the top as before, the Freedom Bible under 'jpnm'
 
 
 def read(*path):
@@ -49,8 +52,8 @@ class TestData(unittest.TestCase):
         self.assertEqual((DATA['name'], DATA['name_ja']), (learn_pack.NAME, learn_pack.NAME_JA))
 
     def test_the_four_verses_are_the_card_text_exactly(self):
-        self.assertEqual(len(DATA['verses']), 4)
-        for v in DATA['verses']:
+        self.assertEqual(len(KDATA['verses']), 4)
+        for v in KDATA['verses']:
             c = CARDS[v['ref']]
             self.assertEqual(v['text'], ''.join(p['ja'] for p in c['pieces']), v['ref'])
             self.assertEqual([(p['text'], p['reading'], p['meaning']) for p in v['pieces']], [(p['ja'], p['yomi'], p['en']) for p in c['pieces']], v['ref'])
@@ -65,27 +68,28 @@ class TestData(unittest.TestCase):
         data = os.path.join(ROOT, 'frontends', 'workspace', 'data', 't', 'kougo')
         if not os.path.isdir(data):
             self.skipTest('no built workspace data (frontends/workspace/data is not in git): run scripts/build_workspace.py')
-        for v in DATA['verses']:
+        for v in KDATA['verses']:
             book, ch, n = v['ref'].split('.')
             segs = json.loads(read('frontends', 'workspace', 'data', 't', 'kougo', book, ch + '.json'))['v'][n]
             self.assertEqual(v['text'], ''.join(s[0] for s in segs), v['ref'])
 
     def test_no_page_says_the_verses_are_checked(self):
-        note = PACK['review']['note']  # the Bible text sentence is the lesson pack's own, word for word, so the two pages never disagree
-        en = note['en'][note['en'].index('The Bible verses are from'):]
-        ja = note['ja'][note['ja'].index('聖句は口語訳'):]
-        self.assertIn('with the wording unchanged', en)
-        self.assertIn(en, APP)
-        self.assertIn(ja, APP)
-        for src in (APP, CHECK, json.dumps(DATA, ensure_ascii=False), read('scripts', 'learn_pack.py').split('def state(')[0].split('BIBLES = [')[1]):
+        # the About note names the Freedom Bible, says its wording is unchanged and that the computer's word helps are unchecked
+        self.assertIn('The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged.', APP)
+        self.assertIn('聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。', APP)
+        self.assertIn('were made by a computer, and no one has checked them yet', APP)
+        self.assertNotIn('聖句は口語訳（1954/1955年）で、言葉は変えていません', APP)  # the About note no longer says the verses are from the Kougo-yaku
+        for src in (APP, CHECK, json.dumps(DATA, ensure_ascii=False), json.dumps(JCARDS, ensure_ascii=False), read('scripts', 'learn_pack.py').split('def state(')[0].split('BIBLES = [')[1]):
             for claim in ('are checked by a person', 'checked piece by piece', '人が確認済みです', '人が確かめた'):
                 self.assertNotIn(claim, src)
 
     def test_no_bible_text_is_typed_into_the_app(self):
         for name, src in (('index.html', APP), ('check.html', CHECK), ('common.js', COMMON), ('learn_pack.py', read('scripts', 'learn_pack.py'))):
-            for c in CARDS.values():
+            for c in list(CARDS.values()) + JCARDS['cards']:
                 self.assertNotIn(''.join(p['ja'] for p in c['pieces'])[:12], src, (name, c['ref']))
-        self.assertEqual({b['id'] for b in DATA['bibles'] if b['ready']}, {'kougo'})  # only the text that has checked cards can be picked
+        # only the Freedom Bible can be picked (when its text is built); the Kougo-yaku is off and says why
+        self.assertEqual({b['id'] for b in DATA['bibles'] if b['ready']}, {'jpnm'} if JPNM_BUILT else set())
+        self.assertEqual({b['id'] for b in KDATA['bibles'] if b['ready']}, {'jpnm', 'kougo'} if JPNM_BUILT else {'kougo'})
 
     def test_every_lesson_and_item_has_a_state(self):
         for group in (DATA['reading'], DATA['speaking'], DATA['conversations'], DATA['verses'], DATA['items']):
@@ -165,11 +169,18 @@ class TestData(unittest.TestCase):
         for page in (APP, json.dumps(DATA)):
             self.assertNotRegex(page.lower(), r'\baccura')  # never the word "accurate"
 
-    def test_a_build_without_the_kougo_text_keeps_the_phrases(self):
-        d = learn_pack.build(verses=False)
-        self.assertEqual((d['verses'], d['reading'], d['bible']), ([], [], None))
-        self.assertEqual(len(d['speaking']), 5)
-        self.assertTrue(all(i['kind'] in ('phrase', 'conversation') for i in d['items']))
+    def test_a_build_without_any_bible_text_keeps_the_phrases(self):
+        import contextlib, io, tempfile
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()):
+            old, learn_pack.WS_DATA = learn_pack.WS_DATA, tmp  # no built Freedom Bible text
+            try:
+                for d in (learn_pack.build(verses=False, kougo=True), learn_pack.build()):
+                    self.assertEqual((d['verses'], d['reading'], d['bible']), ([], [], None))
+                    self.assertEqual(len(d['speaking']), 5)
+                    self.assertTrue(all(i['kind'] in ('phrase', 'conversation') for i in d['items']))
+                    self.assertNotIn('jpnm', d)
+            finally:
+                learn_pack.WS_DATA = old
 
 
 class TestPages(unittest.TestCase):
@@ -605,7 +616,7 @@ class TestUrdu(unittest.TestCase):
         self.assertEqual((b['licence'], b['licence_url']), ('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'))
         for needle in ('cut into pieces', 'left blank', 'Roman letters', 'wording itself is not changed', 'Not a product of Biblica'):
             self.assertIn(needle, b['changes']['en'])  # our changes, said plainly
-        self.assertIn("foot(st.check) + creditLine();", APP)        # under every step of a lesson
+        self.assertIn("foot(st.check) + (UR || o.verse ? creditLine() : '');", APP)        # under every step of a lesson (Urdu has only Reading)
         self.assertIn("creditFull() + endButtons('#reading')", APP)  # the whole credit and the changes at the end of a lesson
         self.assertIn("creditLine() + meterNone()", APP)             # on the list of lessons
         self.assertIn("(ur ? creditLine() + C.sayButtons(vcU, it.text)", CHECK)  # on every Urdu item of the verifier page
@@ -832,6 +843,153 @@ class TestTranslatingIsHonest(unittest.TestCase):
         filled = learn_pack.fill(APP)
         self.assertIn('the people who maintain %s,' % learn_pack.NAME, filled)
         self.assertIn('%sの管理者' % learn_pack.NAME_JA, filled)
+
+
+needs_jpnm = unittest.skipUnless(JPNM_BUILT, 'no built Freedom Bible text (frontends/workspace/data is not in git): run scripts/build_workspace.py')
+
+
+class TestFreedomBible(unittest.TestCase):
+    """Reading and Translating use the Freedom Bible (eBible.org jpnm, public domain), Kentaro's decision of 2026-12-08. Its
+    verse text is read from the built text, never typed; its cards are a machine draft; the Kougo-yaku is off and says why."""
+
+    def pairs(self):
+        return dict((k, (en, ja)) for k, en, ja in re.findall(r"(\w+): \[('(?:[^'\\]|\\.)*'), ('(?:[^'\\]|\\.)*')\]", APP))
+
+    @needs_jpnm
+    def test_the_cards_join_into_the_source_verse_exactly(self):
+        """The built text (frontends/workspace/data/t/jpnm), and, where the eBible.org USFM is here, the USFM read by the
+        reader the workspace build uses (build_workspace.read_jpnm): the joined pieces equal both, character for character."""
+        import build_workspace
+        usfm = os.path.join(ROOT, 'data', 'raw', 'jpnm', 'usfm', '73-JHNjpnm.usfm')
+        raw = {}
+        if os.path.exists(usfm):
+            from pathlib import Path
+            nt, ot = build_workspace.read_jpnm(Path(usfm))
+            raw = dict(nt, **ot)
+        self.assertEqual([c['ref'] for c in JCARDS['cards']], [r[0] for r in learn_pack.READING])  # the same four verses, in lesson order
+        for c, v in zip(JCARDS['cards'], DATA['verses']):
+            book, ch, n = c['ref'].split('.')
+            built = ''.join(s[0] for s in json.loads(read('frontends', 'workspace', 'data', 't', 'jpnm', book, ch + '.json'))['v'][n])
+            self.assertEqual(''.join(p['ja'] for p in c['pieces']), built, c['ref'])
+            self.assertEqual(v['text'], built, c['ref'])
+            if raw:
+                self.assertEqual(built, raw[c['ref']], c['ref'])
+        if not raw:
+            print('test_learn: data/raw/jpnm is not here; compared with the built text only', file=sys.stderr)
+
+    def test_the_card_file_is_a_machine_draft(self):
+        self.assertIn('MACHINE-MADE DRAFT', JCARDS['about'])
+        self.assertIn("There is no 'o' field", JCARDS['about'])
+        for c in JCARDS['cards']:
+            self.assertEqual(c['checked_by'], '', c['ref'])
+            self.assertTrue(4 <= len(c['pieces']) <= 8, c['ref'])
+            text = ''.join(p['ja'] for p in c['pieces'])
+            for p in c['pieces']:
+                self.assertEqual(set(p), {'ja', 'yomi', 'romaji', 'en'}, c['ref'])
+                self.assertTrue(re.fullmatch('[぀-ゟ゠-ヿ・ー]+', p['yomi']), (c['ref'], p['yomi']))  # all kana, no punctuation
+                self.assertTrue(re.fullmatch('[a-z ]+', p['romaji']), (c['ref'], p['romaji']))
+                if re.search('[%s]' % learn_pack.KANJI, p['ja']):
+                    self.assertIsNotNone(learn_pack.ruby(p['ja'], p['yomi']), (c['ref'], p['ja']))  # the reading fits the text
+            for w in c['words']:
+                self.assertIn(w['ja'], text, (c['ref'], w['ja']))  # a word is in its verse, so "fill the gap" can leave it out
+                self.assertIsNotNone(learn_pack.ruby(w['ja'], w['yomi']) if re.search('[%s]' % learn_pack.KANJI, w['ja']) else True, w['ja'])
+            self.assertTrue(c['hear']['en'] and c['hear']['ja'], c['ref'])
+        words = [w['ja'] for c in JCARDS['cards'] for w in c['words']]
+        self.assertEqual(len(words), len(set(words)))
+        meanings = [w['en'] for c in JCARDS['cards'] for w in c['words']]
+        self.assertEqual(len(meanings), len(set(meanings)))
+
+    @needs_jpnm
+    def test_every_jpnm_item_is_a_draft_with_its_own_id(self):
+        self.assertEqual(DATA['bible']['id'], 'jpnm')
+        self.assertEqual([v['ref'] for v in DATA['verses']], [r[0] for r in learn_pack.READING])
+        for v in DATA['verses']:
+            self.assertEqual(v['state'], 'draft')
+            self.assertTrue(v['id'].startswith('verse:jpnm:'))
+            for x in v['pieces'] + v['words']:
+                self.assertEqual(x['state'], 'draft', x['id'])
+                self.assertIn('jpnm:', x['id'])
+            self.assertTrue(all(p['pronunciation'] for p in v['pieces']))  # romaji for every piece, from the card
+        jp = [i for i in DATA['items'] if 'jpnm:' in i['id']]
+        self.assertEqual(len(jp), sum(1 + len(c['pieces']) + len(c['words']) for c in JCARDS['cards']))
+        self.assertTrue(all(i['state'] == 'draft' and 'Freedom Bible' in i['where']['en'] for i in jp))
+        self.assertFalse([i for i in DATA['items'] if i['kind'] in ('verse', 'piece', 'word') and 'jpnm:' not in i['id']])  # no Kougo-yaku item while it is off
+        self.assertIn('eBible.org', DATA['bible']['credit']['en'])
+        self.assertIn('public domain', DATA['bible']['credit']['en'])
+
+    @needs_jpnm
+    def test_onboarding_lists_the_freedom_bible_first_and_the_kougo_yaku_says_why_it_is_off(self):
+        self.assertFalse(learn_pack.SHOW_KOUGO)
+        b = DATA['bibles']
+        self.assertEqual([x['id'] for x in b], ['jpnm', 'kougo', 'bungo'])
+        self.assertTrue(b[0]['ready'])
+        self.assertEqual(b[0]['note']['en'], 'Freedom Bible (フリーダム・バイブル): a modern Japanese translation in the public domain, still being revised by its translator.')
+        self.assertTrue(b[0]['note']['ja'])
+        self.assertFalse(b[1]['ready'])
+        self.assertEqual(b[1]['note'], {'en': '口語訳 (Kougo-yaku, 1955): coming back once its readings are checked against the printed edition.',
+                                        'ja': '口語訳（1955年）：読みがなを紙の版と照らし合わせたあとで、また使えるようにします。'})
+        self.assertNotIn('jpnm', DATA)  # one Bible: nothing to switch between
+        # the page starts a Japanese course with the Freedom Bible, and moves a saved Kougo-yaku choice that cannot be picked
+        self.assertIn("var JDEF = BASE.jpnm || (BASE.bible && BASE.bible.id === 'jpnm') ? 'jpnm' : 'kougo';", APP)
+        self.assertIn("bible: UR ? UD.bibles[0].id : DATA.bible ? DATA.bible.id : JDEF", APP)
+        self.assertIn("P.setup.bible = DATA.bible.id;", APP)
+        self.assertIn("var to = 'jpnm:' + id;", APP)
+
+    @needs_jpnm
+    def test_the_kougo_yaku_still_builds_when_the_switch_is_on(self):
+        self.assertEqual(KDATA['bible']['id'], 'kougo')
+        self.assertEqual([v['id'] for v in KDATA['verses']], ['verse:' + r[0] for r in learn_pack.READING])
+        self.assertEqual(KDATA['jpnm']['bible']['id'], 'jpnm')
+        self.assertEqual([v['text'] for v in KDATA['jpnm']['verses']], [v['text'] for v in DATA['verses']])
+        ids = [i['id'] for i in KDATA['items']]
+        self.assertEqual(len(ids), len(set(ids)))  # the two Bibles' items never share an id
+        self.assertEqual(KDATA['bibles'][1]['note']['en'], 'Word helps made, as a draft that no one has checked yet.')
+        old = learn_pack.SHOW_KOUGO
+        try:
+            learn_pack.SHOW_KOUGO = True
+            s = learn_pack.fill(APP)
+            self.assertIn('"jpnm":{', s)
+            self.assertEqual(re.findall(r'__[A-Z_]+__', s), [])
+        finally:
+            learn_pack.SHOW_KOUGO = old
+
+    def test_translating_says_what_is_true_for_each_bible(self):
+        p = self.pairs()
+        en, ja = p['trLedeJ'][0] + ' ' + p['goesJ'][0], p['trLedeJ'][1] + p['goesJ'][1]
+        for needle in ('Freedom Bible', 'draft', 'its translator still revises it', 'the people who maintain __NAME__', 'against the Greek or Hebrew', 'may pass good ones on to the translator', 'who chooses'):
+            self.assertIn(needle, en)
+        for needle in ('フリーダム・バイブル', '草案', '翻訳者がいまも改訂', '__NAME_JA__の管理者', 'ギリシア語やヘブライ語と照らして', '伝えることがあります', '翻訳者が判断します'):
+            self.assertIn(needle, ja)
+        for gone in ('practice answer', 'will be sent', 'will be used', 'we will'):
+            self.assertNotIn(gone, en)
+        self.assertNotRegex(en, r'(?i)editors?\b[^.]*\bdecide')
+        for gone in ('翻訳の編集者', '編集者が決め', '決めるのは', '練習の答え'):
+            self.assertNotIn(gone, ja)
+        self.assertIn("T(JM ? 'trLedeJ' : 'trLede')", APP)
+        self.assertIn("T(JM ? 'goesJ' : 'goes')", APP)
+        self.assertIn('practice answer', p['trLede'][0])  # the Kougo-yaku keeps its text, for the day the switch is on
+
+    def test_the_credit_is_on_every_freedom_bible_screen(self):
+        p = self.pairs()
+        self.assertIn('the Freedom Bible, from eBible.org, public domain', p['jpCredit'][0])
+        self.assertIn('made by a computer (a draft)', p['jpCredit'][0])
+        self.assertIn('フリーダム・バイブル（eBible.org、パブリックドメイン）', p['jpCredit'][1])
+        self.assertIn("if (JM) return '<p class=\"lr-credit lr-small\" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('draft')", APP)
+        self.assertIn("(UR || o.verse ? creditLine() : '')", APP)       # every Reading step
+        self.assertIn("verse: true, steps: steps", APP)
+        self.assertGreaterEqual(APP.count('creditLine()'), 8)            # the Reading list, the Translating list and verse, the end
+        src = read('frontends', 'home', 'sources.html')
+        self.assertIn('The learning app (Gospelingo) uses the Freedom Bible', src)
+        self.assertIn(src[src.index('The learning app (Gospelingo) uses the Freedom Bible'):].split('</p>')[0], read('frontends', 'i18n', 'ja.json'))
+        self.assertIn('learning app', read('SOURCES.md').split('フリーダム・バイブル (Freedom Bible')[1].split('\n')[0])
+
+    def test_no_personal_name_in_the_freedom_bible_parts(self):
+        """The card file names no person, and nothing the learner sees names the translator."""
+        self.assertNotIn('Kentaro', json.dumps(JCARDS, ensure_ascii=False))
+        self.assertNotIn('"name"', json.dumps(JCARDS['cards'], ensure_ascii=False))
+        for src in (json.dumps(JCARDS, ensure_ascii=False), APP, CHECK, read('frontends', 'learn', 'KNOWN-GAPS.md'), json.dumps(DATA, ensure_ascii=False)):
+            self.assertNotRegex(src, r'translator,? [A-Z][a-z]+ [A-Z][a-z]+')  # "the translator" is never followed by a name
+            self.assertNotRegex(src, r'(?i)translator (Mr|Dr)\.?')
 
 
 class TestOpeningLine(unittest.TestCase):

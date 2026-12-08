@@ -1,7 +1,9 @@
 """Walk the learning app in a headless browser: onboarding, all of Reading lesson 1, all of Speaking lesson 1 with its
 conversation, the script choice, Translating, the verifier page; in English and Japanese at 375 and 1280 wide, and larger
 text once. Checks as it goes (sideways scroll, 44 pixel targets, state labels, what is saved, what the feedback form
-receives) and saves screenshots. Silent: the browser is muted and speech only records its calls (scripts/quiet_browser.py).
+receives) and saves screenshots. Reading and Translating run with the Freedom Bible (the Japanese Bible of the app);
+en-375 also checks that a saved Kougo-yaku choice moves to it, and, only in a build that carries the Kougo-yaku
+(learn_pack.SHOW_KOUGO on), picks the Kougo-yaku once. Silent: the browser is muted and speech only records its calls (scripts/quiet_browser.py).
 
     python3 scripts/learn_walk.py http://127.0.0.1:8795 OUT_DIR [en-375 ja-1280 ur-375 ur-1280 ...]
 
@@ -57,6 +59,10 @@ def checks(page, tag, where):
 CREDIT_JS = """() => { const c = [...document.querySelectorAll('#lr-app [data-credit]')].filter(e => e.offsetParent).map(e => e.textContent).join(' ');
   const a = document.querySelector('#lr-app [data-credit] a[rel~=license]');
   return /Biblica/.test(c) && /Open Urdu Contemporary Version/.test(c) && c.indexOf('CC BY-SA 4.0') >= 0 && !!a && a.href.indexOf('creativecommons.org/licenses/by-sa/4.0') >= 0; }"""
+# the Freedom Bible: its credit (eBible.org, public domain, cut and given readings and meanings by a computer) with the Draft label
+JPCREDIT_JS = """() => { const c = [...document.querySelectorAll('#lr-app [data-credit]')].filter(e => e.offsetParent).map(e => e.textContent).join(' ');
+  return (/Freedom Bible/.test(c) && /eBible\.org/.test(c) && /public domain/.test(c) && /computer/.test(c) && /Draft/.test(c)) ||
+         (/フリーダム・バイブル/.test(c) && /eBible\.org/.test(c) && /パブリックドメイン/.test(c) && /コンピュータ/.test(c) && /下書き/.test(c)); }"""
 # right to left: in every row of tiles, a tile that comes later in the page lies to the left of the one before it
 RTL_JS = """(sel) => { const box = document.querySelector(sel); if (!box || box.getAttribute('dir') !== 'rtl') return 'the row of tiles is not marked right to left';
   const t = [...box.querySelectorAll('.ows-tile')].map(b => b.getBoundingClientRect());
@@ -91,6 +97,9 @@ def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False):
         seen['steps'] += 1
         q = (page.inner_text('#lr-body .lr-q') if page.query_selector('#lr-body .lr-q') else '')
         checks(page, tag, 'step "%s"' % q[:40])
+        if not urdu and 'jpnm' in shots and not page.evaluate(JPCREDIT_JS): note(tag, 'no Freedom Bible credit on the step "%s"' % q[:40])
+        if 'pieces' in shots and ('Read the pieces' in q or '区切りごとに読む' in q) and not seen.get('pieces'):
+            page.screenshot(path=OUT + 'reading-pieces-%s-%s.png' % (lang, width), full_page=True); seen['pieces'] = True
         if urdu:
             urdu_checks(page, tag, 'step "%s"' % q[:40])
             flag(page, tag, 'step "%s"' % q[:40], top=True)
@@ -163,6 +172,7 @@ def run(lang, width):
         q = '?lang=' + lang
         page.goto(BASE + '/learn/' + q); page.wait_for_selector('#lr-app .ows-choice'); page.wait_for_timeout(1200)
         page.screenshot(path=OUT + 'onboarding-1-%s-%s.png' % (lang, width)); checks(page, tag, 'onboarding 1')
+        n_jp = page.evaluate("() => JSON.parse(document.getElementById('lr-data').textContent).items.length")  # the Japanese items the verifier page lists
         n_urdu = page.evaluate("() => { const u = JSON.parse(document.getElementById('lr-data').textContent).urdu; return u ? u.items.length : -1; }")  # -1: a build without Urdu
         urdu = page.locator('#lr-app .ows-choice').nth(1); urdu.click(force=True)
         if n_urdu < 0 and urdu.get_attribute('aria-pressed') == 'true': note(tag, 'Urdu could be picked in a build without it')
@@ -170,16 +180,25 @@ def run(lang, width):
         if n_urdu >= 0:  # a build with Urdu: it can be picked; this walk goes on in Japanese
             if urdu.get_attribute('aria-pressed') != 'true': note(tag, 'Urdu could not be picked in a build with it')
             page.locator('#lr-app .ows-choice').nth(0).click()
+        both = page.evaluate("() => { const D = JSON.parse(document.getElementById('lr-data').textContent); return !!D.jpnm; }")  # learn_pack.SHOW_KOUGO on: the Kougo-yaku can be picked too
         for k in range(3):
             page.click('#lr-next'); page.wait_for_timeout(150); checks(page, tag, 'onboarding %d' % (k + 2))
-            if k == 1:
+            if k == 1:  # the Bible: the Freedom Bible first and picked; the Kougo-yaku can be picked only when the build carries it
+                page.screenshot(path=OUT + 'onboarding-bible-%s-%s.png' % (lang, width), full_page=True)
                 off = page.locator('#lr-app .ows-choice[aria-disabled="true"]').count()
-                if off != 2: note(tag, 'expected two Bibles that cannot be picked, got %d' % off)
+                if off != (1 if both else 2): note(tag, 'expected %d Bibles that cannot be picked, got %d' % (1 if both else 2, off))
+                first = page.locator('#lr-app .ows-choice').first
+                if first.get_attribute('data-v') != 'jpnm' or first.get_attribute('aria-pressed') != 'true': note(tag, 'the Freedom Bible is not first and picked')
+                if 'public domain, still being revised by its translator' not in first.inner_text() and 'パブリックドメインの現代日本語訳で、翻訳者がいまも改訂を続けています' not in first.inner_text(): note(tag, 'the Freedom Bible note is missing')
+                ko = page.locator('#lr-app .ows-choice[data-v="kougo"]')
+                if not both and ('checked against the printed edition' not in ko.inner_text() and '紙の版と照らし合わせたあとで' not in ko.inner_text()): note(tag, 'the Kougo-yaku does not say why it cannot be picked')
         page.click('#lr-next'); page.wait_for_timeout(300)
+        if page.evaluate("() => JSON.parse(localStorage.getItem('ows-learn')).setup.bible") != 'jpnm': note(tag, 'the saved Bible is not the Freedom Bible')
         if '#lesson/read-Gen.1.1' not in page.url: note(tag, 'first lesson did not start: ' + page.url)
-        s = lesson(page, tag, ('fb', 'build'), lang, width)
+        s = lesson(page, tag, ('fb', 'build', 'jpnm', 'pieces'), lang, width)
         print(tag, 'reading 1:', {k: (sorted(v) if isinstance(v, set) else v) for k, v in s.items()}, flush=True)
         if not page.query_selector('#lr-app .lr-hear'): note(tag, 'reading end screen has no prayer prompt')
+        if not page.evaluate(JPCREDIT_JS): note(tag, 'no Freedom Bible credit on the reading end screen')
         page.screenshot(path=OUT + 'reading-end-%s-%s.png' % (lang, width)); checks(page, tag, 'reading end')
         page.goto(BASE + '/learn/' + q + '#home'); page.wait_for_selector('.ows-tracks'); page.wait_for_timeout(700)
         page.screenshot(path=OUT + 'home-%s-%s.png' % (lang, width), full_page=True); checks(page, tag, 'home')
@@ -233,6 +252,11 @@ def run(lang, width):
         page.locator('.ows-step').first.click(); page.wait_for_selector('.lr-tr'); page.wait_for_timeout(300)
         page.fill('#lr-n1', '神さまは'); page.wait_for_timeout(100)
         page.screenshot(path=OUT + 'translating-%s-%s.png' % (lang, width), full_page=True); checks(page, tag, 'translating verse')
+        tr = page.inner_text('#lr-app')
+        if not page.evaluate(JPCREDIT_JS): note(tag, 'no Freedom Bible credit on the Translating screen')
+        if not ('may pass good ones on to the translator' in tr or 'よいものを翻訳者に伝えることがあります' in tr): note(tag, 'the Translating screen lacks the Freedom Bible text')
+        if 'practice answer' in tr or '練習の答え' in tr: note(tag, 'the Translating screen shows the Kougo-yaku text with the Freedom Bible')
+        if not page.evaluate("() => [...document.querySelectorAll('#lr-app .ows-state')].some(e => /^(Draft|下書き)$/.test(e.textContent.trim()))"): note(tag, 'no Draft label on the Translating screen')
         if page.locator('.ows-meter').count(): note(tag, 'the meter is shown though measures are held back')
         page.click('#lr-send'); page.wait_for_timeout(400)
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
@@ -258,7 +282,7 @@ def run(lang, width):
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
         if not v or 'phrase:konnichiwa' not in v or 'Understandable but stiff' not in v or 'test comment' not in v: note(tag, 'verifier mark not in the feedback panel: %r' % v)
         n = page.locator('.lc-item').count()
-        if n != 90 + max(n_urdu, 0): note(tag, 'verifier lists %d items, expected %d' % (n, 90 + max(n_urdu, 0)))
+        if n != n_jp + max(n_urdu, 0): note(tag, 'verifier lists %d items, expected %d' % (n, n_jp + max(n_urdu, 0)))
         txt = page.inner_text('body')
         if '__' in txt: note(tag, 'visible text has a placeholder left')
         if lang == 'ja':
@@ -276,6 +300,29 @@ def run(lang, width):
                     if page.query_selector('#lr-body .ows-choice'):
                         page.locator('#lr-body .ows-choice').first.click()
             page.screenshot(path=OUT + 'lesson-larger-text-%s-%s.png' % (lang, width))
+        if tag == 'en-375':  # a learner whose saved Bible was the Kougo-yaku: moved to the Freedom Bible, the lesson done and a word's ladder kept
+            mig = quiet(b.new_context(viewport={'width': 375, 'height': 800}))
+            mp = mig.new_page()
+            mp.goto(BASE + '/learn/?lang=en#about')
+            mp.evaluate("() => localStorage.setItem('ows-learn', JSON.stringify({v: 1, setup: {lang: 'ja', script: 'kana', bible: 'kougo', minutes: 10}, done: {'read-Gen.1.1': true}, items: {'Gen.1.1:神': {step: 3, due: 9e15}}, days: {}, time: {d: '', ms: 0}, notes: {}}))")
+            mp.goto(BASE + '/learn/?lang=en#reading'); mp.reload(); mp.wait_for_selector('.ows-steps'); mp.wait_for_timeout(400)
+            st = mp.evaluate("() => JSON.parse(localStorage.getItem('ows-learn'))")
+            if not both:
+                if st['setup']['bible'] != 'jpnm': note(tag, 'a saved Kougo-yaku choice was not moved to the Freedom Bible')
+                if (st['items'].get('jpnm:Gen.1.1:神') or {}).get('step') != 3: note(tag, 'the review ladder of a word did not move with the Bible')
+                if mp.locator('.ows-step.is-done').count() != 1: note(tag, 'a lesson done before the move is not shown done')
+                if not mp.evaluate(JPCREDIT_JS): note(tag, 'the Reading list does not credit the Freedom Bible after the move')
+            elif st['setup']['bible'] != 'kougo': note(tag, 'a saved Kougo-yaku choice was changed though it can be picked')
+            mig.close()
+        if tag == 'en-375' and both:  # the Kougo-yaku, picked in onboarding, loads its own verses (only when the build carries it)
+            kc = quiet(b.new_context(viewport={'width': 375, 'height': 800}))
+            kp = kc.new_page()
+            kp.goto(BASE + '/learn/?lang=en'); kp.wait_for_selector('#lr-app .ows-choice')
+            for k in range(2): kp.click('#lr-next'); kp.wait_for_timeout(150)
+            kp.click('#lr-app .ows-choice[data-v="kougo"]'); kp.click('#lr-next'); kp.wait_for_timeout(150); kp.click('#lr-next'); kp.wait_for_timeout(800)
+            kp.wait_for_selector('#lr-go'); kp.goto(BASE + '/learn/?lang=en#translating/Gen.1.1'); kp.wait_for_selector('.lr-tr')
+            if '口語訳' not in kp.inner_text('#lr-app') or 'practice answer' not in kp.inner_text('#lr-app'): note(tag, 'the Kougo-yaku, picked, does not load with its own Translating text')
+            kc.close()
         if tag == 'en-375':  # dark mode, looked at by a person afterwards: the home and a Reading step
             dark = quiet(b.new_context(viewport={'width': 375, 'height': 800}, color_scheme='dark'))
             dp = dark.new_page()
@@ -459,7 +506,8 @@ def run_urdu(width):
         got = [i for i in ids if i[2]]
         if [i[0] for i in got] != [i['id'] for i in U['items']]: note(tag, 'verifier lists %d Urdu items, the data has %d' % (len(got), len(U['items'])))
         if any(i[1] != 'Draft' for i in got): note(tag, 'an Urdu item on the verifier page is not marked Draft')
-        if len(ids) != 90 + len(U['items']): note(tag, 'verifier lists %d items, expected %d' % (len(ids), 90 + len(U['items'])))
+        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.length")  # the Japanese items, then the Urdu ones
+        if len(ids) != n_all or n_all != len([i for i in ids if not i[2]]) + len(U['items']): note(tag, 'verifier lists %d items, expected %d' % (len(ids), n_all))
         if 'No one who reads Urdu has checked any of them' not in page.inner_text('#lc-urdu') or 'No Urdu reader has checked this' not in page.inner_text('#lc-urdu'): note(tag, 'verifier: no draft note above the Urdu items')
         page.evaluate("() => document.getElementById('lc-urdu').scrollIntoView()"); page.wait_for_timeout(300)
         shot(page, 'verifier-list'); checks(page, tag, 'verifier list')

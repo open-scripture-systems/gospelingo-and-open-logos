@@ -133,8 +133,8 @@ html.lr-in .lr-chrome { display: none !important; }
   <p class="ows-en">__NAME__ is for American Christians who want to help reach unreached nations. It trains you in a language: to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it. Japanese came first; an Urdu draft followed.</p>
   <p class="ows-ja" lang="ja">__NAME_JA__は、まだ福音が届いていない国々に福音を届ける手伝いをしたい、アメリカのクリスチャンのためのものです。一つの言葉を、聖書を読み、福音について会話し、翻訳と確認を手伝えるようになるまで学びます。最初は日本語で、次にウルドゥー語の下書きができました。</p>
   <div class="ows-draft" role="note">
-    <p class="ows-en">Draft. The Bible verses are from the 口語訳 (Kougo-yaku, 1954/1955), with the wording unchanged; how each verse is cut into pieces, and the reading of each piece, have not been checked by a second person yet. The English meanings and the exercises are a draft that no one has checked yet. The speaking phrases, the romaji and the notes have not been checked by a native Japanese speaker yet.</p>
-    <p class="ows-ja" lang="ja">下書きです。聖句は口語訳（1954/1955年）で、言葉は変えていません。節の区切り方と、区切りごとの読みは、まだ二人目の人が確かめていません。英語の意味と練習問題は下書きで、まだ誰も確認していません。会話のフレーズ、ローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。</p>
+    <p class="ows-en">Draft. The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged. How each verse is cut into pieces, the readings, the romaji and the English meanings of the verses were made by a computer, and no one has checked them yet. The exercises are a draft that no one has checked yet. The speaking phrases, their romaji and the notes have not been checked by a native Japanese speaker yet.</p>
+    <p class="ows-ja" lang="ja">下書きです。聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。節の区切り方、読み、ローマ字、聖句の英語の意味はコンピュータで作ったもので、まだ誰も確認していません。練習問題は下書きで、まだ誰も確認していません。会話のフレーズとそのローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。</p>
   </div>
   <p class="ows-en">Free, with no account. Your choices and your progress are kept only in this browser on this device. The voice is the Japanese voice your device already has, so it can sound mechanical. A recording of your own voice stays in the page and is never uploaded. See <a href="../sources/">sources and licences</a>. Anything wrong or unnatural: use "Help check this" under a question, or the <a href="./check/">page for people who check the lessons</a>.</p>
   <p class="ows-ja" lang="ja">無料で、アカウントは不要です。選んだ設定と進み具合は、この端末のこのブラウザにだけ保存されます。音声は端末に入っている日本語の読み上げなので、機械的に聞こえることがあります。自分の声の録音はページの中だけにあり、どこにも送信されません。<a href="../sources/">出典とライセンス</a>をご覧ください。間違いや不自然なところは、問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確かめる方のページ</a>からお知らせください。</p>
@@ -162,6 +162,15 @@ __COMMON__
     DATA.speaking = []; DATA.conversations = []; DATA.measures = { shown: false };
     root.classList.add('lr-urdu-on');
   }
+  /* The Japanese Bible: the Freedom Bible. Where the build also carries the Kougo-yaku (learn_pack.SHOW_KOUGO on), its verses
+     are at the top of the data and the Freedom Bible is under BASE.jpnm; the one the learner picked is loaded. */
+  if (!UR && BASE.jpnm && !(s0 && s0.setup && s0.setup.bible === 'kougo')) {
+    DATA = {};
+    Object.keys(BASE).forEach(function (k) { DATA[k] = BASE[k]; });
+    ['bible', 'verses', 'reading'].forEach(function (k) { DATA[k] = BASE.jpnm[k]; });
+  }
+  var JM = !UR && !!DATA.bible && DATA.bible.id === 'jpnm';
+  var JDEF = BASE.jpnm || (BASE.bible && BASE.bible.id === 'jpnm') ? 'jpnm' : 'kougo';  /* the Bible a Japanese course starts with */
   var LNG = DATA.language, N = LNG.name, TL = ' lang="' + LNG.code + '"';
   var S = {
     /* onboarding */
@@ -228,6 +237,11 @@ __COMMON__
     kept: ['What you write stays on this device until you send it.', '書いたものは、送信するまでこの端末にだけ残ります。'],
     sendS: ['Send as a suggestion', '提案として送る'], writeFirst: ['Write in at least one box first.', '先に、少なくとも一つの枠に書いてください。'],
     goes: ['It goes, with the verse reference, to the people who maintain __NAME__, so they can learn what reads naturally. The Kougo-yaku itself is not changed by it.', '節の箇所と一緒に、__NAME_JA__の管理者に届きます。どんな言い方が自然に読めるかを知るためです。口語訳そのものは、これで変わることはありません。'],
+    /* Translating with the Freedom Bible: a draft that its translator still revises */
+    trLedeJ: ['Read a verse piece by piece beside its meaning. If a piece could be said more naturally, write how. The verses are the Freedom Bible, a modern translation that is still a draft: its translator still revises it.', '節を区切りごとに、意味と並べて読みます。もっと自然に言える区切りがあれば、書いてください。聖句はフリーダム・バイブルです。まだ草案の現代訳で、翻訳者がいまも改訂を続けています。'],
+    goesJ: ['It goes, with the verse reference, to the people who maintain __NAME__. They check suggestions against the Greek or Hebrew and may pass good ones on to the translator, who chooses what to use.', '節の箇所と一緒に、__NAME_JA__の管理者に届きます。管理者は提案をギリシア語やヘブライ語と照らして確かめ、よいものを翻訳者に伝えることがあります。何を使うかは翻訳者が判断します。'],
+    jpCredit: ['Bible text: the Freedom Bible, from eBible.org, public domain. Shown here cut into pieces, with readings and meanings made by a computer (a draft).', '聖書本文：フリーダム・バイブル（eBible.org、パブリックドメイン）。ここでは区切りに分け、コンピュータで作った読みと意味を添えています（下書き）。'],
+    sources: ['Sources and licences', '出典とライセンス'],
     greek: ['See the Greek or Hebrew behind this verse in Open Logos', 'この節の背後にあるギリシア語・ヘブライ語を、みことば工房で見る'],
     twoM: ['Two measures of this translation', 'この翻訳の二つの見方'], twoMD: ['Side by side, never added into one number.', '並べて示し、一つの数字に足すことはしません。'],
     natural: ['Natural', '自然さ'], naturalD: ['How easily it reads today', 'いまの読者にとっての読みやすさ'],
@@ -296,6 +310,15 @@ __COMMON__
       if (old && old.items) { P.items = old.items; P.done = old.done || {}; }
     }
   } catch (e) {}
+  /* A saved Bible that can no longer be picked (the Kougo-yaku while it is off) moves to the Bible loaded now. The lessons
+     done stay done (one lesson for each verse, whatever the Bible), and where a word of the same verse is in the new
+     Bible's cards, its place on the review ladder goes with it. Nothing is deleted. */
+  if (!UR && P.setup && P.setup.lang !== 'ur' && DATA.bible && P.setup.bible !== DATA.bible.id &&
+      !BASE.bibles.some(function (b) { return b.id === P.setup.bible && b.ready; })) {
+    P.setup.bible = DATA.bible.id;
+    if (JM) Object.keys(P.items).forEach(function (id) { var to = 'jpnm:' + id; if (id.indexOf('jpnm:') !== 0 && ITEMS[to] && !P.items[to]) P.items[to] = P.items[id]; });
+    save();
+  }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
   function mark(id, ok) {
     var s = P.items[id] || { step: -1 };
@@ -388,6 +411,7 @@ __COMMON__
   /* Urdu: the credit of the Bible text and its licence, on every lesson screen, and the note that it is shown with changes */
   function licenceLink() { var b = DATA.bible; return '<a href="' + esc(b.licence_url) + '" rel="license noopener">' + esc(b.licence) + '</a>'; }
   function creditLine() {
+    if (JM) return '<p class="lr-credit lr-small" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('draft') + ' <a href="../sources/">' + T('sources') + '</a></p>';
     return UR ? '<p class="lr-credit lr-small" data-credit>' + T('credit') + ': ' + esc(B(DATA.bible.credit)) + ' ' + licenceLink() + '. ' + T('changedShort') + ' <a href="#credit">' + T('fullCredit') + '</a></p>' : '';
   }
   function creditFull() {
@@ -402,7 +426,7 @@ __COMMON__
   /* ---------- onboarding: four choices that change the lesson, then the lesson ---------- */
   function onboard() {
     root.classList.remove('lr-in');
-    var UD = BASE.urdu, pick = { lang: UR ? 'ur' : 'ja', script: script(), bible: UR ? UD.bibles[0].id : 'kougo', minutes: P.setup && P.setup.minutes || 10 }, k = 0, screens;
+    var UD = BASE.urdu, pick = { lang: UR ? 'ur' : 'ja', script: script(), bible: UR ? UD.bibles[0].id : DATA.bible ? DATA.bible.id : JDEF, minutes: P.setup && P.setup.minutes || 10 }, k = 0, screens;
     onScript = null;
     function make() {  /* the four screens; the second and third follow the language picked on the first */
       var u = pick.lang === 'ur' ? UD : null;
@@ -416,7 +440,7 @@ __COMMON__
       u ? { q: 'q3', key: 'bible', note: esc(B(u.bible_note)), opts: u.bibles.map(function (b) {
           return { v: b.id, h: '<b>' + esc(B(b.name)) + ', ' + esc(b.year) + '</b><span class="lr-small">' + esc(B(b.note)) + '</span><span class="lr-small" data-credit>' + esc(B(u.bible.credit)) + '</span>' }; }) } :
       { q: 'q3', key: 'bible', note: T('q3note'), opts: BASE.bibles.map(function (b) {
-          return { v: b.id, off: !b.ready || !BASE.verses.length, h: '<b' + (JA ? '' : ' lang="' + BASE.language.code + '"') + '>' + esc(B(b.name)) + (b.year ? ', ' + esc(b.year) : '') + '</b><span class="lr-small">' + esc(B(b.note)) + (b.ready ? '' : ' (' + T('notPick') + ')') + '</span>' }; }) },
+          return { v: b.id, off: !b.ready, h: '<b' + (JA ? '' : ' lang="' + BASE.language.code + '"') + '>' + esc(B(b.name)) + (b.year ? ', ' + esc(b.year) : '') + '</b><span class="lr-small">' + esc(B(b.note)) + (b.ready ? '' : ' (' + T('notPick') + ')') + '</span>' }; }) },
       { q: 'q4', key: 'minutes', note: T('q4note'), opts: [5, 10, 15].map(function (m) { return { v: m, h: '<b>' + m + ' ' + T('minutes') + '</b>' }; }) }
       ];
     }
@@ -438,7 +462,7 @@ __COMMON__
           if (s.key === 'lang') {  /* the script and the Bible belong to the language */
             var ur = pick.lang === 'ur', modes = ur ? UD.scripts.map(function (m) { return m.id; }) : ['romaji', 'kana', 'kanji'];
             if (modes.indexOf(pick.script) < 0) pick.script = modes[0];
-            pick.bible = ur ? UD.bibles[0].id : 'kougo';
+            pick.bible = ur ? UD.bibles[0].id : JDEF;
             var line = document.getElementById('lr-urline'); if (line) line.hidden = !ur;
           }
           [].forEach.call(app.querySelectorAll('.ows-choice'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
@@ -449,7 +473,7 @@ __COMMON__
       document.getElementById('lr-next').addEventListener('click', function () {
         if (++k < screens.length) return show();
         P.setup = { lang: pick.lang, script: pick.script, bible: pick.bible, minutes: pick.minutes, naskh: !!(P.setup && P.setup.naskh) }; save();
-        if ((pick.lang === 'ur') !== UR) { switching = true; location.hash = '#first'; location.reload(); return; }  /* another course: the page starts again with it */
+        if ((pick.lang === 'ur') !== UR || (!UR && DATA.bible && pick.bible !== DATA.bible.id)) { switching = true; location.hash = '#first'; location.reload(); return; }  /* another course or another Bible: the page starts again with it */
         var first = !Object.keys(P.done).length;
         go(first ? '#lesson/' + FIRST : '#home');
       });
@@ -501,7 +525,7 @@ __COMMON__
       h += '<h3>' + T('unit1') + ': ' + T('unitRead') + '</h3><ol class="ows-steps">' + DATA.reading.map(function (r) {
         var v = VERSES[r.ref];
         return row('#lesson/' + r.id, esc(B(v.reference)), esc(B(r.why)), r.state, P.done[r.id], v.words.some(function (w) { return isDue(w.id); }));
-      }).join('') + '</ol><p class="lr-muted">' + T('nextUnits') + '</p>';
+      }).join('') + '</ol><p class="lr-muted">' + T('nextUnits') + '</p>' + creditLine();
     }
     app.innerHTML = h; focusTop();
   }
@@ -647,7 +671,7 @@ __COMMON__
       app.innerHTML = '<div class="lr-bar"><a class="ows-btn" href="' + o.back + '">' + T('leave') + '</a>' + scriptControl() + '</div>' +
         '<p class="lr-step">' + esc(o.title) + '. ' + T('step') + ' ' + n + ' ' + T('of') + ' ' + total + '</p>' + (UR ? urFlag() : '') +
         '<div class="ows-progress" aria-hidden="true"><span style="width:' + prevPct + '%"></span></div>' +
-        '<div id="lr-body"></div><div id="lr-result"></div><div class="lr-act"><button type="button" class="ows-btn ows-btn-main" id="lr-go"></button></div>' + foot(st.check) + creditLine();
+        '<div id="lr-body"></div><div id="lr-result"></div><div class="lr-act"><button type="button" class="ows-btn ows-btn-main" id="lr-go"></button></div>' + foot(st.check) + (UR || o.verse ? creditLine() : '');
       var bar = app.querySelector('.ows-progress span');
       setTimeout(function () { bar.style.width = pct + '%'; }, 30);
       prevPct = pct;
@@ -743,9 +767,9 @@ __COMMON__
     /* 7 read it aloud */
     steps.push(aloudStep(v, ck));
     /* 8 the end: what you can now read, not points */
-    run({ id: r.id, title: B(v.reference), back: '#reading', steps: steps, end: function (el, st) {
+    run({ id: r.id, title: B(v.reference), back: '#reading', verse: true, steps: steps, end: function (el, st) {
       el.innerHTML = '<h2>' + T('youCanRead') + '</h2><div class="lr-card lr-verse">' + label + jp(v.whole, 'lg') + '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p>' +
-        '<p class="lr-muted">' + esc(B(DATA.bible.credit)) + '. <a href="../sources/">' + (JA ? '出典とライセンス' : 'Sources and licences') + '</a></p></div>' +
+        (JM ? '' : '<p class="lr-muted">' + esc(B(DATA.bible.credit)) + '. <a href="../sources/">' + T('sources') + '</a></p>') + '</div>' + creditLine() +
         '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' +
         '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(r.pray)) + '</p></div>' +
         '<p><a class="lr-link" href="../workspace/">' + T('studyVerse') + '</a></p>' + endButtons('#reading') + foot(ck);
@@ -880,7 +904,7 @@ __COMMON__
     onScript = function () { translating(ref); };
     if (!v) {
       onScript = null;
-      app.innerHTML = backHome() + '<h2>' + T('translating') + '</h2><p>' + T('trLede') + '</p><p class="lr-muted">' + T('trNot') + '</p>' +
+      app.innerHTML = backHome() + '<h2>' + T('translating') + '</h2><p>' + T(JM ? 'trLedeJ' : 'trLede') + '</p><p class="lr-muted">' + T('trNot') + '</p>' + creditLine() +
         (DATA.verses.length ? '<h3>' + T('verses') + '</h3><ol class="ows-steps">' + DATA.reading.map(function (r) {
           var x = VERSES[r.ref], n = x.pieces.filter(function (p) { return P.notes[p.id]; }).length;
           return row('#translating/' + r.ref, esc(B(x.reference)), esc(DATA.bible.version) + (n ? ', ' + n + ' ' + (JA ? '件の書き込み' : 'written') : ''), x.state, false, false);
@@ -889,9 +913,9 @@ __COMMON__
     }
     app.innerHTML = '<div class="lr-bar"><a class="ows-btn" href="#translating">' + T('verses') + '</a>' + scriptControl() + '</div>' +
       '<h2>' + esc(B(v.reference)) + '</h2><p><span class="ows-label ows-label-scripture">' + esc(DATA.bible.version) + '</span> ' + C.stateLabel(v.state) + '</p>' +
-      '<div class="lr-card lr-verse">' + jp(v.whole, 'lg') + C.sayButtons(vc, v.text) + '</div>' +
+      '<div class="lr-card lr-verse">' + jp(v.whole, 'lg') + C.sayButtons(vc, v.text) + '</div>' + creditLine() +
       '<p><a class="lr-link" href="../workspace/">' + T('greek') + '</a></p>' + meter() +
-      '<h3>' + T('how') + '</h3><p class="lr-muted">' + T('kept') + ' ' + T('goes') + '</p><ol class="lr-tr">' + v.pieces.map(function (p, i) {
+      '<h3>' + T('how') + '</h3><p class="lr-muted">' + T('kept') + ' ' + T(JM ? 'goesJ' : 'goes') + '</p><ol class="lr-tr">' + v.pieces.map(function (p, i) {
         return '<li><div class="lr-verse">' + jp(p, 'md') + '</div><div lang="en">' + esc(p.meaning) + '</div><label for="lr-n' + i + '">' + T('piece') + ' ' + (i + 1) + ': ' + T('how') + '</label>' +
                '<textarea class="lr-text" id="lr-n' + i + '" rows="2" maxlength="300" data-note="' + esc(p.id) + '"' + TL + '></textarea></li>';
       }).join('') + '</ol><div class="lr-act"><button type="button" class="ows-btn ows-btn-main" id="lr-send">' + T('sendS') + '</button></div><div id="lr-sent"></div>' + foot({ id: v.id, state: v.state });

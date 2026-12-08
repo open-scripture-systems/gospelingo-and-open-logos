@@ -1,0 +1,103 @@
+{
+ "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1. MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
+ "text": "jpnm",
+ "cards": [
+  {
+   "ref": "Gen.1.1",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "初めに、", "yomi": "はじめに", "romaji": "hajime ni", "en": "In the beginning,"},
+    {"ja": "神は", "yomi": "かみは", "romaji": "kami wa", "en": "God"},
+    {"ja": "天と", "yomi": "てんと", "romaji": "ten to", "en": "heaven and"},
+    {"ja": "地を", "yomi": "ちを", "romaji": "chi o", "en": "earth"},
+    {"ja": "創造された。", "yomi": "そうぞうされた", "romaji": "souzou sareta", "en": "created."}
+   ],
+   "words": [
+    {"ja": "初め", "yomi": "はじめ", "en": "the beginning"},
+    {"ja": "神", "yomi": "かみ", "en": "God"},
+    {"ja": "天", "yomi": "てん", "en": "heaven, the heavens"},
+    {"ja": "地", "yomi": "ち", "en": "earth, the ground"},
+    {"ja": "創造", "yomi": "そうぞう", "en": "creation, to create"}
+   ],
+   "hear": {
+    "en": "In everyday Japanese, 神 (かみ) can mean any god or spirit. This verse uses it for the one God who made heaven and earth, so the first verse of the Bible already says which God is meant.",
+    "ja": "ふだんの日本語では、神（かみ）はどんな神や霊のことも指します。この節は、天と地を造ったただひとりの神にこの言葉を使っています。聖書の最初の節が、どの神のことかをすでに伝えています。"
+   }
+  },
+  {
+   "ref": "Rom.6.23",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "罪が支払う報酬は", "yomi": "つみがしはらうほうしゅうは", "romaji": "tsumi ga shiharau houshuu wa", "en": "The wages that sin pays"},
+    {"ja": "死です。", "yomi": "しです", "romaji": "shi desu", "en": "are death."},
+    {"ja": "しかし、", "yomi": "しかし", "romaji": "shikashi", "en": "But"},
+    {"ja": "神の恵みの", "yomi": "かみのめぐみの", "romaji": "kami no megumi no", "en": "of God's grace"},
+    {"ja": "賜物は、", "yomi": "たまものは", "romaji": "tamamono wa", "en": "the gift"},
+    {"ja": "私たちの主", "yomi": "わたしたちのしゅ", "romaji": "watashitachi no shu", "en": "our Lord"},
+    {"ja": "キリスト・イエスにある", "yomi": "キリスト・イエスにある", "romaji": "kirisuto iesu ni aru", "en": "in Christ Jesus"},
+    {"ja": "永遠の命です。", "yomi": "えいえんのいのちです", "romaji": "eien no inochi desu", "en": "is eternal life."}
+   ],
+   "words": [
+    {"ja": "罪", "yomi": "つみ", "en": "sin"},
+    {"ja": "報酬", "yomi": "ほうしゅう", "en": "wages, pay"},
+    {"ja": "死", "yomi": "し", "en": "death"},
+    {"ja": "恵み", "yomi": "めぐみ", "en": "grace, kindness not earned"},
+    {"ja": "賜物", "yomi": "たまもの", "en": "a gift, freely given"},
+    {"ja": "永遠", "yomi": "えいえん", "en": "eternal, forever"}
+   ],
+   "hear": {
+    "en": "In everyday Japanese, 罪 (つみ) usually means a crime. \"You are a sinner\" can sound like \"you are a criminal\". In this verse it means more: the wrong we do against God, which earns death.",
+    "ja": "ふだんの日本語では、罪（つみ）はたいてい犯罪のことです。「あなたは罪人です」は「あなたは犯罪者です」のように聞こえることがあります。この節の罪はもっと広く、神に対して私たちが犯す悪のことで、その報酬は死です。"
+   }
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "神は世を", "yomi": "かみはよを", "romaji": "kami wa yo o", "en": "God, the world"},
+    {"ja": "これほどまでに愛し、", "yomi": "これほどまでにあいし", "romaji": "kore hodo made ni aishi", "en": "loved this much, and"},
+    {"ja": "そのひとり子を", "yomi": "そのひとりごを", "romaji": "sono hitorigo o", "en": "His only Son"},
+    {"ja": "お与えになりました。", "yomi": "おあたえになりました", "romaji": "oatae ni narimashita", "en": "gave."},
+    {"ja": "それは、", "yomi": "それは", "romaji": "sore wa", "en": "This is"},
+    {"ja": "この方を信じる者が", "yomi": "このかたをしんじるものが", "romaji": "kono kata o shinjiru mono ga", "en": "so that those who believe in Him"},
+    {"ja": "だれも滅びることなく、", "yomi": "だれもほろびることなく", "romaji": "dare mo horobiru koto naku", "en": "none of them perishing,"},
+    {"ja": "永遠の命を持つためです。", "yomi": "えいえんのいのちをもつためです", "romaji": "eien no inochi o motsu tame desu", "en": "would have eternal life."}
+   ],
+   "words": [
+    {"ja": "世", "yomi": "よ", "en": "the world"},
+    {"ja": "愛", "yomi": "あい", "en": "love"},
+    {"ja": "ひとり子", "yomi": "ひとりご", "en": "only son"},
+    {"ja": "信じる", "yomi": "しんじる", "en": "to believe"},
+    {"ja": "滅びる", "yomi": "ほろびる", "en": "to perish"},
+    {"ja": "命", "yomi": "いのち", "en": "life"}
+   ],
+   "hear": {
+    "en": "お与えになりました is a polite form of 与える (あたえる), to give. Japanese uses such forms to show respect, and this verse uses one for what God did: He gave His only Son.",
+    "ja": "お与えになりましたは、与える（あたえる）の敬語の形です。日本語ではこのような形で敬意を表します。この節は、神がなさったこと、つまりひとり子を与えられたことに、この形を使っています。"
+   }
+  },
+  {
+   "ref": "Mat.6.9",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "だから、", "yomi": "だから", "romaji": "dakara", "en": "So"},
+    {"ja": "このように祈りなさい。", "yomi": "このようにいのりなさい", "romaji": "kono you ni inorinasai", "en": "pray like this:"},
+    {"ja": "『天におられる", "yomi": "てんにおられる", "romaji": "ten ni orareru", "en": "who are in heaven"},
+    {"ja": "私たちの父よ、", "yomi": "わたしたちのちちよ", "romaji": "watashitachi no chichi yo", "en": "our Father,"},
+    {"ja": "御名が", "yomi": "みなが", "romaji": "mina ga", "en": "Your name"},
+    {"ja": "聖なるものとされますように。", "yomi": "せいなるものとされますように", "romaji": "seinaru mono to saremasu you ni", "en": "may it be kept holy."}
+   ],
+   "words": [
+    {"ja": "祈り", "yomi": "いのり", "en": "prayer, to pray"},
+    {"ja": "私たち", "yomi": "わたしたち", "en": "we, us"},
+    {"ja": "父", "yomi": "ちち", "en": "father"},
+    {"ja": "御名", "yomi": "みな", "en": "His name, the name of God"},
+    {"ja": "聖なる", "yomi": "せいなる", "en": "holy"}
+   ],
+   "hear": {
+    "en": "御 (み) in front of a word is a mark of honor. In the Bible it often marks what belongs to God: 御名 (みな) is His name. The prayer asks that God's name be treated as holy.",
+    "ja": "言葉の前の御（み）は、敬意を表すしるしです。聖書では、神に属するものによく付きます。御名（みな）は神の名です。この祈りは、神の名が聖なるものとして扱われるように願っています。"
+   }
+  }
+ ]
+}

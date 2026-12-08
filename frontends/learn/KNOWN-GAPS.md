@@ -21,9 +21,25 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
 - **Voice memos cannot be sent yet.** The form address in `check.json` is empty. When it is filled (`voice_form`, with
   `item_entry` and `language_entry` for the two questions), the form opens with the item and its language filled in.
   That form makes Google ask for sign-in and records the checker's address.
-- **Translating uses the 口語訳, which has no editors; suggestions to a living open translation (the Freedom Bible, jpnm) need verse cards for that text and its editor's yes first.**
-  Until then the screen says what is true: a suggestion is a practice answer that goes to the people who maintain the
-  app, and the 口語訳 itself is not changed by it.
+- **Reading and Translating use the Freedom Bible (フリーダム・バイブル, eBible.org jpnm), and its verse cards are a machine
+  draft** (`cards-jpnm.json`): the cuts, readings, romaji, English meanings, word lists and "what a Japanese listener hears"
+  notes were made by a computer on 2026-12-08 and no person has checked them. The verse text itself is read from the built
+  Freedom Bible and is not typed or changed. The cards have no links to the Greek or Hebrew (no alignment exists).
+- **Readings the computer was unsure of** (it gave the common reading; a Japanese reader should confirm each):
+  ひとり子 as ひとりご (not ひとりこ), 御名 as みな, 主 as しゅ, この方 as このかた (not このほう), 初め as はじめ,
+  聖なる as せいなる, 天におられる as てんにおられる, and the romaji "oatae ni narimashita" and "seinaru mono to saremasu you ni".
+- **The English of John 3:16 pieces 5 to 8 follows the Japanese order**, so read one by one the pieces sound odd in
+  English ("This is" / "so that those who believe in Him" / "none of them perishing," / "would have eternal life.").
+- **Translating with the Freedom Bible**: the screen says it is a draft its translator still revises, and that a
+  suggestion goes to the people who maintain the app, who check it against the Greek or Hebrew and may pass good ones on
+  to the translator, who chooses. Nothing is sent to the translator by the app, and no suggestion is promised to be used.
+- **The 口語訳 (Kougo-yaku) cannot be picked for now.** The Japan Bible Society asked that readings shown with the 口語訳
+  match the ruby of the printed edition, and the readings of our 口語訳 cards are volunteer and machine data, not the
+  paper ruby. Onboarding lists it as not selectable with a line saying so. Its cards (`frontends/workspace/cards.json`)
+  and its code path stay; `SHOW_KOUGO` in `scripts/learn_pack.py` turns it back on once its readings are checked
+  against the printed edition. A learner whose saved choice was the 口語訳 is moved to the Freedom Bible: lessons done stay
+  done, and a word met in the same verse keeps its place on the review ladder. Suggestions written for 口語訳 pieces stay
+  on the device but are not shown with the Freedom Bible pieces, whose wording differs.
 
 ## Urdu Reading unit 1 (published as a labelled draft; OWS_URDU=0 builds without it)
 

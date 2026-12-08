@@ -516,7 +516,7 @@ def main():
             s = s.replace('__CONTROLS__', CONTROLS)
         elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
             s = gospel_japanese(s, ja == 'kougo')
-        elif folder in ('learn', 'learn/check'):  # the app's data: the Gospel Japanese pack, the checked verse cards (Kougo-yaku), the two measures
+        elif folder in ('learn', 'learn/check'):  # the app's data: the Gospel Japanese pack, the Freedom Bible cards (the Kougo-yaku cards when learn_pack.SHOW_KOUGO is on), the two measures
             s = learn_pack.fill(s, 'check' if folder == 'learn/check' else 'app', verses=ja == 'kougo')
             if '"urdu":{' in s:  # this build carries the Urdu unit (learn_pack.SHOW_URDU, on unless OWS_URDU=0): its two faces
                 s = site_parts.URDU_FONTS + s
