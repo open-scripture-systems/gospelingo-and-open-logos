@@ -339,6 +339,8 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     m['alignment'] = {'status': 'unverified', 'present': draft, 'default': 'off'}
     # The alignment's source row, as decided (it is written here too, so a build from older workspace data says the same)
     for row in m.get('sources', []):
+        if row.get('id') == 'dockview':  # the licence file is LICENCE.md in the repository's new home (the old link answered 404)
+            row['license_url'] = 'https://github.com/dockview/dockview/blob/master/LICENCE.md'
         if row.get('id') == 'kougo-align':
             row['used'] = 'Off until the reader turns it on. Japanese rendering of each Greek word, shown with a machine-draft banner'
             row['license'] = ('Machine draft that no person has checked. Shown labelled as a draft that needs review '

@@ -287,7 +287,7 @@ SOURCES = [
      "url": "", "credit": "open-word-study draft, built on TAGNT and the 1954 Kougo-yaku",
      "changes": "", "unverified": True},
     {"id": "dockview", "name": "dockview-core 8.9.0", "used": "Tiles, tabs and saved layouts (code, not data)",
-     "license": "MIT", "license_url": "https://github.com/mathuo/dockview/blob/master/LICENSE",
+     "license": "MIT", "license_url": "https://github.com/dockview/dockview/blob/master/LICENCE.md",
      "url": "https://github.com/mathuo/dockview", "credit": "Copyright (c) 2021 mathuo", "changes": "None."},
 ]
 
