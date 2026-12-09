@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-09",
+  "en": "In the reader, tapping a Greek word now also shows its first sense from Abbott-Smith's lexicon, above the link to its full entry in Word Study.",
+  "ja": "聖書リーダーでギリシア語の語を押すと、Abbott-Smith の辞書による最初の語義も出るようになりました。その下のリンクから Word Study の項目全体が開きます。"
+ },
+ {
+  "date": "2026-12-09",
   "en": "Passage Workbench works on any range of verses: choose a chapter and then the first and last verse, or open an address like workbench/#Jhn.3.16-21. Rare words, words repeated in the range and edition differences are counted for just those verses, and each Greek lemma links to its Word Study page with the Abbott-Smith entry.",
   "ja": "Passage Workbench で、好きな節の範囲を調べられるようになりました。章を選んでから、はじめの節とおわりの節を選びます（workbench/#Jhn.3.16-21 のようなアドレスでも開けます）。珍しい語、その範囲で繰り返される語、写本の読みの違いは、選んだ節だけで数え直します。ギリシア語の見出し語を押すと、Abbott-Smith の辞書の項目がある Word Study のページが開きます。"
  },
