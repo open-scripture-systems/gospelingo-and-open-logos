@@ -12,6 +12,9 @@ for f in 41-MAT 42-MRK 43-LUK 44-JHN 45-ACT 46-ROM 47-1CO 48-2CO 49-GAL 50-EPH 5
   curl -sfL -o "data/raw/ust/$f.usfm" "https://git.door43.org/unfoldingWord/en_ust/raw/branch/master/$f.usfm"
 done
 curl -sfL -o data/raw/bsb_tables.xlsx https://bereanbible.com/bsb_tables.xlsx
+# Abbott-Smith definitions (STEPBible TBESG, CC BY 4.0) for the Greek Word Study; only excerpts are published, not this file
+mkdir -p data/raw/tbesg
+curl -sfL -o data/raw/tbesg/tbesg.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt"
 mkdir -p data/raw/tipnr
 curl -sfL -o data/raw/tipnr/tipnr.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"
 python3 -I scripts/bsb_xlsx_to_tsv.py data/raw/bsb_tables.xlsx data/raw/bsb.tsv
