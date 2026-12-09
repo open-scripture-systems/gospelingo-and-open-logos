@@ -6,13 +6,13 @@ How the review works: [freedom-bible-review-howto.md](freedom-bible-review-howto
 Rows marked check-with-a-native-reader are about Japanese wording where the Greek texts agree; a native reader should look at those first.
 Dropped rows stay in the findings files with a reason and are not shown on the book pages.
 
-Total: 476 rows (high 161, medium 296, check-with-a-native-reader 19), 24 dropped.
+Total: 478 rows (high 161, medium 298, check-with-a-native-reader 19), 24 dropped.
 
 | Book | Chapters | Rows | High | Medium | Native reader | Dropped |
 |---|---|---|---|---|---|---|
 | [Matthew](freedom-bible-suggestions-matthew.md) | 28 | 22 | 3 | 19 | 0 | 0 |
 | [Mark](freedom-bible-suggestions-mark.md) | 16 | 106 | 30 | 68 | 8 | 5 |
-| [Luke](freedom-bible-suggestions-luke.md) | 24 | 40 | 17 | 23 | 0 | 2 |
+| [Luke](freedom-bible-suggestions-luke.md) | 24 | 41 | 17 | 24 | 0 | 2 |
 | [John](freedom-bible-suggestions-john.md) | 21 | 69 | 24 | 42 | 3 | 15 |
 | [Acts](freedom-bible-suggestions-acts.md) | 28 | 55 | 26 | 29 | 0 | 0 |
 | [Romans](freedom-bible-suggestions-romans.md) | 16 | 17 | 6 | 10 | 1 | 0 |
@@ -20,7 +20,7 @@ Total: 476 rows (high 161, medium 296, check-with-a-native-reader 19), 24 droppe
 | [2 Corinthians](freedom-bible-suggestions-2-corinthians.md) | 13 | 15 | 7 | 8 | 0 | 0 |
 | [Galatians](freedom-bible-suggestions-galatians.md) | 6 | 8 | 1 | 6 | 1 | 0 |
 | [Ephesians](freedom-bible-suggestions-ephesians.md) | 6 | 7 | 3 | 4 | 0 | 0 |
-| [Philippians](freedom-bible-suggestions-philippians.md) | 4 | 5 | 1 | 4 | 0 | 0 |
+| [Philippians](freedom-bible-suggestions-philippians.md) | 4 | 6 | 1 | 5 | 0 | 0 |
 | [Colossians](freedom-bible-suggestions-colossians.md) | 4 | 3 | 0 | 3 | 0 | 0 |
 | [1 Thessalonians](freedom-bible-suggestions-1-thessalonians.md) | 5 | 3 | 2 | 1 | 0 | 0 |
 | [2 Thessalonians](freedom-bible-suggestions-2-thessalonians.md) | 3 | 4 | 1 | 3 | 0 | 0 |

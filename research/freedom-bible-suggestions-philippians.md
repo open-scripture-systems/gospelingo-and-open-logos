@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 5 (high 1, medium 4, check-with-a-native-reader 0). Chapters covered: 1, 2, 3.
+Rows: 6 (high 1, medium 5, check-with-a-native-reader 0). Chapters covered: 1, 2, 3.
 
 ## Philippians 1
 
@@ -30,4 +30,5 @@ Rows: 5 (high 1, medium 4, check-with-a-native-reader 0). Chapters covered: 1, 2
 
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
+| jpnm | Philippians | 3 | 5 | 律法についてはファリサイ人 | 律法についてはパリサイ人 | φαρισαιος (G5330) is パリサイ人 in the other 95 verses of jpnm; this is the only ファリサイ人 (research/freedom-bible-key-terms.md). | medium |
 | jpnm | Philippians | 3 | 13 | 私はまだ捕らえたとは考えていません | 私は捕らえたとは考えていません | The Byzantine text reads ου λογιζομαι (G3756 G3049) 'I do not count'; 'not yet' renders the critical ουπω (G3768). | medium |
