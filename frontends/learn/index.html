@@ -142,6 +142,7 @@ html.lr-in .lr-chrome { display: none !important; }
 </div>
 
 <script id="lr-data" type="application/json">__DATA__</script>
+<script src="./fsrs.js"></script>
 __PRONOUNCE__<script>
 __COMMON__
 </script>
@@ -282,7 +283,18 @@ __COMMON__
   function T(k) { return S[k][JA ? 1 : 0]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var app = document.getElementById('lr-app');
-  var vc = C.voice(LNG.speech, function (has, told) { document.getElementById('lr-voice-note').textContent = told && !has ? T('noVoice') : ''; });
+  /* A lesson or review opened straight from its address waits until the device has said whether it has a voice (at most
+     1.5 seconds, common.js), so its listening questions are not left out only because the voices were still loading. */
+  var voiceTold = false, onVoice = [];
+  var vc = C.voice(LNG.speech, function (has, told) {
+    document.getElementById('lr-voice-note').textContent = told && !has ? T('noVoice') : '';
+    if (told && !voiceTold) { voiceTold = true; onVoice.splice(0).forEach(function (f) { f(); }); }
+  });
+  function withVoice(fn) {
+    if (voiceTold) return fn();
+    var h = location.hash;
+    onVoice.push(function () { if (location.hash === h) fn(); });
+  }
 
   /* ---------- the data, by id ---------- */
   var VERSES = {}, ITEMS = {}, PHRASE = {};
@@ -326,10 +338,38 @@ __COMMON__
     save();
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  /* When a word comes back: FSRS (ts-fsrs, MIT, Open Spaced Repetition; ./fsrs.js), which learns from each answer how well
+     this learner knows this word. Right is "Good" and wrong is "Again"; there are no steps within a day, so a word missed
+     today comes back on another day. A word saved with only its ladder step (before FSRS, or from an older copy) starts
+     from that step: as many days of memory as the step's gap, and the same day it was due, so nobody's plan jumps.
+     Without ./fsrs.js (an old cached page) the ladder above is used, as before. */
+  var FS = null;
+  try { if (window.FSRS) FS = FSRS.fsrs(FSRS.generatorParameters({ enable_short_term: false, enable_fuzz: false })); } catch (e) { FS = null; }
+  function card(s) {
+    var now = new Date();
+    if (s.f) return { due: new Date(s.due), stability: s.f.s, difficulty: s.f.d, elapsed_days: 0, scheduled_days: 0, learning_steps: 0, reps: s.f.r, lapses: s.f.l, state: s.f.st, last_review: new Date(s.f.lr) };
+    if (s.step >= 0 && s.due) {
+      var gap = LADDER[Math.min(s.step, LADDER.length - 1)];
+      return { due: new Date(s.due), stability: gap, difficulty: 5, elapsed_days: 0, scheduled_days: gap, learning_steps: 0, reps: s.step + 1, lapses: 0,
+               state: FSRS.State.Review, last_review: new Date(s.due - gap * DAY + DAY / 4) };
+    }
+    return FSRS.createEmptyCard(now);
+  }
   function mark(id, ok) {
     var s = P.items[id] || { step: -1 };
+    if (FS) {
+      try {
+        var c = FS.next(card(s), new Date(), ok ? FSRS.Rating.Good : FSRS.Rating.Again).card;
+        s.f = { s: c.stability, d: c.difficulty, r: c.reps, l: c.lapses, st: c.state, lr: c.last_review.getTime() };
+        s.step = ok ? Math.min(LADDER.length - 1, s.step + 1) : 0;  /* kept as well, so an older page or copy still reads it */
+        s.due = c.due.getTime() - DAY / 4;  /* a quarter day early, so the morning of the day counts */
+        P.items[id] = s;
+        return;
+      } catch (e) {}
+    }
     s.step = ok ? Math.min(LADDER.length - 1, s.step + 1) : 0;
     s.due = Date.now() + LADDER[s.step] * DAY - DAY / 4;  /* a quarter day early, so tomorrow morning counts */
+    delete s.f;
     P.items[id] = s;
   }
   function isDue(id) { return ITEMS[id] && P.items[id] && P.items[id].due <= Date.now(); }
@@ -908,10 +948,21 @@ __COMMON__
       addRecorder(document.getElementById('lr-rec-end'));
     } });
   }
+  /* In review the question grows with the memory: a word still new (under 3 days of memory) is seen and its meaning chosen;
+     a word known for some days is heard first and its meaning chosen (listening before reading, as in comprehensible
+     input); a word known for two weeks or more is said or built from the meaning. When the device has no voice, or the
+     item has no parts to order, the next easier kind is used. */
+  function memoryDays(id) { var s = P.items[id]; return !s ? 0 : s.f ? s.f.s : s.step >= 0 ? LADDER[Math.min(s.step, LADDER.length - 1)] : 0; }
+  function reviewKind(it) {
+    var k = kinds(it), d = memoryDays(it.id), has = function (x) { return k.indexOf(x) >= 0; };
+    if (d >= 14) { var hard = k.filter(function (x) { return x === 'say' || x === 'order'; }); if (hard.length) return shuffle(hard)[0]; }
+    if (d >= 3 && has('listen')) return 'listen';
+    return 'meaning';
+  }
   function reviewLesson() {
     var ids = shuffle(dueIds()).slice(0, 12);
     if (!ids.length) return go('#home');
-    run({ id: null, title: T('review'), back: '#home', steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, shuffle(kinds(it))[0]); }), end: function (el, st) {
+    run({ id: null, title: T('review'), back: '#home', steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, reviewKind(it)); }), end: function (el, st) {
       el.innerHTML = '<h2>' + T('review') + '</h2><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' + endButtons('#home');
     } });
   }
@@ -980,13 +1031,13 @@ __COMMON__
     if (UR && h === 'speaking') return notMade('speaking', 'urSpeak');
     if (UR && /^translating(\/|$)/.test(h)) return notMade('translating', 'urTrans');
     if (h === 'speaking') return trackSpeaking();
-    if (h === 'review') return reviewLesson();
+    if (h === 'review') return withVoice(reviewLesson);
     if (h === 'translating') return translating(null);
     if ((m = /^translating\/(.+)$/.exec(h))) return translating(m[1]);
     if ((m = /^lesson\/(.+)$/.exec(h))) {
       var r = DATA.reading.filter(function (x) { return x.id === m[1]; })[0], L = DATA.speaking.filter(function (x) { return x.id === m[1]; })[0];
-      if (r) return readingLesson(r);
-      if (L) return speakingLesson(L);
+      if (r) return withVoice(function () { readingLesson(r); });
+      if (L) return withVoice(function () { speakingLesson(L); });
     }
     root.classList.remove('lr-in');
     home();

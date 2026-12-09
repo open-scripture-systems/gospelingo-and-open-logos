@@ -290,7 +290,7 @@ class TestPages(unittest.TestCase):
         files = re.findall(r"'(\.\.?/[^']*)'", re.search(r'var FILES = \[(.*?)\];', sw, flags=re.S).group(1))
         outside = [f for f in files if not f.startswith('./')]
         self.assertEqual(outside, ['../i18n/ja.json'])  # the one file outside /learn/: the Japanese strings of the shared header
-        for name in ('./', './check/', './wanakana.min.js', './manifest.webmanifest') + tuple('./' + a for a in learn_pack.ASSETS):
+        for name in ('./', './check/', './wanakana.min.js', './fsrs.js', './manifest.webmanifest') + tuple('./' + a for a in learn_pack.ASSETS):
             self.assertIn(name, files, name)  # every file the app needs offline is kept from the start
         self.assertIn('url.origin !== self.location.origin', sw)  # nothing from another site is kept
         self.assertIn("url.pathname.indexOf(SCOPE) !== 0 && !strings", sw)  # nothing of the rest of this site but the strings
@@ -357,7 +357,7 @@ class TestPages(unittest.TestCase):
         self.assertNotIn('/site.webmanifest', s)
         self.assertIn('<link rel="apple-touch-icon" href="./apple-touch-icon.png">', s)
         self.assertRegex(read('site', 'learn', 'sw.js'), r"var CACHE = 'ows-learn-[0-9a-f]{12}';")  # the built worker carries its version
-        for name in ('manifest.webmanifest', 'sw.js', 'wanakana.min.js') + learn_pack.ASSETS:
+        for name in ('manifest.webmanifest', 'sw.js', 'wanakana.min.js', 'fsrs.js') + learn_pack.ASSETS:
             self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'learn', name)), name)
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'ja', 'learn', 'check', 'index.html')))
         links = json.loads(read('links.json'))
