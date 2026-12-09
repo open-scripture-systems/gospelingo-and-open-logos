@@ -1,5 +1,5 @@
 {
- "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1 and the four verses of unit 2 (Matthew 6:10 to 13, added 2026-12-09, same machine draft). MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
+ "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1 and the four verses of unit 2 (Matthew 6:10 to 13, added 2026-12-09, same machine draft) and the five verses of unit 3 (John 1:1 to 5, added 2026-12-09, same machine draft). MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
  "text": "jpnm",
  "cards": [
   {
@@ -185,6 +185,102 @@
    "hear": {
     "en": "悪い者 (わるいもの) can be heard as \"bad people\" in general; here it is the evil one. アーメン is known in Japan from church weddings and films, often only as the word that ends a prayer.",
     "ja": "悪い者（わるいもの）は、ふつうは「悪い人たち」とも聞こえますが、ここでは悪い者（悪魔）のことです。アーメンは教会での結婚式や映画で知られていますが、祈りの終わりの言葉としてだけ知られていることが多いです。"
+   }
+  },
+  {
+   "ref": "Jhn.1.1",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "初めに", "yomi": "はじめに", "romaji": "hajime ni", "en": "In the beginning"},
+    {"ja": "言葉があった。", "yomi": "ことばがあった", "romaji": "kotoba ga atta", "en": "was the Word."},
+    {"ja": "言葉は神とともにあり、", "yomi": "ことばはかみとともにあり", "romaji": "kotoba wa kami to tomo ni ari", "en": "The Word was with God,"},
+    {"ja": "言葉は神であった。", "yomi": "ことばはかみであった", "romaji": "kotoba wa kami de atta", "en": "and the Word was God."}
+   ],
+   "words": [
+    {"ja": "言葉", "yomi": "ことば", "en": "word; the Word (Christ)"},
+    {"ja": "ともに", "yomi": "ともに", "en": "together, with"}
+   ],
+   "hear": {
+    "en": "言葉 (ことば) is the everyday word for words and language. Here it is a name for Christ, so a Japanese reader meets a word that is with God and is God: something to ask about.",
+    "ja": "言葉（ことば）は、ふだんは話す言葉や言語のことです。ここではキリストを指す名前なので、日本の読み手は「神とともにあり、神である言葉」に出会い、それは何かと問いたくなります。"
+   }
+  },
+  {
+   "ref": "Jhn.1.2",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "この方は", "yomi": "このかたは", "romaji": "kono kata wa", "en": "He"},
+    {"ja": "初めに", "yomi": "はじめに", "romaji": "hajime ni", "en": "in the beginning"},
+    {"ja": "神とともに", "yomi": "かみとともに", "romaji": "kami to tomo ni", "en": "with God"},
+    {"ja": "おられた。", "yomi": "おられた", "romaji": "orareta", "en": "was."}
+   ],
+   "words": [
+    {"ja": "方", "yomi": "かた", "en": "a person (said with respect)"}
+   ],
+   "hear": {
+    "en": "この方 (このかた) is a respectful way to say \"this person\", so the reader learns that the Word of verse 1 is a person.",
+    "ja": "この方（このかた）は「この人」の丁寧な言い方なので、読み手は1節の「言葉」が人格を持つ方だとわかります。"
+   }
+  },
+  {
+   "ref": "Jhn.1.3",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "すべてのものは", "yomi": "すべてのものは", "romaji": "subete no mono wa", "en": "All things"},
+    {"ja": "この方を通して", "yomi": "このかたをとおして", "romaji": "kono kata o tooshite", "en": "through Him"},
+    {"ja": "造られた。", "yomi": "つくられた", "romaji": "tsukurareta", "en": "were made."},
+    {"ja": "造られたもののうち、", "yomi": "つくられたもののうち", "romaji": "tsukurareta mono no uchi", "en": "Of all that was made,"},
+    {"ja": "この方によらずに", "yomi": "このかたによらずに", "romaji": "kono kata ni yorazu ni", "en": "without Him"},
+    {"ja": "造られたものは", "yomi": "つくられたものは", "romaji": "tsukurareta mono wa", "en": "was anything made:"},
+    {"ja": "一つもなかった。", "yomi": "ひとつもなかった", "romaji": "hitotsu mo nakatta", "en": "not one thing."}
+   ],
+   "words": [
+    {"ja": "すべて", "yomi": "すべて", "en": "all, everything"},
+    {"ja": "通して", "yomi": "とおして", "en": "through"},
+    {"ja": "一つ", "yomi": "ひとつ", "en": "one, a single one"}
+   ],
+   "hear": {
+    "en": "造られた (つくられた) is the same idea as Genesis 1:1: everything was made. In many Japanese stories the gods themselves come out of the world; here the world comes from God, through the Word.",
+    "ja": "造られた（つくられた）は創世記1章1節と同じく、すべてが造られたということです。日本の多くの神話では神々が世界の中から生まれますが、ここでは世界が神から、言葉を通して生まれています。"
+   }
+  },
+  {
+   "ref": "Jhn.1.4",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "この方のうちに", "yomi": "このかたのうちに", "romaji": "kono kata no uchi ni", "en": "In Him"},
+    {"ja": "命があり、", "yomi": "いのちがあり", "romaji": "inochi ga ari", "en": "was life,"},
+    {"ja": "その命は", "yomi": "そのいのちは", "romaji": "sono inochi wa", "en": "and that life"},
+    {"ja": "人々の", "yomi": "ひとびとの", "romaji": "hitobito no", "en": "of people"},
+    {"ja": "光であった。", "yomi": "ひかりであった", "romaji": "hikari de atta", "en": "was the light."}
+   ],
+   "words": [
+    {"ja": "人々", "yomi": "ひとびと", "en": "people"},
+    {"ja": "光", "yomi": "ひかり", "en": "light"}
+   ],
+   "hear": {
+    "en": "光 (ひかり) is a common word, and a common name, in Japan. Here the light of people is the life that is in Jesus.",
+    "ja": "光（ひかり）は日本でよく使われる言葉で、名前にもよく使われます。ここでの「人々の光」は、イエスのうちにある命のことです。"
+   }
+  },
+  {
+   "ref": "Jhn.1.5",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "光は", "yomi": "ひかりは", "romaji": "hikari wa", "en": "The light"},
+    {"ja": "闇の中に", "yomi": "やみのなかに", "romaji": "yami no naka ni", "en": "in the darkness"},
+    {"ja": "輝いている。", "yomi": "かがやいている", "romaji": "kagayaite iru", "en": "shines."},
+    {"ja": "闇は", "yomi": "やみは", "romaji": "yami wa", "en": "The darkness"},
+    {"ja": "光に", "yomi": "ひかりに", "romaji": "hikari ni", "en": "the light"},
+    {"ja": "打ち勝たなかった。", "yomi": "うちかたなかった", "romaji": "uchikatanakatta", "en": "has not overcome."}
+   ],
+   "words": [
+    {"ja": "闇", "yomi": "やみ", "en": "darkness"},
+    {"ja": "中", "yomi": "なか", "en": "inside, in the middle of"}
+   ],
+   "hear": {
+    "en": "打ち勝つ (うちかつ) is to win against an opponent. The darkness fought the light and did not win: a Japanese reader hears a struggle with a sure end.",
+    "ja": "打ち勝つ（うちかつ）は相手に勝つという意味です。闇は光と戦い、勝てませんでした。日本の読み手には、結末の決まった戦いとして聞こえます。"
    }
   }
  ]
