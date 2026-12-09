@@ -142,6 +142,7 @@ html.lr-in .lr-chrome { display: none !important; }
 </div>
 
 <script id="lr-data" type="application/json">__DATA__</script>
+<script src="./fsrs.js"></script>
 __PRONOUNCE__<script>
 __COMMON__
 </script>
@@ -326,10 +327,38 @@ __COMMON__
     save();
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  /* When a word comes back: FSRS (ts-fsrs, MIT, Open Spaced Repetition; ./fsrs.js), which learns from each answer how well
+     this learner knows this word. Right is "Good" and wrong is "Again"; there are no steps within a day, so a word missed
+     today comes back on another day. A word saved with only its ladder step (before FSRS, or from an older copy) starts
+     from that step: as many days of memory as the step's gap, and the same day it was due, so nobody's plan jumps.
+     Without ./fsrs.js (an old cached page) the ladder above is used, as before. */
+  var FS = null;
+  try { if (window.FSRS) FS = FSRS.fsrs(FSRS.generatorParameters({ enable_short_term: false, enable_fuzz: false })); } catch (e) { FS = null; }
+  function card(s) {
+    var now = new Date();
+    if (s.f) return { due: new Date(s.due), stability: s.f.s, difficulty: s.f.d, elapsed_days: 0, scheduled_days: 0, learning_steps: 0, reps: s.f.r, lapses: s.f.l, state: s.f.st, last_review: new Date(s.f.lr) };
+    if (s.step >= 0 && s.due) {
+      var gap = LADDER[Math.min(s.step, LADDER.length - 1)];
+      return { due: new Date(s.due), stability: gap, difficulty: 5, elapsed_days: 0, scheduled_days: gap, learning_steps: 0, reps: s.step + 1, lapses: 0,
+               state: FSRS.State.Review, last_review: new Date(s.due - gap * DAY + DAY / 4) };
+    }
+    return FSRS.createEmptyCard(now);
+  }
   function mark(id, ok) {
     var s = P.items[id] || { step: -1 };
+    if (FS) {
+      try {
+        var c = FS.next(card(s), new Date(), ok ? FSRS.Rating.Good : FSRS.Rating.Again).card;
+        s.f = { s: c.stability, d: c.difficulty, r: c.reps, l: c.lapses, st: c.state, lr: c.last_review.getTime() };
+        s.step = ok ? Math.min(LADDER.length - 1, s.step + 1) : 0;  /* kept as well, so an older page or copy still reads it */
+        s.due = c.due.getTime() - DAY / 4;  /* a quarter day early, so the morning of the day counts */
+        P.items[id] = s;
+        return;
+      } catch (e) {}
+    }
     s.step = ok ? Math.min(LADDER.length - 1, s.step + 1) : 0;
     s.due = Date.now() + LADDER[s.step] * DAY - DAY / 4;  /* a quarter day early, so tomorrow morning counts */
+    delete s.f;
     P.items[id] = s;
   }
   function isDue(id) { return ITEMS[id] && P.items[id] && P.items[id].due <= Date.now(); }

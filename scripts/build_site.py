@@ -571,6 +571,8 @@ def main():
             open(os.path.join(SITE, folder, 'manifest.webmanifest'), 'w', encoding='utf8').write(learn_pack.manifest())
         if folder in ('gospel-japanese', 'learn'):
             shutil.copy(os.path.join(F, 'workspace', 'vendor', 'wanakana', 'wanakana.min.js'), os.path.join(SITE, folder, 'wanakana.min.js'))
+        if folder == 'learn':  # when a word comes back for review: ts-fsrs (MIT, frontends/vendor/ts-fsrs)
+            shutil.copy(os.path.join(F, 'vendor', 'ts-fsrs', 'ts-fsrs.umd.js'), os.path.join(SITE, folder, 'fsrs.js'))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer
     for plain in ('sources', 'updates'):
         s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
