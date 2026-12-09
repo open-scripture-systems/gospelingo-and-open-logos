@@ -33,6 +33,7 @@ button { font: inherit; }
 .lr-big { font: 600 var(--fs-md)/1.5 var(--ja-sans); overflow-wrap: anywhere; }
 .lr-latin { font-family: var(--font-ui); }
 .lr-xl .lr-big { font-size: var(--fs-xl); }
+@media (min-width: 768px) { .lr-xl .lr-big { font-size: calc(var(--fs-xl) * 1.5); } }  /* one word on a wide screen: kanji and its furigana large enough to read the strokes */
 .lr-lg .lr-big { font-size: var(--fs-lg); }
 .lr-kanji { line-height: 2.1; }
 .lr-verse .lr-big:not(.lr-latin) { font-family: var(--ja-serif); font-weight: 500; }
