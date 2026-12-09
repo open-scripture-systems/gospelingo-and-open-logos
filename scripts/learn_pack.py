@@ -64,6 +64,7 @@ KOUGO_OFF = {'en': '口語訳 (Kougo-yaku, 1955): coming back once its readings 
 # machine draft until a native speaker has checked it.
 OPEN_UNITS = [os.path.join(ROOT, 'frontends', 'learn', n) for n in ('spanish-unit1.json', 'chinese-unit1.json')]
 OPEN_CHANGES = {'en': 'Shown here with changes of ours: cut into pieces, and with a say-it line made by a computer.', 'ja': '私たちによる変更があります：区切りに分け、コンピュータで作った発音の行を添えています。'}
+SPEAKING_PACKS = {'es': os.path.join(ROOT, 'lessons', 'gospel-spanish', 'pack.json')}  # a course's Speaking lessons, where a lesson pack exists (a draft)
 SAFETY = ('ur', 'zh')  # the verifier page shows the safety note above every way to send for these languages
 URDU_STOP = chr(0x06D4)  # the Urdu full stop, taken off a word that ends its verse
 
@@ -349,7 +350,7 @@ def script_course(U, text_of, short, full, licence, licence_url):
         'bible': {'version': b['version'], 'credit': short, 'full': full, 'licence': licence, 'licence_url': licence_url, 'changes': b['changes']},
         'bibles': [{'id': b['id'], 'name': {'en': b['version'], 'ja': b['version']}, 'year': b['year'], 'ready': True, 'note': b['note']}], 'bible_note': b['others'],
         'roman': U.get('roman') or {'name': {'en': 'say-it', 'ja': '発音の目安'}, 'note': U['pron_note'], 'rules': []}, 'join': tokens_of('', 'words')[1] if mode != 'chars' else '',
-        'draft_note': U.get('draft_note'), 'safety': code in SAFETY, 'scripts': U['scripts'], 'unit': U['unit'], 'verses': verses, 'words': [words[w['id']] for w in U['words']], 'reading': lessons, 'items': items,
+        'draft_note': U.get('draft_note'), 'safety': code in SAFETY, 'scripts': U['scripts'], 'unit': U['unit'], 'verses': verses, 'words': [words[w['id']] for w in U['words']], 'reading': lessons, 'items': items, 'speaking': [],
     }
 
 
@@ -382,7 +383,32 @@ def courses(urdu=None):
         c = open_course(unit)
         if c:
             out[c['language']['code']] = c
+            pack = SPEAKING_PACKS.get(c['language']['code'])
+            if pack and os.path.exists(pack):
+                c['speaking'], more = pack_speaking(c['language'], lesson_pack.load(pack))
+                c['items'] = c['items'] + more
     return out
+
+
+def pack_speaking(lang, pack):
+    """The Speaking lessons of a course from its lesson pack (lessons/README.md): every phrase a draft until a role with a
+    number is in checked_by, its id carrying the language. The pack's own verse is not used here (Reading has the verse)."""
+    code, name, status = lang['code'], lang['name'], pack['review']['status']
+    assert pack['language']['code'] == code, (pack['id'], code)
+    speaking, items = [], []
+    for n, L in enumerate(pack['lessons'], 1):
+        where = {'en': '%s, Speaking: %s' % (name['en'], L['title']['en']), 'ja': '%s・話す：%s' % (name['ja'], L['title']['ja'])}
+        phrases = []
+        for p in L['phrases']:
+            st = state(p.get('checked_by'), status)
+            phrases.append({'id': '%s:%s' % (code, p['id']), 'text': p['text'], 'reading': '', 'pronunciation': p.get('pronunciation', ''), 'meaning': p['meaning'],
+                            'parts': p.get('parts'), 'ruby': None, 'state': st})
+            items.append({'id': 'phrase:%s:%s' % (code, p['id']), 'kind': 'phrase', 'lang': code, 'where': where, 'text': p['text'], 'reading': '',
+                          'pronunciation': p.get('pronunciation', ''), 'meaning': p['meaning'], 'state': st})
+        states = {p['state'] for p in phrases}
+        speaking.append({'id': '%s-s%d' % (code, n), 'title': L['title'], 'goal': L['goal'], 'note': L['note'], 'verses': [], 'phrases': phrases,
+                         'state': 'checked' if states == {'checked'} else 'review' if 'draft' not in states else 'draft'})
+    return speaking, items
 
 def jpnm_course(data=None, cards=None):
     """Reading units 1 to 5 in the Freedom Bible, or None (with a message) when its built text is not there.

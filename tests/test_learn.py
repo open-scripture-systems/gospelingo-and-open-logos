@@ -481,6 +481,12 @@ class TestOpenCourses(unittest.TestCase):
             self.assertEqual(c['bible']['licence'], 'Public domain')
             self.assertEqual([r['id'] for r in c['reading']], ['%s-r%d' % (code, n) for n in range(1, 9)])
             self.assertTrue(all(i['id'].split(':')[1] == code or i['id'].startswith('script:%s-' % code) for i in c['items']), code)  # ids carry the language
+        es = self.C['es']['speaking']  # Spanish has one Speaking lesson, from its lesson pack; every phrase is a draft
+        self.assertEqual([(L['id'], len(L['phrases']), L['state']) for L in es], [('es-s1', 6, 'draft')])
+        self.assertTrue(all(p['id'].startswith('es:') and p['state'] == 'draft' for p in es[0]['phrases']))
+        self.assertEqual(self.C['zh']['speaking'], [])  # none yet, and the app says "not made yet"
+        self.assertIn("if (UR && h === 'speaking' && !DATA.speaking.length) return notMade('speaking', 'speak');", APP)
+        self.assertIn("(UR ? urFlag() + '<div class=\"ows-draft\" role=\"note\"><p>' + CT('draftSpeak') + '</p>' + ownNote() + '</div>' : '')", APP)
         self.assertIs(self.C['zh']['safety'], True)   # the safety note of the verifier page, as for Urdu
         self.assertIs(self.C['es']['safety'], False)
 

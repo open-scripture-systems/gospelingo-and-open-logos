@@ -209,7 +209,9 @@ class SiteTests(unittest.TestCase):
         self.assertIn('There are no lessons in any other language.', body)
         self.assertIn('ほかの言語のレッスンは、まだありません。', body)
         packs = [d for d in os.listdir(os.path.join(ROOT, 'lessons')) if os.path.exists(os.path.join(ROOT, 'lessons', d, 'pack.json'))]
-        self.assertEqual(packs, ['template'])  # a new pack: the two sentences above must change with it
+        self.assertEqual(sorted(packs), ['gospel-spanish', 'template'])  # a new pack: the sentences above must change with it
+        self.assertIn('One more pack exists as a first draft, in Spanish', body)  # the Spanish pack: one draft lesson, said as such
+        self.assertIn('スペイン語の最初の下書き', body)
         self.assertEqual(body.count('class="ows-en"'), body.count('class="ows-ja" lang="ja"'))
         # the warning for people at risk comes before the way to propose, in the words of the Join us page, where the link leads
         self.assertEqual(body.count('href="../join/#propose"'), 2)
