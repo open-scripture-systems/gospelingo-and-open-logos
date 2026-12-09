@@ -38,5 +38,5 @@ Rows: 9 (high 5, medium 4, check-with-a-native-reader 0). Chapters covered: 1, 2
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
 | jpnm | 1 John | 5 | 4 | それはあなたがたの信仰です | それは私たちの信仰です | η πιστις ημων (G4102 G1473) is first person plural, 'our faith'. | high |
-| jpnm | 1 John | 5 | 18 | 神から生まれた方がその人を守るので | 神から生まれた人は自分自身を守るので | The Byzantine text reads τηρει εαυτον (G5083 G1438), 'keeps himself'; 'keeps him' follows the critical αυτον. | high |
+| jpnm | 1 John | 5 | 18 | 神から生まれた方がその人を守るので | 神から生まれた人は自分自身を守るので | The Byzantine text reads τηρει εαυτον (G5083 G1438), 'keeps himself'; 'keeps him' follows αυτον, the SBL, Westcott-Hort and Tregelles reading; NA28 reads εαυτον like the Byzantine text (TAGNT edition tags). | high |
 | jpnm | 1 John | 5 | 21 | 偶像から自分を守りなさい。 | 偶像から自分を守りなさい。アーメン。 | The Byzantine text ends with αμην (G281), which is untranslated, following the critical text. | high |

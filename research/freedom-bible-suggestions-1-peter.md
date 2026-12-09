@@ -30,4 +30,4 @@ Rows: 5 (high 1, medium 4, check-with-a-native-reader 0). Chapters covered: 1, 3
 
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
-| jpnm | 1 Peter | 5 | 1 | そこで、私はあなたがたのうちにいる長老たちに勧めます。 | 私はあなたがたのうちにいる長老たちに勧めます。 | The Byzantine text reads πρεσβυτερους τους εν υμιν παρακαλω (G4245 G1722 G4771 G3870) with no ουν (G3767); 'therefore' follows the critical text. | medium |
+| jpnm | 1 Peter | 5 | 1 | そこで、私はあなたがたのうちにいる長老たちに勧めます。 | 私はあなたがたのうちにいる長老たちに勧めます。 | The Byzantine text reads πρεσβυτερους τους εν υμιν παρακαλω (G4245 G1722 G4771 G3870) with no ουν (G3767); 'therefore' renders ουν, which is read by NA27, SBL and Westcott-Hort, not by NA28 (TAGNT edition tags). | medium |
