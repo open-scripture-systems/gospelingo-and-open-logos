@@ -46,7 +46,7 @@ class TestData(unittest.TestCase):
     def test_the_data_builds_from_the_pack_and_the_cards(self):
         self.assertEqual([r['ref'] for r in DATA['reading']][:4], ['Gen.1.1', 'Rom.6.23', 'Jhn.3.16', 'Mat.6.9'])  # unit 1: the Gospel in four verses, in this order
         if DATA['reading'][4:]:  # unit 2, the Lord's Prayer, when the Freedom Bible is built (its cards are Freedom Bible only)
-            self.assertEqual([(r['ref'], r['unit']) for r in DATA['reading'][4:]], [('Mat.6.%d' % n, 2) for n in (10, 11, 12, 13)] + [('Jhn.1.%d' % n, 3) for n in range(1, 6)])
+            self.assertEqual([(r['ref'], r['unit']) for r in DATA['reading'][4:]], [('Mat.6.%d' % n, 2) for n in (10, 11, 12, 13)] + [('Jhn.1.%d' % n, 3) for n in range(1, 6)] + [('Psa.23.%d' % n, 4) for n in range(1, 5)])
         self.assertEqual([L['id'] for L in DATA['speaking']], [L['id'] for L in PACK['lessons']])
         for L, src in zip(DATA['speaking'], PACK['lessons']):  # the pack's content, unchanged
             self.assertEqual([(p['id'], p['text'], p['reading'], p['pronunciation'], p['meaning'], p['parts']) for p in L['phrases']],
@@ -868,14 +868,15 @@ class TestFreedomBible(unittest.TestCase):
             from pathlib import Path
             nt, ot = build_workspace.read_jpnm(Path(usfm))
             raw = dict(nt, **ot)
-        self.assertEqual([c['ref'] for c in JCARDS['cards']], [r[0] for r in learn_pack.READING + learn_pack.READING2 + learn_pack.READING3])  # the same four verses, in lesson order
+        self.assertEqual([c['ref'] for c in JCARDS['cards']], [r[0] for r in learn_pack.READING + learn_pack.READING2 + learn_pack.READING3 + learn_pack.READING4])  # the same four verses, in lesson order
         for c, v in zip(JCARDS['cards'], DATA['verses']):
             book, ch, n = c['ref'].split('.')
             built = ''.join(s[0] for s in json.loads(read('frontends', 'workspace', 'data', 't', 'jpnm', book, ch + '.json'))['v'][n])
             self.assertEqual(''.join(p['ja'] for p in c['pieces']), built, c['ref'])
             self.assertEqual(v['text'], built, c['ref'])
             if raw:
-                self.assertEqual(built, raw[c['ref']], c['ref'])
+                osis = {'Psa': 'Ps'}.get(book, book) + c['ref'][len(book):]  # the USFM reader names Psalms by OSIS (Ps), the built text by Psa
+                self.assertEqual(built, raw[osis], c['ref'])
         if not raw:
             print('test_learn: data/raw/jpnm is not here; compared with the built text only', file=sys.stderr)
 
@@ -904,7 +905,7 @@ class TestFreedomBible(unittest.TestCase):
     @needs_jpnm
     def test_every_jpnm_item_is_a_draft_with_its_own_id(self):
         self.assertEqual(DATA['bible']['id'], 'jpnm')
-        self.assertEqual([v['ref'] for v in DATA['verses']], [r[0] for r in learn_pack.READING + learn_pack.READING2 + learn_pack.READING3])
+        self.assertEqual([v['ref'] for v in DATA['verses']], [r[0] for r in learn_pack.READING + learn_pack.READING2 + learn_pack.READING3 + learn_pack.READING4])
         for v in DATA['verses']:
             self.assertEqual(v['state'], 'draft')
             self.assertTrue(v['id'].startswith('verse:jpnm:'))
