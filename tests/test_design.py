@@ -151,5 +151,18 @@ class TableBoxTests(unittest.TestCase):
         self.assertIn('.ows-table-wrap:focus-visible', css)
 
 
+class WorkspaceControlTests(unittest.TestCase):
+    def test_the_larger_text_button_has_a_name_before_the_script_runs(self):
+        """app.js writes the button's label in the reader's language. Until it has run (a slow phone, a busy machine)
+        the button was empty: no name for a screen reader (axe button-name, seen on staging 2026-12-09). The page is
+        Japanese by default, so the static label is the Japanese one from app.js."""
+        html = open(os.path.join(ROOT, 'frontends', 'workspace', 'index.html'), encoding='utf8').read()
+        js = open(os.path.join(ROOT, 'frontends', 'workspace', 'app.js'), encoding='utf8').read()
+        m = re.search(r'<button id="bigText"[^>]*>.*?<span class="lbl">([^<]*)</span>', html)
+        self.assertTrue(m and m.group(1).strip(), 'the larger text button has no static label')
+        ja = re.search(r"big: \{ en: '[^']*', ja: '([^']*)' \}", js).group(1)
+        self.assertEqual(m.group(1), ja)
+
+
 if __name__ == '__main__':
     unittest.main()
