@@ -1,6 +1,15 @@
 PY ?= python3
 
-.PHONY: check site preview stage stage-layout ship ship-dry ui-check
+# A machine may add its own checks before staging and release without putting them in this public file:
+# $(HOME)/.config/open-word-study/local.mk can set INPUTS_CHECK (for example a command that stops when a gitignored
+# build input in data/raw is missing or a dead link, which would drop a text from the built site). Unset, nothing runs.
+-include $(HOME)/.config/open-word-study/local.mk
+INPUTS_CHECK ?=
+
+.PHONY: check inputs site preview stage stage-layout ship ship-dry ui-check
+
+inputs:
+	$(if $(strip $(INPUTS_CHECK)),$(INPUTS_CHECK),@true)
 
 # Tests, the design system lint (design/README.md), then every permanent link (links.json) on the live site and the shared artifact links.
 check:
@@ -31,7 +40,7 @@ ui-check:
 
 # Staging: the same build and overlay as a release, pushed to https://open-scripture-systems.github.io/staging/,
 # then every permanent link and the layout check (nine widths, English and Japanese) against it. Needs no approval.
-stage: check
+stage: inputs check
 	$(PY) scripts/ship_site.py --stage
 	$(PY) scripts/stage_layout.py
 
@@ -40,5 +49,5 @@ stage-layout:
 
 # The only way to release the site. Refuses without OWS_SHIP=yes, which is set only after Kentaro approved what is new
 # on staging, and refuses unless this commit, with these flags, is what make stage last put on staging.
-ship: check
+ship: inputs check
 	$(PY) scripts/ship_site.py
