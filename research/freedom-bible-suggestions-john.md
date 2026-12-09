@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 71 (high 24, medium 44, check-with-a-native-reader 3). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21.
+Rows: 69 (high 24, medium 42, check-with-a-native-reader 3). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21.
 
 ## John 1
 
@@ -133,8 +133,6 @@ Rows: 71 (high 24, medium 44, check-with-a-native-reader 3). Chapters covered: 1
 | jpnm | John | 14 | 12 | 私が父のもとへ行くからです。 | 私が私の父のもとへ行くからです。 | GRK has προς τον πατερα μου (G3962 G1473), 'to my Father'; μου is untranslated, following the critical text which lacks it. | high |
 | jpnm | John | 14 | 14 | あなたがたが私の名によって何かを求めるなら | あなたがたが私の名によって何かを私に求めるなら | GRK has εαν τι αιτησητε με (G154 G1473), 'if you ask me anything'; με is untranslated. | medium |
 | jpnm | John | 14 | 20 | 私が父のうちにいて | 私が私の父のうちにいて | GRK has εν τω πατρι μου (G3962 G1473), 'in my Father'; μου is untranslated. | medium |
-| jpnm | John | 14 | 24 | 私を遣わされた父のものです。」 | 私を遣わされた父のものです。 | Jesus' answer begun in v23 (απεκριθη ιησους G611 G2424) runs without a break through v31, so the closing quotation mark here is wrong. | medium |
-| jpnm | John | 14 | 25 | 「私は、あなたがたとともに住んでいる間に、 | 私は、あなたがたとともに住んでいる間に、 | V25 continues the same speech of Jesus from v23 with no new speaker or narrative, so the opening quotation mark is wrong. | medium |
 | jpnm | John | 14 | 28 | 父は私より偉大だからです。 | 私の父は私より偉大だからです。 | GRK has ο πατηρ μου μειζων μου εστιν (G3962 G1473 G3173), 'my Father is greater than I'; the first μου is untranslated, following the critical text which lacks it. | medium |
 
 ## John 15
