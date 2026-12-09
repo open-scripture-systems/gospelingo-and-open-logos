@@ -33,7 +33,7 @@ After εἰμί (swept in #53 and #54) and γίνομαι as "it came to pass" (
 unlinked verbs are λέγω (61) and ἀποκρίνομαι (22). The renderings 答え and 言っ / 言わ / 言い / 言う / いう / 言え were
 looked for outside every link. Two were found, and neither is a link to add: in Luk 13:24 the 言われた belongs to
 the narrative that the Greek gives at the end of 13:23, not to λέγω ὑμῖν; in Mat 15:7 the いう is part of こういう
-("such a"), which only loosely stands for λέγων. Most of the 97 are λέγων or ἀποκριθεὶς beside another verb of
-saying that already carries the one Japanese verb (答えて言った, 言った).
+("such a"), which only loosely stands for λέγων. 47 of the 97 sit in a verse where another verb of saying is
+already linked to the one Japanese verb (答えて言った, 言った); the other 50 have no 言う or 答え form free in the line.
 
 Greek checked against the batch line for every verse named here.
