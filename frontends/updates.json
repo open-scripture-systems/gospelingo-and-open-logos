@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-09",
+  "en": "Word Study and Hebrew Word Study can be printed as a word sheet: a Print button lays out the word, its whole lexicon entry, where it appears, its forms and its renderings in black on white, with the page address and the date.",
+  "ja": "Word Study と Hebrew Word Study を、語のシートとして印刷できるようになりました。「印刷」ボタンで、その語、辞書の項目全体、出てくる箇所、語形、訳語を、白地に黒で並べます。ページのアドレスと日付も入ります。"
+ },
+ {
+  "date": "2026-12-09",
   "en": "In the reader, tapping a Hebrew word now also shows its first definitions from Brown-Driver-Briggs, above the link to its full entry in Hebrew Word Study.",
   "ja": "聖書リーダーでヘブライ語の語を押すと、Brown-Driver-Briggs による最初の語義も出るようになりました。その下のリンクから Hebrew Word Study の項目全体が開きます。"
  },
