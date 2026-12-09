@@ -204,6 +204,7 @@ __COMMON__
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
     review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
     noneDue: ['Nothing is due for review today.', '今日復習するものはありません。'],
+    reviewUnit: ['Review this unit', 'この単元を復習する'], reviewUnitD: ['The words of the lessons you have done in this unit, due or not.', 'この単元で終えたレッスンのことばを、復習の日が来ていなくても練習します。'],
     keep: ['Your progress', 'あなたの進み具合'],
     keepD: ['Your lessons, review and days are kept only in this browser. Some browsers clear them after a week or two without a visit, and a new phone starts empty. Save a copy now and then, and restore it here or on another device.', 'レッスン、復習、日数は、このブラウザの中だけに保存されています。しばらく開かないと消してしまうブラウザもあり、新しいスマートフォンでは最初からになります。ときどき控えを保存し、ここか別の端末で復元してください。'],
     keepSave: ['Save a copy', '控えを保存'], keepLoad: ['Restore from a copy', '控えから復元'],
@@ -605,7 +606,7 @@ __COMMON__
         h += '<h3>' + T(u[1]) + ': ' + T(u[2]) + '</h3><ol class="ows-steps">' + list.map(function (r) {
           var v = VERSES[r.ref];
           return row('#lesson/' + r.id, esc(B(v.reference)), esc(B(r.why)), r.state, P.done[r.id], v.words.some(function (w) { return isDue(w.id); }));
-        }).join('') + '</ol>';
+        }).join('') + '</ol>' + (unitWords(u[0]).length ? '<div class="lr-say"><a class="ows-btn" href="#unit/' + u[0] + '" aria-label="' + T('reviewUnit') + ': ' + T(u[1]) + '">' + T('reviewUnit') + '</a></div><p class="lr-small">' + T('reviewUnitD') + '</p>' : '');
       });
       h += '<p class="lr-muted">' + T('nextUnits') + '</p>' + creditLine();
     }
@@ -967,12 +968,27 @@ __COMMON__
     if (d >= 3 && has('listen')) return 'listen';
     return 'meaning';
   }
+  function reviewRun(ids, title, back) {
+    run({ id: null, title: title, back: back, steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, reviewKind(it)); }), end: function (el, st) {
+      el.innerHTML = '<h2>' + title + '</h2><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' + endButtons(back);
+    } });
+  }
   function reviewLesson() {
     var ids = shuffle(dueIds()).slice(0, 12);
     if (!ids.length) return go('#home');
-    run({ id: null, title: T('review'), back: '#home', steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, reviewKind(it)); }), end: function (el, st) {
-      el.innerHTML = '<h2>' + T('review') + '</h2><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' + endButtons('#home');
-    } });
+    reviewRun(ids, T('review'), '#home');
+  }
+  /* One unit of Reading: the words of its lessons that are done, due or not (practice before a review day is fine for the
+     scheduler: an early right answer gains little, a wrong one brings the word back sooner). */
+  function unitWords(n) {
+    var out = [];
+    DATA.reading.forEach(function (r) { if ((r.unit || 1) === n && P.done[r.id]) VERSES[r.ref].words.forEach(function (w) { if (ITEMS[w.id]) out.push(w.id); }); });
+    return out;
+  }
+  function unitReview(n) {
+    var ids = shuffle(unitWords(n)).slice(0, 12);
+    if (!ids.length) return go('#reading');
+    reviewRun(ids, T('reviewUnit'), '#reading');
   }
 
   /* ---------- Translating: a verse beside its meaning, two measures, a box for each piece ---------- */
@@ -1040,6 +1056,7 @@ __COMMON__
     if (UR && /^translating(\/|$)/.test(h)) return notMade('translating', 'urTrans');
     if (h === 'speaking') return trackSpeaking();
     if (h === 'review') return withVoice(reviewLesson);
+    if (!UR && (m = /^unit\/(\d+)$/.exec(h))) return withVoice(function () { unitReview(+m[1]); });
     if (h === 'translating') return translating(null);
     if ((m = /^translating\/(.+)$/.exec(h))) return translating(m[1]);
     if ((m = /^lesson\/(.+)$/.exec(h))) {
