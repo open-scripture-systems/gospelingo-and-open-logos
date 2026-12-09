@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-09",
+  "en": "Word Study and Hebrew Word Study now have a Senses box: each meaning of the word with its domain, a definition, glosses and how many times it occurs, from the open dictionaries of the United Bible Societies (CC BY-SA 4.0). The definitions are in English.",
+  "ja": "Word Study と Hebrew Word Study に「語義」の欄を加えました。語の意味ごとに、意味領域、定義、訳語、出てくる回数を示します。聖書協会世界連盟（UBS）のオープン辞書（CC BY-SA 4.0）によるものです。定義は英語のままです。"
+ },
+ {
+  "date": "2026-12-09",
   "en": "Word Study and Hebrew Word Study can be printed as a word sheet: a Print button lays out the word, its whole lexicon entry, where it appears, its forms and its renderings in black on white, with the page address and the date.",
   "ja": "Word Study と Hebrew Word Study を、語のシートとして印刷できるようになりました。「印刷」ボタンで、その語、辞書の項目全体、出てくる箇所、語形、訳語を、白地に黒で並べます。ページのアドレスと日付も入ります。"
  },
