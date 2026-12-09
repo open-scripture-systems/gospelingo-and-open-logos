@@ -2,13 +2,16 @@
 
 Per lemma: Greek, gloss, Strong's, occurrences (as compact ints book*1e6+ch*1e3+vs), counts by book, top forms,
 and per translation the sense label of each occurrence (index into a short label list, -1 if not aligned),
-plus other lemmas the BSB renders with the same main word.
+plus other lemmas the BSB renders with the same main word, and (index 11, after the four Hebrew-only fields 7 to 10, left null here) the Abbott-Smith entry from STEPBible TBESG
+as [safe html, source] when data/raw/tbesg/tbesg.txt is there (scripts/fetch_data.sh, scripts/tbesg.py).
 """
 import json, os, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
 from ows import api
 from ows.build import BOOKS
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tbesg
 
 V = ('BSB', 'ULT', 'UST', 'TAGNT')
 TOP = 9
@@ -46,6 +49,16 @@ for sk, items in occ.items():
     out['lemmas'][sk] = [lem, gloss, [ref for _, ref in items], by,
                          [[c, spell[(sk, c)].most_common(1)[0][0], n] for c, n in forms[sk].most_common(10)],
                          rings, same]
+TBESG = 'data/raw/tbesg/tbesg.txt'
+if os.path.exists(TBESG):
+    defs = tbesg.load(TBESG, set(out['lemmas']))
+    for sk, e in out['lemmas'].items():
+        if sk in defs:
+            e.extend([None] * (11 - len(e)))
+            e.append(list(defs[sk]))
+    print(len(defs), 'Abbott-Smith entries')
+else:
+    print('no', TBESG, '(run scripts/fetch_data.sh): the Word Study page will have no lexicon entries')
 dst = 'frontends/lexicon.json'
 json.dump(out, open(dst, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out['lemmas']), 'lemmas', os.path.getsize(dst), 'bytes')
