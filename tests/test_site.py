@@ -520,6 +520,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<meta property="og:title" content="Freedom Bible Review | Open Scripture Systems">', s)
         self.assertIn('フリーダム・バイブルの訂正案 | Open Scripture Systems', s)
         self.assertLess(s.index('owsja'), s.index('<!-- ows-seo -->'))  # the language is set before the Japanese title swap runs
+        self.assertIn('.a2bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;max-width:var(--page-max)', s)  # header as wide as on every page
         ja = open(os.path.join(SITE, 'ja', 'jpnm-review', 'index.html'), encoding='utf8').read()
         self.assertIn('<title>フリーダム・バイブルの訂正案 | Open Scripture Systems</title>', ja)
 
