@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
-    print('open-word-study API on http://127.0.0.1:%d/api/wheel/G4637' % port)
+    print('Open Logos API on http://127.0.0.1:%d/api/wheel/G4637' % port)
     ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()
 
 

@@ -122,7 +122,7 @@ def push_stage(live, head):
     run('git', 'init', '-q', '-b', 'main', cwd=live)
     run('git', 'add', '-A', cwd=live)
     run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
-        'staging of open-word-study %s' % head[:7], cwd=live)
+        'staging of gospelingo-and-open-logos %s' % head[:7], cwd=live)
     run('git', *CRED, 'push', '-q', '--force', STAGE_REPO, 'main', cwd=live)
     pushed = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
     env = gh_env()
