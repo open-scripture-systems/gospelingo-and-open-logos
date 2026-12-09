@@ -387,6 +387,14 @@ class SiteTests(unittest.TestCase):
         for f in ('learn/wanakana.LICENSE.txt', 'learn/fsrs.LICENSE.txt', 'gospel-japanese/wanakana.LICENSE.txt'):
             self.assertTrue(os.path.exists(os.path.join(SITE, f)), f)
 
+    def test_the_footer_signs_as_the_project_the_page_belongs_to(self):
+        by = lambda folder: re.search(r'<p class="a2foot a2by">.*?<span>([^<]*)</span>', page(folder), re.S).group(1)
+        self.assertEqual(by('learn'), 'Gospelingo, by Open Scripture Systems')
+        for folder in ('', 'join', 'why', 'languages'):
+            self.assertEqual(by(folder), 'Open Scripture Systems', folder)
+        for folder in ('reader', 'word-study', 'workshop', 'sources'):
+            self.assertEqual(by(folder), 'Open Logos (みことば工房), by Open Scripture Systems', folder)
+
     def test_footer_links_to_the_html_sources_page(self):
         for t in TOOLS:
             self.assertIn('href="../sources/"', page(t), t)
