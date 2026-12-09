@@ -74,6 +74,20 @@ READING = [
     ('Mat.6.9', {'en': 'How to pray.', 'ja': '祈り方。'},
      {'en': 'Pray this verse to the Father, slowly, in Japanese.', 'ja': 'この聖句を、天の父に、日本語でゆっくり祈りましょう。'}),
 ]
+# Reading, unit 2: the Lord's Prayer, the verses after Matthew 6:9 (Freedom Bible only: the cards are in cards-jpnm.json).
+# The names of these verses are written here, since the Gospel Japanese pack names only the four verses of unit 1.
+READING2 = [
+    ('Mat.6.10', {'en': 'Your kingdom, Your will.', 'ja': '御国と御心。'},
+     {'en': 'Ask in your own words for God\'s will to be done in Japan.', 'ja': '日本で神の御心が行われるように、自分の言葉で祈りましょう。'}),
+    ('Mat.6.11', {'en': 'What we need today.', 'ja': '今日必要なもの。'},
+     {'en': 'Thank God for what He gave you today, and ask for tomorrow\'s needs.', 'ja': '今日与えられたものを神に感謝し、明日に必要なものを求めましょう。'}),
+    ('Mat.6.12', {'en': 'Forgiven and forgiving.', 'ja': '赦され、赦す。'},
+     {'en': 'Bring to God someone you need to forgive.', 'ja': '赦す必要のある人のことを神の前に持って行きましょう。'}),
+    ('Mat.6.13', {'en': 'Kept from evil.', 'ja': '悪から守られる。'},
+     {'en': 'Pray the whole Lord\'s Prayer in Japanese, slowly.', 'ja': '主の祈りの全体を、日本語でゆっくり祈りましょう。'}),
+]
+UNIT_REFS = {'Mat.6.10': {'en': 'Matthew 6:10', 'ja': 'マタイによる福音書 6:10'}, 'Mat.6.11': {'en': 'Matthew 6:11', 'ja': 'マタイによる福音書 6:11'},
+             'Mat.6.12': {'en': 'Matthew 6:12', 'ja': 'マタイによる福音書 6:12'}, 'Mat.6.13': {'en': 'Matthew 6:13', 'ja': 'マタイによる福音書 6:13'}}
 # Conversations: the friend's line, then the learner's reply. Only phrases that are already in the pack, by id, so no new
 # Japanese is written here. Which lines answer which was arranged for this app and has not been checked by a person.
 CONVERSATIONS = [
@@ -261,7 +275,7 @@ def urdu_course(data=WS_DATA, unit=URDU_UNIT):
 
 
 def jpnm_course(data=None, cards=None):
-    """Reading unit 1 in the Freedom Bible, or None (with a message) when its built text is not there.
+    """Reading units 1 and 2 in the Freedom Bible, or None (with a message) when its built text is not there.
 
     Every verse is read from the built Freedom Bible text (t/jpnm, made by scripts/build_workspace.py from the eBible.org
     USFM), and the pieces of the card must join back into it exactly. The cuts, readings, romaji, meanings, words and notes
@@ -273,9 +287,9 @@ def jpnm_course(data=None, cards=None):
               'Run scripts/build_workspace.py first (it needs data/raw/jpnm, see scripts/fetch_data.sh).' % os.path.relpath(data, ROOT), file=sys.stderr)
         return None
     by_card = {c['ref']: c for c in C['cards']}
-    refs = {v['ref']: v['reference'] for v in lesson_pack.load(lesson_pack.JAPANESE)['verses']}  # the app's own names of the four verses
+    refs = dict(UNIT_REFS, **{v['ref']: v['reference'] for v in lesson_pack.load(lesson_pack.JAPANESE)['verses']})  # the app's own names of the verses
     verses, reading, items = [], [], []
-    for ref, why, pray in READING:
+    for unit, ref, why, pray in [(1,) + r for r in READING] + [(2,) + r for r in READING2 if r[0] in by_card]:
         c, (book, ch, n) = by_card[ref], ref.split('.')
         text = ''.join(seg[0] for seg in lesson_pack.load(os.path.join(data, 't', C['text'], book, ch + '.json'))['v'][n])
         assert ''.join(p['ja'] for p in c['pieces']) == text, '%s: the pieces of the Freedom Bible card are not the verse' % ref
@@ -285,7 +299,7 @@ def jpnm_course(data=None, cards=None):
         words = [{'id': 'jpnm:%s:%s' % (ref, w['ja']), 'text': w['ja'], 'reading': w['yomi'], 'meaning': w['en'], 'ruby': ruby(w['ja'], w['yomi']), 'state': st}
                  for w in c['words']]
         verses.append({'id': 'verse:jpnm:' + ref, 'ref': ref, 'reference': refs[ref], 'text': text, 'pieces': pieces, 'words': words, 'hear': c.get('hear'), 'state': st})
-        reading.append({'id': 'read-' + ref, 'ref': ref, 'why': why, 'pray': pray, 'state': st})
+        reading.append({'id': 'read-' + ref, 'ref': ref, 'why': why, 'pray': pray, 'state': st, 'unit': unit})
         where = {'en': 'Reading (Freedom Bible), ' + refs[ref]['en'], 'ja': '読む（フリーダム・バイブル）：' + refs[ref]['ja']}
         items.append({'id': 'verse:jpnm:' + ref, 'kind': 'verse', 'where': where, 'text': text, 'reading': ' '.join(p['reading'] for p in pieces),
                       'pronunciation': ' '.join(p['pronunciation'] for p in pieces), 'meaning': ' '.join(p['meaning'] for p in pieces), 'state': st})
