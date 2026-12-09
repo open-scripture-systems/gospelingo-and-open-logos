@@ -172,7 +172,7 @@ __COMMON__
     DATA = {};
     Object.keys(BASE).forEach(function (k) { DATA[k] = BASE[k]; });
     ['language', 'bible', 'bibles', 'verses', 'reading'].forEach(function (k) { DATA[k] = CUR[k]; });
-    DATA.speaking = []; DATA.conversations = []; DATA.measures = { shown: false };
+    DATA.speaking = CUR.speaking || []; DATA.conversations = []; DATA.measures = { shown: false };  /* a course has Speaking lessons where a lesson pack exists (Spanish) */
     root.classList.add('lr-urdu-on');
   }
   /* The Japanese Bible: the Freedom Bible. Where the build also carries the Kougo-yaku (learn_pack.SHOW_KOUGO on), its verses
@@ -311,6 +311,7 @@ __COMMON__
               '下書きです。このレッスンは、' + j + 'を読める人の確認を受けていません。聖書本文は ' + v + ' で、本文のことばは変えていません。節の区切り方、英語の意味、' + rj + 'の行、文字の説明は、コンピュータで作ったものです。'],
       next: ['More units come only after ' + (/^[AEIOU]/.test(e) ? 'an ' : 'a ') + e + ' reader has checked this one.', '次の単元は、この単元を' + j + 'を読める人が確かめてから作ります。'],
       helpCheck: ['Do you read ' + e + ' well? Help check the lessons', j + 'がよく読める方へ：レッスンの確認を手伝う'],
+      draftSpeak: ['Draft. No one who speaks ' + e + ' has checked these phrases or the notes; a computer helped write them.', '下書きです。このフレーズと説明は、コンピュータの助けを借りて書いたもので、' + j + 'を話す人の確認を受けていません。'],
       howReview: ['How to review this course', 'このコースの確認のしかた'],
       showRoman: ['Show the ' + re + ' line', rj + 'の行を表示']
     };
@@ -607,7 +608,8 @@ __COMMON__
   function nextLesson() {
     var r = DATA.reading.filter(function (x) { return !P.done[x.id]; })[0];
     if (r) return { href: '#lesson/' + r.id, name: UR ? 'R' + r.n + ': ' + B(r.title) : B(VERSES[r.ref].reference) };
-    if (!UR) { var L = DATA.speaking.filter(function (x) { return !P.done[x.id]; })[0]; if (L) return { href: '#lesson/' + L.id, name: B(L.title) }; }
+    var L = DATA.speaking.filter(function (x) { return !P.done[x.id]; })[0];
+    if (L) return { href: '#lesson/' + L.id, name: B(L.title) };
     return null;
   }
   function continueBlock() {
@@ -625,7 +627,7 @@ __COMMON__
       '<details class="ows-more lr-how"><summary>' + T('howTitle') + '</summary><ol><li>' + T('how1') + '</li><li>' + T('how2') + '</li><li>' + T('how3') + '</li></ol></details>' +
       '<p class="lr-muted">' + T('tracksNote') + '</p><ul class="ows-tracks">' +
       [['1', 'reading', trackState(DATA.reading), '#reading'], ['2', 'speaking', trackState(DATA.speaking), '#speaking', 'speak'], ['3', 'translating', 'draft', '#translating', 'trans']].map(function (t, i) {
-        if (UR && i) return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + CT(t[4]) + '</p><p><span class="ows-state">' + T('notMade') + '</span></p></li>';  /* an honest line, no button */
+        if (UR && i && !(i === 1 && DATA.speaking.length)) return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + CT(t[4]) + '</p><p><span class="ows-state">' + T('notMade') + '</span></p></li>';  /* an honest line, no button */
         return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p><p>' + C.stateLabel(jo(t[2])) + '</p>' +
                '<a class="ows-btn' + (i === 0 ? ' ows-btn-main' : '') + '" href="' + t[3] + '" aria-label="' + T('open') + ': ' + T(t[1]) + '">' + T('open') + '</a></li>';
       }).join('') + '</ul>' +
@@ -686,7 +688,7 @@ __COMMON__
   }
   function trackSpeaking() {
     onScript = null;
-    app.innerHTML = backHome() + '<h2>' + T('speaking') + '</h2><p>' + T('speakingD') + '</p><h3>' + T('unit1') + ': ' + T('unitSpeak') + '</h3><ol class="ows-steps">' +
+    app.innerHTML = backHome() + '<h2>' + T('speaking') + '</h2>' + (UR ? urFlag() + '<div class="ows-draft" role="note"><p>' + CT('draftSpeak') + '</p>' + ownNote() + '</div>' : '') + '<p>' + T('speakingD') + '</p><h3>' + T('unit1') + ': ' + T('unitSpeak') + '</h3><ol class="ows-steps">' +
       DATA.speaking.map(function (L) {
         return row('#lesson/' + L.id, esc(B(L.title)), esc(B(L.goal)), L.state, P.done[L.id], L.phrases.some(function (p) { return isDue(p.id); }));
       }).join('') + '</ol>' + (speakWords().length ? '<div class="lr-say"><a class="ows-btn" href="#speaking-review">' + T('reviewSpeak') + '</a></div><p class="lr-small">' + T('reviewSpeakD') + '</p>' : '');
@@ -1144,12 +1146,12 @@ __COMMON__
     root.classList.add('lr-in');  /* the home takes it off again below */
     if (h === 'reading') return trackReading();
     if (UR && h === 'credit') return creditPage();
-    if (UR && h === 'speaking') return notMade('speaking', 'speak');
+    if (UR && h === 'speaking' && !DATA.speaking.length) return notMade('speaking', 'speak');
     if (UR && /^translating(\/|$)/.test(h)) return notMade('translating', 'trans');
     if (h === 'speaking') return trackSpeaking();
     if (h === 'review') return withVoice(reviewLesson);
     if (!UR && (m = /^unit\/(\d+)$/.exec(h))) return withVoice(function () { unitReview(+m[1]); });
-    if (!UR && h === 'speaking-review') return withVoice(speakReview);
+    if (h === 'speaking-review') return withVoice(speakReview);
     if (!UR && (m = /^read\/(\d+)$/.exec(h))) return withVoice(function () { unitRead(+m[1]); });
     if (h === 'translating') return translating(null);
     if ((m = /^translating\/(.+)$/.exec(h))) return translating(m[1]);

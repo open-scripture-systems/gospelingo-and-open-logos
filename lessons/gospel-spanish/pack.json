@@ -1,0 +1,151 @@
+{
+ "id": "gospel-spanish",
+ "title": {
+  "en": "Gospel Spanish (sample)",
+  "ja": "福音を伝えるスペイン語（見本）"
+ },
+ "description": {
+  "en": "One sample lesson for English speakers who know no Spanish yet: the phrases and one Bible verse of a first conversation about Jesus with a Spanish speaker.",
+  "ja": "スペイン語をまだ知らない英語話者のための、見本のレッスン1課です。スペイン語を話す人とイエスさまについて初めて話すときのフレーズと聖句を1つ学びます。"
+ },
+ "language": {
+  "code": "es",
+  "name": {
+   "en": "Spanish",
+   "ja": "スペイン語"
+  },
+  "listener": {
+   "en": "a Spanish-speaking listener",
+   "ja": "スペイン語を話す人"
+  },
+  "direction": "ltr",
+  "pronunciation": "",
+  "speech": "es-419"
+ },
+ "licence": "MIT",
+ "review": {
+  "status": "draft",
+  "note": {
+   "en": "Draft, a sample of the lesson format. The phrases and notes were drafted with the help of an AI tool, without a native Spanish speaker, and nobody has checked them yet. The verse is copied from the Reina-Valera 1909 (public domain, from eBible.org) with its old spelling unchanged; nobody has compared it with the source letter by letter yet.",
+   "ja": "下書きで、レッスンの形の見本です。フレーズと説明は、AI ツールの助けを借りて、スペイン語を母語とする人なしで書きました。まだだれも確かめていません。聖句はレイナ・バレラ1909年版（パブリックドメイン、eBible.org より）から、古いつづりのまま写しました。原文と一字ずつ比べる確認は、まだだれもしていません。"
+  }
+ },
+ "bible": {
+  "version": "Reina-Valera 1909",
+  "licence": "Public Domain / Dominio Público (the licence lines on the text's own page at eBible.org)",
+  "source": "https://ebible.org/spaRV1909/copyright.htm",
+  "credit": {
+   "en": "Reina-Valera 1909 (public domain)",
+   "ja": "レイナ・バレラ1909年版（パブリックドメイン）"
+  }
+ },
+ "verses": [
+  {
+   "ref": "Jhn.3.16",
+   "reference": {
+    "en": "John 3:16",
+    "ja": "ヨハネによる福音書 3章16節"
+   },
+   "text": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+   "pieces": [
+    {
+     "text": "Porque de tal manera amó Dios al mundo,",
+     "meaning": "For God so loved the world"
+    },
+    {
+     "text": "que ha dado á su Hijo unigénito,",
+     "meaning": "that he has given his only begotten Son,"
+    },
+    {
+     "text": "para que todo aquel que en él cree,",
+     "meaning": "so that everyone who believes in him"
+    },
+    {
+     "text": "no se pierda,",
+     "meaning": "would not perish,"
+    },
+    {
+     "text": "mas tenga vida eterna.",
+     "meaning": "but have eternal life."
+    }
+   ],
+   "words": [
+    {
+     "text": "amó",
+     "meaning": "loved"
+    },
+    {
+     "text": "Hijo unigénito",
+     "meaning": "only begotten Son, the one and only Son"
+    },
+    {
+     "text": "vida eterna",
+     "meaning": "eternal life"
+    }
+   ],
+   "hear": {
+    "en": "This Bible is from 1909 and keeps some old forms. \"á\" is the old spelling of \"a\" (to); today it has no accent. \"mas\" without an accent means \"but\", not \"más\" (more). Many Spanish speakers know this verse from church, often in a newer version, so the wording they know may differ a little.",
+    "ja": "この聖書は1909年のもので、古い形が残っています。「á」は「a」（～に）の古いつづりで、今はアクセント記号を付けません。アクセントのない「mas」は「しかし」という意味で、「más」（もっと）ではありません。この節を教会で知っている人は多いですが、新しい訳で覚えていることが多く、言い回しが少し違うかもしれません。"
+   },
+   "checked_by": ""
+  }
+ ],
+ "lessons": [
+  {
+   "id": "first-conversation",
+   "title": {
+    "en": "A first conversation about God",
+    "ja": "神さまについての初めての会話"
+   },
+   "goal": {
+    "en": "Greet someone, say that you are a Christian, ask a gentle question about God or the Bible, and offer to pray.",
+    "ja": "あいさつをして、自分がクリスチャンだと言い、神さまや聖書についてやさしく質問し、祈りを申し出る。"
+   },
+   "note": {
+    "en": "These phrases use usted, the polite \"you\", which is safe with someone you have just met; friends of the same age often switch to tú. In much of Latin America, \"cristiano\" can be heard as \"evangelical\" (not Catholic). A Catholic friend may answer \"Yo soy católico\". That is a good opening to talk about Jesus, not a reason to argue.",
+    "ja": "ここでは、初対面の人にも失礼にならない丁寧な「あなた」（usted）を使っています。同年代の友だちどうしでは、よく tú に変わります。中南米の多くの地域では、「cristiano」は（カトリックではない）福音派の人という意味に聞こえることがあります。カトリックの友だちは「Yo soy católico（わたしはカトリックです）」と答えるかもしれません。それは言い争う理由ではなく、イエスさまについて話すよいきっかけです。"
+   },
+   "phrases": [
+    {
+     "id": "hola-mucho-gusto",
+     "text": "Hola, mucho gusto.",
+     "meaning": "Hello, nice to meet you.",
+     "checked_by": ""
+    },
+    {
+     "id": "soy-cristiano",
+     "text": "Soy cristiano.",
+     "meaning": "I am a Christian. (a woman says: Soy cristiana.)",
+     "checked_by": ""
+    },
+    {
+     "id": "creo-en-jesucristo",
+     "text": "Creo en Jesucristo.",
+     "meaning": "I believe in Jesus Christ.",
+     "checked_by": ""
+    },
+    {
+     "id": "que-piensa-de-dios",
+     "text": "¿Qué piensa usted de Dios?",
+     "meaning": "What do you think about God?",
+     "checked_by": ""
+    },
+    {
+     "id": "ha-leido-la-biblia",
+     "text": "¿Ha leído la Biblia alguna vez?",
+     "meaning": "Have you ever read the Bible?",
+     "checked_by": ""
+    },
+    {
+     "id": "puedo-orar",
+     "text": "¿Puedo orar por usted?",
+     "meaning": "May I pray for you?",
+     "checked_by": ""
+    }
+   ],
+   "verses": [
+    "Jhn.3.16"
+   ]
+  }
+ ]
+}

@@ -169,5 +169,9 @@ Mandarin Chinese, for a native reader to check first:
 - **A token is one character**, with the mark after it kept on it, so a blank in "fill the gap" takes its comma with it.
 - **The safety note** of the verifier page is shown for Chinese items too, as for Urdu.
 
-Left out of both, on purpose: Speaking and Translating (each says "not made yet"), notes on what a listener hears, recorded
+**Spanish Speaking lesson 1** (six phrases: a greeting, "Soy cristiano", two gentle questions, an offer to pray) comes from
+the draft lesson pack `lessons/gospel-spanish/pack.json`. The phrases and its note on usted and on how "cristiano" is heard
+were written with a computer's help and no Spanish speaker has checked them. It has no say-it line and no conversation yet.
+
+Left out of both, on purpose: Translating, and Speaking for Chinese (each says "not made yet"), notes on what a listener hears, recorded
 audio, and more units. More units come only after a native speaker has checked unit 1.
