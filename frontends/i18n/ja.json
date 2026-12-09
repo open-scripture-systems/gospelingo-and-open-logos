@@ -958,7 +958,9 @@
   "named in the reason": "理由に出てくる語",
   "crossed out": "取り消し線",
   "only in the Byzantine (the Freedom Bible's master text)": "ビザンチン型本文（フリーダム・バイブルの底本）だけにある",
-  "My note": "メモ"
+  "My note": "メモ",
+  "Print this word sheet": "この語のシートを印刷",
+  "Word Study and Hebrew Word Study can be printed as a word sheet: a Print button lays out the word, its whole lexicon entry, where it appears, its forms and its renderings in black on white, with the page address and the date.": "Word Study と Hebrew Word Study を、語のシートとして印刷できるようになりました。「印刷」ボタンで、その語、辞書の項目全体、出てくる箇所、語形、訳語を、白地に黒で並べます。ページのアドレスと日付も入ります。"
  },
  "patterns": [
   [
