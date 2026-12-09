@@ -6,10 +6,21 @@ PY ?= python3
 -include $(HOME)/.config/open-scripture-systems/local.mk
 INPUTS_CHECK ?=
 
-.PHONY: check inputs site preview stage stage-layout ship ship-dry ui-check
+.PHONY: check inputs pages site preview stage stage-layout ship ship-dry ui-check
 
 inputs:
 	$(if $(strip $(INPUTS_CHECK)),$(INPUTS_CHECK),@true)
+
+# Every generated page, fresh from this commit and the data in data/: the tool data (scripts/export_*.py), the tool pages
+# (build_pages.py, build_variants.py) and site/. These outputs are not in git, so a checkout that was built before another
+# change landed still holds the old pages; a release from it would put the old pages back on the live site, and the tests
+# would read the old site/. Staging and release run this first. Not rebuilt here: frontends/workspace/data
+# (scripts/build_workspace.py, slow; see README).
+pages:
+	@for s in scripts/export_*.py; do $(PY) $$s >/dev/null || { echo "failed: $$s"; exit 1; }; done
+	$(PY) scripts/build_pages.py >/dev/null
+	$(PY) scripts/build_variants.py >/dev/null
+	$(PY) scripts/build_site.py --draft >/dev/null
 
 # Tests, the design system lint (design/README.md), then every permanent link (links.json) on the live site and the shared artifact links.
 check:
@@ -40,7 +51,7 @@ ui-check:
 
 # Staging: the same build and overlay as a release, pushed to https://open-scripture-systems.github.io/staging/,
 # then every permanent link and the layout check (nine widths, English and Japanese) against it. Needs no approval.
-stage: inputs check
+stage: inputs pages check
 	$(PY) scripts/ship_site.py --stage
 	$(PY) scripts/stage_layout.py
 
@@ -49,5 +60,5 @@ stage-layout:
 
 # The only way to release the site. Refuses without OWS_SHIP=yes, which is set only after Kentaro approved what is new
 # on staging, and refuses unless this commit, with these flags, is what make stage last put on staging.
-ship: inputs check
+ship: inputs pages check
 	$(PY) scripts/ship_site.py
