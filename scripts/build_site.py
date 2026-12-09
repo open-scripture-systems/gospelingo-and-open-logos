@@ -254,8 +254,15 @@ LANG_JS = """<script data-home="__HOME__">
 })();
 </script>
 """
-JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>みことば工房（日本語）</title>\n'
+# The /ja/ paths are the links to share in Japanese: link previews (LINE, X, Facebook) do not run scripts, so the page's own
+# ?lang=ja title swap never reaches them. Each redirect carries the Japanese title, description and card image itself.
+JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n'
                '<meta name="robots" content="noindex">\n<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}?lang=ja">\n'
+               '<meta property="og:site_name" content="みことば工房">\n<meta property="og:locale" content="ja_JP">\n<meta property="og:type" content="website">\n'
+               '<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{self_url}">\n'
+               '<meta property="og:image" content="{site}og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+               '<meta property="og:image:alt" content="Open Scripture Systems のロゴ：ギリシア語、ヘブライ語、アラム語、日本語の「ことば」">\n'
+               '<meta name="twitter:card" content="summary_large_image">\n'
                '<script>location.replace("{to}?lang=ja" + location.hash)</script>\n</head>\n'
                '<body><p><a href="{to}?lang=ja">日本語で開く</a></p></body>\n</html>\n')
 
@@ -601,7 +608,10 @@ def main():
         out = os.path.join(SITE, 'ja', folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         to = '../' * (folder.count('/') + 2) + folder + '/' if folder else '../'
-        open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(to=to, url=SITE_URL + (folder + '/' if folder else ''), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'みことば工房：無料の聖書の学びの道具（日本語と英語）。'))))
+        ja_title = site_parts.titles(folder, site_parts.NAME_JA.get(folder, 'みことば工房'))[1]  # the same Japanese title the page itself shows
+        open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(
+            to=to, url=SITE_URL + (folder + '/' if folder else ''), self_url=SITE_URL + 'ja/' + (folder + '/' if folder else ''), site=SITE_URL,
+            title=html.escape(ja_title), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'みことば工房：無料の聖書の学びの道具（日本語と英語）。'))))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
     if with_ws:

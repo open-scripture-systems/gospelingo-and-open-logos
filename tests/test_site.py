@@ -279,6 +279,18 @@ class SiteTests(unittest.TestCase):
         self.assertIn('../../../lab/translation-benchmark/', open(os.path.join(SITE, 'ja', 'lab', 'translation-benchmark', 'index.html'), encoding='utf8').read())
         self.assertIn('../../lab/', open(os.path.join(SITE, 'ja', 'lab', 'index.html'), encoding='utf8').read())
 
+    def test_ja_paths_carry_a_japanese_link_preview(self):
+        # link previews (LINE, X) do not run scripts, so the /ja/ path itself names the page in Japanese
+        s = open(os.path.join(SITE, 'ja', 'reader', 'index.html'), encoding='utf8').read()
+        self.assertIn('<title>逐語対訳リーダー | みことば工房</title>', s)
+        self.assertIn('<meta property="og:locale" content="ja_JP">', s)
+        self.assertIn('<meta property="og:url" content="https://open-scripture-systems.github.io/ja/reader/">', s)
+        self.assertIn('og-image.png', s)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', s)
+        home = open(os.path.join(SITE, 'ja', 'index.html'), encoding='utf8').read()
+        self.assertIn('<title>Open Scripture Systems | どの言語の人にも、聖書を開く</title>', home)
+        self.assertIn('<meta property="og:url" content="https://open-scripture-systems.github.io/ja/">', home)
+
     def test_demo_videos_are_off_the_site_while_held(self):
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
