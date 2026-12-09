@@ -845,7 +845,10 @@
   "Could not copy": "コピーできませんでした",
   "In the reader, a button under any word you tap copies its verse in English (BSB) with the reference and a link back to that verse. The [ and ] keys go to the previous and next chapter.": "聖書リーダーで語を押すと出る欄に、その節を英語（BSB）で、箇所とその節へのリンクつきでコピーするボタンを加えました。[ と ] のキーで前の章と次の章へ移れます。",
   "Print this study sheet": "この学習シートを印刷",
-  "Passage Workbench can be printed as a study sheet: a Print button lays out the passage's rare words, repeated words, edition differences and every word with its parse and three translations in black on white, with the passage name, the page address and the date at the top.": "Passage Workbench を学習シートとして印刷できるようになりました。「印刷」ボタンで、その箇所の珍しい語、繰り返される語、写本の読みの違い、すべての語とその文法情報と3つの訳を、白地に黒で並べます。上には箇所の名前、ページのアドレス、日付が入ります。"
+  "Passage Workbench can be printed as a study sheet: a Print button lays out the passage's rare words, repeated words, edition differences and every word with its parse and three translations in black on white, with the passage name, the page address and the date at the top.": "Passage Workbench を学習シートとして印刷できるようになりました。「印刷」ボタンで、その箇所の珍しい語、繰り返される語、写本の読みの違い、すべての語とその文法情報と3つの訳を、白地に黒で並べます。上には箇所の名前、ページのアドレス、日付が入ります。",
+  "From verse": "はじめの節",
+  "To verse": "おわりの節",
+  "Passage Workbench works on any range of verses: choose a chapter and then the first and last verse, or open an address like workbench/#Jhn.3.16-21. Rare words, words repeated in the range and edition differences are counted for just those verses, and each Greek lemma links to its Word Study page with the Abbott-Smith entry.": "Passage Workbench で、好きな節の範囲を調べられるようになりました。章を選んでから、はじめの節とおわりの節を選びます（workbench/#Jhn.3.16-21 のようなアドレスでも開けます）。珍しい語、その範囲で繰り返される語、写本の読みの違いは、選んだ節だけで数え直します。ギリシア語の見出し語を押すと、Abbott-Smith の辞書の項目がある Word Study のページが開きます。"
  },
  "patterns": [
   [
