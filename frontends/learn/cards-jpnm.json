@@ -126,13 +126,13 @@
    "pieces": [
     {"ja": "私たちの", "yomi": "わたしたちの", "romaji": "watashitachi no", "en": "Our"},
     {"ja": "日ごとの", "yomi": "ひごとの", "romaji": "higoto no", "en": "daily"},
-    {"ja": "パンを、", "yomi": "ぱんを", "romaji": "pan o", "en": "bread"},
+    {"ja": "パンを、", "yomi": "パンを", "romaji": "pan o", "en": "bread"},
     {"ja": "今日も", "yomi": "きょうも", "romaji": "kyou mo", "en": "today also"},
     {"ja": "お与えください。", "yomi": "おあたえください", "romaji": "oatae kudasai", "en": "please give us."}
    ],
    "words": [
     {"ja": "日ごと", "yomi": "ひごと", "en": "each day, daily"},
-    {"ja": "パン", "yomi": "ぱん", "en": "bread"},
+    {"ja": "パン", "yomi": "パン", "en": "bread"},
     {"ja": "今日", "yomi": "きょう", "en": "today"}
    ],
    "hear": {
@@ -174,13 +174,13 @@
     {"ja": "御国と力と栄光は、", "yomi": "みくにとちからとえいこうは", "romaji": "mikuni to chikara to eikou wa", "en": "The kingdom, the power and the glory"},
     {"ja": "永遠に", "yomi": "えいえんに", "romaji": "eien ni", "en": "forever"},
     {"ja": "あなたのものだからです。", "yomi": "あなたのものだからです", "romaji": "anata no mono da kara desu", "en": "are Yours."},
-    {"ja": "アーメン。』", "yomi": "あーめん", "romaji": "aamen", "en": "Amen."}
+    {"ja": "アーメン。』", "yomi": "アーメン", "romaji": "aamen", "en": "Amen."}
    ],
    "words": [
     {"ja": "誘惑", "yomi": "ゆうわく", "en": "temptation"},
     {"ja": "力", "yomi": "ちから", "en": "power, strength"},
     {"ja": "栄光", "yomi": "えいこう", "en": "glory"},
-    {"ja": "アーメン", "yomi": "あーめん", "en": "amen, so be it"}
+    {"ja": "アーメン", "yomi": "アーメン", "en": "amen, so be it"}
    ],
    "hear": {
     "en": "悪い者 (わるいもの) can be heard as \"bad people\" in general; here it is the evil one. アーメン is known in Japan from church weddings and films, often only as the word that ends a prayer.",
@@ -373,7 +373,7 @@
    "ref": "Mat.28.18",
    "checked_by": "",
    "pieces": [
-    {"ja": "イエスは", "yomi": "いえすは", "romaji": "iesu wa", "en": "Jesus"},
+    {"ja": "イエスは", "yomi": "イエスは", "romaji": "iesu wa", "en": "Jesus"},
     {"ja": "近づいて来て、", "yomi": "ちかづいてきて", "romaji": "chikazuite kite", "en": "came near"},
     {"ja": "彼らに言われた。", "yomi": "かれらにいわれた", "romaji": "karera ni iwareta", "en": "and said to them,"},
     {"ja": "「天と地における", "yomi": "てんとちにおける", "romaji": "ten to chi ni okeru", "en": "\"in heaven and on earth"},
@@ -381,7 +381,7 @@
     {"ja": "私に与えられている。", "yomi": "わたしにあたえられている", "romaji": "watashi ni ataerarete iru", "en": "has been given to Me."}
    ],
    "words": [
-    {"ja": "イエス", "yomi": "いえす", "en": "Jesus"},
+    {"ja": "イエス", "yomi": "イエス", "en": "Jesus"},
     {"ja": "権威", "yomi": "けんい", "en": "authority"},
     {"ja": "彼ら", "yomi": "かれら", "en": "they, them"}
    ],
@@ -400,13 +400,13 @@
     {"ja": "父と子と聖霊の", "yomi": "ちちとことせいれいの", "romaji": "chichi to ko to seirei no", "en": "of the Father, the Son and the Holy Spirit"},
     {"ja": "名によって", "yomi": "なによって", "romaji": "na ni yotte", "en": "in the name"},
     {"ja": "彼らに", "yomi": "かれらに", "romaji": "karera ni", "en": "them"},
-    {"ja": "バプテスマを授けなさい。", "yomi": "ばぷてすまをさずけなさい", "romaji": "baputesuma o sazukenasai", "en": "baptize."}
+    {"ja": "バプテスマを授けなさい。", "yomi": "バプテスマをさずけなさい", "romaji": "baputesuma o sazukenasai", "en": "baptize."}
    ],
    "words": [
     {"ja": "国民", "yomi": "こくみん", "en": "a nation, its people"},
     {"ja": "弟子", "yomi": "でし", "en": "a disciple"},
     {"ja": "聖霊", "yomi": "せいれい", "en": "the Holy Spirit"},
-    {"ja": "バプテスマ", "yomi": "ばぷてすま", "en": "baptism"}
+    {"ja": "バプテスマ", "yomi": "バプテスマ", "en": "baptism"}
    ],
    "hear": {
     "en": "弟子 (でし) is the word for a student who follows a master, as in a craft or a martial art, so a Japanese listener hears a life of following, not only a class. Many Japanese know 洗礼 (せんれい) for baptism; バプテスマ is the church word from Greek.",
@@ -424,7 +424,7 @@
     {"ja": "見よ、", "yomi": "みよ", "romaji": "mi yo", "en": "Look,"},
     {"ja": "私は世の終わりまで、", "yomi": "わたしはよのおわりまで", "romaji": "watashi wa yo no owari made", "en": "to the end of the age"},
     {"ja": "いつもあなたがたと共にいる。」", "yomi": "いつもあなたがたとともにいる", "romaji": "itsumo anatagata to tomo ni iru", "en": "I am with you always.\""},
-    {"ja": "アーメン。", "yomi": "あーめん", "romaji": "aamen", "en": "Amen."}
+    {"ja": "アーメン。", "yomi": "アーメン", "romaji": "aamen", "en": "Amen."}
    ],
    "words": [
     {"ja": "守る", "yomi": "まもる", "en": "to keep, to obey"},
