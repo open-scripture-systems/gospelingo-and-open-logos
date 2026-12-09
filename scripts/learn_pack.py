@@ -356,9 +356,9 @@ def script_course(U, text_of, short, full, licence, licence_url):
 
 
 def open_course(unit, text=None):
-    """A course whose Bible text is a small file in this folder (text-<id>.json): only the verses of its lessons, taken
-    unchanged from a public-domain edition on eBible.org, with where it came from and its licence. None when a file is
-    missing."""
+    """A course whose Bible text is a small file in this folder (text-<id>.json): only the verses of its lessons, from a
+    public-domain edition (eBible.org for Spanish; the 1919 Chinese Union Version on Wikisource for Chinese, where the
+    file says what was changed), with where it came from and its licence. None when a file is missing."""
     if not os.path.exists(unit):
         return None
     U = lesson_pack.load(unit)
@@ -367,7 +367,7 @@ def open_course(unit, text=None):
         print('learn_pack: %s is missing, so %s is left out of this build.' % (os.path.relpath(text, ROOT), U['language']['name']['en']), file=sys.stderr)
         return None
     X = lesson_pack.load(text)
-    assert X['licence'] == 'Public domain' and X['source_url'].split('/')[2] == 'ebible.org' and X['ebible_id'] == U['source'], unit
+    assert X['licence'] == 'Public domain' and X['source_url'].split('/')[2] in ('ebible.org', 'zh.wikisource.org') and U['source'] in (X.get('ebible_id'), X.get('source_id')), unit
     U['bible'].setdefault('changes', OPEN_CHANGES)
     short = {'en': X['credit']['en'].replace(', public domain', ''), 'ja': X['credit']['ja'].replace('、パブリックドメイン', '')}  # the licence is the link beside it
     return script_course(U, lambda ref: X['verses'][ref], short, X['credit'], X['licence'], '../sources/')
