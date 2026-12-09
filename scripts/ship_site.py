@@ -176,6 +176,35 @@ jobs:
 '''
 
 
+def clone_live(dest):
+    """A checkout of the live site as it is now (origin/main, three commits deep).
+
+    The site repo is large (about 250 MB to download), and a release makes this checkout up to three times (dry run,
+    staging, release); on 2026-12-09 one download took 8 to 20 minutes. With OWS_SITE_CACHE=<dir> a bare copy is kept
+    there: each run fetches only what changed since the last one and makes the checkout from the copy on disk. The
+    checkout must be exactly the commit the server has, or the copy is set aside and the site is downloaded as before."""
+    cache = os.path.expanduser(os.environ.get('OWS_SITE_CACHE') or '')
+    if cache:
+        try:
+            if os.path.isfile(os.path.join(cache, 'HEAD')):
+                run('git', *CRED, 'fetch', '-q', '--depth', '3', REPO, '+refs/heads/main:refs/heads/main', cwd=cache)
+            else:
+                os.makedirs(os.path.dirname(cache) or '.', exist_ok=True)
+                run('git', *CRED, 'clone', '-q', '--bare', '--depth', '3', REPO, cache)
+            run('git', 'clone', '-q', '--depth', '3', '--branch', 'main', 'file://' + cache, dest)
+            run('git', 'remote', 'set-url', 'origin', REPO, cwd=dest)
+            want = subprocess.run(['git', *CRED, 'ls-remote', REPO, 'refs/heads/main'], capture_output=True, text=True).stdout.split()
+            have = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=dest, capture_output=True, text=True).stdout.strip()
+            if want and want[0] == have:
+                print('live site checkout from the kept copy at', have[:7], flush=True)
+                return
+            print('the kept copy is not at the live commit (%s, live %s): downloading the site instead' % (have[:7], (want or ['?'])[0][:7]), flush=True)
+        except subprocess.CalledProcessError as e:
+            print('the kept copy of the site could not be used (%s): downloading the site instead' % e, flush=True)
+        shutil.rmtree(dest, ignore_errors=True)
+    run('git', *CRED, 'clone', '-q', '--depth', '3', REPO, dest)
+
+
 def pages_mode(slug):
     """'workflow' when the repo's Pages source is GitHub Actions, 'legacy' when it serves a branch, '' if unknown."""
     r = subprocess.run(['gh', 'api', 'repos/%s/pages' % slug, '--jq', '.build_type'], capture_output=True, text=True, env=gh_env())
@@ -262,7 +291,7 @@ def main():
     run(sys.executable, 'scripts/check_design.py', '--require-site')  # every page built for release has the EN / JA / larger text controls
     tmp = tempfile.mkdtemp(prefix='ows-ship-')
     live = os.path.join(tmp, 'site')
-    run('git', *CRED, 'clone', '-q', '--depth', '3', REPO, live)
+    clone_live(live)
     run(sys.executable, 'scripts/site_overlay.py', live)
     if pages_mode(STAGE_SLUG if stage else LIVE_SLUG) == 'workflow':
         add_workflow(live)
