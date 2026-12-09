@@ -204,7 +204,7 @@ __COMMON__
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
     review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
     noneDue: ['Nothing is due for review today.', '今日復習するものはありません。'],
-    goOn: ['Continue', '続きから'],
+    goOn: ['Continue', '続きから'], nextLesson: ['Next lesson', '次のレッスン'],
     reviewUnit: ['Review this unit', 'この単元を復習する'],
     reviewUnitD: ['The words of the lessons you have done in this unit, due or not.', 'この単元で終えたレッスンのことばを、復習の日が来ていなくても練習します。'],
     keep: ['Your progress', 'あなたの進み具合'],
@@ -563,11 +563,14 @@ __COMMON__
   /* ---------- home: the three tracks ---------- */
   function trackState(list) { var s = {}; list.forEach(function (x) { s[x.state] = 1; }); return s.draft ? 'draft' : s.review ? 'review' : list.length ? 'checked' : 'draft'; }
   /* The next lesson not yet done: Reading in order, then Speaking. Shown on the home once one lesson is done. */
+  function nextLesson() {
+    var r = DATA.reading.filter(function (x) { return !P.done[x.id]; })[0];
+    if (r) return { href: '#lesson/' + r.id, name: UR ? 'R' + r.n + ': ' + B(r.title) : B(VERSES[r.ref].reference) };
+    if (!UR) { var L = DATA.speaking.filter(function (x) { return !P.done[x.id]; })[0]; if (L) return { href: '#lesson/' + L.id, name: B(L.title) }; }
+    return null;
+  }
   function continueBlock() {
-    if (!Object.keys(P.done).length) return '';
-    var r = DATA.reading.filter(function (x) { return !P.done[x.id]; })[0], to = null;
-    if (r) to = { href: '#lesson/' + r.id, name: UR ? 'R' + r.n + ': ' + B(r.title) : B(VERSES[r.ref].reference) };
-    else if (!UR) { var L = DATA.speaking.filter(function (x) { return !P.done[x.id]; })[0]; if (L) to = { href: '#lesson/' + L.id, name: B(L.title) }; }
+    var to = Object.keys(P.done).length ? nextLesson() : null;
     return to ? '<div class="lr-say"><a class="ows-btn ows-btn-main" id="lr-continue" href="' + to.href + '">' + T('goOn') + ': ' + esc(to.name) + '</a></div>' : '';
   }
   function home() {
@@ -804,9 +807,11 @@ __COMMON__
     }
     next(true);
   }
-  function endButtons(back) {
-    var goal = P.setup && P.setup.minutes || 10;
-    return (minutesToday() >= goal ? '<p><b>' + T('doneToday') + '</b></p>' : '') + '<div class="lr-act lr-say"><a class="ows-btn ows-btn-main" href="' + back + '">' + T('backTo') + '</a><a class="ows-btn" href="#home">' + T('home') + '</a></div>';
+  function endButtons(back, afterLesson) {  /* after a lesson: the next unfinished lesson comes first */
+    var goal = P.setup && P.setup.minutes || 10, to = afterLesson ? nextLesson() : null;
+    return (minutesToday() >= goal ? '<p><b>' + T('doneToday') + '</b></p>' : '') + '<div class="lr-act lr-say">' +
+      (to ? '<a class="ows-btn ows-btn-main" id="lr-next-lesson" href="' + to.href + '">' + T('nextLesson') + ': ' + esc(to.name) + '</a>' : '') +
+      '<a class="ows-btn' + (to ? '' : ' ows-btn-main') + '" href="' + back + '">' + T('backTo') + '</a><a class="ows-btn" href="#home">' + T('home') + '</a></div>';
   }
 
   /* ---------- a Reading lesson: one verse, in the eight steps of the design ---------- */
@@ -867,7 +872,7 @@ __COMMON__
         (JM ? '' : '<p class="lr-muted">' + esc(B(DATA.bible.credit)) + '. <a href="../sources/">' + T('sources') + '</a></p>') + '</div>' + creditLine() +
         '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' +
         '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(r.pray)) + '</p></div>' +
-        '<p><a class="lr-link" href="../workspace/">' + T('studyVerse') + '</a></p>' + endButtons('#reading') + foot(ck);
+        '<p><a class="lr-link" href="../workspace/">' + T('studyVerse') + '</a></p>' + endButtons('#reading', true) + foot(ck);
     } });
   }
 
@@ -926,7 +931,7 @@ __COMMON__
       else h = '<h2>' + T('youCanRead') + '</h2>' + urFlag() + '<div class="lr-card lr-verse">' + verseLabel(v) + jp(v.whole, 'lg') + '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p></div>';
       el.innerHTML = h + (st.asked ? '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' : '') +
         (last ? '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(last)) + '</p></div><p><a class="lr-link" href="../workspace/">' + T('studyUrdu') + '</a></p><p><a class="lr-link" href="../workshop/">' + T('workshop') + '</a></p><p class="lr-muted">' + T('notAff') + '</p>' : '') +
-        creditFull() + endButtons('#reading') + foot(words.length ? { id: 'word:' + words[0].id, state: r.state } : ck);
+        creditFull() + endButtons('#reading', true) + foot(words.length ? { id: 'word:' + words[0].id, state: r.state } : ck);
     } });
   }
 
@@ -965,7 +970,7 @@ __COMMON__
     run({ id: L.id, title: B(L.title), back: '#speaking', steps: steps, end: function (el, st) {
       el.innerHTML = '<h2>' + T('youCanSay') + '</h2><ul class="lr-pieces">' + L.phrases.map(function (p) {
         return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(p, 'md') + '<span lang="en">' + esc(p.meaning) + '</span></button></li>';
-      }).join('') + '</ul><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p><div id="lr-rec-end"></div>' + endButtons('#speaking') + foot({ id: 'phrase:' + L.phrases[0].id, state: L.state });
+      }).join('') + '</ul><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p><div id="lr-rec-end"></div>' + endButtons('#speaking', true) + foot({ id: 'phrase:' + L.phrases[0].id, state: L.state });
       addRecorder(document.getElementById('lr-rec-end'));
     } });
   }
