@@ -111,9 +111,9 @@ sheet, ink and rules from the tokens. Its type floor is 14 pixels except furigan
 it reads. Its many buttons became a version picker in each text tile, four menus in the rail and one options menu a
 tile (`ows-select`, `ows-more`). Still its own: the tile and tab geometry, and the Word Study rings.
 
-Known gaps, left as they are: the tool templates' own styles (counted in the baseline), and the
-Freedom Bible review page (`jpnm-review/`), which is built apart and lives only on the live site with the older single
-language button (the shared language script still runs it).
+Known gap, left as it is: the tool templates' own styles (counted in the baseline). The Freedom Bible review page
+(`jpnm-review/`) was the other one; since 2026-12-05 every release builds it from `scripts/build_public_review.py` with the
+shared header controls, and since 2026-12-08 it has its own canonical address, link card and Japanese name.
 
 ## Format
 
