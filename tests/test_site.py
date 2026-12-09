@@ -362,6 +362,31 @@ class SiteTests(unittest.TestCase):
         self.assertIn('creativecommons.org/licenses/by-sa/4.0/', s)
         self.assertIn('What was changed', s)
 
+    def test_sources_page_has_a_row_for_everything_the_site_serves(self):
+        """The page says every source is listed, and every footer points to it, so it has to keep up with the code: each
+        source of the Study Workspace (build_workspace.SOURCES) and each vendored library has a row. A new source fails
+        this test until it has a row here and a line in ROWS."""
+        s = page('sources')
+        src = open(os.path.join(ROOT, 'scripts', 'build_workspace.py'), encoding='utf8').read()
+        i = src.index('SOURCES = ['); ns = {}
+        exec(src[i:src.index('\n]\n', i) + 3], ns)
+        ROWS = {'sblgnt': 'SBL Greek New Testament', 'tagnt': 'TAGNT', 'kougo': '口語訳', 'bsb': 'Berean Standard Bible',
+                'bungo': '文語訳', 'web': 'World English Bible', 'denmo': '電網聖書', 'jpnm': 'フリーダム・バイブル',
+                'urdoucv': 'Open Urdu Contemporary Version', 'kjv': 'King James Version', 'bsb-tables': 'Berean interlinear tables',
+                'ult-ust': 'unfoldingWord Literal Text', 'dockview': 'dockview',
+                'kougo-align': None}  # the draft word links: described in SOURCES.md and on the workspace's own banner
+        for row in ns['SOURCES']:
+            self.assertIn(row['id'], ROWS, 'a workspace source with no row on the sources page: ' + row['name'])
+            if ROWS[row['id']]:
+                self.assertIn(ROWS[row['id']], s, row['id'])
+        for lib in os.listdir(os.path.join(ROOT, 'frontends', 'vendor')) + os.listdir(os.path.join(ROOT, 'frontends', 'workspace', 'vendor')):
+            if os.path.isdir(os.path.join(ROOT, 'frontends', 'vendor', lib)) or os.path.isdir(os.path.join(ROOT, 'frontends', 'workspace', 'vendor', lib)):
+                self.assertIn(lib.lower(), s.lower(), 'a vendored library with no row on the sources page: ' + lib)
+        self.assertIn('hebrew-transliteration', s)
+        # a copy of a library on the site keeps its licence notice beside it
+        for f in ('learn/wanakana.LICENSE.txt', 'learn/fsrs.LICENSE.txt', 'gospel-japanese/wanakana.LICENSE.txt'):
+            self.assertTrue(os.path.exists(os.path.join(SITE, f)), f)
+
     def test_footer_links_to_the_html_sources_page(self):
         for t in TOOLS:
             self.assertIn('href="../sources/"', page(t), t)
