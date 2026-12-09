@@ -12,7 +12,7 @@
     words: { en: 'Words to learn', ja: '覚える言葉' }, hear: { en: 'What a Japanese listener hears', ja: '日本語で聞くと' },
     none: { en: 'This verse has no card yet. Verses with a card:', ja: 'この節のカードはまだありません。カードのある節：' },
     off: { en: 'The verse cards could not be loaded.', ja: '節カードを読み込めませんでした。' },
-    draft: { en: 'Draft. No person has checked the pieces, readings and meanings on this card yet.', ja: '下書きです。このカードの区切り、読み、意味は、まだ人が確認していません。' },
+    draft: { en: 'The pieces, readings and meanings on this card are open to correction and feedback.', ja: 'このカードの区切り、読み、意味について、訂正とご意見をいつでも歓迎します。' },
     checked: { en: 'Checked by', ja: '確認した人' },
     src: { en: 'Japanese: Kougo-yaku (public domain), wording unchanged. Readings and meanings were written for this card; the meanings are plain glosses, not a translation. Words behind the pieces: SBLGNT with STEPBible TAGNT, or STEPBible TAHOT (CC BY 4.0).',
       ja: '日本語：口語訳（パブリックドメイン）、本文は変えていません。読みと意味はこのカードのために書いたもので、意味は訳ではなく簡単な語釈です。原語：SBLGNT と STEPBible TAGNT、または STEPBible TAHOT（CC BY 4.0）。' }

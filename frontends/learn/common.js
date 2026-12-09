@@ -6,7 +6,7 @@ window.owsLearn = (function () {
   'use strict';
   var root = document.documentElement, JA = root.classList.contains('owsja');
   var S = {
-    draft: ['Draft', '下書き'], review: ['In review', '確認中'], checked: ['Checked by a person', '人が確認済み'],
+    draft: ['Draft', '下書き'], open: ['Open to correction', '訂正歓迎'], review: ['In review', '確認中'], checked: ['Checked by a person', '人が確認済み'],
     listen: ['Listen', '聞く'], slow: ['Slowly', 'ゆっくり'],
     rec: ['Record yourself', '自分の声を録音する'], stop: ['Stop recording', '録音を止める'], again: ['Record again', 'もう一度録音する'],
     recording: ['Recording. Read it aloud, then stop.', '録音中です。声に出して読み、終わったら止めてください。'],
@@ -24,8 +24,8 @@ window.owsLearn = (function () {
   function B(o) { return o ? o[JA ? 'ja' : 'en'] : ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function stateLabel(st) {
-    var k = st === 'checked' || st === 'review' ? st : 'draft';
-    return '<span class="ows-state' + (k === 'draft' ? '' : ' ows-state-' + k) + '">' + T(k) + '</span>';
+    var k = st === 'checked' || st === 'review' || st === 'open' ? st : 'draft';
+    return '<span class="ows-state' + (k === 'draft' || k === 'open' ? '' : ' ows-state-' + k) + '">' + T(k) + '</span>';
   }
 
   /* ---------- the device's own voice (Web Speech API); the pages work without one. A page with two languages (the
