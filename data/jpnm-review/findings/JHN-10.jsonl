@@ -1,0 +1,2 @@
+{"book":"JHN","chapter":10,"verse":4,"category":"addition","current":"自分の羊をすべて外に出すと","better":"自分の羊を外に出すと","reason":"The Byzantine text reads τα ιδια προβατα εκβαλη (G2398 G4263 G1544) with no παντα (G3956); すべて follows the critical reading τα ιδια παντα.","confidence":"high"}
+{"book":"JHN","chapter":10,"verse":8,"category":"addition","current":"私より前に来た者は皆","better":"来た者は皆","reason":"GRK has παντες οσοι ηλθον (G3956 G3745 G2064) with no προ εμου (G4253 G1473); 私より前に has no basis in the Byzantine text. WEB likewise has only 'All who came'.","confidence":"high"}

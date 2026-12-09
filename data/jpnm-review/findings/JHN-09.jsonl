@@ -1,0 +1,3 @@
+{"book":"JHN","chapter":9,"verse":15,"category":"omission","current":"どのようにして見えるようになったのかを彼に尋ねた。","better":"どのようにして見えるようになったのかを再び彼に尋ねた。","reason":"παλιν (G3825), again, is untranslated; もまた renders only και (G2532).","confidence":"medium"}
+{"book":"JHN","chapter":9,"verse":19,"category":"omission","current":"あなたがたが言っている息子か。","better":"あなたがたが言っている、あなたがたの息子か。","reason":"ο υιος υμων (G5207 G4771), 'your son', loses υμων, which is the point of the question to the parents.","confidence":"medium"}
+{"book":"JHN","chapter":9,"verse":27,"category":"mistranslation","current":"あなたがたもあの方の弟子になりたいのではありませんか。","better":"まさか、あなたがたもあの方の弟子になりたいのではないでしょう。","reason":"μη (G3361) marks a question expecting the answer no, but ではありませんか expects yes.","confidence":"medium"}
