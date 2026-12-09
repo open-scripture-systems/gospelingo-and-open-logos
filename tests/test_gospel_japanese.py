@@ -70,7 +70,7 @@ class TestLessons(unittest.TestCase):
         s = open(f, encoding='utf8').read()
         self.assertNotIn('__LESSONS__', s); self.assertNotIn('__PRONOUNCE__', s)
         self.assertIn('data-ows-control="big"', s); self.assertIn('data-lang="ja"', s)
-        self.assertIn('Draft. The phrases', s)
+        self.assertIn('The phrases, romaji and notes were reviewed by the maintainer', s)  # the draft label came off on 2026-12-09
         self.assertTrue(os.path.exists(os.path.join(ROOT, 'site', 'gospel-japanese', 'wanakana.min.js')))
 
 
