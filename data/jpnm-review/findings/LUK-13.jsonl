@@ -1,0 +1,2 @@
+{"book":"LUK","chapter":13,"verse":24,"category":"mistranslation","current":"「狭い戸口から入るよう力を尽くしなさい。","better":"「狭い門から入るよう力を尽くしなさい。","reason":"The Byzantine text has πυλης (G4439), 'gate'; 戸口 renders the critical θυρας (G2374), 'door'.","confidence":"high"}
+{"book":"LUK","chapter":13,"verse":27,"category":"omission","current":"しかし主人は言う。『おまえたちがどこの者か知らない。","better":"しかし主人は言う。『あなたがたに言う。おまえたちがどこの者か知らない。","reason":"λεγω υμιν (G3004 G4771), 'I tell you', is untranslated.","confidence":"medium"}

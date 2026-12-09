@@ -1,0 +1,2 @@
+{"book":"LUK","chapter":9,"verse":14,"category":"addition","current":"五十人ほどずつ","better":"五十人ずつ","reason":"The Byzantine text reads ανα πεντηκοντα (G303 G4004) with no ωσει (G5616), 'about'; 'ほど' follows the critical text, which adds ωσει.","confidence":"high"}
+{"book":"LUK","chapter":9,"verse":48,"category":"mistranslation","current":"偉大だからである。","better":"偉大な者となるからである。","reason":"The Byzantine text has the future εσται (G1510) μεγας (G3173), 'will be great'; the present 'is great' follows the critical εστιν.","confidence":"high"}

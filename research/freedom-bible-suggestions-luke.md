@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 13 (high 5, medium 8, check-with-a-native-reader 0). Chapters covered: 1, 2, 3, 5, 6, 7, 8.
+Rows: 29 (high 15, medium 14, check-with-a-native-reader 0). Chapters covered: 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16.
 
 ## Luke 1
 
@@ -59,3 +59,59 @@ Rows: 13 (high 5, medium 8, check-with-a-native-reader 0). Chapters covered: 1, 
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
 | jpnm | Luke | 8 | 45 | ペテロと一緒にいた者たちが言った。 | ペテロと、彼と一緒にいた者たちが言った。 | ειπεν ο πετρος και οι μετ αυτου (G4074 G3326) makes Peter one of the speakers; ペテロと一緒にいた者たち reads as 'those who were with Peter' and drops Peter as a speaker. | medium |
+
+## Luke 9
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 9 | 14 | 五十人ほどずつ | 五十人ずつ | The Byzantine text reads ανα πεντηκοντα (G303 G4004) with no ωσει (G5616), 'about'; 'ほど' follows the critical text, which adds ωσει. | high |
+| jpnm | Luke | 9 | 48 | 偉大だからである。 | 偉大な者となるからである。 | The Byzantine text has the future εσται (G1510) μεγας (G3173), 'will be great'; the present 'is great' follows the critical εστιν. | high |
+
+## Luke 10
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 10 | 11 | 足についたあなたがたの町のちりさえ | 私たちについたあなたがたの町のちりさえ | The Byzantine text reads τον κολληθεντα ημιν (G2853 G1473), 'that clings to us', with no εις τους ποδας (G4228); 'on the feet' follows the critical text and ημιν is untranslated. | high |
+| jpnm | Luke | 10 | 21 | 聖霊によって喜びにあふれて | 霊において喜びにあふれて | The Byzantine text has τω πνευματι (G4151) without αγιω (G40); 'Holy Spirit' follows the critical text, which adds τω αγιω. | high |
+
+## Luke 11
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 11 | 29 | この世代は悪い世代である。 | この世代は悪い。 | The Byzantine text reads η γενεα αυτη πονηρα εστιν (G1074 G4190), 'this generation is evil'; the repeated 世代 follows the critical text, which adds a second γενεα. | medium |
+
+## Luke 12
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 12 | 15 | あらゆる貪欲から身を守りなさい。 | 貪欲から身を守りなさい。 | The Byzantine text reads απο της πλεονεξιας (G4124), 'from covetousness'; あらゆる renders the critical πασης (G3956), absent in GRK. | high |
+| jpnm | Luke | 12 | 31 | これらのものも加えて与えられる。 | これらのものはすべて加えて与えられる。 | The Byzantine text reads ταυτα παντα (G3778 G3956), 'all these things'; παντα is untranslated, following the critical text which omits it. | medium |
+| jpnm | Luke | 12 | 59 | あなたがたに告げる。 | あなたに告げる。 | λεγω σοι (G4671) is singular, continuing the singular 'you' of verse 58 (σου, σε), not plural. | medium |
+
+## Luke 13
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 13 | 24 | 「狭い戸口から入るよう力を尽くしなさい。 | 「狭い門から入るよう力を尽くしなさい。 | The Byzantine text has πυλης (G4439), 'gate'; 戸口 renders the critical θυρας (G2374), 'door'. | high |
+| jpnm | Luke | 13 | 27 | しかし主人は言う。『おまえたちがどこの者か知らない。 | しかし主人は言う。『あなたがたに言う。おまえたちがどこの者か知らない。 | λεγω υμιν (G3004 G4771), 'I tell you', is untranslated. | medium |
+
+## Luke 14
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 14 | 10 | 同席するすべての人の前で誉れを受ける。 | 同席する人々の前で誉れを受ける。 | The Byzantine text reads ενωπιον των συνανακειμενων σοι (G1799 G4873) without παντων (G3956); 'all' follows the critical text. | high |
+
+## Luke 15
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 15 | 17 | 私はここで飢え死にしようとしている。 | 私は飢え死にしようとしている。 | The Byzantine text reads εγω δε λιμω απολλυμαι (G1473 G3042 G622) with no ωδε (G5602); 'here' follows the critical text. | high |
+| jpnm | Luke | 15 | 22 | 一番良い衣を急いで持って来て着せ、 | 一番良い衣を持って来て着せ、 | The Byzantine text has εξενεγκατε (G1627) without ταχυ (G5035); 'quickly' follows the critical text. | high |
+| jpnm | Luke | 15 | 30 | あなたの財産を娼婦たちと食いつぶした息子が帰って来ると | あなたの財産を娼婦たちと食いつぶしたあなたのこの息子が帰って来ると | ο υιος σου ουτος (G5207 G4771 G3778), 'this son of yours', is rendered only as 'the son'; the elder brother's distancing 'your ... this' is lost. | medium |
+
+## Luke 16
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | Luke | 16 | 9 | そうすれば、それが尽きた時、 | そうすれば、あなたがたの命が尽きた時、 | The Byzantine text has the second person plural εκλιπητε (G1587), 'when you fail'; 'when it (the wealth) fails' follows the critical third singular εκλιπη. | high |
+| jpnm | Luke | 16 | 15 | 神は心を知っておられる。 | 神はあなたがたの心を知っておられる。 | τας καρδιας υμων (G2588 G4771), 'your hearts', is rendered without υμων. | medium |
