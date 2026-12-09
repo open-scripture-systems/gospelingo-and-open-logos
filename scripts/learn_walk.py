@@ -282,9 +282,8 @@ def run(lang, width):
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
         if not v or 'phrase:konnichiwa' not in v or 'Understandable but stiff' not in v or 'test comment' not in v: note(tag, 'verifier mark not in the feedback panel: %r' % v)
         n = page.locator('.lc-item').count()
-        n_more = page.evaluate("() => { const c = JSON.parse(document.getElementById('lc-data').textContent).courses || {}; return Object.keys(c).length; }")  # the other courses' items follow the Japanese ones
-        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.length")
-        if n != n_all or (not n_more and n != n_jp): note(tag, 'verifier lists %d items, expected %d' % (n, n_all))
+        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.length")  # the Japanese items, then every other course's
+        if n != n_all or n < n_jp: note(tag, 'verifier lists %d items, expected %d' % (n, n_all))
         txt = page.inner_text('body')
         if '__' in txt: note(tag, 'visible text has a placeholder left')
         if lang == 'ja':
