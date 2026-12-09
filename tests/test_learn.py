@@ -494,7 +494,15 @@ class TestOpenCourses(unittest.TestCase):
         for code, name in (('es', 'spa'), ('zh', 'cmn')):
             X = json.loads(read('frontends', 'learn', 'text-%s.json' % name))
             self.assertEqual(X['licence'], 'Public domain')
-            self.assertTrue(X['source_url'].startswith('https://ebible.org/Scriptures/') and X['licence_url'].startswith('https://ebible.org/details.php?id=' + X['ebible_id']))
+            if code == 'es':
+                self.assertTrue(X['source_url'].startswith('https://ebible.org/Scriptures/') and X['licence_url'].startswith('https://ebible.org/details.php?id=' + X['ebible_id']))
+            else:  # the 1919 Chinese Union Version from Wikisource: simplified by OpenCC, the 1919 comma written as today's, no word changed
+                from_trad = X['traditional']['verses']
+                self.assertTrue(X['source_url'].startswith('https://zh.wikisource.org/wiki/') and X['source_revision'] and 'OpenCC' in X['changes'])
+                self.assertNotIn('ebible_id', X)
+                self.assertIn('不至', X['verses']['Jhn.3.16'])   # the wording of 1919
+                self.assertNotIn('不致', X['verses']['Jhn.3.16'])  # not the 1988 edition's
+                self.assertEqual([len(re.findall('[%s-%s]' % (chr(0x4E00), chr(0x9FFF)), from_trad[r])) for r in sorted(from_trad)], [30, 28])  # as many characters as the simplified verses
             for v in self.C[code]['verses']:
                 self.assertEqual(v['text'], X['verses'][v['ref']], v['ref'])  # read from the file, never typed
                 self.assertEqual(self.C[code]['join'].join(p['text'] for p in v['pieces']), v['text'], v['ref'])  # the pieces are the verse
@@ -517,7 +525,7 @@ class TestOpenCourses(unittest.TestCase):
             self.assertIn(needle, CHECK, needle)
         for page, words in ((read('frontends', 'home', 'sources.html'), ('Reina-Valera 1909', 'Chinese Union Version', 'machine draft that no native Spanish speaker has checked', 'machine draft that no native Chinese speaker has checked')),
                             (read('README.md'), ('Spanish and Mandarin Chinese are machine drafts that no native speaker has checked yet',)),
-                            (read('NOTICE.md'), ('spaRV1909', 'cmn-cu89s', 'pypinyin', 'CC-CEDICT'))):
+                            (read('NOTICE.md'), ('spaRV1909', 'zh.wikisource.org', 'OpenCC', 'pypinyin', 'CC-CEDICT'))):
             for w in words:
                 self.assertIn(w, page, w)
 

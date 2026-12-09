@@ -144,8 +144,9 @@ Urdu chosen was not run.
 **Nothing in either unit has been seen by a native speaker.** They are machine drafts (`spanish-unit1.json`, `chinese-unit1.json`),
 in the shape of the Urdu unit, and every screen says so in English or Japanese and in the course's own language. The review page
 for each is `/learn/check/?course=es` and `/learn/check/?course=zh`. The Bible text is not typed: John 3:16-17 was taken
-unchanged from eBible.org (`text-spa.json`: Reina-Valera 1909; `text-cmn.json`: Chinese Union Version, simplified), with the
-address and the licence line recorded in each file and in NOTICE.md.
+from a public-domain text (`text-spa.json`: Reina-Valera 1909 from eBible.org, unchanged; `text-cmn.json`: the Chinese Union
+Version of 1919 from Chinese Wikisource, changed to simplified characters by OpenCC, with the 1919 comma written as today's
+comma and no word changed), with the address and the licence recorded in each file and in NOTICE.md.
 
 Spanish, for a native speaker to check first:
 
@@ -163,9 +164,11 @@ Mandarin Chinese, for a native reader to check first:
 - **Pinyin**: made with pypinyin, then four readings changed by hand: 差 as chāi, 子 in 独生子 as zǐ, 一 in 一切 as yí and
   不 in 不致 as bú (written as spoken, not as in a dictionary). 因为 is yīn wèi, 儿子 is ér zi.
 - **Where the verses are cut** (甚至 | 将他的独生子 | 赐给他们; 不是要 | 定世人的罪 | 乃是要) and the English of 将, 叫 and 不致.
-- **The edition**: eBible.org's simplified file prints 神 with a wide space before it and titles itself the edition with new
-  punctuation; its traditional file is the 上帝 edition, with one more character in each verse, so traditional characters are
-  not offered yet.
+- **The edition**: since 2026-12-09 the text is the 1919 wording from Wikisource (神 edition, a wide space before 神; "不至灭亡",
+  where the 1988 edition with new punctuation reads "不致灭亡"). The first build used eBible.org's file, which turned out to be
+  the 1988 edition, whose public-domain status is disputed; it is no longer used. The simplified characters were made by a
+  computer (OpenCC) from Wikisource's traditional text, and the commas are today's, not those of 1919: a reader should check
+  that the conversion left every character right (为, 赐, 独, 灭, 儿). Traditional characters are in the file, not offered yet.
 - **A token is one character**, with the mark after it kept on it, so a blank in "fill the gap" takes its comma with it.
 - **The safety note** of the verifier page is shown for Chinese items too, as for Urdu.
 

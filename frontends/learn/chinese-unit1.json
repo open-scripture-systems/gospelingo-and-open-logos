@@ -2,8 +2,8 @@
  "_readme": [
   "MACHINE DRAFT. NO CHINESE READER HAS SEEN ANY OF THIS FILE.",
   "Mandarin Chinese Reading unit 1 of the learning app (frontends/learn), John 3:16 to 17. Made to be read by scripts/learn_pack.py in the same way as urdu-unit1.json. Every screen made from it must say that it is a draft and that no Chinese reader has checked it.",
-  "What is NOT in this file: the Bible text. The verses are in text-cmn.json, taken unchanged from the eBible.org edition of the Chinese Union Version in simplified characters (cmn-cu89s, public domain). This file points at the characters of a verse by number, so nothing of the verses is typed here and nothing can be mistyped.",
-  "The token rule (\"tokens\": \"chars\"): a token is ONE Chinese character. Every punctuation mark and every space (the edition prints a wide space before the word for God) is attached to the END of the character before it. An opening quote mark, and anything between it and the next character, is attached to the START of the character after it. So the number of tokens of a verse is the number of Chinese characters in it: 30 in John 3:16 and 28 in John 3:17. Numbers in \"at\" count tokens from 1, and both ends are included.",
+  "What is NOT in this file: the Bible text. The verses are in text-cmn.json: the Chinese Union Version of 1919 (public domain) as Wikisource gives it, with the characters changed to simplified ones by OpenCC and the 1919 comma mark written as today's comma; no word is changed. This file points at the characters of a verse by number, so nothing of the verses is typed here and nothing can be mistyped.",
+  "The token rule (\"tokens\": \"chars\"): a token is ONE Chinese character. Every punctuation mark and every space (the edition prints a wide space before the word for God) is attached to the END of the character before it. An opening quote mark, and anything between it and the next character, is attached to the START of the character after it (so is the wide space at the start of John 3:16). So the number of tokens of a verse is the number of Chinese characters in it: 30 in John 3:16 and 28 in John 3:17. Numbers in \"at\" count tokens from 1, and both ends are included.",
   "What IS in this file, all of it made by a computer and unchecked: where each verse is cut into pieces (a count of tokens for each piece) and the English meaning of each piece; the pinyin line (one syllable for each token, in order); the word list with English meanings; the lessons; the short notes on Chinese writing (the only Chinese characters typed here are the single characters of those notes, the tone-mark samples and the Chinese sentence in draft_note).",
   "The numbers fit the simplified edition only. The traditional edition in text-cmn.json prints a two-character word for God, so its tokens are numbered differently.",
   "Pinyin: made with pypinyin 0.55.0 (MIT) and then changed by the computer in four places (see 'roman'). The tones of 一 and 不 are written as they are said in the sentence. No reader has checked any of it.",
@@ -12,7 +12,7 @@
  ],
  "state": "draft",
  "text": "cmn",
- "source": "cmn-cu89s",
+ "source": "zhwikisource-cuv1919",
  "tokens": "chars",
  "language": {
   "code": "zh",
@@ -28,11 +28,11 @@
  },
  "bible": {
   "id": "cuv",
-  "version": "Chinese Union Version",
+  "version": "Chinese Union Version (1919)",
   "year": "1919",
   "note": {"en": "The classic Protestant Chinese Bible, in the public domain. Its style is older than everyday speech. The word helps here are a machine draft that no Chinese reader has checked.", "ja": "プロテスタント教会で長く読まれてきた中国語聖書で、パブリックドメインです。文体は日常の話しことばより古いものです。ここでのことばの手引きは機械による下書きで、中国語を読める人の確認を受けていません。"},
-  "others": {"en": "Newer Chinese Bibles are under copyright and are not used here. Traditional characters are not offered yet.", "ja": "新しい中国語聖書は著作権で保護されているため、ここでは使っていません。繁体字はまだ用意していません。"},
-  "changes": {"en": "Changes made here, which are ours and not the translators': the verse is cut into pieces, a word is left blank in some exercises, footnotes are left out, and a line of pinyin, made by a computer, is shown beside the text. The wording itself is not changed.", "ja": "ここで加えた変更（翻訳者ではなく私たちによるもの）：節を区切りに分け、一部の練習でことばを空欄にし、脚注を省き、コンピュータで作ったピンインの行を本文のそばに表示しています。本文のことば自体は変えていません。"}
+  "others": {"en": "Newer Chinese Bibles, and the 1988 edition of this one with new punctuation, are not used here. Traditional characters are not offered yet.", "ja": "新しい中国語聖書と、この聖書の1988年の新標点版は、ここでは使っていません。繁体字はまだ用意していません。"},
+  "changes": {"en": "Changes made here, which are ours and not the translators': the characters are changed from traditional to simplified ones by a computer (OpenCC), the comma mark of 1919 is written as today's comma, the verse is cut into pieces, a word is left blank in some exercises, a footnote is left out, and a line of pinyin, made by a computer, is shown beside the text. No word is changed.", "ja": "ここで加えた変更（翻訳者ではなく私たちによるもの）：繁体字をコンピュータ（OpenCC）で簡体字に変え、1919年の読点を今の読点で書き、節を区切りに分け、一部の練習でことばを空欄にし、脚注を省き、コンピュータで作ったピンインの行を本文のそばに表示しています。ことばは変えていません。"}
  },
  "roman": {
   "name": {"en": "Hanyu Pinyin", "ja": "ピンイン（漢語拼音）"},
