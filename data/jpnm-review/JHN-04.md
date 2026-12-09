@@ -306,7 +306,7 @@ WEB: Jesus said to him, “Go your way. Your son lives.” The man believed the 
 GRK: ηδη 2235 {ADV} δε 1161 {CONJ} αυτου 846 {P-GSM} καταβαινοντος 2597 {V-PAP-GSM} οι 3588 {T-NPM} δουλοι 1401 {N-NPM} αυτου 846 {P-GSM} απηντησαν 528 {V-AAI-3P} αυτω 846 {P-DSM} και 2532 {CONJ} απηγγειλαν 518 {V-AAI-3P} λεγοντες 3004 {V-PAP-NPM} οτι 3754 {CONJ} ο 3588 {T-NSM} παις 3816 {N-NSM} σου 4771 {P-2GS} ζη 2198 {V-PAI-3S}
 JPNM: 彼が下って行く途中、召使いたちが迎えに来て、「お子さんは生きています」と知らせた。
 KOUGO: その下って行く途中、僕たちが彼に出会い、その子が助かったことを告げた。
-WEB: As he was going down, his servants met him and reported, saying “Your child lives!”
+WEB: As he was going down, his servants met him and reported, saying, “Your child lives!”
 
 ## JHN 4:52
 GRK: επυθετο 4441 {V-2ADI-3S} ουν 3767 {CONJ} παρ 3844 {PREP} αυτων 846 {P-GPM} την 3588 {T-ASF} ωραν 5610 {N-ASF} εν 1722 {PREP} η 3739 {R-DSF} κομψοτερον 2866 {ADV-C} εσχεν 2192 {V-2AAI-3S} και 2532 {CONJ} ειπον 3004 {V-2AAI-3P} αυτω 846 {P-DSM} οτι 3754 {CONJ} χθες 5504 {ADV} ωραν 5610 {N-ASF} εβδομην 1442 {A-ASF} αφηκεν 863 {V-AAI-3S} αυτον 846 {P-ASM} ο 3588 {T-NSM} πυρετος 4446 {N-NSM}
