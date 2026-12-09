@@ -10,8 +10,8 @@ noindex and carries a staging bar. Stage records the commit and the flags it ran
 dirty tree, from another commit, or with other flags, so what Kentaro saw on staging is what goes live.
 
 OWS_WORKSPACE=no releases fixes to the pages that are already public and leaves the workspace out.
-The machine alignment is in the workspace by default, labelled as a draft (the page starts with the banner on);
-OWS_DRAFT=0 leaves it out. OWS_JA=bungo publishes the workspace with the Bungo-yaku (1917) as its Japanese
+The machine alignment is in the workspace, labelled as a draft and off until the reader turns it on (Kentaro,
+2026-11-17 card 17 A, and 2026-12-09: "make it clear those are drafts and need review"); OWS_DRAFT=0 leaves it out. OWS_JA=bungo publishes the workspace with the Bungo-yaku (1917) as its Japanese
 text and no Kougo-yaku at all (and so no alignment either).
 """
 import json, os, re, shutil, subprocess, sys, tempfile, time
@@ -248,7 +248,8 @@ def main():
     if not dry and not stage:
         check_staged(src)
     # Kentaro chose on 2026-11-17 (card 17, A) to publish the draft links labelled, so a release keeps them unless OWS_DRAFT=0;
-    # a release without them would replace the live workspace and drop them silently.
+    # a release without them would replace the live workspace and drop them silently. They are off until the reader
+    # turns them on (site_parts.build_workspace), and the banner then says they are an unchecked machine draft.
     draft = [] if os.environ.get('OWS_DRAFT') == '0' else ['--draft']
     for t in filter(None, os.environ.get('OWS_WITH', '').split(',')):  # held texts Kentaro approved, e.g. OWS_WITH=denmo
         draft += ['--with', t]

@@ -617,7 +617,7 @@ class LatinSearchTests(unittest.TestCase):
         self.assertEqual(m['commentaries'], {})
         self.assertEqual(m['alignment']['status'], 'unverified')
         if m['alignment']['present']:  # the machine alignment may only be there with the draft banner on from the start
-            self.assertEqual(m['alignment']['default'], 'on')
+            self.assertEqual(m['alignment']['default'], 'off')  # there, labelled, and off until the reader turns it on
         else:
             self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'align')))
         with open(os.path.join(SITE, 'ja', 'workspace', 'index.html'), encoding='utf8') as f:

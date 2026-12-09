@@ -335,7 +335,14 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     left = {v['source'] for v in m['commentaries'].values()} | (set() if draft else {'kougo-align'})
     m['commentaries'] = {}
     m['sources'] = [s for s in m['sources'] if s['id'] not in left]
-    m['alignment'] = {'status': 'unverified', 'present': draft, 'default': 'on' if draft else 'off'}
+    # present, but off until the reader turns it on (site audit 2026-12-09; Kentaro: "make it clear those are drafts")
+    m['alignment'] = {'status': 'unverified', 'present': draft, 'default': 'off'}
+    # The alignment's source row, as decided (it is written here too, so a build from older workspace data says the same)
+    for row in m.get('sources', []):
+        if row.get('id') == 'kougo-align':
+            row['used'] = 'Off until the reader turns it on. Japanese rendering of each Greek word, shown with a machine-draft banner'
+            row['license'] = ('Machine draft that no person has checked. Shown labelled as a draft that needs review '
+                              '(Kentaro, 2026-11-17); not released under a licence and not for reuse.')
     m['ja'] = ja
     for src in m['sources']:
         if src['id'] == 'kougo':  # the open question is stated wherever the text is shown
