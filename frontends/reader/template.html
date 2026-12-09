@@ -64,6 +64,12 @@ select:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible
 .detail .lexline:empty { display: none; }
 .detail .lexline .lab { font: 600 12px var(--mono); color: var(--ink-2); margin-right: 4px; }
 .detail .cite { margin: 10px 0 0; font-size: 14px; }
+.detail .yved { margin: 10px 0 0; font-size: 14px; }
+.detail .yved button { font: inherit; color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
+.detail .yved .yv-ref { font: 600 12px var(--mono); color: var(--ink-2); margin: 10px 0 2px; }
+.detail .yved .yv-passage { font-family: var(--greek); font-size: 17px; line-height: 1.6; }
+.detail .yved .yv-attribution { font-size: 14px; color: var(--ink-2); margin: 4px 0 0; }
+.detail .yved .yv-link { color: var(--accent); }
 .detail .cite button { font: inherit; color: var(--accent); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
 .detail .cite [role="status"] { color: var(--ink-2); margin-left: 6px; }
 .hint { margin: 0; font-size: 14px; color: var(--ink-2); }
@@ -185,11 +191,28 @@ function showWord(btn) {
     lexAt.insertAdjacentHTML('beforebegin', '<p class="lexline" id="lexline" lang="en"></p>');
     lexBrief(w[4]).then(x => { const el = $('lexline'); if (x && el && last === btn) el.innerHTML = `<span class="lab">${esc(x.src)}</span>${esc(x.sense)}`; });
   }
+  // Other Greek editions of this verse (run-time text from the YouVersion Platform, shown unaltered with its
+  // attribution), only behind ?yv=1 while the key wiring is new and only when the deploy filled the key
+  if (!he && YVON && window.YV && YV.provider) {
+    d.insertAdjacentHTML('beforeend', `<div class="yved"><button type="button" id="yvbtn">Show this verse in other Greek editions</button><div id="yvout" aria-live="polite"></div></div>`);
+    $('yvbtn').onclick = () => {
+      const out = $('yvout'), usfm = `${cur.b.toUpperCase()}.${cur.c}.${btn.dataset.v}`;
+      $('yvbtn').hidden = true; out.innerHTML = '';
+      (YV.versions || []).forEach(v => { const box = document.createElement('div'); out.appendChild(box);
+        YV.render(box, v.id, usfm).catch(() => { box.textContent = 'This edition could not be loaded.'; }); });
+    };
+  }
   d.insertAdjacentHTML('beforeend', `<p class="cite"><button type="button" id="copyv" data-v="${btn.dataset.v}">Copy this verse (BSB) with its reference and link</button><span role="status" id="copied"></span></p>`);
   $('copyv').onclick = () => copyVerse(+$('copyv').dataset.v);
   $('close').onclick = closeDetail;
 }
 
+// YouVersion Platform scripts (../yv/yv.js, its approved versions and the deploy-filled config), loaded only with ?yv=1
+const YVON = /[?&]yv=1\b/.test(location.search);
+if (YVON) {
+  const add = src => new Promise(ok => { const sc = document.createElement('script'); sc.src = src; sc.onload = sc.onerror = ok; document.head.appendChild(sc); });
+  add('../yv/yv.js').then(() => add('../yv/config.js')).then(() => window.YV && fetch('../yv/versions.json').then(r => r.json()).then(c => { YV.versions = c.versions; }).catch(() => {}));
+}
 // The first sense in an Abbott-Smith entry is its second bold phrase (the first is the headword). None when it is Greek.
 const LEXB = {};
 function lexBrief(k) {

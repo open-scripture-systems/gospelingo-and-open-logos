@@ -861,7 +861,9 @@
   "Brown-Driver-Briggs, in English, transcription not yet checked by Open Scriptures": "Brown-Driver-Briggs（英語のまま）、Open Scriptures による書き起こしの確認はまだです",
   "Open Scriptures Hebrew Lexicon, Brown-Driver-Briggs": "Open Scriptures Hebrew Lexicon（Brown-Driver-Briggs）",
   "The lexicon entry for each Hebrew word in Hebrew Word Study: Brown, Driver and Briggs, A Hebrew and English Lexicon of the Old Testament (1906, public domain), as transcribed by the Open Scriptures Hebrew Bible Project (a work in progress). Changed here: the markup is simplified, and references link to the reader.": "Hebrew Word Study でヘブライ語の各語に添える辞書の項目：Brown、Driver、Briggs『A Hebrew and English Lexicon of the Old Testament』（1906 年、パブリックドメイン）を、Open Scriptures Hebrew Bible Project が書き起こしたもの（作業中）。ここでの変更：書式を簡単にし、箇所を聖書リーダーへのリンクにしました。",
-  "Hebrew Word Study now shows a lexicon entry for almost every word of the Old Testament: Brown-Driver-Briggs (1906), from the Open Scriptures Hebrew Lexicon. Most entries are still being transcribed by Open Scriptures, and the page says so above each one that is not yet checked.": "ヘブライ語の Word Study に、旧約聖書のほぼすべての語の辞書の項目を加えました。Brown-Driver-Briggs（1906 年）を Open Scriptures Hebrew Lexicon から載せています。多くの項目は Open Scriptures がまだ書き起こしの途中で、確認がまだの項目にはその旨を上に表示しています。"
+  "Hebrew Word Study now shows a lexicon entry for almost every word of the Old Testament: Brown-Driver-Briggs (1906), from the Open Scriptures Hebrew Lexicon. Most entries are still being transcribed by Open Scriptures, and the page says so above each one that is not yet checked.": "ヘブライ語の Word Study に、旧約聖書のほぼすべての語の辞書の項目を加えました。Brown-Driver-Briggs（1906 年）を Open Scriptures Hebrew Lexicon から載せています。多くの項目は Open Scriptures がまだ書き起こしの途中で、確認がまだの項目にはその旨を上に表示しています。",
+  "Show this verse in other Greek editions": "この節をほかのギリシア語の版で見る",
+  "This edition could not be loaded.": "この版を読み込めませんでした。"
  },
  "patterns": [
   [
