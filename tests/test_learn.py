@@ -619,7 +619,7 @@ class TestUrdu(unittest.TestCase):
         for needle in ('cut into pieces', 'left blank', 'Roman letters', 'wording itself is not changed', 'Not a product of Biblica'):
             self.assertIn(needle, b['changes']['en'])  # our changes, said plainly
         self.assertIn("foot(st.check) + (UR || o.verse ? creditLine() : '');", APP)        # under every step of a lesson (Urdu has only Reading)
-        self.assertIn("creditFull() + endButtons('#reading')", APP)  # the whole credit and the changes at the end of a lesson
+        self.assertIn("creditFull() + endButtons('#reading', true)", APP)  # the whole credit and the changes at the end of a lesson
         self.assertIn("creditLine() + meterNone()", APP)             # on the list of lessons
         self.assertIn("(ur ? creditLine() + C.sayButtons(vcU, it.text)", CHECK)  # on every Urdu item of the verifier page
         fn = APP[APP.index('  function creditLine() {'):APP.index('  function creditFull() {')]
