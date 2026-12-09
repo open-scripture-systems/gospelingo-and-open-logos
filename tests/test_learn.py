@@ -76,10 +76,12 @@ class TestData(unittest.TestCase):
             self.assertEqual(v['text'], ''.join(s[0] for s in segs), v['ref'])
 
     def test_no_page_says_the_verses_are_checked(self):
-        # the About note names the Freedom Bible, says its wording is unchanged and that the computer's word helps are unchecked
+        # the About note names the Freedom Bible, says its wording is unchanged, that the computer's word helps were reviewed by the
+        # maintainer, and that correction is always welcome (Kentaro, 2026-12-09: draft labels off where he checked)
         self.assertIn('The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged.', APP)
         self.assertIn('聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。', APP)
-        self.assertIn('were made by a computer, and no one has checked them yet', APP)
+        self.assertIn("made with a computer\'s help and reviewed by the maintainer", APP)
+        self.assertIn('always open to correction and feedback', APP)
         self.assertNotIn('聖句は口語訳（1954/1955年）で、言葉は変えていません', APP)  # the About note no longer says the verses are from the Kougo-yaku
         for src in (APP, CHECK, json.dumps(DATA, ensure_ascii=False), json.dumps(JCARDS, ensure_ascii=False), read('scripts', 'learn_pack.py').split('def state(')[0].split('BIBLES = [')[1]):
             for claim in ('are checked by a person', 'checked piece by piece', '人が確認済みです', '人が確かめた'):
@@ -455,10 +457,11 @@ class TestUrduSaysWhatItIs(unittest.TestCase):
         flag = APP[APP.index('  function urFlag() {'):]
         flag = flag[:flag.index('\n')]
         self.assertIn("C.stateLabel('draft')", flag)
+        self.assertIn("function jo(st) { return !UR && st === 'draft' ? 'open' : st; }", APP)  # Urdu keeps Draft; Japanese shows open to correction
         self.assertIn("T('urNoReader')", flag)
         views = {  # the view, and the line of the app that draws its top
             'every lesson step': "T('step') + ' ' + n + ' ' + T('of') + ' ' + total + '</p>' + (UR ? urFlag() : '') +",
-            'under every lesson step': "C.stateLabel(c.state) + (UR ? ' <span class=\"lr-muted\">' + T('urNoReader') + '</span>' : '')",
+            'under every lesson step': "C.stateLabel(jo(c.state)) + (UR ? ' <span class=\"lr-muted\">' + T('urNoReader') + '</span>' : '')",
             'the unit list': "h += urFlag() + '<div class=\"ows-draft\" role=\"note\"><p>' + T('urDraft')",
             'the end of a lesson with words': "T('youCanWords') + '</h2>' + urFlag()",
             'the end of the unit': "T('youCanRead') + '</h2>' + urFlag()",
@@ -975,9 +978,9 @@ class TestFreedomBible(unittest.TestCase):
     def test_the_credit_is_on_every_freedom_bible_screen(self):
         p = self.pairs()
         self.assertIn('the Freedom Bible, from eBible.org, public domain', p['jpCredit'][0])
-        self.assertIn('made by a computer (a draft)', p['jpCredit'][0])
+        self.assertIn("made with a computer\\'s help and reviewed by the maintainer", p['jpCredit'][0])
         self.assertIn('フリーダム・バイブル（eBible.org、パブリックドメイン）', p['jpCredit'][1])
-        self.assertIn("if (JM) return '<p class=\"lr-credit lr-small\" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('draft')", APP)
+        self.assertIn("if (JM) return '<p class=\"lr-credit lr-small\" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('open')", APP)
         self.assertIn("(UR || o.verse ? creditLine() : '')", APP)       # every Reading step
         self.assertIn("verse: true, steps: steps", APP)
         self.assertGreaterEqual(APP.count('creditLine()'), 8)            # the Reading list, the Translating list and verse, the end

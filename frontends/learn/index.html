@@ -134,8 +134,8 @@ html.lr-in .lr-chrome { display: none !important; }
   <p class="ows-en">__NAME__ is for American Christians who want to help reach unreached nations. It trains you in a language: to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it. Japanese came first; an Urdu draft followed.</p>
   <p class="ows-ja" lang="ja">__NAME_JA__は、まだ福音が届いていない国々に福音を届ける手伝いをしたい、アメリカのクリスチャンのためのものです。一つの言葉を、聖書を読み、福音について会話し、翻訳と確認を手伝えるようになるまで学びます。最初は日本語で、次にウルドゥー語の下書きができました。</p>
   <div class="ows-draft" role="note">
-    <p class="ows-en">Draft. The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged. How each verse is cut into pieces, the readings, the romaji and the English meanings of the verses were made by a computer, and no one has checked them yet. The exercises are a draft that no one has checked yet. The speaking phrases, their romaji and the notes have not been checked by a native Japanese speaker yet.</p>
-    <p class="ows-ja" lang="ja">下書きです。聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。節の区切り方、読み、ローマ字、聖句の英語の意味はコンピュータで作ったもので、まだ誰も確認していません。練習問題は下書きで、まだ誰も確認していません。会話のフレーズとそのローマ字、説明は、まだ日本語を母語とする人の確認を受けていません。</p>
+    <p class="ows-en">The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged. How each verse is cut into pieces, the readings, the romaji and the English meanings were made with a computer's help and reviewed by the maintainer, as were the exercises and the speaking phrases. We are always open to correction and feedback on all of it: use "Help check this" under any question, or the <a href="./check/">page for people who check the lessons</a>.</p>
+    <p class="ows-ja" lang="ja">聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。節の区切り方、読み、ローマ字、英語の意味はコンピュータの助けを借りて作り、練習問題や会話のフレーズと一緒に、運営者が確認しました。どんなことでも、いつでも訂正とご意見を歓迎します。各問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確認する人のページ</a>からお知らせください。</p>
   </div>
   <p class="ows-en">Free, with no account. Your choices and your progress are kept only in this browser on this device. The voice is the Japanese voice your device already has, so it can sound mechanical. A recording of your own voice stays in the page and is never uploaded. See <a href="../sources/">sources and licences</a>. Anything wrong or unnatural: use "Help check this" under a question, or the <a href="./check/">page for people who check the lessons</a>.</p>
   <p class="ows-ja" lang="ja">無料で、アカウントは不要です。選んだ設定と進み具合は、この端末のこのブラウザにだけ保存されます。音声は端末に入っている日本語の読み上げなので、機械的に聞こえることがあります。自分の声の録音はページの中だけにあり、どこにも送信されません。<a href="../sources/">出典とライセンス</a>をご覧ください。間違いや不自然なところは、問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確かめる方のページ</a>からお知らせください。</p>
@@ -250,7 +250,7 @@ __COMMON__
     /* Translating with the Freedom Bible: a draft that its translator still revises */
     trLedeJ: ['Read a verse piece by piece beside its meaning. If a piece could be said more naturally, write how. The verses are the Freedom Bible, a modern translation that is still a draft: its translator still revises it.', '節を区切りごとに、意味と並べて読みます。もっと自然に言える区切りがあれば、書いてください。聖句はフリーダム・バイブルです。まだ草案の現代訳で、翻訳者がいまも改訂を続けています。'],
     goesJ: ['It goes, with the verse reference, to the people who maintain __NAME__. They check suggestions against the Greek or Hebrew and may pass good ones on to the translator, who chooses what to use.', '節の箇所と一緒に、__NAME_JA__の管理者に届きます。管理者は提案をギリシア語やヘブライ語と照らして確かめ、よいものを翻訳者に伝えることがあります。何を使うかは翻訳者が判断します。'],
-    jpCredit: ['Bible text: the Freedom Bible, from eBible.org, public domain. Shown here cut into pieces, with readings and meanings made by a computer (a draft).', '聖書本文：フリーダム・バイブル（eBible.org、パブリックドメイン）。ここでは区切りに分け、コンピュータで作った読みと意味を添えています（下書き）。'],
+    jpCredit: ['Bible text: the Freedom Bible, from eBible.org, public domain. Shown here cut into pieces, with readings and meanings made with a computer\'s help and reviewed by the maintainer.', '聖書本文：フリーダム・バイブル（eBible.org、パブリックドメイン）。ここでは区切りに分け、コンピュータの助けを借りて作り運営者が確認した読みと意味を添えています。'],
     sources: ['Sources and licences', '出典とライセンス'],
     greek: ['See the Greek or Hebrew behind this verse in Open Logos', 'この節の背後にあるギリシア語・ヘブライ語を、みことば工房で見る'],
     twoM: ['Two measures of this translation', 'この翻訳の二つの見方'], twoMD: ['Side by side, never added into one number.', '並べて示し、一つの数字に足すことはしません。'],
@@ -478,14 +478,15 @@ __COMMON__
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
   }
+  function jo(st) { return !UR && st === 'draft' ? 'open' : st; }  /* Japanese: reviewed by the maintainer, open to correction (2026-12-09); Urdu stays Draft */
   function foot(c) {  /* under every exercise: who has checked it, and the way to the verifier page at this item */
-    return c ? '<p class="lr-foot">' + C.stateLabel(c.state) + (UR ? ' <span class="lr-muted">' + T('urNoReader') + '</span>' : '') + ' <a class="lr-link" href="./check/?item=' + encodeURIComponent(c.id) + '">' + T('helpCheck') + '</a></p>' : '';
+    return c ? '<p class="lr-foot">' + C.stateLabel(jo(c.state)) + (UR ? ' <span class="lr-muted">' + T('urNoReader') + '</span>' : '') + ' <a class="lr-link" href="./check/?item=' + encodeURIComponent(c.id) + '">' + T('helpCheck') + '</a></p>' : '';
   }
   function urFlag() { return '<p class="lr-urflag" data-urflag>' + C.stateLabel('draft') + ' <span>' + T('urNoReader') + '</span></p>'; }  /* Urdu: at the top of every view */
   /* Urdu: the credit of the Bible text and its licence, on every lesson screen, and the note that it is shown with changes */
   function licenceLink() { var b = DATA.bible; return '<a href="' + esc(b.licence_url) + '" rel="license noopener">' + esc(b.licence) + '</a>'; }
   function creditLine() {
-    if (JM) return '<p class="lr-credit lr-small" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('draft') + ' <a href="../sources/">' + T('sources') + '</a></p>';
+    if (JM) return '<p class="lr-credit lr-small" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('open') + ' <a href="../sources/">' + T('sources') + '</a></p>';
     return UR ? '<p class="lr-credit lr-small" data-credit>' + T('credit') + ': ' + esc(B(DATA.bible.credit)) + ' ' + licenceLink() + '. ' + T('changedShort') + ' <a href="#credit">' + T('fullCredit') + '</a></p>' : '';
   }
   function creditFull() {
@@ -567,7 +568,7 @@ __COMMON__
       '<p class="lr-muted">' + T('tracksNote') + '</p><ul class="ows-tracks">' +
       [['1', 'reading', trackState(DATA.reading), '#reading'], ['2', 'speaking', trackState(DATA.speaking), '#speaking', 'urSpeak'], ['3', 'translating', 'draft', '#translating', 'urTrans']].map(function (t, i) {
         if (UR && i) return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[4]) + '</p><p><span class="ows-state">' + T('notMade') + '</span></p></li>';  /* an honest line, no button */
-        return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p><p>' + C.stateLabel(t[2]) + '</p>' +
+        return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p><p>' + C.stateLabel(jo(t[2])) + '</p>' +
                '<a class="ows-btn' + (i === 0 ? ' ows-btn-main' : '') + '" href="' + t[3] + '" aria-label="' + T('open') + ': ' + T(t[1]) + '">' + T('open') + '</a></li>';
       }).join('') + '</ul>' +
       '<h2>' + T('review') + '</h2>' + (d.length ? '<p>' + d.length + T('dueN') + '</p><div class="lr-say"><a class="ows-btn" href="#review">' + T('reviewDue') + '</a></div>' : '<p class="lr-muted">' + T('noneDue') + '</p>') +
@@ -586,7 +587,7 @@ __COMMON__
   /* ---------- a track: its unit and lessons ---------- */
   function row(href, name, sub, st, done, due) {
     return '<li><a class="ows-step' + (due ? ' is-due' : done ? ' is-done' : '') + '" href="' + href + '"><span class="ows-step-mark" aria-hidden="true"></span>' +
-      '<span class="ows-step-text"><b>' + name + '</b><span>' + sub + '</span>' + (st ? C.stateLabel(st) : '') + '</span>' +
+      '<span class="ows-step-text"><b>' + name + '</b><span>' + sub + '</span>' + (st ? C.stateLabel(jo(st)) : '') + '</span>' +
       (due ? '<span class="ows-step-word">' + T('due') + '</span>' : done ? '<span class="ows-step-word">' + T('done') + '</span>' : '') + '</a></li>';
   }
   function backHome() { return '<p><a class="ows-btn" href="#home">' + T('home') + '</a></p>'; }

@@ -323,6 +323,7 @@ TEXT_JS = """<script>
 </script>
 """
 FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
+        + '<p class="a2foot">We are always open to correction and feedback on everything here.</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
         + '<div class="a2foot">' + site_parts.SOCIAL + '</div>'  # where else to find the group: the two marks, on every page
         + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>\n')

@@ -271,8 +271,8 @@ def variant(draft, ja):
     DESCRIBE_JA['workspace'] = ('新約聖書の無料の学習用ワークスペース。%s、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。'
                                 % (('口語訳・文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('・電網聖書（現代語の草稿）' if 'denmo' not in HELD_TEXTS else '') + ('・フリーダム・バイブル（草案）' if 'jpnm' not in HELD_TEXTS else '')))
     en = ('The texts side by side in tiles you can drag: Japanese (%s), the Greek with grammar under each word, '
-          'English translations, a lexicon and Word Study. New Testament. A prototype.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '') + (', and the Freedom Bible, a public domain draft from eBible.org' if 'jpnm' not in HELD_TEXTS else '')))
-    jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。試作です。'
+          'English translations, a lexicon and Word Study. New Testament.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '') + (', and the Freedom Bible, a public domain draft from eBible.org' if 'jpnm' not in HELD_TEXTS else '')))
+    jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。'
           % (('口語訳と文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '') + ('、eBible.org のフリーダム・バイブル（パブリックドメインの草案）' if 'jpnm' not in HELD_TEXTS else '')))
     if draft:
         en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
@@ -365,9 +365,9 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         '<meta property="og:description" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:url" content="%sworkspace/">\n'
         '<meta name="twitter:card" content="summary_large_image">\n<script>try{if(/[?&]lang=ja\\b/.test(location.search)||(!/[?&]lang=en\\b/.test(location.search)&&localStorage.getItem("ows-lang")!=="en"))'
         'document.documentElement.classList.add("owsja")}catch(e){}</script>\n%s'
-        % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace (prototype)', WS_DESCRIBE)))
+        % (TITLE['workspace'][0], WS_DESCRIBE, TITLE['workspace'][0], WS_DESCRIBE, SITE_URL, seo('workspace', 'Study Workspace', WS_DESCRIBE)))
     rep('<meta name="twitter:card" content="summary_large_image">\n', '<meta name="twitter:card" content="summary_large_image">\n' + BRAND_HEAD)
-    rep('<span id="brandName">Open Logos</span> <span>workspace</span>', '<a href="../" class="wsbrand" style="display:inline-flex;align-items:center;gap:8px">' + brand_mark('../', 26, 'osslogo osslogo-ws') + '<span id="brandName">Open Logos</span></a> <span id="brandSub">ワークスペース（試作）</span>')
+    rep('<span id="brandName">Open Logos</span> <span>workspace</span>', '<a href="../" class="wsbrand" style="display:inline-flex;align-items:center;gap:8px">' + brand_mark('../', 26, 'osslogo osslogo-ws') + '<span id="brandName">Open Logos</span></a> <span id="brandSub">ワークスペース</span>')
     # A local run loads the design system through two links (frontends/workspace/tokens.css and components.css point at
     # design/); the site carries both inline, like every other page.
     rep('<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="app.css">',
@@ -405,7 +405,7 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'フリーダム・バイブルの訂正案', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みの理由', 'read': '全体を読む', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'tract': '新しい友だちに渡すカード', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース', 'jpnm-review': 'フリーダム・バイブルの訂正案', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みの理由', 'read': '全体を読む', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'tract': '新しい友だちに渡すカード', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Opening up Scripture, for any language', 'Open Scripture Systems | どの言語の人にも、聖書を開く'),
@@ -427,7 +427,7 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みの理由 | Open Scripture Systems'),
     'revival': ('What history shows about revival | Open Scripture Systems', 'リバイバルの歴史から言えること | Open Scripture Systems'),
     'jpnm-review': ('Freedom Bible Review | Open Scripture Systems', 'フリーダム・バイブルの訂正案 | Open Scripture Systems'),
-    'workspace': ('Study Workspace (prototype) | Open Logos', 'スタディ・ワークスペース（試作） | みことば工房'),
+    'workspace': ('Study Workspace | Open Logos', 'スタディ・ワークスペース | みことば工房'),
 }
 DESCRIBE_JA = {
     'learn': learn_pack.NAME_JA + '：イエス・キリストを指し示す無料の語学コース。ほかの国の言葉で聖書を読み、その言葉を話す友だちと福音について話し、公開されている聖書翻訳の確認を手伝えるように学びます。アカウント不要。下書き。',
@@ -534,7 +534,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     open(os.path.join(site, 'sitemap.xml'), 'w', encoding='utf8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(rows) + '</urlset>\n')
     en = {f: e for f, e, _ in TOOLS}
-    en['workspace'] = 'Study Workspace (prototype)'
+    en['workspace'] = 'Study Workspace'
     en['workshop'], en['join'] = 'Open Logos, the list of tools', 'Join us, for volunteers'
     en['languages'] = 'Local languages and dialects: where each one stands, and how to propose one'
     en['languages/nagoya'], en['languages/mikawa'] = 'Machine draft in the Nagoya dialect, not checked', 'Machine draft in the West Mikawa dialect, not checked'
