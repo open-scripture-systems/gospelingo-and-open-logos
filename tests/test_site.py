@@ -513,7 +513,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(s.count('data-lang="ja" lang="ja" aria-pressed="false">日本語</button>'), 1)
         self.assertIn('data-ows-control="big"', s)
         rows = json.load(open(os.path.join(SITE, 'jpnm-review', 'data-mrk.json'), encoding='utf8'))
-        self.assertEqual(len(rows), 4)  # only the rows a native reader has reviewed
+        self.assertEqual(len(rows), 1)  # only the open rows a native reader has reviewed (three were applied upstream)
         self.assertTrue(all(r.get('review_note') for r in rows))
         # its own address, a link card and a Japanese name, like every other page
         self.assertIn('<link rel="canonical" href="https://open-scripture-systems.github.io/jpnm-review/">', s)
