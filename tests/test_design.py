@@ -130,5 +130,26 @@ class BuiltDesignTests(unittest.TestCase):
         self.assertNotIn('__CONTROLS__', s)
 
 
+class TableBoxTests(unittest.TestCase):
+    def test_every_scrolling_table_box_can_be_reached_by_keyboard_and_is_named(self):
+        """A table box scrolls sideways on a phone (or in larger text); without focus a keyboard user cannot scroll it
+        (axe scrollable-region-focusable, WCAG 2.1.1). design/components.md, Tables."""
+        import glob
+        files = glob.glob(os.path.join(ROOT, 'frontends', 'home', '*.html')) + [os.path.join(ROOT, 'design', 'gallery.html')]
+        seen = 0
+        for f in files:
+            s = open(f, encoding='utf8').read()
+            ids = set(re.findall(r'\bid="([^"]+)"', s))
+            for tag in re.findall(r'<div class="ows-table-wrap"[^>]*>', s):
+                seen += 1
+                self.assertIn('role="region"', tag, f)
+                self.assertIn('tabindex="0"', tag, f)
+                m = re.search(r'aria-labelledby="([^"]+)"', tag)
+                self.assertTrue(m and m.group(1) in ids, (f, tag))
+        self.assertGreaterEqual(seen, 6)
+        css = open(os.path.join(ROOT, 'design', 'components.css'), encoding='utf8').read()
+        self.assertIn('.ows-table-wrap:focus-visible', css)
+
+
 if __name__ == '__main__':
     unittest.main()
