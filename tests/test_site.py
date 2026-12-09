@@ -669,9 +669,13 @@ class LatinSearchTests(unittest.TestCase):
             sm = f.read()
         self.assertEqual('<loc>%sworkspace/?lang=ja</loc>' % site_parts.SITE_URL in sm, has_ws)
         self.assertIn('<loc>%sreader/?lang=ja</loc>' % site_parts.SITE_URL, sm)
+        self.assertIn('<loc>%slearn/</loc>' % site_parts.SITE_URL, sm)  # the learning app is a page people search for
+        self.assertNotIn('<loc>%slab/</loc>' % site_parts.SITE_URL, sm)  # only a redirect to the home page
         with open(os.path.join(SITE, 'llms.txt'), encoding='utf8') as f:
             ll = f.read()
         self.assertEqual('workspace/' in ll, has_ws)
+        self.assertIn('%slearn/' % site_parts.SITE_URL, ll)
+        self.assertIn('Gospelingo', ll.splitlines()[0])
         self.assertEqual('href="../workspace/"' in page('reader'), has_ws)  # no link to a page that is not there
         self.assertEqual('href="../workspace/"' in page('workshop'), has_ws)
         self.assertEqual('href="../workspace/?word=G746#kougo-draft"' in page('read'), has_ws)
