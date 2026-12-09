@@ -1,9 +1,9 @@
 PY ?= python3
 
 # A machine may add its own checks before staging and release without putting them in this public file:
-# $(HOME)/.config/open-word-study/local.mk can set INPUTS_CHECK (for example a command that stops when a gitignored
+# $(HOME)/.config/open-scripture-systems/local.mk can set INPUTS_CHECK (for example a command that stops when a gitignored
 # build input in data/raw is missing or a dead link, which would drop a text from the built site). Unset, nothing runs.
--include $(HOME)/.config/open-word-study/local.mk
+-include $(HOME)/.config/open-scripture-systems/local.mk
 INPUTS_CHECK ?=
 
 .PHONY: check inputs site preview stage stage-layout ship ship-dry ui-check

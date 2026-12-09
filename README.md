@@ -13,9 +13,9 @@ Open Logos is not affiliated with Logos Bible Software or Faithlife.
 
 ---
 
-# open-word-study
+# Gospelingo and Open Logos: the source
 
-The source of Open Logos (みことば工房), https://open-scripture-systems.github.io/ . The site was called Open Word Study until 2026-11-18; the repository and the web address keep that name so every link keeps working.
+The source of Open Logos (みことば工房) and Gospelingo, https://open-scripture-systems.github.io/ . The site was called Open Word Study until 2026-11-18, and this code lived in a private workshop repository of that name until 2026-12-09; this public repository is now the only source.
 
 Free, open tools for the Greek New Testament: word study, translation wheel, grammar highlighting, passage guide, verse finder and factbook. It started as a word study with a translation wheel
 that shows how each occurrence of a word is rendered across several open English translations.
