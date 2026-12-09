@@ -8,7 +8,8 @@ HE_SRC_GREEK = ('Greek words, lemmas, glosses and morphology: STEPBible TAGNT (C
 HE_SRC = ('Hebrew words, lemmas and glosses: STEPBible TAHOT (CC BY 4.0, Tyndale House Cambridge), Leningrad Codex based. '
           'Renderings: Berean Standard Bible (public domain), STEPBible glosses. Forms are shown without cantillation marks, with their STEPBible gloss in English word order. '
           'Word class and the other entries for a word: STEPBible TBESH (CC BY 4.0). '
-          'Words from the same root: Open Scriptures Hebrew Bible lexical index (CC BY 4.0), which follows the roots of Brown-Driver-Briggs.')
+          'Words from the same root: Open Scriptures Hebrew Bible lexical index (CC BY 4.0), which follows the roots of Brown-Driver-Briggs. '
+          'Lexicon entries: Brown-Driver-Briggs (1906) from the Open Scriptures Hebrew Lexicon (CC BY 4.0), a transcription still in progress.')
 PAGES = [  # (template folder, data file, output folder, replacements)
     ('highlight', 'passages.json', 'highlight', {}),
     ('guide', 'guides.json', 'guide', {}),
