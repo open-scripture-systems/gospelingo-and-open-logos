@@ -66,3 +66,49 @@ Missing links are rare (1.7% of content words unlinked, about 1 in 20 of those a
 less than a wrong link does. A reviewer's time still goes first to the random sheets. A later pass could sweep the
 εἰμί cases where the 口語訳 has である or なのである and the draft did not link it, since the draft's own practice is
 clear there.
+
+## Update, same day: the 11,017 words with no morphology match
+
+The first version of `scripts/kougo_unlinked.py` matched each Greek word to the next TAGNT row with the same Strong's
+number, scanning forward. When a Byzantine word has no row in the table, the scan jumped ahead to a later row with the
+same number and every word in between lost its match. Example, Jhn 3:16: word 11 αὐτοῦ (G0846) has no row, so it took
+the row of word 20 αὐτὸν, and words 12 to 19 (τὸν μονογενῆ ἔδωκεν ἵνα πᾶς ὁ πιστεύων εἰς) went unmatched.
+
+The script now lines the two Strong's sequences up with `difflib.SequenceMatcher` from the Python standard library
+(searched first: the repo's other scripts compare editions by bare letters, `scripts/build_workspace.py`, not by
+Strong's order, so there was nothing to reuse for this; difflib is the standard tool for aligning two sequences).
+
+| | Old (scan forward) | New (difflib) |
+|---|---|---|
+| Words with no morphology match | 11,017 | 4,540 |
+| Words matched both ways but given a different morphology | | 661 (the old scan had picked a later row) |
+
+Every one of the 4,540 left is a text difference, not a matching failure: no word sits opposite a TAGNT row with
+another Strong's number.
+- 4,178 are Byzantine words with no row in that verse. Every row of the `word` table carries NA28 in its editions, so
+  the table holds the NA28 words only and the Byzantine-only words cannot be found there.
+- 362 are in 25 verses the table does not have: verses only the Byzantine text has (Mat 17:21, 18:11, 23:14,
+  Mrk 7:16, 9:44, 9:46, 11:26, 15:28, Luk 17:36, 23:17, Jhn 5:4, 7:53, Act 8:37, 15:34, 24:7, 28:29, Rom 16:24), and
+  8 verses that NA28 also has but the table does not: 2Co 13:13, 3Jn 1:15, Act 19:41, Rev 12:18 (the table's last
+  verse of each chapter is 13:12, 1:14, 19:40 and 12:17, so probably a versification difference in the import),
+  and Php 1:16, Php 1:17, Rom 16:25, Rom 16:27 (the table has no Php 1:16 or 1:17 at all and stops Rom 14 and Rom 16
+  at verse 23). Read from the table only; the import itself was not checked. Reported to lane oss-improve, whose
+  files those are.
+
+84% of these 4,540 words have no Japanese link (3,822). That fits a 口語訳 made from a critical text, which does not
+have most Byzantine-only words, and it is what guideline 10 asks for.
+
+Counts with the new matcher, after the four changes above (so 1Jn 4:4, Act 20:35, Act 9:21 and Rev 12:6 now count as
+linked):
+
+| Part of speech | Unlinked | Of | Share |
+|---|---|---|---|
+| Noun | 150 | 28,710 | 0.5% |
+| Verb | 728 | 28,022 | 2.6% |
+| Adjective | 116 | 8,342 | 1.4% |
+| Adverb | 133 | 2,299 | 5.8% |
+| Content words in all | 1,127 | 67,373 | 1.7% |
+| Article (for comparison) | 17,446 | 19,798 | 88.1% |
+
+The share of unlinked content words is the same 1.7%. The 60 read above were drawn from the old list of 1,102. With
+the same seed the new list of 1,127 gives a different sample, so the reading above is kept as it was and not redrawn.

@@ -8,12 +8,13 @@ research/kougo-alignment-guidelines.md prefers a missing link to a wrong one, so
 unlinked; the sample shows how many are not.
 
 Reads data/kougo-align/batches (Greek words, gitignored, see README) and data/kougo-align/out (links), and the part
-of speech from the STEPBible TAGNT morphology in data/ows.sqlite (table word), matched in order by Strong's number.
+of speech from the STEPBible TAGNT morphology in data/ows.sqlite (table word), its Strong's numbers lined up with difflib.
 
 Usage: python3 -I scripts/kougo_unlinked.py [--sample N] [--seed S]
 """
 import argparse
 import collections
+import difflib
 import random
 import re
 import sqlite3
@@ -28,18 +29,21 @@ CONTENT = ("N", "V", "A", "ADV")
 
 
 def morphs(con, ref, greek):
+    """Part of speech for each Greek word, by lining up the verse's Strong's numbers with the TAGNT rows.
+
+    difflib (standard library) finds the longest common runs, so a Byzantine word with no row in the table (the
+    table holds the NA28 words only) is skipped without pulling the next words onto a later row of the same number.
+    """
     book, ch, vs = ref.split(".")
     rows = con.execute("select strongs, morph from word where book=? and ch=? and vs=? order by wn",
                        (book, int(ch), int(vs))).fetchall()
-    out, i = {}, 0
-    for n in sorted(greek):
-        s = greek[n]["s"][:5]
-        j = i
-        while j < len(rows) and rows[j][0][:5] != s:
-            j += 1
-        if j < len(rows):
-            out[n] = rows[j][1]
-            i = j + 1
+    ns = sorted(greek)
+    a = [greek[n]["s"][:5] for n in ns]
+    b = [r[0][:5] for r in rows]
+    out = {}
+    for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(m.size):
+            out[ns[m.a + k]] = rows[m.b + k][1]
     return out
 
 
