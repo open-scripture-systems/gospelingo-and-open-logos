@@ -131,7 +131,62 @@ def push_stage(live, head):
     return pushed
 
 
-PAGES_RUN = 'pages build and deployment'  # the name of the Actions run that GitHub starts for every Pages push
+# The Actions runs that deploy a Pages push: GitHub's own run for a branch-served site, and our workflow once a repo's
+# Pages source is "GitHub Actions" (PAGES_WORKFLOW below).
+PAGES_RUN = ('pages build and deployment', 'OSS pages deploy')
+
+# Pages from an Actions artifact (2026-12-09, master decision on the YouVersion key): the built site is still committed
+# to the repo as before, but with a placeholder where the YouVersion app key goes; this workflow, kept in each site repo,
+# swaps the placeholder for the repo secret YVP_APP_KEY in the copy it deploys, so the key is in no commit. A release
+# adds it only to a repo whose Pages source is already "GitHub Actions" (pages_mode), since on a branch-served repo the
+# run would fail its deploy step and read as a failed release.
+PAGES_WORKFLOW = '''name: OSS pages deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: YouVersion app key into yv/config.js from the repo secret (never committed)
+        env:
+          YVP_APP_KEY: ${{ secrets.YVP_APP_KEY }}
+        run: |
+          if [ -f yv/config.js ] && [ -n "$YVP_APP_KEY" ]; then
+            python3 -c "import os, pathlib; p = pathlib.Path('yv/config.js'); p.write_text(p.read_text().replace('__OWS_YVP_APP_KEY__', os.environ['YVP_APP_KEY']))"
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
+'''
+
+
+def pages_mode(slug):
+    """'workflow' when the repo's Pages source is GitHub Actions, 'legacy' when it serves a branch, '' if unknown."""
+    r = subprocess.run(['gh', 'api', 'repos/%s/pages' % slug, '--jq', '.build_type'], capture_output=True, text=True, env=gh_env())
+    return r.stdout.strip() if r.returncode == 0 else ''
+
+
+def add_workflow(top):
+    os.makedirs(os.path.join(top, '.github', 'workflows'), exist_ok=True)
+    with open(os.path.join(top, '.github', 'workflows', 'oss-pages.yml'), 'w') as f:
+        f.write(PAGES_WORKFLOW)
+    print('pages: deploy from Actions (the YouVersion key comes from the repo secret at deploy time)')
 
 
 def pages_verdict(sha, latest, runs):
@@ -148,7 +203,7 @@ def pages_verdict(sha, latest, runs):
             return True
         if latest[1] == 'errored':
             return False
-    mine = [r for r in runs or [] if r.get('name') == PAGES_RUN and r.get('head_sha') == sha]
+    mine = [r for r in runs or [] if r.get('name') in PAGES_RUN and r.get('head_sha') == sha]
     if any(r.get('status') == 'completed' and r.get('conclusion') == 'success' for r in mine):
         return True
     mine.sort(key=lambda r: (r.get('created_at') or '', r.get('run_number') or 0))
@@ -208,6 +263,8 @@ def main():
     live = os.path.join(tmp, 'site')
     run('git', *CRED, 'clone', '-q', '--depth', '3', REPO, live)
     run(sys.executable, 'scripts/site_overlay.py', live)
+    if pages_mode(STAGE_SLUG if stage else LIVE_SLUG) == 'workflow':
+        add_workflow(live)
     # OWS_REMOVE=demo takes a folder off the live site on purpose (Kentaro, 2026-11-23: the demo videos come down until the
     # professor has seen them). Only the named paths may be deleted; any other deletion still stops the release.
     removed = [p for p in os.environ.get('OWS_REMOVE', '').split(',') if p]

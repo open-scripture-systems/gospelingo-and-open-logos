@@ -88,6 +88,20 @@ class YouVersionGuards(unittest.TestCase):
                 self.assertIn('YV.render', s, f)
                 self.assertNotIn('YV.passage(', s, f + ' must not draw passages without YV.render')
 
+    def test_deploy_fills_the_key_only_from_the_secret(self):
+        """The built config holds the placeholder, and the Pages workflow fills it from secrets.YVP_APP_KEY in the copy
+        it deploys, so no commit in either repo ever holds the key."""
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import ship_site
+        self.assertIn('secrets.YVP_APP_KEY', ship_site.PAGES_WORKFLOW)
+        self.assertIn('__OWS_YVP_APP_KEY__', ship_site.PAGES_WORKFLOW)
+        self.assertIn('actions/deploy-pages', ship_site.PAGES_WORKFLOW)
+        self.assertIn('OSS pages deploy', ship_site.PAGES_RUN)
+        cfg = os.path.join(ROOT, 'site', 'yv', 'config.js')
+        if os.path.exists(cfg):
+            self.assertIn("'__OWS_YVP_APP_KEY__'", text(cfg))
+
     def test_no_youversion_text_in_the_build(self):
         """The built site holds no YouVersion API answer (a passage JSON has "content" next to a USFM "id" and a
         "reference"); passage text may only arrive in a reader's browser."""

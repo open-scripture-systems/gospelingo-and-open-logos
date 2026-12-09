@@ -509,6 +509,14 @@ def main():
     shutil.copytree(os.path.join(F, 'guide', 'data'), os.path.join(SITE, 'workbench', 'data'))
     shutil.copytree(os.path.join(F, 'passage', 'data'), os.path.join(SITE, 'companion', 'data'))
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
+    # YouVersion Platform (frontends/yv/yv.js): the module, the approved versions, and a config whose key is a
+    # placeholder; the Pages workflow (scripts/ship_site.py PAGES_WORKFLOW) fills it from the repo secret at deploy time.
+    os.makedirs(os.path.join(SITE, 'yv'), exist_ok=True)
+    for f in ('yv.js', 'versions.json'):
+        shutil.copy(os.path.join(F, 'yv', f), os.path.join(SITE, 'yv', f))
+    with open(os.path.join(SITE, 'yv', 'config.js'), 'w') as f:
+        f.write("/* Filled at deploy time from the repo secret by the Pages workflow; the committed file holds only the placeholder. */\n"
+                "(function () { var k = '__OWS_YVP_APP_KEY__'; if (window.YV && k.indexOf('__OWS') !== 0) window.YV.provider = function () { return { key: k }; }; })();\n")
     # The group's pages: the home page at the site root and Join us. Plain HTML, the same head and footer as the tools.
     form = site_parts.join_form()
     for plain, folder in (('group', ''), ('join', 'join')) + LAB + OTHER_PAGES:
