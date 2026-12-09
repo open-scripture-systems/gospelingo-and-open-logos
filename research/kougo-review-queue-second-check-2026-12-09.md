@@ -27,8 +27,17 @@ is clearly wrong. They fall into patterns the guidelines allow:
 - genitive article with an infinitive of purpose, carried by ため / ために (Luk 2:27, 24:45, Act 5:31).
 - genitive of comparison, carried by よりも (Luk 11:26, Mat 12:45, 21:36, 27:64, 2Pe 2:20).
 
-The other 458 article links are mostly a substantive or pronoun article carried by 人々, かた, 彼ら or a name, which
-guideline 3 and 5 allow. They are left for a sample read.
+The other article links (491 in the queue file's rows) are mostly a substantive or pronoun article carried by 人々,
+かた, 彼ら or a name, which guidelines 3 and 5 allow. A seeded random sample of 60 of them (seed 20261209) was read
+against the whole verse's Greek: 60 ok, 0 wrong, 0 unsure, including the four with a `#k` mark (Luk 23:3, Luk 5:33,
+Rev 16:2, Mat 20:31). Close calls judged ok: 1Th 2:15 (τῶν pointing back to the Jews of 2:14, restated as
+ユダヤ人たち), Heb 12:10 (ὁ δέ named as たましいの父, paired with οἱ μέν as 肉親の父).
+
+## What this means for the review
+
+With 0 errors in 188 queue links read (48 particle, 80 + 60 article), the queue is not where the draft's mistakes
+are. A reviewer's time is better spent on the random sheets (`scripts/review_samples.py`), which estimate the error
+rate across all links.
 
 ## 20-verse review page
 
