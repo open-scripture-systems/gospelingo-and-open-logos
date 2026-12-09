@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-09",
+  "en": "Passage Workbench can be printed as a study sheet: a Print button lays out the passage's rare words, repeated words, edition differences and every word with its parse and three translations in black on white, with the passage name, the page address and the date at the top.",
+  "ja": "Passage Workbench を学習シートとして印刷できるようになりました。「印刷」ボタンで、その箇所の珍しい語、繰り返される語、写本の読みの違い、すべての語とその文法情報と3つの訳を、白地に黒で並べます。上には箇所の名前、ページのアドレス、日付が入ります。"
+ },
+ {
   "date": "2026-12-08",
   "en": "In the reader, a button under any word you tap copies its verse in English (BSB) with the reference and a link back to that verse. The [ and ] keys go to the previous and next chapter.",
   "ja": "聖書リーダーで語を押すと出る欄に、その節を英語（BSB）で、箇所とその節へのリンクつきでコピーするボタンを加えました。[ と ] のキーで前の章と次の章へ移れます。"
