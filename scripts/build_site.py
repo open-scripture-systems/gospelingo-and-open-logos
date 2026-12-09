@@ -326,7 +326,17 @@ FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{h
         + '<p class="a2foot">We are always open to correction and feedback on everything here.</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
         + '<div class="a2foot">' + site_parts.SOCIAL + '</div>'  # where else to find the group: the two marks, on every page
-        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>Open Logos (みことば工房), by Open Scripture Systems</span></p></footer>\n')
+        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>{by}</span></p></footer>\n')
+
+
+def by_line(folder):
+    """Who signs the footer: the project the page belongs to. The learning app signs as itself, the group's own pages as
+    the group, and the study tools as Open Logos (the same split as the page titles, site_parts.TITLE)."""
+    if folder in ('learn', 'learn/check'):
+        return learn_pack.NAME + ', by Open Scripture Systems'
+    if site_parts.titles(folder, '')[0].endswith('| Open Scripture Systems') or folder == '':
+        return 'Open Scripture Systems'
+    return 'Open Logos (みことば工房), by Open Scripture Systems'
 
 
 def gospel_japanese(s, kougo=True):
@@ -495,7 +505,7 @@ def main():
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + CHROME_CSS + TEXT_CSS +
              (bar.format(home=home) if folder == 'workshop' else ERROR + bar.format(home=home) + loading) +
-             landmark(s[i:]) + FOOT.format(home=home) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + LANG_JS.replace('__HOME__', home) +
+             landmark(s[i:]) + FOOT.format(home=home, by=by_line(folder)) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + LANG_JS.replace('__HOME__', home) +
              site_parts.feedback(folder, preview) + site_parts.updates_banner(home) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -562,7 +572,7 @@ def main():
         i = s.index('<div class="wrap">')
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS +
              (GROUP_BAR.format(home=home) if folder else HOME_BAR) + landmark(s[i:]) +
-             FOOT.format(home=home) + TEXT_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
+             FOOT.format(home=home, by=by_line(folder)) + TEXT_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
              site_parts.updates_banner(home) + '\n</html>\n')
         os.makedirs(os.path.join(SITE, folder), exist_ok=True)
         open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
@@ -594,7 +604,7 @@ def main():
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(plain, title)[0])
         i = s.index('<div class="wrap">')
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
-             FOOT.format(home='../') + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
+             FOOT.format(home='../', by=by_line(plain)) + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
              site_parts.updates_banner('../') + '\n</html>\n')
         os.makedirs(os.path.join(SITE, plain), exist_ok=True)
         open(os.path.join(SITE, plain, 'index.html'), 'w', encoding='utf8').write(s)
