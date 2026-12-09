@@ -11,7 +11,9 @@ Needs the built site served at the address (scripts/build_site.py --draft, then 
 
 ur-375 and ur-1280 walk the Urdu unit: onboarding with Urdu, all of lesson R1 in Roman letters, R6 (build the verse) in
 Urdu script, the read-aloud screen, the Reading list with its two measures, the verifier page. They need a build that
-carries Urdu (the normal build; OWS_URDU=0 leaves it out) and are not run unless named. The four Japanese walks
+carries Urdu (the normal build; OWS_URDU=0 leaves it out) and are not run unless named. es-375, es-1280, zh-375 and zh-1280 walk the Spanish and the Mandarin Chinese course (English at 375, Japanese at 1280;
+es-ja-375 and the like name both): the draft labels, every Reading lesson, Spanish Speaking, the review page. Not run unless named.
+The four Japanese walks
 pass on a build with Urdu and on one without: they read from the page whether Urdu is there.
 """
 import os, sys
@@ -88,7 +90,7 @@ def urdu_checks(page, tag, where):
     clip = page.evaluate("""() => [...document.querySelectorAll('#lr-app [lang=ur]')].filter(e => e.offsetParent && parseFloat(getComputedStyle(e).lineHeight) < 1.9 * parseFloat(getComputedStyle(e).fontSize)).length""")
     if clip: note(tag, '%d Urdu text(s) with lines too low for Nastaliq at %s' % (clip, where))
 
-def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False):
+def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False, course=''):
     seen = {'fb': False, 'build': False, 'conv': False, 'wrong': 0, 'right': 0, 'steps': 0, 'kinds': set()}
     for i in range(maxsteps):
         page.wait_for_timeout(120)
@@ -108,7 +110,8 @@ def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False):
         if page.evaluate("() => [...document.querySelectorAll('.lr-chrome')].some(e => e.offsetParent)"): note(tag, 'the page lede or About shows inside a lesson')
         if page.query_selector('#lr-body .lr-gap'):
             seen['kinds'].add('gap')
-            if not urdu and not page.query_selector('#lr-body .lr-big.lr-latin .lr-gap'): note(tag, 'fill the gap is not in romaji for a romaji learner')
+            if not urdu and not course and not page.query_selector('#lr-body .lr-big.lr-latin .lr-gap'): note(tag, 'fill the gap is not in romaji for a romaji learner')
+            if course and 'No %s reader has checked this' % course not in page.inner_text('.lr-foot') and 'を読める人は、まだ誰も確認していません' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no reader has checked it: ' + q[:40])
             if urdu and page.locator('#lr-body .lr-gap').count() != 2: note(tag, 'fill the gap: the blank is not in both lines (Urdu and Roman)')
         if page.query_selector('#lr-pool'):
             seen['kinds'].add('order')
@@ -526,6 +529,69 @@ for lang in ('en', 'ja'):
         if only and '%s-%s' % (lang, width) not in only: continue
         try: run(lang, width)
         except Exception as e: note('%s-%s' % (lang, width), 'walk stopped: %r' % e)
+def run_course(code, lang, width):
+    """A course made from a unit file (Spanish es, Mandarin Chinese zh): the picker says draft, the draft line is shown in
+    English or Japanese and in the course's own language with the way to its review page, all eight Reading lessons run to
+    the end with the draft flag and the Bible credit, Spanish Speaking lesson 1 runs, and the review page lists only this
+    course with how to review it. Not run unless named (es-375, zh-1280 ...)."""
+    tag = '%s-%s-%s' % (code, lang, width)
+    with sync_playwright() as p:
+        b = launch(p, ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'])
+        page = quiet(b.new_context(viewport={'width': width, 'height': 800}, permissions=['microphone'])).new_page()
+        page.on('pageerror', lambda e: note(tag, 'page error: %s' % e))
+        q = '?lang=' + lang
+        page.goto(BASE + '/learn/' + q); page.wait_for_selector('#lr-app .ows-choice'); page.wait_for_timeout(1200)
+        C = page.evaluate("c => (JSON.parse(document.getElementById('lr-data').textContent).courses || {})[c] || null", code)
+        if not C: note(tag, 'this build has no %s course' % code); b.close(); return
+        name = C['language']['name']['en']
+        opt = page.locator('#lr-app .ows-choice[data-v="%s"]' % code)
+        t = opt.inner_text()
+        if '(draft)' not in t and '(下書き)' not in t: note(tag, 'the course name in the language choice does not carry "(draft)": ' + t[:60])
+        if 'Draft' not in opt.locator('.ows-state').inner_text() and '下書き' not in opt.locator('.ows-state').inner_text(): note(tag, 'the course choice has no Draft label')
+        opt.click(); page.wait_for_timeout(200)
+        if not page.locator('#lr-urline').is_visible() or page.locator('#lr-urline [data-own]').count() != 1: note(tag, 'no draft line in the course\'s own language under the language choice')
+        if page.locator('#lr-urline a[href*="check/?course=%s"]' % code).count() != 1: note(tag, 'no link to the review page under the language choice')
+        checks(page, tag, 'onboarding 1')
+        page.screenshot(path=OUT + 'course-%s-pick-%s-%s.png' % (code, lang, width), full_page=True)
+        for _ in range(5):
+            if not page.query_selector('#lr-next'): break
+            page.click('#lr-next'); page.wait_for_timeout(350)
+        page.wait_for_selector('#lr-go')
+        if '#lesson/%s-r1' % code not in page.url: note(tag, 'the first lesson did not start: ' + page.url)
+        for n in range(1, len(C['reading']) + 1):
+            page.goto(BASE + '/learn/' + q + '#lesson/%s-r%d' % (code, n)); page.wait_for_timeout(1700)
+            if not page.locator('[data-urflag]').first.is_visible(): note(tag, 'R%d has no draft flag at the top' % n)
+            if not page.locator('#lr-app [data-credit]').count(): note(tag, 'R%d has no credit of the Bible text' % n)
+            if n in (1, 6): page.screenshot(path=OUT + 'course-%s-r%d-%s-%s.png' % (code, n, lang, width), full_page=True)
+            lesson(page, tag, (), lang, width, course=name)
+            if not page.evaluate("id => JSON.parse(localStorage.getItem('ows-learn')).done[id] === true", '%s-r%d' % (code, n)): note(tag, 'R%d is not saved as done' % n)
+        for L in C.get('speaking') or []:
+            page.goto(BASE + '/learn/' + q + '#speaking'); page.wait_for_selector('.ows-steps')
+            if page.locator('#lr-app [data-own]').count() != 1 or not page.locator('[data-urflag]').first.is_visible(): note(tag, 'the Speaking page lacks the draft flag or the own-language line')
+            page.goto(BASE + '/learn/' + q + '#lesson/' + L['id']); page.wait_for_timeout(1700)
+            lesson(page, tag, (), lang, width, course=name)
+            if not page.evaluate("id => JSON.parse(localStorage.getItem('ows-learn')).done[id] === true", L['id']): note(tag, 'Speaking lesson %s is not saved as done' % L['id'])
+        page.goto(BASE + '/learn/' + q + '#home'); page.wait_for_selector('.ows-tracks'); checks(page, tag, 'home')
+        if page.locator('#lr-app [data-own]').count() < 1: note(tag, 'the home lacks the draft line in the course\'s own language')
+        page.screenshot(path=OUT + 'course-%s-home-%s-%s.png' % (code, lang, width), full_page=True)
+        page.goto(BASE + '/learn/check/' + q + '&course=' + code); page.wait_for_selector('#lc-' + code); page.wait_for_timeout(600)
+        box = page.inner_text('#lc-' + code)
+        if 'machine draft' not in box and '機械による下書き' not in box: note(tag, 'review page: no draft note above the items')
+        if page.locator('#lc-%s [data-own]' % code).count() != 1 or page.locator('#lc-%s ol li' % code).count() != 4: note(tag, 'review page: no own-language line or not four steps on how to review')
+        langs = page.evaluate("() => [...new Set([...document.querySelectorAll('details.lc-item .lc-ja')].map(e => e.getAttribute('lang')))]")
+        if langs != [code]: note(tag, 'review page lists other courses too: %r' % langs)
+        if page.locator('details.lc-item').count() != len(C['items']): note(tag, 'review page lists %d items, the course has %d' % (page.locator('details.lc-item').count(), len(C['items'])))
+        if (page.locator('[data-danger]').count() > 0) != bool(C.get('safety')): note(tag, 'review page: the safety note is %s' % ('missing' if C.get('safety') else 'shown where it is not meant'))
+        page.screenshot(path=OUT + 'course-%s-review-%s-%s.png' % (code, lang, width), full_page=True)
+        b.close()
+
+
+for width in (375, 1280):
+    for code in ('es', 'zh'):
+        for lang in ('en', 'ja'):
+            if '%s-%s-%s' % (code, lang, width) in only or '%s-%s' % (code, width) in only and lang == ('en' if width == 375 else 'ja'):
+                try: run_course(code, lang, width)
+                except Exception as e: note('%s-%s-%s' % (code, lang, width), 'walk stopped: %r' % e)
 for width in (375, 1280):
     if 'ur-%s' % width in only:
         try: run_urdu(width)
