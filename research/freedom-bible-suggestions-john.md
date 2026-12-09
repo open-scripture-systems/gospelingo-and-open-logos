@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 27 (high 8, medium 18, check-with-a-native-reader 1). Chapters covered: 1, 2, 3, 4, 5, 6, 7.
+Rows: 42 (high 15, medium 26, check-with-a-native-reader 1). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11.
 
 ## John 1
 
@@ -73,3 +73,38 @@ Rows: 27 (high 8, medium 18, check-with-a-native-reader 1). Chapters covered: 1,
 | jpnm | John | 7 | 40 | 群衆の多くはこれらの言葉を聞いて | 群衆の多くはその言葉を聞いて | GRK has the singular τον λογον (G3056) with no demonstrative; これらの言葉 follows the critical reading των λογων τουτων. | medium |
 | jpnm | John | 7 | 42 | ダビデの村ベツレヘムから来ると | ダビデがいた村ベツレヘムから来ると | οπου ην δαυιδ (G3699 G1510 G1138), where David was, is reduced to ダビデの村, dropping the clause. | medium |
 | jpnm | John | 7 | 50 | 以前、夜にイエスのもとへ来た | 夜にイエスのもとへ来た | The Byzantine text has ο ελθων νυκτος (G2064 G3571) with no προτερον (G4386); 以前 adds the critical reading on top of the Byzantine one. | medium |
+
+## John 8
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 8 | 4 | イエスに言った。「先生、 | イエスを試してこう言った。「先生、 | GRK has λεγουσιν αυτω πειραζοντες (G3004 G3985), 'they say to him, testing him'; πειραζοντες is untranslated in this verse. | high |
+| jpnm | John | 8 | 6 | 指で地面に書いておられた。 | 指で地面に書いておられ、聞こえないふりをされた。 | GRK ends with μη προσποιουμενος (G3361 G4364), 'not paying heed / as though not hearing', which is untranslated. | high |
+| jpnm | John | 8 | 8 | そして再び身をかがめ、指で地面に書かれた。 | そして再び身をかがめ、地面に書かれた。 | GRK has και παλιν κατω κυψας εγραφεν εις την γην (G2955 G1125 G1093) with no τω δακτυλω (G1147); 指で has no basis in this verse. | high |
+| jpnm | John | 8 | 9 | 年長者から始めて最後の者に至るまで、 | 年長者から始めて、 | GRK has αρξαμενοι απο των πρεσβυτερων (G756 G4245) followed directly by και κατελειφθη; there is no εως των εσχατων (G2193 G2078) in this text. | medium |
+| jpnm | John | 8 | 10 | イエスは立ち上がって彼女を見て、「婦人よ、 | イエスは身を起こし、女のほかにはだれもいないのを見て、彼女に「 | GRK has και μηδενα θεασαμενος πλην της γυναικος ειπεν αυτη (G3367 G2300 G4133 G1135), 'seeing no one but the woman, he said to her', which is reduced to 彼女を見て, and it has no vocative γυναι (G1135), so 婦人よ follows the critical reading. | high |
+| jpnm | John | 8 | 14 | 私はどこから来て、どこへ行くのかを知っています。 | 私はどこから来て、どこへ行くのかを知っているからです。 | οτι (G3754) gives the reason the testimony is true ('for I know'); the causal link is untranslated. | medium |
+| jpnm | John | 8 | 28 | 父が私に教えられたとおりに | 私の父が私に教えられたとおりに | The Byzantine text has ο πατηρ μου (G3962 G1473), 'my Father'; dropping μου follows the critical reading. | medium |
+| jpnm | John | 8 | 38 | 私は父のもとで見たことを語っています。 | 私は私の父のもとで見たことを語っています。 | The Byzantine text has παρα τω πατρι μου (G3962 G1473), 'with my Father'; dropping μου follows the critical reading. | medium |
+
+## John 9
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 9 | 15 | どのようにして見えるようになったのかを彼に尋ねた。 | どのようにして見えるようになったのかを再び彼に尋ねた。 | παλιν (G3825), again, is untranslated; もまた renders only και (G2532). | medium |
+| jpnm | John | 9 | 19 | あなたがたが言っている息子か。 | あなたがたが言っている、あなたがたの息子か。 | ο υιος υμων (G5207 G4771), 'your son', loses υμων, which is the point of the question to the parents. | medium |
+| jpnm | John | 9 | 27 | あなたがたもあの方の弟子になりたいのではありませんか。 | まさか、あなたがたもあの方の弟子になりたいのではないでしょう。 | μη (G3361) marks a question expecting the answer no, but ではありませんか expects yes. | medium |
+
+## John 10
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 10 | 4 | 自分の羊をすべて外に出すと | 自分の羊を外に出すと | The Byzantine text reads τα ιδια προβατα εκβαλη (G2398 G4263 G1544) with no παντα (G3956); すべて follows the critical reading τα ιδια παντα. | high |
+| jpnm | John | 10 | 8 | 私より前に来た者は皆 | 来た者は皆 | GRK has παντες οσοι ηλθον (G3956 G3745 G2064) with no προ εμου (G4253 G1473); 私より前に has no basis in the Byzantine text. WEB likewise has only 'All who came'. | high |
+
+## John 11
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 11 | 19 | 二人のもとに来ていた。 | 二人とその周りの人々のもとに来ていた。 | The Byzantine text has προς τας περι μαρθαν και μαριαν (G4012), 'to those around Martha and Mary', where the critical text has προς την μαρθαν; the 'around' group is not rendered. | medium |
+| jpnm | John | 11 | 31 | 「墓へ泣きに行くのだろう」と思い、彼女について行った。 | 「墓へ泣きに行くのだ」と言いながら、彼女について行った。 | The Byzantine text has λεγοντες (G3004), 'saying', not δοξαντες (G1380), 'supposing'; と思い and the conjectural だろう follow the critical reading. | high |
