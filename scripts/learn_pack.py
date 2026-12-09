@@ -408,7 +408,12 @@ def jpnm_course(data=None, cards=None):
                    'ruby': ruby(p['ja'], p['yomi']), 'state': st} for i, p in enumerate(c['pieces'])]
         words = [{'id': 'jpnm:%s:%s' % (ref, w['ja']), 'text': w['ja'], 'reading': w['yomi'], 'meaning': w['en'], 'ruby': ruby(w['ja'], w['yomi']), 'state': st}
                  for w in c['words']]
-        verses.append({'id': 'verse:jpnm:' + ref, 'ref': ref, 'reference': refs[ref], 'text': text, 'pieces': pieces, 'words': words, 'hear': c.get('hear'), 'state': st})
+        bsb = os.path.join(data, 't', 'bsb', book, ch + '.json')  # the whole verse in English, where the build has the Berean Standard Bible (public domain)
+        english = lesson_pack.load(bsb)['v'].get(n) if os.path.exists(bsb) else None
+        if isinstance(english, list):
+            english = ''.join(seg[0] for seg in english)
+        verses.append({'id': 'verse:jpnm:' + ref, 'ref': ref, 'reference': refs[ref], 'text': text, 'pieces': pieces, 'words': words, 'hear': c.get('hear'), 'state': st,
+                       'english': english or None})
         reading.append({'id': 'read-' + ref, 'ref': ref, 'why': why, 'pray': pray, 'state': st, 'unit': unit})
         where = {'en': 'Reading (Freedom Bible), ' + refs[ref]['en'], 'ja': '読む（フリーダム・バイブル）：' + refs[ref]['ja']}
         items.append({'id': 'verse:jpnm:' + ref, 'kind': 'verse', 'where': where, 'text': text, 'reading': ' '.join(p['reading'] for p in pieces),

@@ -535,7 +535,9 @@ def main():
         elif folder in ('learn', 'learn/check'):  # the app's data: the Gospel Japanese pack, the Freedom Bible cards (the Kougo-yaku cards when learn_pack.SHOW_KOUGO is on), the two measures
             s = learn_pack.fill(s, 'check' if folder == 'learn/check' else 'app', verses=ja == 'kougo')
             if '"urdu":{' in s:  # this build carries the Urdu unit (learn_pack.SHOW_URDU, on unless OWS_URDU=0): its two faces
-                s = site_parts.URDU_FONTS + s
+                mark = '<script id="l%s-data" type="application/json">' % ('c' if folder == 'learn/check' else 'r')
+                assert s.count(mark) == 1, folder  # kept in the page (inert, before its data) and loaded by it only when Urdu is shown; the site audit of 2026-12-09 found it loading for every learner
+                s = s.replace(mark, '<template id="ows-urdu-fonts">' + site_parts.URDU_FONTS + '</template>\n' + mark)
         elif folder in ('revival', 'why', 'languages', 'lessons', 'tract') or folder in dialect_pages.PAGES:  # plain text with links to its sources; nothing to fill in
             pass
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
