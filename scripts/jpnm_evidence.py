@@ -14,7 +14,9 @@ import json, re, sqlite3, sys, pathlib, hashlib, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REV = ROOT / "data" / "jpnm-review"
-TAG = {"MRK": "Mrk", "JHN": "Jhn"}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from jpnm_books import BOOKS  # noqa: E402
+TAG = {k: v["tag"] for k, v in BOOKS.items()}
 
 
 def num(s):

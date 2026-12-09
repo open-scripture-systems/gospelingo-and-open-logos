@@ -4,14 +4,15 @@
 Each verse: Robinson-Pierpont Byzantine Greek (word, Strong's, parsing),
 the jpnm text with its footnotes, the 1955 Kougo-yaku as a cross-check, and the
 World English Bible (eBible's own English, which follows the Byzantine Majority Text).
-Run with: python3 -I scripts/jpnm_review_table.py MRK   (or JHN)
+Run with: python3 -I scripts/jpnm_review_table.py MRK   (or JHN, or any NT book code in scripts/jpnm_books.py)
 Inputs live in data/raw (see scripts/fetch_data.sh); output goes to data/jpnm-review/.
 """
 import csv, re, sys, pathlib, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-BOOKS = {"MRK": ("71-MRKjpnm.usfm", "MAR.csv", "Mark"), "JHN": ("73-JHNjpnm.usfm", "JOH.csv", "John")}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from jpnm_books import BOOKS  # noqa: E402  (all 27 NT books)
 
 
 def jpnm(path):
@@ -64,11 +65,11 @@ def greek(path):
 
 
 def main(book):
-    usfm, rp, osis = BOOKS[book]
-    j, notes = jpnm(RAW / "jpnm" / "usfm" / usfm)
-    k = kougo(RAW / "jpn-kougo" / "jpn-kougo.osis.xml", osis)
-    g = greek(RAW / "byz-rp" / rp)
-    w = web(RAW / "engwebp" / "vpl" / "engwebp_vpl.txt", rp[:3])
+    b = BOOKS[book]
+    j, notes = jpnm(RAW / "jpnm" / "usfm" / b["usfm"])
+    k = kougo(RAW / "jpn-kougo" / "jpn-kougo.osis.xml", b["osis"])
+    g = greek(RAW / "byz-rp" / b["rp"])
+    w = web(RAW / "engwebp" / "vpl" / "engwebp_vpl.txt", b["web"])
     dest = ROOT / "data" / "jpnm-review"; dest.mkdir(exist_ok=True)
     keys = sorted(set(j) | set(g))
     for ch in sorted({c for c, _ in keys}):

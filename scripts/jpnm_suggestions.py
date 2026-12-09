@@ -8,7 +8,9 @@ import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REV = ROOT / "data" / "jpnm-review"
-NAMES = {"MRK": ("Mark", "mark"), "JHN": ("John", "john")}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from jpnm_books import BOOKS  # noqa: E402
+NAMES = {k: (v["en"], v["slug"]) for k, v in BOOKS.items()}
 ORDER = {"high": 0, "medium": 1, "check-with-a-native-reader": 2}
 
 
