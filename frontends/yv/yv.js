@@ -6,8 +6,9 @@
    - Show the text as YouVersion sends it, with its notes. No alignment, interlinear, Strong's tags or re-cutting into
      Greek order. Our own Greek panel beside an unaltered YouVersion panel is fine.
    - No AI over this text: nothing under mts/ and no model, embedding or search pipeline may load this file.
-   - Every passage carries its attribution (version.copyright, else promotional_content) as text, and a "Read in
-     YouVersion" link. No YouVersion or Bible App logos.
+   - Every passage carries its attribution (version.copyright, else promotional_content) as text, and a link to the
+     version's youversion_deep_link with neutral words ("Read the full chapter"). No YouVersion or Bible App logos or
+     names: the Platform terms do not allow their marks, business names included.
    - The app key is never in a public file. A page gets it, or a proxy that adds it, from YV.provider, which the
      delivery layer decided on the yv-oss-key card sets. The public site sets no provider, so nothing is fetched there.
 
@@ -73,7 +74,7 @@
     });
     return box.innerHTML;
   }
-  /* Draws one passage, unaltered, into el, with the attribution and the Read in YouVersion link under it. */
+  /* Draws one passage, unaltered, into el, with the attribution and a neutral link to the full chapter under it. */
   YV.render = function (el, id, usfm) {
     return Promise.all([YV.version(id), YV.passage(id, usfm)]).then(function (r) {
       var meta = r[0], p = r[1], att = YV.attribution(meta);
@@ -83,7 +84,7 @@
       var body = document.createElement('div'); body.className = 'yv-passage'; body.lang = meta.language_tag || ''; body.innerHTML = clean(p.content || ''); el.appendChild(body);
       var foot = document.createElement('p'); foot.className = 'yv-attribution'; foot.textContent = att; el.appendChild(foot);
       if (meta.youversion_deep_link) {
-        var a = document.createElement('a'); a.className = 'yv-link'; a.href = meta.youversion_deep_link; a.textContent = 'Read in YouVersion'; a.rel = 'noopener';
+        var a = document.createElement('a'); a.className = 'yv-link'; a.href = meta.youversion_deep_link; a.textContent = 'Read the full chapter';  // never the YouVersion or Bible App name (Platform terms); Japanese: 章全体を読む a.rel = 'noopener';
         foot.appendChild(document.createTextNode(' ')); foot.appendChild(a);
       }
       return { meta: meta, passage: p };

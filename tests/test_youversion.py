@@ -36,6 +36,17 @@ class YouVersionGuards(unittest.TestCase):
         self.assertNotRegex(s, r'app_key=[A-Za-z0-9]{8,}', 'no key literal in a URL')
         self.assertIn('YV.attribution', s)
         self.assertIn('provider: null', s, 'the public file sets no key provider')
+        self.assertNotRegex(s, r"textContent\s*=\s*'[^']*(YouVersion|Bible App)", 'no YouVersion or Bible App name in text a reader sees')
+
+    def test_no_key_literal_in_any_file(self):
+        """No tracked file or built page carries a key in either form the API takes: the X-YVP-App-Key header with a
+        literal value, or the fonts stylesheet URL with ?app_key=<literal>."""
+        pats = [re.compile(r'X-YVP-App-Key[\'"]?\]?\s*[:=]\s*[\'"][A-Za-z0-9_-]{8,}'), re.compile(r'[?&]app_key=[A-Za-z0-9_-]{8,}')]
+        files = [os.path.join(ROOT, f) for f in tracked() if f != 'tests/test_youversion.py']
+        for dp, _, fs in os.walk(os.path.join(ROOT, 'site')):
+            files += [os.path.join(dp, f) for f in fs if f.endswith(('.html', '.js', '.json', '.css'))]
+        hits = [os.path.relpath(f, ROOT) for f in files if any(p.search(text(f)) for p in pats)]
+        self.assertEqual(hits, [])
 
     def test_no_app_key_anywhere(self):
         """The real key, when this Mac has it in the Keychain, appears in no tracked file and nowhere in site/."""
