@@ -1,0 +1,2 @@
+{"book": "2TH", "chapter": 2, "verse": 16, "category": "omission", "current": "与えてくださった父なる神が", "better": "与えてくださった私たちの父なる神が", "reason": "The Byzantine text reads ο θεος και πατηρ ημων (G2316 G3962 G1473); 'our' with Father is untranslated.", "confidence": "medium"}
+{"book": "2TH", "chapter": 2, "verse": 17, "category": "addition", "current": "あらゆる良い行いとことばにおいて", "better": "あらゆる良いことばと行いにおいて", "reason": "The Byzantine order is εν παντι λογω και εργω αγαθω (G3056 G2532 G2041 G18), word then work; 'work and word' follows the critical order εργω και λογω.", "confidence": "medium"}
