@@ -520,6 +520,16 @@ def main():
     shutil.copytree(os.path.join(F, 'guide', 'data'), os.path.join(SITE, 'workbench', 'data'))
     shutil.copytree(os.path.join(F, 'passage', 'data'), os.path.join(SITE, 'companion', 'data'))
     shutil.copy(os.path.join(F, 'vendor', 'jsdiff', 'diff.min.js'), os.path.join(SITE, 'compare', 'diff.min.js'))
+    # UBS dictionary senses (scripts/export_ubs.py): CC BY-SA 4.0 data in its own folder beside each Word Study page
+    for lang, folder in (('g', 'word-study'), ('h', 'hebrew')):
+        src = os.path.join(F, 'study', 'ubs', lang)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(SITE, folder, 'ubs'))
+            with open(os.path.join(SITE, folder, 'ubs', 'LICENSE.txt'), 'w', encoding='utf8') as f:
+                f.write('The files in this folder are adapted from the UBS open dictionaries (https://github.com/ubsicap/ubs-open-license)\n'
+                        'and are licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ .\n'
+                        + ('UBS Dictionary of New Testament Greek, (c) United Bible Societies, 2023.\n' if lang == 'g' else 'UBS Dictionary of Biblical Hebrew (c) United Bible Societies, 2023.\n')
+                        + 'Changes: only domain, definition, glosses, reference counts and Louw-Nida codes are kept; link markup reduced to text.\n')
     # YouVersion Platform (frontends/yv/yv.js): the module, the approved versions, and a config whose key is a
     # placeholder; the Pages workflow (scripts/ship_site.py PAGES_WORKFLOW) fills it from the repo secret at deploy time.
     os.makedirs(os.path.join(SITE, 'yv'), exist_ok=True)

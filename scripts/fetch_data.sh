@@ -15,6 +15,10 @@ curl -sfL -o data/raw/bsb_tables.xlsx https://bereanbible.com/bsb_tables.xlsx
 # Brown-Driver-Briggs (Open Scriptures Hebrew Lexicon, CC BY 4.0; BDB text public domain) for the Hebrew Word Study
 mkdir -p data/raw/lexicon
 curl -sfL -o data/raw/lexicon/oshb-bdb.xml https://raw.githubusercontent.com/openscriptures/HebrewLexicon/master/BrownDriverBriggs.xml
+# UBS open dictionaries (CC BY-SA 4.0), English: senses for the Word Study pages (scripts/export_ubs.py)
+U="https://raw.githubusercontent.com/ubsicap/ubs-open-license/main/dictionaries"
+curl -sfL -o data/raw/lexicon/ubs-greek-en.json "$U/greek/JSON/UBSGreekNTDic-v1.1-en.JSON"
+curl -sfL -o data/raw/lexicon/ubs-hebrew-en.json "$U/hebrew/JSON/UBSHebrewDic-v0.9.4-en.JSON"
 # Abbott-Smith definitions (STEPBible TBESG, CC BY 4.0) for the Greek Word Study; only excerpts are published, not this file
 mkdir -p data/raw/tbesg
 curl -sfL -o data/raw/tbesg/tbesg.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt"
