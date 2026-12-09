@@ -838,7 +838,12 @@
   "Show less": "短く表示",
   "TBESG, Translators Brief lexicon of Extended Strongs for Greek": "TBESG（Translators Brief lexicon of Extended Strongs for Greek、ギリシア語の簡易辞書）",
   "The lexicon entry for each Greek word in Word Study: G. Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922), with a few entries from Middle Liddell. Changed here: the markup is simplified, and New Testament references link to the reader.": "Word Study でギリシア語の各語に添える辞書の項目：G. Abbott-Smith『A Manual Greek Lexicon of the New Testament』（1922 年）。一部は Middle Liddell から。ここでの変更：書式を簡単にし、新約聖書の箇所を聖書リーダーへのリンクにしました。",
-  "Greek Word Study now shows a lexicon entry for every word of the New Testament: G. Abbott-Smith's Manual Greek Lexicon (1922), from STEPBible's open data. The entry is in English, and each New Testament reference in it opens that verse in the reader.": "ギリシア語の Word Study に、新約聖書のすべての語の辞書の項目を加えました。G. Abbott-Smith のギリシア語辞書（1922 年）を、STEPBible のオープンデータから載せています。項目は英語のままで、中の新約聖書の箇所を押すと、聖書リーダーでその節が開きます。"
+  "Greek Word Study now shows a lexicon entry for every word of the New Testament: G. Abbott-Smith's Manual Greek Lexicon (1922), from STEPBible's open data. The entry is in English, and each New Testament reference in it opens that verse in the reader.": "ギリシア語の Word Study に、新約聖書のすべての語の辞書の項目を加えました。G. Abbott-Smith のギリシア語辞書（1922 年）を、STEPBible のオープンデータから載せています。項目は英語のままで、中の新約聖書の箇所を押すと、聖書リーダーでその節が開きます。",
+  "Keys: [ and ] go to the previous and next chapter.": "キー操作：[ で前の章、] で次の章へ移ります。",
+  "Copy this verse (BSB) with its reference and link": "この節（BSB）を箇所とリンクつきでコピー",
+  "Copied": "コピーしました",
+  "Could not copy": "コピーできませんでした",
+  "In the reader, a button under any word you tap copies its verse in English (BSB) with the reference and a link back to that verse. The [ and ] keys go to the previous and next chapter.": "聖書リーダーで語を押すと出る欄に、その節を英語（BSB）で、箇所とその節へのリンクつきでコピーするボタンを加えました。[ と ] のキーで前の章と次の章へ移れます。"
  },
  "patterns": [
   [
