@@ -1,0 +1,2 @@
+{"book": "REV", "chapter": 19, "verse": 3, "category": "mistranslation", "current": "彼らはもう一度言った。", "better": "もう一度言った。", "reason": "The Byzantine text reads ειρηκεν (G2046), third person singular, without a plural subject; 'they said' renders the critical plural ειρηκαν.", "confidence": "medium"}
+{"book": "REV", "chapter": 19, "verse": 13, "category": "mistranslation", "current": "血を振りかけられた衣", "better": "血に浸された衣", "reason": "The Byzantine text reads βεβαμμενον (G911), 'dipped' in blood; 'sprinkled' renders the variant ρεραντισμενον (G4472).", "confidence": "high"}
