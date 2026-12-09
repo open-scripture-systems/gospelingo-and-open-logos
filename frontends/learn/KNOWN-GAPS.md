@@ -172,6 +172,16 @@ Mandarin Chinese, for a native reader to check first:
 - **A token is one character**, with the mark after it kept on it, so a blank in "fill the gap" takes its comma with it.
 - **The safety note** of the verifier page is shown for Chinese items too, as for Urdu.
 
+**A second opinion on the meanings, from the UBS dictionaries** (2026-12-09). The United Bible Societies' Dictionary of New
+Testament Greek has Spanish and Chinese editions under CC BY-SA 4.0 (github.com/ubsicap/ubs-open-license). For the thirteen
+Greek words behind the main words of John 3:16-17 its Spanish and simplified Chinese glosses were read beside the units
+(none of those senses is flagged as machine-made). They agree with the words the two Bibles use and with the English
+meanings given here: Dios / 神 (上帝), mundo / 世界上的人 for 世人, amar / 爱, hijo / 儿子, único or unigénito / 独特的 or 唯一的
+for 独生, dar / 给, creer / 相信 for 信, perder or destruir / 失去 or 毁坏 for se pierda and 灭亡, vida eterna / 永恒的生命 for 永生,
+enviar / 差遣 for 差, salvar / 拯救 for sea salvo and 得救. Two places to look at: the dictionary's first senses of κρίνω are
+"juzgar, decidir" and 判断, 定案, while the verses say condene and 定...罪 (the sense in this context); and for μονογενής it
+gives "único" beside "unigénito". Nothing from the dictionaries is copied into the units or shown to learners.
+
 **Spanish Speaking lesson 1** (six phrases: a greeting, "Soy cristiano", two gentle questions, an offer to pray) comes from
 the draft lesson pack `lessons/gospel-spanish/pack.json`. The phrases and its note on usted and on how "cristiano" is heard
 were written with a computer's help and no Spanish speaker has checked them. It has no say-it line and no conversation yet.
