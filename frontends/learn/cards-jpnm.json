@@ -1,5 +1,5 @@
 {
- "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1 and the four verses of unit 2 (Matthew 6:10 to 13, added 2026-12-09, same machine draft) and the five verses of unit 3 (John 1:1 to 5, added 2026-12-09, same machine draft). MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
+ "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1 and the four verses of unit 2 (Matthew 6:10 to 13, added 2026-12-09, same machine draft) and the five verses of unit 3 (John 1:1 to 5, added 2026-12-09, same machine draft) and the four verses of unit 4 (Psalm 23:1 to 4, added 2026-12-09, same machine draft) and the three verses of unit 5 (Matthew 28:18 to 20, added 2026-12-09, same machine draft). MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
  "text": "jpnm",
  "cards": [
   {
@@ -281,6 +281,159 @@
    "hear": {
     "en": "打ち勝つ (うちかつ) is to win against an opponent. The darkness fought the light and did not win: a Japanese reader hears a struggle with a sure end.",
     "ja": "打ち勝つ（うちかつ）は相手に勝つという意味です。闇は光と戦い、勝てませんでした。日本の読み手には、結末の決まった戦いとして聞こえます。"
+   }
+  },
+  {
+   "ref": "Psa.23.1",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "主は", "yomi": "しゅは", "romaji": "shu wa", "en": "The LORD"},
+    {"ja": "私の羊飼い。", "yomi": "わたしのひつじかい", "romaji": "watashi no hitsujikai", "en": "is my shepherd."},
+    {"ja": "私は", "yomi": "わたしは", "romaji": "watashi wa", "en": "I"},
+    {"ja": "何も", "yomi": "なにも", "romaji": "nani mo", "en": "nothing"},
+    {"ja": "欠けることがない。", "yomi": "かけることがない", "romaji": "kakeru koto ga nai", "en": "shall lack."}
+   ],
+   "words": [
+    {"ja": "主", "yomi": "しゅ", "en": "the Lord"},
+    {"ja": "羊飼い", "yomi": "ひつじかい", "en": "a shepherd"},
+    {"ja": "欠ける", "yomi": "かける", "en": "to lack, to be missing"}
+   ],
+   "hear": {
+    "en": "Few people in Japan have seen a shepherd at work, so 羊飼い (ひつじかい) may sound like a picture from a storybook. The verse uses it for the Lord who feeds, leads and guards His own.",
+    "ja": "日本で羊飼いが働く様子を見たことのある人は少ないので、羊飼い（ひつじかい）は絵本の中の姿のように聞こえるかもしれません。この節は、自分の羊を養い、導き、守る主のことをこの言葉で表しています。"
+   }
+  },
+  {
+   "ref": "Psa.23.2",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "主は", "yomi": "しゅは", "romaji": "shu wa", "en": "The LORD"},
+    {"ja": "私を", "yomi": "わたしを", "romaji": "watashi o", "en": "me"},
+    {"ja": "緑の牧場に", "yomi": "みどりのまきばに", "romaji": "midori no makiba ni", "en": "in green pastures"},
+    {"ja": "伏させ、", "yomi": "ふさせ", "romaji": "fusase", "en": "makes lie down,"},
+    {"ja": "穏やかな", "yomi": "おだやかな", "romaji": "odayaka na", "en": "quiet"},
+    {"ja": "水のほとりに", "yomi": "みずのほとりに", "romaji": "mizu no hotori ni", "en": "beside waters"},
+    {"ja": "導かれる。", "yomi": "みちびかれる", "romaji": "michibikareru", "en": "He leads me."}
+   ],
+   "words": [
+    {"ja": "緑", "yomi": "みどり", "en": "green"},
+    {"ja": "牧場", "yomi": "まきば", "en": "a pasture, a meadow"},
+    {"ja": "水", "yomi": "みず", "en": "water"}
+   ],
+   "hear": {
+    "en": "牧場 is usually read ぼくじょう, a farm for cattle. In Bible poetry it is read まきば, a softer word for a meadow where sheep can rest.",
+    "ja": "牧場はふつう「ぼくじょう」と読み、牛などを飼う農場のことです。聖書の詩では「まきば」と読み、羊が休める草地を表す、やわらかい言葉です。"
+   }
+  },
+  {
+   "ref": "Psa.23.3",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "主は", "yomi": "しゅは", "romaji": "shu wa", "en": "The LORD"},
+    {"ja": "私の魂を", "yomi": "わたしのたましいを", "romaji": "watashi no tamashii o", "en": "my soul"},
+    {"ja": "生き返らせ、", "yomi": "いきかえらせ", "romaji": "ikikaerase", "en": "restores,"},
+    {"ja": "御名のために、", "yomi": "みなのために", "romaji": "mina no tame ni", "en": "for the sake of His name"},
+    {"ja": "義の道に", "yomi": "ぎのみちに", "romaji": "gi no michi ni", "en": "in paths of righteousness"},
+    {"ja": "導かれる。", "yomi": "みちびかれる", "romaji": "michibikareru", "en": "He leads me."}
+   ],
+   "words": [
+    {"ja": "魂", "yomi": "たましい", "en": "the soul"},
+    {"ja": "義", "yomi": "ぎ", "en": "righteousness, being right with God"},
+    {"ja": "道", "yomi": "みち", "en": "a path, a way"}
+   ],
+   "hear": {
+    "en": "義 (ぎ) is a formal word that is rare in everyday Japanese and can sound old-fashioned or like a word about duty. Here it means what is right in God's eyes.",
+    "ja": "義（ぎ）はかたい言葉で、ふだんの日本語ではあまり使われず、古めかしい言葉や義理の話のように聞こえることがあります。ここでは神の目に正しいことを表しています。"
+   }
+  },
+  {
+   "ref": "Psa.23.4",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "たとえ", "yomi": "たとえ", "romaji": "tatoe", "en": "Even if"},
+    {"ja": "死の陰の谷を", "yomi": "しのかげのたにを", "romaji": "shi no kage no tani o", "en": "through the valley of the shadow of death"},
+    {"ja": "歩むとしても、", "yomi": "あゆむとしても", "romaji": "ayumu to shite mo", "en": "I walk,"},
+    {"ja": "私は災いを恐れない。", "yomi": "わたしはわざわいをおそれない", "romaji": "watashi wa wazawai o osorenai", "en": "I will fear no evil,"},
+    {"ja": "あなたが私と共におられるからだ。", "yomi": "あなたがわたしとともにおられるからだ", "romaji": "anata ga watashi to tomo ni orareru kara da", "en": "for You are with me."},
+    {"ja": "あなたのむちと杖が、", "yomi": "あなたのむちとつえが", "romaji": "anata no muchi to tsue ga", "en": "Your rod and Your staff"},
+    {"ja": "私を慰める。", "yomi": "わたしをなぐさめる", "romaji": "watashi o nagusameru", "en": "comfort me."}
+   ],
+   "words": [
+    {"ja": "谷", "yomi": "たに", "en": "a valley"},
+    {"ja": "災い", "yomi": "わざわい", "en": "evil, harm, disaster"},
+    {"ja": "杖", "yomi": "つえ", "en": "a staff, a walking stick"},
+    {"ja": "慰める", "yomi": "なぐさめる", "en": "to comfort"}
+   ],
+   "hear": {
+    "en": "In this verse the psalm stops talking about the Lord and speaks to Him: \"You are with me.\" A Japanese reader who fears death and what comes after hears that God Himself walks with His people through it.",
+    "ja": "この節で詩は、主について語るのをやめ、主に語りかけます。「あなたが私と共におられる」。死やその先を恐れる日本の読み手には、神ご自身が民と共にそこを歩まれることが伝わります。"
+   }
+  },
+  {
+   "ref": "Mat.28.18",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "イエスは", "yomi": "いえすは", "romaji": "iesu wa", "en": "Jesus"},
+    {"ja": "近づいて来て、", "yomi": "ちかづいてきて", "romaji": "chikazuite kite", "en": "came near"},
+    {"ja": "彼らに言われた。", "yomi": "かれらにいわれた", "romaji": "karera ni iwareta", "en": "and said to them,"},
+    {"ja": "「天と地における", "yomi": "てんとちにおける", "romaji": "ten to chi ni okeru", "en": "\"in heaven and on earth"},
+    {"ja": "すべての権威が、", "yomi": "すべてのけんいが", "romaji": "subete no ken i ga", "en": "all authority"},
+    {"ja": "私に与えられている。", "yomi": "わたしにあたえられている", "romaji": "watashi ni ataerarete iru", "en": "has been given to Me."}
+   ],
+   "words": [
+    {"ja": "イエス", "yomi": "いえす", "en": "Jesus"},
+    {"ja": "権威", "yomi": "けんい", "en": "authority"},
+    {"ja": "彼ら", "yomi": "かれら", "en": "they, them"}
+   ],
+   "hear": {
+    "en": "権威 (けんい) is used for experts and officials, someone whose word counts. Jesus says all of it, in heaven and on earth, is His, which a Japanese listener hears as a very large claim.",
+    "ja": "権威（けんい）は、専門家や役所など、その言葉に重みのある人に使われます。イエスは天と地のすべての権威が自分にあると言われ、日本の聞き手にはとても大きな主張として聞こえます。"
+   }
+  },
+  {
+   "ref": "Mat.28.19",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "行って、", "yomi": "いって", "romaji": "itte", "en": "Go"},
+    {"ja": "すべての国民を", "yomi": "すべてのこくみんを", "romaji": "subete no kokumin o", "en": "all nations"},
+    {"ja": "弟子とし、", "yomi": "でしとし", "romaji": "deshi to shi", "en": "make disciples of,"},
+    {"ja": "父と子と聖霊の", "yomi": "ちちとことせいれいの", "romaji": "chichi to ko to seirei no", "en": "of the Father, the Son and the Holy Spirit"},
+    {"ja": "名によって", "yomi": "なによって", "romaji": "na ni yotte", "en": "in the name"},
+    {"ja": "彼らに", "yomi": "かれらに", "romaji": "karera ni", "en": "them"},
+    {"ja": "バプテスマを授けなさい。", "yomi": "ばぷてすまをさずけなさい", "romaji": "baputesuma o sazukenasai", "en": "baptize."}
+   ],
+   "words": [
+    {"ja": "国民", "yomi": "こくみん", "en": "a nation, its people"},
+    {"ja": "弟子", "yomi": "でし", "en": "a disciple"},
+    {"ja": "聖霊", "yomi": "せいれい", "en": "the Holy Spirit"},
+    {"ja": "バプテスマ", "yomi": "ばぷてすま", "en": "baptism"}
+   ],
+   "hear": {
+    "en": "弟子 (でし) is the word for a student who follows a master, as in a craft or a martial art, so a Japanese listener hears a life of following, not only a class. Many Japanese know 洗礼 (せんれい) for baptism; バプテスマ is the church word from Greek.",
+    "ja": "弟子（でし）は、職人や武道などで師匠に従う人のことなので、日本の聞き手には授業だけでなく、ついて行く生き方として聞こえます。洗礼（せんれい）という言葉を知っている人は多く、バプテスマはギリシア語から来た教会の言葉です。"
+   }
+  },
+  {
+   "ref": "Mat.28.20",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "また、", "yomi": "また", "romaji": "mata", "en": "And"},
+    {"ja": "私があなたがたに", "yomi": "わたしがあなたがたに", "romaji": "watashi ga anatagata ni", "en": "what I to you"},
+    {"ja": "命じたすべてのことを", "yomi": "めいじたすべてのことを", "romaji": "meijita subete no koto o", "en": "all that I commanded"},
+    {"ja": "守るように教えなさい。", "yomi": "まもるようにおしえなさい", "romaji": "mamoru you ni oshienasai", "en": "teach them to keep."},
+    {"ja": "見よ、", "yomi": "みよ", "romaji": "mi yo", "en": "Look,"},
+    {"ja": "私は世の終わりまで、", "yomi": "わたしはよのおわりまで", "romaji": "watashi wa yo no owari made", "en": "to the end of the age"},
+    {"ja": "いつもあなたがたと共にいる。」", "yomi": "いつもあなたがたとともにいる", "romaji": "itsumo anatagata to tomo ni iru", "en": "I am with you always.\""},
+    {"ja": "アーメン。", "yomi": "あーめん", "romaji": "aamen", "en": "Amen."}
+   ],
+   "words": [
+    {"ja": "守る", "yomi": "まもる", "en": "to keep, to obey"},
+    {"ja": "終わり", "yomi": "おわり", "en": "the end"},
+    {"ja": "いつも", "yomi": "いつも", "en": "always"}
+   ],
+   "hear": {
+    "en": "共にいる (ともにいる), \"be with\", is the same 共に as in Psalm 23:4. The one who sends is also the one who goes along, to the end.",
+    "ja": "共にいる（ともにいる）の共には、詩篇23篇4節と同じ言葉です。遣わす方が、終わりまで一緒に行ってくださる方でもあります。"
    }
   }
  ]
