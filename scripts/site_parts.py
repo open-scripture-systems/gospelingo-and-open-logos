@@ -405,7 +405,7 @@ def check_permanent(site):
 # ---------- Search and AI answer engines (no tracking involved) ----------
 SITE_URL = 'https://open-scripture-systems.github.io/'
 NAME_JA = {f: ja for f, _, ja in TOOLS}
-NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'Freedom Bible Review', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みの理由', 'read': '全体を読む', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'tract': '新しい友だちに渡すカード', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
+NAME_JA.update({'': 'Open Scripture Systems', 'workshop': 'みことば工房', 'join': '参加する', 'workspace': 'スタディ・ワークスペース（試作）', 'jpnm-review': 'フリーダム・バイブルの訂正案', 'design': 'デザインシステム', 'gospel-japanese': '福音を伝える日本語', 'revival': 'リバイバルの歴史から言えること', 'why': 'それぞれの取り組みの理由', 'read': '全体を読む', 'languages': '地域のことば', 'lessons': 'あなたのことばで福音のレッスンを', 'tract': '新しい友だちに渡すカード', 'languages/nagoya': '名古屋弁の下書き', 'languages/mikawa': '西三河弁の下書き',
                 'lab': 'ラボ', 'lab/translation-benchmark': '翻訳ベンチマーク', 'lab/translation-system': '翻訳システム'})
 TITLE = {  # folder -> (English title, Japanese title); the brand comes last so the tool name is read first
     '': ('Open Scripture Systems | Opening up Scripture, for any language', 'Open Scripture Systems | どの言語の人にも、聖書を開く'),
@@ -426,6 +426,7 @@ TITLE = {  # folder -> (English title, Japanese title); the brand comes last so 
     'tract': ('A card for a new friend | Open Scripture Systems', '新しい友だちに渡すカード | Open Scripture Systems'),
     'why': ('Why we build each project | Open Scripture Systems', 'それぞれの取り組みの理由 | Open Scripture Systems'),
     'revival': ('What history shows about revival | Open Scripture Systems', 'リバイバルの歴史から言えること | Open Scripture Systems'),
+    'jpnm-review': ('Freedom Bible Review | Open Scripture Systems', 'フリーダム・バイブルの訂正案 | Open Scripture Systems'),
     'workspace': ('Study Workspace (prototype) | Open Logos', 'スタディ・ワークスペース（試作） | みことば工房'),
 }
 DESCRIBE_JA = {
@@ -460,6 +461,7 @@ DESCRIBE_JA = {
     'factbook': '新約聖書に出てくる人物・場所・事物と、その名前が出てくるすべての箇所。',
     'updates': 'みことば工房に加えたこと、変えたことの記録です。新しい順に並べています。',
     'sources': 'みことば工房が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
+    'jpnm-review': '日本語のフリーダム・バイブル（jpnm）マルコ1章への訂正案を、ビザンチン本文のギリシア語と単語ごとに照らし合わせたページです。日本語を母語とする人が確かめた行だけを載せています。eBible.org の編集者に向けた英語のページです。',
 }
 NO_DATA = 'This site collects no data about you: no accounts, no cookies, no analytics.'
 NO_DATA_JA = 'このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。'
@@ -482,7 +484,7 @@ def seo(folder, page_title, describe_en):
     """
     url = SITE_URL + (folder + '/' if folder else '')
     en, ja = titles(folder, page_title)
-    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design') or folder.startswith('lab') or folder in ('languages', 'lessons', 'read', 'tract') or folder.startswith('languages/') else 'WebApplication'
+    kind = 'WebSite' if folder == '' else 'WebPage' if folder in ('sources', 'updates', 'workshop', 'join', 'design', 'jpnm-review') or folder.startswith('lab') or folder in ('languages', 'lessons', 'read', 'tract') or folder.startswith('languages/') else 'WebApplication'
     ld = {'@context': 'https://schema.org', '@type': kind, 'name': page_title if folder else 'Open Scripture Systems',
           'alternateName': (['Open Logos', 'みことば工房'] if folder == '' else NAME_JA.get(folder, page_title)), 'url': url, 'description': describe_en,
           'inLanguage': ['en', 'ja'], 'isAccessibleForFree': True,

@@ -22,12 +22,13 @@ REVIEWED = {
     "f5a2f5cbec48": "ちょうど means 'right at that moment', not 'immediately'. すぐに or 急に is closer. The WEB has 'Immediately' here, so this went to eBible as a question.",
 }
 
-HEAD = """<!doctype html>
+DESCRIBE_EN = "Suggested corrections to the Japanese Freedom Bible (jpnm) in Mark 1, checked against the Byzantine Greek, with the Greek word by word."
+HEAD = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Suggested corrections to the Japanese Freedom Bible (jpnm) in Mark 1, checked against the Byzantine Greek, with the Greek word by word.">
+<meta name="description" content="{DESCRIBE_EN}">
 """
 
 LEDE_OLD_START = '  <header class="lede">'
@@ -90,6 +91,12 @@ def main():
     s = swap(s, '<option value="check-with-a-native-reader">Native reader</option>', '<option value="check-with-a-native-reader">Needs my check</option>')
     s = swap(s, 'return c==="check-with-a-native-reader"?"native reader":c', 'return c==="check-with-a-native-reader"?"needs my check":c')
     s = swap(s, '<p class="empty">Loading the Mark rows…</p>', '<p class="empty">Loading the Mark 1 rows…</p>')
+    sp = __import__('site_parts')  # canonical address, both languages, card image, and the Japanese title for ?lang=ja (after LANG_EARLY, which sets owsja)
+    title, desc = sp.titles('jpnm-review', 'Freedom Bible Review')[0], DESCRIBE_EN
+    s = swap(s, "<title>Freedom Bible Review</title>", f"<title>{title}</title>")
+    s = swap(s, "</head>\n<body>", sp.seo('jpnm-review', 'Freedom Bible Review', desc) +
+             f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:type" content="website">\n'
+             f'<meta property="og:url" content="{sp.SITE_URL}jpnm-review/">\n<meta name="twitter:card" content="summary_large_image">\n</head>\n<body>')
     s = s.rstrip() + "\n" + TEXT_JS + LANG_JS.replace('__HOME__', '../') + "</body>\n</html>\n"
     for bad in ("—", "–"):
         assert bad not in s, "dash in page"

@@ -515,6 +515,13 @@ class SiteTests(unittest.TestCase):
         rows = json.load(open(os.path.join(SITE, 'jpnm-review', 'data-mrk.json'), encoding='utf8'))
         self.assertEqual(len(rows), 4)  # only the rows a native reader has reviewed
         self.assertTrue(all(r.get('review_note') for r in rows))
+        # its own address, a link card and a Japanese name, like every other page
+        self.assertIn('<link rel="canonical" href="https://open-scripture-systems.github.io/jpnm-review/">', s)
+        self.assertIn('<meta property="og:title" content="Freedom Bible Review | Open Scripture Systems">', s)
+        self.assertIn('フリーダム・バイブルの訂正案 | Open Scripture Systems', s)
+        self.assertLess(s.index('owsja'), s.index('<!-- ows-seo -->'))  # the language is set before the Japanese title swap runs
+        ja = open(os.path.join(SITE, 'ja', 'jpnm-review', 'index.html'), encoding='utf8').read()
+        self.assertIn('<title>フリーダム・バイブルの訂正案 | Open Scripture Systems</title>', ja)
 
     def test_every_static_link_and_asset_resolves(self):
         from html.parser import HTMLParser
