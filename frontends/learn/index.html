@@ -937,10 +937,21 @@ __COMMON__
       addRecorder(document.getElementById('lr-rec-end'));
     } });
   }
+  /* In review the question grows with the memory: a word still new (under 3 days of memory) is seen and its meaning chosen;
+     a word known for some days is heard first and its meaning chosen (listening before reading, as in comprehensible
+     input); a word known for two weeks or more is said or built from the meaning. When the device has no voice, or the
+     item has no parts to order, the next easier kind is used. */
+  function memoryDays(id) { var s = P.items[id]; return !s ? 0 : s.f ? s.f.s : s.step >= 0 ? LADDER[Math.min(s.step, LADDER.length - 1)] : 0; }
+  function reviewKind(it) {
+    var k = kinds(it), d = memoryDays(it.id), has = function (x) { return k.indexOf(x) >= 0; };
+    if (d >= 14) { var hard = k.filter(function (x) { return x === 'say' || x === 'order'; }); if (hard.length) return shuffle(hard)[0]; }
+    if (d >= 3 && has('listen')) return 'listen';
+    return 'meaning';
+  }
   function reviewLesson() {
     var ids = shuffle(dueIds()).slice(0, 12);
     if (!ids.length) return go('#home');
-    run({ id: null, title: T('review'), back: '#home', steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, shuffle(kinds(it))[0]); }), end: function (el, st) {
+    run({ id: null, title: T('review'), back: '#home', steps: ids.map(function (id) { var it = ITEMS[id]; return question(it, reviewKind(it)); }), end: function (el, st) {
       el.innerHTML = '<h2>' + T('review') + '</h2><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' + endButtons('#home');
     } });
   }
