@@ -27,6 +27,12 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
 - **Readings the computer was unsure of** (it gave the common reading; a Japanese reader should confirm each):
   ひとり子 as ひとりご (not ひとりこ), 御名 as みな, 主 as しゅ, この方 as このかた (not このほう), 初め as はじめ,
   聖なる as せいなる, 天におられる as てんにおられる, and the romaji "oatae ni narimashita" and "seinaru mono to saremasu you ni".
+- **Reading unit 2, the Lord's Prayer (Matthew 6:10 to 13), added 2026-12-09, is the same machine draft** (`cards-jpnm.json`):
+  cuts, readings, romaji, meanings, words, "hear" notes, and the unit's lesson lines and prayer prompts (`READING2` in
+  `scripts/learn_pack.py`). A second opinion on the readings came from a morphological analyser (SudachiPy with
+  SudachiDict full, Apache 2.0); it agreed on every reading except 御心, which it reads おこころ while the card gives the
+  Bible reading みこころ. A Japanese reader should confirm みこころ, みくに (御国), おいめ (負い目), ひごと (日ごと) and the
+  romaji "aamen", and whether the English of Matthew 6:12 and 6:13, which follows the Japanese order, reads well piece by piece.
 - **The English of John 3:16 pieces 5 to 8 follows the Japanese order**, so read one by one the pieces sound odd in
   English ("This is" / "so that those who believe in Him" / "none of them perishing," / "would have eternal life.").
 - **Translating with the Freedom Bible**: the screen says it is a draft its translator still revises, and that a

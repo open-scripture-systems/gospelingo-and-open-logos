@@ -196,7 +196,8 @@ __COMMON__
     translating: ['Translating', '翻訳を手伝う'], translatingD: ['Open Bible translations: read a verse beside its meaning and suggest a better wording.', '公開されている聖書翻訳。節を意味と並べて読み、よりよい言い方を提案します。'],
     open: ['Open', '開く'], home: ['Home', 'ホーム'], unit1: ['Unit 1', '第1単元'],
     unitRead: ['The Gospel in four verses', '四つの聖句で知る福音'], unitSpeak: ['A first gospel conversation', 'はじめての福音の会話'],
-    nextUnits: ['Next units need verse cards first (a verse cut into pieces, with readings and meanings): the Lord\'s Prayer, Psalm 23, John 1:1 to 5, the Great Commission.', '次の単元には、まず聖句カード（節を区切り、読みと意味を付けたもの）が必要です（主の祈り、詩篇23篇、ヨハネ1章1節から5節、大宣教命令）。'],
+    unit2: ['Unit 2', '第2単元'], unitRead2: ['The Lord\'s Prayer', '主の祈り'],
+    nextUnits: ['Next units need verse cards first (a verse cut into pieces, with readings and meanings): Psalm 23, John 1:1 to 5, the Great Commission.', '次の単元には、まず聖句カード（節を区切り、読みと意味を付けたもの）が必要です（詩篇23篇、ヨハネ1章1節から5節、大宣教命令）。'],
     days: ['Days in the Word', 'みことばに親しんだ日数'], rest: ['One rest day a week is kept for you.', '週に一日の休みは数に入れてあります。'],
     welcome: ['Welcome back.', 'おかえりなさい。'], today: ['Today', '今日'], minOf: ['of', '／'],
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
@@ -597,10 +598,15 @@ __COMMON__
       }).join('') + '</ol><p class="lr-muted">' + T('urNext') + '</p>' + creditLine() + meterNone();
     } else if (!DATA.reading.length) h += '<p>' + T('noVerses') + '</p>';
     else {
-      h += '<h3>' + T('unit1') + ': ' + T('unitRead') + '</h3><ol class="ows-steps">' + DATA.reading.map(function (r) {
-        var v = VERSES[r.ref];
-        return row('#lesson/' + r.id, esc(B(v.reference)), esc(B(r.why)), r.state, P.done[r.id], v.words.some(function (w) { return isDue(w.id); }));
-      }).join('') + '</ol><p class="lr-muted">' + T('nextUnits') + '</p>' + creditLine();
+      [[1, 'unit1', 'unitRead'], [2, 'unit2', 'unitRead2']].forEach(function (u) {  /* a reading without a unit (the Kougo-yaku cards) is unit 1 */
+        var list = DATA.reading.filter(function (r) { return (r.unit || 1) === u[0]; });
+        if (!list.length) return;
+        h += '<h3>' + T(u[1]) + ': ' + T(u[2]) + '</h3><ol class="ows-steps">' + list.map(function (r) {
+          var v = VERSES[r.ref];
+          return row('#lesson/' + r.id, esc(B(v.reference)), esc(B(r.why)), r.state, P.done[r.id], v.words.some(function (w) { return isDue(w.id); }));
+        }).join('') + '</ol>';
+      });
+      h += '<p class="lr-muted">' + T('nextUnits') + '</p>' + creditLine();
     }
     app.innerHTML = h; focusTop();
   }

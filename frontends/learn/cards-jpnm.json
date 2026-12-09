@@ -1,5 +1,5 @@
 {
- "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1. MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
+ "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1 and the four verses of unit 2 (Matthew 6:10 to 13, added 2026-12-09, same machine draft). MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
  "text": "jpnm",
  "cards": [
   {
@@ -97,6 +97,94 @@
    "hear": {
     "en": "御 (み) in front of a word is a mark of honor. In the Bible it often marks what belongs to God: 御名 (みな) is His name. The prayer asks that God's name be treated as holy.",
     "ja": "言葉の前の御（み）は、敬意を表すしるしです。聖書では、神に属するものによく付きます。御名（みな）は神の名です。この祈りは、神の名が聖なるものとして扱われるように願っています。"
+   }
+  },
+  {
+   "ref": "Mat.6.10",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "あなたの御国が", "yomi": "あなたのみくにが", "romaji": "anata no mikuni ga", "en": "Your kingdom"},
+    {"ja": "来ますように。", "yomi": "きますように", "romaji": "kimasu you ni", "en": "may it come."},
+    {"ja": "あなたの御心が、", "yomi": "あなたのみこころが", "romaji": "anata no mikokoro ga", "en": "Your will,"},
+    {"ja": "天で", "yomi": "てんで", "romaji": "ten de", "en": "in heaven"},
+    {"ja": "行われているように、", "yomi": "おこなわれているように", "romaji": "okonawarete iru you ni", "en": "as it is done"},
+    {"ja": "地でも", "yomi": "ちでも", "romaji": "chi demo", "en": "on earth too"},
+    {"ja": "行われますように。", "yomi": "おこなわれますように", "romaji": "okonawaremasu you ni", "en": "may it be done."}
+   ],
+   "words": [
+    {"ja": "御国", "yomi": "みくに", "en": "kingdom (God's kingdom)"},
+    {"ja": "御心", "yomi": "みこころ", "en": "will (God's will)"}
+   ],
+   "hear": {
+    "en": "御 (み) in front of a word shows deep respect, and here it marks what belongs to God: 御国 (みくに) is His kingdom and 御心 (みこころ) is His will. A Japanese listener hears that these words are not about a country or a person's feelings.",
+    "ja": "言葉の前の御（み）は深い敬意を表し、ここでは神のものであることを示します。御国（みくに）は神の国、御心（みこころ）は神のみこころです。日本の聞き手には、ふつうの国や人の気持ちの話ではないことが伝わります。"
+   }
+  },
+  {
+   "ref": "Mat.6.11",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "私たちの", "yomi": "わたしたちの", "romaji": "watashitachi no", "en": "Our"},
+    {"ja": "日ごとの", "yomi": "ひごとの", "romaji": "higoto no", "en": "daily"},
+    {"ja": "パンを、", "yomi": "ぱんを", "romaji": "pan o", "en": "bread"},
+    {"ja": "今日も", "yomi": "きょうも", "romaji": "kyou mo", "en": "today also"},
+    {"ja": "お与えください。", "yomi": "おあたえください", "romaji": "oatae kudasai", "en": "please give us."}
+   ],
+   "words": [
+    {"ja": "日ごと", "yomi": "ひごと", "en": "each day, daily"},
+    {"ja": "パン", "yomi": "ぱん", "en": "bread"},
+    {"ja": "今日", "yomi": "きょう", "en": "today"}
+   ],
+   "hear": {
+    "en": "In Japan the everyday staple is rice, and パン (bread) is often a snack or breakfast. The verse asks for what we need each day, which a Japanese reader may also hear as \"our daily food\".",
+    "ja": "日本では毎日の主食はごはんで、パンはおやつや朝食のことが多いです。この節は毎日に必要なものを求めていて、日本の読み手には「毎日の食べ物」とも聞こえます。"
+   }
+  },
+  {
+   "ref": "Mat.6.12",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "私たちの", "yomi": "わたしたちの", "romaji": "watashitachi no", "en": "Our"},
+    {"ja": "負い目を", "yomi": "おいめを", "romaji": "oime o", "en": "debts"},
+    {"ja": "お赦しください。", "yomi": "おゆるしください", "romaji": "oyurushi kudasai", "en": "please forgive."},
+    {"ja": "私たちも、", "yomi": "わたしたちも", "romaji": "watashitachi mo", "en": "as we too"},
+    {"ja": "私たちに", "yomi": "わたしたちに", "romaji": "watashitachi ni", "en": "to us"},
+    {"ja": "負い目のある者を", "yomi": "おいめのあるものを", "romaji": "oime no aru mono o", "en": "those who are in debt"},
+    {"ja": "赦すのと", "yomi": "ゆるすのと", "romaji": "yurusu no to", "en": "forgive"},
+    {"ja": "同じように。", "yomi": "おなじように", "romaji": "onaji you ni", "en": "in the same way."}
+   ],
+   "words": [
+    {"ja": "負い目", "yomi": "おいめ", "en": "a debt, what one owes"},
+    {"ja": "赦す", "yomi": "ゆるす", "en": "to forgive, to pardon"},
+    {"ja": "同じ", "yomi": "おなじ", "en": "the same"}
+   ],
+   "hear": {
+    "en": "負い目 (おいめ) is an everyday word for the uneasy feeling of owing someone, so a Japanese listener hears sin as a debt owed. 赦す (ゆるす) is written with 赦, \"to pardon\", not the everyday 許す, \"to allow\".",
+    "ja": "負い目（おいめ）は、人に借りがあると感じる気持ちを表すふだんの言葉なので、日本の聞き手には罪が借りとして聞こえます。赦す（ゆるす）は、ふだんの「許す」（認める）ではなく、「罪をゆるす」の赦の字で書かれています。"
+   }
+  },
+  {
+   "ref": "Mat.6.13",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "私たちを", "yomi": "わたしたちを", "romaji": "watashitachi o", "en": "us"},
+    {"ja": "誘惑に陥らせず、", "yomi": "ゆうわくにおちいらせず", "romaji": "yuuwaku ni ochiirasezu", "en": "do not let fall into temptation,"},
+    {"ja": "悪い者から", "yomi": "わるいものから", "romaji": "warui mono kara", "en": "from the evil one"},
+    {"ja": "お救いください。", "yomi": "おすくいください", "romaji": "osukui kudasai", "en": "please deliver."},
+    {"ja": "御国と力と栄光は、", "yomi": "みくにとちからとえいこうは", "romaji": "mikuni to chikara to eikou wa", "en": "The kingdom, the power and the glory"},
+    {"ja": "永遠に", "yomi": "えいえんに", "romaji": "eien ni", "en": "forever"},
+    {"ja": "あなたのものだからです。", "yomi": "あなたのものだからです", "romaji": "anata no mono da kara desu", "en": "are Yours."},
+    {"ja": "アーメン。』", "yomi": "あーめん", "romaji": "aamen", "en": "Amen."}
+   ],
+   "words": [
+    {"ja": "誘惑", "yomi": "ゆうわく", "en": "temptation"},
+    {"ja": "力", "yomi": "ちから", "en": "power, strength"},
+    {"ja": "栄光", "yomi": "えいこう", "en": "glory"},
+    {"ja": "アーメン", "yomi": "あーめん", "en": "amen, so be it"}
+   ],
+   "hear": {
+    "en": "悪い者 (わるいもの) can be heard as \"bad people\" in general; here it is the evil one. アーメン is known in Japan from church weddings and films, often only as the word that ends a prayer.",
+    "ja": "悪い者（わるいもの）は、ふつうは「悪い人たち」とも聞こえますが、ここでは悪い者（悪魔）のことです。アーメンは教会での結婚式や映画で知られていますが、祈りの終わりの言葉としてだけ知られていることが多いです。"
    }
   }
  ]
