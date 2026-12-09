@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-09",
+  "en": "The Open Logos tools page has a Go box: type a verse (John 3:16 or \u30e8\u30cf\u30cd 3:16), a range (\u30ed\u30fc\u30de 8:28-39), a Strong's number (G26) or a Greek or English word (\u03bb\u03cc\u03b3\u03bf\u03c2, love), and it opens the reader, the Passage Workbench or Word Study.",
+  "ja": "Open Logos のツールの一覧ページに、移動用の検索欄を加えました。節（John 3:16、ヨハネ 3:16）、節の範囲（ローマ 8:28-39）、ストロング番号（G26）、ギリシア語か英語の語（λόγος、love）を入れると、聖書リーダー、Passage Workbench、Word Study が開きます。"
+ },
+ {
+  "date": "2026-12-09",
   "en": "In the reader, tapping a Greek word now also shows its first sense from Abbott-Smith's lexicon, above the link to its full entry in Word Study.",
   "ja": "聖書リーダーでギリシア語の語を押すと、Abbott-Smith の辞書による最初の語義も出るようになりました。その下のリンクから Word Study の項目全体が開きます。"
  },

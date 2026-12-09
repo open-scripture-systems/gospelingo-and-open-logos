@@ -849,7 +849,12 @@
   "From verse": "はじめの節",
   "To verse": "おわりの節",
   "Passage Workbench works on any range of verses: choose a chapter and then the first and last verse, or open an address like workbench/#Jhn.3.16-21. Rare words, words repeated in the range and edition differences are counted for just those verses, and each Greek lemma links to its Word Study page with the Abbott-Smith entry.": "Passage Workbench で、好きな節の範囲を調べられるようになりました。章を選んでから、はじめの節とおわりの節を選びます（workbench/#Jhn.3.16-21 のようなアドレスでも開けます）。珍しい語、その範囲で繰り返される語、写本の読みの違いは、選んだ節だけで数え直します。ギリシア語の見出し語を押すと、Abbott-Smith の辞書の項目がある Word Study のページが開きます。",
-  "In the reader, tapping a Greek word now also shows its first sense from Abbott-Smith's lexicon, above the link to its full entry in Word Study.": "聖書リーダーでギリシア語の語を押すと、Abbott-Smith の辞書による最初の語義も出るようになりました。その下のリンクから Word Study の項目全体が開きます。"
+  "In the reader, tapping a Greek word now also shows its first sense from Abbott-Smith's lexicon, above the link to its full entry in Word Study.": "聖書リーダーでギリシア語の語を押すと、Abbott-Smith の辞書による最初の語義も出るようになりました。その下のリンクから Word Study の項目全体が開きます。",
+  "Go to a verse, a passage or a word": "節、箇所、語へ移動",
+  "Go": "移動",
+  "A verse opens the Interlinear Reader, a range opens the Passage Workbench, a Strong's number opens Word Study, and a Greek, Hebrew or English word opens Word Study's search.": "節を入れると聖書リーダー、節の範囲なら Passage Workbench、ストロング番号なら Word Study が開きます。ギリシア語、ヘブライ語、英語の語なら Word Study の検索が開きます。",
+  "Searching by a Japanese word is not on the site yet. Type a verse (ヨハネ 3:16), a Strong’s number (G26), or a Greek or English word.": "日本語の語での検索は、まだサイトにありません。節（ヨハネ 3:16）、ストロング番号（G26）、ギリシア語か英語の語を入れてください。",
+  "The Open Logos tools page has a Go box: type a verse (John 3:16 or ヨハネ 3:16), a range (ローマ 8:28-39), a Strong's number (G26) or a Greek or English word (λόγος, love), and it opens the reader, the Passage Workbench or Word Study.": "Open Logos のツールの一覧ページに、移動用の検索欄を加えました。節（John 3:16、ヨハネ 3:16）、節の範囲（ローマ 8:28-39）、ストロング番号（G26）、ギリシア語か英語の語（λόγος、love）を入れると、聖書リーダー、Passage Workbench、Word Study が開きます。"
  },
  "patterns": [
   [

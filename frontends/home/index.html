@@ -60,6 +60,13 @@ h2 + ul { margin-top: 12px; }
 .demo figcaption a { color: var(--accent); }
 html[lang="ja"] .demo-en { display: none; }
 html:not([lang="ja"]) .demo-ja { display: none; }
+.go { margin: 22px 0 0; max-width: 620px; }
+.go label { display: block; font: 600 var(--fs-sm, 14px) var(--font-ui, var(--body)); color: var(--ink-2); margin-bottom: 6px; }
+.go .gorow { display: flex; gap: var(--gap-ctl, 8px); }
+.go input { flex: 1; min-width: 0; min-height: var(--tap, 44px); font: var(--fs-base, 16px) var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--field-line, var(--rule)); border-radius: var(--r-pill, 999px); padding: 0 16px; }
+.go button { min-height: var(--tap, 44px); padding: 0 var(--ctl-pad, 14px); font: 600 var(--fs-sm, 14px) var(--font-ui, var(--body)); color: var(--on-brand); background: var(--brand); border: 0; border-radius: var(--r-pill, 999px); cursor: pointer; }
+.go input:focus-visible, .go button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.go .gohint { margin: 6px 0 0; font-size: var(--fs-sm, 14px); color: var(--ink-2); }
 </style>
 
 <div class="wrap">
@@ -68,6 +75,11 @@ html:not([lang="ja"]) .demo-ja { display: none; }
   <p class="formerly">Formerly Word of God Workshop, and before that Open Word Study.</p>
   <p class="formerly">Not affiliated with Logos Bible Software or Faithlife. Logos (λόγος) is the Greek word for “word”.</p>
   <p class="lede"><strong>Free tools for studying the words of the Bible in Greek and Hebrew.</strong> No account and no cost. Every source and its licence is listed on the <a href="./sources/">sources page</a>.</p>
+  <form class="go" id="go" role="search">
+    <label for="goq">Go to a verse, a passage or a word</label>
+    <div class="gorow"><input id="goq" type="search" autocomplete="off" placeholder="John 3:16, ヨハネ 3:16-21, G26, λόγος, love"><button type="submit">Go</button></div>
+    <p class="gohint" id="gohint" role="status">A verse opens the Interlinear Reader, a range opens the Passage Workbench, a Strong's number opens Word Study, and a Greek, Hebrew or English word opens Word Study's search.</p>
+  </form>
   <!-- ows-allinone -->
   <h2>Single tools</h2>
   <p class="sub">Simple pages for one thing at a time: one word, one chapter, one comparison.</p>
@@ -111,3 +123,66 @@ html:not([lang="ja"]) .demo-ja { display: none; }
   <p class="about">Projects that are still drafts are listed with <a href="./#projects">our other projects</a>, marked as drafts.</p>
   <p class="note">Data: STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0, Tyndale House Cambridge), Berean Standard Bible (public domain), unfoldingWord Literal and Simplified Texts and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0). Not affiliated with any Bible software company. <a href="./sources/">Full sources and licences</a>.</p>
 </div>
+
+<script>
+/* Go box: a reference, a Strong's number or a word, sent to the tool that answers it. Book names: the Kougo-yaku (1955)
+   names and the short forms the Kougo-yaku concordance page accepts, the English names and codes of the reader. */
+(function () {
+  var CODES = 'Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev'.split(' ');
+  var JA = '創世記 出エジプト記 レビ記 民数記 申命記 ヨシュア記 士師記 ルツ記 サムエル記上 サムエル記下 列王紀上 列王紀下 歴代志上 歴代志下 エズラ記 ネヘミヤ記 エステル記 ヨブ記 詩篇 箴言 伝道の書 雅歌 イザヤ書 エレミヤ書 哀歌 エゼキエル書 ダニエル書 ホセア書 ヨエル書 アモス書 オバデヤ書 ヨナ書 ミカ書 ナホム書 ハバクク書 ゼパニヤ書 ハガイ書 ゼカリヤ書 マラキ書 マタイ マルコ ルカ ヨハネ 使徒 ローマ Ⅰコリント Ⅱコリント ガラテヤ エペソ ピリピ コロサイ Ⅰテサロニケ Ⅱテサロニケ Ⅰテモテ Ⅱテモテ テトス ピレモン ヘブル ヤコブ Ⅰペテロ Ⅱペテロ Ⅰヨハネ Ⅱヨハネ Ⅲヨハネ ユダ 黙示録'.split(' ');
+  var JA_ALIAS = { '使徒行伝': 'Act', '使徒の働き': 'Act', '黙示': 'Rev', 'ヨハネの黙示録': 'Rev', 'エフェソ': 'Eph', 'フィリピ': 'Php', 'ヘブライ': 'Heb', '詩編': 'Psa', 'コヘレト': 'Ecc' };
+  var EN = { mt: 'Mat', matt: 'Mat', mk: 'Mrk', lk: 'Luk', jn: 'Jhn', ps: 'Psa', psalm: 'Psa', song: 'Sng', songofsongs: 'Sng', songofsolomon: 'Sng', phil: 'Php', jude: 'Jud' };
+  var NUM = { '1': 'Ⅰ', '2': 'Ⅱ', '3': 'Ⅲ', '一': 'Ⅰ', '二': 'Ⅱ', '三': 'Ⅲ', '第一': 'Ⅰ', '第二': 'Ⅱ', '第三': 'Ⅲ' };
+  var BOOKS = null, $ = function (id) { return document.getElementById(id); };
+  var reader = document.querySelector('a.tool[href$="reader/"]');
+  var base = reader ? reader.getAttribute('href').replace(/reader\/$/, '') : '../';
+  function load() {
+    if (!BOOKS) BOOKS = fetch(base + 'reader/data/index.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { BOOKS = null; return []; });
+    return Promise.resolve(BOOKS);
+  }
+  function book(name, list) {
+    var n = name.replace(/[\s.]/g, ''), low = n.toLowerCase(), i;
+    i = JA.indexOf(n); if (i >= 0) return CODES[i];
+    if (JA_ALIAS[n]) return JA_ALIAS[n];
+    var ep = n.match(/^(.+?)(?:人への|への|の)(第[一二三])の手紙$/);  // Kougo-yaku: コリント人への第一の手紙, ヨハネの第一の手紙
+    if (ep) { i = JA.indexOf(NUM[ep[2]] + ep[1]); if (i >= 0) return CODES[i]; }
+    var stem = n.replace(/(による福音書|福音書|人への手紙|への手紙|の手紙|記|書)$/, '');
+    for (i = 0; i < JA.length; i++) if (JA[i].replace(/(記|書)$/, '') === stem) return CODES[i];
+    var m = n.match(/^(第?[123一二三])(.+)$/);
+    if (m && NUM[m[1]]) { i = JA.indexOf(NUM[m[1]] + m[2]); if (i >= 0) return CODES[i]; }
+    for (i = 0; i < CODES.length; i++) if (CODES[i].toLowerCase() === low) return CODES[i];
+    if (EN[low]) return EN[low];
+    for (i = 0; i < list.length; i++) if (list[i].n.replace(/\s/g, '').toLowerCase() === low) return list[i].c;
+    for (i = 0; i < list.length; i++) if (low.length >= 3 && list[i].n.replace(/\s/g, '').toLowerCase().indexOf(low) === 0) return list[i].c;
+    for (i = 0; i < JA.length; i++) if (n.length >= 2 && JA[i].indexOf(n) === 0) return CODES[i];
+    return null;
+  }
+  function where(q, list) {
+    q = q.trim();
+    var m = q.match(/^([GgHh])\s*0*(\d{1,4})([a-zA-Z]?)$/);
+    if (m) { var k = m[1].toUpperCase() + ('0000' + m[2]).slice(-4) + m[3].toUpperCase(); return (k[0] === 'G' ? 'word-study/#' : 'hebrew/#') + k; }
+    m = q.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .match(/^(.+?)\s*(\d+)(?:\s*[:：章.]\s*(\d+)\s*節?(?:\s*[-‐–~〜～]\s*(\d+)\s*節?)?)?\s*章?$/);
+    if (m) {
+      var c = book(m[1], list), b = list.filter(function (x) { return x.c === c; })[0];
+      if (c && (!b || +m[2] <= b.ch)) {
+        if (m[4] && +m[4] > +m[3]) return (b && b.lang === 'he' ? 'reader/#' + c + '.' + m[2] + '.' + m[3] : 'workbench/#' + c + '.' + m[2] + '.' + m[3] + '-' + m[4]);
+        return 'reader/#' + c + '.' + m[2] + (m[3] ? '.' + m[3] : '');
+      }
+    }
+    if (!q) return null;
+    if (/[\u3040-\u30ff\u3400-\u9fff]/.test(q) && !/[\u0370-\u03ff\u1f00-\u1fff\u0590-\u05ff]/.test(q)) return '';  // Japanese words: no search for them on the site yet
+    return (/[\u0590-\u05ff]/.test(q) ? 'hebrew/#q=' : 'word-study/#q=') + encodeURIComponent(q);
+  }
+  $('go').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('goq').value;
+    load().then(function (list) {
+      var to = where(q, list || []);
+      if (to) location.href = base + to;
+      else if (to === '') $('gohint').textContent = 'Searching by a Japanese word is not on the site yet. Type a verse (ヨハネ 3:16), a Strong’s number (G26), or a Greek or English word.';
+    });
+  });
+  window.owsGoWhere = where;  // for the page test
+})();
+</script>

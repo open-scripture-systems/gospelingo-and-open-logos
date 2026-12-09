@@ -453,5 +453,11 @@ $('key').textContent = 'Rings, outside to inside: ' + LEG.map(v => `${v} (${RING
 $('chips').innerHTML = (DATA.chips || ['G4637', 'G1343', 'G0026', 'G5485', 'G4102', 'G3056', 'G2222', 'G1680']).filter(k => IDX[k]).map(k => `<button class="chip" data-k="${k}"><span class="gk">${esc(IDX[k][0])}</span> <span class="num">${esc(IDX[k][1])}</span></button>`).join('');
 $('chips').querySelectorAll('button').forEach(b => b.onclick = () => show(b.dataset.k));
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (IDX[k] && k !== cur) show(k); });
+// From the Go box on the workshop page: #q=<text> opens the search with that text (one match opens it at once)
+const GOQ = decodeURIComponent(location.hash.slice(1)).match(/^q=(.+)$/);
 show(cur);
+if (GOQ) {
+  $('q').value = GOQ[1]; $('q').focus(); $('q').dispatchEvent(new Event('input'));
+  if (hits.length === 1) choose(hits[0]);
+}
 </script>
