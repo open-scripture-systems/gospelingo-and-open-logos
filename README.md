@@ -1,3 +1,18 @@
+# Gospelingo and Open Logos
+
+The public source of two free Bible tools from Open Scripture Systems:
+
+- Gospelingo, a web app for learning to read, speak and help translate Scripture in a new language: https://open-scripture-systems.github.io/learn/ (code in `frontends/learn`, `scripts/learn_pack.py`)
+- Open Logos, Greek and Hebrew word study, an interlinear reader and a study workspace built only from open data: https://open-scripture-systems.github.io/workshop/
+
+The two share one build, design system and data, so they live in one repository. The site at https://open-scripture-systems.github.io/ is built from this code; day-to-day work happens in a private working copy and is published here from its main branch.
+
+Code: MIT (LICENSE). Data keeps its own licences, listed in NOTICE.md. Corrections and feedback on anything here are always welcome: open an issue.
+
+Open Logos is not affiliated with Logos Bible Software or Faithlife.
+
+---
+
 # open-word-study
 
 The source of Open Logos (みことば工房), https://open-scripture-systems.github.io/ . The site was called Open Word Study until 2026-11-18; the repository and the web address keep that name so every link keeps working.
