@@ -79,6 +79,7 @@ td.gk { font-size: 17px; }
 .lex a { color: var(--bar); }
 .lex .lx-syn { display: block; margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--rule); color: var(--ink-2); }
 .lexmore { font: inherit; font-size: 14px; color: var(--bar); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; cursor: pointer; }
+.lex hr { border: 0; border-top: 1px solid var(--rule); margin: 10px 0; }
 .lexcredit { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
 .lexcredit a { color: var(--bar); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
@@ -133,7 +134,8 @@ td.gk { font-size: 17px; }
       <section class="box" id="lexbox" aria-labelledby="h-lex" hidden><h2 id="h-lex">Lexicon</h2><div class="label" id="lexsub">Abbott-Smith, in English</div>
         <div class="lex" id="lex" lang="en"></div>
         <button type="button" class="lexmore" id="lexmore" aria-controls="lex" aria-expanded="false" hidden>Show the whole entry</button>
-        <p class="lexcredit">From <a href="https://STEPBible.github.io/STEPBible-Data">STEPBible TBESG</a> (Tyndale House Cambridge, CC BY 4.0), based on Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922). Markup simplified for this page; New Testament references link to the reader.</p>
+        <p class="lexcredit" id="lexcredit-h" hidden>From the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Lexicon</a> (Open Scriptures Hebrew Bible Project, CC BY 4.0): Brown, Driver and Briggs, A Hebrew and English Lexicon of the Old Testament (1906, public domain), joined to Strong's numbers by its Lexical Index. Markup simplified for this page; references link to the reader.</p>
+        <p class="lexcredit" id="lexcredit-g">From <a href="https://STEPBible.github.io/STEPBible-Data">STEPBible TBESG</a> (Tyndale House Cambridge, CC BY 4.0), based on Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922). Markup simplified for this page; New Testament references link to the reader.</p>
       </section>
       <section class="box" aria-labelledby="h-books"><h2 id="h-books">Where it appears</h2><svg id="bars" class="bars" role="img"></svg></section>
       <section class="box" aria-labelledby="h-forms"><h2 id="h-forms">Forms</h2><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Forms table, scrolls sideways"><table id="forms"></table></div></section>
@@ -269,12 +271,14 @@ async function show(k) {
   $('rootline').innerHTML = roots.length ? `<span class="label">Root</span> <span class="gk" lang="he" style="font-size:20px">${esc(root[0])}</span>` : '';
   $('roots').innerHTML = roots.map(([o, pos]) => `<li><button data-k="${o}"><span><span class="gk" lang="he" style="font-size:17px">${esc(IDX[o][0])}</span> ${esc(IDX[o][1])} <span class="num parse">${esc(pos)}</span></span><span class="num">${IDX[o][2]}×</span></button></li>`).join('');
   document.querySelectorAll('#wrel button, #kin button, #roots button').forEach(b => b.onclick = () => { show(b.dataset.k); scrollTo({ top: 0, behavior: 'smooth' }); });
-  // lexicon (Greek page only: index 11 is [html cleaned at build time by scripts/tbesg.py, source])
+  // lexicon (index 11 is [html cleaned at build time, source or status]: Greek scripts/tbesg.py, Hebrew scripts/bdb.py)
   const lx = L[k][11], lexEl = $('lex'), more = $('lexmore');
   $('lexbox').hidden = !lx;
   if (lx) {
     lexEl.innerHTML = lx[0]; lexEl.classList.remove('open');
-    $('lexsub').textContent = lx[1] === 'Middle Liddell' ? 'Middle Liddell, in English' : 'Abbott-Smith, in English';
+    $('lexsub').textContent = HE ? (lx[1] === 'done' ? 'Brown-Driver-Briggs, in English' : 'Brown-Driver-Briggs, in English, transcription not yet checked by Open Scriptures')
+      : lx[1] === 'Middle Liddell' ? 'Middle Liddell, in English' : 'Abbott-Smith, in English';
+    $('lexcredit-h').hidden = !HE; $('lexcredit-g').hidden = HE;
     more.textContent = 'Show the whole entry'; more.setAttribute('aria-expanded', 'false');
     more.hidden = lexEl.scrollHeight <= lexEl.clientHeight + 4;
   }

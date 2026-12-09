@@ -9,7 +9,7 @@ as [entry, language letter]. The eleventh field is the word's root family from t
 lexical index (CC BY 4.0), which files every word under its BDB root: [root letters, [[entry, part of speech], ...]]
 with up to eight other words of that root that occur (names last), or 0.
 """
-import json, os, sys
+import json, re, os, sys
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src'))
 from ows import api
@@ -122,6 +122,27 @@ for k, items in occ.items():
     out["lemmas"][k] = [lem or k, gloss, refs_s, 0,
                         [[g, h, n] for (g, h), n in forms[k].most_common(FORMS)], rings, same,
                         cls, relation, kin, root_family(k)]
+# Index 11: the Brown-Driver-Briggs entry (Open Scriptures, CC BY 4.0, scripts/bdb.py) as [safe html, status], when the
+# Lexical Index ties this Strong's number to one. Several BDB entries can share a number (חֶסֶד kindness and חֶסֶד shame):
+# the one whose definitions share the most words with this entry's gloss comes first, cross-reference stubs last, at most 3.
+BDB = os.path.join(RAW, 'lexicon', 'oshb-bdb.xml')
+if os.path.exists(BDB):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import bdb
+    defs = bdb.load(BDB, os.path.join(RAW, 'lexicon', 'oshb-lexical-index.xml'))
+    words = lambda t: set(re.findall(r'[a-z]{3,}', (t or '').lower()))
+    n = 0
+    for k, e in out['lemmas'].items():
+        cands = defs.get(k[:5])
+        if not cands:
+            continue
+        g = words(e[1])
+        best = sorted(cands, key=lambda c: (c[1] == 'ref', -len(g & words(' '.join(re.findall(r'<b>([^<]*)</b>', c[0]))))))[:3]
+        e.append(['<hr>'.join(h for h, _ in best), 'done' if all(st == 'done' for _, st in best) else 'draft'])
+        n += 1
+    print(n, 'BDB entries')
+else:
+    print('no', BDB, '(run scripts/fetch_data.sh): the Hebrew Word Study page will have no BDB entries')
 out['chips'] = [next((k for k in sorted(out['lemmas']) if k.startswith(c[:5])), None) if c not in out['lemmas'] else c for c in out['chips']]
 out['chips'] = [c for c in out['chips'] if c]
 json.dump(out, open('frontends/hlexicon.json', 'w'), ensure_ascii=False, separators=(',', ':'))
