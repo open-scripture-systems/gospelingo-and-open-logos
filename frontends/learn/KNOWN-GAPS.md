@@ -37,6 +37,10 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
   `READING3`). The analyser (SudachiPy, SudachiDict full) agreed on every reading except 方 in この方, which it reads ほう; the
   cards give かた, the reading for a person. A Japanese reader should confirm この方 (このかた), 打ち勝たなかった (うちかたなかった)
   and whether "the Word" for 言葉 in the English meanings is clear.
+- **Reading unit 4, Psalm 23:1 to 4, added 2026-12-09, is the same machine draft** (`READING4`). The analyser disagreed only
+  where the cards use the Bible or the common reading: 主 しゅ (analyser ぬし), 私 わたし (わたくし), 何も なにも (なんも),
+  牧場 まきば (ぼくじょう), 御名 みな (ぎょめい). A Japanese reader should confirm まきば, 伏させ (ふさせ), 義 (ぎ) and
+  災い (わざわい), and whether the long piece "あなたが私と共におられるからだ。" is too long for a learner.
 - **The English of John 3:16 pieces 5 to 8 follows the Japanese order**, so read one by one the pieces sound odd in
   English ("This is" / "so that those who believe in Him" / "none of them perishing," / "would have eternal life.").
 - **Translating with the Freedom Bible**: the screen says it is a draft its translator still revises, and that a
