@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 57 (high 20, medium 36, check-with-a-native-reader 1). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.
+Rows: 71 (high 24, medium 44, check-with-a-native-reader 3). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21.
 
 ## John 1
 
@@ -143,3 +143,47 @@ Rows: 57 (high 20, medium 36, check-with-a-native-reader 1). Chapters covered: 1
 |---|---|---|---|---|---|---|---|
 | jpnm | John | 15 | 7 | 望むことを何でも求めなさい。 | 望むことを何でも求めるでしょう。 | The Byzantine text has αιτησεσθε (G154, future middle indicative), 'you will ask'; the imperative 求めなさい follows the critical reading αιτησασθε. | high |
 | jpnm | John | 15 | 24 | 彼らはその業を見たうえで、 | 彼らは見たうえで、 | GRK has εωρακασιν και μεμισηκασιν και εμε και τον πατερα μου (G3708 G3404 G3962), with no object 'the works' for εωρακασιν; その業 has no basis in the text. | medium |
+
+## John 16
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 16 | 10 | 私が父のもとへ行き | 私が私の父のもとへ行き | GRK has προς τον πατερα μου (G3962 G1473), 'to my Father'; μου is untranslated, following the critical text which lacks it. | medium |
+| jpnm | John | 16 | 16 | そして、さらにしばらくすると、私を見ます。」 | そして、さらにしばらくすると、私を見ます。私が父のもとへ行くからです。」 | The Byzantine text ends the verse with οτι υπαγω προς τον πατερα (G5217 G3962), 'because I go to the Father', which the disciples quote in v17; the clause is missing, following the critical text. | high |
+
+## John 17
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 17 | 1 | 子もあなたに栄光を与えるためです。 | あなたの子もあなたに栄光を与えるためです。 | The Byzantine text has ινα και ο υιος σου δοξαση σε (G5207 G4771), 'that your Son also may glorify you'; σου is untranslated, following the critical text which lacks it. | medium |
+
+## John 18
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 18 | 20 | いつも会堂や宮で、すべてのユダヤ人が集まる所で教えました。 | いつも会堂や宮で、ユダヤ人がいつも集まる所で教えました。 | The Byzantine text has οπου παντοτε οι ιουδαιοι συνερχονται (G3842 G4905), 'where the Jews always gather'; すべての follows the critical reading παντες. | high |
+
+## John 19
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 19 | 13 | そこでピラトはこれらの言葉を聞くと、 | そこでピラトはこの言葉を聞くと、 | The Byzantine text has the singular τουτον τον λογον (G3778 G3056), 'this word'; これらの言葉 follows the critical plural των λογων τουτων. | medium |
+| jpnm | John | 19 | 17 | イエスはご自分で十字架を背負い、 | イエスはご自分の十字架を背負い、 | The Byzantine text has βασταζων τον σταυρον αυτου (G941 G4716 G846), 'bearing his cross'; ご自分で 'by himself' follows the critical βασταζων εαυτω τον σταυρον. | medium |
+| jpnm | John | 19 | 20 | ヘブル語、ラテン語、ギリシャ語で書かれていた | ヘブル語、ギリシャ語、ラテン語で書かれていた | The Byzantine text lists εβραιστι ελληνιστι ρωμαιστι (G1447 G1676 G4515), Hebrew, Greek, Latin; the order Hebrew, Latin, Greek follows the critical text. | medium |
+| jpnm | John | 19 | 28 | 「渇く。」と言われた。 | 「渇く」と言われた。 | Elsewhere in these chapters a quotation followed by と has no closing 。 inside the brackets (18:6 「私がその者です」と), so 。」と is inconsistent. | check-with-a-native-reader |
+| jpnm | John | 19 | 30 | 「成し遂げられた。」と言われた。 | 「成し遂げられた」と言われた。 | Elsewhere in these chapters a quotation followed by と has no closing 。 inside the brackets (18:6 「私がその者です」と), so 。」と is inconsistent. | check-with-a-native-reader |
+| jpnm | John | 19 | 35 | それは、あなたがたも信じるためである。 | それは、あなたがたが信じるためである。 | The Byzantine text has ινα υμεις πιστευσητε (G2443 G4771 G4100) without και; も 'also' follows the critical reading ινα και υμεις. | medium |
+
+## John 20
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 20 | 1 | 週の初めの日、まだ暗いうちに、 | 週の初めの日、朝早くまだ暗いうちに、 | GRK has πρωι (G4404), 'early', before σκοτιας ετι ουσης; it is untranslated. | medium |
+| jpnm | John | 20 | 15 | その人に言った。「あなたがあの方を運び去ったのでしたら、 | その人に言った。「ご主人、あなたがあの方を運び去ったのでしたら、 | GRK has the vocative κυριε (G2962), 'sir', addressing the supposed gardener; it is untranslated. | medium |
+
+## John 21
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 21 | 17 | 三度目に彼に言われた。「ヨナの子シモン、私を愛していますか。」 | 三度目に彼に言われた。「ヨナの子シモン、私を慕っていますか。」 | The third question is φιλεις με (G5368), which the same verse and vv15 to 16 render 慕っている; rendering it 愛していますか like αγαπας (G25) hides the change Peter grieves over. | high |
+| jpnm | John | 21 | 25 | 書かれる書物を収めきれないだろうと私は思う。 | 書かれる書物を収めきれないだろうと私は思う。アーメン。 | The Byzantine text ends with αμην (G281); it is untranslated, following the critical text which lacks it. | high |
