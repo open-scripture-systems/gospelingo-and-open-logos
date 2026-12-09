@@ -29,7 +29,7 @@ ORDER_JS = '''() => {
   const tiles = [...document.querySelectorAll('#lr-pool .ows-tile')].map(b => b.dataset.t);
   const key = a => a.slice().sort().join('|');
   const cands = [];
-  D.verses.concat(D.urdu ? D.urdu.verses : []).forEach(v => { const t = v.pieces.map(p => p.text); for (let i = 0; i + tiles.length <= t.length; i++) cands.push(t.slice(i, i + tiles.length)); });
+  D.verses.concat(...Object.values(D.courses || {}).map(c => c.verses)).forEach(v => { const t = v.pieces.map(p => p.text); for (let i = 0; i + tiles.length <= t.length; i++) cands.push(t.slice(i, i + tiles.length)); });
   D.speaking.forEach(L => L.phrases.forEach(p => cands.push(p.parts.map(x => x[0]))));
   const hit = cands.find(c => c.length === tiles.length && key(c) === key(tiles));
   return hit || null; }'''

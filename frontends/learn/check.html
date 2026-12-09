@@ -38,6 +38,7 @@ html.owsja .lc-bar label, html.owsja .lc-label { font-family: var(--font-ui), va
 .lc-body dd { margin: 0; overflow-wrap: anywhere; }
 .lc-body dd.lc-text { font: 600 var(--fs-lg)/1.5 var(--ja-sans); }
 /* Urdu items (only in a build that carries them): right to left, the --urdu face and tall lines, as in the lessons */
+.lc-item > summary .lc-ja.lc-co, .lc-body dd.lc-text.lc-co { font-family: var(--font-ui), system-ui, sans-serif; }  /* a course written left to right: the device's own face for its language */
 .lc-item > summary .lc-ja.lc-ur, .lc-body dd.lc-text.lc-ur { font-family: var(--urdu); font-weight: 400; line-height: 2.5; direction: rtl; unicode-bidi: isolate; overflow-wrap: normal; }
 .lc-body dd.lc-text.lc-ur { text-align: left; }
 .lc-label { display: block; margin: var(--sp-4) 0 0; font: 600 var(--fs-sm)/1.4 var(--font-ui); }
@@ -92,9 +93,6 @@ __COMMON__
     show: ['Show', '表示'], all: ['Everything', 'すべて'], items: ['items', '件'], marked: ['marked by you', '件に印を付けました'],
     sendAll: ['Send all my marks', '付けた印をまとめて送る'], none: ['You have not marked anything yet.', 'まだ何も印を付けていません。'],
     kind: { phrase: ['Phrase', 'フレーズ'], verse: ['Verse', '聖句'], piece: ['Piece of a verse', '聖句の区切り'], word: ['Word', 'ことば'], conversation: ['Conversation', '会話'], script: ['Note on the script', '文字の説明'] },
-    urNote: ['The Urdu items below are a machine draft. No one who reads Urdu has checked any of them. The wording of the Bible text is not changed here; for a verse, the question is whether the pieces, the English meanings and the Roman letters are right. Roman Urdu has no fixed spelling, and the one used here is a draft too.',
-             '以下のウルドゥー語の項目は、機械による下書きです。ウルドゥー語を読める人は、まだどれも確認していません。聖書本文のことばはここでは変えません。聖句については、区切り、英語の意味、ローマ字が正しいかどうかを見てください。ローマ字のウルドゥー語には決まったつづりがなく、ここのつづりも下書きです。'],
-    urNoReader: ['No Urdu reader has checked this.', 'ウルドゥー語を読める人は、まだ誰も確認していません。'],
     credit: ['Bible text', '聖書本文'], draftRoman: ['our draft', '私たちの下書き'],
     text: ['Japanese', '日本語'], reading: ['Reading', '読み'], romaji: ['Romaji', 'ローマ字'], meaning: ['Meaning given to the learner', '学ぶ人に示す意味'],
     how: ['How does it sound to you?', 'どう聞こえますか？'],
@@ -115,15 +113,39 @@ __COMMON__
     formLater: ['The form below is a second way. It needs Google sign-in.', '下のフォームは二つ目の方法です。Google へのログインが必要です。']
   };
   function T(k) { return S[k][JA ? 1 : 0]; }
+  /* the lines that name a course's language, made from its own data (as in the app) */
+  function CS(c) {
+    var e = c.language.name.en, j = c.language.name.ja, re = c.roman.name.en, rj = c.roman.name.ja;
+    return {
+      noReader: ['No ' + e + ' reader has checked this.', j + 'を読める人は、まだ誰も確認していません。'],
+      note: ['The ' + e + ' items below are a machine draft. No one who reads ' + e + ' has checked any of them. The wording of the Bible text is not changed here; for a verse, the question is whether the pieces, the English meanings and the ' + re + ' line are right. The ' + re + ' line is a draft too.',
+             '以下の' + j + 'の項目は、機械による下書きです。' + j + 'を読める人は、まだどれも確認していません。聖書本文のことばはここでは変えません。聖句については、区切り、英語の意味、' + rj + 'の行が正しいかどうかを見てください。' + rj + 'の行も下書きです。'],
+      howTitle: ['How to review the ' + e + ' course', j + 'コースの確認のしかた'],
+      how1: ['Open an item below. Read the ' + e + ' and the English meaning a learner is shown.', '下の項目を開き、' + j + 'と、学ぶ人に示す英語の意味を読んでください。'],
+      how2: ['Mark it Natural, Understandable but stiff, or Wrong, and write what you would say instead.', '「自然」「分かるが硬い」「間違い」のどれかを選び、どう言い換えるかを書いてください。'],
+      how3: ['Press Send this mark, or mark several and press Send all my marks. Nothing is sent until you press.', '「この印を送る」を押すか、いくつか印を付けてから「付けた印をまとめて送る」を押してください。押すまで何も送信されません。'],
+      how4: ['Start with the verses and their pieces, then the words, then the notes on the writing.', 'まず聖句とその区切り、次にことば、最後に文字の説明を見てください。'],
+      only: ['Showing the ' + e + ' course only.', j + 'コースだけを表示しています。'], allCourses: ['Show every course', 'すべてのコースを表示'],
+      onlyLink: ['Review only the ' + e + ' course', j + 'コースだけを確認する']
+    };
+  }
+  function CT(k, c) { return CS(c)[k][JA ? 1 : 0]; }
   function TT(g, k) { return S[g][k][JA ? 1 : 0]; }
   var app = document.getElementById('lc-app'), vc = C.voice(LNG.speech);
   /* Urdu items are in the list only when the build carries the Urdu unit (scripts/learn_pack.py, SHOW_URDU). They have
      their own voice, their own direction and the credit of their Bible text. */
-  var UD = DATA.urdu || null, vcU = UD ? C.voice(UD.language.speech, null, 'ur') : null;
-  function isUr(it) { return !!UD && it.lang === UD.language.code; }
-  function creditLine() { var b = UD.bible; return '<p class="lr-small" data-credit>' + T('credit') + ': ' + esc(B(b.credit)) + ' <a href="' + esc(b.licence_url) + '" rel="license noopener">' + esc(b.licence) + '</a>. ' + esc(B(b.changes)) + '</p>'; }
+  var CO = DATA.courses || {}, VC = {};
+  Object.keys(CO).forEach(function (k) { VC[k] = C.voice(CO[k].language.speech, null, k); });
+  function co(it) { return (it.lang && CO[it.lang]) || null; }  /* the course of an item, or null for a Japanese item */
+  function isUr(it) { return !!co(it); }
+  function attrs(c) { return ' lang="' + esc(c.language.code) + '" dir="' + (c.language.direction === 'rtl' ? 'rtl' : 'ltr') + '"'; }
+  function cls(c) { return c.language.direction === 'rtl' ? ' lc-ur' : ' lc-co'; }
+  var only = (/[?&]course=([a-z]{2,3})\b/.exec(location.search) || [])[1];  /* ?course=es: the review page of one course */
+  if (!CO[only]) only = '';
+  function creditLine(c) { var b = c.bible; return '<p class="lr-small" data-credit>' + T('credit') + ': ' + esc(B(b.credit)) + ' <a href="' + esc(b.licence_url.indexOf('../') === 0 ? '../' + b.licence_url : b.licence_url) + '" rel="license noopener">' + esc(b.licence) + '</a>. ' + esc(B(b.changes)) + '</p>'; }
   var FORM = C.formHref(DATA.voice, 'x', 'x') ? DATA.voice.form : '';  /* '' while check.json has no form address */
-  function langName(it) { return (isUr(it) ? UD.language : LNG).name.en; }
+  function langName(it) { return (co(it) ? co(it).language : LNG).name.en; }
+  function risk(it) { var c = co(it); return !!c && !!c.safety; }  /* the safety note is shown for this item's language */
   /* the safety note, for Urdu items only, above the ways to send; the way with no sign-in comes first, the form second */
   function danger() { return '<div class="ows-note" role="note" data-danger><p><strong>' + T('danger') + '</strong> ' + T('dangerMore') + '</p></div>'; }
   document.getElementById('lc-voice-about').textContent = T(FORM ? 'formNote' : 'notOpen');
@@ -143,18 +165,27 @@ __COMMON__
   function mine(it) { var m = M[it.id]; return m && (m.v || m.c) ? T('yours') + (m.v ? ': ' + TT('v', m.v) : '') : ''; }
 
   function draw() {
-    var shown = DATA.items.filter(function (it) { return filter === 'all' || it.state === filter; }), n = Object.keys(M).filter(function (id) { return BY[id] && (M[id].v || M[id].c); }).length;
-    var urBar = shown.some(isUr) && !(want && BY[want] && !isUr(BY[want]));  /* opened at a Japanese item: as before */
+    var shown = DATA.items.filter(function (it) { return (filter === 'all' || it.state === filter) && (!only || it.lang === only); }), n = Object.keys(M).filter(function (id) { return BY[id] && (M[id].v || M[id].c); }).length;
+    var urBar = shown.some(risk) && !(want && BY[want] && !risk(BY[want]));  /* opened at a Japanese item: as before */
     var o = function (v, label) { return '<option value="' + v + '"' + (filter === v ? ' selected' : '') + '>' + label + '</option>'; };
     var h = '<div class="lc-bar"><label>' + T('show') + ' <select class="ows-select" id="lc-filter">' + o('all', T('all')) + o('draft', C.T('draft')) + o('review', C.T('review')) + o('checked', C.T('checked')) + '</select></label>' +
             '<span class="lr-small" id="lc-count" role="status">' + shown.length + ' ' + T('items') + (JA ? '、' : ', ') + n + ' ' + T('marked') + '</span></div>' +
             (urBar ? danger() + '<p class="lr-small">' + T('noSignIn') + '</p>' : '') +
             '<div class="lr-say"><button type="button" class="ows-btn" id="lc-all">' + T('sendAll') + '</button>' + (urBar ? '<button type="button" class="ows-btn" id="lc-all-copy">' + T('copyIt') + '</button>' : '') + '</div><div class="lc-out" id="lc-all-out"></div>';
-    var where = '', urSeen = false;
+    var where = '', seen = {};
+    if (only) h = '<p class="lr-small">' + CT('only', CO[only]) + ' <a href="./">' + CT('allCourses', CO[only]) + '</a></p>' + h;
     shown.forEach(function (it) {
-      if (isUr(it) && !urSeen) { urSeen = true; h += (where ? '</ul>' : '') + '<div class="ows-draft" role="note" id="lc-urdu"><p data-urflag>' + C.stateLabel('draft') + ' ' + T('urNoReader') + '</p><p>' + T('urNote') + '</p>' + creditLine() + '</div>'; where = ''; }
+      var c = co(it);
+      if (c && !seen[it.lang]) {  /* above a course's items: that it is a draft, in English or Japanese and in its own language, how to review it, and its credit */
+        seen[it.lang] = 1;
+        h += (where ? '</ul>' : '') + '<div class="ows-draft" role="note" id="lc-' + (it.lang === 'ur' ? 'urdu' : esc(it.lang)) + '"><p data-urflag>' + C.stateLabel('draft') + ' ' + CT('noReader', c) + '</p><p>' + CT('note', c) + '</p>' +
+          (c.draft_note && c.draft_note.own ? '<p' + attrs(c) + ' data-own>' + esc(c.draft_note.own) + '</p>' : '') +
+          '<h3>' + CT('howTitle', c) + '</h3><ol><li>' + CT('how1', c) + '</li><li>' + CT('how2', c) + '</li><li>' + CT('how3', c) + '</li><li>' + CT('how4', c) + '</li></ol>' +
+          (only ? '' : '<p><a href="./?course=' + esc(it.lang) + '">' + CT('onlyLink', c) + '</a></p>') + creditLine(c) + '</div>';
+        where = '';
+      }
       if (B(it.where) !== where) { h += (where ? '</ul>' : '') + '<h3>' + esc(where = B(it.where)) + '</h3><ul class="lc-list">'; }
-      h += '<li><details class="ows-more lc-item" data-id="' + esc(it.id) + '"><summary>' + C.stateLabel(it.state) + ' <span class="lr-small">' + TT('kind', it.kind) + '</span> <span class="lc-ja' + (isUr(it) ? ' lc-ur" lang="ur" dir="rtl"' : '"' + TL) + '>' + esc(it.text) + '</span>' +
+      h += '<li><details class="ows-more lc-item" data-id="' + esc(it.id) + '"><summary>' + C.stateLabel(it.state) + ' <span class="lr-small">' + TT('kind', it.kind) + '</span> <span class="lc-ja' + (c ? cls(c) + '"' + attrs(c) : '"' + TL) + '>' + esc(it.text) + '</span>' +
            '<span class="lc-mine">' + esc(mine(it)) + '</span></summary><div class="lc-body"></div></details></li>';
     });
     app.innerHTML = h + (where ? '</ul>' : '');
@@ -172,18 +203,18 @@ __COMMON__
   function fill(d) {  /* the inside of one item, made when it is first opened */
     var body = d.querySelector('.lc-body'), it = BY[d.getAttribute('data-id')], m = M[it.id] || {};
     if (body.firstChild) return;
-    var n = it.n, ur = isUr(it);
-    body.innerHTML = (ur ? '<p class="lr-small" data-urflag>' + C.stateLabel(it.state) + ' <b>' + T('urNoReader') + '</b></p>' : '') + '<dl><div><dt>' + (ur ? esc(B(UD.language.name)) : T('text')) + '</dt><dd class="lc-text' + (ur ? ' lc-ur" lang="ur" dir="rtl"' : '"' + TL) + '>' + esc(it.text) + '</dd></div>' +
+    var n = it.n, UD = co(it), ur = !!UD, safe = risk(it);
+    body.innerHTML = (ur ? '<p class="lr-small" data-urflag>' + C.stateLabel(it.state) + ' <b>' + CT('noReader', UD) + '</b></p>' : '') + '<dl><div><dt>' + (ur ? esc(B(UD.language.name)) : T('text')) + '</dt><dd class="lc-text' + (ur ? cls(UD) + '"' + attrs(UD) : '"' + TL) + '>' + esc(it.text) + '</dd></div>' +
       (it.reading && it.reading !== it.text ? '<div><dt>' + T('reading') + '</dt><dd' + TL + '>' + esc(it.reading) + '</dd></div>' : '') +
       (it.pronunciation ? '<div><dt>' + (ur ? esc(B(UD.roman.name)) + ' (' + T('draftRoman') + ')' : T('romaji')) + '</dt><dd>' + esc(it.pronunciation) + '</dd></div>' : '') +
-      '<div><dt>' + T('meaning') + '</dt><dd lang="en">' + esc(it.meaning) + '</dd></div></dl>' + (ur ? creditLine() + C.sayButtons(vcU, it.text) : C.sayButtons(vc, it.text.replace(/ \/ /g, '。'))) +
+      '<div><dt>' + T('meaning') + '</dt><dd lang="en">' + esc(it.meaning) + '</dd></div></dl>' + (ur ? creditLine(UD) + C.sayButtons(VC[it.lang], it.text) : C.sayButtons(vc, it.text.replace(/ \/ /g, '。'))) +
       '<span class="lc-label" id="lc-h' + n + '">' + T('how') + '</span><div class="lc-verdicts" role="group" aria-labelledby="lc-h' + n + '">' +
       ['natural', 'stiff', 'wrong'].map(function (v) { return '<button type="button" class="ows-choice" data-v="' + v + '" aria-pressed="' + (m.v === v) + '"><span>' + TT('v', v) + '</span></button>'; }).join('') + '</div>' +
       '<label class="lc-label" for="lc-c' + n + '">' + T('comment') + '</label><textarea class="lr-text" id="lc-c' + n + '" rows="2" maxlength="600"></textarea>' +
-      (ur ? danger() + '<p class="lr-small" data-nosignin>' + T('noSignIn') + '</p>' : '') +
-      '<div class="lr-say"><button type="button" class="ows-btn ows-btn-main" data-send>' + T('sendOne') + '</button>' + (ur ? '<button type="button" class="ows-btn" data-copy>' + T('copyIt') + '</button>' : '') + '</div><div class="lc-out" data-out></div>' +
+      (safe ? danger() + '<p class="lr-small" data-nosignin>' + T('noSignIn') + '</p>' : '') +
+      '<div class="lr-say"><button type="button" class="ows-btn ows-btn-main" data-send>' + T('sendOne') + '</button>' + (safe ? '<button type="button" class="ows-btn" data-copy>' + T('copyIt') + '</button>' : '') + '</div><div class="lc-out" data-out></div>' +
       '<span class="lc-label">' + T('memo') + '</span><p class="lr-small">' + T(C.canRecord() ? 'memoNote' : 'noRec') + '</p><div data-memo></div>' +
-      (FORM ? (ur ? '<p class="lr-small">' + T('formLater') + '</p>' : '') + '<p class="lr-small">' + T('formNote') + '</p><div class="lr-say"><a class="ows-btn" target="_blank" rel="noopener" href="' + esc(C.formHref(DATA.voice, it.id, langName(it))) + '">' + T('openForm') + '</a></div>'
+      (FORM ? (safe ? '<p class="lr-small">' + T('formLater') + '</p>' : '') + '<p class="lr-small">' + T('formNote') + '</p><div class="lr-say"><a class="ows-btn" target="_blank" rel="noopener" href="' + esc(C.formHref(DATA.voice, it.id, langName(it))) + '">' + T('openForm') + '</a></div>'
             : '<p class="lr-small">' + T('notOpen') + '</p>');
     var note = body.querySelector('textarea'), out = body.querySelector('[data-out]'), tag = d.querySelector('.lc-mine');
     note.value = m.c || '';
@@ -204,7 +235,7 @@ __COMMON__
       if (!m.v && !(m.c && m.c.trim())) { out.innerHTML = '<p role="status">' + T('pick') + '</p>'; return; }
       C.send('[learn check]\n' + report(it), out);
     });
-    if (ur) body.querySelector('[data-copy]').addEventListener('click', function () {
+    if (safe) body.querySelector('[data-copy]').addEventListener('click', function () {
       if (!m.v && !(m.c && m.c.trim())) { out.innerHTML = '<p role="status">' + T('pick') + '</p>'; return; }
       C.copy('[learn check]\n' + report(it), out);
     });

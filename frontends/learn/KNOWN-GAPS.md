@@ -138,3 +138,36 @@ The Urdu lessons are in the page itself, so they open offline like the Japanese 
 from Google Fonts and are not kept by the worker: offline, a device that has never loaded them shows the Urdu in its own
 Arabic-script font, which is readable but not Nastaliq. The offline check ran the Japanese lesson; an offline walk with
 Urdu chosen was not run.
+
+## Spanish and Mandarin Chinese Reading unit 1 (added 2026-12-09, machine drafts)
+
+**Nothing in either unit has been seen by a native speaker.** They are machine drafts (`spanish-unit1.json`, `chinese-unit1.json`),
+in the shape of the Urdu unit, and every screen says so in English or Japanese and in the course's own language. The review page
+for each is `/learn/check/?course=es` and `/learn/check/?course=zh`. The Bible text is not typed: John 3:16-17 was taken
+unchanged from eBible.org (`text-spa.json`: Reina-Valera 1909; `text-cmn.json`: Chinese Union Version, simplified), with the
+address and the licence line recorded in each file and in NOTICE.md.
+
+Spanish, for a native speaker to check first:
+
+- **The say-it line** (dyos, moon-doh, ee-hoh, oo-nee-heh-nee-toh ...): a rough aid for an English speaker, Latin American
+  sounds, no stress marked. It is not a standard spelling.
+- **The 1909 wording is older than everyday Spanish**: á with an accent, mas for pero, "de tal manera", "todo aquel que".
+  The notes say so; whether the explanations are right needs a reader.
+- **Meanings**: unigénito as "only (one and only, only-begotten)", se pierda as "be lost, perish", sea salvo as "be saved",
+  condene as "condemn (in the form used after para que)".
+- **The spelling notes** (c and z, ll, j and g, h, r, the stress rule), and the Spanish sentence of the draft note.
+- **The voice** is the device's Spanish voice (asked for as es-MX); most devices have one.
+
+Mandarin Chinese, for a native reader to check first:
+
+- **Pinyin**: made with pypinyin, then four readings changed by hand: 差 as chāi, 子 in 独生子 as zǐ, 一 in 一切 as yí and
+  不 in 不致 as bú (written as spoken, not as in a dictionary). 因为 is yīn wèi, 儿子 is ér zi.
+- **Where the verses are cut** (甚至 | 将他的独生子 | 赐给他们; 不是要 | 定世人的罪 | 乃是要) and the English of 将, 叫 and 不致.
+- **The edition**: eBible.org's simplified file prints 神 with a wide space before it and titles itself the edition with new
+  punctuation; its traditional file is the 上帝 edition, with one more character in each verse, so traditional characters are
+  not offered yet.
+- **A token is one character**, with the mark after it kept on it, so a blank in "fill the gap" takes its comma with it.
+- **The safety note** of the verifier page is shown for Chinese items too, as for Urdu.
+
+Left out of both, on purpose: Speaking and Translating (each says "not made yet"), notes on what a listener hears, recorded
+audio, and more units. More units come only after a native speaker has checked unit 1.
