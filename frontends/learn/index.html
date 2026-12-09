@@ -95,6 +95,8 @@ html.owsja .lr-q, html.owsja .lr-step, html.owsja .lr-bar label { font-family: v
 .lr-status b { font: 700 var(--fs-lg)/1.2 var(--font-ui); }
 .lr-goal { flex: 1 1 12em; }  /* today's minutes and a bar toward the goal the learner chose; nothing is lost on a day off */
 .lr-goal .ows-progress { display: block; }
+.lr-how { margin: var(--sp-4) 0 0; }
+.lr-how ol { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); max-width: var(--measure); }
 .ows-step-text .ows-state { justify-self: start; }
 .ows-choice .lr-jp { flex: 1 1 auto; }
 .ows-choice[aria-disabled="true"] { cursor: not-allowed; opacity: .7; border-style: dashed; }
@@ -206,6 +208,10 @@ __COMMON__
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
     review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
     noneDue: ['Nothing is due for review today.', '今日復習するものはありません。'],
+    howTitle: ['How to use this course', 'このコースの使い方'],
+    how1: ['Do one lesson a day, in the minutes you chose. Continue takes you to the next one.', '選んだ時間で、一日一つのレッスンをしましょう。「続きから」で次のレッスンに進めます。'],
+    how2: ['When words are due, Review comes first: a short round that brings back what you are about to forget.', '復習の日が来たことばがあれば、先に「復習」をしましょう。忘れかけたことばを短く思い出す練習です。'],
+    how3: ['Missed a day? Nothing is lost. Come back and go on where you stopped.', '一日休んでも、何も失われません。戻ってきて、止まったところから続けましょう。'],
     goalBar: ['Minutes today toward your goal', '今日の目標までの時間'], goOn: ['Continue', '続きから'], nextLesson: ['Next lesson', '次のレッスン'],
     reviewUnit: ['Review this unit', 'この単元を復習する'],
     reviewSpeak: ['Review your phrases', 'フレーズを復習する'], reviewSpeakD: ['The phrases of the Speaking lessons you have done, due or not.', '終えた話すレッスンのフレーズを、復習の日が来ていなくても練習します。'],
@@ -583,6 +589,7 @@ __COMMON__
       '<p class="lr-goal"><b>' + Math.min(mins, 999) + '</b> ' + T('minOf') + ' ' + goal + ' ' + T('minutes') + ' (' + T('today') + ')' + (mins >= goal ? '<span class="lr-small">' + T('doneToday') + '</span>' : '') +
       '<span class="ows-progress" role="progressbar" aria-label="' + T('goalBar') + '" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(mins, goal) + '"><span style="width:' + Math.min(100, Math.round(100 * mins / goal)) + '%"></span></span></p></div>' +
       continueBlock() +
+      '<details class="ows-more lr-how"><summary>' + T('howTitle') + '</summary><ol><li>' + T('how1') + '</li><li>' + T('how2') + '</li><li>' + T('how3') + '</li></ol></details>' +
       '<p class="lr-muted">' + T('tracksNote') + '</p><ul class="ows-tracks">' +
       [['1', 'reading', trackState(DATA.reading), '#reading'], ['2', 'speaking', trackState(DATA.speaking), '#speaking', 'urSpeak'], ['3', 'translating', 'draft', '#translating', 'urTrans']].map(function (t, i) {
         if (UR && i) return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[4]) + '</p><p><span class="ows-state">' + T('notMade') + '</span></p></li>';  /* an honest line, no button */
