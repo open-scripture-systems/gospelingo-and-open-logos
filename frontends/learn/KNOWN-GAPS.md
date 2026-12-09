@@ -33,6 +33,10 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
   SudachiDict full, Apache 2.0); it agreed on every reading except 御心, which it reads おこころ while the card gives the
   Bible reading みこころ. A Japanese reader should confirm みこころ, みくに (御国), おいめ (負い目), ひごと (日ごと) and the
   romaji "aamen", and whether the English of Matthew 6:12 and 6:13, which follows the Japanese order, reads well piece by piece.
+- **Reading unit 3, John 1:1 to 5, added 2026-12-09, is the same machine draft** (cards, lesson lines and prayer prompts in
+  `READING3`). The analyser (SudachiPy, SudachiDict full) agreed on every reading except 方 in この方, which it reads ほう; the
+  cards give かた, the reading for a person. A Japanese reader should confirm この方 (このかた), 打ち勝たなかった (うちかたなかった)
+  and whether "the Word" for 言葉 in the English meanings is clear.
 - **The English of John 3:16 pieces 5 to 8 follows the Japanese order**, so read one by one the pieces sound odd in
   English ("This is" / "so that those who believe in Him" / "none of them perishing," / "would have eternal life.").
 - **Translating with the Freedom Bible**: the screen says it is a draft its translator still revises, and that a
