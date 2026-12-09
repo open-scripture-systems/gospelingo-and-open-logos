@@ -1,0 +1,2 @@
+{"book":"LUK","chapter":6,"verse":5,"category":"omission","current":"「人の子は安息日の主である。」","better":"「人の子は安息日の主でもある。」","reason":"GRK has και του σαββατου (G2532 G4521), 'Lord even of the Sabbath'; the adverbial και is untranslated, while jpnm renders the same και as でもある in Mark 2:28.","confidence":"medium"}
+{"book":"LUK","chapter":6,"verse":36,"category":"mistranslation","current":"あなたがたの父もあわれみ深い方だからである。","better":"あなたがたの父があわれみ深い方であるように。","reason":"καθως (G2531) means 'just as', a comparison, not a reason clause; だからである turns the comparison into a cause.","confidence":"medium"}
