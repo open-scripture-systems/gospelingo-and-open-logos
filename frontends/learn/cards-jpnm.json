@@ -1,5 +1,5 @@
 {
- "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1 and the four verses of unit 2 (Matthew 6:10 to 13, added 2026-12-09, same machine draft) and the five verses of unit 3 (John 1:1 to 5, added 2026-12-09, same machine draft) and the four verses of unit 4 (Psalm 23:1 to 4, added 2026-12-09, same machine draft). MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
+ "about": "Verse cards of the learning app for the Freedom Bible (フリーダム・バイブル, eBible.org jpnm, public domain), the four verses of Reading unit 1 and the four verses of unit 2 (Matthew 6:10 to 13, added 2026-12-09, same machine draft) and the five verses of unit 3 (John 1:1 to 5, added 2026-12-09, same machine draft) and the four verses of unit 4 (Psalm 23:1 to 4, added 2026-12-09, same machine draft) and the three verses of unit 5 (Matthew 28:18 to 20, added 2026-12-09, same machine draft). MACHINE-MADE DRAFT: the piece cuts, the readings (yomi), the romaji, the English glosses (en), the words list and the 'hear' notes were made by a computer on 2026-12-08 and no person has checked them; every card has an empty checked_by and is shown as a draft. The Japanese pieces are the Freedom Bible wording, unchanged: the build reads each verse from the built Freedom Bible text and stops if the pieces do not join back into it exactly (scripts/learn_pack.py, tests/test_learn.py). yomi is the reading of the piece in kana, without punctuation. romaji is the pronunciation of the piece in the style of the Gospel Japanese pack: Hepburn without long-vowel marks, particles written as they sound (wa, o, e), a space between words. The romaji of a single word is not given here: the app makes it from its yomi, as for the Kougo-yaku cards. There is no 'o' field: no word alignment to the Greek or Hebrew exists for this text. Readings the computer was unsure of are listed in frontends/learn/KNOWN-GAPS.md.",
  "text": "jpnm",
  "cards": [
   {
@@ -367,6 +367,73 @@
    "hear": {
     "en": "In this verse the psalm stops talking about the Lord and speaks to Him: \"You are with me.\" A Japanese reader who fears death and what comes after hears that God Himself walks with His people through it.",
     "ja": "この節で詩は、主について語るのをやめ、主に語りかけます。「あなたが私と共におられる」。死やその先を恐れる日本の読み手には、神ご自身が民と共にそこを歩まれることが伝わります。"
+   }
+  },
+  {
+   "ref": "Mat.28.18",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "イエスは", "yomi": "いえすは", "romaji": "iesu wa", "en": "Jesus"},
+    {"ja": "近づいて来て、", "yomi": "ちかづいてきて", "romaji": "chikazuite kite", "en": "came near"},
+    {"ja": "彼らに言われた。", "yomi": "かれらにいわれた", "romaji": "karera ni iwareta", "en": "and said to them,"},
+    {"ja": "「天と地における", "yomi": "てんとちにおける", "romaji": "ten to chi ni okeru", "en": "\"in heaven and on earth"},
+    {"ja": "すべての権威が、", "yomi": "すべてのけんいが", "romaji": "subete no ken i ga", "en": "all authority"},
+    {"ja": "私に与えられている。", "yomi": "わたしにあたえられている", "romaji": "watashi ni ataerarete iru", "en": "has been given to Me."}
+   ],
+   "words": [
+    {"ja": "イエス", "yomi": "いえす", "en": "Jesus"},
+    {"ja": "権威", "yomi": "けんい", "en": "authority"},
+    {"ja": "彼ら", "yomi": "かれら", "en": "they, them"}
+   ],
+   "hear": {
+    "en": "権威 (けんい) is used for experts and officials, someone whose word counts. Jesus says all of it, in heaven and on earth, is His, which a Japanese listener hears as a very large claim.",
+    "ja": "権威（けんい）は、専門家や役所など、その言葉に重みのある人に使われます。イエスは天と地のすべての権威が自分にあると言われ、日本の聞き手にはとても大きな主張として聞こえます。"
+   }
+  },
+  {
+   "ref": "Mat.28.19",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "行って、", "yomi": "いって", "romaji": "itte", "en": "Go"},
+    {"ja": "すべての国民を", "yomi": "すべてのこくみんを", "romaji": "subete no kokumin o", "en": "all nations"},
+    {"ja": "弟子とし、", "yomi": "でしとし", "romaji": "deshi to shi", "en": "make disciples of,"},
+    {"ja": "父と子と聖霊の", "yomi": "ちちとことせいれいの", "romaji": "chichi to ko to seirei no", "en": "of the Father, the Son and the Holy Spirit"},
+    {"ja": "名によって", "yomi": "なによって", "romaji": "na ni yotte", "en": "in the name"},
+    {"ja": "彼らに", "yomi": "かれらに", "romaji": "karera ni", "en": "them"},
+    {"ja": "バプテスマを授けなさい。", "yomi": "ばぷてすまをさずけなさい", "romaji": "baputesuma o sazukenasai", "en": "baptize."}
+   ],
+   "words": [
+    {"ja": "国民", "yomi": "こくみん", "en": "a nation, its people"},
+    {"ja": "弟子", "yomi": "でし", "en": "a disciple"},
+    {"ja": "聖霊", "yomi": "せいれい", "en": "the Holy Spirit"},
+    {"ja": "バプテスマ", "yomi": "ばぷてすま", "en": "baptism"}
+   ],
+   "hear": {
+    "en": "弟子 (でし) is the word for a student who follows a master, as in a craft or a martial art, so a Japanese listener hears a life of following, not only a class. Many Japanese know 洗礼 (せんれい) for baptism; バプテスマ is the church word from Greek.",
+    "ja": "弟子（でし）は、職人や武道などで師匠に従う人のことなので、日本の聞き手には授業だけでなく、ついて行く生き方として聞こえます。洗礼（せんれい）という言葉を知っている人は多く、バプテスマはギリシア語から来た教会の言葉です。"
+   }
+  },
+  {
+   "ref": "Mat.28.20",
+   "checked_by": "",
+   "pieces": [
+    {"ja": "また、", "yomi": "また", "romaji": "mata", "en": "And"},
+    {"ja": "私があなたがたに", "yomi": "わたしがあなたがたに", "romaji": "watashi ga anatagata ni", "en": "what I to you"},
+    {"ja": "命じたすべてのことを", "yomi": "めいじたすべてのことを", "romaji": "meijita subete no koto o", "en": "all that I commanded"},
+    {"ja": "守るように教えなさい。", "yomi": "まもるようにおしえなさい", "romaji": "mamoru you ni oshienasai", "en": "teach them to keep."},
+    {"ja": "見よ、", "yomi": "みよ", "romaji": "mi yo", "en": "Look,"},
+    {"ja": "私は世の終わりまで、", "yomi": "わたしはよのおわりまで", "romaji": "watashi wa yo no owari made", "en": "to the end of the age"},
+    {"ja": "いつもあなたがたと共にいる。」", "yomi": "いつもあなたがたとともにいる", "romaji": "itsumo anatagata to tomo ni iru", "en": "I am with you always.\""},
+    {"ja": "アーメン。", "yomi": "あーめん", "romaji": "aamen", "en": "Amen."}
+   ],
+   "words": [
+    {"ja": "守る", "yomi": "まもる", "en": "to keep, to obey"},
+    {"ja": "終わり", "yomi": "おわり", "en": "the end"},
+    {"ja": "いつも", "yomi": "いつも", "en": "always"}
+   ],
+   "hear": {
+    "en": "共にいる (ともにいる), \"be with\", is the same 共に as in Psalm 23:4. The one who sends is also the one who goes along, to the end.",
+    "ja": "共にいる（ともにいる）の共には、詩篇23篇4節と同じ言葉です。遣わす方が、終わりまで一緒に行ってくださる方でもあります。"
    }
   }
  ]

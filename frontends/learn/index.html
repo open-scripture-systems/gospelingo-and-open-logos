@@ -197,8 +197,8 @@ __COMMON__
     open: ['Open', '開く'], home: ['Home', 'ホーム'], unit1: ['Unit 1', '第1単元'],
     unitRead: ['The Gospel in four verses', '四つの聖句で知る福音'], unitSpeak: ['A first gospel conversation', 'はじめての福音の会話'],
     unit2: ['Unit 2', '第2単元'], unitRead2: ['The Lord\'s Prayer', '主の祈り'], unit3: ['Unit 3', '第3単元'], unitRead3: ['In the beginning was the Word', '初めに言葉があった'],
-    unit4: ['Unit 4', '第4単元'], unitRead4: ['The Lord is my shepherd', '主は私の羊飼い'],
-    nextUnits: ['The next unit needs verse cards first (a verse cut into pieces, with readings and meanings): the Great Commission.', '次の単元には、まず聖句カード（節を区切り、読みと意味を付けたもの）が必要です（大宣教命令）。'],
+    unit4: ['Unit 4', '第4単元'], unitRead4: ['The Lord is my shepherd', '主は私の羊飼い'], unit5: ['Unit 5', '第5単元'], unitRead5: ['Go and make disciples', '行って弟子としなさい'],
+    nextUnits: ['More units come as more verse cards (a verse cut into pieces, with readings and meanings) are made.', '聖句カード（節を区切り、読みと意味を付けたもの）ができしだい、単元を増やしていきます。'],
     days: ['Days in the Word', 'みことばに親しんだ日数'], rest: ['One rest day a week is kept for you.', '週に一日の休みは数に入れてあります。'],
     welcome: ['Welcome back.', 'おかえりなさい。'], today: ['Today', '今日'], minOf: ['of', '／'],
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
@@ -599,7 +599,7 @@ __COMMON__
       }).join('') + '</ol><p class="lr-muted">' + T('urNext') + '</p>' + creditLine() + meterNone();
     } else if (!DATA.reading.length) h += '<p>' + T('noVerses') + '</p>';
     else {
-      [[1, 'unit1', 'unitRead'], [2, 'unit2', 'unitRead2'], [3, 'unit3', 'unitRead3'], [4, 'unit4', 'unitRead4']].forEach(function (u) {  /* a reading without a unit (the Kougo-yaku cards) is unit 1 */
+      [[1, 'unit1', 'unitRead'], [2, 'unit2', 'unitRead2'], [3, 'unit3', 'unitRead3'], [4, 'unit4', 'unitRead4'], [5, 'unit5', 'unitRead5']].forEach(function (u) {  /* a reading without a unit (the Kougo-yaku cards) is unit 1 */
         var list = DATA.reading.filter(function (r) { return (r.unit || 1) === u[0]; });
         if (!list.length) return;
         h += '<h3>' + T(u[1]) + ': ' + T(u[2]) + '</h3><ol class="ows-steps">' + list.map(function (r) {

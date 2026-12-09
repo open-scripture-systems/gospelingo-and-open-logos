@@ -110,10 +110,20 @@ READING4 = [
     ('Psa.23.4', {'en': 'You are with me.', 'ja': 'あなたが共におられる。'},
      {'en': 'Pray for someone who is afraid, that they would know God is with them.', 'ja': '恐れているだれかが、神が共におられることを知るように祈りましょう。'}),
 ]
+# Reading, unit 5: Matthew 28:18 to 20, the Great Commission (Freedom Bible only).
+READING5 = [
+    ('Mat.28.18', {'en': 'All authority is His.', 'ja': 'すべての権威はこの方に。'},
+     {'en': 'Pray that people in Japan would come under the loving rule of Jesus.', 'ja': '日本の人々が、イエスの愛による支配のもとに来るように祈りましょう。'}),
+    ('Mat.28.19', {'en': 'Go and make disciples.', 'ja': '行って弟子とする。'},
+     {'en': 'Ask God to send workers to Japan, and ask Him where He is sending you.', 'ja': '日本に働き手を送ってくださるように、また自分をどこに遣わされるのかを、神に祈りましょう。'}),
+    ('Mat.28.20', {'en': 'I am with you always.', 'ja': 'いつも共にいる。'},
+     {'en': 'Thank Jesus that He is with you as you learn Japanese for His sake.', 'ja': 'イエスのために日本語を学ぶあなたと、イエスが共にいてくださることを感謝しましょう。'}),
+]
 UNIT_REFS = {'Mat.6.10': {'en': 'Matthew 6:10', 'ja': 'マタイによる福音書 6:10'}, 'Mat.6.11': {'en': 'Matthew 6:11', 'ja': 'マタイによる福音書 6:11'},
              'Mat.6.12': {'en': 'Matthew 6:12', 'ja': 'マタイによる福音書 6:12'}, 'Mat.6.13': {'en': 'Matthew 6:13', 'ja': 'マタイによる福音書 6:13'}}
 UNIT_REFS.update({'Jhn.1.%d' % n: {'en': 'John 1:%d' % n, 'ja': 'ヨハネによる福音書 1:%d' % n} for n in range(1, 6)})
 UNIT_REFS.update({'Psa.23.%d' % n: {'en': 'Psalm 23:%d' % n, 'ja': '詩篇 23:%d' % n} for n in range(1, 5)})
+UNIT_REFS.update({'Mat.28.%d' % n: {'en': 'Matthew 28:%d' % n, 'ja': 'マタイによる福音書 28:%d' % n} for n in range(18, 21)})
 # Conversations: the friend's line, then the learner's reply. Only phrases that are already in the pack, by id, so no new
 # Japanese is written here. Which lines answer which was arranged for this app and has not been checked by a person.
 CONVERSATIONS = [
@@ -301,7 +311,7 @@ def urdu_course(data=WS_DATA, unit=URDU_UNIT):
 
 
 def jpnm_course(data=None, cards=None):
-    """Reading units 1 to 4 in the Freedom Bible, or None (with a message) when its built text is not there.
+    """Reading units 1 to 5 in the Freedom Bible, or None (with a message) when its built text is not there.
 
     Every verse is read from the built Freedom Bible text (t/jpnm, made by scripts/build_workspace.py from the eBible.org
     USFM), and the pieces of the card must join back into it exactly. The cuts, readings, romaji, meanings, words and notes
@@ -315,7 +325,7 @@ def jpnm_course(data=None, cards=None):
     by_card = {c['ref']: c for c in C['cards']}
     refs = dict(UNIT_REFS, **{v['ref']: v['reference'] for v in lesson_pack.load(lesson_pack.JAPANESE)['verses']})  # the app's own names of the verses
     verses, reading, items = [], [], []
-    for unit, ref, why, pray in [(1,) + r for r in READING] + [(u,) + r for u, rs in ((2, READING2), (3, READING3), (4, READING4)) for r in rs if r[0] in by_card]:
+    for unit, ref, why, pray in [(1,) + r for r in READING] + [(u,) + r for u, rs in ((2, READING2), (3, READING3), (4, READING4), (5, READING5)) for r in rs if r[0] in by_card]:
         c, (book, ch, n) = by_card[ref], ref.split('.')
         text = ''.join(seg[0] for seg in lesson_pack.load(os.path.join(data, 't', C['text'], book, ch + '.json'))['v'][n])
         assert ''.join(p['ja'] for p in c['pieces']) == text, '%s: the pieces of the Freedom Bible card are not the verse' % ref

@@ -41,6 +41,8 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
   where the cards use the Bible or the common reading: 主 しゅ (analyser ぬし), 私 わたし (わたくし), 何も なにも (なんも),
   牧場 まきば (ぼくじょう), 御名 みな (ぎょめい). A Japanese reader should confirm まきば, 伏させ (ふさせ), 義 (ぎ) and
   災い (わざわい), and whether the long piece "あなたが私と共におられるからだ。" is too long for a learner.
+- **Reading unit 5, Matthew 28:18 to 20, added 2026-12-09, is the same machine draft** (`READING5`). A Japanese reader should
+  confirm 行って (いって, not おこなって), 権威 (けんい) and its romaji "ken i" (the app's romaji has letters and spaces only), and バプテスマ as the word to teach beside 洗礼.
 - **The English of John 3:16 pieces 5 to 8 follows the Japanese order**, so read one by one the pieces sound odd in
   English ("This is" / "so that those who believe in Him" / "none of them perishing," / "would have eternal life.").
 - **Translating with the Freedom Bible**: the screen says it is a draft its translator still revises, and that a
