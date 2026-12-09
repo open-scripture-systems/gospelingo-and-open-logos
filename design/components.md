@@ -95,7 +95,7 @@ not yet checked by a person, Under construction for Lab pages.
 ## Tables
 
 ```html
-<div class="ows-table-wrap">
+<div class="ows-table-wrap" role="region" tabindex="0" aria-labelledby="heading-id">
   <table class="ows-table">
     <caption>What the table shows</caption>
     <thead><tr><th scope="col">Text</th>...</tr></thead>
@@ -104,7 +104,10 @@ not yet checked by a person, Under construction for Lab pages.
 </div>
 ```
 
-A caption always; `scope` on header cells. A wide table scrolls inside its box, never the page. On phones prefer cards
+A caption always; `scope` on header cells. A wide table scrolls inside its box, never the page, so the box takes
+`role="region"`, `tabindex="0"` and `aria-labelledby` naming the heading above it: a keyboard user can then focus it
+and scroll it with the arrow keys, and a screen reader names it (WCAG 2.1.1; the pattern is Adrian Roselli's
+"Under-Engineered Responsive Tables"). `tests/test_design.py` checks every table box on the group pages. On phones prefer cards
 (sources page) when there are more than three columns.
 
 ## Select
