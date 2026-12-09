@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 42 (high 15, medium 26, check-with-a-native-reader 1). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11.
+Rows: 57 (high 20, medium 36, check-with-a-native-reader 1). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15.
 
 ## John 1
 
@@ -108,3 +108,38 @@ Rows: 42 (high 15, medium 26, check-with-a-native-reader 1). Chapters covered: 1
 |---|---|---|---|---|---|---|---|
 | jpnm | John | 11 | 19 | 二人のもとに来ていた。 | 二人とその周りの人々のもとに来ていた。 | The Byzantine text has προς τας περι μαρθαν και μαριαν (G4012), 'to those around Martha and Mary', where the critical text has προς την μαρθαν; the 'around' group is not rendered. | medium |
 | jpnm | John | 11 | 31 | 「墓へ泣きに行くのだろう」と思い、彼女について行った。 | 「墓へ泣きに行くのだ」と言いながら、彼女について行った。 | The Byzantine text has λεγοντες (G3004), 'saying', not δοξαντες (G1380), 'supposing'; と思い and the conjectural だろう follow the critical reading. | high |
+
+## John 12
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 12 | 13 | 主の名によって来られる方、イスラエルの王は幸いである。 | 主の名によって来られる方、イスラエルの王に、祝福があるように。 | ευλογημενος (G2127) is 'blessed' in the sense of 祝福; 幸い is the usual rendering of μακαριος (G3107), matching the same finding in Mark 11:9. | medium |
+| jpnm | John | 12 | 41 | イザヤがこれらのことを言ったのは、イエスの栄光を見て、イエスについて語ったからである。 | イザヤがこれらのことを言ったのは、イエスの栄光を見た時であり、イエスについて語ったのである。 | The Byzantine text reads οτε ειδεν (G3753 G3708), 'when he saw'; the causal ...からである follows the critical reading οτι (G3754). | high |
+
+## John 13
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 13 | 2 | 夕食の最中、 | 夕食の時、 | The Byzantine text has the aorist δειπνου γενομενου (G1173 G1096), 'supper having come'; 最中 'in the middle of' renders the critical present γινομενου. | medium |
+| jpnm | John | 13 | 24 | 合図をして、「だれのことを言っておられるのか、尋ねてくれ」と言った。 | 合図をして、だれのことを言っておられるのか尋ねるように促した。 | The Byzantine text has νευει ... πυθεσθαι τις αν ειη περι ου λεγει (G3506 G4441), 'beckoned to him to inquire who it might be'; the direct speech with と言った follows the critical reading και λεγει αυτω ειπε. | high |
+| jpnm | John | 13 | 26 | シモン・イスカリオテの子ユダに与えられた。 | シモンの子ユダ・イスカリオテに与えられた。 | The Byzantine text has the dative ιουδα σιμωνος ισκαριωτη (G2455 G4613 G2469), so Iscariot names Judas, not Simon; Simon Iscariot follows the critical genitive ισκαριωτου, and it conflicts with verse 2. | high |
+
+## John 14
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 14 | 10 | 私のうちに住んでおられる父が、ご自分の業を行っておられるのです。 | 私のうちに住んでおられる父ご自身が、その業を行っておられるのです。 | GRK reads αυτος ποιει τα εργα (G846 G4160 G2041), 'he himself does the works'; ご自分の業 follows the critical reading ποιει τα εργα αυτου. | medium |
+| jpnm | John | 14 | 11 | 私が父のうちにいて、父が私のうちにおられると信じなさい。そうでなければ、業そのもののゆえに信じなさい。 | 私が父のうちにいて、父が私のうちにおられると、私を信じなさい。そうでなければ、業そのもののゆえに私を信じなさい。 | GRK has πιστευετε μοι (G4100 G1473) twice, 'believe me'; both μοι are untranslated, and the second is the Byzantine reading that the critical text drops. | medium |
+| jpnm | John | 14 | 12 | 私が父のもとへ行くからです。 | 私が私の父のもとへ行くからです。 | GRK has προς τον πατερα μου (G3962 G1473), 'to my Father'; μου is untranslated, following the critical text which lacks it. | high |
+| jpnm | John | 14 | 14 | あなたがたが私の名によって何かを求めるなら | あなたがたが私の名によって何かを私に求めるなら | GRK has εαν τι αιτησητε με (G154 G1473), 'if you ask me anything'; με is untranslated. | medium |
+| jpnm | John | 14 | 20 | 私が父のうちにいて | 私が私の父のうちにいて | GRK has εν τω πατρι μου (G3962 G1473), 'in my Father'; μου is untranslated. | medium |
+| jpnm | John | 14 | 24 | 私を遣わされた父のものです。」 | 私を遣わされた父のものです。 | Jesus' answer begun in v23 (απεκριθη ιησους G611 G2424) runs without a break through v31, so the closing quotation mark here is wrong. | medium |
+| jpnm | John | 14 | 25 | 「私は、あなたがたとともに住んでいる間に、 | 私は、あなたがたとともに住んでいる間に、 | V25 continues the same speech of Jesus from v23 with no new speaker or narrative, so the opening quotation mark is wrong. | medium |
+| jpnm | John | 14 | 28 | 父は私より偉大だからです。 | 私の父は私より偉大だからです。 | GRK has ο πατηρ μου μειζων μου εστιν (G3962 G1473 G3173), 'my Father is greater than I'; the first μου is untranslated, following the critical text which lacks it. | medium |
+
+## John 15
+
+| Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
+|---|---|---|---|---|---|---|---|
+| jpnm | John | 15 | 7 | 望むことを何でも求めなさい。 | 望むことを何でも求めるでしょう。 | The Byzantine text has αιτησεσθε (G154, future middle indicative), 'you will ask'; the imperative 求めなさい follows the critical reading αιτησασθε. | high |
+| jpnm | John | 15 | 24 | 彼らはその業を見たうえで、 | 彼らは見たうえで、 | GRK has εωρακασιν και μεμισηκασιν και εμε και τον πατερα μου (G3708 G3404 G3962), with no object 'the works' for εωρακασιν; その業 has no basis in the text. | medium |
