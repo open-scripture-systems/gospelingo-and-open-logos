@@ -208,6 +208,7 @@ __COMMON__
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
     review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
     noneDue: ['Nothing is due for review today.', '今日復習するものはありません。'],
+    readUnit: ['Read the unit', '単元を通して読む'], readUnitD: ['All the verses of this unit, one after another. Listen, then read them aloud.', 'この単元の聖句を続けて読みます。聞いてから、声に出して読みましょう。'],
     howTitle: ['How to use this course', 'このコースの使い方'],
     how1: ['Do one lesson a day, in the minutes you chose. Continue takes you to the next one.', '選んだ時間で、一日一つのレッスンをしましょう。「続きから」で次のレッスンに進めます。'],
     how2: ['When words are due, Review comes first: a short round that brings back what you are about to forget.', '復習の日が来たことばがあれば、先に「復習」をしましょう。忘れかけたことばを短く思い出す練習です。'],
@@ -626,13 +627,14 @@ __COMMON__
       }).join('') + '</ol><p class="lr-muted">' + T('urNext') + '</p>' + creditLine() + meterNone();
     } else if (!DATA.reading.length) h += '<p>' + T('noVerses') + '</p>';
     else {
-      [[1, 'unit1', 'unitRead'], [2, 'unit2', 'unitRead2'], [3, 'unit3', 'unitRead3'], [4, 'unit4', 'unitRead4'], [5, 'unit5', 'unitRead5']].forEach(function (u) {  /* a reading without a unit (the Kougo-yaku cards) is unit 1 */
+      UNITS.forEach(function (u) {  /* a reading without a unit (the Kougo-yaku cards) is unit 1 */
         var list = DATA.reading.filter(function (r) { return (r.unit || 1) === u[0]; });
         if (!list.length) return;
         h += '<h3>' + T(u[1]) + ': ' + T(u[2]) + '</h3><ol class="ows-steps">' + list.map(function (r) {
           var v = VERSES[r.ref];
           return row('#lesson/' + r.id, esc(B(v.reference)), esc(B(r.why)), r.state, P.done[r.id], v.words.some(function (w) { return isDue(w.id); }));
-        }).join('') + '</ol>' + (unitWords(u[0]).length ? '<div class="lr-say"><a class="ows-btn" href="#unit/' + u[0] + '" aria-label="' + T('reviewUnit') + ': ' + T(u[1]) + '">' + T('reviewUnit') + '</a></div><p class="lr-small">' + T('reviewUnitD') + '</p>' : '');
+        }).join('') + '</ol><div class="lr-say"><a class="ows-btn" href="#read/' + u[0] + '" aria-label="' + T('readUnit') + ': ' + T(u[1]) + '">' + T('readUnit') + '</a>' +
+          (unitWords(u[0]).length ? '<a class="ows-btn" href="#unit/' + u[0] + '" aria-label="' + T('reviewUnit') + ': ' + T(u[1]) + '">' + T('reviewUnit') + '</a></div><p class="lr-small">' + T('reviewUnitD') + '</p>' : '</div>');
       });
       h += '<p class="lr-muted">' + T('nextUnits') + '</p>' + creditLine();
     }
@@ -1013,6 +1015,19 @@ __COMMON__
     DATA.reading.forEach(function (r) { if ((r.unit || 1) === n && P.done[r.id]) VERSES[r.ref].words.forEach(function (w) { if (ITEMS[w.id]) out.push(w.id); }); });
     return out;
   }
+  /* A whole unit to read and hear: its verses one after another, in the script the learner chose, each with Listen and
+     Slowly (the device voice). Reading a passage in one piece after its lessons is comprehensible input at its simplest. */
+  var UNITS = [[1, 'unit1', 'unitRead'], [2, 'unit2', 'unitRead2'], [3, 'unit3', 'unitRead3'], [4, 'unit4', 'unitRead4'], [5, 'unit5', 'unitRead5']];
+  function unitRead(n) {
+    var u = UNITS.filter(function (x) { return x[0] === n; })[0], list = DATA.reading.filter(function (r) { return (r.unit || 1) === n; });
+    if (!u || !list.length) return go('#reading');
+    onScript = function () { unitRead(n); };
+    app.innerHTML = '<p><a class="ows-btn" href="#reading">' + T('reading') + '</a></p><h2>' + T(u[1]) + ': ' + T(u[2]) + '</h2><p>' + T('readUnitD') + '</p>' +
+      '<div class="lr-bar">' + scriptControl() + '</div>' +
+      list.map(function (r) { var v = VERSES[r.ref]; return '<div class="lr-card lr-verse">' + verseLabel(v) + jp(v.whole, 'lg') + C.sayButtons(vc, v.text) + '</div>'; }).join('') +
+      creditLine();
+    focusTop();
+  }
   function speakWords() {  /* the phrases of the Speaking lessons that are done */
     var out = [];
     DATA.speaking.forEach(function (L) { if (P.done[L.id]) L.phrases.forEach(function (p) { if (ITEMS[p.id]) out.push(p.id); }); });
@@ -1096,6 +1111,7 @@ __COMMON__
     if (h === 'review') return withVoice(reviewLesson);
     if (!UR && (m = /^unit\/(\d+)$/.exec(h))) return withVoice(function () { unitReview(+m[1]); });
     if (!UR && h === 'speaking-review') return withVoice(speakReview);
+    if (!UR && (m = /^read\/(\d+)$/.exec(h))) return withVoice(function () { unitRead(+m[1]); });
     if (h === 'translating') return translating(null);
     if ((m = /^translating\/(.+)$/.exec(h))) return translating(m[1]);
     if ((m = /^lesson\/(.+)$/.exec(h))) {
