@@ -6,7 +6,6 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
   phrases already in the pack (`scripts/learn_pack.py`, `CONVERSATIONS`), and the pack has few lines a friend would say.
   Lessons 2, 4 and 5 have no conversation for the same reason.
 - **Which line answers which, in both conversations, has not been checked by a Japanese speaker.**
-- **Kanji with furigana looks small on a desktop screen** when the step shows a single word.
 - **The order tiles in Speaking have no readings.** The pack gives each part its romaji but no kana, so in hiragana and
   kanji mode a tile shows the pack text as it is, with no furigana.
 - **All Japanese interface text was written by a machine and is unchecked**: the string tables in `index.html`,
