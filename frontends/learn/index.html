@@ -283,7 +283,18 @@ __COMMON__
   function T(k) { return S[k][JA ? 1 : 0]; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var app = document.getElementById('lr-app');
-  var vc = C.voice(LNG.speech, function (has, told) { document.getElementById('lr-voice-note').textContent = told && !has ? T('noVoice') : ''; });
+  /* A lesson or review opened straight from its address waits until the device has said whether it has a voice (at most
+     1.5 seconds, common.js), so its listening questions are not left out only because the voices were still loading. */
+  var voiceTold = false, onVoice = [];
+  var vc = C.voice(LNG.speech, function (has, told) {
+    document.getElementById('lr-voice-note').textContent = told && !has ? T('noVoice') : '';
+    if (told && !voiceTold) { voiceTold = true; onVoice.splice(0).forEach(function (f) { f(); }); }
+  });
+  function withVoice(fn) {
+    if (voiceTold) return fn();
+    var h = location.hash;
+    onVoice.push(function () { if (location.hash === h) fn(); });
+  }
 
   /* ---------- the data, by id ---------- */
   var VERSES = {}, ITEMS = {}, PHRASE = {};
@@ -1020,13 +1031,13 @@ __COMMON__
     if (UR && h === 'speaking') return notMade('speaking', 'urSpeak');
     if (UR && /^translating(\/|$)/.test(h)) return notMade('translating', 'urTrans');
     if (h === 'speaking') return trackSpeaking();
-    if (h === 'review') return reviewLesson();
+    if (h === 'review') return withVoice(reviewLesson);
     if (h === 'translating') return translating(null);
     if ((m = /^translating\/(.+)$/.exec(h))) return translating(m[1]);
     if ((m = /^lesson\/(.+)$/.exec(h))) {
       var r = DATA.reading.filter(function (x) { return x.id === m[1]; })[0], L = DATA.speaking.filter(function (x) { return x.id === m[1]; })[0];
-      if (r) return readingLesson(r);
-      if (L) return speakingLesson(L);
+      if (r) return withVoice(function () { readingLesson(r); });
+      if (L) return withVoice(function () { speakingLesson(L); });
     }
     root.classList.remove('lr-in');
     home();
