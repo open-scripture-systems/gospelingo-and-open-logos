@@ -1,4 +1,4 @@
-# Kougo-yaku alignment: unlinked adverbs and proper names checked, no changes (2026-12-09)
+# Kougo-yaku alignment: unlinked adverbs, proper names and two verbs checked, no changes (2026-12-09)
 
 **A machine read by the K5 M1 Air oss-content lane. Not a reviewer verdict.**
 
@@ -26,5 +26,14 @@ The other side was read too: names linked to a run with no katakana (27 kinds). 
 - the name repeated in the Greek where the 口語訳 says 彼, 自分, そちら or この地 (Luk 3:19, Luk 23:7, Act 7:16);
 - place names the 口語訳 translates (紅海, 黄泉, されこうべ, 至聖所, 山, 港, 敷石, 近衛隊, 美し, 真すぐ);
 - Jhn 4:1, `5=主`, where the Byzantine text has Ἰησοῦς and the 口語訳 follows a text with κύριος.
+
+## Verbs λέγω and ἀποκρίνομαι: 97 unlinked, 0 changes
+
+After εἰμί (swept in #53 and #54) and γίνομαι as "it came to pass" (no word in the 口語訳), the most frequent
+unlinked verbs are λέγω (61) and ἀποκρίνομαι (22). The renderings 答え and 言っ / 言わ / 言い / 言う / いう / 言え were
+looked for outside every link. Two were found, and neither is a link to add: in Luk 13:24 the 言われた belongs to
+the narrative that the Greek gives at the end of 13:23, not to λέγω ὑμῖν; in Mat 15:7 the いう is part of こういう
+("such a"), which only loosely stands for λέγων. Most of the 97 are λέγων or ἀποκριθεὶς beside another verb of
+saying that already carries the one Japanese verb (答えて言った, 言った).
 
 Greek checked against the batch line for every verse named here.
