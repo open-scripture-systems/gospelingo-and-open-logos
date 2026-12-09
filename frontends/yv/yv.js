@@ -84,7 +84,7 @@
       var body = document.createElement('div'); body.className = 'yv-passage'; body.lang = meta.language_tag || ''; body.innerHTML = clean(p.content || ''); el.appendChild(body);
       var foot = document.createElement('p'); foot.className = 'yv-attribution'; foot.textContent = att; el.appendChild(foot);
       if (meta.youversion_deep_link) {
-        var a = document.createElement('a'); a.className = 'yv-link'; a.href = meta.youversion_deep_link; a.textContent = 'Read the full chapter';  // never the YouVersion or Bible App name (Platform terms); Japanese: 章全体を読む a.rel = 'noopener';
+        var a = document.createElement('a'); a.className = 'yv-link'; a.href = meta.youversion_deep_link; a.textContent = 'Read the full chapter'; a.rel = 'noopener';  // never the YouVersion or Bible App name (Platform terms); Japanese: 章全体を読む
         foot.appendChild(document.createTextNode(' ')); foot.appendChild(a);
       }
       return { meta: meta, passage: p };
