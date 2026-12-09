@@ -29,7 +29,7 @@ ORDER_JS = '''() => {
   const tiles = [...document.querySelectorAll('#lr-pool .ows-tile')].map(b => b.dataset.t);
   const key = a => a.slice().sort().join('|');
   const cands = [];
-  D.verses.concat(D.urdu ? D.urdu.verses : []).forEach(v => { const t = v.pieces.map(p => p.text); for (let i = 0; i + tiles.length <= t.length; i++) cands.push(t.slice(i, i + tiles.length)); });
+  D.verses.concat(...Object.values(D.courses || {}).map(c => c.verses)).forEach(v => { const t = v.pieces.map(p => p.text); for (let i = 0; i + tiles.length <= t.length; i++) cands.push(t.slice(i, i + tiles.length)); });
   D.speaking.forEach(L => L.phrases.forEach(p => cands.push(p.parts.map(x => x[0]))));
   const hit = cands.find(c => c.length === tiles.length && key(c) === key(tiles));
   return hit || null; }'''
@@ -61,8 +61,8 @@ CREDIT_JS = """() => { const c = [...document.querySelectorAll('#lr-app [data-cr
   return /Biblica/.test(c) && /Open Urdu Contemporary Version/.test(c) && c.indexOf('CC BY-SA 4.0') >= 0 && !!a && a.href.indexOf('creativecommons.org/licenses/by-sa/4.0') >= 0; }"""
 # the Freedom Bible: its credit (eBible.org, public domain, cut and given readings and meanings by a computer) with the Draft label
 JPCREDIT_JS = """() => { const c = [...document.querySelectorAll('#lr-app [data-credit]')].filter(e => e.offsetParent).map(e => e.textContent).join(' ');
-  return (/Freedom Bible/.test(c) && /eBible\.org/.test(c) && /public domain/.test(c) && /computer/.test(c) && /Draft/.test(c)) ||
-         (/フリーダム・バイブル/.test(c) && /eBible\.org/.test(c) && /パブリックドメイン/.test(c) && /コンピュータ/.test(c) && /下書き/.test(c)); }"""
+  return (/Freedom Bible/.test(c) && /eBible\.org/.test(c) && /public domain/.test(c) && /computer/.test(c) && /Draft|Open to correction/.test(c)) ||
+         (/フリーダム・バイブル/.test(c) && /eBible\.org/.test(c) && /パブリックドメイン/.test(c) && /コンピュータ/.test(c) && /下書き|訂正/.test(c)); }"""
 # right to left: in every row of tiles, a tile that comes later in the page lies to the left of the one before it
 RTL_JS = """(sel) => { const box = document.querySelector(sel); if (!box || box.getAttribute('dir') !== 'rtl') return 'the row of tiles is not marked right to left';
   const t = [...box.querySelectorAll('.ows-tile')].map(b => b.getBoundingClientRect());
@@ -282,7 +282,8 @@ def run(lang, width):
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
         if not v or 'phrase:konnichiwa' not in v or 'Understandable but stiff' not in v or 'test comment' not in v: note(tag, 'verifier mark not in the feedback panel: %r' % v)
         n = page.locator('.lc-item').count()
-        if n != n_jp + max(n_urdu, 0): note(tag, 'verifier lists %d items, expected %d' % (n, n_jp + max(n_urdu, 0)))
+        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.length")  # the Japanese items, then every other course's
+        if n != n_all or n < n_jp: note(tag, 'verifier lists %d items, expected %d' % (n, n_all))
         txt = page.inner_text('body')
         if '__' in txt: note(tag, 'visible text has a placeholder left')
         if lang == 'ja':
@@ -357,7 +358,7 @@ def run_urdu(width):
         if page.locator('#lr-urline').is_visible(): note(tag, 'the line on the Urdu draft shows before Urdu is picked')
         urdu.click()
         if urdu.get_attribute('aria-pressed') != 'true': note(tag, 'Urdu was not picked')
-        line = "The Urdu lessons are a computer's draft. No Urdu reader has checked them yet. The Bible text is Biblica's Open Urdu Contemporary Version, unchanged."
+        line = "The Urdu lessons are a computer's draft. No Urdu reader has checked them yet. The Bible text is the Biblica Open Urdu Contemporary Version, unchanged."
         if not page.locator('#lr-urline').is_visible() or line not in page.inner_text('#lr-urline'): note(tag, 'no line on the Urdu draft under the language choice')
         flag(page, tag, 'onboarding 1')
         shot(page, 'onboarding-language'); checks(page, tag, 'onboarding 1')

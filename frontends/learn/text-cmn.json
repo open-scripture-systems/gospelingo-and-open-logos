@@ -1,0 +1,29 @@
+{
+ "id": "cmn",
+ "ebible_id": "cmn-cu89s",
+ "name": {
+  "en": "Chinese Union Version (和合本, the edition with new punctuation on eBible.org)",
+  "ja": "和合本（eBible.org の新標点版）",
+  "own": "和合本"
+ },
+ "licence": "Public domain",
+ "licence_url": "https://ebible.org/details.php?id=cmn-cu89s",
+ "source_url": "https://ebible.org/Scriptures/cmn-cu89s_usfm.zip",
+ "retrieved": "2026-12-09",
+ "credit": {
+  "en": "Chinese Union Version (和合本), from eBible.org, public domain",
+  "ja": "和合本（eBible.org）、パブリックドメイン"
+ },
+ "verses": {
+  "Jhn.3.16": "「　神爱世人，甚至将他的独生子赐给他们，叫一切信他的，不致灭亡，反得永生。",
+  "Jhn.3.17": "因为　神差他的儿子降世，不是要定世人的罪，乃是要叫世人因他得救。"
+ },
+ "traditional": {
+  "ebible_id": "cmn-cu89t",
+  "source_url": "https://ebible.org/Scriptures/cmn-cu89t_usfm.zip",
+  "verses": {
+   "Jhn.3.16": "「上帝愛世人，甚至將他的獨生子賜給他們，叫一切信他的，不致滅亡，反得永生。",
+   "Jhn.3.17": "因為上帝差他的兒子降世，不是要定世人的罪，乃是要叫世人因他得救。"
+  }
+ }
+}

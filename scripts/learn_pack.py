@@ -60,6 +60,11 @@ JPNM_CARDS = os.path.join(ROOT, 'frontends', 'learn', 'cards-jpnm.json')
 SHOW_KOUGO = False
 KOUGO_OFF = {'en': '口語訳 (Kougo-yaku, 1955): coming back once its readings are checked against the printed edition.',
              'ja': '口語訳（1955年）：読みがなを紙の版と照らし合わせたあとで、また使えるようにします。'}
+# Courses whose Bible text is public domain and kept beside the unit (text-<id>.json): Spanish and Mandarin Chinese, each a
+# machine draft until a native speaker has checked it.
+OPEN_UNITS = [os.path.join(ROOT, 'frontends', 'learn', n) for n in ('spanish-unit1.json', 'chinese-unit1.json')]
+OPEN_CHANGES = {'en': 'Shown here with changes of ours: cut into pieces, and with a say-it line made by a computer.', 'ja': '私たちによる変更があります：区切りに分け、コンピュータで作った発音の行を添えています。'}
+SAFETY = ('ur', 'zh')  # the verifier page shows the safety note above every way to send for these languages
 URDU_STOP = chr(0x06D4)  # the Urdu full stop, taken off a word that ends its verse
 
 # Reading, unit 1: the Gospel in four verses, in this order. "why" is the one line under the lesson name; "pray" is the
@@ -240,41 +245,78 @@ def urdu_course(data=WS_DATA, unit=URDU_UNIT):
     licence = src['license'].split(':')[0]
     assert all(licence in short[k] and 'Biblica' in short[k] for k in short) and licence.startswith('CC BY-SA'), short
     assert st == 'draft', 'the Urdu unit is a machine draft until a person who reads Urdu has checked it'
+
+    def text_of(ref):
+        book, ch, n = ref.split('.')
+        return ''.join(seg[0] for seg in lesson_pack.load(os.path.join(data, 't', U['text'], book, ch + '.json'))['v'][n])
+    return script_course(U, text_of, short, src['credit'], licence, src['license_url'])
+
+
+PUNCT_END = URDU_STOP + ',.;:!?' + chr(0xFF0C) + chr(0x3002) + chr(0xFF1B) + chr(0xFF1A) + chr(0xFF01) + chr(0xFF1F) + chr(0x3001) + chr(0x300D) + chr(0x300F) + chr(0x201D) + chr(0x2019) + '"' + ')'
+PUNCT_START = chr(0xBF) + chr(0xA1) + chr(0x300C) + chr(0x300E) + chr(0x201C) + chr(0x2018) + '"' + '('
+HAN = re.compile('[%s-%s%s-%s]' % (chr(0x4E00), chr(0x9FFF), chr(0x3400), chr(0x4DBF)))
+
+
+def tokens_of(text, mode):
+    """The tokens of a verse and what joins them. 'words': the runs between spaces, joined by a space (Urdu, Spanish).
+    'chars': one Chinese character each, with every mark and space after it kept on it, and an opening mark kept on the
+    character it opens (so there are as many tokens as characters), joined by nothing."""
+    if mode != 'chars':
+        return text.split(' '), ' '
+    out, lead = [], ''
+    for c in text:
+        if HAN.match(c):
+            out.append(lead + c); lead = ''
+        elif c in PUNCT_START or lead or not out:
+            lead += c
+        else:
+            out[-1] += c
+    assert not lead and ''.join(out) == text, text
+    return out, ''
+
+
+def script_course(U, text_of, short, full, licence, licence_url):
+    """A Reading course in a language with its own script or spelling, from its unit file (the shape of
+    frontends/learn/urdu-unit1.json): every word of a verse is taken from the Bible text by its place in the verse, and the
+    unit file gives numbers, meanings and the Roman or say-it line, never the words. Everything in it is a machine draft,
+    and every item carries its state, "draft". The ids carry the language code."""
+    st = U['state']
+    assert st == 'draft', 'a course is a machine draft until a person who reads the language has checked it'
     lang, name = U['language'], U['language']['name']
+    code, mode = lang['code'], U.get('tokens', 'words')
 
     verses, tokens, items = [], {}, []
     for V in U['verses']:
-        book, ch, n = V['ref'].split('.')
-        text = ''.join(seg[0] for seg in lesson_pack.load(os.path.join(data, 't', U['text'], book, ch + '.json'))['v'][n])
-        words, roman = text.split(' '), V['roman'].split(' ')
+        text = text_of(V['ref'])
+        (words, join), roman = tokens_of(text, mode), V['roman'].split(' ')
         assert len(words) == len(roman), (V['ref'], len(words), len(roman))  # one Roman word for each word of the verse
         assert sum(k for k, _ in V['pieces']) == len(words), V['ref']
-        tokens[V['ref']] = (words, roman)
+        tokens[V['ref']] = (words, roman, join)
         pieces, at = [], 0
         for i, (k, meaning) in enumerate(V['pieces']):
-            pieces.append({'id': 'piece:ur:%s:%d' % (V['ref'], i + 1), 'text': ' '.join(words[at:at + k]), 'reading': '', 'pronunciation': ' '.join(roman[at:at + k]),
+            pieces.append({'id': 'piece:%s:%s:%d' % (code, V['ref'], i + 1), 'text': join.join(words[at:at + k]), 'reading': '', 'pronunciation': ' '.join(roman[at:at + k]),
                            'meaning': meaning, 'from': at, 'to': at + k, 'state': st})
             at += k
-        assert ' '.join(p['text'] for p in pieces) == text, V['ref']  # the pieces are the verse, exactly
-        verses.append({'id': 'verse:ur:' + V['ref'], 'ref': V['ref'], 'reference': V['reference'], 'text': text,
+        assert join.join(p['text'] for p in pieces) == text, V['ref']  # the pieces are the verse, exactly
+        verses.append({'id': 'verse:%s:%s' % (code, V['ref']), 'ref': V['ref'], 'reference': V['reference'], 'text': text,
                        'tokens': [{'t': w, 'r': r} for w, r in zip(words, roman)], 'pieces': pieces, 'state': st})
         where = {'en': '%s, Reading: %s' % (name['en'], V['reference']['en']), 'ja': '%s・読む：%s' % (name['ja'], V['reference']['ja'])}
-        items.append({'id': 'verse:ur:' + V['ref'], 'kind': 'verse', 'lang': lang['code'], 'where': where, 'text': text, 'reading': '', 'pronunciation': V['roman'],
+        items.append({'id': 'verse:%s:%s' % (code, V['ref']), 'kind': 'verse', 'lang': lang['code'], 'where': where, 'text': text, 'reading': '', 'pronunciation': V['roman'],
                       'meaning': ' '.join(p['meaning'] for p in pieces), 'state': st})
         items += [{'id': p['id'], 'kind': 'piece', 'lang': lang['code'], 'where': where, 'text': p['text'], 'reading': '', 'pronunciation': p['pronunciation'],
                    'meaning': p['meaning'], 'state': st} for p in pieces]
 
     def span(at):  # the words of a verse from the first number to the last, counted from 1, without the full stop
         ref, a, b = at
-        words, roman = tokens[ref]
+        words, roman, join = tokens[ref]
         assert 1 <= a <= b <= len(words), at
-        return ' '.join(words[a - 1:b]).rstrip(URDU_STOP), ' '.join(roman[a - 1:b])
+        return join.join(words[a - 1:b]).rstrip(PUNCT_END + ' ' + chr(0x3000)).lstrip(PUNCT_START + chr(0x3000)), ' '.join(roman[a - 1:b])
 
     words = {}
     for W in U['words']:
         text, roman = span(W['at'])
-        words[W['id']] = {'id': 'ur:' + W['id'], 'text': text, 'reading': '', 'pronunciation': roman, 'meaning': W['meaning'], 'ref': W['at'][0], 'from': W['at'][1] - 1,
-                          'to': W['at'][2], 'avoid': ['ur:' + x for x in W.get('avoid', [])], 'state': st}
+        words[W['id']] = {'id': code + ':' + W['id'], 'text': text, 'reading': '', 'pronunciation': roman, 'meaning': W['meaning'], 'ref': W['at'][0], 'from': W['at'][1] - 1,
+                          'to': W['at'][2], 'avoid': [code + ':' + x for x in W.get('avoid', [])], 'state': st}
     assert len({w['meaning'] for w in words.values()}) == len(words)  # no two words share a meaning, so every choice has one answer
 
     lessons, used = [], set()
@@ -287,7 +329,7 @@ def urdu_course(data=WS_DATA, unit=URDU_UNIT):
             card = {'id': 'script:' + L['id'], 'points': sc['points'], 'letters': sc['letters'],
                     'marks': [dict({k: v for k, v in mk.items() if k != 'example'}, example=ex(mk['example'])) for mk in sc['marks']],
                     'example': ex(sc['example']) if sc.get('example') else None, 'state': st}
-        lessons.append({'id': L['id'], 'n': n, 'ref': L['verse'], 'title': L['title'], 'why': L['why'], 'words': ['ur:' + w for w in L['words']], 'do': L['do'],
+        lessons.append({'id': L['id'], 'n': n, 'ref': L['verse'], 'title': L['title'], 'why': L['why'], 'words': [code + ':' + w for w in L['words']], 'do': L['do'],
                         'pieces': L.get('pieces', []), 'script': card, 'pray': L.get('pray'), 'state': st})
         where = {'en': '%s, Reading R%d: %s' % (name['en'], n, L['title']['en']), 'ja': '%s・読む R%d：%s' % (name['ja'], n, L['title']['ja'])}
         for w in L['words']:
@@ -304,11 +346,43 @@ def urdu_course(data=WS_DATA, unit=URDU_UNIT):
     b = U['bible']
     return {
         'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')}, 'state': st,
-        'bible': {'version': b['version'], 'credit': short, 'full': src['credit'], 'licence': licence, 'licence_url': src['license_url'], 'changes': b['changes']},
+        'bible': {'version': b['version'], 'credit': short, 'full': full, 'licence': licence, 'licence_url': licence_url, 'changes': b['changes']},
         'bibles': [{'id': b['id'], 'name': {'en': b['version'], 'ja': b['version']}, 'year': b['year'], 'ready': True, 'note': b['note']}], 'bible_note': b['others'],
-        'roman': U['roman'], 'scripts': U['scripts'], 'unit': U['unit'], 'verses': verses, 'words': [words[w['id']] for w in U['words']], 'reading': lessons, 'items': items,
+        'roman': U.get('roman') or {'name': {'en': 'say-it', 'ja': '発音の目安'}, 'note': U['pron_note'], 'rules': []}, 'join': tokens_of('', 'words')[1] if mode != 'chars' else '',
+        'draft_note': U.get('draft_note'), 'safety': code in SAFETY, 'scripts': U['scripts'], 'unit': U['unit'], 'verses': verses, 'words': [words[w['id']] for w in U['words']], 'reading': lessons, 'items': items,
     }
 
+
+
+def open_course(unit, text=None):
+    """A course whose Bible text is a small file in this folder (text-<id>.json): only the verses of its lessons, taken
+    unchanged from a public-domain edition on eBible.org, with where it came from and its licence. None when a file is
+    missing."""
+    if not os.path.exists(unit):
+        return None
+    U = lesson_pack.load(unit)
+    text = text or os.path.join(os.path.dirname(unit), 'text-%s.json' % U['text'])
+    if not os.path.exists(text):
+        print('learn_pack: %s is missing, so %s is left out of this build.' % (os.path.relpath(text, ROOT), U['language']['name']['en']), file=sys.stderr)
+        return None
+    X = lesson_pack.load(text)
+    assert X['licence'] == 'Public domain' and X['source_url'].split('/')[2] == 'ebible.org' and X['ebible_id'] == U['source'], unit
+    U['bible'].setdefault('changes', OPEN_CHANGES)
+    short = {'en': X['credit']['en'].replace(', public domain', ''), 'ja': X['credit']['ja'].replace('、パブリックドメイン', '')}  # the licence is the link beside it
+    return script_course(U, lambda ref: X['verses'][ref], short, X['credit'], X['licence'], '../sources/')
+
+
+def courses(urdu=None):
+    """Every course besides Japanese that this build carries, by language code, in the order the first screen lists them."""
+    out = {}
+    c = urdu_course() if (SHOW_URDU if urdu is None else urdu) else None
+    if c:
+        out['ur'] = c
+    for unit in OPEN_UNITS:
+        c = open_course(unit)
+        if c:
+            out[c['language']['code']] = c
+    return out
 
 def jpnm_course(data=None, cards=None):
     """Reading units 1 to 5 in the Freedom Bible, or None (with a message) when its built text is not there.
@@ -426,9 +500,10 @@ def build(verses=True, urdu=None, kougo=None):
             out['items'] = jp['items'] + items
         else:  # the Freedom Bible alone
             out.update(bible=jbible, verses=jp['verses'], reading=jp['reading'], items=jp['items'] + items)
-    course = urdu_course() if (SHOW_URDU if urdu is None else urdu) else None
-    if course:
-        out['urdu'] = course
+    cs = courses(urdu)
+    if 'ur' in cs:
+        out['urdu'] = cs['ur']  # the name the Urdu course has had since 2026-12-07 (tests and the walk read it)
+    out['courses'] = cs
     return out
 
 
@@ -438,11 +513,14 @@ def fill(s, page='app', verses=True, urdu=None):
     data = build(verses, urdu)
     if page == 'check':  # the verifier page needs the items, and where a voice memo can be sent (empty: not open yet)
         conf = lesson_pack.load(CHECK_CONF)
-        course = data.get('urdu')
+        cs = data.get('courses') or {}
         data = dict({k: data[k] for k in ('name', 'language', 'items')}, voice={'form': conf.get('voice_form', ''), 'entry': conf.get('item_entry', ''), 'lang': conf.get('language_entry', '')})
-        if course:  # the Urdu items after the Japanese ones, each marked with its language, and the credit of the Urdu text
+        data['courses'] = {}
+        for code, course in cs.items():  # each course's items after the Japanese ones, marked with their language, and the credit of its text
             data['items'] = data['items'] + course['items']
-            data['urdu'] = {k: course[k] for k in ('language', 'bible', 'roman')}
+            data['courses'][code] = {k: course[k] for k in ('language', 'bible', 'roman', 'draft_note', 'safety')}
+        if 'ur' in cs:
+            data['urdu'] = data['courses']['ur']
     with open(os.path.join(ROOT, 'frontends', 'learn', 'common.js'), encoding='utf8') as f:
         common = f.read()
     helper = ''

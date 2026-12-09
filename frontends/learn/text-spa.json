@@ -1,0 +1,21 @@
+{
+ "id": "spa",
+ "ebible_id": "spaRV1909",
+ "name": {
+  "en": "Reina-Valera 1909",
+  "ja": "レイナ・バレラ訳（1909年）",
+  "own": "Reina-Valera 1909"
+ },
+ "licence": "Public domain",
+ "licence_url": "https://ebible.org/details.php?id=spaRV1909",
+ "source_url": "https://ebible.org/Scriptures/spaRV1909_vpl.zip",
+ "retrieved": "2026-12-09",
+ "credit": {
+  "en": "Reina-Valera 1909, from eBible.org, public domain",
+  "ja": "レイナ・バレラ訳（1909年、eBible.org）、パブリックドメイン"
+ },
+ "verses": {
+  "Jhn.3.16": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+  "Jhn.3.17": "Porque no envió Dios á su Hijo al mundo para que condene al mundo, mas para que el mundo sea salvo por él."
+ }
+}
