@@ -617,7 +617,7 @@ class LatinSearchTests(unittest.TestCase):
         self.assertEqual(m['commentaries'], {})
         self.assertEqual(m['alignment']['status'], 'unverified')
         if m['alignment']['present']:  # the machine alignment may only be there with the draft banner on from the start
-            self.assertEqual(m['alignment']['default'], 'on')
+            self.assertEqual(m['alignment']['default'], 'off')  # there, labelled, and off until the reader turns it on
         else:
             self.assertFalse(os.path.exists(os.path.join(SITE, 'workspace', 'data', 'align')))
         with open(os.path.join(SITE, 'ja', 'workspace', 'index.html'), encoding='utf8') as f:
@@ -681,9 +681,7 @@ class LatinSearchTests(unittest.TestCase):
             with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
                 m = json.load(f)
             # what the pages say about the workspace must match what this build holds
-            # only the workspace's own lines: the dialect pages are machine drafts too and say so whatever this build holds
-            ws_ll = '\n'.join(l for l in ll.split('\n') if '/workspace/' in l)
-            self.assertEqual('machine draft' in ws_ll, m['alignment']['present'])
+            self.assertEqual('machine draft' in ll, m['alignment']['present'])
             self.assertEqual('machine draft' in page('workshop'), m['alignment']['present'])
             self.assertEqual('口語訳' in ll, 'kougo' in m['texts'])
             self.assertEqual('Kougo-yaku' in page('workshop'), 'kougo' in m['texts'])

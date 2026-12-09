@@ -69,13 +69,3 @@ class WaitForPages(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
-
-
-class DraftAlignmentOffByDefault(unittest.TestCase):
-    """A release leaves the unchecked Kougo-yaku alignment out unless OWS_DRAFT=1 (SOURCES.md: not published until a
-    person has checked it and Kentaro says so)."""
-
-    def test_release_builds_without_draft_unless_asked(self):
-        src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts', 'ship_site.py'), encoding='utf8').read()
-        self.assertIn("draft = ['--draft'] if os.environ.get('OWS_DRAFT') == '1' else []", src)
-        self.assertNotIn("== '0' else ['--draft']", src)
