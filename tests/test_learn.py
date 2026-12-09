@@ -432,6 +432,39 @@ class TestUrduOff(unittest.TestCase):
 
 
 
+class TestSiteAudit(unittest.TestCase):
+    """What the site audit of 2026-12-09 found on /learn/, kept fixed."""
+
+    def test_the_action_button_stays_in_reach_on_a_phone(self):
+        css = APP[:APP.index('</style>')]
+        self.assertIn('@media (max-width: 600px) { html.lr-in .lr-act.lr-go { position: sticky; bottom: 0;', css)
+        self.assertIn('<div class="lr-act lr-go"><button type="button" class="ows-btn ows-btn-main" id="lr-go">', APP)
+
+    def test_the_step_count_does_not_grow(self):
+        self.assertIn("var TOTAL = o.steps.length, k = 0;", APP)
+        self.assertIn("if (!ok) { missed[st.key] = 1; st.again = true; queue.push(st); }", APP)  # a missed question comes back as "Again", not as a new step
+        self.assertNotIn("n + queue.length", APP)
+
+    def test_one_day_and_japanese_brackets(self):
+        self.assertIn("T(n === 1 ? 'day1' : 'days')", APP)
+        self.assertIn("day1: ['Day in the Word'", APP)
+        self.assertIn("(JA ? '（' + T('today') + '）' : ' (' + T('today') + ')')", APP)
+
+    def test_the_whole_verse_in_english_is_english(self):
+        self.assertEqual(APP.count("wholeEn(v)"), 3)  # the gap card and the end screen, and the function itself
+        if os.path.exists(os.path.join(ROOT, 'frontends', 'workspace', 'data', 't', 'bsb', 'Gen', '1.json')) and DATA['verses'] and DATA['verses'][0]['id'].startswith('verse:jpnm:'):
+            gen = [v for v in DATA['verses'] if v['ref'] == 'Gen.1.1'][0]
+            self.assertEqual(gen['english'], 'In the beginning God created the heavens and the earth.')  # the Berean Standard Bible, not the pieces in Japanese order
+            self.assertTrue(all(v['english'] for v in DATA['verses']))
+
+    def test_the_urdu_faces_load_only_for_urdu(self):
+        build = read('scripts', 'build_site.py')
+        self.assertIn("""s = s.replace(mark, '<template id="ows-urdu-fonts">' + site_parts.URDU_FONTS + '</template>\\n' + mark)""", build)
+        self.assertNotIn("s = site_parts.URDU_FONTS + s", build)
+        self.assertIn("if (UR && CODE === 'ur') { var uf = document.getElementById('ows-urdu-fonts');", APP)
+        self.assertIn("if (CO.ur && (!only || only === 'ur')) { var uf = document.getElementById('ows-urdu-fonts');", CHECK)
+
+
 class TestOpenCourses(unittest.TestCase):
     """Spanish and Mandarin Chinese: machine drafts in the shape of the Urdu unit, on public-domain text kept beside them."""
 
@@ -515,7 +548,7 @@ class TestUrduSaysWhatItIs(unittest.TestCase):
         self.assertIn("function jo(st) { return !UR && st === 'draft' ? 'open' : st; }", APP)  # Urdu keeps Draft; Japanese shows open to correction
         self.assertIn("CT('noReader')", flag)
         views = {  # the view, and the line of the app that draws its top
-            'every lesson step': "T('step') + ' ' + n + ' ' + T('of') + ' ' + total + '</p>' + (UR ? urFlag() : '') +",
+            'every lesson step': "(st.again ? T('again') : T('step') + ' ' + k + ' ' + T('of') + ' ' + TOTAL) + '</p>' + (UR ? urFlag() : '') +",
             'under every lesson step': "C.stateLabel(jo(c.state)) + (UR ? ' <span class=\"lr-muted\">' + CT('noReader') + '</span>' : '')",
             'the unit list': "h += urFlag() + '<div class=\"ows-draft\" role=\"note\"><p>' + CT('draft')",
             'the end of a lesson with words': "T('youCanWords') + '</h2>' + urFlag()",

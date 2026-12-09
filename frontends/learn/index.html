@@ -78,6 +78,9 @@ html.owsja .lr-q, html.owsja .lr-step, html.owsja .lr-bar label { font-family: v
 .lr-act { margin: var(--sp-5) 0 0; }
 .lr-act .ows-btn { min-width: 180px; }
 @media (max-width: 600px) { .lr-act .ows-btn { width: 100%; min-height: var(--tap); } }
+/* In a lesson on a phone the Check / Continue button stays at the bottom of the screen, so it is never below the fold
+   (site audit 2026-12-09: it was, on 13 of 27 screens at 375 by 740). */
+@media (max-width: 600px) { html.lr-in .lr-act.lr-go { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(-1 * var(--sp-2)); padding: var(--sp-2) var(--sp-2) max(var(--sp-2), env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--rule); } }
 .lr-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); margin: var(--sp-5) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--rule); }
 .lr-hear { margin: var(--sp-4) 0 0; padding: var(--sp-3) var(--sp-4); background: var(--accent-soft); border-radius: var(--r-md); max-width: var(--measure); }
 .lr-hear p { margin: 0; }
@@ -164,6 +167,7 @@ __COMMON__
   var COURSES = BASE.courses || {}, CUR = null;  /* the other courses of this build by language code (Urdu, Spanish, Chinese); CUR: the one chosen */
   try { var s0 = JSON.parse(localStorage.getItem('ows-learn') || 'null'); CUR = (s0 && s0.setup && COURSES[s0.setup.lang]) || null; } catch (e) {}
   var UR = !!CUR, CODE = UR ? CUR.language.code : 'ja', RTL = UR && CUR.language.direction === 'rtl';  /* UR: a course with its own unit file is running (first Urdu, hence the name) */
+  if (UR && CODE === 'ur') { var uf = document.getElementById('ows-urdu-fonts'); if (uf && uf.content) document.head.appendChild(uf.content.cloneNode(true)); }  /* the two Urdu faces load for the Urdu course only */
   if (UR) {
     DATA = {};
     Object.keys(BASE).forEach(function (k) { DATA[k] = BASE[k]; });
@@ -206,7 +210,7 @@ __COMMON__
     unit2: ['Unit 2', '第2単元'], unitRead2: ['The Lord\'s Prayer', '主の祈り'], unit3: ['Unit 3', '第3単元'], unitRead3: ['In the beginning was the Word', '初めに言葉があった'],
     unit4: ['Unit 4', '第4単元'], unitRead4: ['The Lord is my shepherd', '主は私の羊飼い'], unit5: ['Unit 5', '第5単元'], unitRead5: ['Go and make disciples', '行って弟子としなさい'],
     nextUnits: ['More units come as more verse cards (a verse cut into pieces, with readings and meanings) are made.', '聖句カード（節を区切り、読みと意味を付けたもの）ができしだい、単元を増やしていきます。'],
-    days: ['Days in the Word', 'みことばに親しんだ日数'], rest: ['One rest day a week is kept for you.', '週に一日の休みは数に入れてあります。'],
+    days: ['Days in the Word', 'みことばに親しんだ日数'], day1: ['Day in the Word', 'みことばに親しんだ日数'], again: ['Again', 'もう一度'], bsb: ['Berean Standard Bible, public domain', 'Berean Standard Bible（パブリックドメイン）'], rest: ['One rest day a week is kept for you.', '週に一日の休みは数に入れてあります。'],
     welcome: ['Welcome back.', 'おかえりなさい。'], today: ['Today', '今日'], minOf: ['of', '／'],
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
     review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
@@ -614,8 +618,8 @@ __COMMON__
     onScript = null;
     var d = dueIds(), goal = P.setup.minutes || 10, mins = minutesToday(), n = daysInWord();
     var h = '<h2>' + T('tracks') + '</h2>' + (UR ? urFlag() : '') + (away() ? '<p><b>' + T('welcome') + '</b></p>' : '') +
-      '<div class="lr-status"><p><b>' + n + '</b> ' + T('days') + '<span class="lr-small">' + T('rest') + '</span></p>' +
-      '<p class="lr-goal"><b>' + Math.min(mins, 999) + '</b> ' + T('minOf') + ' ' + goal + ' ' + T('minutes') + ' (' + T('today') + ')' + (mins >= goal ? '<span class="lr-small">' + T('doneToday') + '</span>' : '') +
+      '<div class="lr-status"><p><b>' + n + '</b> ' + T(n === 1 ? 'day1' : 'days') + '<span class="lr-small">' + T('rest') + '</span></p>' +
+      '<p class="lr-goal"><b>' + Math.min(mins, 999) + '</b> ' + T('minOf') + ' ' + goal + ' ' + T('minutes') + (JA ? '（' + T('today') + '）' : ' (' + T('today') + ')') + (mins >= goal ? '<span class="lr-small">' + T('doneToday') + '</span>' : '') +
       '<span class="ows-progress" role="progressbar" aria-label="' + T('goalBar') + '" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(mins, goal) + '"><span style="width:' + Math.min(100, Math.round(100 * mins / goal)) + '%"></span></span></p></div>' +
       continueBlock() +
       '<details class="ows-more lr-how"><summary>' + T('howTitle') + '</summary><ol><li>' + T('how1') + '</li><li>' + T('how2') + '</li><li>' + T('how3') + '</li></ol></details>' +
@@ -799,17 +803,19 @@ __COMMON__
     var queue = o.steps.slice(), n = 0, asked = {}, first = 0, missed = {}, cur = null, prevPct = 0;
     root.classList.remove('lr-showr');
     tick(true);
-    onScript = function () { if (cur) { queue.unshift(cur); n--; } next(true); };
+    var TOTAL = o.steps.length, k = 0;  /* the count a learner sees: the lesson's own steps; a missed question that comes back is "Again", not a new step */
+    onScript = function () { if (cur) { queue.unshift(cur); n--; if (!cur.again) k--; } next(true); };
     function next(again) {
       if (again !== true) tick();
       if (!queue.length) return finish();
       var st = cur = queue.shift(), done = false, checker = null;
       n++;
-      var total = n + queue.length, pct = Math.round(100 * (n - 1) / total);
+      if (!st.again) k++;
+      var pct = Math.round(100 * (st.again ? k : k - 1) / TOTAL);
       app.innerHTML = '<div class="lr-bar"><a class="ows-btn" href="' + o.back + '">' + T('leave') + '</a>' + scriptControl() + '</div>' +
-        '<p class="lr-step">' + esc(o.title) + '. ' + T('step') + ' ' + n + ' ' + T('of') + ' ' + total + '</p>' + (UR ? urFlag() : '') +
+        '<p class="lr-step">' + esc(o.title) + '. ' + (st.again ? T('again') : T('step') + ' ' + k + ' ' + T('of') + ' ' + TOTAL) + '</p>' + (UR ? urFlag() : '') +
         '<div class="ows-progress" aria-hidden="true"><span style="width:' + prevPct + '%"></span></div>' +
-        '<div id="lr-body"></div><div id="lr-result"></div><div class="lr-act"><button type="button" class="ows-btn ows-btn-main" id="lr-go"></button></div>' + foot(st.check) + (UR || o.verse ? creditLine() : '');
+        '<div id="lr-body"></div><div id="lr-result"></div><div class="lr-act lr-go"><button type="button" class="ows-btn ows-btn-main" id="lr-go"></button></div>' + foot(st.check) + (UR || o.verse ? creditLine() : '');
       var bar = app.querySelector('.ows-progress span');
       setTimeout(function () { bar.style.width = pct + '%'; }, 30);
       prevPct = pct;
@@ -827,7 +833,7 @@ __COMMON__
           var ok = !!checker();
           done = true;
           if (!asked[st.key]) { asked[st.key] = 1; if (st.item) mark(st.item, ok); if (ok) first++; }
-          if (!ok) { missed[st.key] = 1; queue.push(st); }
+          if (!ok) { missed[st.key] = 1; st.again = true; queue.push(st); }
           save();
           var fb = document.getElementById('lr-result');
           fb.innerHTML = '<div class="ows-result ' + (ok ? 'is-right' : 'is-wrong') + '" role="status"><p>' + T(ok ? 'right' : 'wrong') + '</p>' + (typeof st.answer === 'function' ? st.answer() : st.answer || '') + '</div>';
@@ -884,6 +890,12 @@ __COMMON__
       return '<h2 class="lr-q">' + T('aloud') + '</h2><p>' + T('aloudD') + '</p><div class="lr-card lr-verse">' + verseLabel(v) + jp(v.whole, 'xl') + C.sayButtons(vc, v.text) + '</div>' + hearNote(v);
     }, after: addRecorder });
   }
+  /* The whole verse in English. The pieces' meanings follow the Japanese order, so read in a row they are not English
+     ("God heaven and earth created"); where the build has the Berean Standard Bible (public domain) that verse is shown. */
+  function wholeEn(v) {
+    return v.english ? '<p class="lr-en" lang="en">' + esc(v.english) + ' <span class="lr-small">' + T('bsb') + '</span></p>'
+                     : '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p>';
+  }
   function readingLesson(r) {
     if (UR) return urduLesson(r);
     var v = VERSES[r.ref], ck = { id: v.id, state: v.state }, steps = [], words = v.words.map(function (w) { return ITEMS[w.id]; });
@@ -901,14 +913,14 @@ __COMMON__
     /* 6 fill the gap: the verse with one of its words missing */
     shuffle(words.filter(function (it) { return v.text.indexOf(it.x.text) >= 0; })).slice(0, 2).forEach(function (it) {
       steps.push(choice({ key: it.id + '/gap', check: ck, verse: true, prompt: T('gap'),
-        card: label + gapLine(v, it) + '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p>',
+        card: label + gapLine(v, it) + wholeEn(v),
         options: [it].concat(others(it, 3)).map(function (x) { return { k: x.id, h: jp(x.x, 'md') }; }), right: it.id, answer: answerOf(it), speak: v.text }));
     });
     /* 7 read it aloud */
     steps.push(aloudStep(v, ck));
     /* 8 the end: what you can now read, not points */
     run({ id: r.id, title: B(v.reference), back: '#reading', verse: true, steps: steps, end: function (el, st) {
-      el.innerHTML = '<h2>' + T('youCanRead') + '</h2><div class="lr-card lr-verse">' + label + jp(v.whole, 'lg') + '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p>' +
+      el.innerHTML = '<h2>' + T('youCanRead') + '</h2><div class="lr-card lr-verse">' + label + jp(v.whole, 'lg') + wholeEn(v) +
         (JM ? '' : '<p class="lr-muted">' + esc(B(DATA.bible.credit)) + '. <a href="../sources/">' + T('sources') + '</a></p>') + '</div>' + creditLine() +
         '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' +
         '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(r.pray)) + '</p></div>' +

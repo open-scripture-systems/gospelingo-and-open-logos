@@ -142,6 +142,7 @@ __COMMON__
   function cls(c) { return c.language.direction === 'rtl' ? ' lc-ur' : ' lc-co'; }
   var only = (/[?&]course=([a-z]{2,3})\b/.exec(location.search) || [])[1];  /* ?course=es: the review page of one course */
   if (!CO[only]) only = '';
+  if (CO.ur && (!only || only === 'ur')) { var uf = document.getElementById('ows-urdu-fonts'); if (uf && uf.content) document.head.appendChild(uf.content.cloneNode(true)); }  /* the Urdu faces load only where Urdu items are listed */
   function creditLine(c) { var b = c.bible; return '<p class="lr-small" data-credit>' + T('credit') + ': ' + esc(B(b.credit)) + ' <a href="' + esc(b.licence_url.indexOf('../') === 0 ? '../' + b.licence_url : b.licence_url) + '" rel="license noopener">' + esc(b.licence) + '</a>. ' + esc(B(b.changes)) + '</p>'; }
   var FORM = C.formHref(DATA.voice, 'x', 'x') ? DATA.voice.form : '';  /* '' while check.json has no form address */
   function langName(it) { return (co(it) ? co(it).language : LNG).name.en; }
