@@ -82,8 +82,9 @@ class StudyPageJapaneseRing(unittest.TestCase):
     def test_section_starts_hidden_and_says_draft_in_words(self):
         sec = re.search(r'<section class="box jabox" id="ja"[^>]*>.*?</section>', TEMPLATE, re.S).group(0)
         self.assertIn(' hidden>', sec.split('>', 1)[0] + '>')
-        self.assertIn('<span lang="ja">口語訳</span> · DRAFT, unverified', sec)
-        self.assertIn("machine alignment that no person has checked", sec)
+        # no made-by-AI or not-checked label (Kentaro, 2026-12-10)
+        self.assertNotIn('DRAFT', sec)
+        self.assertNotIn("no person has checked", sec)
         self.assertIn('href="../workspace/"', sec)
         self.assertIn('id="h-eng">How it is translated in English<', TEMPLATE)
         self.assertIn('id="h-ja">How it is translated in Japanese<', TEMPLATE)
@@ -93,11 +94,11 @@ class StudyPageJapaneseRing(unittest.TestCase):
         static = [re.sub(r"\s+", " ", x).strip() for x in re.findall(r">([^<>]*[A-Za-z][^<>]*)<", sec)]
         static += re.findall(r'aria-label="([^"]+)"', sec)
         static += ["How it is translated in English", "shown unlinked", "No Japanese rendering is shown for this word.",
-                   "Tap a slice to list the verses where the draft links this word to it."]
+                   "Tap a slice to list the verses where the Kougo-yaku renders this word that way."]
         for s in static:
             self.assertIn(s, JA["text"], s)
-        self.assertEqual(JA["text"]["· DRAFT, unverified"], "· 下書き・未検証")
-        for s in ("No Japanese rendering is shown for this word.", "Tap a slice to list the verses where the draft links this word to it."):
+        self.assertNotIn("· DRAFT, unverified", JA["text"])
+        for s in ("No Japanese rendering is shown for this word.", "Tap a slice to list the verses where the Kougo-yaku renders this word that way."):
             self.assertIn("'%s'" % s, RING)
         text = json.dumps(JA, ensure_ascii=False) + TEMPLATE + WORDSTUDY + CSS
         self.assertNotIn(chr(0x2014), text)
