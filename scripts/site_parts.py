@@ -107,7 +107,7 @@ CONTROLS_CSS = """<style>
 """
 
 HOME_BTN = ('<style>.a2home{{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border:1px solid currentColor;border-radius:999px;font-weight:600;text-decoration:none}}'
-            '.a2home .a2ico{{flex:none}}.a2name{{font-weight:600}}</style><a class="a2home" href="{home}">' + HOUSE + '<span>Home</span></a>')
+            '.a2home .a2ico{{flex:none}}.brandname{{font-weight:600}}</style><a class="a2home" href="{home}">' + HOUSE + '<span>Home</span></a>')
 WS_LINK = '<a class="a2ws" href="{home}workspace/">Study Workspace</a>'
 WS_LINK_CSS = '<style>.a2bar .a2ws { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }</style>\n'
 
