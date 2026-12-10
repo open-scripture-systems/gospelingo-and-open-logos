@@ -443,6 +443,14 @@ class TestPairs(unittest.TestCase):
             self.assertIn('code', c['for'], code)
             self.assertIn('en', c['check_language']['name'], code)
 
+    def test_japanese_is_not_labelled_draft_on_the_review_page(self):
+        # Kentaro, 2026-12-10: anything in Japanese is not a draft, except the dialects
+        self.assertIn("function jo(it) { return !it.lang && it.kind !== 'dialect' && it.state === 'draft' ? 'open' : it.state; }", CHECK)
+        self.assertIn("C.stateLabel(dl ? 'draft' : 'open')", CHECK)
+        self.assertIn("uiText: ['Japanese', '日本語']", CHECK)
+        self.assertIn('<div class="ows-note" role="note">\n    <p class="ows-en">The Bible verses are from the Freedom Bible', APP)
+        self.assertIn("T('twoM') + ' ' + C.stateLabel('open')", APP)
+
     def test_english_for_japanese_speakers_is_not_a_draft(self):
         # Kentaro, 2026-12-10: anything in Japanese is not a draft, except the dialects; the Japanese meanings are open to correction
         en = learn_pack.build()['courses'].get('en')
@@ -622,7 +630,7 @@ class TestUrduSaysWhatItIs(unittest.TestCase):
             self.assertEqual(APP.count(code), 1, view)
         for view, code in (('above the Urdu items of the verifier page', "\"><p data-urflag>' + C.stateLabel(c.state && c.state !== 'draft' ? c.state : 'draft') + ' ' + CT('noReader', c)"),
                            ('every Urdu item of the verifier page', "(ur ? '<p class=\"lr-small\" data-urflag>' + C.stateLabel(it.state) + ' <b>' + CT('noReader', UD)"),
-                           ('the row of every item', "<summary>' + C.stateLabel(it.state)")):
+                           ('the row of every item', "<summary>' + C.stateLabel(jo(it))")):
             self.assertEqual(CHECK.count(code), 1, view)
         self.assertIn("tag: ['A draft that no ' + e + ' reader has checked'", APP)
         walk = read('scripts', 'learn_walk.py')

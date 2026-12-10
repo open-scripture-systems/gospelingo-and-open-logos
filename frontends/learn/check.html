@@ -115,15 +115,15 @@ __COMMON__
     copyIt: ['Copy the text instead', '代わりに文面をコピーする'],
     formLater: ['The form below is a second way. It needs Google sign-in.', '下のフォームは二つ目の方法です。Google へのログインが必要です。'],
     /* the review sets (mts/review_sets.py): screen text and the home-dialect drafts */
-    uiText: ['Japanese (draft)', '日本語（下書き）'], uiMeaning: ['English it came from', 'もとの英語'],
+    uiText: ['Japanese', '日本語'], uiMeaning: ['English it came from', 'もとの英語'],
     dlText: ['Dialect draft', '方言の下書き'], dlMeaning: ['Freedom Bible (standard Japanese)', 'フリーダム・バイブル（標準語）'],
     machine: ['Note from the computer (it may be wrong)', 'コンピューターからのメモ（まちがっているかもしれません）'],
     answer: ['Your answer (only if you want to)', 'あなたの答え（答えられる場合だけ）'],
     copySet: ['Copy, to paste into a chat', 'コピーする（チャットに貼る用）'],
     others: ['Other things to review', 'ほかに確認できるもの'],
     uiTitle: ['Check the Japanese on the screens', '画面の日本語を確認する'],
-    uiNote: ['Every Japanese line on the screens of this app was written by a computer, and no person has checked it yet. Each line shows the English it came from. A short note from the computer stands under a few lines; it may be wrong.',
-             'このアプリの画面の日本語は、すべてコンピューターが書いたもので、まだ人が確認していません。各行に、もとの英語を並べています。いくつかの行には、コンピューターからの短いメモがあります（まちがっているかもしれません）。'],
+    uiNote: ['Every Japanese line on the screens of this app was written with a computer\'s help and is open to correction. Each line shows the English it came from. A short note from the computer stands under a few lines; it may be wrong.',
+             'このアプリの画面の日本語は、コンピューターの助けを借りて書いたもので、いつでも訂正を歓迎します。各行に、もとの英語を並べています。いくつかの行には、コンピューターからの短いメモがあります（まちがっているかもしれません）。'],
     uiHow: [['Open a line and read the Japanese as if you met it in an app.', '行を開いて、アプリで見かけたつもりで日本語を読んでください。'],
             ['Choose Natural, Understandable but stiff, or Wrong. If it is not natural, write how you would say it.', '「自然」「分かるが硬い」「間違い」から選んでください。自然でなければ、自分ならどう言うかを書いてください。'],
             ['Send your marks with the button, or copy them and paste them into a chat. Nothing is sent until you press.', 'ボタンで送るか、コピーしてチャットに貼ってください。押すまで何も送信されません。'],
@@ -185,12 +185,13 @@ __COMMON__
   if (!SETS[set]) set = '';
   if (set) document.documentElement.classList.add('lc-set');
   function inView(it) { return (it.set || '') === set; }  /* a set's items only on its own address; the lessons' page as before */
+  function jo(it) { return !it.lang && it.kind !== 'dialect' && it.state === 'draft' ? 'open' : it.state; }  /* Japanese is not a draft (Kentaro, 2026-12-10), except the dialects */
   function setName(k) { return B(SETS[k].name); }
   function setIntro() {
     var dl = set !== 'ui', nm = setName(set), f = function (k) { return JA ? S[k][1] : S[k][0]; };
     var how = (dl ? S.dlHow : S.uiHow).map(function (x) { return '<li>' + esc(x[JA ? 1 : 0]) + '</li>'; }).join('');
     return '<h1>' + esc(dl ? f('dlTitle').replace('%s', nm) : f('uiTitle')) + '</h1>' +
-      '<div class="ows-draft" role="note"><p>' + C.stateLabel('draft') + ' ' + esc(dl ? B({ en: SETS[set].label.en, ja: SETS[set].label.native }) : f('uiNote')) + '</p>' +
+      '<div class="' + (dl ? 'ows-draft' : 'ows-note') + '" role="note"><p>' + C.stateLabel(dl ? 'draft' : 'open') + ' ' + esc(dl ? B({ en: SETS[set].label.en, ja: SETS[set].label.native }) : f('uiNote')) + '</p>' +
       (dl ? '<p>' + esc(f('dlNote').replace('%s', nm)) + '</p>' : '') +
       '<h3>' + esc(JA ? '確認のしかた' : 'How to review') + '</h3><ol>' + how + '</ol>' +
       (dl ? '<p><a href="../../languages/' + esc(set) + '/">' + T('dlPage') + '</a></p>' : '') + '</div>';
@@ -217,15 +218,15 @@ __COMMON__
 
   function report(it) {  /* the text that is sent for one item; English labels, so the reader of the form needs one language */
     var m = M[it.id] || {};
-    return it.id + ' [' + it.state + '] ' + it.where.en + '\n  ' + it.text + '\n  ' + it.meaning + '\n  verdict: ' + (m.v ? S.v[m.v][0] : 'none') + (m.c ? '\n  comment: ' + m.c.trim() : '');
+    return it.id + ' [' + jo(it) + '] ' + it.where.en + '\n  ' + it.text + '\n  ' + it.meaning + '\n  verdict: ' + (m.v ? S.v[m.v][0] : 'none') + (m.c ? '\n  comment: ' + m.c.trim() : '');
   }
   function mine(it) { var m = M[it.id]; return m && (m.v || m.c) ? T('yours') + (m.v ? ': ' + TT('v', m.v) : '') : ''; }
 
   function draw() {
-    var shown = DATA.items.filter(function (it) { return inView(it) && (filter === 'all' || it.state === filter) && (!only || it.lang === only); }), n = Object.keys(M).filter(function (id) { return BY[id] && inView(BY[id]) && (M[id].v || M[id].c); }).length;
+    var shown = DATA.items.filter(function (it) { return inView(it) && (filter === 'all' || jo(it) === filter) && (!only || it.lang === only); }), n = Object.keys(M).filter(function (id) { return BY[id] && inView(BY[id]) && (M[id].v || M[id].c); }).length;
     var urBar = shown.some(risk) && !(want && BY[want] && !risk(BY[want]));  /* opened at a Japanese item: as before */
     var o = function (v, label) { return '<option value="' + v + '"' + (filter === v ? ' selected' : '') + '>' + label + '</option>'; };
-    var h = '<div class="lc-bar"><label>' + T('show') + ' <select class="ows-select" id="lc-filter">' + o('all', T('all')) + o('draft', C.T('draft')) + o('review', C.T('review')) + o('checked', C.T('checked')) + '</select></label>' +
+    var h = '<div class="lc-bar"><label>' + T('show') + ' <select class="ows-select" id="lc-filter">' + o('all', T('all')) + o('open', C.T('open')) + o('draft', C.T('draft')) + o('review', C.T('review')) + o('checked', C.T('checked')) + '</select></label>' +
             '<span class="lr-small" id="lc-count" role="status">' + shown.length + ' ' + T('items') + (JA ? '、' : ', ') + n + ' ' + T('marked') + '</span></div>' +
             (urBar ? danger() + '<p class="lr-small">' + T('noSignIn') + '</p>' : '') +
             '<div class="lr-say"><button type="button" class="ows-btn" id="lc-all">' + T('sendAll') + '</button>' + (urBar || set ? '<button type="button" class="ows-btn" id="lc-all-copy">' + T(set ? 'copySet' : 'copyIt') + '</button>' : '') + '</div><div class="lc-out" id="lc-all-out"></div>';
@@ -243,7 +244,7 @@ __COMMON__
         where = '';
       }
       if (B(it.where) !== where) { h += (where ? '</ul>' : '') + '<h3>' + esc(where = B(it.where)) + '</h3><ul class="lc-list">'; }
-      h += '<li><details class="ows-more lc-item" data-id="' + esc(it.id) + '"><summary>' + C.stateLabel(it.state) + ' <span class="lr-small">' + TT('kind', it.kind) + (it.ref ? ' ' + esc(B(it.ref)) : '') + '</span> <span class="lc-ja' + (c ? cls(c) + '"' + attrs(c) : '"' + TL) + '>' + esc(it.text) + '</span>' +
+      h += '<li><details class="ows-more lc-item" data-id="' + esc(it.id) + '"><summary>' + C.stateLabel(jo(it)) + ' <span class="lr-small">' + TT('kind', it.kind) + (it.ref ? ' ' + esc(B(it.ref)) : '') + '</span> <span class="lc-ja' + (c ? cls(c) + '"' + attrs(c) : '"' + TL) + '>' + esc(it.text) + '</span>' +
            '<span class="lc-mine">' + esc(mine(it)) + '</span></summary><div class="lc-body"></div></details></li>';
     });
     app.innerHTML = h + (where ? '</ul>' : '') + (set || only || !Object.keys(SETS).length ? '' : setLinks());
