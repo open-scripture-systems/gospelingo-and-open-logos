@@ -1,6 +1,6 @@
 # Kougo-yaku alignment: εἰμί left unlinked where the 口語訳 has a である form (2026-12-09, part 2)
 
-**A machine read by the K5 M1 Air oss-content lane. Not a reviewer verdict.**
+**Not a reviewer verdict.**
 
 Part 2 of the sweep in `research/kougo-eimi-sweep-2026-12-09.md` (#53, which has the method and part 1). This PR
 reads the other 68 of the 108 verses, each against its Greek line (Robinson-Pierpont words in the gitignored batch
