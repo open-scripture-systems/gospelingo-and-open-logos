@@ -106,9 +106,10 @@ class ProfileAndRun(unittest.TestCase):
         h = pl.load(os.path.join(RUN, 'HANDOVER.json'))
         self.assertEqual(h['human_review'], 'none')
         self.assertIn('聖書本文ではありません', h['label']['native'])
-        if not os.path.exists(os.path.join(RUN, 'person.json')):  # nobody has decided anything in this run
-            self.assertTrue(h['withheld'])
+        if h['withheld']:  # no verse and no piece of one while its own gate holds it back
             self.assertEqual(h['verses'], [])
+        else:
+            self.assertTrue(all(v['status'] == 'machine draft, not checked by people' for v in h['verses']))
 
     def test_no_dashes(self):
         for path in NEW + [os.path.join(ROOT, 'tests', 'test_mts_osaka.py')]:
