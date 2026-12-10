@@ -41,9 +41,9 @@
    {"en": "Every syllable has a tone, and the tone is part of the word. The mark sits on a vowel. First tone (ā): high and level. Second tone (á): rising, like asking \"what?\". Third tone (ǎ): low, dipping. Fourth tone (à): falling sharply, like a firm \"no\".", "ja": "どの音節にも声調があり、声調はことばの一部です。しるしは母音の上に付きます。第一声（ā）：高く平らに。第二声（á）：上がる（「え？」と聞き返す感じ）。第三声（ǎ）：低く抑える。第四声（à）：一気に下がる。"},
    {"en": "A syllable with no mark has the neutral tone: short and light (de, men, zi).", "ja": "しるしのない音節は軽声です。短く軽く発音します（de, men, zi）。"},
    {"en": "一 (yī) and 不 (bù) change tone before a fourth tone. Here they are written as they are said: yí qiè, bú zhì, bú shì.", "ja": "一（yī）と 不（bù）は、第四声の前で声調が変わります。ここでは実際の発音どおりに書いています：yí qiè, bú zhì, bú shì。"},
-   {"en": "q is like ch in \"cheese\" and x is like sh in \"she\", both with the tongue flat behind the lower teeth. j is like j in \"jeep\", said the same way.", "ja": "q は「チ」、x は「シ」に近い音で、どちらも舌先を下の歯の裏に付けて平らにします。j は「ジ」に近い音で、同じ舌の形です。"},
+   {"en": "q is like ch in \"cheese\" and x is like sh in \"she\", both with the tongue flat behind the lower teeth. j is like j in \"jeep\", said the same way.", "ja": "q は息を強く出す「チ」、x は「シ」に近い音で、どちらも舌先を下の歯の裏に付けて平らにします。j は息を強く出さない「チ」で、同じ舌の形です。濁った「ジ」ではありません。"},
    {"en": "zh, ch and sh are said with the tongue curled back: zh is like j in \"judge\". r is said in the same place.", "ja": "zh, ch, sh は舌を後ろにそらせて発音します。zh は英語 judge の j に近い音です。r も同じ位置で発音します。"},
-   {"en": "c is ts, as in \"cats\" (cì). z is dz (zǐ, zuì). After z, c, s, zh, ch, sh and r, the letter i is only a buzz that holds the consonant, not \"ee\".", "ja": "c は「ツ」の子音（cì）、z は「ヅ」に近い音です（zǐ, zuì）。z, c, s, zh, ch, sh, r の後ろの i は「イ」ではなく、子音をそのまま伸ばした音です。"},
+   {"en": "c is ts, as in \"cats\" (cì). z is dz (zǐ, zuì). After z, c, s, zh, ch, sh and r, the letter i is only a buzz that holds the consonant, not \"ee\".", "ja": "c は息を強く出す「ツ」の子音（cì）、z は息を強く出さない「ツ」の子音です（zǐ, zuì）。z も濁った「ヅ」ではありません。z, c, s, zh, ch, sh, r の後ろの i は「イ」ではなく、子音をそのまま伸ばした音です。"},
    {"en": "ü is \"ee\" said with rounded lips. After j, q, x and y it is written u without the dots (ju, qu, xu, yu). It does not occur in these two verses.", "ja": "ü は、唇を丸めて「イ」と言う音です。j, q, x, y の後ろでは点を付けずに u と書きます（ju, qu, xu, yu）。この二つの節には出てきません。"},
    {"en": "One syllable is written for each character, in lower case, with a space between syllables.", "ja": "一つの漢字に一つの音節を、小文字で、音節の間を空けて書いています。"}
   ]
@@ -139,7 +139,7 @@
      {"en": "The same character can be said with a full tone in one word and lightly in another: 子 is zǐ in the first word and a light zi in the second.", "ja": "同じ漢字でも、あることばでは声調をはっきり付け、別のことばでは軽く発音することがあります。子 は一つ目のことばでは zǐ、二つ目では軽い zi です。"}
     ],
     "letters": [
-     {"letter": "子", "name": "zǐ", "sound": {"en": "son, child. z is dz, and the i is only a buzz. Third tone.", "ja": "子。z は「ヅ」に近い音で、i は子音を伸ばすだけです。第三声。"}},
+     {"letter": "子", "name": "zǐ", "sound": {"en": "son, child. z is dz, and the i is only a buzz. Third tone.", "ja": "子。z は息を強く出さない「ツ」の子音で、i は子音を伸ばすだけです。第三声。"}},
      {"letter": "生", "name": "shēng", "sound": {"en": "to be born, life. First tone.", "ja": "生まれる、いのち。第一声。"}},
      {"letter": "独", "name": "dú", "sound": {"en": "only, alone. Second tone.", "ja": "ただ一つ、ひとり。第二声。"}},
      {"letter": "他", "name": "tā", "sound": {"en": "he, him. First tone.", "ja": "彼。第一声。"}}
@@ -200,12 +200,12 @@
    "pieces": [1, 2, 3, 4],
    "script": {
     "points": [
-     {"en": "c is ts, as in \"cats\". It is never k or s.", "ja": "c は「ツ」の子音です。k や s の音にはなりません。"},
+     {"en": "c is ts, as in \"cats\". It is never k or s.", "ja": "c は息を強く出す「ツ」の子音です。k や s の音にはなりません。"},
      {"en": "Many words are two characters that mean nearly the same thing: 灭 (to put out, destroy; 滅 in traditional characters) and 亡 (to die, be lost) together are \"perish\".", "ja": "意味の近い漢字を二つ重ねたことばがたくさんあります。灭（繁体字では滅。消す、滅ぼす）と 亡（死ぬ、失われる）で「滅びる」になります。"}
     ],
     "letters": [
      {"letter": "爱", "name": "ài", "sound": {"en": "to love. Fourth tone.", "ja": "愛する。第四声。"}},
-     {"letter": "赐", "name": "cì", "sound": {"en": "to give as a gift, to grant. c is ts, and the i is only a buzz. Fourth tone.", "ja": "賜る、与える。c は「ツ」の子音で、i は子音を伸ばすだけです。第四声。"}},
+     {"letter": "赐", "name": "cì", "sound": {"en": "to give as a gift, to grant. c is ts, and the i is only a buzz. Fourth tone.", "ja": "賜る、与える。c は息を強く出す「ツ」の子音で、i は子音を伸ばすだけです。第四声。"}},
      {"letter": "灭", "name": "miè", "sound": {"en": "to put out, to destroy. Fourth tone.", "ja": "消す、滅ぼす。第四声。"}},
      {"letter": "亡", "name": "wáng", "sound": {"en": "to die, to be lost. Second tone.", "ja": "死ぬ、失われる。第二声。"}}
     ],
@@ -232,7 +232,7 @@
     ],
     "letters": [
      {"letter": "差", "name": "chāi", "sound": {"en": "to send on a task. ch with the tongue curled back. First tone.", "ja": "遣わす。ch は舌を後ろにそらせます。第一声。"}},
-     {"letter": "罪", "name": "zuì", "sound": {"en": "sin, guilt. z is dz. Fourth tone.", "ja": "罪。z は「ヅ」に近い音です。第四声。"}},
+     {"letter": "罪", "name": "zuì", "sound": {"en": "sin, guilt. z is dz. Fourth tone.", "ja": "罪。z は息を強く出さない「ツ」の子音です。第四声。"}},
      {"letter": "救", "name": "jiù", "sound": {"en": "to save, to rescue. Fourth tone.", "ja": "救う。第四声。"}}
     ],
     "marks": [],
@@ -245,7 +245,7 @@
    "why": {"en": "All of John 3:16, aloud, and your own voice played back.", "ja": "ヨハネ3:16の全体を声に出して読み、自分の声を聞き直します。"},
    "words": [],
    "do": ["aloud"],
-   "pray": {"en": "Thank God, in your own words, that he gave his only Son. Then pray for one Chinese-speaking friend by name.", "ja": "ひとり子をお与えになった神に、自分の言葉で感謝しましょう。それから、中国語を話す友だち一人の名前を挙げて祈りましょう。"}
+   "pray": {"en": "Thank God, in your own words, that he gave his only Son. Then pray for one Chinese-speaking friend by name.", "ja": "ひとり子をお与えになった神に、自分のことばで感謝しましょう。それから、中国語を話す友だち一人の名前を挙げて祈りましょう。"}
   }
  ]
 }
