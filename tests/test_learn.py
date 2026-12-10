@@ -433,6 +433,25 @@ class TestUrduOff(unittest.TestCase):
 
 
 
+class TestPairs(unittest.TestCase):
+    """A course is a pair: its target ("language") taught to speakers of its source ("for"), as LibreLingo's course format
+    names them. Every course so far is for English speakers; saved learners keep their keys and ids."""
+
+    def test_every_course_names_its_source(self):
+        self.assertEqual(DATA['for']['code'], 'en')  # the Japanese course
+        for code, c in learn_pack.build()['courses'].items():
+            self.assertIn('code', c['for'], code)
+            self.assertIn('en', c['check_language']['name'], code)
+
+    def test_the_page_follows_the_pair(self):
+        self.assertIn("var ML = (UR && CUR.for && CUR.for.code) || 'en';", APP)  # meanings are tagged with the source language
+        self.assertNotIn("<span lang=\"en\">' + esc(x.en)", APP)
+        self.assertIn("SRC.length < 2 ? null : { q: 'q0', key: 'from'", APP)  # "I speak" is asked only when there is a choice
+        self.assertIn("P.setup = { from: pick.from, lang: pick.lang,", APP)
+        self.assertIn("return forOf(o.v) === pick.from;", APP)  # "I want to learn" lists the courses for that language
+        self.assertIn("localStorage.setItem('ows-lang', pick.from === 'ja' ? 'ja' : 'en')", APP)  # the interface follows the learner's language
+
+
 class TestSiteAudit(unittest.TestCase):
     """What the site audit of 2026-12-09 found on /learn/, kept fixed."""
 
@@ -750,7 +769,7 @@ class TestUrdu(unittest.TestCase):
         self.assertEqual(d['urdu'], self.U)
         c = json.loads(re.search(r'<script id="lc-data" type="application/json">(.*?)</script>', learn_pack.fill(CHECK, 'check', urdu=True), flags=re.S).group(1).replace('<\\/', '</'))
         self.assertEqual(c['items'][len(DATA['items']):len(DATA['items']) + len(self.U['items'])], self.U['items'])  # the verifier page lists the Urdu items too, first among the other courses
-        self.assertEqual(set(c['urdu']), {'language', 'bible', 'roman', 'draft_note', 'safety'})
+        self.assertEqual(set(c['urdu']), {'language', 'for', 'check_language', 'bible', 'roman', 'draft_note', 'safety'})
         self.assertIs(c['urdu']['safety'], True)  # the safety note stays above every way to send an Urdu item
         self.assertEqual(c['courses']['ur'], c['urdu'])
         self.assertEqual((self.U['language']['code'], self.U['language']['direction'], self.U['language']['speech']), ('ur', 'rtl', 'ur-PK'))

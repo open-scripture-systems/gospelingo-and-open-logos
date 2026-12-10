@@ -254,7 +254,7 @@ __COMMON__
     body.innerHTML = (ur ? '<p class="lr-small" data-urflag>' + C.stateLabel(it.state) + ' <b>' + CT('noReader', UD) + '</b></p>' : '') + '<dl><div><dt>' + (ur ? esc(B(UD.language.name)) : tLabel) + '</dt><dd class="lc-text' + (ur ? cls(UD) + '"' + attrs(UD) : '"' + TL) + '>' + esc(it.text) + '</dd></div>' +
       (it.reading && it.reading !== it.text ? '<div><dt>' + T('reading') + '</dt><dd' + TL + '>' + esc(it.reading) + '</dd></div>' : '') +
       (it.pronunciation ? '<div><dt>' + (ur ? esc(B(UD.roman.name)) + ' (' + T('draftRoman') + ')' : T('romaji')) + '</dt><dd>' + esc(it.pronunciation) + '</dd></div>' : '') +
-      (it.meaning ? '<div><dt>' + mLabel + '</dt><dd lang="' + (it.kind === 'dialect' ? 'ja' : 'en') + '">' + esc(it.meaning) + '</dd></div>' : '') +
+      (it.meaning ? '<div><dt>' + mLabel + '</dt><dd lang="' + (it.kind === 'dialect' ? 'ja' : esc(UD && UD.for ? UD.for.code : 'en')) + '">' + esc(it.meaning) + '</dd></div>' : '') +
       (it.check && it.check.length ? '<div><dt>' + T('machine') + '</dt><dd><ul class="lc-check">' + it.check.map(function (c) { return '<li>' + esc(B(c)) + '</li>'; }).join('') + '</ul></dd></div>' : '') + '</dl>' + (ur ? creditLine(UD) + C.sayButtons(VC[it.lang], it.text) : C.sayButtons(vc, it.text.replace(/ \/ /g, '。'))) +
       (ask ? '' : '<span class="lc-label" id="lc-h' + n + '">' + T('how') + '</span><div class="lc-verdicts" role="group" aria-labelledby="lc-h' + n + '">' +
       ['natural', 'stiff', 'wrong'].map(function (v) { return '<button type="button" class="ows-choice" data-v="' + v + '" aria-pressed="' + (m.v === v) + '"><span>' + TT('v', v) + '</span></button>'; }).join('') + '</div>') +

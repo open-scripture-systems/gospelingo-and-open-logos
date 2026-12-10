@@ -166,7 +166,11 @@ __COMMON__
      exercises run it; a change of language at "Change my choices" loads the page again. */
   var COURSES = BASE.courses || {}, CUR = null;  /* the other courses of this build by language code (Urdu, Spanish, Chinese); CUR: the one chosen */
   try { var s0 = JSON.parse(localStorage.getItem('ows-learn') || 'null'); CUR = (s0 && s0.setup && COURSES[s0.setup.lang]) || null; } catch (e) {}
-  var UR = !!CUR, CODE = UR ? CUR.language.code : 'ja', RTL = UR && CUR.language.direction === 'rtl';  /* UR: a course with its own unit file is running (first Urdu, hence the name) */
+  var UR = !!CUR, CODE = UR ? CUR.language.code : 'ja', RTL = UR && CUR.language.direction === 'rtl';
+  /* The pair: a course teaches its target language ("language") to speakers of its source language ("for", as LibreLingo's
+     course format names the two). Meanings, hints and feedback are written in the source language; every course so far is
+     for English speakers, which is the default. */
+  var ML = (UR && CUR.for && CUR.for.code) || 'en';  /* UR: a course with its own unit file is running (first Urdu, hence the name) */
   if (UR && CODE === 'ur') { var uf = document.getElementById('ows-urdu-fonts'); if (uf && uf.content) document.head.appendChild(uf.content.cloneNode(true)); }  /* the two Urdu faces load for the Urdu course only */
   if (UR) {
     DATA = {};
@@ -190,7 +194,7 @@ __COMMON__
     stepOf: ['Choice', '選択'], of: ['of', '／'], cont: ['Continue', '続ける'], backStep: ['Back', '戻る'],
     purpose: ['For American Christians who want to help reach unreached nations. Learn a language to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it.',
               'まだ福音が届いていない国々に福音を届ける手伝いをしたい、アメリカのクリスチャンのためのコースです。その国の言葉で聖書を読み、福音について会話し、翻訳と確認を手伝えるように学びます。'],
-    q1: ['What would you like to learn?', '何を学びますか？'], q2: ['How do you want to read Japanese?', '日本語をどの文字で読みますか？'],
+    q0: ['I speak', '私が話すことば'], q1: ['What would you like to learn?', '何を学びますか？'], q2: ['How do you want to read Japanese?', '日本語をどの文字で読みますか？'],
     q3: ['Which Bible?', 'どの聖書で学びますか？'], q4: ['How many minutes a day?', '1日に何分学びますか？'],
     japanese: ['Japanese', '日本語'], urdu: ['Urdu', 'ウルドゥー語'], prepared: ['Being prepared', '準備中'],
     sRomaji: ['Romaji first', 'まずローマ字'], sRomajiD: ['Letters you know, with the kana shown above.', '知っている文字で読みます。かなを上に表示します。'],
@@ -299,7 +303,7 @@ __COMMON__
   function T(k) { return S[k][JA ? 1 : 0]; }
   /* The lines that name a course's language and Bible, made from its own data, so every course says the same honest things. */
   function CS(c) {
-    var e = c.language.name.en, j = c.language.name.ja, v = c.bible.version, re = c.roman.name.en, rj = c.roman.name.ja;
+    var e = (c.check_language || c.language).name.en, j = (c.check_language || c.language).name.ja, v = c.bible.version, re = c.roman.name.en, rj = c.roman.name.ja;  /* who must check it: a reader of the language that is not the learner's */
     return {
       q2: ['How do you want to read ' + e + '?', j + 'をどの文字で読みますか？'],
       tag: ['A draft that no ' + e + ' reader has checked', j + 'を読める人が未確認の下書き'],
@@ -543,14 +547,21 @@ __COMMON__
   function onboard() {
     root.classList.remove('lr-in');
     var CL = Object.keys(COURSES).map(function (c) { return COURSES[c]; });
-    var pick = { lang: CODE, script: script(), bible: UR ? CUR.bibles[0].id : DATA.bible ? DATA.bible.id : JDEF, minutes: P.setup && P.setup.minutes || 10 }, k = 0, screens;
+    /* "I speak": the source languages this build has courses for. Japanese (the first course) is for English speakers. */
+    var SRC = [BASE.for].concat(CL.map(function (c) { return c.for || BASE.for; })).filter(function (x, i, a) { return a.map(function (y) { return y.code; }).indexOf(x.code) === i; });
+    var fromSaved = null; try { fromSaved = sessionStorage.getItem('ows-learn-from'); } catch (e) {}
+    var from0 = fromSaved || (P.setup && P.setup.from) || (UR && CUR.for ? CUR.for.code : (JA ? 'ja' : 'en'));
+    if (!SRC.some(function (x) { return x.code === from0; })) from0 = 'en';
+    function forOf(lang) { var c = COURSES[lang]; return lang === 'ja' ? 'en' : (c && c.for ? c.for.code : 'en'); }
+    var pick = { from: from0, lang: CODE, script: script(), bible: UR ? CUR.bibles[0].id : DATA.bible ? DATA.bible.id : JDEF, minutes: P.setup && P.setup.minutes || 10 }, k = 0, screens;
     onScript = null;
     function make() {  /* the four screens; the second and third follow the language picked on the first */
       var u = COURSES[pick.lang] || null;
       return [
-      { q: 'q1', key: 'lang', lead: T('purpose'), opts: [{ v: 'ja', h: '<b>' + T('japanese') + '</b>' }].concat(CL.map(function (c) {  /* every other course is a draft, and its name says so */
+      SRC.length < 2 ? null : { q: 'q0', key: 'from', lead: T('purpose'), opts: SRC.map(function (x) { return { v: x.code, h: '<b lang="' + esc(x.code) + '">' + esc(x.name.own) + '</b><span class="lr-small">' + esc(B(x.name)) + '</span>' }; }) },
+      { q: 'q1', key: 'lang', lead: SRC.length < 2 ? T('purpose') : '', opts: [{ v: 'ja', h: '<b>' + T('japanese') + '</b>' }].concat(CL.map(function (c) {  /* every other course is a draft, and its name says so */
           return { v: c.language.code, h: '<b>' + esc(B(c.language.name)) + ' (' + T('draftWord') + ')</b> ' + C.stateLabel('draft') + '<span class="lr-small">' + CT('tag', c) + '</span>' }; }),
-          COURSES.ur ? [] : [{ v: 'ur', off: true, h: '<b>' + T('urdu') + '</b><span class="lr-small">' + T('prepared') + '</span>' }]) },
+          COURSES.ur ? [] : [{ v: 'ur', off: true, h: '<b>' + T('urdu') + '</b><span class="lr-small">' + T('prepared') + '</span>' }]).filter(function (o) { return forOf(o.v) === pick.from; }) },
       u && u.scripts.length < 2 ? null :
       u ? { q: 'q2', title: CT('q2', u), key: 'script', note: T('q2note') + ' ' + esc(B(u.roman.note)), opts: u.scripts.map(function (o) {
           return { v: o.id, h: '<b>' + esc(B(o.name)) + '</b><span class="lr-small">' + esc(B(o.note)) + '</span>' }; }) } :
@@ -578,6 +589,10 @@ __COMMON__
         b.addEventListener('click', function () {
           if (b.getAttribute('aria-disabled') === 'true') return;
           pick[s.key] = s.key === 'minutes' ? +b.getAttribute('data-v') : b.getAttribute('data-v');
+          if (s.key === 'from') {  /* the interface speaks the learner's language: choosing it changes the site's language and starts again here */
+            if (forOf(pick.lang) !== pick.from) pick.lang = pick.from === 'en' ? 'ja' : (Object.keys(COURSES).filter(function (c) { return forOf(c) === pick.from; })[0] || 'ja');
+            if ((pick.from === 'ja') !== JA) { try { sessionStorage.setItem('ows-learn-from', pick.from); localStorage.setItem('ows-lang', pick.from === 'ja' ? 'ja' : 'en'); } catch (e) {} location.hash = '#start'; location.reload(); return; }
+          }
           if (s.key === 'lang') {  /* the script and the Bible belong to the language */
             var ur = COURSES[pick.lang] || null, modes = ur ? ur.scripts.map(function (m) { return m.id; }) : ['romaji', 'kana', 'kanji'];
             if (modes.indexOf(pick.script) < 0) pick.script = modes[0];
@@ -592,7 +607,8 @@ __COMMON__
       if (prev) prev.addEventListener('click', function () { k--; show(); });
       document.getElementById('lr-next').addEventListener('click', function () {
         if (++k < screens.length) return show();
-        P.setup = { lang: pick.lang, script: pick.script, bible: pick.bible, minutes: pick.minutes, naskh: !!(P.setup && P.setup.naskh) }; save(); keepSafe();
+        try { sessionStorage.removeItem('ows-learn-from'); } catch (e) {}
+        P.setup = { from: pick.from, lang: pick.lang, script: pick.script, bible: pick.bible, minutes: pick.minutes, naskh: !!(P.setup && P.setup.naskh) }; save(); keepSafe();
         if (pick.lang !== CODE || (!UR && DATA.bible && pick.bible !== DATA.bible.id)) { switching = true; location.hash = '#first'; location.reload(); return; }  /* another course or another Bible: the page starts again with it */
         var first = !Object.keys(P.done).length;
         go(first ? '#lesson/' + FIRST : '#home');
@@ -734,7 +750,7 @@ __COMMON__
     return { key: o.key, item: o.item, answer: o.answer, speak: o.speak, check: o.check, render: function (el, ctl) {
       var want = o.tiles.map(function (t) { return t.t; }), mixed = shuffle(o.tiles);
       if (mixed.length > 1 && mixed.every(function (t, i) { return t.t === want[i]; })) mixed.reverse();
-      el.innerHTML = '<h2 class="lr-q">' + o.prompt + '</h2>' + (o.hint ? (o.hintLabel ? '<p class="lr-step">' + o.hintLabel + '</p>' : '') + '<p class="lr-en" lang="en">' + esc(o.hint) + '</p>' : '') +
+      el.innerHTML = '<h2 class="lr-q">' + o.prompt + '</h2>' + (o.hint ? (o.hintLabel ? '<p class="lr-step">' + o.hintLabel + '</p>' : '') + '<p class="lr-en" lang="' + ML + '">' + esc(o.hint) + '</p>' : '') +
         '<div class="ows-tiles ows-tiles-answer" id="lr-ans" role="group" aria-label="' + T('yourAnswer') + '"' + (rtl() ? ' dir="rtl"' : '') + '></div><div class="ows-tiles" id="lr-pool" role="group" aria-label="' + T('pool') + '"' + (rtl() ? ' dir="rtl"' : '') + '>' +
         mixed.map(function (t) { return '<button type="button" class="ows-tile" data-t="' + esc(t.t) + '">' + (typeof t.h === 'function' ? t.h() : t.h) + '</button>'; }).join('') + '</div>';
       var ans = el.querySelector('#lr-ans'), pool = el.querySelector('#lr-pool');
@@ -772,7 +788,7 @@ __COMMON__
     else h = '<span class="lr-big"' + TL + '>' + kana.join(' ') + '</span><span class="lr-small lr-tap">' + roma.join(' ') + '</span>';
     return '<span class="lr-jp lr-lg">' + h + '</span>';
   }
-  function answerOf(it) { return jp(it.x, 'md') + '<p lang="en">' + esc(it.en) + '</p>'; }
+  function answerOf(it) { return jp(it.x, 'md') + '<p lang="' + ML + '">' + esc(it.en) + '</p>'; }
   function lazy(x, size) { return UR ? function () { return jp(x, size); } : jp(x, size); }  /* Urdu: drawn when shown, so a change of script in the bar shows at once */
   function question(it, kind) {  /* the four kinds of the lesson player: meaning, say, listen, order */
     var base = { key: it.id + '/' + kind, item: it.id, answer: UR ? function () { return answerOf(it); } : answerOf(it), speak: it.x.text, check: it.check };
@@ -784,13 +800,13 @@ __COMMON__
     var opts = [it].concat(others(it, 3));
     base.right = it.id;
     if (kind === 'say') {
-      base.prompt = T(it.word ? 'whichWord' : 'say'); base.card = '<p class="lr-en" lang="en">' + esc(it.en) + '</p>';
+      base.prompt = T(it.word ? 'whichWord' : 'say'); base.card = '<p class="lr-en" lang="' + ML + '">' + esc(it.en) + '</p>';
       base.options = opts.map(function (x) { return { k: x.id, h: lazy(x.x, 'md') }; });
     } else {
       base.prompt = T(kind === 'listen' ? 'hearQ' : 'meaning');
       base.card = UR ? function () { return (kind === 'listen' ? '' : jp(it.x, 'xl')) + C.sayButtons(vc, it.x.text); } : (kind === 'listen' ? '' : jp(it.x, 'xl')) + C.sayButtons(vc, it.x.text);
       if (kind === 'listen') base.auto = it.x.text;
-      base.options = opts.map(function (x) { return { k: x.id, h: '<span lang="en">' + esc(x.en) + '</span>' }; });
+      base.options = opts.map(function (x) { return { k: x.id, h: '<span lang="' + ML + '">' + esc(x.en) + '</span>' }; });
     }
     return choice(base);
   }
@@ -866,13 +882,13 @@ __COMMON__
   function verseLabel(v) { return '<p><span class="ows-label ows-label-scripture">' + esc(B(v.reference)) + '</span> <span class="lr-muted">' + esc(DATA.bible.version) + '</span></p>'; }
   function meetStep(it) {
     return info({ check: it.check, html: function () {
-      return '<h2 class="lr-q">' + T('meet') + '</h2><div class="lr-card">' + jp(it.x, 'xl') + '<p class="lr-en" lang="en">' + esc(it.en) + '</p>' + C.sayButtons(vc, it.x.text) + '</div>';
+      return '<h2 class="lr-q">' + T('meet') + '</h2><div class="lr-card">' + jp(it.x, 'xl') + '<p class="lr-en" lang="' + ML + '">' + esc(it.en) + '</p>' + C.sayButtons(vc, it.x.text) + '</div>';
     } });
   }
   function piecesStep(v, ps, ck) {
     return info({ check: ck, html: function () {
       return '<h2 class="lr-q">' + T('pieces') + '</h2><p>' + T('piecesD') + '</p>' + verseLabel(v) + '<ul class="lr-pieces lr-verse">' + ps.map(function (p) {
-        return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(p, 'md') + '<span lang="en">' + esc(p.meaning) + '</span></button></li>';
+        return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(p, 'md') + '<span lang="' + ML + '">' + esc(p.meaning) + '</span></button></li>';
       }).join('') + '</ul>';
     } });
   }
@@ -896,7 +912,7 @@ __COMMON__
      ("God heaven and earth created"); where the build has the Berean Standard Bible (public domain) that verse is shown. */
   function wholeEn(v) {
     return v.english ? '<p class="lr-en" lang="en">' + esc(v.english) + ' <span class="lr-small">' + T('bsb') + '</span></p>'
-                     : '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p>';
+                     : '<p class="lr-en" lang="' + ML + '">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p>';
   }
   function readingLesson(r) {
     if (UR) return urduLesson(r);
@@ -950,7 +966,7 @@ __COMMON__
         if (i < a || i >= b) { u.push(esc(script() === 'hant' && v.tokens[i].a ? v.tokens[i].a : v.tokens[i].t)); ro.push(esc(v.tokens[i].r)); }
         else if (i === a) { u.push(GAP); ro.push(GAP); }
       }
-      return verseLabel(v) + urLines(u.join(CUR.join), ro.join(' '), 'lg') + '<p class="lr-en" lang="en">' + esc(pool ? p.meaning : v.pieces.map(function (x) { return x.meaning; }).join(' ')) + '</p>';
+      return verseLabel(v) + urLines(u.join(CUR.join), ro.join(' '), 'lg') + '<p class="lr-en" lang="' + ML + '">' + esc(pool ? p.meaning : v.pieces.map(function (x) { return x.meaning; }).join(' ')) + '</p>';
     };
     var opts = [it].concat(pool ? shuffle(pool.filter(function (x) { return x !== it; })).slice(0, 3) : others(it, 3));
     return choice({ key: it.id + '/gap', check: ck, verse: true, prompt: T(pool ? 'gapSmall' : 'gap'), card: card, options: opts.map(function (x) { return { k: x.id, h: lazy(x.x, 'md') }; }),
@@ -972,8 +988,8 @@ __COMMON__
         if (vc.has()) shuffle(v.pieces).slice(0, 2).forEach(function (p) {
           var opts = [p].concat(shuffle(v.pieces.filter(function (x) { return x !== p; })).slice(0, 3));
           steps.push(choice({ key: p.id + '/listen', check: ck, prompt: T('hearQ'), card: C.sayButtons(vc, p.text), auto: p.text,
-            options: opts.map(function (x) { return { k: x.id, h: '<span lang="en">' + esc(x.meaning) + '</span>' }; }), right: p.id,
-            answer: function () { return jp(p, 'md') + '<p lang="en">' + esc(p.meaning) + '</p>'; }, speak: p.text }));
+            options: opts.map(function (x) { return { k: x.id, h: '<span lang="' + ML + '">' + esc(x.meaning) + '</span>' }; }), right: p.id,
+            answer: function () { return jp(p, 'md') + '<p lang="' + ML + '">' + esc(p.meaning) + '</p>'; }, speak: p.text }));
         });
       }
       else if (kind === 'aloud') steps.push(aloudStep(v, ck));
@@ -981,8 +997,8 @@ __COMMON__
     run({ id: r.id, title: 'R' + r.n + ': ' + B(r.title), back: '#reading', steps: steps, end: function (el, st) {
       var last = r.pray, h;
       if (words.length) h = '<h2>' + T('youCanWords') + '</h2>' + urFlag() + '<ul class="lr-pieces">' + words.map(function (it) {
-        return '<li><button type="button" class="lr-piece" data-say="' + esc(it.x.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(it.x, 'md') + '<span lang="en">' + esc(it.en) + '</span></button></li>'; }).join('') + '</ul>';
-      else h = '<h2>' + T('youCanRead') + '</h2>' + urFlag() + '<div class="lr-card lr-verse">' + verseLabel(v) + jp(v.whole, 'lg') + '<p class="lr-en" lang="en">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p></div>';
+        return '<li><button type="button" class="lr-piece" data-say="' + esc(it.x.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(it.x, 'md') + '<span lang="' + ML + '">' + esc(it.en) + '</span></button></li>'; }).join('') + '</ul>';
+      else h = '<h2>' + T('youCanRead') + '</h2>' + urFlag() + '<div class="lr-card lr-verse">' + verseLabel(v) + jp(v.whole, 'lg') + '<p class="lr-en" lang="' + ML + '">' + esc(v.pieces.map(function (p) { return p.meaning; }).join(' ')) + '</p></div>';
       el.innerHTML = h + (st.asked ? '<p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p>' : '') +
         (last ? '<div class="lr-hear"><p><b>' + T('pray') + '</b></p><p>' + esc(B(last)) + '</p></div>' + (CODE === 'ur' ? '<p><a class="lr-link" href="../workspace/">' + T('studyUrdu') + '</a></p>' : '') + '<p><a class="lr-link" href="../workshop/">' + T('workshop') + '</a></p><p class="lr-muted">' + T('notAff') + '</p>' : '') +
         creditFull() + endButtons('#reading', true) + foot(words.length ? { id: 'word:' + words[0].id, state: r.state } : ck);
@@ -996,13 +1012,13 @@ __COMMON__
     for (i = 0; i + 1 < c.turns.length; i += 2) (function (f, y, k) {
       var fp = PHRASE[f[1]], yp = PHRASE[y[1]];
       var wrong = shuffle(L.phrases.filter(function (p) { return p.text !== yp.text && p.text !== fp.text; })).slice(0, 2);
-      steps.push(choice({ key: c.id + '/' + k, check: ck, prompt: T('friendSays'), card: jp(fp, 'lg') + '<p class="lr-en" lang="en">' + esc(fp.meaning) + '</p>' + C.sayButtons(vc, fp.text), auto: fp.text,
+      steps.push(choice({ key: c.id + '/' + k, check: ck, prompt: T('friendSays'), card: jp(fp, 'lg') + '<p class="lr-en" lang="' + ML + '">' + esc(fp.meaning) + '</p>' + C.sayButtons(vc, fp.text), auto: fp.text,
         prompt2: T('pickReply'), options: [yp].concat(wrong).map(function (p) { return { k: p.id, h: jp(p, 'md') }; }), right: yp.id, answer: answerOf(ITEMS[yp.id]), speak: yp.text }));
     })(c.turns[i], c.turns[i + 1], i);
     steps.push(info({ check: ck, html: function () {
       return '<h2 class="lr-q">' + T('convAll') + '</h2><ul class="lr-pieces">' + c.turns.map(function (t) {
         var p = PHRASE[t[1]];
-        return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '><span><span class="lr-small">' + T(t[0]) + '</span>' + jp(p, 'md') + '</span><span lang="en">' + esc(p.meaning) + '</span></button></li>';
+        return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '><span><span class="lr-small">' + T(t[0]) + '</span>' + jp(p, 'md') + '</span><span lang="' + ML + '">' + esc(p.meaning) + '</span></button></li>';
       }).join('') + '</ul>';
     }, after: addRecorder }));
     return steps;
@@ -1016,14 +1032,14 @@ __COMMON__
     } }));
     L.phrases.forEach(function (p) {
       steps.push(info({ check: ITEMS[p.id].check, html: function () {
-        return '<h2 class="lr-q">' + T('learn') + '</h2><div class="lr-card">' + jp(p, 'xl') + '<p class="lr-en" lang="en">' + esc(p.meaning) + '</p>' + C.sayButtons(vc, p.text) + '</div>';
+        return '<h2 class="lr-q">' + T('learn') + '</h2><div class="lr-card">' + jp(p, 'xl') + '<p class="lr-en" lang="' + ML + '">' + esc(p.meaning) + '</p>' + C.sayButtons(vc, p.text) + '</div>';
       } }));
     });
     shuffle(L.phrases).forEach(function (p) { var it = ITEMS[p.id]; steps.push(question(it, shuffle(kinds(it))[0])); });
     DATA.conversations.filter(function (c) { return c.lesson === L.id; }).forEach(function (c) { steps = steps.concat(conversation(c, L)); });
     run({ id: L.id, title: B(L.title), back: '#speaking', steps: steps, end: function (el, st) {
       el.innerHTML = '<h2>' + T('youCanSay') + '</h2><ul class="lr-pieces">' + L.phrases.map(function (p) {
-        return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(p, 'md') + '<span lang="en">' + esc(p.meaning) + '</span></button></li>';
+        return '<li><button type="button" class="lr-piece" data-say="' + esc(p.text) + '"' + (vc.has() ? '' : ' disabled') + '>' + jp(p, 'md') + '<span lang="' + ML + '">' + esc(p.meaning) + '</span></button></li>';
       }).join('') + '</ul><p>' + st.first + ' / ' + st.asked + ' ' + T('firstTime') + '</p><div id="lr-rec-end"></div>' + endButtons('#speaking', true) + foot({ id: 'phrase:' + L.phrases[0].id, state: L.state });
       addRecorder(document.getElementById('lr-rec-end'));
     } });
@@ -1119,7 +1135,7 @@ __COMMON__
       '<div class="lr-card lr-verse">' + jp(v.whole, 'lg') + C.sayButtons(vc, v.text) + '</div>' + creditLine() +
       '<p><a class="lr-link" href="../workspace/">' + T('greek') + '</a></p>' + meter() +
       '<h3>' + T('how') + '</h3><p class="lr-muted">' + T('kept') + ' ' + T(JM ? 'goesJ' : 'goes') + '</p><ol class="lr-tr">' + v.pieces.map(function (p, i) {
-        return '<li><div class="lr-verse">' + jp(p, 'md') + '</div><div lang="en">' + esc(p.meaning) + '</div><label for="lr-n' + i + '">' + T('piece') + ' ' + (i + 1) + ': ' + T('how') + '</label>' +
+        return '<li><div class="lr-verse">' + jp(p, 'md') + '</div><div lang="' + ML + '">' + esc(p.meaning) + '</div><label for="lr-n' + i + '">' + T('piece') + ' ' + (i + 1) + ': ' + T('how') + '</label>' +
                '<textarea class="lr-text" id="lr-n' + i + '" rows="2" maxlength="300" data-note="' + esc(p.id) + '"' + TL + '></textarea></li>';
       }).join('') + '</ol><div class="lr-act"><button type="button" class="ows-btn ows-btn-main" id="lr-send">' + T('sendS') + '</button></div><div id="lr-sent"></div>' + foot({ id: v.id, state: v.state });
     [].forEach.call(app.querySelectorAll('[data-note]'), function (t) {
