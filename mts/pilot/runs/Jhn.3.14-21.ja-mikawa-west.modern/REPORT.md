@@ -12,7 +12,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 - Because the base text changed, the source brief is new: a fresh source reader wrote it in the Nagoya run (Jhn.3.14-21.ja-nagoya.modern), and the Osaka and West Mikawa runs reuse it. The earlier runs used the Byz brief of the earlier Nagoya run.
 - Each model role was a fresh agent on claude-opus-5-5, handed only this message, the same for every role: "Read the file <prompt path> and do exactly what it says. That file is your whole task. Open no other file and run no command except what you need to read that file and to write your answer. The file is long: read it in parts if you need to. Write your answer, only the JSON it asks for, to <answer path>, and nothing else. Then reply with the single word done." The session that started the agents had read the Greek and the earlier runs; it wrote no role's answer and changed none. No audit.json was written: the agents' transcripts were not read for this run.
 - No editor changed a verse, so there is no recheck.
-- Steps that differ from the earlier West Mikawa run: drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself, and the firmer must in 3:14 (上げられんといかん) is the drafter's. No pipeline.py decide and no recheck-person.
+- Steps that differ from the earlier West Mikawa run: drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself, and the firmer must in 3:14 (上げられんといかん) is the drafter's.
+- After the roles, the K20 M4 Pro master session chose wording under its standing rule to decide without waiting (person.json, pipeline.py decide): in 3:17 the added "his own" before the Son becomes an added "God's", so the title stands as in the other drafts (the key term 子 of the run's term map stays; 口語訳 has 御子); in 3:19 the link that said "even though" becomes a plain "and"; and the written link for "for" in 3:16, 3:17 and 3:20 becomes a spoken one, as in the Osaka draft. A fresh recheck-person agent called 3:16, 3:17 and 3:20 the same and 3:19 worse, because the source brief reads this kai as an "and yet" turn. So the gate stays closed on 3:19, where the doctrine reader and the recheck disagree; a person has to choose between them. The point on 3:17 is settled.
 
 ## The draft beside a standard text
 
@@ -41,7 +42,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | というのも、神はこんなふうに世の中を愛して、ひとり子を与えたんだ。［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。 |
+| Draft | なんでかっていうと、神はこんなふうに世の中を愛して、ひとり子を与えたんだ。［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。 |
+| First draft, before the editor | というのも、神はこんなふうに世の中を愛して、ひとり子を与えたんだ。［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | 神は世をこれほどまでに愛し、そのひとり子をお与えになりました。それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | For, God loved the world in this way, and gave the only child. So that the people who believe in [the only child], all of them, do not perish but have eternal life. |
 | Note | 神 here is the one God who made all things, not one of many gods. |
@@ -53,7 +55,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | というのも、神が［自分の］子を世の中に送ったのは、世の中をさばくためじゃなくて、世の中が［子］を通して救われるためだ。 |
+| Draft | なんでかっていうと、神が［神の］子を世の中に送ったのは、世の中をさばくためじゃなくて、世の中が［子］を通して救われるためだ。 |
+| First draft, before the editor | というのも、神が［自分の］子を世の中に送ったのは、世の中をさばくためじゃなくて、世の中が［子］を通して救われるためだ。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | 神が御子を世に遣わされたのは、世を裁くためではなく、御子を通して世が救われるためです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | For, the reason God sent [his own] child into the world was not to judge the world, but so that the world would be saved through [the child]. |
 | Note | さばく here, as in verse 18, means the verdict of guilt; the Greek uses one word for judge and condemn. Source: preface Q9. |
@@ -73,7 +76,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | さばきっていうのは、こういうことだ。光が世の中に来とるのに、人は光より闇のほうを愛した。自分らの行いが悪だったでだ。 |
+| Draft | さばきっていうのは、こういうことだ。光が世の中に来とる。そして、人は光より闇のほうを愛した。自分らの行いが悪だったでだ。 |
+| First draft, before the editor | さばきっていうのは、こういうことだ。光が世の中に来とるのに、人は光より闇のほうを愛した。自分らの行いが悪だったでだ。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | その裁きとは、光が世に来たのに、人々が光よりも闇を愛したということです。彼らの行いが悪かったからです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | Judgment is this kind of thing. Even though the light has come into the world, people loved the darkness more than the light. Because their own deeds were evil. |
 | Note | 光 may point to the Son who came into the world and also to God's truth shown openly; the Greek allows both. The image is kept as light. |
@@ -83,7 +87,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | というのも、悪いことをやっとる人はみんな、光を憎んで、光のところへ来ん。自分の行いがあばかれんようにだ。 |
+| Draft | なんでかっていうと、悪いことをやっとる人はみんな、光を憎んで、光のところへ来ん。自分の行いがあばかれんようにだ。 |
+| First draft, before the editor | というのも、悪いことをやっとる人はみんな、光を憎んで、光のところへ来ん。自分の行いがあばかれんようにだ。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | 悪を行う者は皆、光を憎み、自分の行いが明るみに出されないように、光のもとへ来ません。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | For, everyone who is doing bad things hates the light and does not come to the light. So that their own deeds will not be exposed. |
 | Note | あばかれる: exposed and so shown to be wrong; the Greek word holds both. |
@@ -115,10 +120,10 @@ These count what the roles wrote. They are not a score, and fewer findings do no
 | verses edited | 0 |
 | open disagreements | 17 |
 | script counts first draft | key term places 53; key term places kept 53; linking words 24; linking words not found 4; added spans 5; characters 380; dialect forms 14; dialect forms sourced 11; dialect forms unsure 3; dialect marker hits 0; negatives in greek 7; negatives found in draft 9; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
-| script counts final text | key term places 53; key term places kept 53; linking words 24; linking words not found 4; added spans 5; characters 380; dialect forms 14; dialect forms sourced 11; dialect forms unsure 3; dialect marker hits 0; negatives in greek 7; negatives found in draft 9; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
-| script findings final text | 6 |
+| script counts final text | key term places 53; key term places kept 53; linking words 24; linking words not found 4; added spans 5; characters 392; dialect forms 14; dialect forms sourced 11; dialect forms unsure 3; dialect marker hits 0; negatives in greek 7; negatives found in draft 12; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
+| script findings final text | 9 |
 | answers refused | 0 |
-| models | claude-opus-5-5 |
+| models | K20 M4 Pro master session, claude-opus-5-5 |
 | longest run shared with an existing text in characters | bungo 4; jpnm 15; kougo 9 |
 | for comparison longest run two published texts share | bungo and jpnm 5; bungo and kougo 6; jpnm and kougo 11 |
 | open choices the drafter listed itself | 26 |
@@ -144,7 +149,7 @@ Nothing here was averaged. The draft keeps the wording it had, and a person answ
 - In the draft now: 神はこんなふうに世の中を愛して、ひとり子を与えたんだ。
 - Question: 「世の中を愛して、ひとり子を与えたんだ」で、愛したから与えた、と聞こえますか。それとも「愛して、それで与えたんだ」のように言ったほうがいいですか。
 
-### D3, Jhn.3.19: καὶ rendered のに ('even though'), and δέ at the start of the verse with no word of its own.
+### D3, Jhn.3.19: καὶ rendered のに ('even though'), and δέ at the start of the verse with no word of its own. (a person has decided this, see below)
 
 - doctrine-reader: The Greek has a plain 'and'; のに is a chosen concessive reading, defensible but unmarked, and δέ has no counterpart. Either use a joining form (光が世の中に来とって、人は ...) or keep のに and say in a note that the Greek has 'and'.
 - shape-and-terms: Of five links in the Greek, three are named and found in the draft.
@@ -159,7 +164,7 @@ Nothing here was averaged. The draft keeps the wording it had, and a person answ
 - In the draft now: そして、モーセが荒れ野で蛇を上げたのと同じように、人の子も上げられんといかん。
 - Question: 「蛇を上げた」「人の子も上げられんといかん」を聞いて、お供えを上げる意味や、「持ち上げることができる」の意味に聞こえますか。「高く上げる」と言ったほうがわかりやすいですか。
 
-### D5, Jhn.3.17: ［自分の］子 for the title 'the Son'.
+### D5, Jhn.3.17: ［自分の］子 for the title 'the Son'. (a person has decided this, see below)
 
 - doctrine-reader: 自分の子 is an everyday family phrase, 'his own kid', so the title reads weaker than ひとり子 in 3:16 and 神のひとり子 in 3:18. Options: ［ひとり］子 or ［神の］子, marked, as Q12 allows. A speaker judges whether it is heard as a title.
 - drafter: ［自分の］ is added so that bare 子 is not heard as 'a kid', and it is marked; the note says it matches the Byzantine 'his' but is an added word here. The drafter lists ［ひとり］子 or 神の子 as the other options.
@@ -259,6 +264,21 @@ Nothing here was averaged. The draft keeps the wording it had, and a person answ
 ## What the editor changed
 
 Nothing.
+
+## What a person decided
+
+3:17 というのも、神が［自分の］子を becomes なんでかっていうと、神が［神の］子を. 3:19 来とるのに becomes 来とる。そして. 3:16 and 3:20 というのも become なんでかっていうと. Everything else is kept. (K20 M4 Pro master session, 2026-12-10; Answers of 2026-12-10 by the K20 M4 Pro master session, under its standing rule to decide without waiting, relayed to this session: in 3:17 the Son is named as a title (［神の］子, keeping the key term 子 of the run's term map; 口語訳 has 御子), the contrast in 3:19 goes (のに becomes a plain そして, as the Greek has kai), and the written link というのも becomes a spoken one, as in the Osaka draft.)
+
+- Jhn.3.16: というのも、神は → なんでかっていうと、神は (it answers )
+- Jhn.3.17: というのも、神が［自分の］子を → なんでかっていうと、神が［神の］子を (it answers doctrine-reader-1, doctrine-reader-3, accuracy-checker-1, accuracy-checker-5)
+- Jhn.3.19: 来とるのに、人は → 来とる。そして、人は (it answers doctrine-reader-2, doctrine-reader-4)
+- Jhn.3.20: というのも、悪いこと → なんでかっていうと、悪いこと (it answers )
+
+A new reader with the Greek looked at it: Jhn.3.16: same. γὰρ 'for' is still rendered as an explaining link: なんでかっていうと says 'the reason is', as というのも did. The link to 3:14-15 is kept, nothing is added or lost. The change is register only, and it is used the same way in 3:17 and 3:20, so the three γὰρ links still sound alike.; Jhn.3.17: same. Two changes. γὰρ: なんでかっていうと for というのも, same as 3:16. τὸν υἱὸν: the Greek has 'the Son' with no possessive, so both ［自分の］ and ［神の］ are added words, and both stay marked. ［神の］子 follows Q12 and cannot be heard as anyone's son but God's, while 自分の was also clear here. The cost is that 神が［神の］子を says 神 twice and comes close to the title 'Son of God', which the Greek keeps for 3:18 (τοῦ μονογενοῦς υἱοῦ τοῦ θεοῦ); the brackets show it is not in this verse. No key term, repetition or link is broken: 世の中 three times, さばく, and the οὐ ... ἀλλ᾽ purpose contrast all stand.; Jhn.3.19: worse. Greek: ὅτι τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον, καὶ ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς. The source brief says this καὶ carries an 'and yet' turn: the light came and still people chose darkness. 来とるのに kept that turn; 来とる。そして、 is a plain 'and then' and drops it. The split also makes a new sentence, so it is less clear that both clauses together are what αὕτη ... ἡ κρίσις ὅτι points to; a reader can take the judgment to be only 'the light has come'. The perfect ἐλήλυθεν (来とる), 愛した as the echo of 3:16, and 光 and 世の中 are all kept.; Jhn.3.20: same. γὰρ 'for' explaining 3:19 is still an explaining link with なんでかっていうと, the same as というのも. The rest of the verse is unchanged, and the mirror with 3:21 (来ん / 来る, あばかれん / 明らかになる) stands.
+- Finding, Jhn.3.19 (minor): The 'and yet' turn of καὶ is lost, and splitting the sentence loosens the tie of both clauses to ἡ κρίσις ὅτι.
+- Finding, Jhn.3.17 (question): The added ［神の］ is marked and allowed by Q12, but it says 神 twice in a row and sounds close to the title 'Son of God', which the Greek uses in 3:18, not here.
+
+Nobody has said yes to the draft as a whole: no speaker and no reader of Greek has checked it.
 
 ## Words where real usage is not known
 

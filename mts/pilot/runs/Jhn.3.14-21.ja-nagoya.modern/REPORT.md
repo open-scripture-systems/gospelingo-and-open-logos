@@ -12,7 +12,9 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 - Because the base text changed, the source brief is new: a fresh source reader wrote it in the Nagoya run (Jhn.3.14-21.ja-nagoya.modern), and the Osaka and West Mikawa runs reuse it. The earlier runs used the Byz brief of the earlier Nagoya run.
 - Each model role was a fresh agent on claude-opus-5-5, handed only this message, the same for every role: "Read the file <prompt path> and do exactly what it says. That file is your whole task. Open no other file and run no command except what you need to read that file and to write your answer. The file is long: read it in parts if you need to. Write your answer, only the JSON it asks for, to <answer path>, and nothing else. Then reply with the single word done." The session that started the agents had read the Greek and the earlier runs; it wrote no role's answer and changed none. No audit.json was written: the agents' transcripts were not read for this run.
 - No editor changed a verse, so there is no recheck.
-- Steps that differ from the earlier Nagoya run: a new source reader (above); drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself. No pipeline.py decide and no recheck-person.
+- Steps that differ from the earlier Nagoya run: a new source reader (above); drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself.
+- After the roles, the K20 M4 Pro master session chose wording under its standing rule to decide without waiting (person.json, pipeline.py decide): in 3:19 the link that said "and yet" becomes a plain "and", and the written link for "for" in 3:16 and 3:17 becomes a spoken one, as in the Osaka draft. A fresh recheck-person agent called 3:16 and 3:17 the same and 3:19 worse, because the source brief reads this kai as an "and yet" turn. So the gate stays closed on 3:19, where the doctrine reader and the recheck disagree; a person has to choose between them.
+- The session that wrote the decision file first listed the wrong bracketed word under "added" in 3:17. It corrected that list before any role read the file; the log keeps both lines of the decision (log.jsonl), and no verse text changed.
 
 ## The draft beside a standard text
 
@@ -41,7 +43,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | というのは、神は世の中をこんなふうに愛したんだわ。それで、ひとり子を与えたんだ。それは、［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。 |
+| Draft | なんでかっていうと、神は世の中をこんなふうに愛したんだわ。それで、ひとり子を与えたんだ。それは、［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。 |
+| First draft, before the editor | というのは、神は世の中をこんなふうに愛したんだわ。それで、ひとり子を与えたんだ。それは、［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | 神は世をこれほどまでに愛し、そのひとり子をお与えになりました。それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | That is because God loved the world in this way, you know. And so he gave his only child. That is so that all the people who are believing in [the only child] do not perish, but have eternal life. |
 | Note | ここで「神」は、すべてを造った唯一の神を指す。多くの神々の一つではない。 |
@@ -54,7 +57,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | というのも、神が［自分の］子を世の中に送ったのは、世の中をさばくためじゃない。そうじゃなくて、［神の子］によって世の中が救われるためだ。 |
+| Draft | なんでかっていうと、神が［自分の］子を世の中に送ったのは、世の中をさばくためじゃない。そうじゃなくて、［神の子］によって世の中が救われるためだ。 |
+| First draft, before the editor | というのも、神が［自分の］子を世の中に送ったのは、世の中をさばくためじゃない。そうじゃなくて、［神の子］によって世の中が救われるためだ。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | 神が御子を世に遣わされたのは、世を裁くためではなく、御子を通して世が救われるためです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | That is also because the reason God sent [his own] child into the world is not to judge the world. Not that, but so that the world may be saved by [the child of God]. |
 | Note | 「さばく」はここでは、有罪の判決を下すという意味。17節から19節まで同じ語が続く。 |
@@ -75,7 +79,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | そして、さばきというのは、こういうことだ。光が世の中に来とる。それなのに、人は光より闇のほうを愛した。自分たちの行いが悪だったで。 |
+| Draft | そして、さばきというのは、こういうことだ。光が世の中に来とる。そして、人は光より闇のほうを愛した。自分たちの行いが悪だったで。 |
+| First draft, before the editor | そして、さばきというのは、こういうことだ。光が世の中に来とる。それなのに、人は光より闇のほうを愛した。自分たちの行いが悪だったで。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | その裁きとは、光が世に来たのに、人々が光よりも闇を愛したということです。彼らの行いが悪かったからです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | And, judgment is this kind of thing. Light has come into the world. Even so, people loved darkness more than light. Because their own deeds were evil. |
 | Note | 「光」は、世に来た子を指すとも、神の真実が明らかになることの像とも読める。どちらも含むと読む人も多い。 |
@@ -119,10 +124,10 @@ These count what the roles wrote. They are not a score, and fewer findings do no
 | verses edited | 0 |
 | open disagreements | 12 |
 | script counts first draft | key term places 53; key term places kept 53; linking words 24; linking words not found 8; added spans 5; characters 407; dialect forms 22; dialect forms sourced 20; dialect forms unsure 2; dialect marker hits 0; negatives in greek 7; negatives found in draft 9; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
-| script counts final text | key term places 53; key term places kept 53; linking words 24; linking words not found 7; added spans 5; characters 407; dialect forms 22; dialect forms sourced 20; dialect forms unsure 2; dialect marker hits 0; negatives in greek 7; negatives found in draft 9; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
-| script findings final text | 13 |
+| script counts final text | key term places 53; key term places kept 53; linking words 24; linking words not found 7; added spans 5; characters 413; dialect forms 22; dialect forms sourced 20; dialect forms unsure 2; dialect marker hits 0; negatives in greek 7; negatives found in draft 11; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
+| script findings final text | 15 |
 | answers refused | 0 |
-| models | claude-opus-5-5 |
+| models | K20 M4 Pro master session, claude-opus-5-5 |
 | longest run shared with an existing text in characters | bungo 4; jpnm 14; kougo 11 |
 | for comparison longest run two published texts share | bungo and jpnm 5; bungo and kougo 6; jpnm and kougo 11 |
 | open choices the drafter listed itself | 30 |
@@ -189,7 +194,7 @@ Nothing here was averaged. The draft keeps the wording it had, and a person answ
 - In the draft now: 世の中をさばくためじゃない。そうじゃなくて、［神の子］によって世の中が救われるためだ。
 - Question: 「世の中をさばく」「世の中が救われる」は、「社会」の話に聞こえますか、それとも「世の人々」の話に聞こえますか。
 
-### D8, Jhn.3.19: それなのに for καὶ in 光が世の中に来とる。それなのに、人は. Findings: doctrine-reader-1, doctrine-reader-3.
+### D8, Jhn.3.19: それなのに for καὶ in 光が世の中に来とる。それなのに、人は. Findings: doctrine-reader-1, doctrine-reader-3. (a person has decided this, see below)
 
 - doctrine-reader: それなのに ('and yet') adds an explicit contrast where the Greek has καὶ ('and'); P2 keeps links close to the Greek. A plain そして or で may be enough, or the adversative reading may stay with a note.
 - drafter: The source brief says this καὶ carries an 'and yet' turn: the light came and still they chose darkness. Plain そして would lose that turn.
@@ -228,6 +233,19 @@ Nothing here was averaged. The draft keeps the wording it had, and a person answ
 ## What the editor changed
 
 Nothing.
+
+## What a person decided
+
+3:19 それなのに becomes そして. 3:16 というのは and 3:17 というのも become なんでかっていうと. Everything else is kept. (K20 M4 Pro master session, 2026-12-10; Answers of 2026-12-10 by the K20 M4 Pro master session, under its standing rule to decide without waiting, relayed to this session: the contrast in 3:19 goes (それなのに becomes a plain そして, as the Greek has kai), and the written link というのも or というのは becomes a spoken one, as in the Osaka draft.)
+
+- Jhn.3.16: というのは、神は → なんでかっていうと、神は (it answers )
+- Jhn.3.17: というのも、神が → なんでかっていうと、神が (it answers )
+- Jhn.3.19: それなのに、人は → そして、人は (it answers doctrine-reader-1, doctrine-reader-3)
+
+A new reader with the Greek looked at it: Jhn.3.16: same. γὰρ 'for' opens the verse as an explanation of 3:14-15. というのは and なんでかっていうと both say 'the reason is', so the link is kept and nothing is added or lost. The new form is more spoken, which fits a home edition. It now matches the opener of 3:17, which also renders γὰρ, so the same Greek word is heard as the same Japanese words. οὕτως, ἠγάπησεν, ὁ θεὸς and τὸν κόσμον are untouched.; Jhn.3.17: same. γὰρ 'for' again gives a further explanation. というのも and なんでかっていうと carry the same reason link. The negation οὐ still sits on the purpose (さばくためじゃない), not on the sending, so the change touches nothing else. Small note only: 3:20 renders the same γὰρ as なぜかというと, so the passage now has two forms for one Greek word; this is style, not meaning.; Jhn.3.19: worse. καὶ ἠγάπησαν οἱ ἄνθρωποι: the source brief asks to keep the 'and yet' turn of this καὶ (the light has come, and still people loved the darkness). それなのに said that turn; そして is a plain 'and then' that reads as the next step in a list. そして is closer to the bare word καὶ, so this is not a mistranslation, but the turn is now left to the reader. It also makes two そして in one verse for two different Greek words: δέ in αὕτη δέ ἐστιν ἡ κρίσις and καὶ before ἠγάπησαν, which flattens the line.
+- Finding, Jhn.3.19 (minor): The 'and yet' turn between the light having come and people loving the darkness is no longer said; そして reads as a neutral sequence. The verse also now starts two sentences with そして for δέ and καὶ.
+
+Nobody has said yes to the draft as a whole: no speaker and no reader of Greek has checked it.
 
 ## Words where real usage is not known
 

@@ -1,0 +1,33 @@
+{
+ "edits": [
+  {
+   "ref": "Jhn.3.16",
+   "verdict": "same",
+   "why": "γὰρ 'for' opens the verse as an explanation of 3:14-15. というのは and なんでかっていうと both say 'the reason is', so the link is kept and nothing is added or lost. The new form is more spoken, which fits a home edition. It now matches the opener of 3:17, which also renders γὰρ, so the same Greek word is heard as the same Japanese words. οὕτως, ἠγάπησεν, ὁ θεὸς and τὸν κόσμον are untouched."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "verdict": "same",
+   "why": "γὰρ 'for' again gives a further explanation. というのも and なんでかっていうと carry the same reason link. The negation οὐ still sits on the purpose (さばくためじゃない), not on the sending, so the change touches nothing else. Small note only: 3:20 renders the same γὰρ as なぜかというと, so the passage now has two forms for one Greek word; this is style, not meaning."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "verdict": "worse",
+   "why": "καὶ ἠγάπησαν οἱ ἄνθρωποι: the source brief asks to keep the 'and yet' turn of this καὶ (the light has come, and still people loved the darkness). それなのに said that turn; そして is a plain 'and then' that reads as the next step in a list. そして is closer to the bare word καὶ, so this is not a mistranslation, but the turn is now left to the reader. It also makes two そして in one verse for two different Greek words: δέ in αὕτη δέ ἐστιν ἡ κρίσις and καὶ before ἠγάπησαν, which flattens the line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "recheck-1",
+   "ref": "Jhn.3.19",
+   "category": "softened",
+   "severity": "minor",
+   "draft_words": "そして、人は光より闇のほうを愛した。",
+   "problem": "The 'and yet' turn between the light having come and people loving the darkness is no longer said; そして reads as a neutral sequence. The verse also now starts two sentences with そして for δέ and καὶ.",
+   "evidence": "Source brief, Jhn.3.19.u3 must_keep: 'καὶ, which here carries an and yet turn: the light came and still they chose darkness'. The earlier wording それなのに kept it.",
+   "greek": "καὶ ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς",
+   "rule": "P2 (links between sentences stay close to the Greek)",
+   "suggestion": "For the person to decide: restore それなのに, or keep そして and add a note that this καὶ carries 'and yet'. If a Nagoya form for 'and yet' is wanted, it needs a named source or a question mark (D4)."
+  }
+ ]
+}

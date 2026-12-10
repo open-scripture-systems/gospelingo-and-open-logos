@@ -12,7 +12,7 @@
   "en": "A machine draft. No person has checked it yet. It is not Scripture. Please tell us what is wrong."
  },
  "status": "machine draft, not checked by people",
- "human_review": "none",
+ "human_review": "none; one wording was chosen by K20 M4 Pro master session on 2026-12-10, nothing else",
  "origin": "model-draft",
  "model": "claude-opus-5-5",
  "date": "2026-12-10",
@@ -26,13 +26,14 @@
   "Because the base text changed, the source brief is new: a fresh source reader wrote it in the Nagoya run (Jhn.3.14-21.ja-nagoya.modern), and the Osaka and West Mikawa runs reuse it. The earlier runs used the Byz brief of the earlier Nagoya run.",
   "Each model role was a fresh agent on claude-opus-5-5, handed only this message, the same for every role: \"Read the file <prompt path> and do exactly what it says. That file is your whole task. Open no other file and run no command except what you need to read that file and to write your answer. The file is long: read it in parts if you need to. Write your answer, only the JSON it asks for, to <answer path>, and nothing else. Then reply with the single word done.\" The session that started the agents had read the Greek and the earlier runs; it wrote no role's answer and changed none. No audit.json was written: the agents' transcripts were not read for this run.",
   "No editor changed a verse, so there is no recheck.",
-  "Steps that differ from the earlier West Mikawa run: drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself, and the firmer must in 3:14 (上げられんといかん) is the drafter's. No pipeline.py decide and no recheck-person."
+  "Steps that differ from the earlier West Mikawa run: drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself, and the firmer must in 3:14 (上げられんといかん) is the drafter's.",
+  "After the roles, the K20 M4 Pro master session chose wording under its standing rule to decide without waiting (person.json, pipeline.py decide): in 3:17 the added \"his own\" before the Son becomes an added \"God's\", so the title stands as in the other drafts (the key term 子 of the run's term map stays; 口語訳 has 御子); in 3:19 the link that said \"even though\" becomes a plain \"and\"; and the written link for \"for\" in 3:16, 3:17 and 3:20 becomes a spoken one, as in the Osaka draft. A fresh recheck-person agent called 3:16, 3:17 and 3:20 the same and 3:19 worse, because the source brief reads this kai as an \"and yet\" turn. So the gate stays closed on 3:19, where the doctrine reader and the recheck disagree; a person has to choose between them. The point on 3:17 is settled."
  ],
  "withheld": true,
  "withheld_because": [
   {
-   "id": "doctrine-reader-3",
-   "ref": "Jhn.3.17"
+   "id": "decision-Jhn.3.19",
+   "ref": "Jhn.3.19"
   },
   {
    "id": "doctrine-reader-4",
@@ -85,21 +86,22 @@
    "linking_words": 24,
    "linking_words_not_found": 4,
    "added_spans": 5,
-   "characters": 380,
+   "characters": 392,
    "dialect_forms": 14,
    "dialect_forms_sourced": 11,
    "dialect_forms_unsure": 3,
    "dialect_marker_hits": 0,
    "negatives_in_greek": 7,
-   "negatives_found_in_draft": 9,
+   "negatives_found_in_draft": 12,
    "numbers_in_greek": 0,
    "numbers_found_in_draft": 0,
    "names_in_greek": 1,
    "names_found_in_draft": 1
   },
-  "script_findings_final_text": 6,
+  "script_findings_final_text": 9,
   "answers_refused": 0,
   "models": [
+   "K20 M4 Pro master session",
    "claude-opus-5-5"
   ],
   "longest_run_shared_with_an_existing_text_in_characters": {
@@ -128,16 +130,8 @@
    "ref": "Jhn.3.16"
   },
   {
-   "id": "D3",
-   "ref": "Jhn.3.19"
-  },
-  {
    "id": "D4",
    "ref": "Jhn.3.14"
-  },
-  {
-   "id": "D5",
-   "ref": "Jhn.3.17"
   },
   {
    "id": "D6",

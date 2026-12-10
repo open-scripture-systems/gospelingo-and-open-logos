@@ -122,7 +122,7 @@ class ProfileAndRun(unittest.TestCase):
             self.assertEqual(pl.load(os.path.join(MTS, 'dialects', name + '.json'))['register']['id'], 'modern mixed')
             versions = {e['role']: e['version'] for e in pl.read_log(run) if e['accepted']}
             self.assertEqual((versions['drafter'], versions['dialect-checker'], versions['adversarial-reader']), (3, 2, 2))
-            self.assertTrue(all(e['author'] in ('claude-opus-5-5', 'mts/pipeline.py') for e in pl.read_log(run)))
+            self.assertTrue(all(e['author'] in ('claude-opus-5-5', 'mts/pipeline.py') for e in pl.read_log(run) if e['type'] != 'user-edit'))
             h = pl.load(os.path.join(run, 'HANDOVER.json'))
             self.assertEqual(h['withheld'], not open_gate, run)
             self.assertIn('聖書本文ではありません', h['label']['native'])

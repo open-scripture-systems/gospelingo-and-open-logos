@@ -43,21 +43,22 @@
   "linking_words": 24,
   "linking_words_not_found": 7,
   "added_spans": 5,
-  "characters": 407,
+  "characters": 413,
   "dialect_forms": 22,
   "dialect_forms_sourced": 20,
   "dialect_forms_unsure": 2,
   "dialect_marker_hits": 0,
   "negatives_in_greek": 7,
-  "negatives_found_in_draft": 9,
+  "negatives_found_in_draft": 11,
   "numbers_in_greek": 0,
   "numbers_found_in_draft": 0,
   "names_in_greek": 1,
   "names_found_in_draft": 1
  },
- "script_findings_final_text": 13,
+ "script_findings_final_text": 15,
  "answers_refused": 0,
  "models": [
+  "K20 M4 Pro master session",
   "claude-opus-5-5"
  ],
  "longest_run_shared_with_an_existing_text_in_characters": {
