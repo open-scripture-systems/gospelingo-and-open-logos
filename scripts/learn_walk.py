@@ -285,7 +285,7 @@ def run(lang, width):
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
         if not v or 'phrase:konnichiwa' not in v or 'Understandable but stiff' not in v or 'test comment' not in v: note(tag, 'verifier mark not in the feedback panel: %r' % v)
         n = page.locator('.lc-item').count()
-        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.length")  # the Japanese items, then every other course's
+        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.filter(i => !i.set).length")  # the Japanese items, then every other course's (review sets show only with ?set=)
         if n != n_all or n < n_jp: note(tag, 'verifier lists %d items, expected %d' % (n, n_all))
         txt = page.inner_text('body')
         if '__' in txt: note(tag, 'visible text has a placeholder left')
@@ -510,7 +510,7 @@ def run_urdu(width):
         got = [i for i in ids if i[2]]
         if [i[0] for i in got] != [i['id'] for i in U['items']]: note(tag, 'verifier lists %d Urdu items, the data has %d' % (len(got), len(U['items'])))
         if any(i[1] != 'Draft' for i in got): note(tag, 'an Urdu item on the verifier page is not marked Draft')
-        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.length")  # the Japanese items, then the Urdu ones
+        n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.filter(i => !i.set).length")  # the Japanese items, then the Urdu ones (review sets show only with ?set=)
         if len(ids) != n_all or n_all != len([i for i in ids if not i[2]]) + len(U['items']): note(tag, 'verifier lists %d items, expected %d' % (len(ids), n_all))
         if 'No one who reads Urdu has checked any of them' not in page.inner_text('#lc-urdu') or 'No Urdu reader has checked this' not in page.inner_text('#lc-urdu'): note(tag, 'verifier: no draft note above the Urdu items')
         page.evaluate("() => document.getElementById('lc-urdu').scrollIntoView()"); page.wait_for_timeout(300)
