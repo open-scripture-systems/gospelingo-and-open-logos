@@ -66,5 +66,16 @@ class StagePushTests(unittest.TestCase):
         self.assertGreater(self.own_objects(live), 100)
 
 
+class PagesWorkflowTests(unittest.TestCase):
+    def test_upload_and_deploy_are_separate_jobs(self):
+        """deploy-pages in the same job as the upload can find no artifact (actions/deploy-pages#451): two jobs."""
+        wf = ship_site.PAGES_WORKFLOW
+        build, deploy = wf.index('\n  build:\n'), wf.index('\n  deploy:\n')
+        self.assertLess(build, wf.index('upload-pages-artifact'))
+        self.assertLess(wf.index('upload-pages-artifact'), deploy)
+        self.assertLess(deploy, wf.index('deploy-pages@'))
+        self.assertIn('needs: build', wf[deploy:])
+
+
 if __name__ == '__main__':
     unittest.main()
