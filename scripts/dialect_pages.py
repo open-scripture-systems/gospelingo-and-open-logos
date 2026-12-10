@@ -1,4 +1,4 @@
-"""Pages that show a machine draft in a dialect (languages/nagoya/, languages/mikawa/), built from the hand-over file of its
+"""Pages that show a first draft in a dialect (languages/nagoya/, languages/mikawa/), built from the hand-over file of its
 run (mts/pilot/runs/<run>/HANDOVER.json). The text is read from the file as it is and never typed here, so a draft that changes
 or is withheld changes or stops the build. The label stands beside the text, the words that are not in the Greek keep their
 brackets, the notes and the local guide stay apart from the text.
@@ -50,7 +50,9 @@ def page(folder):
         src = '、'.join('<a href="%s">%s</a>' % (html.escape(s['url']), esc(re.sub(r' \(.*\)$', '', s['name']))) for s in n['sources'])
         guide += '<div class="ows-note" lang="ja"><h3>%s</h3><p>%s</p><p class="ows-note-small">%s</p></div>\n' % (esc(n['heading']), esc(n['text']), src)
     questions = ''.join('<li>%s</li>' % esc(q['question']) for q in d['questions_for_people'])
-    label = both('p', esc(d['label']['en']), esc(d['label']['native']))
+    # The run's own label says how the draft was made; the page says only what a reader needs (Kentaro, 2026-12-10: no
+    # notes on how a text was made; the Draft tag stays on dialect drafts).
+    label = both('p', 'A first draft. It is not Scripture. Please tell us what is wrong.', '最初の下書きです。聖書本文ではありません。おかしいところを教えてください。')
     return '''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%(name)s: John 3:14-21</title>
@@ -93,12 +95,12 @@ ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measur
         'name': name,
         'h1': both('h1', 'John 3:14-21, a first draft in the %s' % name, 'ヨハネ 3:14-21<br>%sの最初の下書き' % name_ja),
         'label': label,
-        'how': both('p', 'A computer made this from the Greek on %s, with the AI model %s. The Greek is the Byzantine text. Words in <span class="nobr">［ ］</span> are not in the Greek and were added to make the sentence clear. Under each verse is the Japanese Freedom Bible in standard Japanese, so that you can compare.' % (d['date'], esc(d['model'])),
-                    '%sに、コンピュータ（AI モデル %s）がギリシア語から作りました。もとにしたのはビザンチン型の本文です。<span class="nobr">［ ］</span>の中は、ギリシア語にはなく、文を分かりやすくするために足したことばです。比べられるように、各節の下に共通語のフリーダム・バイブルを置きました。' % (jdate(d['date']), esc(d['model'])))
+        'how': both('p', 'Made from the Greek on %s. The Greek is the Byzantine text. Words in <span class="nobr">［ ］</span> are not in the Greek and were added to make the sentence clear. Under each verse is the Japanese Freedom Bible in standard Japanese, so that you can compare.' % d['date'],
+                    '%sに、ギリシア語から作りました。もとにしたのはビザンチン型の本文です。<span class="nobr">［ ］</span>の中は、ギリシア語にはなく、文を分かりやすくするために足したことばです。比べられるように、各節の下に共通語のフリーダム・バイブルを置きました。' % jdate(d['date']))
                + both('p', 'Please do not copy or print it as a Bible text. Its licence is not decided yet.', '聖書の本文として写したり印刷したりしないでください。この下書きのライセンスは、まだ決まっていません。'),
         'verses': verses,
         'guide_h': both('h2', 'A local note, apart from the text', '本文とは別の、地域の人への注'),
-        'guide_label': both('p', esc(g['label_en']), esc(g['label_ja'])),
+        'guide_label': both('p', 'A local guide. It is not part of the translation.', '地域のガイドです。聖書の訳文ではありません。'),
         'guide': guide,
         'help': both('h2', 'If you grew up with this speech', 'このことばで育った方へ')
                 + both('p', 'Please read it aloud and tell us what is wrong with the feedback button. You do not need to give your name. These are the questions we would like to ask, in Japanese.',

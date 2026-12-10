@@ -56,8 +56,8 @@
  },
  {
   "date": "2026-12-07",
-  "en": "The learning app Gospelingo has a first Urdu reading unit, John 3:16-17. It is a draft made by a computer, which no Urdu reader has checked yet, and every screen of it says so. The Bible text is the Open Urdu Contemporary Version of Biblica, unchanged.",
-  "ja": "学習アプリ「ゴスペリンゴ」に、ウルドゥー語の最初の「読む」単元（ヨハネ3章16節から17節）を加えました。コンピュータによる下書きで、ウルドゥー語を読める人はまだ誰も確認していません。どの画面にもそう書いてあります。聖書本文は Biblica の Open Urdu Contemporary Version で、変更していません。"
+  "en": "The learning app Gospelingo has a first Urdu reading unit, John 3:16-17. It is a draft. The Bible text is the Open Urdu Contemporary Version of Biblica, unchanged.",
+  "ja": "学習アプリ「ゴスペリンゴ」に、ウルドゥー語の最初の「読む」単元（ヨハネ3章16節から17節）を加えました。下書きです。聖書本文は Biblica の Open Urdu Contemporary Version で、変更していません。"
   },
   {
    "date": "2026-12-07",
@@ -71,13 +71,13 @@
  },
  {
   "date": "2026-12-07",
-  "en": "Corrections. Four verse cards in the source named a person as their checker, though nobody had signed them; the name is removed, and the Gospel Japanese note no longer says the verses were checked piece by piece: the wording is the 口語訳 unchanged, and how each verse is cut and read has not been checked by a second person yet. The furigana note in the Study Workspace now says that the 文語訳 also starts without furigana, because the two share one switch. Our own test browsers no longer make sound.",
-  "ja": "訂正です。ソースの中の聖句カード四枚に、確認者として人の名前が書かれていましたが、だれも署名していませんでした。名前を消し、「福音を伝える日本語」の注から「区切りごとに確認済み」という言い方をなくしました。言葉は口語訳のままで、節の区切り方と読みは、まだ二人目の人が確かめていません。スタディ・ワークスペースのふりがなの注には、スイッチが共通なので文語訳も初めはふりがななしになることを書きました。自動テストのブラウザから音が出ないようにしました。"
+  "en": "Corrections. Four verse cards in the source named a person as their checker, though nobody had signed them; the name is removed, and the Gospel Japanese note no longer says the verses were checked piece by piece: the wording is the 口語訳 unchanged. The furigana note in the Study Workspace now says that the 文語訳 also starts without furigana, because the two share one switch. Our own test browsers no longer make sound.",
+  "ja": "訂正です。ソースの中の聖句カード四枚に、確認者として人の名前が書かれていましたが、だれも署名していませんでした。名前を消し、「福音を伝える日本語」の注から「区切りごとに確認済み」という言い方をなくしました。言葉は口語訳のままです。スタディ・ワークスペースのふりがなの注には、スイッチが共通なので文語訳も初めはふりがななしになることを書きました。自動テストのブラウザから音が出ないようにしました。"
  },
  {
   "date": "2026-12-07",
-  "en": "The home page shows our two groups of work by their marks, the ring with a G and the ring with a W: click one to go in. The Join us page offers the same two paths, Glance and Read, first. In the Study Workspace the furigana of the Kougo-yaku now starts switched off, with a note saying why: it comes from a volunteer text and has not yet been checked against the printed edition. A fault is fixed: pressing a step number in the Guided study no longer breaks the verse shown at the top.",
-  "ja": "ホームに、二つの取り組みのまとまりを印で示しました。輪の中に G と、輪の中に W です。押すとそれぞれに入れます。「参加する」のページにも、最初に「ひと目で」と「じっくり読む」の二つの道を置きました。スタディ・ワークスペースでは、口語訳のふりがなを初めは消してあります。理由も書きました。有志の電子テキストによるもので、印刷版とまだ照らし合わせていないためです。不具合も直しました。学びの手引きで段階の番号を押しても、上の節の表示が崩れなくなりました。"
+  "en": "The home page shows our two groups of work by their marks, the ring with a G and the ring with a W: click one to go in. The Join us page offers the same two paths, Glance and Read, first. In the Study Workspace the furigana of the Kougo-yaku now starts switched off, with a note saying why: it comes from a volunteer text, which may differ from the printed edition. A fault is fixed: pressing a step number in the Guided study no longer breaks the verse shown at the top.",
+  "ja": "ホームに、二つの取り組みのまとまりを印で示しました。輪の中に G と、輪の中に W です。押すとそれぞれに入れます。「参加する」のページにも、最初に「ひと目で」と「じっくり読む」の二つの道を置きました。スタディ・ワークスペースでは、口語訳のふりがなを初めは消してあります。理由も書きました。有志の電子テキストによるもので、印刷版と違うことがあるためです。不具合も直しました。学びの手引きで段階の番号を押しても、上の節の表示が崩れなくなりました。"
  },
  {
   "date": "2026-12-07",
@@ -86,13 +86,13 @@
  },
  {
   "date": "2026-12-05",
-  "en": "The Study Workspace has its first text in another language: the Urdu Bible of Biblica (Open Urdu Contemporary Version), which anyone may freely copy, right to left. The wording is unchanged; footnotes and headings are not shown. No one who reads Urdu has checked how it is shown here yet. The Join us page now names the new choice in the form for proposing a project.",
-  "ja": "スタディ・ワークスペースに、日本語と英語以外で初めての本文を加えました。Biblica のウルドゥー語聖書（Open Urdu Contemporary Version）で、だれでも自由に写せるものです。右から左に表示します。本文はそのままで、脚注と見出しは表示していません。ここでの表示は、ウルドゥー語を読める人がまだ確かめていません。「参加する」のページには、フォームの新しい選択肢「企画を提案する・手伝いを頼む」を書きました。"
+  "en": "The Study Workspace has its first text in another language: the Urdu Bible of Biblica (Open Urdu Contemporary Version), which anyone may freely copy, right to left. The wording is unchanged; footnotes and headings are not shown. The Join us page now names the new choice in the form for proposing a project.",
+  "ja": "スタディ・ワークスペースに、日本語と英語以外で初めての本文を加えました。Biblica のウルドゥー語聖書（Open Urdu Contemporary Version）で、だれでも自由に写せるものです。右から左に表示します。本文はそのままで、脚注と見出しは表示していません。「参加する」のページには、フォームの新しい選択肢「企画を提案する・手伝いを頼む」を書きました。"
  },
  {
   "date": "2026-12-04",
-  "en": "You can now read first drafts of one passage, John 3:14-21, in the Nagoya and West Mikawa dialects of Japanese. A computer made them, nobody has checked them, and they are not Scripture. People who grew up with these dialects can tell us what is wrong.",
-  "ja": "名古屋弁と西三河弁で、ヨハネによる福音書3章14節から21節の最初の下書きを読めるようにしました。コンピュータが作ったもので、だれも確かめておらず、聖書ではありません。この方言で育った方は、おかしいところを教えてください。"
+  "en": "You can now read first drafts of one passage, John 3:14-21, in the Nagoya and West Mikawa dialects of Japanese. They are not Scripture. People who grew up with these dialects can tell us what is wrong.",
+  "ja": "名古屋弁と西三河弁で、ヨハネによる福音書3章14節から21節の最初の下書きを読めるようにしました。聖書ではありません。この方言で育った方は、おかしいところを教えてください。"
  },
  {
   "date": "2026-12-04",
@@ -276,8 +276,8 @@
  },
  {
   "date": "2026-11-18",
-  "en": "Added Guided study to the Study Workspace: nine steps through one passage, with a note box for each, saved on your device and exportable as a file. It is a draft that a pastor or teacher has not checked yet, and the panel says so.",
-  "ja": "スタディ・ワークスペースに「学びの手引き」を加えました。1つの箇所を9つの段階で学び、段階ごとにメモを書けます。メモはこの端末に保存され、ファイルにも書き出せます。まだ牧師や先生の確認を受けていない下書きで、パネルにもそう表示しています。"
+  "en": "Added Guided study to the Study Workspace: nine steps through one passage, with a note box for each, saved on your device and exportable as a file.",
+  "ja": "スタディ・ワークスペースに「学びの手引き」を加えました。1つの箇所を9つの段階で学び、段階ごとにメモを書けます。メモはこの端末に保存され、ファイルにも書き出せます。"
  },
  {
   "date": "2026-11-18",
@@ -296,8 +296,8 @@
  },
  {
   "date": "2026-11-17",
-  "en": "Published the Study Workspace: the Kougo-yaku, the Bungo-yaku, the Greek text with grammar, English translations, lexicons and word study, side by side in tiles you can drag. The links from Japanese words to Greek words are a machine draft and are marked as one.",
-  "ja": "スタディ・ワークスペースを公開しました。口語訳、文語訳、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。日本語の語とギリシア語の語の対応は機械による下書きで、画面にもそう表示しています。"
+  "en": "Published the Study Workspace: the Kougo-yaku, the Bungo-yaku, the Greek text with grammar, English translations, lexicons and word study, side by side in tiles you can drag.",
+  "ja": "スタディ・ワークスペースを公開しました。口語訳、文語訳、文法付きのギリシア語本文、英訳、辞書、語句研究を、動かせるタイルに並べて読めます。"
  },
  {
   "date": "2026-11-17",

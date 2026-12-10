@@ -15,8 +15,13 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
 
 1. **The reader first, in two languages.** Every page works in English and Japanese, and in larger text, from the same
    three controls in the same place: the top right corner.
-2. **Say what a text is.** Bible text, words a translation added, places where sources disagree, and machine drafts are
-   always labelled with a word, never by color alone.
+2. **Say what a text is, not how it was made.** Bible text, words a translation added and places where sources disagree are
+   labelled with a word, never by color alone. Pages do not say whether a computer or AI helped make something: no
+   "machine-made", "AI", "not checked" or "unverified" notes, banners, badges or tooltips (Kentaro, 2026-12-10: "it just
+   makes it look bad"). The one status label is Draft, and only on a whole course or text in another language or a
+   dialect that its speakers have not yet reviewed (the dialect drafts; the Urdu, Spanish and Chinese courses), in the
+   course picker or on that text, never on a project card. Credits and licence lines stay as each licence asks. Never
+   say "reviewed" or "human translated" where it is not true: say nothing instead. `tests/test_no_ai_labels.py` checks.
 3. **Quiet and readable.** Paper and ink, one accent color, lines no longer than about 62 characters, text never smaller
    than 14 pixels.
 4. **Nothing invented per page.** A page uses tokens and components. A new need becomes a new token or component here.

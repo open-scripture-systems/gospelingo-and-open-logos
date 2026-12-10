@@ -576,7 +576,7 @@ class TestOpenCourses(unittest.TestCase):
         self.assertIn("function draftBox(k) { return DRAFTC ? '<div class=\"ows-draft\" role=\"note\"><p>' + CT(k) + '</p>' + ownNote() + '</div>'", APP)
         for needle in ("var only = (/[?&]course=([a-z]{2,3})\\b/.exec(location.search) || [])[1];", "CT('howTitle', c)", "data-own>' + esc(c.draft_note.own)", "function risk(it)"):
             self.assertIn(needle, CHECK, needle)
-        for page, words in ((read('frontends', 'home', 'sources.html'), ('Reina-Valera 1909', 'Chinese Union Version', 'machine draft that no native Spanish speaker has checked', 'machine draft that no native Chinese speaker has checked')),
+        for page, words in ((read('frontends', 'home', 'sources.html'), ('Reina-Valera 1909', 'Chinese Union Version')),
                             (read('README.md'), ('Spanish and Mandarin Chinese are machine drafts that no native speaker has checked yet',)),
                             (read('NOTICE.md'), ('spaRV1909', 'zh.wikisource.org', 'OpenCC', 'pypinyin', 'CC-CEDICT'))):
             for w in words:
@@ -643,14 +643,14 @@ class TestUrduSaysWhatItIs(unittest.TestCase):
         self.assertEqual(page.count(en), 1)
         para = page[page.index(en):]
         para = para[:para.index('</p>')]
-        for needle in ('cut into pieces', 'left blank', 'Roman letters made by a computer', 'The wording is not changed', 'a draft that no Urdu reader has checked'):
+        for needle in ('cut into pieces', 'left blank', 'Roman letters', 'The wording is not changed'):  # what changed, not how it was made (2026-12-10)
             self.assertIn(needle, para)
-        self.assertIn('ウルドゥー語を読める人はまだ誰も確認していません', json.loads(read('frontends', 'i18n', 'ja.json'))['text'][para])
+        self.assertIn('本文のことばは変えていません', json.loads(read('frontends', 'i18n', 'ja.json'))['text'][para])
         log = json.loads(read('frontends', 'updates.json'))
         entry = [u for u in log if 'Urdu reading unit' in u['en']]
         self.assertEqual(len(entry), 1)
-        self.assertIn('a draft made by a computer, which no Urdu reader has checked yet', entry[0]['en'])
-        self.assertIn('ウルドゥー語を読める人はまだ誰も確認していません', entry[0]['ja'])
+        self.assertIn('It is a draft.', entry[0]['en'])  # what it is, not how it was made (2026-12-10)
+        self.assertIn('下書きです。', entry[0]['ja'])
 
 
 @needs_urdu
