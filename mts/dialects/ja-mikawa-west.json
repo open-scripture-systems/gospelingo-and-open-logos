@@ -12,7 +12,8 @@
   "The atlas has one West Mikawa speaker here (Anjo) and one point in the east (Toyohashi, two informants). Most of the rest is Wikipedia.",
   "No source describes Mikawa speech in Scripture. A Mikawa Bible verse on a postcard (John 15:4, 2022), drafted with an online converter and checked by a pastor who speaks it, made people in one church laugh on sight (https://www.christiantoday.co.jp/articles/31095/20220621/mikotoba-postcard-mikawaben.htm).",
   "No source was found for: so that, everyone, believe, love, judge, perish, or how to speak of God.",
-  "Most plain forms are shared with Nagoya. What outsiders know as Mikawa (じゃん, だら, りん) belongs to talk between two people and hardly occurs in a text that states something."
+  "Most plain forms are shared with Nagoya. What outsiders know as Mikawa (じゃん, だら, りん) belongs to talk between two people and hardly occurs in a text that states something.",
+  "No source opened for this file describes how people in their 20s to 40s mix the dialect with standard Japanese. The register \"modern mixed\" (2026-12-10) is a person's decision; the marks \"avoid for modern mixed\" follow only what the sources here call old, older, extinct or rare among the young."
  ],
  "no_go": [
   "COJADS (NINJAL dialect corpus): its agreement bars third-party use and AI outputs, so it is not used in prompts, tests or data.",
@@ -130,7 +131,7 @@
     "GAJ"
    ],
    "confidence": "A",
-   "use_in_this_profile": "yes"
+   "use_in_this_profile": "yes; avoid for modern mixed (なんだ: old by this file's sources)"
   },
   {
    "id": "M07",
@@ -190,7 +191,7 @@
     "GAJ"
    ],
    "confidence": "A",
-   "use_in_this_profile": "けど"
+   "use_in_this_profile": "けど; avoid for modern mixed (けんど: old by this file's sources)"
   },
   {
    "id": "M12",
@@ -433,5 +434,21 @@
  ],
  "status": "draft, no speaker has checked it",
  "negatives": "(?:(?<!そう)じゃな[いく]|ない|なかっ|(?<!じゃ)なく(?=て|、)|せん(?=[。、])|なんだ(?=[。、])|(?:(?<!ければな)[かがさざたなばまらわれびじきりえけせてねめべ来]|とら)ん(?=[。、でかよ人とじ]|かった))",
- "negatives_note": "Regular expression for negative forms, used to count negatives against the Greek. Written by a model from the features above; a speaker should check it. んだ, んで after a past or plain form can be mistaken for it."
+ "negatives_note": "Regular expression for negative forms, used to count negatives against the Greek. Written by a model from the features above; a speaker should check it. んだ, んで after a past or plain form can be mistaken for it.",
+ "register": {
+  "id": "modern mixed",
+  "decided": "2026-12-10, by the project lead (mts/METHOD.md, Register: modern mixed)",
+  "speaker": "someone in their 20s to 40s, talking now",
+  "rules": [
+   "The speaker is in their 20s to 40s and talks now.",
+   "Words and grammar are mostly standard Japanese.",
+   "The dialect shows mainly in sentence endings, the copula and negation, a few very common verbs, and the respectful style.",
+   "No old or rural words that a young local would not say. Forms the dialect file marks \"avoid for modern mixed\" are not used.",
+   "Do not force a dialect form into every sentence. Use standard Japanese where a local would.",
+   "Where a speaker says \"either\" about two forms, both are accepted, and the draft keeps its choice.",
+   "A checker does not flag a standard form that locals commonly mix in. It flags dialect that is too heavy or old-fashioned, as well as dialect that is missing or wrong."
+  ],
+  "where_the_dialect_shows": "West Mikawa: ん, とる or てる, おる, で for because, じゃった where the meaning has finality",
+  "in_this_file": "A feature whose use_in_this_profile says \"avoid for modern mixed\" is one this file's own sources call old, older, extinct or rare among the young. No source here describes speakers in their 20s to 40s, so the marks are few and a speaker should check them."
+ }
 }

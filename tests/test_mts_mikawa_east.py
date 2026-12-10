@@ -21,7 +21,7 @@ def pointers(t):
 class Reference(unittest.TestCase):
 
     def test_same_shape_as_west(self):
-        self.assertEqual(set(EAST) - {'confidence_key'}, set(WEST) - {'confidence_key'})
+        self.assertEqual(set(EAST) - {'confidence_key'}, set(WEST) - {'confidence_key', 'register'})  # West has the register modern mixed (2026-12-10); East has no run with it
         self.assertEqual({k for f in WEST['features'] for k in f} - {'gaj'}, {k for f in EAST['features'] for k in f} - {'gaj'})
         self.assertEqual(EAST['status'], WEST['status'])
 

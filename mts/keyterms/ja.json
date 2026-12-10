@@ -23,12 +23,12 @@
      "match": "神"
     },
     "ja-home": {
-     "rendering": "神さま",
-     "match": "神さま"
+     "rendering": "神",
+     "match": "神"
     }
    },
    "reason": "The one Creator, never 神々.",
-   "reason_dialect": "Most people do not say bare 神 aloud; 神さま is the spoken word.",
+   "reason_dialect": "神, as in the church Bibles (口語訳, 新改訳) and in the register modern mixed: a person decided this on 2026-12-10 for all dialect editions. 神さま only where someone speaks to God, or where a line is clearly conversational (the pattern accepts it there). Before 2026-12-10 the home edition had 神さま, because most people do not say bare 神 aloud; the earlier runs keep it.",
    "alternatives": [
     "神さん"
    ],

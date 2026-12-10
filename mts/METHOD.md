@@ -194,6 +194,28 @@ John 3:16-21 is the first passage for a home language, Nagoya speech. What is di
 - **Local guides** (`guides/`) carry what is about the reader's own place, apart from the text and apart from the notes on the passage.
 - **No person has read any of it.** The pages for the family are `SHEET.html` and `SENTENCES.html` in the run folder.
 
+## Register: modern mixed (2026-12-10)
+
+The project lead decided on 2026-12-10 that a home-language draft is written as people speak now. In his words: "the thing about language
+is that it's dynamic. the dialects are partially mixed with mainstream", and "only extremely old people use complete regional dialect.
+modern kids are kinda mixed because internet connects so much so languages seem to standardize more." The first drafts aimed at a
+speaker of about 60. The register "modern mixed" replaces that:
+
+- The speaker is in their 20s to 40s and talks now.
+- Words and grammar are mostly standard Japanese.
+- The dialect shows mainly in sentence endings, the copula and negation (や, へん, ん, だら and the like), a few very common verbs, and the
+  respectful style (はる in Osaka).
+- No old or rural words that a young local would not say. A dialect file marks such forms "avoid for modern mixed".
+- No dialect form is forced into every sentence. Standard Japanese stands where a local would use it.
+- Where a speaker says "either" about two forms, both are accepted, and the draft keeps its choice.
+- The dialect checker and the adversarial reader do not flag a standard form that locals commonly mix in. They flag dialect that is
+  too heavy or old-fashioned, as well as dialect that is missing or wrong.
+
+It is set as `register` in each profile and dialect file that uses it (`ja-osaka`, `ja-nagoya`, `ja-mikawa-west`), and the drafter
+(version 3), the dialect checker (version 2) and the adversarial reader (version 2) apply it. No source the dialect files opened
+describes speakers of that age group: the register is a person's decision, and speakers judge the result. The runs made with it are
+`pilot/runs/Jhn.3.14-21.ja-{osaka,nagoya,mikawa-west}.modern`. They are machine drafts, not Scripture, like everything here.
+
 ## Where the pilot stands (2026-11-28)
 
 | Stage | State | What is open |

@@ -109,7 +109,7 @@
   },
   {
    "id": "drafter",
-   "version": 2,
+   "version": 3,
    "order": 2,
    "kind": "model",
    "does": "Writes one draft for the reader profile, with every added word marked and every choice named.",
@@ -719,7 +719,7 @@
   },
   {
    "id": "dialect-checker",
-   "version": 1,
+   "version": 2,
    "order": 7,
    "kind": "model",
    "does": "Compares each dialect form with published descriptions: this place, a neighbor, shared, or no source. It does not rate naturalness.",
@@ -861,7 +861,7 @@
   },
   {
    "id": "adversarial-reader",
-   "version": 1,
+   "version": 2,
    "order": 8,
    "kind": "model",
    "does": "Reads the draft as the hardest listener: how can this be misheard, laughed at, softened or used against its meaning?",

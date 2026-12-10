@@ -46,7 +46,7 @@ class Reference(unittest.TestCase):
         by = {f['id']: f for f in OSAKA['features']}
         for i in ('O13', 'O20', 'O21', 'O22', 'O28', 'O29', 'O30'):  # さかい, なはる, で and わ, やんか, だす, ほんま and おおきに, なんでやねん
             self.assertIn('no', by[i]['use_in_this_profile'], i)
-        self.assertTrue(by['O19']['use_in_this_profile'].startswith('only as respectful_alternative'))  # はる (Q5)
+        self.assertTrue(by['O19']['use_in_this_profile'].startswith('yes under register modern mixed, for what God and Jesus do'))  # はる, chosen on 2026-12-10
 
 
 class Markers(unittest.TestCase):
