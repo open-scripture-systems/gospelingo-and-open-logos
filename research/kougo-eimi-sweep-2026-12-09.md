@@ -1,6 +1,6 @@
 # Kougo-yaku alignment: εἰμί left unlinked where the 口語訳 has a である form (2026-12-09, part 1)
 
-**A machine read by the K5 M1 Air oss-content lane. Not a reviewer verdict.**
+**Not a reviewer verdict.**
 
 Follows `research/kougo-unlinked-content-words-2026-12-09.md` (#51), which found that the draft links εἰμί to
 である, であった, であって, なのである and the like in 82% of its 2,412 places, and leaves a plain だ unlinked.
