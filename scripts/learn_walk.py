@@ -35,6 +35,11 @@ ORDER_JS = '''() => {
   D.speaking.concat(...Object.values(D.courses || {}).map(c => c.speaking || [])).forEach(L => (L.phrases || []).forEach(p => p.parts && cands.push(p.parts.map(x => x[0]))));
   const hit = cands.find(c => c.length === tiles.length && key(c) === key(tiles));
   return hit || null; }'''
+def past_q0(page):
+    """The first screen asks "I speak" when the build has courses for more than one source language: go past it as an English speaker."""
+    if page.eval_on_selector_all('#lr-app .ows-choice', 'els => els.map(e => e.dataset.v).join()') == 'en,ja':
+        page.click('#lr-app .ows-choice[data-v="en"]'); page.click('#lr-next'); page.wait_for_timeout(200)
+
 problems = []
 def note(tag, msg):
     problems.append('%s: %s' % (tag, msg)); print('PROBLEM', tag, msg, flush=True)
@@ -111,7 +116,7 @@ def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False, course=''):
         if page.query_selector('#lr-body .lr-gap'):
             seen['kinds'].add('gap')
             if not urdu and not course and not page.query_selector('#lr-body .lr-big.lr-latin .lr-gap'): note(tag, 'fill the gap is not in romaji for a romaji learner')
-            if course and 'No %s reader has checked this' % course not in page.inner_text('.lr-foot') and 'を読める人は、まだ誰も確認していません' not in page.inner_text('.lr-foot') and '確認をまだ受けていません' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no reader has checked it: ' + q[:40])
+            if course and 'No %s reader has checked this' % course not in page.inner_text('.lr-foot') and 'を読める人は、まだ誰も確認していません' not in page.inner_text('.lr-foot') and '確認をまだ受けていません' not in page.inner_text('.lr-foot') and '訂正歓迎' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no reader has checked it: ' + q[:40])
             if urdu and page.locator('#lr-body .lr-gap').count() != 2: note(tag, 'fill the gap: the blank is not in both lines (Urdu and Roman)')
         if page.query_selector('#lr-pool'):
             seen['kinds'].add('order')
@@ -173,7 +178,7 @@ def run(lang, width):
         page.on('pageerror', lambda e: note(tag, 'page error: %s' % e))
         page.on('console', lambda m: note(tag, 'console %s: %s' % (m.type, m.text)) if m.type == 'error' else None)
         q = '?lang=' + lang
-        page.goto(BASE + '/learn/' + q); page.wait_for_selector('#lr-app .ows-choice'); page.wait_for_timeout(1200)
+        page.goto(BASE + '/learn/' + q); page.wait_for_selector('#lr-app .ows-choice'); past_q0(page); page.wait_for_timeout(1200)
         page.screenshot(path=OUT + 'onboarding-1-%s-%s.png' % (lang, width)); checks(page, tag, 'onboarding 1')
         n_jp = page.evaluate("() => JSON.parse(document.getElementById('lr-data').textContent).items.length")  # the Japanese items the verifier page lists
         n_urdu = page.evaluate("() => { const u = JSON.parse(document.getElementById('lr-data').textContent).urdu; return u ? u.items.length : -1; }")  # -1: a build without Urdu
@@ -321,7 +326,7 @@ def run(lang, width):
         if tag == 'en-375' and both:  # the Kougo-yaku, picked in onboarding, loads its own verses (only when the build carries it)
             kc = quiet(b.new_context(viewport={'width': 375, 'height': 800}))
             kp = kc.new_page()
-            kp.goto(BASE + '/learn/?lang=en'); kp.wait_for_selector('#lr-app .ows-choice')
+            kp.goto(BASE + '/learn/?lang=en'); kp.wait_for_selector('#lr-app .ows-choice'); past_q0(kp)
             for k in range(2): kp.click('#lr-next'); kp.wait_for_timeout(150)
             kp.click('#lr-app .ows-choice[data-v="kougo"]'); kp.click('#lr-next'); kp.wait_for_timeout(150); kp.click('#lr-next'); kp.wait_for_timeout(800)
             kp.wait_for_selector('#lr-go'); kp.goto(BASE + '/learn/?lang=en#translating/Gen.1.1'); kp.wait_for_selector('.lr-tr')
@@ -330,7 +335,7 @@ def run(lang, width):
         if tag == 'en-375':  # dark mode, looked at by a person afterwards: the home and a Reading step
             dark = quiet(b.new_context(viewport={'width': 375, 'height': 800}, color_scheme='dark'))
             dp = dark.new_page()
-            dp.goto(BASE + '/learn/?lang=en'); dp.wait_for_selector('#lr-app .ows-choice')
+            dp.goto(BASE + '/learn/?lang=en'); dp.wait_for_selector('#lr-app .ows-choice'); past_q0(dp)
             for k in range(4): dp.click('#lr-next'); dp.wait_for_timeout(150)
             for k in range(5): dp.click('#lr-go'); dp.wait_for_timeout(150)
             dp.locator('#lr-body .ows-choice').first.click(); dp.click('#lr-go'); dp.wait_for_timeout(400)
@@ -350,7 +355,7 @@ def run_urdu(width):
         page = ctx.new_page()
         page.on('pageerror', lambda e: note(tag, 'page error: %s' % e))
         page.on('console', lambda m: note(tag, 'console %s: %s' % (m.type, m.text)) if m.type == 'error' else None)
-        page.goto(BASE + '/learn/?lang=en'); page.wait_for_selector('#lr-app .ows-choice'); page.wait_for_timeout(1200)
+        page.goto(BASE + '/learn/?lang=en'); page.wait_for_selector('#lr-app .ows-choice'); past_q0(page); page.wait_for_timeout(1200)
         U = page.evaluate("() => JSON.parse(document.getElementById('lr-data').textContent).urdu || null")
         if not U: note(tag, 'this build does not carry Urdu: build without OWS_URDU=0'); b.close(); return
         # onboarding: Urdu can be picked and says what it is
@@ -516,7 +521,7 @@ def run_urdu(width):
         page.evaluate("() => document.getElementById('lc-urdu').scrollIntoView()"); page.wait_for_timeout(300)
         shot(page, 'verifier-list'); checks(page, tag, 'verifier list')
         # back to Japanese: the page loads again with the Japanese course
-        page.goto(BASE + '/learn/?lang=en#start'); page.wait_for_selector('#lr-app .ows-choice')
+        page.goto(BASE + '/learn/?lang=en#start'); page.wait_for_selector('#lr-app .ows-choice'); past_q0(page)
         page.locator('#lr-app .ows-choice').nth(0).click()
         for k in range(4): page.click('#lr-next'); page.wait_for_timeout(200)
         page.wait_for_function("() => !document.documentElement.classList.contains('lr-urdu-on') && /^#lesson\\/read-Gen\\.1\\.1$/.test(location.hash) && !!document.getElementById('lr-go')", timeout=10000)
@@ -540,7 +545,7 @@ def run_course(code, lang, width):
         page = quiet(b.new_context(viewport={'width': width, 'height': 800}, permissions=['microphone'])).new_page()
         page.on('pageerror', lambda e: note(tag, 'page error: %s' % e))
         q = '?lang=' + lang
-        page.goto(BASE + '/learn/' + q); page.wait_for_selector('#lr-app .ows-choice'); page.wait_for_timeout(1200)
+        page.goto(BASE + '/learn/' + q); page.wait_for_selector('#lr-app .ows-choice'); past_q0(page); page.wait_for_timeout(1200)
         C = page.evaluate("c => (JSON.parse(document.getElementById('lr-data').textContent).courses || {})[c] || null", code)
         if not C: note(tag, 'this build has no %s course' % code); b.close(); return
         name = C['language']['name']['en']

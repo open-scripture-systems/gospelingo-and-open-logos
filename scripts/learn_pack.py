@@ -426,7 +426,7 @@ def english_course(data=None):
         for ref in rs:
             c, text_ = cards[ref], X['verses'][ref]
             assert ' '.join(p['text'] for p in c['pieces']) == text_, '%s: the pieces of the English card are not the verse' % ref
-            st = state(c.get('checked_by'))
+            st = 'open'  # Kentaro, 2026-12-10: Japanese in the app is not a draft (only the dialects are); open to correction
             book, ch, n = ref.split('.')
             jp = os.path.join(data, 't', 'jpnm', book, ch + '.json')  # the whole verse in Japanese: the Freedom Bible (public domain)
             line = ''.join(seg[0] for seg in lesson_pack.load(jp)['v'][n]) if os.path.exists(jp) else None
@@ -450,24 +450,27 @@ def english_course(data=None):
         pk = lesson_pack.load(EN_PACK)
         assert pk.get('meaning_language') == 'ja' and pk['language']['code'] == 'en', EN_PACK
         speaking, more = pack_speaking(lang, pk)
+        for x in [L for L in speaking] + [ph for L in speaking for ph in L['phrases']] + more:  # Japanese is not a draft: open to correction
+            if x.get('state') in ('draft', 'review'):
+                x['state'] = 'open'
         items += more
         by_lesson = {L['id']: S['id'] for L, S in zip(pk['lessons'], speaking)}
         for cv in CONVERSATIONS:  # the Gospel Japanese conversations, by phrase id, turned around
             if cv['lesson'] in by_lesson:
-                conversations.append(dict(cv, id='en-' + cv['id'], lesson=by_lesson[cv['lesson']], state='draft', turns=[[who, 'en:' + pid] for who, pid in cv['turns']]))
+                conversations.append(dict(cv, id='en-' + cv['id'], lesson=by_lesson[cv['lesson']], state='open', turns=[[who, 'en:' + pid] for who, pid in cv['turns']]))
     return {
-        'kind': 'cards', 'language': lang, 'for': JAPANESE, 'check_language': JAPANESE, 'state': 'draft', 'join': ' ',
+        'kind': 'cards', 'language': lang, 'for': JAPANESE, 'check_language': JAPANESE, 'state': 'open', 'join': ' ',
         'bible': {'version': 'Berean Standard Bible', 'credit': {'en': 'Berean Standard Bible', 'ja': 'Berean Standard Bible'}, 'full': X['credit'], 'licence': X['licence'],
-                  'licence_url': '../sources/', 'changes': {'en': 'Shown here cut into pieces, with Japanese meanings made by a computer (a draft); the Freedom Bible (public domain) is shown beside each verse.',
-                                                           'ja': 'ここでは区切りに分け、コンピュータで作った日本語の意味（下書き）を添えています。各節の横にフリーダム・バイブル（パブリックドメイン）を表示しています。'}},
+                  'licence_url': '../sources/', 'changes': {'en': 'Shown here cut into pieces, with Japanese meanings and notes, open to correction; the Freedom Bible (public domain) is shown beside each verse.',
+                                                           'ja': 'ここでは区切りに分け、日本語の意味と説明（訂正歓迎）を添えています。各節の横にフリーダム・バイブル（パブリックドメイン）を表示しています。'}},
         'bibles': [{'id': 'bsb', 'name': {'en': 'Berean Standard Bible', 'ja': 'Berean Standard Bible'}, 'year': '2023', 'ready': True,
                     'note': {'en': 'A modern English translation in the public domain.', 'ja': 'パブリックドメインの現代英語訳です。'}}],
         'bible_note': {'en': 'English verses from the Berean Standard Bible, public domain.', 'ja': '英語の聖句は Berean Standard Bible（パブリックドメイン）です。'},
         'roman': None, 'scripts': [{'id': 'latin', 'name': {'en': 'English', 'ja': '英語'}, 'note': {'en': 'English, as it is written.', 'ja': '英語をそのまま読みます。'}}],
         'unit_titles': {str(u): t for u, t, _ in EN_UNITS},
-        'draft_note': {'en': 'This course is a draft: the Japanese meanings and notes were made with a computer and no native Japanese speaker has checked them yet.',
-                       'ja': 'このコースは下書きです。日本語の意味と説明はコンピュータで作ったもので、日本語を母語とする人の確認はまだ受けていません。訂正をお待ちしています。',
-                       'own': 'このコースは下書きです。日本語の意味と説明はコンピュータで作ったもので、日本語を母語とする人の確認はまだ受けていません。訂正をお待ちしています。'},
+        'draft_note': {'en': 'The Japanese meanings and notes are open to correction: tell us anything that reads wrong or unnatural.',
+                       'ja': '日本語の意味と説明は、いつでも訂正を歓迎します。おかしな所や不自然な所があればお知らせください。',
+                       'own': '日本語の意味と説明は、いつでも訂正を歓迎します。おかしな所や不自然な所があればお知らせください。'},
         'safety': False, 'unit': EN_UNITS[0][1], 'verses': verses, 'words': [], 'reading': reading, 'speaking': speaking, 'conversations': conversations, 'items': items,
     }
 
@@ -651,7 +654,7 @@ def fill(s, page='app', verses=True, urdu=None):
         data['courses'] = {}
         for code, course in cs.items():  # each course's items after the Japanese ones, marked with their language, and the credit of its text
             data['items'] = data['items'] + course['items']
-            data['courses'][code] = {k: course[k] for k in ('language', 'for', 'check_language', 'bible', 'roman', 'draft_note', 'safety')}
+            data['courses'][code] = {k: course[k] for k in ('language', 'for', 'check_language', 'state', 'bible', 'roman', 'draft_note', 'safety')}
         if 'ur' in cs:
             data['urdu'] = data['courses']['ur']
         # after every course: the review sets, each shown only on its own address (?set=ui, ?set=nagoya, ?set=mikawa)

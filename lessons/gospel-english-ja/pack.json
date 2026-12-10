@@ -13,8 +13,8 @@
  "meaning_language": "ja",
  "licence": "MIT",
  "review": {
-  "status": "draft",
-  "note": {"en": "Draft, written with a computer's help. The English is simple everyday English. The Japanese meanings and notes have not been checked by a native Japanese speaker yet, and nobody has checked any phrase yet.", "ja": "下書きで、コンピューターの助けを借りて書きました。英語は簡単な日常の英語です。日本語の意味と説明は、まだ日本語を母語とする人が確かめていません。どのフレーズも、まだだれも確かめていません。"}
+  "status": "in review",
+  "note": {"en": "Written with a computer's help and open to correction. The English is simple everyday English; nobody has checked each phrase yet.", "ja": "コンピューターの助けを借りて書いたもので、訂正を歓迎します。英語は簡単な日常の英語です。フレーズ一つ一つは、まだだれも確かめていません。"}
  },
  "lessons": [
   {

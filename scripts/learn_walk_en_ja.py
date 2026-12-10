@@ -1,5 +1,5 @@
 """Walk of the English course for Japanese speakers (the en-from-ja pair): python3 scripts/learn_walk_en_ja.py BASE_URL OUTDIR
-The first screen asks "I speak", choosing 日本語 turns the site Japanese, English is the only course offered and it is a draft;
+The first screen asks "I speak", choosing 日本語 turns the site Japanese, English is the only course offered, open to correction and not labelled Draft;
 lessons, speaking with its conversation, the five units and the review page are walked at 375 and 1280 wide."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,8 +27,8 @@ with sync_playwright() as pw:
         p.click('#lr-next'); p.wait_for_timeout(300)
         opts = p.eval_on_selector_all('#lr-app .ows-choice', 'els => els.map(e => e.dataset.v)')
         txt = p.inner_text('#lr-app .ows-choice[data-v="en"]') if opts else ''
-        check(opts == ['en'] and '下書き' in txt, '%d: I want to learn lists English only, as a draft: %s %s' % (w, opts, txt.replace('\n', ' ')[:60]))
-        check(p.locator('#lr-urline [data-own][lang="ja"]').count() == 1, '%d: the draft line in Japanese under the choice' % w)
+        check(opts == ['en'] and '下書き' not in txt and '訂正歓迎' in txt, '%d: I want to learn lists English only, open to correction, not a draft: %s %s' % (w, opts, txt.replace('\n', ' ')[:60]))
+        check(p.locator('#lr-urline [data-own][lang="ja"]').count() == 1 and '下書き' not in p.inner_text('#lr-urline'), '%d: the correction line in Japanese under the choice, no Draft' % w)
         p.screenshot(path=os.path.join(OUT, 'learn-%d.png' % w), full_page=True)
         for _ in range(5):
             if not p.query_selector('#lr-next'): break
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
         p.wait_for_selector('#lr-go'); p.wait_for_timeout(1800)
         st = p.evaluate("() => JSON.parse(localStorage.getItem('ows-learn')).setup")
         check(st.get('from') == 'ja' and st.get('lang') == 'en' and 'read-en-Gen.1.1' in p.url, '%d: setup %s, first lesson %s' % (w, st, p.url.split('#')[-1]))
-        check(p.locator('[data-urflag]').first.is_visible(), '%d: draft flag at the top of the lesson' % w)
+        check(p.locator('[data-urflag]').count() == 0 and '下書き' not in p.inner_text('#lr-app'), '%d: no Draft label in the lesson' % w)
         check(p.locator('#lr-body [lang="ja"]').count() >= 1 and p.locator('#lr-body .lr-en[lang="en"]').count() == 0, '%d: the meaning is tagged Japanese' % w)
         p.screenshot(path=os.path.join(OUT, 'lesson-%d.png' % w), full_page=True)
         for ref in ('Gen.1.1', 'Jhn.3.17', 'Psa.23.1'):
@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         p.goto(BASE + '/learn/check/?course=en'); p.wait_for_selector('#lc-en')
         langs = p.evaluate("() => [...new Set([...document.querySelectorAll('details.lc-item .lc-ja')].map(e => e.getAttribute('lang')))]")
         box = p.inner_text('#lc-en')
-        check(langs == ['en'] and '日本語を母語とする人' in box, '%d: review page lists the English course with the Japanese check note' % w)
+        check(langs == ['en'] and '訂正を歓迎' in box and '下書き' not in box, '%d: review page lists the English course, open to correction, no Draft' % w)
         p.screenshot(path=os.path.join(OUT, 'check-%d.png' % w), full_page=True)
         check(not errs, '%d: no page errors %s' % (w, errs[:2]))
         p.close()

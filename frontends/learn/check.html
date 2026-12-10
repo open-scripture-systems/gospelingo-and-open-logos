@@ -144,9 +144,9 @@ __COMMON__
     var e = c.language.name.en, j = c.language.name.ja, re = c.roman ? c.roman.name.en : '', rj = c.roman ? c.roman.name.ja : '';
     var ce = (c.check_language || c.language).name.en, cj = (c.check_language || c.language).name.ja;
     if (ce !== e) return {  /* a course whose target is checked text (a Bible) and whose meanings are in the learner's language */
-      noReader: ['No native ' + ce + ' speaker has checked the ' + ce + ' here.', cj + 'の部分は、' + cj + 'を母語とする人の確認をまだ受けていません。'],
-      note: ['The ' + ce + ' meanings and notes of the ' + e + ' items below are a machine draft; no native ' + ce + ' speaker has checked them. The ' + e + ' Bible text is not changed; for a verse, the question is whether the ' + ce + ' meanings are right.',
-             '以下の' + e + 'の項目に付けた' + cj + 'の意味と説明は、機械による下書きです。' + cj + 'を母語とする人は、まだ確認していません。' + e + 'の聖書本文は変えません。聖句については、' + cj + 'の意味が正しいかどうかを見てください。'],
+      noReader: ['The ' + ce + ' meanings and notes are open to correction.', cj + 'の意味と説明は、いつでも訂正を歓迎します。'],
+      note: ['The ' + ce + ' meanings and notes of the ' + e + ' items below were written with a computer\'s help and are open to correction. The ' + e + ' Bible text is not changed; for a verse, the question is whether the ' + ce + ' meanings are right.',
+             '以下の' + e + 'の項目に付けた' + cj + 'の意味と説明はコンピュータの助けを借りて書いたもので、いつでも訂正を歓迎します。' + e + 'の聖書本文は変えません。聖句については、' + cj + 'の意味が正しいかどうかを見てください。'],
       howTitle: ['How to review this course', 'このコースの確認のしかた'],
       how1: ['Open an item below. Read the ' + e + ' and the ' + ce + ' meaning a learner is shown.', '下の項目を開き、' + e + 'と、学ぶ人に示す' + cj + 'の意味を読んでください。'],
       how2: ['Mark the ' + ce + ' Natural, Understandable but stiff, or Wrong, and write what you would say instead.', cj + 'について「自然」「分かるが硬い」「間違い」のどれかを選び、どう言い換えるかを書いてください。'],
@@ -236,7 +236,7 @@ __COMMON__
       var c = co(it);
       if (c && !seen[it.lang]) {  /* above a course's items: that it is a draft, in English or Japanese and in its own language, how to review it, and its credit */
         seen[it.lang] = 1;
-        h += (where ? '</ul>' : '') + '<div class="ows-draft" role="note" id="lc-' + (it.lang === 'ur' ? 'urdu' : esc(it.lang)) + '"><p data-urflag>' + C.stateLabel('draft') + ' ' + CT('noReader', c) + '</p><p>' + CT('note', c) + '</p>' +
+        h += (where ? '</ul>' : '') + '<div class="ows-draft" role="note" id="lc-' + (it.lang === 'ur' ? 'urdu' : esc(it.lang)) + '"><p data-urflag>' + C.stateLabel(c.state && c.state !== 'draft' ? c.state : 'draft') + ' ' + CT('noReader', c) + '</p><p>' + CT('note', c) + '</p>' +
           (c.draft_note && c.draft_note.own ? '<p lang="' + esc((c.check_language || c.language).code) + '" data-own>' + esc(c.draft_note.own) + '</p>' : '') +
           '<h3>' + CT('howTitle', c) + '</h3><ol><li>' + CT('how1', c) + '</li><li>' + CT('how2', c) + '</li><li>' + CT('how3', c) + '</li><li>' + CT('how4', c) + '</li></ol>' +
           (only ? '' : '<p><a href="./?course=' + esc(it.lang) + '">' + CT('onlyLink', c) + '</a></p>') + creditLine(c) + '</div>';

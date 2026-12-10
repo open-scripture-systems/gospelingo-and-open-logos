@@ -443,6 +443,16 @@ class TestPairs(unittest.TestCase):
             self.assertIn('code', c['for'], code)
             self.assertIn('en', c['check_language']['name'], code)
 
+    def test_english_for_japanese_speakers_is_not_a_draft(self):
+        # Kentaro, 2026-12-10: anything in Japanese is not a draft, except the dialects; the Japanese meanings are open to correction
+        en = learn_pack.build()['courses'].get('en')
+        if not en:
+            self.skipTest('a build without the English course')
+        self.assertEqual(en['state'], 'open')
+        self.assertFalse([i['id'] for i in en['items'] if i['state'] == 'draft'])
+        self.assertFalse([L['id'] for L in en['speaking'] if L['state'] == 'draft'])
+        self.assertNotIn('draft', json.dumps(en['draft_note']).lower())
+
     def test_the_learner_lands_on_a_course_for_their_language(self):
         # after "I speak 日本語" reloads the page, the course picked is one taught in Japanese (English), not the saved Japanese course
         self.assertIn('function fitLang()', APP)
@@ -512,7 +522,7 @@ class TestOpenCourses(unittest.TestCase):
         self.assertTrue(all(p['id'].startswith('es:') and p['state'] == 'draft' for p in es[0]['phrases']))
         self.assertEqual(self.C['zh']['speaking'], [])  # none yet, and the app says "not made yet"
         self.assertIn("if (UR && h === 'speaking' && !DATA.speaking.length) return notMade('speaking', 'speak');", APP)
-        self.assertIn("(UR ? urFlag() + '<div class=\"ows-draft\" role=\"note\"><p>' + CT('draftSpeak') + '</p>' + ownNote() + '</div>' : '')", APP)
+        self.assertIn("(UR ? urFlag() + draftBox('draftSpeak') : '')", APP)
         zh = self.C['zh']  # traditional characters: the 1919 text as Wikisource prints it, token for token beside the simplified one
         self.assertIn('hant', [sc['id'] for sc in zh['scripts']])
         for v in zh['verses']:
@@ -549,12 +559,13 @@ class TestOpenCourses(unittest.TestCase):
             self.assertFalse([w['text'] for w in self.C[code]['words'] if re.search('[,.%s%s%s]' % (chr(0xFF0C), chr(0x3002), chr(0x3000)), w['text'])])
 
     def test_every_screen_of_a_draft_course_says_so(self):
-        for needle in ("' (' + T('draftWord') + ')</b> ' + C.stateLabel('draft')",   # the name in the language choice carries "(draft)"
+        for needle in ("(c.state === 'draft' ? ' (' + T('draftWord') + ')' : '') + '</b> ' + C.stateLabel(c.state === 'draft' ? 'draft' : c.state)",   # the name in the language choice carries "(draft)"
                        "function ownNote(c) {", "data-own>' + esc(o) + '</p>'",       # the draft line in the course's own language
                        "'<p><a class=\"lr-link\" href=\"./check/?course=' + esc(code) + '\">' + CT('howReview', c) + '</a></p>'",  # the way to the review page
-                       "CT('draft') + '</p>' + ownNote() + '</div>"):
+                       "draftBox('draft')"):
             self.assertIn(needle, APP, needle)
-        self.assertEqual(APP.count("CT('draft') + '</p>' + ownNote() + '</div>"), 4)  # the home, the unit list, the credit page, the card course's Reading page
+        self.assertEqual(APP.count("draftBox('draft')"), 4)  # the home, the unit list, the credit page, the card course's Reading page
+        self.assertIn("function draftBox(k) { return DRAFTC ? '<div class=\"ows-draft\" role=\"note\"><p>' + CT(k) + '</p>' + ownNote() + '</div>'", APP)
         for needle in ("var only = (/[?&]course=([a-z]{2,3})\\b/.exec(location.search) || [])[1];", "CT('howTitle', c)", "data-own>' + esc(c.draft_note.own)", "function risk(it)"):
             self.assertIn(needle, CHECK, needle)
         for page, words in ((read('frontends', 'home', 'sources.html'), ('Reina-Valera 1909', 'Chinese Union Version', 'machine draft that no native Spanish speaker has checked', 'machine draft that no native Chinese speaker has checked')),
@@ -597,19 +608,19 @@ class TestUrduSaysWhatItIs(unittest.TestCase):
         self.assertIn("CT('noReader')", flag)
         views = {  # the view, and the line of the app that draws its top
             'every lesson step': "(st.again ? T('again') : T('step') + ' ' + k + ' ' + T('of') + ' ' + TOTAL) + '</p>' + (UR ? urFlag() : '') +",
-            'under every lesson step': "C.stateLabel(jo(c.state)) + (UR ? ' <span class=\"lr-muted\">' + CT('noReader') + '</span>' : '')",
-            'the unit list': "h += urFlag() + '<div class=\"ows-draft\" role=\"note\"><p>' + CT('draft')",
+            'under every lesson step': "C.stateLabel(jo(c.state)) + (DRAFTC ? ' <span class=\"lr-muted\">' + CT('noReader') + '</span>' : '')",
+            'the unit list': "h += urFlag() + draftBox('draft')",
             'the end of a lesson with words': "T('youCanWords') + '</h2>' + urFlag()",
             'the end of the unit': "T('youCanRead') + '</h2>' + urFlag()",
             'the home': "T('tracks') + '</h2>' + (UR ? urFlag() : '')",
             'a track that is not made': "T(name) + '</h2>' + urFlag()",
             'the credit page': "T('creditTitle') + '</h2>' + urFlag()",
-            'every other course in the language choice': "' (' + T('draftWord') + ')</b> ' + C.stateLabel('draft') + '<span class=\"lr-small\">' + CT('tag', c)",
-            'under the language choice when such a course is picked': "<p class=\"lr-urflag\" data-urflag>' + C.stateLabel('draft') + ' <span id=\"lr-urpick\">' + (u0 ? CT('pick', u0) : '')",
+            'every other course in the language choice': "(c.state === 'draft' ? ' (' + T('draftWord') + ')' : '') + '</b> ' + C.stateLabel(c.state === 'draft' ? 'draft' : c.state) + '<span class=\"lr-small\">' + CT('tag', c)",
+            'under the language choice when such a course is picked': "<p class=\"lr-urflag\" data-urflag><span id=\"lr-urstate\">' + C.stateLabel(u0 ? u0.state : 'draft') + '</span> <span id=\"lr-urpick\">' + (u0 ? CT('pick', u0) : '')",
         }
         for view, code in views.items():
             self.assertEqual(APP.count(code), 1, view)
-        for view, code in (('above the Urdu items of the verifier page', "\"><p data-urflag>' + C.stateLabel('draft') + ' ' + CT('noReader', c)"),
+        for view, code in (('above the Urdu items of the verifier page', "\"><p data-urflag>' + C.stateLabel(c.state && c.state !== 'draft' ? c.state : 'draft') + ' ' + CT('noReader', c)"),
                            ('every Urdu item of the verifier page', "(ur ? '<p class=\"lr-small\" data-urflag>' + C.stateLabel(it.state) + ' <b>' + CT('noReader', UD)"),
                            ('the row of every item', "<summary>' + C.stateLabel(it.state)")):
             self.assertEqual(CHECK.count(code), 1, view)
@@ -775,7 +786,7 @@ class TestUrdu(unittest.TestCase):
         self.assertEqual(d['urdu'], self.U)
         c = json.loads(re.search(r'<script id="lc-data" type="application/json">(.*?)</script>', learn_pack.fill(CHECK, 'check', urdu=True), flags=re.S).group(1).replace('<\\/', '</'))
         self.assertEqual(c['items'][len(DATA['items']):len(DATA['items']) + len(self.U['items'])], self.U['items'])  # the verifier page lists the Urdu items too, first among the other courses
-        self.assertEqual(set(c['urdu']), {'language', 'for', 'check_language', 'bible', 'roman', 'draft_note', 'safety'})
+        self.assertEqual(set(c['urdu']), {'language', 'for', 'check_language', 'state', 'bible', 'roman', 'draft_note', 'safety'})
         self.assertIs(c['urdu']['safety'], True)  # the safety note stays above every way to send an Urdu item
         self.assertEqual(c['courses']['ur'], c['urdu'])
         self.assertEqual((self.U['language']['code'], self.U['language']['direction'], self.U['language']['speech']), ('ur', 'rtl', 'ur-PK'))
@@ -789,7 +800,7 @@ class TestUrdu(unittest.TestCase):
         tokens = read('design', 'tokens.css')
         self.assertIn('--urdu-naskh: "Noto Naskh Arabic"', tokens)
         self.assertNotIn('Nastaliq', tokens.split('--urdu-naskh:')[1].split(';')[0])
-        for needle in ("' lang=\"' + CODE + '\" dir=\"' + (RTL ? 'rtl' : 'ltr') + '\"'", "T('naskh')", "(rtl() ? ' dir=\"rtl\"' : '')", "notMade('speaking', 'speak')", "notMade('translating', 'trans')", "T('notMeasuredYet')", "CT('noReader')", "CT('draft')"):
+        for needle in ("' lang=\"' + CODE + '\" dir=\"' + (RTL ? 'rtl' : 'ltr') + '\"'", "T('naskh')", "(rtl() ? ' dir=\"rtl\"' : '')", "notMade('speaking', 'speak')", "notMade('translating', 'trans')", "T('notMeasuredYet')", "CT('noReader')", "draftBox('draft')"):
             self.assertIn(needle, APP, needle)
         self.assertNotIn("classList.add('lr-ur')", APP)  # the class of Urdu text is never put on the page itself: it would turn the whole page right to left
         for needle in ('family=Noto+Nastaliq+Urdu', 'family=Noto+Naskh+Arabic', 'media="print"'):
