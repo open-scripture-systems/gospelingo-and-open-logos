@@ -71,7 +71,7 @@ with a "checked by" name), one panel (about 300 lines of JavaScript), strings in
   built by joining parts would read ひとりこ; the word is read ひとりご (measured, this checkout:
   `data/raw/jpn-kougo/jpn-kougo.osis.xml`). The verse text is never changed (moral rights,
   `research/japanese-phase-2-plan.md`, Risks). The card's word readings are a separate hand-checked field.
-- **Alignment is a machine draft.** 7,955 verses; 72.9% of Greek words linked; no link checked by a person
+- **Alignment is a draft.** 7,955 verses; 72.9% of Greek words linked; no link checked by a person
   (`research/japanese-strongs-plan.md`, lines 7 and 51). Its pieces are also not learner pieces: John 3:16 splits
   ひとり and 子 into two links, and Matthew 6:9 links 御名 to two Greek words (measured, this checkout:
   `data/kougo-align/kougo-nt-alignment.jsonl`). So version 1 uses it only as a draft for a person to correct.

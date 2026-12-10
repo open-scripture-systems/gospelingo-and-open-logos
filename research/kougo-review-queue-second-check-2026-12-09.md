@@ -1,7 +1,7 @@
 # Kougo-yaku review queue: machine second check (2026-12-09)
 
 The queue in `data/kougo-align/flags.json` lists draft links that most need a person: Greek articles (G3588) and
-Japanese that is only a particle. This note is a second machine read of that queue against
+Japanese that is only a particle. This note is a second read of that queue against
 `research/kougo-alignment-guidelines.md`. It is not a reviewer verdict: a link counts as checked only when a named
 reader of the Greek marks it on a review sheet.
 
