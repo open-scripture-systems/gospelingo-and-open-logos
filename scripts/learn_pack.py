@@ -67,7 +67,9 @@ KOUGO_OFF = {'en': '口語訳 (Kougo-yaku, 1955): coming back once its readings 
 OPEN_UNITS = [os.path.join(ROOT, 'frontends', 'learn', n) for n in ('spanish-unit1.json', 'chinese-unit1.json')]
 OPEN_CHANGES = {'en': 'Shown here with changes of ours: cut into pieces, and with a say-it line made by a computer.', 'ja': '私たちによる変更があります：区切りに分け、コンピュータで作った発音の行を添えています。'}
 SPEAKING_PACKS = {'es': os.path.join(ROOT, 'lessons', 'gospel-spanish', 'pack.json')}  # a course's Speaking lessons, where a lesson pack exists (a draft)
-SAFETY = ('ur', 'zh')  # the verifier page shows the safety note above every way to send for these languages
+SAFETY = ('ur', 'zh')
+# The source language of a course ("I speak"; LibreLingo's "For speakers of"): the language of its meanings, hints and feedback.
+ENGLISH = {'code': 'en', 'name': {'en': 'English', 'ja': '英語', 'own': 'English'}}  # the verifier page shows the safety note above every way to send for these languages
 URDU_STOP = chr(0x06D4)  # the Urdu full stop, taken off a word that ends its verse
 
 # Reading, unit 1: the Gospel in four verses, in this order. "why" is the one line under the lesson name; "pray" is the
@@ -353,7 +355,8 @@ def script_course(U, text_of, short, full, licence, licence_url, alt_of=None):
     assert used == set(words), set(words) - used
     b = U['bible']
     return {
-        'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')}, 'state': st,
+        'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')}, 'for': U.get('for', ENGLISH), 'state': st,
+        'check_language': U.get('check_language') or {k: lang[k] for k in ('code', 'name')},
         'bible': {'version': b['version'], 'credit': short, 'full': full, 'licence': licence, 'licence_url': licence_url, 'changes': b['changes']},
         'bibles': [{'id': b['id'], 'name': {'en': b['version'], 'ja': b['version']}, 'year': b['year'], 'ready': True, 'note': b['note']}], 'bible_note': b['others'],
         'roman': U.get('roman') or {'name': {'en': 'say-it', 'ja': '発音の目安'}, 'note': U['pron_note'], 'rules': []}, 'join': tokens_of('', 'words')[1] if mode != 'chars' else '',
@@ -527,7 +530,7 @@ def build(verses=True, urdu=None, kougo=None):
         bibles = [dict(b, note=KOUGO_OFF, year='') if b['id'] == 'kougo' else b for b in bibles]  # the line gives the year
     out = {
         'name': NAME, 'name_ja': NAME_JA, 'old_key': 'ows-' + pack['id'],
-        'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')},
+        'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')}, 'for': ENGLISH,
         'bible': dict({'version': bible.get('version', ''), 'credit': bible.get('credit')}, id='kougo') if verses else None,
         'bibles': bibles, 'verses': out_verses, 'reading': reading, 'speaking': speaking, 'conversations': conversations,
         'measures': measures(), 'items': items,
@@ -557,7 +560,7 @@ def fill(s, page='app', verses=True, urdu=None):
         data['courses'] = {}
         for code, course in cs.items():  # each course's items after the Japanese ones, marked with their language, and the credit of its text
             data['items'] = data['items'] + course['items']
-            data['courses'][code] = {k: course[k] for k in ('language', 'bible', 'roman', 'draft_note', 'safety')}
+            data['courses'][code] = {k: course[k] for k in ('language', 'for', 'check_language', 'bible', 'roman', 'draft_note', 'safety')}
         if 'ur' in cs:
             data['urdu'] = data['courses']['ur']
         # after every course: the review sets, each shown only on its own address (?set=ui, ?set=nagoya, ?set=mikawa)
