@@ -1,6 +1,6 @@
 # Kougo-yaku alignment: Greek content words with no link (2026-12-09)
 
-**A machine read by the K5 M1 Air oss-content lane. Not a reviewer verdict: a link counts as checked only when a named
+**Not a reviewer verdict: a link counts as checked only when a named
 reader of the Greek marks it on a review sheet.**
 
 ## Why this class
