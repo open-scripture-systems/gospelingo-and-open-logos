@@ -49,6 +49,13 @@ h1, h2 { font-family: var(--display) !important; font-weight: 650 !important; le
 h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important; }
 .panel, .box, .text, .words, .card, .cond { border-radius: 24px !important; }
 .label, .eyebrow, th { font-family: var(--a2-ui) !important; }
+/* Contact line in every footer (design/components.md, Contact line): selectable address, copy button, no mailto */
+.ows-contact { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); }
+.ows-mail { font-family: var(--mono); user-select: all; overflow-wrap: anywhere; }
+.ows-copy { font: 600 var(--fs-sm) var(--font-ui); color: var(--ink); background: var(--sheet); border: 1px solid var(--field-line);
+  border-radius: var(--r-pill); min-height: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; }
+.ows-copy:hover { background: var(--accent-soft); }
+.ows-copy:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .a2bar { gap: 8px 16px; align-items: start; max-width: var(--page-max); margin: 12px auto 0;
   padding-block: 10px; padding-left: var(--gutter); padding-right: var(--gutter-r); font: 500 14px var(--font-ui); }
 .a2links { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; flex: 1 1 auto; min-width: 0; min-height: var(--tap); }
@@ -324,9 +331,10 @@ TEXT_JS = """<script>
 """
 FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
         + '<p class="a2foot">We are always open to correction and feedback on everything here.</p>'
+        + '<p class="a2foot">' + site_parts.CONTACT + '</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
         + '<div class="a2foot">' + site_parts.SOCIAL + '</div>'  # where else to find the group: the two marks, on every page
-        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>{by}</span></p></footer>\n')
+        + '<p class="a2foot a2by">' + site_parts.brand_mark('{home}', 40) + '<span>{by}</span></p></footer>\n' + site_parts.CONTACT_JS.replace('{', '{{').replace('}', '}}'))  # FOOT is a format string
 
 
 def by_line(folder):
@@ -578,6 +586,7 @@ def main():
             s = s.replace('__FORM__', ('<a class="formgo form-en" href="%s">Open the form</a>'
                                        '<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % tuple(html.escape(u) for u in form)) if all(form) else
                           '<p class="soon">The form is not open yet. Please come back soon.</p>')
+        s = s.replace('__CONTACT__', site_parts.CONTACT)  # the named contact, where a page asks for it (read/, join/)
         home = '../' * (folder.count('/') + 1) if folder else './'  # the Lab's project pages are two folders down
         i = s.index('<div class="wrap">')
         s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS +
@@ -609,7 +618,7 @@ def main():
             shutil.copy(os.path.join(F, 'vendor', 'ts-fsrs', 'LICENSE'), os.path.join(SITE, folder, 'fsrs.LICENSE.txt'))
     # The sources and updates pages are plain HTML with no data, built with the same head and footer
     for plain in ('sources', 'updates'):
-        s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read()
+        s = open(os.path.join(F, 'home', plain + '.html'), encoding='utf8').read().replace('__CONTACT__', site_parts.CONTACT)
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(plain, title)[0])
         i = s.index('<div class="wrap">')

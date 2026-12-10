@@ -470,9 +470,20 @@ DESCRIBE_JA = {
     'sources': 'みことば工房が使っているすべてのデータと、そのライセンス、加えた変更の一覧です。',
     'jpnm-review': '日本語のフリーダム・バイブル（jpnm）マルコ1章への訂正案を、ビザンチン本文のギリシア語と単語ごとに照らし合わせたページです。日本語を母語とする人が確かめた行だけを載せています。eBible.org の編集者に向けた英語のページです。',
 }
-NO_DATA = 'This site collects no data about you: no accounts, no cookies, no analytics.'
-NO_DATA_JA = 'このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。'
-NO_DATA_P = '<p class="a2foot ows-nodata">' + NO_DATA + '</p>\n'
+NO_DATA = 'No accounts, no cookies, no analytics.'
+NO_DATA_JA = 'アカウントも、クッキーも、アクセス解析もありません。'
+NO_DATA_P = '<p class="a2foot ows-nodata">' + NO_DATA + ' <a href="{home}sources/#privacy">What a form keeps</a></p>\n'
+# The named contact (Kentaro, 2026-12-10): a name, a role and the group's address, shown as text a reader can select or
+# copy; no mailto (a mailto link only works where a mail app is set up, and it hands the address to crawlers as a link).
+CONTACT_NAME = 'Kentaro Vadney'
+CONTACT_EMAIL = 'openscripturesystems@gmail.com'
+CONTACT = ('<span class="ows-contact"><span>Contact: Kentaro Vadney, volunteer, Open Scripture Systems</span> '
+           '<span class="ows-mail" translate="no">' + CONTACT_EMAIL + '</span> '
+           '<button type="button" class="ows-copy" data-copy="' + CONTACT_EMAIL + '">Copy</button></span>')
+CONTACT_JS = ('<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;'
+              'function done(t){b.textContent=t;setTimeout(function(){b.textContent="Copy"},2000)}'
+              'if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function(){done("Copied")},function(){done("Select the address to copy it")});'
+              'else done("Select the address to copy it")});</script>\n')
 
 
 def titles(folder, page_title):

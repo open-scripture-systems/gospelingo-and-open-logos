@@ -501,7 +501,7 @@
   "Show": "表示",
   "A free study aid from open data. People, places, descriptions and relations: STEPBible TIPNR (CC BY 4.0, Tyndale House Cambridge). Mentions are words in the NA28 Greek text tagged with that individual in STEPBible TAGNT, so \"he\" and \"him\" are not counted, and a name used for more than one person is counted for the right one where STEPBible has told them apart. The place plot shows relative positions from TIPNR's coordinates; it is not a map. Not affiliated with any Bible software company.": "オープンデータで作った無料の学習用ツールです。人物、場所、説明、関係：STEPBible TIPNR（CC BY 4.0、Tyndale House Cambridge）。説明は英語です。言及箇所は、NA28 ギリシア語本文の語のうち、STEPBible TAGNT でその人物や場所のタグが付いたものです。そのため he や him は数えません。同じ名前の人が複数いる場合は、STEPBible が区別しているかぎり、正しい人に数えています。場所の図は TIPNR の座標による相対的な位置で、地図ではありません。どの聖書ソフト会社とも関係ありません。",
   "We are always open to correction and feedback on everything here.": "ここにあるすべてについて、いつでも訂正とご意見を歓迎します。",
-  "This site collects no data about you: no accounts, no cookies, no analytics.": "このサイトは利用者のデータを集めません。アカウントも、クッキーも、アクセス解析もありません。",
+  "No accounts, no cookies, no analytics.": "アカウントも、クッキーも、アクセス解析もありません。",
   "This tool needs JavaScript turned on. このツールには JavaScript が必要です。": "このツールには JavaScript が必要です。",
   "Public domain in Japan: the Japan Bible Society states that the copyright term of the 1955 edition has ended. In the United States it may still be protected until about 2049 (New Testament) and 2050 (Old Testament), under the rule that restored copyright in works from other countries. The Japan Bible Society would hold any such right. A request to remove this text from Japanese Wikisource for that reason has been open since 2023 and is not decided. If the rights holder asks, this site will remove the text. This is not legal advice.": "日本では著作権の保護期間が終了しています（日本聖書協会の説明による）。米国では、外国の著作物の著作権を回復させる規定により、新約は2049年ごろ、旧約は2050年ごろまで保護されている可能性があります。その場合、権利を持つのは日本聖書協会です。同じ理由による日本語版ウィキソースの削除依頼は、2023年から結論が出ていません。権利者から求めがあれば、このサイトはこの本文を取り下げます。これは法律上の助言ではありません。",
   "A Japanese comparison text, used in Freedom Bible Review and as the Japanese reading text of the Study Workspace. Shown as it is, with nothing changed. The file is titled the 1954/1955 edition and reads as the original wording, but it has not yet been compared line by line with the Japan Bible Society's list of later corrections.": "日本語の比較用の本文で、フリーダム・バイブルの訂正案と、スタディ・ワークスペースの日本語本文に使っています。手を加えずにそのまま載せています。ファイルは「1954/1955年版」と題され、元の本文と思われる言い回しですが、日本聖書協会の「聖書語句訂正一覧」とはまだ一行ずつ照合していません。",
@@ -600,7 +600,6 @@
   "whether you agree with the statement of faith above": "上の信仰告白に同意するかどうか",
   "Open the form": "フォームを開く",
   "The form is not open yet. Please come back soon.": "フォームはまだ準備中です。もうしばらくお待ちください。",
-  "The form is a Google Form, so Google receives your answers. They are read privately and are not published.": "フォームは Google フォームなので、回答は Google が受け取ります。回答は限られた者だけが読み、公開しません。",
   "We are looking for people who read Japanese, people who read Greek, and designers, to help make open Bible translations and study tools trustworthy and easy to use.": "日本語が読める方、ギリシア語が読める方、そしてデザイナーの方を探しています。自由に使える聖書の翻訳と学びの道具を、信頼でき、使いやすいものにする手伝いです。",
   "If you read Japanese": "日本語が読める方",
   "You do not need Greek. Some Greek helps.": "ギリシア語は必要ありません。少し分かると助かります。",
@@ -802,7 +801,7 @@
   "The home page now starts with our vision and our mission. Vision: a revival in Japan, many people in Japan meeting Jesus through His Word, and churches equipped to lead them. Mission: we build open-licensed software and data for Scripture, together with groups like FaithTech, and connect it with churches and seminaries in Japan. The Word of God Workshop page now opens with what the Workshop is for.": "ホームの最初に、ビジョンとミッションを書きました。ビジョンは、日本のリバイバル。日本の多くの人がみことばを通してイエスに出会い、教会がその人たちを導けるようになることです。ミッションは、FaithTech などの団体と一緒に、オープンライセンスの聖書のソフトウェアとデータを作り、日本の教会と神学校につなげることです。みことば工房のページの最初には、工房が何のためにあるかを書きました。",
   "The home page is shorter and starts with what we are for: free software tools that bring people closer to Jesus, starting with Japan. The projects that were in the Lab are now in the one list of projects, marked as drafts, and each of their pages lists the work made so far. The Japanese Strong's concordance card opens its draft for one word in Word Study.": "ホームを短くし、最初に目的を書きました。人々がイエスにもっと近づくための無料のソフトウェアを、まず日本から作ります。ラボにあった取り組みは、取り組みの一覧に「下書き」と表示してまとめ、それぞれのページに、これまでに作ったものを載せました。日本語のストロング・コンコルダンスのカードからは、語句研究で一語の下書きを開けます。",
   "Open Logos is for seminaries among unreached people groups whose language has no scholarly study tools yet. It brings them seminary-level Bible study like what Logos Bible Software offers in English (the original languages, the culture and the history), built on open scholarly resources, and free. It starts with Japan; Urdu or any other language could be next. It has two parts: the Study Workspace, where you read several texts side by side, and single tools that each do one thing.": "みことば工房は、まだ福音が届いていない民族の中にあり、その言語に学術的な聖書研究の道具がまだない神学校のためのものです。英語で Logos Bible Software が提供しているような神学校レベルの聖書の学び（原語、文化、歴史）を、オープンな学術資料をもとに、無料で届けます。まず日本から始め、次はウルドゥー語でも、ほかのどの言語でもありえます。いくつもの本文を並べて読むスタディ・ワークスペースと、1つのことだけをする単体ツールの、2つの部分があります。",
-  "Everything here is free and under open licences. Today it is built by volunteers, using AI together with each person's skills in language, software and design. In time we hope to be supported by donations, so that this can be a long-term mission: a digital ministry.": "ここにあるものはすべて無料で、オープンライセンスで公開しています。いまはボランティアが、AI と、一人ひとりの言語・ソフトウェア・デザインの力を合わせて作っています。いずれは献金で支えられる形にして、長く続く宣教の働き（デジタル宣教）にしたいと願っています。",
+  "Everything here is free and under open licences. Today it is built by volunteers, each bringing skills in language, software and design. If you'd like to contribute financially, let's talk.": "ここにあるものはすべて無料で、オープンなライセンスです。いまはボランティアが、言語、ソフトウェア、デザインの力を持ち寄って作っています。資金面で協力したいと思われた方は、ぜひお話ししましょう。",
   "We share what we find and what we make with those who build Bible software in the U.S., and we want to connect them with churches in Japan and Japanese churches in the U.S.": "見つけたことと作ったものは、アメリカで聖書ソフトウェアを作る人たちと分かち合います。そして、その人たちと、日本の教会、アメリカにある日本語教会をつなぎたいと願っています。",
   "See our projects": "取り組みを見る",
   "Other ways to help": "ほかの関わり方",
@@ -965,7 +964,15 @@
   "Show the verses with this meaning": "この意味で使われている節を見る",
   "Hide the verses": "節を隠す",
   "In Word Study and Hebrew Word Study, each sense in the Senses box now opens the list of verses where the word carries that meaning, from the UBS dictionaries.": "Word Study と Hebrew Word Study の「語義」欄で、意味ごとに、その意味で使われている節の一覧を開けるようになりました。UBS の辞書によるものです。",
-  "Tap a slice to list the verses where the Kougo-yaku renders this word that way.": "輪の一部を押すと、口語訳がその訳し方をしている節が出ます。"
+  "Tap a slice to list the verses where the Kougo-yaku renders this word that way.": "輪の一部を押すと、口語訳がその訳し方をしている節が出ます。",
+  "Contact: Kentaro Vadney, volunteer, Open Scripture Systems": "連絡先：バドニー賢太郎（Open Scripture Systems のボランティア）",
+  "Copy": "コピー",
+  "Select the address to copy it": "アドレスを選んでコピーしてください",
+  "What a form keeps": "フォームで保存するもの",
+  "What you send through a form on this site (the Feedback button, a suggestion or review mark in the learning app, the volunteer form on Join us) goes to a Google Form and its Sheet, which only the Open Scripture Systems team reads. We keep what you typed, with the page and its language, and your email only if you give one. We keep it until you ask us to delete it, or for two years at most. To have it deleted, write to the contact address below. If you are under 18, please ask a parent or guardian before you send anything; we do not knowingly keep anything from children under 13.": "このサイトのフォーム（「ご意見」ボタン、学習アプリの提案や確認、「参加する」のボランティア用フォーム）から送った内容は、Google フォームとそのスプレッドシートに届き、Open Scripture Systems の運営者だけが読みます。保存するのは、入力した内容と、ページとその言語、それにメールアドレスを書いた場合はそのアドレスだけです。削除を頼まれるまで、長くても2年間保存します。削除してほしいときは、下の連絡先に書いてください。18歳未満の方は、送る前に保護者の方に相談してください。13歳未満の子どもの情報を、知りながら保存することはしません。",
+  "The form is a Google Form. Its answers go to a Sheet that only the Open Scripture Systems team reads, and they are not published.": "フォームは Google フォームです。回答は Open Scripture Systems の運営者だけが読むスプレッドシートに届き、公開しません。",
+  "How long we keep them and how to have them deleted": "保存する期間と、削除の頼み方",
+  "Questions before you join?": "参加する前に聞きたいことがありますか。"
  },
  "patterns": [
   [

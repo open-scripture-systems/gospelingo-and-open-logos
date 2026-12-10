@@ -326,3 +326,17 @@ content". Three parts carry that on the home page; use them before writing a par
   black on the light theme and white on the dark one (`--other-mark`), never tinted or altered, and smaller than our own ring. A mark is never shown without its name beside it or an accessible name.
 
 Words that explain stay one step away (`ows-more`, or the Read page), never deleted.
+
+## Contact line
+
+```html
+<span class="ows-contact"><span>Contact: Kentaro Vadney, volunteer, Open Scripture Systems</span>
+  <span class="ows-mail" translate="no">openscripturesystems@gmail.com</span>
+  <button type="button" class="ows-copy" data-copy="openscripturesystems@gmail.com">Copy</button></span>
+```
+
+In every footer, and on Join us, Read and the privacy note on Sources (`site_parts.CONTACT`; write `__CONTACT__` in a
+page and the build fills it in). The address is text a reader can select, and the button copies it (`site_parts.CONTACT_JS`
+says "Copied", or asks the reader to select it where the browser does not allow copying). Never a mailto link. Its styles
+are in the shared chrome (`CHROME_CSS` in `scripts/build_site.py`), so tool pages that do not load components.css have them too.
+

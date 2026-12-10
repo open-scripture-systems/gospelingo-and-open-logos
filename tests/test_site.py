@@ -511,12 +511,19 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('<header', s, folder)  # a header inside the main region reads as a second banner
 
     def test_every_page_has_the_larger_text_button_and_no_maker_credit(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+        import site_parts
         for folder in GROUP + TOOLS + ['sources']:
             s = page(folder)
             self.assertEqual(s.count('class="owsbig-btn" data-ows-control="big" aria-pressed="false">'), 1, folder)  # design/components.md
             self.assertIn("localStorage.getItem('ows-text')", s, folder)
+            # the one place a person is named is the contact line (Kentaro, 2026-12-10), once per page, never a maker credit
+            self.assertEqual(s.count(site_parts.CONTACT), 1 + (folder in ('join', 'read', 'sources')), folder)
+            self.assertNotIn('mailto:', s, folder)
+            rest = s.replace(site_parts.CONTACT, '')
             for credit in ('Made by', 'Acts 2 Network', 'Acts2 Network', 'Compiled by', 'Kentaro'):
-                self.assertNotIn(credit, s, (folder, credit))
+                self.assertNotIn(credit, rest, (folder, credit))
         self.assertIn('whether you turned on Larger text, on your device only', page('sources'))
 
     def test_japanese_strings_match_the_pages(self):
