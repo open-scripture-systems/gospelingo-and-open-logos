@@ -35,7 +35,7 @@ class SiteTests(unittest.TestCase):
             self.assertIn('href="%s"' % href, body, href)
         self.assertGreater(body.rindex('href="./read/"'), body.index('id="find"'))  # at its end it offers Read
         # each project is shown by its mark (the ring with a G, the ring with an O), large, and the mark is a way into the same link
-        for letter, href, name in (('g', './learn/', 'Gospelingo'), ('o', './workshop/', 'Open Logos')):
+        for letter, href, name in (('g', './learn/', 'Gospelingo'), ('o', './workshop/', 'Open Word')):
             self.assertIn('<a class="plogo" href="%s" tabindex="-1" aria-hidden="true">' % href, body)
             self.assertIn('<img src="./brand/mark-%s.svg" width="128" height="128" alt=""' % letter, body)
             self.assertIn('<h3><a href="%s">%s</a>' % (href, name), body)
@@ -96,7 +96,7 @@ class SiteTests(unittest.TestCase):
         self.assertLess(body.index('>Vision<'), body.index('>Mission<'))  # vision first, then mission
         self.assertIn('<a href="https://faithtech.com">FaithTech</a>', body)
         self.assertNotIn('Our vision: to bring to Japan', body)  # that paragraph is the Workshop's intro now
-        self.assertIn('Open Logos is for seminaries among unreached people groups', shelf)
+        self.assertIn('Open Word is for seminaries among unreached people groups', shelf)
         self.assertLess(body.index(first), body.index('class="ows-btn'))  # the statement comes before any button
         self.assertEqual(body.count('class="ows-statement"'), 1)
         self.assertEqual(body.count('<li class="ows-card">'), 6)  # with Gospel Japanese (2026-12-01)
@@ -120,14 +120,15 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="form"', page('join'))
         for word in ('partner', 'Advised by', 'advisor', 'Michael'):
             self.assertNotIn(word, body, word)
-        # 2026-12-07: the product is named Open Logos. "Logos for Japan" would read as a second name, so it is gone, and the
-        # line that says we are not that company stands near the name, on the long page and on the product's own page
+        # 2026-12-10: LOGOS is Faithlife's trademark, so the product is Open Word (みんなのみことば in Japanese). The
+        # not-affiliated line is no longer by the name; one plain line on the sources page says it
         for s in (home, shelf):
             self.assertNotIn('Logos for Japan', s)
-            self.assertIn('not affiliated with Logos Bible Software or Faithlife', s)
+            self.assertNotIn('Open Logos is not affiliated', s)
             self.assertNotIn('Word of God Workshop</a>', s)
-        self.assertIn('<h1>Open Logos</h1>', shelf)
-        self.assertIn('Formerly Word of God Workshop, and before that Open Word Study.', shelf)
+        self.assertIn('<h1>Open Word</h1>', shelf)
+        self.assertIn('Formerly Open Logos, Word of God Workshop and Open Word Study.', shelf)
+        self.assertIn('A free, open source alternative to Logos Bible Software. Not affiliated with Faithlife.', page('sources'))
 
     def test_revival_page_gives_a_source_for_each_claim_and_says_its_limits(self):
         s = page('revival')
@@ -285,13 +286,13 @@ class SiteTests(unittest.TestCase):
     def test_ja_paths_carry_a_japanese_link_preview(self):
         # link previews (LINE, X) do not run scripts, so the /ja/ path itself names the page in Japanese
         s = open(os.path.join(SITE, 'ja', 'reader', 'index.html'), encoding='utf8').read()
-        self.assertIn('<title>逐語対訳リーダー | みことば工房</title>', s)
+        self.assertIn('<title>逐語対訳リーダー | みんなのみことば</title>', s)
         self.assertIn('<meta property="og:locale" content="ja_JP">', s)
         self.assertIn('<meta property="og:url" content="https://open-scripture-systems.github.io/ja/reader/">', s)
         self.assertIn('og-image.png', s)
         self.assertIn('<meta name="twitter:card" content="summary_large_image">', s)
         home = open(os.path.join(SITE, 'ja', 'index.html'), encoding='utf8').read()
-        self.assertIn('<title>Open Scripture Systems | どの言語の人にも、聖書を開く</title>', home)
+        self.assertIn('<title>みことば工房 | どの言語の人にも、聖書を開く</title>', home)
         self.assertIn('<meta property="og:url" content="https://open-scripture-systems.github.io/ja/">', home)
 
     def test_demo_videos_are_off_the_site_while_held(self):
@@ -306,7 +307,7 @@ class SiteTests(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(SITE, 'demo')))
 
     def test_home_demo_videos_never_autoplay_and_files_exist(self):
-        s = page('workshop')  # the videos sit on the Open Logos page; the site root is the group home
+        s = page('workshop')  # the videos sit on the Open Word page; the site root is the group home
         import sys
         sys.path.insert(0, os.path.join(ROOT, 'scripts'))
         import site_parts
@@ -394,7 +395,7 @@ class SiteTests(unittest.TestCase):
         for folder in ('', 'join', 'why', 'languages'):
             self.assertEqual(by(folder), 'Open Scripture Systems', folder)
         for folder in ('reader', 'word-study', 'workshop', 'sources'):
-            self.assertEqual(by(folder), 'Open Logos (みことば工房), by Open Scripture Systems', folder)
+            self.assertEqual(by(folder), 'Open Word, by Open Scripture Systems', folder)
 
     def test_footer_links_to_the_html_sources_page(self):
         for t in TOOLS:
@@ -554,11 +555,11 @@ class SiteTests(unittest.TestCase):
         # its own address, a link card and a Japanese name, like every other page
         self.assertIn('<link rel="canonical" href="https://open-scripture-systems.github.io/jpnm-review/">', s)
         self.assertIn('<meta property="og:title" content="Freedom Bible Review | Open Scripture Systems">', s)
-        self.assertIn('フリーダム・バイブルの訂正案 | Open Scripture Systems', s)
+        self.assertIn('フリーダム・バイブルの訂正案 | みことば工房', s)
         self.assertLess(s.index('owsja'), s.index('<!-- ows-seo -->'))  # the language is set before the Japanese title swap runs
         self.assertIn('.a2bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;max-width:var(--page-max)', s)  # header as wide as on every page
         ja = open(os.path.join(SITE, 'ja', 'jpnm-review', 'index.html'), encoding='utf8').read()
-        self.assertIn('<title>フリーダム・バイブルの訂正案 | Open Scripture Systems</title>', ja)
+        self.assertIn('<title>フリーダム・バイブルの訂正案 | みことば工房</title>', ja)
 
     def test_every_static_link_and_asset_resolves(self):
         from html.parser import HTMLParser
@@ -694,7 +695,7 @@ class LatinSearchTests(unittest.TestCase):
             self.assertEqual(s.count('<link rel="canonical" href="%s">' % url), 1, folder)
             self.assertIn('hreflang="ja" href="%s?lang=ja"' % url, s, folder)
             self.assertIn('application/ld+json', s, folder)
-            self.assertIn({'': 'Open Scripture Systems | ', 'workshop': 'Open Logos | ', 'join': ' | Open Scripture Systems'}.get(folder, ' | Open Logos'), re.search(r'<title>(.*?)</title>', s).group(1), folder)
+            self.assertIn({'': 'Open Scripture Systems | ', 'workshop': 'Open Word | ', 'join': ' | Open Scripture Systems'}.get(folder, ' | Open Word'), re.search(r'<title>(.*?)</title>', s).group(1), folder)
             if folder != 'workspace':  # its description depends on the build (which Japanese text, draft links or not)
                 self.assertIn(site_parts.DESCRIBE_JA[folder], s, folder)
             self.assertNotIn('noindex', s, folder)
