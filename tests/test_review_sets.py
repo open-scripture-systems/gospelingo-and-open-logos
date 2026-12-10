@@ -26,7 +26,14 @@ class TestReviewSets(unittest.TestCase):
         self.assertTrue(line('Back', '戻る' + chr(0x2014)))
 
     def test_dialect_sets_read_the_hand_over_and_refuse_a_withheld_run(self):
+        self.assertEqual(set(review_sets.RUNS), {'nagoya', 'mikawa', 'osaka'})
+        shown = review_sets.sets()[1]
         for name in review_sets.RUNS:
+            self.assertEqual(name in shown, not review_sets.withheld(name), name)  # a withheld run is left out of the page
+            if review_sets.withheld(name):
+                with self.assertRaises(AssertionError):
+                    review_sets.dialect_items(name)
+                continue
             items, info = review_sets.dialect_items(name)
             verses = [i for i in items if i['kind'] == 'dialect']
             self.assertEqual(len(verses), 8)

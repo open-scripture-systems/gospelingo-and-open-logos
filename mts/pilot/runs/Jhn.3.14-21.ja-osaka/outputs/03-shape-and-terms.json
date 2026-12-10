@@ -1,0 +1,252 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "ἔρχομαι stands 3 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S2",
+   "ref": "Jhn.3.14",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "οὕτω, οὕτως stands 2 times; the draft renders it: not said in term_map",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S3",
+   "ref": "Jhn.3.15",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 linking words in the Greek, 0 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S4",
+   "ref": "Jhn.3.16",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "4 linking words in the Greek, 2 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S5",
+   "ref": "Jhn.3.17",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "4 linking words in the Greek, 2 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S6",
+   "ref": "Jhn.3.18",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S7",
+   "ref": "Jhn.3.19",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "5 linking words in the Greek, 2 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S8",
+   "ref": "Jhn.3.20",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "3 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S9",
+   "ref": "Jhn.3.21",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "3 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S10",
+   "ref": "Jhn.3.14",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜なあかん",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S11",
+   "ref": "Jhn.3.15",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜んやなくて",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S12",
+   "ref": "Jhn.3.15",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜ためや",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S13",
+   "ref": "Jhn.3.16",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜んやなくて",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S14",
+   "ref": "Jhn.3.16",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜ためや",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S15",
+   "ref": "Jhn.3.17",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜ためやなくて",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S16",
+   "ref": "Jhn.3.17",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜ためやからや",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S17",
+   "ref": "Jhn.3.17",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "〜ためやからや",
+   "problem": "called sourced, but 'O01, O13' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S18",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "さばかれてるんや",
+   "problem": "called sourced, but 'O10, O02' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S19",
+   "ref": "Jhn.3.18",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜からや",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S20",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "〜からや",
+   "problem": "called sourced, but 'O13, O01' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S21",
+   "ref": "Jhn.3.20",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜からや, 〜ようにや",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S22",
+   "ref": "Jhn.3.20",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "〜からや, 〜ようにや",
+   "problem": "called sourced, but 'O13, O01' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S23",
+   "ref": "Jhn.3.21",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜ようにや",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  }
+ ],
+ "counts": {
+  "key_term_places": 54,
+  "key_term_places_kept": 54,
+  "linking_words": 25,
+  "linking_words_not_found": 14,
+  "added_spans": 4,
+  "characters": 409,
+  "dialect_forms": 25,
+  "dialect_forms_sourced": 19,
+  "dialect_forms_unsure": 6,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 8,
+  "negatives_found_in_draft": 8,
+  "numbers_in_greek": 0,
+  "numbers_found_in_draft": 0,
+  "names_in_greek": 1,
+  "names_found_in_draft": 1
+ }
+}

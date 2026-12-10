@@ -181,7 +181,7 @@ John 3:16-21 is the first passage for a home language, Nagoya speech. What is di
 - **Licence kept open:** the roles that write text get the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. Their dialect file restates single facts, with
   credit, from sources that are not all open (preface P14), so nobody should call a text CC0 before someone who knows licences has looked.
 - **A dialect file** (`dialects/ja-nagoya.json`, long form `.md`): each form with its published source and a confidence letter, what neighbors share, what is
-  caricature, what no source says. `dialects/ja-mikawa-west.json` is prepared the same way for West Mikawa, and `dialects/ja-mikawa-east.json` (long form `.md`) for East Mikawa.
+  caricature, what no source says. `dialects/ja-mikawa-west.json` is prepared the same way for West Mikawa, and `dialects/ja-mikawa-east.json` (long form `.md`) for East Mikawa. `dialects/ja-osaka.json` (long form `.md`, 2026-12-10) is prepared for Osaka from Wikipedia pages read through a summary and from Osaka atlas facts relayed from the Nagoya and East Mikawa files; its run of John 3:14-21 is withheld by its own gate until a person answers its first question.
 - **The run** is in `pilot/runs/Jhn.3.16-21.ja-nagoya` with every prompt and answer; `REPORT.md` there shows the draft beside the Freedom Bible. 86 findings,
   no word changed, 12 open questions. It is **withheld** from any page until a person has answered the ones about the Son and about "in God".
 - **The second runs** are John 3:14-21, for Nagoya and for West Mikawa (`pilot/runs/Jhn.3.14-21.*`). They start two verses earlier, because "so" in 3:16 points back to the

@@ -1,0 +1,259 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "上げられなあかん",
+   "standard": "上げられなければならない",
+   "status": "described-for-this-place",
+   "source": "O17 (WP-EN, GAJ 5-206)",
+   "question_for_a_speaker": "「上げられなあかん」と「上げられんならん」、どちらが自然ですか。ここで「あかん」は重すぎたり軽すぎたりしませんか。"
+  },
+  {
+   "ref": "2",
+   "form": "滅びるんやなくて",
+   "standard": "滅びるのではなくて",
+   "status": "no-source-found",
+   "source": "O16 (confidence I, built from O01 and O24; no source opened gives it)",
+   "question_for_a_speaker": "「滅びるんやなくて」と「滅びるんやのうて」、どちらを使いますか。"
+  },
+  {
+   "ref": "2",
+   "form": "持つためや",
+   "standard": "持つためだ",
+   "status": "described-for-this-place",
+   "source": "O01 (GAJ 3-145, WP-K, WP-EN)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "3",
+   "form": "与えたんや",
+   "standard": "与えたのだ",
+   "status": "described-for-this-place",
+   "source": "O02 (WP-EN, confidence C)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "3",
+   "form": "滅びるんやなくて",
+   "standard": "滅びるのではなくて",
+   "status": "no-source-found",
+   "source": "O16 (confidence I)",
+   "question_for_a_speaker": "2節と同じです。「やなくて」か「やのうて」か教えてください。"
+  },
+  {
+   "ref": "3",
+   "form": "持つためや",
+   "standard": "持つためだ",
+   "status": "described-for-this-place",
+   "source": "O01",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "4",
+   "form": "遣わしたんは",
+   "standard": "遣わしたのは",
+   "status": "no-source-found",
+   "source": "none (ん for の before は is not in the reference)",
+   "question_for_a_speaker": "「遣わしたんは」は普段の言い方として自然ですか。「遣わしたのは」のほうがいいですか。"
+  },
+  {
+   "ref": "4",
+   "form": "さばくためやなくて",
+   "standard": "さばくためではなくて",
+   "status": "no-source-found",
+   "source": "O16 (confidence I)",
+   "question_for_a_speaker": "「ためやなくて」と「ためやのうて」、どちらですか。"
+  },
+  {
+   "ref": "4",
+   "form": "救われるためやからや",
+   "standard": "救われるためだからだ",
+   "status": "described-for-this-place",
+   "source": "O01 (copula や twice; the stacked やからや itself is not described)",
+   "question_for_a_speaker": "「ためやからや」と、や が二つ続くのはくどく聞こえませんか。「ためなんや」などのほうが言いやすいですか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれへん",
+   "standard": "さばかれない",
+   "status": "described-for-this-place",
+   "source": "O04 (GAJ 2-80, WP-O, WP-K, WP-EN); passive plus へん not described separately",
+   "question_for_a_speaker": "「さばかれへん」は「さばくことができない」と聞こえてしまいませんか（O08 の れへん と同じ形です）。「さばかれることはない」のほうがはっきりしますか。"
+  },
+  {
+   "ref": "5",
+   "form": "けど",
+   "standard": "けれど",
+   "status": "shared-with-neighbors",
+   "source": "O15 (confidence I; also standard)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じへん",
+   "standard": "信じない",
+   "status": "described-for-this-place",
+   "source": "O05 (WP-O, WP-EN, confidence C)",
+   "question_for_a_speaker": "「信じへん」と「信じひん」、どちらを使いますか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれてるんや",
+   "standard": "さばかれているのだ",
+   "status": "described-for-this-place",
+   "source": "O10 (GAJ 4-198) and O02",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じてへんからや",
+   "standard": "信じていないからだ",
+   "status": "described-for-this-place",
+   "source": "O10 (てへん) and O01",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "こういうことや",
+   "standard": "こういうことだ",
+   "status": "described-for-this-place",
+   "source": "O01",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "来てる",
+   "standard": "来ている",
+   "status": "described-for-this-place",
+   "source": "O10 (GAJ 4-198, 1-33)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "愛したんや",
+   "standard": "愛したのだ",
+   "status": "described-for-this-place",
+   "source": "O02",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "悪やったからや",
+   "standard": "悪だったからだ",
+   "status": "described-for-this-place",
+   "source": "O01 (past やった is not named in the reference; built from や)",
+   "question_for_a_speaker": "「悪やった」は自然ですか。「悪かった」や「悪いもんやった」のほうが言いやすいですか。"
+  },
+  {
+   "ref": "7",
+   "form": "してる",
+   "standard": "している",
+   "status": "described-for-this-place",
+   "source": "O10",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "来えへん",
+   "standard": "来ない",
+   "status": "described-for-this-place",
+   "source": "O05 (WP-O gives けえへん; 来えへん is a variant spelling of the same negative, not checked)",
+   "question_for_a_speaker": "「来えへん」「けえへん」「きいひん」、どれを使いますか。"
+  },
+  {
+   "ref": "7",
+   "form": "暴かれへん",
+   "standard": "暴かれない",
+   "status": "described-for-this-place",
+   "source": "O04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "ようにや",
+   "standard": "ようにだ",
+   "status": "no-source-found",
+   "source": "O01 for や; や after ように at the end of a sentence is not described",
+   "question_for_a_speaker": "文の終わりの「ようにや」は自然ですか。"
+  },
+  {
+   "ref": "8",
+   "form": "けど",
+   "standard": "けれど",
+   "status": "shared-with-neighbors",
+   "source": "O15",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "8",
+   "form": "なされたもんや",
+   "standard": "なされたものだ",
+   "status": "described-for-this-place",
+   "source": "O01 for や; もん for もの not in the reference",
+   "question_for_a_speaker": "「もんや」は軽すぎませんか。「ものや」のほうがいいですか。"
+  },
+  {
+   "ref": "8",
+   "form": "ようにや",
+   "standard": "ようにだ",
+   "status": "no-source-found",
+   "source": "O01 for や; sentence-final ようにや not described",
+   "question_for_a_speaker": "7節と同じです。"
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "2-8",
+   "what": "Almost every sentence ends in や, んや or からや (about 14 times in 8 verses); 4, 5, 6 and 7 each end in からや.",
+   "why": "No famous words appear, and no Nagoya, Mikawa or Kyoto forms. But the same ending at every line may sound mechanical or overdone. Question for a speaker: 「全部の文が や や からや で終わっていますが、わざとらしく聞こえませんか。」"
+  },
+  {
+   "ref": "4",
+   "what": "ためやからや (や twice in one ending).",
+   "why": "Stacked copula can sound clumsy rather than local. Question for a speaker: 「ここは言いにくくないですか。」"
+  },
+  {
+   "ref": "1",
+   "what": "なあかん in a solemn line about the Son of Man.",
+   "why": "あかん is listed among the best-known Kansai words (O29), though O17 allows なあかん for must. Question for a speaker: 「この重い一文に あかん が入ると軽く聞こえませんか。」"
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "1, 6",
+   "words": "そして",
+   "question_for_a_speaker": "「そして」のままでいいですか。「ほんで」や「そんで」と言いますか。"
+  },
+  {
+   "ref": "3, 4",
+   "words": "というのも",
+   "question_for_a_speaker": "「というのも」は書き言葉に聞こえませんか。「なんでかいうと」などと言いますか。"
+  },
+  {
+   "ref": "2, 3, 5, 7",
+   "words": "みんな, 信じる人, 滅びる",
+   "question_for_a_speaker": "「信じる人がみんな」「滅びる」は家で話すときもこのままですか。"
+  },
+  {
+   "ref": "3, 4, 6",
+   "words": "世の中",
+   "question_for_a_speaker": "「世の中」で自然ですか。"
+  },
+  {
+   "ref": "7",
+   "words": "憎んで, 暴かれへん",
+   "question_for_a_speaker": "「憎む」「暴かれる」は家の話し言葉で使いますか。もっとやさしい言い方はありますか。"
+  },
+  {
+   "ref": "8",
+   "words": "真理を行う, 神さまにあってなされた",
+   "question_for_a_speaker": "「真理を行う」「神さまにあってなされた」は硬すぎませんか。家で話すならどう言いますか。"
+  },
+  {
+   "ref": "5",
+   "words": "名前を信じてへん",
+   "question_for_a_speaker": "「名前を信じる」は意味が通じますか。"
+  }
+ ]
+}

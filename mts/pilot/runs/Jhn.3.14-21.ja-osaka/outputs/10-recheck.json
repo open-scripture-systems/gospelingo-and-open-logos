@@ -1,0 +1,23 @@
+{
+ "edits": [
+  {
+   "ref": "Jhn.3.21",
+   "verdict": "better",
+   "why": "εἰργασμένα (from ἐργάζομαι) belongs to the same family as τὰ ἔργα, which the verse renders 行い. With 行われた the reader now hears 行い and 行われた together, so the deeds/done link the brief asks for (Jhn.3.21.u4, easily_lost on 3.21) is kept, where なされた broke it. Meaning is unchanged: the perfect is still kept by 行われたもん (done and standing as done), it is still passive so the person is not praised as the doer, and 神さまにあって still stands before it with its weight. なされた is also a more formal, written word than 行われた, so the change does not move away from home speech. One small cost is noted as a finding: 行う now also renders ποιῶν in the same verse."
+  }
+ ],
+ "findings": [
+  {
+   "id": "R1",
+   "ref": "Jhn.3.21",
+   "category": "ambiguity-closed",
+   "severity": "question",
+   "draft_words": "真理を行う人 ... 神さまにあって行われたもん",
+   "problem": "After the edit one Japanese verb, 行う, renders two Greek verbs in the same verse: ποιῶν (does the truth) and εἰργασμένα (have been done). In the Greek the second verb echoes ἔργα, not ποιῶν. The Japanese now ties doing the truth to the deeds done in God more closely than the Greek wording does. The contrast the brief protects (ποιῶν against πράσσων in 3.20, here 行う against してる) is still kept, so this is not a loss of meaning, only a link the Greek does not make by wording.",
+   "evidence": "Jhn.3.21.u1 must_keep: does is a different verb from practices in 3.20. Jhn.3.21.u4 must_keep: the verb belongs to the same family as deeds (ἔργα, εἰργασμένα).",
+   "greek": "ὁ δὲ ποιῶν τὴν ἀλήθειαν ... ὅτι ἐν θεῷ ἐστιν εἰργασμένα",
+   "rule": "P4",
+   "suggestion": "Keep 行われたもん for the 行い echo, which is the link the Greek makes. A person may decide whether the shared 行う with 真理を行う is acceptable; speakers of the dialect should also say whether 行われたもん sounds natural at home (D5)."
+  }
+ ]
+}

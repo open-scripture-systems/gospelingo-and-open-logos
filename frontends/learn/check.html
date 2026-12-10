@@ -194,7 +194,7 @@ __COMMON__
       '<div class="' + (dl ? 'ows-draft' : 'ows-note') + '" role="note"><p>' + C.stateLabel(dl ? 'draft' : 'open') + ' ' + esc(dl ? B({ en: SETS[set].label.en, ja: SETS[set].label.native }) : f('uiNote')) + '</p>' +
       (dl ? '<p>' + esc(f('dlNote').replace('%s', nm)) + '</p>' : '') +
       '<h3>' + esc(JA ? '確認のしかた' : 'How to review') + '</h3><ol>' + how + '</ol>' +
-      (dl ? '<p><a href="../../languages/' + esc(set) + '/">' + T('dlPage') + '</a></p>' : '') + '</div>';
+      (dl && SETS[set].page ? '<p><a href="../../languages/' + esc(set) + '/">' + T('dlPage') + '</a></p>' : '') + '</div>';
   }
   function setLinks() {
     return '<h2>' + T('others') + '</h2><ul>' + Object.keys(SETS).map(function (k) { return '<li><a href="./?set=' + esc(k) + '">' + esc(k === 'ui' ? setName(k) : (JA ? setName(k) + 'の下書き' : 'Draft in the ' + setName(k))) + '</a></li>'; }).join('') + '</ul>';

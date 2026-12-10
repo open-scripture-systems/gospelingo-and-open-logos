@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Long ago a man called Moses held up a snake in the wilderness, and in the same way some 'child of a person' has to be held up too, so that people who trust him do not perish but get a life that never ends. The god (one of the gods, as far as I know) loved the world so much that he gave away his own only child, not to judge the world but so the world would be saved through that child. Whoever trusts the child is not judged, but whoever does not trust his name is already judged. Light came into the world, but people liked darkness better because they were doing bad things and did not want to be found out. People who do what is true come to the light so it is clear their deeds were done 'with god'.",
+ "findings": [
+  {
+   "id": "AR1",
+   "ref": "1",
+   "category": "religious-misreading",
+   "severity": "critical",
+   "draft_words": "モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん",
+   "problem": "With no context, 蛇を上げた sounds like offering a snake to a god (上げる as in お供えを上げる, 線香を上げる), and a listener raised with 白蛇 and 蛇神 shrines hears snake worship, then hears that 人の子 must also be 'offered up' the same way, like a human offering. Others hear 上げる as hoisting a snake like a kite or flag. Nothing says the snake was a bronze image on a pole that people looked at to be healed.",
+   "evidence": "上げる in home speech: お供えを上げる, お経を上げる, 線香を上げる; snake as a god or messenger is common folk belief around Osaka (e.g. white snake shrines).",
+   "greek": "ὕψωσεν τὸν ὄφιν ... ὑψωθῆναι δεῖ (lifted up the snake; must be lifted up)",
+   "rule": "may_explain_in_notes; reader hears 神 as one of many gods",
+   "suggestion": "Use a verb that means raising high on a pole, e.g. 高く掲げた or 竿の上に高く上げた, and add a note (or a bracketed ［青銅の蛇を竿に］) on Numbers 21 so it is not heard as an offering."
+  },
+  {
+   "id": "AR2",
+   "ref": "1",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "人の子も",
+   "problem": "人の子 in everyday Japanese means 'someone else's kid' or 'a human child' (人の子を預かる, 人の子やから). A listener hears 'other people's children also have to be lifted up', or wonders whose child. Nothing tells them this is Jesus speaking of himself.",
+   "evidence": "人の子 is a common phrase for 'other people's child'; it is not a known title for someone who has not read a Bible.",
+   "greek": "τὸν υἱὸν τοῦ ἀνθρώπου",
+   "rule": "may_explain_in_notes: who is speaking",
+   "suggestion": "Keep the key term but add a note that this is Jesus' name for himself, or bracket ［イエスさまのこと］ on first use."
+  },
+  {
+   "id": "AR3",
+   "ref": "3",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "神さまは世の中をそのように愛したから",
+   "problem": "そのように points back to the previous lines, so it is heard as 'god loved the world in that way', i.e. in the snake way, or 'in the way just described'. The meaning 'so much' is lost; the sentence sounds like a strange comparison instead of the warm center of the passage.",
+   "evidence": "Line 1 already used そのように for 'in the same way as Moses'; the second そのように is heard the same way.",
+   "greek": "οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον",
+   "rule": "keep_as_is: the number of times a word is repeated (only where the Greek repeats)",
+   "suggestion": "Make the manner or degree plain, e.g. それほどまでに愛した or こんなふうに愛した, and say in a note which reading is chosen."
+  },
+  {
+   "id": "AR4",
+   "ref": "5",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "信じへん人は、もうさばかれてるんや。神さまのひとり子の名前を信じてへんからや。",
+   "problem": "Said by a 60 year old to a family member at home, this sounds like 'if you don't believe, you're already condemned', aimed at the listener or at grandparents who never believed. A karma listener hears バチが当たってる, already cursed. Someone who wants to use the text wrongly can quote this line to shame relatives at a funeral or 法事.",
+   "evidence": "もう...てるんや in home speech is a flat verdict, with no warmth around it; the line stands alone after the comfort of v.17.",
+   "greek": "ὁ δὲ μὴ πιστεύων ἤδη κέκριται",
+   "rule": "formality: serious and warm",
+   "suggestion": "Keep the meaning but soften the delivery, e.g. もうさばきの中におるんや, and add a note that v.19 explains what this judgment is (choosing darkness), not a curse."
+  },
+  {
+   "id": "AR5",
+   "ref": "8",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "神さまにあってなされたもんや",
+   "problem": "にあって is Bible-translation Japanese and nobody says it at home in Osaka. Read aloud, 神さまにあって is heard as 神さまに会って, 'after meeting god', which sounds like a spirit vision. なされた is stiff written style that breaks the home voice.",
+   "evidence": "にあってなされた is from formal translation style, not from home speech; homophone 会って.",
+   "greek": "ἐν θεῷ ἐστιν εἰργασμένα",
+   "rule": "formality: home speech, plain forms; reading_level: readable aloud without help",
+   "suggestion": "Use plain speech, e.g. 神さまと一緒にやったことや or 神さまの中でしたことや."
+  },
+  {
+   "id": "AR6",
+   "ref": "4, 5, 6",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "さばくためやなくて / さばかれへん / さばきというのは",
+   "problem": "Heard aloud, さばく first means to fillet a fish (魚をさばく) or to sell off stock (商品をさばく). At a family table 'god didn't send his son to さばく the world' can get a laugh: to fillet the world. The legal sense needs 裁く in kanji, which the listener does not see.",
+   "evidence": "In Osaka kitchen and shop talk さばく is mostly fish or goods.",
+   "greek": "κρίνῃ / κρίνεται / ἡ κρίσις",
+   "rule": "never: jokes; reading_level",
+   "suggestion": "Write 裁く in kanji and consider a clearer spoken word such as 罪に定める or 裁きを下す, at least on first use."
+  },
+  {
+   "id": "AR7",
+   "ref": "3",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神さまは...自分の子を、ひとり子を与えたんや",
+   "problem": "For a listener with many gods, 神さま having a 子 sounds like a myth of a god and his child, one of many divine families. 与えた with no receiver leaves 'gave to whom?' open; it can sound like giving a child away for adoption or as a sacrifice to another power.",
+   "evidence": "Profile: hears 神 as one of many gods unless told otherwise; no receiver after 与えた.",
+   "greek": "τὸν υἱὸν τὸν μονογενῆ ἔδωκεν",
+   "rule": "may_explain_in_notes: that 神さま here is the one God who made everything",
+   "suggestion": "Add the note on the one God here, and consider ［世の中に］与えた or 差し出した so the receiver is clear."
+  },
+  {
+   "id": "AR8",
+   "ref": "2, 3",
+   "category": "religious-misreading",
+   "severity": "minor",
+   "draft_words": "滅びるんやなくて、永遠のいのちを持つ",
+   "problem": "A karma or rebirth listener hears 永遠のいのち as endless rebirth or as 不老不死, living forever in this body. 滅びる is heard of a family line or a house dying out (家が滅びる), not of a person's final loss.",
+   "evidence": "永遠のいのち has no fixed meaning outside church; 滅びる is said of clans, nations, species.",
+   "greek": "μὴ ἀπόληται ἀλλ᾽ ἔχῃ ζωὴν αἰώνιον",
+   "rule": "keep_as_is: key terms; may_explain_in_notes",
+   "suggestion": "Keep the terms and add a note: life with God that does not end, not rebirth and not bodily immortality."
+  },
+  {
+   "id": "AR9",
+   "ref": "5",
+   "category": "religious-misreading",
+   "severity": "minor",
+   "draft_words": "ひとり子の名前を信じてへん",
+   "problem": "'Believing in a name' sounds like name magic: chanting a name (お題目, 念仏), or 姓名判断. The listener may think saying the right name is what saves.",
+   "evidence": "In folk religion the power of a name or chant is common; 名前を信じる is not normal Japanese.",
+   "greek": "μὴ πεπίστευκεν εἰς τὸ ὄνομα",
+   "rule": "may_explain_in_notes: other readings of the Greek",
+   "suggestion": "Note that 'name' means the person himself, or say ひとり子その人を信じてへん."
+  },
+  {
+   "id": "AR10",
+   "ref": "6",
+   "category": "unclear-who",
+   "severity": "minor",
+   "draft_words": "人は、光よりも闇を愛したんや。その行いが悪やったからや。",
+   "problem": "その行い has no clear owner: the light's deeds, the world's, or people's. 悪やった is also odd to the ear; at home one says 悪かった, which then sounds like an apology ('it was my bad').",
+   "evidence": "その right after 光 and 闇; 悪やった is not everyday speech.",
+   "greek": "ἦν γὰρ αὐτῶν πονηρὰ τὰ ἔργα",
+   "rule": "reading_level: readable aloud without help",
+   "suggestion": "自分らのやることが悪かったからや, so the owner is the people."
+  },
+  {
+   "id": "AR11",
+   "ref": "7",
+   "category": "unsayable",
+   "severity": "minor",
+   "draft_words": "光のほうに来えへんからや。自分の行いが暴かれへんようにや。",
+   "problem": "The line opens a new sentence but ends in からや, and the next sentence is only a ように fragment, so read aloud it sounds broken off. 暴かれる sounds like a tabloid scandal or a crime being exposed (スキャンダルが暴かれる), which makes it sound like gossip rather than light showing what one does.",
+   "evidence": "Two fragments in a row ending in や; 暴く in daily use is for scandals and secrets.",
+   "greek": "ἵνα μὴ ἐλεγχθῇ τὰ ἔργα αὐτοῦ",
+   "rule": "reading_level: sentences that can be said in one breath",
+   "suggestion": "Join it: 自分のやってることがばれへんように、光のほうに来えへんのや, or 明るみに出えへんように."
+  },
+  {
+   "id": "AR12",
+   "ref": "1, 8",
+   "category": "tone-light",
+   "severity": "question",
+   "draft_words": "上げられなあかん / 真理を行う人",
+   "problem": "なあかん is how a parent nags ('you gotta'), so a solemn 'must' of God's plan can sound like a chore. 真理を行う is a hard written phrase: one does not 'do truth' in Japanese, and it sounds like a slogan of a new religion.",
+   "evidence": "なあかん is everyday obligation; 真理 appears in the names and slogans of some new religious groups.",
+   "greek": "δεῖ / ὁ ποιῶν τὴν ἀλήθειαν",
+   "rule": "formality: serious and warm; never: stage effect",
+   "suggestion": "Ask a speaker whether ならへん or 上げられることになってる carries the weight better, and use 本当のことをする人 or 真実に生きる人 for 真理を行う."
+  }
+ ]
+}

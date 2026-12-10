@@ -1,6 +1,6 @@
 # Biblical Benchmark: summary
 
-Engine 0.3.0, generated 2026-12-05. Scores and references only; see bench/RUBRIC.md for every method.
+Engine 0.3.0, generated 2026-12-10. Scores and references only; see bench/RUBRIC.md for every method.
 
 Scores are shown side by side, never added into one number: each dimension is a trade-off a reader or a church weighs. Compare readability only within one language and one testament, on the fixed passage sample. Human-rated parts are marked unrated until people answer them. Coverage of a partial text is counted against its declared scope.
 
@@ -29,6 +29,7 @@ Scores are shown side by side, never added into one number: each dimension is a 
 | mts-nagoya-jhn3-14-control | partial (8 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 4.3% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | mts-nagoya-jhn3-14 | partial (8 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 3.8% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | mts-nagoya-jhn3 | partial (6 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
+| mts-osaka-jhn3-14 | partial (8 verses) | 100.0% | n/a | 0/223 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | 3.8% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | mts-pilot-ja-seeker | partial (37 verses) | 100.0% | n/a | 14/223 | 15.6% | 21.5 | 0.0% | 0.0 | n/a | n/a | n/a | n/a | n/a | n/a | 1.0% | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 | stepano | partial (3078 verses) | 100.0% | 100.0% | 37/223 | n/a | n/a | n/a | n/a | 30.1% | 1.0% | n/a | n/a | n/a | 100.0% | n/a | n/a | n/a | n/a | unrated (0/43 answered) | unrated (0/30 answered) |
 
@@ -43,3 +44,4 @@ Pointers are places for a speaker to look at. Naturalness is answered by speaker
 | mts-nagoya-jhn3-14-control | ja-nagoya | 8 | 0 | 0 | 0 | 0 (unrated) | 0 of 8 | Jhn.3.14-21 0 / 0 |
 | mts-nagoya-jhn3-14 | ja-nagoya | 8 | 0 | 0 | 0 | 0 (unrated) | 0 of 8 | Jhn.3.14-21 0 / 0 |
 | mts-nagoya-jhn3 | ja-nagoya | 6 | 0 | 0 | 0 | 0 (unrated) | 0 of 6 | Jhn.3.16-21 0 / 0 |
+| mts-osaka-jhn3-14 | ja-osaka | 8 | 0 | 0 | 0 | 0 (unrated) | 0 of 8 | Jhn.3.14-21 0 / 0 |

@@ -1,0 +1,33 @@
+{
+ "edits": [
+  {
+   "ref": "Jhn.3.14",
+   "verdict": "same",
+   "why": "δεῖ is necessity. Both 上げられなあかん and 上げられんならん say must, not will or should, so the necessity stays as strong. The verb 上げる is unchanged, so ὑψόω is still heard twice (ὕψωσεν, ὑψωθῆναι: 上げた, 上げられ), and the passive with no doer stays. The comparison καθὼς ... οὕτως (ように ... そのように) is untouched. Whether んならん is what a speaker of about 60 says at home (Q10), and its source (D4), are for speakers to judge; this role does not judge naturalness."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "verdict": "same",
+   "why": "The edit adds the respectful ending はる to the verbs with God as subject: 愛しはった for ἠγάπησεν and 与えはった for ἔδωκεν. The Greek has no respect forms (Q5), but はる adds no content: God is still the one who loves and the one who gives, both are still told as completed facts (aorist), 与える stays give and is still a different verb from 遣わす in 3.17, the result link ὥστε (から) and the order putting the Son before gave are unchanged. One small cost: the love verb in 3.19 (ἠγάπησαν, 愛した) now differs in its ending from 3.16, so the echo is a little less exact. The stem 愛する is kept, so the echo stands. See the finding."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "verdict": "same",
+   "why": "遣わしはった adds only the respectful ending to ἀπέστειλεν, matching 3.16, so God's verbs are treated the same way in both verses. The not still falls on the purpose, not on the sending (遣わしはったんは、... さばくためやなくて), so it does not sound as if God did not send his Son. Send stays a different verb from give, and world still comes three times."
+  }
+ ],
+ "findings": [
+  {
+   "id": "RECHECK-PERSON-1",
+   "ref": "Jhn.3.16",
+   "category": "repetition-lost",
+   "severity": "question",
+   "draft_words": "神さまは世の中をそのように愛しはった (3.16); 人は、光よりも闇を愛したんや (3.19)",
+   "problem": "The Greek uses the same verb, in the same aorist form apart from the person, for God loving the world and for people loving the darkness. After the edit, God's love has the respectful はる and the people's love does not. The stem 愛する is the same, so the echo is kept, but the endings now mark the two subjects apart, which the Greek does not do. A reader may still hear the irony; this is a question, not a bar.",
+   "evidence": "Source brief Jhn.3.16.u2 must_keep: the same verb as in 3.19, where people love the darkness. easily_lost for Jhn.3.16 names this echo. P4 and Q6 ask that the echo stand.",
+   "greek": "ἠγάπησεν (3.16) / ἠγάπησαν (3.19), ἀγαπάω",
+   "rule": "P4; Q5; Q6",
+   "suggestion": "Keep the decision. Ask the speakers whether 愛しはった in 3.16 and 愛した in 3.19 still sound like one word used twice. If they do not, a note at 3.19 can point back to 3.16."
+  }
+ ]
+}

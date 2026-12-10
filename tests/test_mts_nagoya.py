@@ -63,7 +63,11 @@ class EveryRun(unittest.TestCase):
                 continue
             seen += 1
             h = pl.load(path)
-            self.assertEqual(h['withheld'], bool(run_report.gate(run)[0]), run)
+            judged = os.path.join(run, 'JUDGED.json')  # a person's judgement that a checker was wrong, as it went into the hand-over
+            accepted = pl.load(judged) if os.path.exists(judged) else None
+            self.assertEqual(h['withheld'], bool(run_report.gate(run, accepted)[0]), run)
+            if accepted:
+                self.assertEqual(sorted(j['id'] for j in h['checker_findings_judged_not_a_bar']), sorted(accepted), run)
             if h['withheld']:  # no verse and no piece of one: questions and reasons quote the draft
                 import re
                 self.assertEqual(h['verses'], [], run)
@@ -76,7 +80,7 @@ class EveryRun(unittest.TestCase):
             self.assertEqual(sorted(d['finding'] for d in ed['decisions']), sorted(f['finding'] for f in pl.finding_list(run)), run)
             if ed['edits']:  # what an editor changed was read again by somebody else
                 self.assertEqual({e['ref'] for e in ed['edits']}, {e['ref'] for e in pl.output(run, 'recheck')['edits']}, run)
-        self.assertEqual(seen, 6)  # John 3:16-21, John 3:14-21 three times (Nagoya, West and East Mikawa), Mark 1:9-15 twice (narration test)
+        self.assertEqual(seen, 7)  # John 3:16-21, John 3:14-21 four times (Nagoya, West and East Mikawa, Osaka), Mark 1:9-15 twice (narration test)
 
 
 class NagoyaRun(unittest.TestCase):
