@@ -174,7 +174,8 @@ Mandarin Chinese, for a native reader to check first:
   where the 1988 edition with new punctuation reads "不致灭亡"). The first build used eBible.org's file, which turned out to be
   the 1988 edition, whose public-domain status is disputed; it is no longer used. The simplified characters were made by a
   computer (OpenCC) from Wikisource's traditional text, and the commas are today's, not those of 1919: a reader should check
-  that the conversion left every character right (为, 赐, 独, 灭, 儿). Traditional characters are in the file, not offered yet.
+  that the conversion left every character right (为, 赐, 独, 灭, 儿). Since 2026-12-10 a learner can pick traditional characters,
+  which show Wikisource's text as printed (1919 commas); the script cards show each letter in the chosen script.
 - **A token is one character**, with the mark after it kept on it, so a blank in "fill the gap" takes its comma with it.
 - **The safety note** of the verifier page is shown for Chinese items too, as for Urdu.
 

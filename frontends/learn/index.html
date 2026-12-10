@@ -346,7 +346,7 @@ __COMMON__
     VERSES[v.ref] = v;
     var rb = [];
     v.pieces.forEach(function (p) { rb = rb.concat(p.ruby || [[p.text, '']]); });
-    v.whole = { text: v.text, reading: v.pieces.map(function (p) { return p.reading; }).join(' '), pronunciation: v.pieces.map(function (p) { return p.pronunciation; }).join(' '), ruby: rb };
+    v.whole = { text: v.text, alt: v.alt, reading: v.pieces.map(function (p) { return p.reading; }).join(' '), pronunciation: v.pieces.map(function (p) { return p.pronunciation; }).join(' '), ruby: rb };
     (v.words || []).forEach(function (w) { ITEMS[w.id] = { id: w.id, x: w, en: w.meaning, parts: null, group: v.ref, word: true, check: { id: 'word:' + w.id, state: w.state } }; });
   });
   DATA.speaking.forEach(function (L) {
@@ -452,14 +452,14 @@ __COMMON__
     var U = function (c) { return '<span class="' + UC + ' ' + c + '"' + UA + '>' + u + '</span>'; }, R = function (c) { return r ? '<span class="' + c + ' lr-roman" dir="ltr">' + r + '</span>' : ''; };
     return '<span class="lr-jp lr-' + (size || 'md') + '">' + (script() !== 'roman' || !r ? U('lr-big') + R('lr-small lr-tap') : U('lr-ursmall') + R('lr-big lr-latin')) + '</span>';
   }
-  function urInline(x) { return '<span class="' + UC + ' lr-exu"' + UA + '>' + esc(x.text) + '</span> <span class="lr-roman" dir="ltr">' + esc(x.pronunciation) + '</span>'; }
+  function urInline(x) { return '<span class="' + UC + ' lr-exu"' + UA + '>' + esc(script() === 'hant' && x.alt ? x.alt : x.text) + '</span> <span class="lr-roman" dir="ltr">' + esc(x.pronunciation) + '</span>'; }
   function rtl() { return RTL && script() !== 'roman'; }
   function rubyHtml(x) {
     if (!x.ruby) return esc(x.text);
     return x.ruby.map(function (r) { return r[1] ? '<ruby>' + esc(r[0]) + '<rt>' + esc(r[1]) + '</rt></ruby>' : esc(r[0]); }).join('');
   }
   function jp(x, size) {
-    if (UR) return urLines(esc(x.text), esc(x.pronunciation || ''), size);
+    if (UR) return urLines(esc(script() === 'hant' && x.alt ? x.alt : x.text), esc(x.pronunciation || ''), size);  /* traditional Chinese: the same verse in the other script, token for token */
     var mode = script(), r = pron(x), kana = x.reading || x.text, h;
     if (mode === 'romaji' && r) h = '<span class="lr-small"' + TL + '>' + esc(kana) + '</span><span class="lr-big lr-latin">' + esc(r) + '</span>';
     else if (mode === 'kanji') h = '<span class="lr-big lr-kanji"' + TL + '>' + rubyHtml(x) + '</span>' + (!x.ruby && x.reading && x.reading !== x.text ? '<span class="lr-small"' + TL + '>' + esc(x.reading) + '</span>' : '') +
@@ -880,7 +880,7 @@ __COMMON__
     var size = v.pieces.length > 7 ? Math.ceil(v.pieces.length / Math.ceil(v.pieces.length / 6)) : v.pieces.length, parts = [], i, sep = UR ? CUR.join : '';
     for (i = 0; i < v.pieces.length; i += size) parts.push(v.pieces.slice(i, i + size));
     return parts.map(function (ps, k) {
-      var whole = { text: ps.map(function (p) { return p.text; }).join(sep), reading: ps.map(function (p) { return p.reading; }).join(' '), pronunciation: ps.map(function (p) { return p.pronunciation; }).join(' '),
+      var whole = { text: ps.map(function (p) { return p.text; }).join(sep), alt: ps[0].alt ? ps.map(function (p) { return p.alt; }).join(sep) : null, reading: ps.map(function (p) { return p.reading; }).join(' '), pronunciation: ps.map(function (p) { return p.pronunciation; }).join(' '),
                     ruby: ps.reduce(function (a, p) { return a.concat(p.ruby || [[p.text, '']]); }, []) };
       return order({ key: v.ref + '/build' + k, check: ck, prompt: T('build') + (parts.length > 1 ? ' (' + T('part') + ' ' + (k + 1) + ' ' + T('of') + ' ' + parts.length + ')' : ''),
         hintLabel: T('mixed'), hint: shuffle(ps.map(function (p) { return p.meaning; })).join(' / '), tiles: ps.map(function (p) { return { t: p.text, h: lazy(p, 'md') }; }),
@@ -938,7 +938,7 @@ __COMMON__
     return '<h2 class="lr-q">' + T('meetScript') + '</h2>' + (script() === 'roman' ? '<p class="lr-muted">' + T('scriptOpt') + '</p>' : '') +
       '<div class="lr-card"><ul class="lr-points">' + sc.points.map(function (p) { return '<li>' + esc(B(p)) + '</li>'; }).join('') + '</ul>' +
       '<table class="lr-letters"><thead><tr><th scope="col">' + T('letter') + '</th><th scope="col">' + T('lname') + '</th><th scope="col">' + T('sound') + '</th></tr></thead><tbody>' +
-      sc.letters.map(function (c) { return '<tr>' + cell(esc(c.letter)) + '<td>' + esc(c.name) + '</td><td>' + esc(B(c.sound)) + '</td></tr>'; }).join('') +
+      sc.letters.map(function (c) { return '<tr>' + cell(esc(script() === 'hant' && c.alt ? c.alt : c.letter)) + '<td>' + esc(c.name) + '</td><td>' + esc(B(c.sound)) + '</td></tr>'; }).join('') +
       sc.marks.map(function (c) { return '<tr>' + cell((RTL ? '\u0640' : '') + esc(c.mark), true) + '<td>' + esc(c.name) + '</td><td>' + esc(B(c.sound)) + '<span class="lr-small">' + T('asIn') + ' ' + urInline(c.example) + '</span></td></tr>'; }).join('') +
       '</tbody></table>' + (sc.example ? '<p>' + T('asIn') + ' ' + urInline(sc.example) + '</p>' : '') + '</div>';
   }
@@ -947,7 +947,7 @@ __COMMON__
     var card = function () {
       var GAP = '<span class="lr-gap" role="img" aria-label="' + T('blank') + '">?</span>', u = [], ro = [], i;
       for (i = lo; i < hi; i++) {
-        if (i < a || i >= b) { u.push(esc(v.tokens[i].t)); ro.push(esc(v.tokens[i].r)); }
+        if (i < a || i >= b) { u.push(esc(script() === 'hant' && v.tokens[i].a ? v.tokens[i].a : v.tokens[i].t)); ro.push(esc(v.tokens[i].r)); }
         else if (i === a) { u.push(GAP); ro.push(GAP); }
       }
       return verseLabel(v) + urLines(u.join(CUR.join), ro.join(' '), 'lg') + '<p class="lr-en" lang="en">' + esc(pool ? p.meaning : v.pieces.map(function (x) { return x.meaning; }).join(' ')) + '</p>';

@@ -278,7 +278,7 @@ def tokens_of(text, mode):
     return out, ''
 
 
-def script_course(U, text_of, short, full, licence, licence_url):
+def script_course(U, text_of, short, full, licence, licence_url, alt_of=None):
     """A Reading course in a language with its own script or spelling, from its unit file (the shape of
     frontends/learn/urdu-unit1.json): every word of a verse is taken from the Bible text by its place in the verse, and the
     unit file gives numbers, meanings and the Roman or say-it line, never the words. Everything in it is a machine draft,
@@ -292,17 +292,19 @@ def script_course(U, text_of, short, full, licence, licence_url):
     for V in U['verses']:
         text = text_of(V['ref'])
         (words, join), roman = tokens_of(text, mode), V['roman'].split(' ')
+        alt = tokens_of(alt_of(V['ref']), mode)[0] if alt_of else None  # the same verse in another script (traditional Chinese), token for token
+        assert alt is None or len(alt) == len(words), (V['ref'], len(alt), len(words))
         assert len(words) == len(roman), (V['ref'], len(words), len(roman))  # one Roman word for each word of the verse
         assert sum(k for k, _ in V['pieces']) == len(words), V['ref']
-        tokens[V['ref']] = (words, roman, join)
+        tokens[V['ref']] = (words, roman, join, alt)
         pieces, at = [], 0
         for i, (k, meaning) in enumerate(V['pieces']):
-            pieces.append({'id': 'piece:%s:%s:%d' % (code, V['ref'], i + 1), 'text': join.join(words[at:at + k]), 'reading': '', 'pronunciation': ' '.join(roman[at:at + k]),
+            pieces.append({'id': 'piece:%s:%s:%d' % (code, V['ref'], i + 1), 'text': join.join(words[at:at + k]), 'alt': join.join(alt[at:at + k]) if alt else None, 'reading': '', 'pronunciation': ' '.join(roman[at:at + k]),
                            'meaning': meaning, 'from': at, 'to': at + k, 'state': st})
             at += k
         assert join.join(p['text'] for p in pieces) == text, V['ref']  # the pieces are the verse, exactly
         verses.append({'id': 'verse:%s:%s' % (code, V['ref']), 'ref': V['ref'], 'reference': V['reference'], 'text': text,
-                       'tokens': [{'t': w, 'r': r} for w, r in zip(words, roman)], 'pieces': pieces, 'state': st})
+                       'alt': join.join(alt) if alt else None, 'tokens': [dict({'t': w, 'r': r}, **({'a': alt[i]} if alt else {})) for i, (w, r) in enumerate(zip(words, roman))], 'pieces': pieces, 'state': st})
         where = {'en': '%s, Reading: %s' % (name['en'], V['reference']['en']), 'ja': '%s・読む：%s' % (name['ja'], V['reference']['ja'])}
         items.append({'id': 'verse:%s:%s' % (code, V['ref']), 'kind': 'verse', 'lang': lang['code'], 'where': where, 'text': text, 'reading': '', 'pronunciation': V['roman'],
                       'meaning': ' '.join(p['meaning'] for p in pieces), 'state': st})
@@ -311,14 +313,15 @@ def script_course(U, text_of, short, full, licence, licence_url):
 
     def span(at):  # the words of a verse from the first number to the last, counted from 1, without the full stop
         ref, a, b = at
-        words, roman, join = tokens[ref]
+        words, roman, join, alt = tokens[ref]
         assert 1 <= a <= b <= len(words), at
-        return join.join(words[a - 1:b]).rstrip(PUNCT_END + ' ' + chr(0x3000)).lstrip(PUNCT_START + chr(0x3000)), ' '.join(roman[a - 1:b])
+        clean = lambda ws: join.join(ws[a - 1:b]).rstrip(PUNCT_END + ' ' + chr(0x3000)).lstrip(PUNCT_START + chr(0x3000))
+        return clean(words), ' '.join(roman[a - 1:b]), (clean(alt) if alt else None)
 
     words = {}
     for W in U['words']:
-        text, roman = span(W['at'])
-        words[W['id']] = {'id': code + ':' + W['id'], 'text': text, 'reading': '', 'pronunciation': roman, 'meaning': W['meaning'], 'ref': W['at'][0], 'from': W['at'][1] - 1,
+        text, roman, alt = span(W['at'])
+        words[W['id']] = {'id': code + ':' + W['id'], 'text': text, 'alt': alt, 'reading': '', 'pronunciation': roman, 'meaning': W['meaning'], 'ref': W['at'][0], 'from': W['at'][1] - 1,
                           'to': W['at'][2], 'avoid': [code + ':' + x for x in W.get('avoid', [])], 'state': st}
     assert len({w['meaning'] for w in words.values()}) == len(words)  # no two words share a meaning, so every choice has one answer
 
@@ -328,8 +331,10 @@ def script_course(U, text_of, short, full, licence, licence_url):
         card = None
         if L.get('script'):
             sc = L['script']
-            ex = lambda at: dict(zip(('text', 'pronunciation'), span(at)))
-            card = {'id': 'script:' + L['id'], 'points': sc['points'], 'letters': sc['letters'],
+            ex = lambda at: dict(zip(('text', 'pronunciation', 'alt'), span(at)))
+            # each letter in the other script too, read off the verses where both scripts stand token for token
+            altc = {HAN.findall(t)[0]: HAN.findall(a)[0] for ws, _, _, al in tokens.values() if al for t, a in zip(ws, al) if HAN.findall(t) and HAN.findall(a)}
+            card = {'id': 'script:' + L['id'], 'points': sc['points'], 'letters': [dict(c, alt=altc.get(c['letter'])) if altc else c for c in sc['letters']],
                     'marks': [dict({k: v for k, v in mk.items() if k != 'example'}, example=ex(mk['example'])) for mk in sc['marks']],
                     'example': ex(sc['example']) if sc.get('example') else None, 'state': st}
         lessons.append({'id': L['id'], 'n': n, 'ref': L['verse'], 'title': L['title'], 'why': L['why'], 'words': [code + ':' + w for w in L['words']], 'do': L['do'],
@@ -372,7 +377,8 @@ def open_course(unit, text=None):
     assert X['licence'] == 'Public domain' and X['source_url'].split('/')[2] in ('ebible.org', 'zh.wikisource.org') and U['source'] in (X.get('ebible_id'), X.get('source_id')), unit
     U['bible'].setdefault('changes', OPEN_CHANGES)
     short = {'en': X['credit']['en'].replace(', public domain', ''), 'ja': X['credit']['ja'].replace('、パブリックドメイン', '')}  # the licence is the link beside it
-    return script_course(U, lambda ref: X['verses'][ref], short, X['credit'], X['licence'], '../sources/')
+    trad = (X.get('traditional') or {}).get('verses') if any(sc['id'] == 'hant' for sc in U['scripts']) else None
+    return script_course(U, lambda ref: X['verses'][ref], short, X['credit'], X['licence'], '../sources/', alt_of=(lambda ref: trad[ref]) if trad else None)
 
 
 def courses(urdu=None):
