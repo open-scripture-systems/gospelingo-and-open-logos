@@ -178,8 +178,8 @@ Spanish, for a native speaker to check first:
 
 Mandarin Chinese, for a native reader to check first:
 
-- **Pinyin**: written from the standard reading of each character, because pypinyin could not be installed on 2026-12-10
-  (the disk was below the floor for installs). Readings to confirm: 差 as chāi, 一 in 一切 as yí, 不 in 不致 and 不是 as bú
+- **Pinyin**: written from the standard reading of each character and compared with pypinyin 0.55.0, which agrees on every
+  syllable except 一切 (yí here, yī there), 不致 (bú here, bù there) and 差 (chāi here, chà there). Readings to confirm: 差 as chāi, 一 in 一切 as yí, 不 in 不致 and 不是 as bú
   (written as spoken), 一 in 独一 as yī, 子 in 儿子 as light zi, 着 in 借着 as zhe, 上 in 世上 as shàng, 来 in 到世上来 as lái.
 - **Where the verses are cut** (因为上帝爱世人 | 甚至 | 将祂独一的儿子 | 赐给他们; 不是要 | 定世人的罪 | 而是要 | 借着祂的儿子) and the
   English of 将, 叫 and 定...罪 (given as "condemn").
