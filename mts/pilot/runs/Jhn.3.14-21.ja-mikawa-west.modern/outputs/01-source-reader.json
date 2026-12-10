@@ -1,0 +1,538 @@
+{
+ "units": [
+  {
+   "id": "Jhn.3.14.u1",
+   "ref": "Jhn.3.14",
+   "greek": "καὶ καθὼς Μωϋσῆς ὕψωσεν τὸν ὄφιν ἐν τῇ ἐρήμῳ",
+   "meaning": "And just as Moses lifted up the serpent in the wilderness. The link καὶ ties this to what was just said; καθὼς opens a comparison.",
+   "must_keep": [
+    "the comparison 'just as' that the next clause completes with 'so'",
+    "Moses as a real person who did a real act in Israel's history",
+    "the serpent (one specific snake, with the article) as a concrete image, not an abstraction",
+    "the wilderness as the real place",
+    "the verb 'lift up', because the same verb comes back for the Son in the next clause",
+    "no contrast or criticism of Moses: he is the model the Son's lifting matches"
+   ]
+  },
+  {
+   "id": "Jhn.3.14.u2",
+   "ref": "Jhn.3.14",
+   "greek": "οὕτως ὑψωθῆναι δεῖ τὸν υἱὸν τοῦ ἀνθρώπου",
+   "meaning": "So the Son of Man must be lifted up.",
+   "must_keep": [
+    "οὕτως 'so, in the same way', completing the comparison with Moses",
+    "δεῖ: it is necessary, a 'must', not a mere prediction or wish",
+    "the passive: the Son is lifted up by another, he does not lift himself",
+    "the same verb ὑψόω as for the serpent",
+    "'the Son of Man' as a title, kept as a fixed title and not turned into 'a human being' or 'this man'"
+   ]
+  },
+  {
+   "id": "Jhn.3.15.u1",
+   "ref": "Jhn.3.15",
+   "greek": "ἵνα πᾶς ὁ πιστεύων",
+   "meaning": "So that everyone who believes (keeps believing).",
+   "must_keep": [
+    "ἵνα as purpose: the lifting up has this aim",
+    "πᾶς 'everyone', with no limit on who",
+    "the present participle: one who is believing, an ongoing trust, not a single past act"
+   ]
+  },
+  {
+   "id": "Jhn.3.15.u2",
+   "ref": "Jhn.3.15",
+   "greek": "ἐν αὐτῷ ἔχῃ ζωὴν αἰώνιον",
+   "meaning": "May have eternal life in him (or: who believes in him may have eternal life).",
+   "must_keep": [
+    "'in him': the life or the believing is tied to the Son (see ambiguities for which)",
+    "ἔχῃ present: having, holding life, not only receiving it later",
+    "ζωὴν αἰώνιον 'eternal life' as one fixed phrase that recurs in 3:16"
+   ]
+  },
+  {
+   "id": "Jhn.3.16.u1",
+   "ref": "Jhn.3.16",
+   "greek": "οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον",
+   "meaning": "For God loved the world in this way (or: so much).",
+   "must_keep": [
+    "γὰρ 'for': this explains what came before",
+    "οὕτως at the front, which repeats the οὕτως of 3:14 (see ambiguities on manner or degree)",
+    "ἠγάπησεν aorist: an act of love shown in an event, not only a feeling",
+    "ὁ θεὸς as the one God, the subject who acts",
+    "τὸν κόσμον 'the world' as the object of God's love, the same word that recurs through 3:17 and 3:19"
+   ]
+  },
+  {
+   "id": "Jhn.3.16.u2",
+   "ref": "Jhn.3.16",
+   "greek": "ὥστε τὸν υἱὸν τὸν μονογενῆ ἔδωκεν",
+   "meaning": "That he gave the Son, the only one (unique, one and only).",
+   "must_keep": [
+    "ὥστε with an indicative verb: an actual result that happened, he really gave",
+    "τὸν υἱὸν 'the Son' as who Jesus is, kept as the Son",
+    "τὸν μονογενῆ with its own article: only, unique, the one of his kind (see ambiguities)",
+    "ἔδωκεν 'gave': God as giver; the gift is costly"
+   ]
+  },
+  {
+   "id": "Jhn.3.16.u3",
+   "ref": "Jhn.3.16",
+   "greek": "ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν",
+   "meaning": "So that everyone who believes in him (into him, trusting toward him).",
+   "must_keep": [
+    "ἵνα purpose",
+    "πᾶς 'everyone', no limit",
+    "present participle: ongoing believing",
+    "εἰς αὐτὸν: trust directed into a person, the Son, not belief in a statement"
+   ]
+  },
+  {
+   "id": "Jhn.3.16.u4",
+   "ref": "Jhn.3.16",
+   "greek": "μὴ ἀπόληται ἀλλ᾽ ἔχῃ ζωὴν αἰώνιον",
+   "meaning": "Should not perish but have eternal life.",
+   "must_keep": [
+    "the negation μὴ on 'perish'",
+    "ἀπόληται: perish, be lost, be destroyed; a real and final ruin, not a mild loss",
+    "the sharp contrast οὐ/μὴ ... ἀλλ᾽: not this, but that",
+    "aorist 'perish' (a final event) set against present 'have' (an ongoing possession)",
+    "'eternal life', the same phrase as 3:15"
+   ]
+  },
+  {
+   "id": "Jhn.3.17.u1",
+   "ref": "Jhn.3.17",
+   "greek": "οὐ γὰρ ἀπέστειλεν ὁ θεὸς τὸν υἱὸν εἰς τὸν κόσμον",
+   "meaning": "For God did not send the Son into the world (for this purpose).",
+   "must_keep": [
+    "γὰρ 'for': a further explanation",
+    "οὐ at the very front, which denies the purpose that follows, not the sending itself (God did send him)",
+    "ἀπέστειλεν: sent on a mission by the sender, God",
+    "the Son as distinct from God the sender",
+    "εἰς τὸν κόσμον 'into the world': movement into it"
+   ]
+  },
+  {
+   "id": "Jhn.3.17.u2",
+   "ref": "Jhn.3.17",
+   "greek": "ἵνα κρίνῃ τὸν κόσμον",
+   "meaning": "To judge (condemn) the world.",
+   "must_keep": [
+    "the denied purpose: judging the world was not why he was sent",
+    "κρίνω, the same verb as in 3:18 twice, and the family of κρίσις in 3:19 (see ambiguities on judge or condemn)",
+    "'the world' repeated, not replaced by a pronoun"
+   ]
+  },
+  {
+   "id": "Jhn.3.17.u3",
+   "ref": "Jhn.3.17",
+   "greek": "ἀλλ᾽ ἵνα σωθῇ ὁ κόσμος δι᾽ αὐτοῦ",
+   "meaning": "But so that the world might be saved through him.",
+   "must_keep": [
+    "ἀλλ᾽ contrast with the denied purpose: not to judge, but to save",
+    "σωθῇ passive: the world is saved, God is the one who saves",
+    "ὁ κόσμος, the third 'world' in this verse",
+    "δι᾽ αὐτοῦ 'through him': the Son is the means or agent"
+   ]
+  },
+  {
+   "id": "Jhn.3.18.u1",
+   "ref": "Jhn.3.18",
+   "greek": "ὁ πιστεύων εἰς αὐτὸν οὐ κρίνεται",
+   "meaning": "The one who believes in him is not judged (not condemned).",
+   "must_keep": [
+    "present participle: the one who is believing",
+    "εἰς αὐτὸν trust into the Son",
+    "οὐ negation",
+    "κρίνεται present passive: is not being judged, now"
+   ]
+  },
+  {
+   "id": "Jhn.3.18.u2",
+   "ref": "Jhn.3.18",
+   "greek": "ὁ δὲ μὴ πιστεύων ἤδη κέκριται",
+   "meaning": "But the one who does not believe has already been judged (condemned).",
+   "must_keep": [
+    "δὲ setting this person against the believer in u1",
+    "the negation on believing",
+    "ἤδη 'already': the judgment is not only future",
+    "κέκριται perfect passive: judged and remaining under that judgment, a settled state",
+    "the same verb κρίνω as u1, so the two halves mirror each other"
+   ]
+  },
+  {
+   "id": "Jhn.3.18.u3",
+   "ref": "Jhn.3.18",
+   "greek": "ὅτι μὴ πεπίστευκεν εἰς τὸ ὄνομα τοῦ μονογενοῦς υἱοῦ τοῦ θεοῦ",
+   "meaning": "Because he has not believed in the name of the only Son of God.",
+   "must_keep": [
+    "ὅτι 'because': the reason for the judgment",
+    "πεπίστευκεν perfect: has not believed and remains in that state",
+    "εἰς τὸ ὄνομα 'in the name': the name stands for the person and who he is",
+    "μονογενοῦς 'only, unique', the same word as 3:16",
+    "'Son of God' as a title of who Jesus is, with God as the one God"
+   ]
+  },
+  {
+   "id": "Jhn.3.19.u1",
+   "ref": "Jhn.3.19",
+   "greek": "αὕτη δέ ἐστιν ἡ κρίσις",
+   "meaning": "And this is the judgment (the verdict, what the judging consists of).",
+   "must_keep": [
+    "αὕτη 'this', pointing forward to the ὅτι clause",
+    "κρίσις, the noun of the verb κρίνω in 3:17-18 (see ambiguities on its sense)",
+    "δέ as a mild link, not a strong contrast"
+   ]
+  },
+  {
+   "id": "Jhn.3.19.u2",
+   "ref": "Jhn.3.19",
+   "greek": "ὅτι τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον",
+   "meaning": "That the light has come into the world.",
+   "must_keep": [
+    "τὸ φῶς 'the light' with the article: one specific light, an image that also points to the Son",
+    "ἐλήλυθεν perfect: has come and is now here",
+    "εἰς τὸν κόσμον 'into the world', the same phrase as the Son's sending in 3:17",
+    "ἔρχομαι, which recurs in 3:20 and 3:21"
+   ]
+  },
+  {
+   "id": "Jhn.3.19.u3",
+   "ref": "Jhn.3.19",
+   "greek": "καὶ ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς",
+   "meaning": "And people loved the darkness rather than the light.",
+   "must_keep": [
+    "καὶ, which here carries an 'and yet' turn: the light came and still they chose darkness",
+    "ἠγάπησαν, the same verb God's love used in 3:16, now turned toward darkness",
+    "οἱ ἄνθρωποι: human beings in general, not males only",
+    "μᾶλλον ... ἢ: a preference of one over the other (see ambiguities)",
+    "the pair darkness and light as images, both with the article"
+   ]
+  },
+  {
+   "id": "Jhn.3.19.u4",
+   "ref": "Jhn.3.19",
+   "greek": "ἦν γὰρ αὐτῶν πονηρὰ τὰ ἔργα",
+   "meaning": "For their deeds were evil.",
+   "must_keep": [
+    "γὰρ 'for': the reason they loved darkness",
+    "ἦν imperfect: their deeds were, as a continuing pattern",
+    "αὐτῶν placed early for weight: their own deeds",
+    "πονηρὰ 'evil, wicked', a strong moral word",
+    "τὰ ἔργα 'works, deeds', the word that recurs in 3:20 and 3:21"
+   ]
+  },
+  {
+   "id": "Jhn.3.20.u1",
+   "ref": "Jhn.3.20",
+   "greek": "πᾶς γὰρ ὁ φαῦλα πράσσων",
+   "meaning": "For everyone who practices worthless (evil) things.",
+   "must_keep": [
+    "γὰρ 'for': explaining 3:19",
+    "πᾶς 'everyone', a general statement",
+    "φαῦλα: base, worthless, bad things; a different word from πονηρὰ in 3:19",
+    "πράσσων present participle: habitually doing, practicing; a different verb from ποιῶν in 3:21"
+   ]
+  },
+  {
+   "id": "Jhn.3.20.u2",
+   "ref": "Jhn.3.20",
+   "greek": "μισεῖ τὸ φῶς καὶ οὐκ ἔρχεται πρὸς τὸ φῶς",
+   "meaning": "Hates the light and does not come to the light.",
+   "must_keep": [
+    "μισεῖ 'hates': strong, set against 'loved' in 3:19",
+    "'the light' said twice, not replaced by a pronoun",
+    "the negation οὐκ on coming",
+    "ἔρχεται present: does not come, as a habit",
+    "πρὸς τὸ φῶς: movement toward the light, mirrored in 3:21"
+   ]
+  },
+  {
+   "id": "Jhn.3.20.u3",
+   "ref": "Jhn.3.20",
+   "greek": "ἵνα μὴ ἐλεγχθῇ τὰ ἔργα αὐτοῦ",
+   "meaning": "So that his deeds may not be exposed (shown for what they are, convicted).",
+   "must_keep": [
+    "ἵνα μὴ: a negative purpose, the reason he stays away",
+    "ἐλεγχθῇ passive: exposed, brought to light and shown to be wrong (see ambiguities)",
+    "τὰ ἔργα αὐτοῦ 'his deeds', the recurring word"
+   ]
+  },
+  {
+   "id": "Jhn.3.21.u1",
+   "ref": "Jhn.3.21",
+   "greek": "ὁ δὲ ποιῶν τὴν ἀλήθειαν",
+   "meaning": "But the one who does the truth (lives out what is true and faithful).",
+   "must_keep": [
+    "δὲ setting this person against the evildoer of 3:20",
+    "ποιῶν present participle: doing, as a way of life",
+    "'doing the truth' as an action, not only speaking truthfully or knowing facts",
+    "τὴν ἀλήθειαν with the article: the truth"
+   ]
+  },
+  {
+   "id": "Jhn.3.21.u2",
+   "ref": "Jhn.3.21",
+   "greek": "ἔρχεται πρὸς τὸ φῶς",
+   "meaning": "Comes to the light.",
+   "must_keep": [
+    "the same words as 3:20 without the negation, so the two verses mirror each other",
+    "present tense: comes, as a habit"
+   ]
+  },
+  {
+   "id": "Jhn.3.21.u3",
+   "ref": "Jhn.3.21",
+   "greek": "ἵνα φανερωθῇ αὐτοῦ τὰ ἔργα",
+   "meaning": "So that his deeds may be made plain (shown openly).",
+   "must_keep": [
+    "ἵνα purpose, mirroring the negative purpose of 3:20",
+    "φανερωθῇ passive: made visible, revealed; set against ἐλεγχθῇ of 3:20",
+    "αὐτοῦ placed early for weight: his deeds",
+    "τὰ ἔργα, the recurring word"
+   ]
+  },
+  {
+   "id": "Jhn.3.21.u4",
+   "ref": "Jhn.3.21",
+   "greek": "ὅτι ἐν θεῷ ἐστιν εἰργασμένα",
+   "meaning": "That (or: because) they have been done in God.",
+   "must_keep": [
+    "ὅτι (see ambiguities on 'that' or 'because')",
+    "ἐν θεῷ 'in God': the deeds are done in union with, by the power of, or in keeping with God (see ambiguities)",
+    "ἐστιν εἰργασμένα perfect passive: have been done and stand done",
+    "εἰργασμένα from ἐργάζομαι, the verb of the same family as ἔργα: works that are worked in God"
+   ]
+  }
+ ],
+ "ambiguities": [
+  {
+   "ref": "Jhn.3.14",
+   "greek": "ὑψωθῆναι",
+   "readings": [
+    "lifted up physically, raised on a pole as the serpent was (pointing to the cross)",
+    "exalted, raised to honor and glory",
+    "both at once, a deliberate double sense"
+   ]
+  },
+  {
+   "ref": "Jhn.3.15",
+   "greek": "ἐν αὐτῷ",
+   "readings": [
+    "goes with ἔχῃ: may have eternal life in him",
+    "goes with πιστεύων: everyone who believes in him may have eternal life"
+   ]
+  },
+  {
+   "ref": "Jhn.3.15",
+   "greek": "ἐν αὐτῷ / εἰς αὐτὸν; μὴ ἀπόληται ἀλλ᾽",
+   "readings": [
+    "base text (SBL, NA28, WH and others): ἐν αὐτῷ ἔχῃ ζωὴν αἰώνιον",
+    "Byzantine, TR and Tyndale House: εἰς αὐτὸν, with μὴ ἀπόληται ἀλλ᾽ added, so the verse reads like 3:16: believes in him should not perish but have eternal life"
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "greek": "οὕτως",
+   "readings": [
+    "manner: God loved the world in this way, namely by giving the Son (and echoing the 'so' of the lifting up in 3:14)",
+    "degree: God loved the world so much that he gave the Son"
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "greek": "τὸν μονογενῆ",
+   "readings": [
+    "only, unique, one and only, the one of his kind",
+    "only begotten, the only one born of the Father"
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "greek": "ἔδωκεν",
+   "readings": [
+    "gave, sent as a gift into the world",
+    "gave up, handed over to death on the cross",
+    "both"
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "greek": "οὕτως γὰρ ἠγάπησεν ὁ θεὸς",
+   "readings": [
+    "Jesus is still speaking to Nicodemus through 3:21",
+    "Jesus' words end at 3:15 and 3:16-21 are the narrator's comment; the Greek has no quotation marks to settle it"
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "greek": "κρίνῃ",
+   "readings": [
+    "judge, pass a verdict on",
+    "condemn, judge against"
+   ]
+  },
+  {
+   "ref": "Jhn.3.18",
+   "greek": "κρίνεται / κέκριται",
+   "readings": [
+    "judged, brought to a verdict",
+    "condemned, judged guilty"
+   ]
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "ἡ κρίσις",
+   "readings": [
+    "the judgment as the act or process of judging",
+    "the verdict or condemnation itself",
+    "the basis or ground on which judgment rests"
+   ]
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "ὅτι τὸ φῶς ἐλήλυθεν",
+   "readings": [
+    "'that': the content of the judgment, this is what the judgment is",
+    "'because': the reason the judgment takes place"
+   ]
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "μᾶλλον ... ἢ",
+   "readings": [
+    "loved darkness instead of light, a choice of one and refusal of the other",
+    "loved darkness more than light, a comparison of degree"
+   ]
+  },
+  {
+   "ref": "Jhn.3.20",
+   "greek": "ἐλεγχθῇ",
+   "readings": [
+    "exposed, brought into the open",
+    "convicted, reproved, shown to be wrong",
+    "both: exposed and so shown to be wrong"
+   ]
+  },
+  {
+   "ref": "Jhn.3.21",
+   "greek": "ὅτι",
+   "readings": [
+    "'that': what becomes plain is that the deeds were done in God",
+    "'because': the deeds can be shown openly because they were done in God"
+   ]
+  },
+  {
+   "ref": "Jhn.3.21",
+   "greek": "ἐν θεῷ",
+   "readings": [
+    "in union or fellowship with God",
+    "by God's power or help, God working through the person",
+    "in keeping with God's will, in obedience to God"
+   ]
+  },
+  {
+   "ref": "Jhn.3.19",
+   "greek": "τὸ φῶς",
+   "readings": [
+    "the light as a personal reference to the Son who came into the world",
+    "light as an image of truth and God's revealing presence in general",
+    "both"
+   ]
+  }
+ ],
+ "easily_lost": [
+  {
+   "ref": "Jhn.3.14",
+   "what": "The same verb ὑψόω is used for Moses lifting the serpent and for the Son being lifted up; using two different words breaks the comparison."
+  },
+  {
+   "ref": "Jhn.3.14",
+   "what": "δεῖ is a 'must' of necessity; it is often softened to a plain future 'will be lifted up'."
+  },
+  {
+   "ref": "Jhn.3.14",
+   "what": "The passive 'be lifted up' is turned active or the agent is invented."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "οὕτως in 3:16 repeats οὕτως in 3:14, tying God's love to the lifting up; reading it only as 'so much' loses that link."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "ὥστε with the indicative states that God actually gave; it is easy to render it as a mere intention."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "The aorist 'perish' against the present 'have' (a final ruin against an ongoing possession of life) is flattened into two parallel verbs."
+  },
+  {
+   "ref": "Jhn.3.15",
+   "what": "πιστεύω is used 5 times in 3:15-18, always as an ongoing participle or a settled perfect, and with εἰς 'into' a person; varying the verb or making it a one-time act loses the thread."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "what": "κόσμος 'world' is said three times in this verse and 5 times in the passage; translators replace the repeats with 'it' or 'people'."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "what": "The negation οὐ belongs to the purpose (not to judge, but to save), not to the sending; a rendering can make it sound as if God did not send the Son."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "what": "Present κρίνεται 'is not judged' against perfect κέκριται with ἤδη 'has already been judged'; the 'already' and the settled state are often dropped."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "what": "'the name' of the only Son is often reduced to 'him', losing the weight of the name."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "what": "The family κρίνω / κρίσις runs 4 times through 3:17-19; using unrelated words for 'judge' and 'judgment' hides that one theme is being unfolded."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "ἀγαπάω is used for God loving the world (3:16) and for people loving the darkness (3:19); the echo is lost if two different verbs are chosen."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "ἐλήλυθεν perfect: the light has come and is present now; often rendered as a simple past 'came'."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "φῶς 'light' appears 5 times in 3:19-21; repeats are replaced with pronouns or synonyms, weakening the image."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "οἱ ἄνθρωποι means people in general, not males; it also echoes 'Son of Man' (ἀνθρώπου) in 3:14."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "ἔργον 'deeds, works' in 3:19, 3:20 and 3:21, with εἰργασμένα of the same family in 3:21; varying the word hides that the passage turns on what people do."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "what": "ἔρχομαι 3 times: the light has come (3:19), the evildoer does not come to the light (3:20), the one doing the truth comes (3:21); the movement pattern is easily lost."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "what": "Different words are set side by side: πονηρὰ (3:19) and φαῦλα (3:20) for evil, πράσσων 'practicing' (3:20) and ποιῶν 'doing' (3:21); they are often merged into one word each."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "what": "3:20 and 3:21 mirror each other: does not come / comes, so that not exposed / so that made plain; breaking the parallel structure loses the contrast."
+  },
+  {
+   "ref": "Jhn.3.21",
+   "what": "'doing the truth' is an action idiom; it is often turned into 'telling the truth' or 'living honestly', which narrows it."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "αὐτῶν (3:19) and αὐτοῦ (3:21) are placed before the noun for weight: their own deeds, his own deeds."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "μονογενής is used twice (3:16, 3:18) of the Son; rendering it differently in each place, or weakening it to 'dear' or 'beloved', loses its uniqueness."
+  }
+ ]
+}

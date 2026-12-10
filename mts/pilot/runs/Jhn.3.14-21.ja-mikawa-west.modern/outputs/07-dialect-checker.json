@@ -1,0 +1,120 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "上げられんといかん",
+   "standard": "上げられないといけない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": "「〜んといかん」は、今の西三河の20代から40代が家で普通に言う形ですか。「〜なかん」など別の言い方のほうが自然ですか。（強さは決まっているので、形だけの質問です）"
+  },
+  {
+   "ref": "2",
+   "form": "信じとる",
+   "standard": "信じている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "3",
+   "form": "信じとる",
+   "standard": "信じている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じとる",
+   "standard": "信じている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん（2回）",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "M05 (confidence I for Mikawa)",
+   "question_for_a_speaker": "「信じとらん」は西三河で普通に言いますか。若い人なら「信じてない」と言うことが多いですか。"
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "悪だったでだ",
+   "standard": "悪だったからだ",
+   "status": "shared-with-neighbors",
+   "source": "M08",
+   "question_for_a_speaker": "理由の「で」に「だ」をつけて「〜だったでだ」と文を終えるのは自然ですか。「〜だったでな」や「〜だったからだ」のほうが言いやすいですか。"
+  },
+  {
+   "ref": "7",
+   "form": "やっとる",
+   "standard": "やっている",
+   "status": "shared-with-neighbors",
+   "source": "M03",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "M04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "あばかれんように",
+   "standard": "あばかれないように",
+   "status": "shared-with-neighbors",
+   "source": "M07 (confidence I); accepted_either in the register",
+   "question_for_a_speaker": ""
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "whole",
+   "what": "とる and ん appear in about nine places across eight lines (信じとる, 信じとらん, さばかれとる, 来とる, やっとる, さばかれん, 来ん, いかん); no famous endings (じゃん, だら, りん), no respectful dialect verbs, no sound spelling.",
+   "why": "The forms are the common grammar the register asks for and the density looks light to middle. A question for a speaker: does the whole read as calm home speech, or does the repeated とる start to sound put on? （全体として、家で落ち着いて話している言葉に聞こえますか。「とる」が続いてわざとらしく聞こえるところはありますか。）"
+  },
+  {
+   "ref": "6",
+   "what": "the sentence ending 悪だったでだ",
+   "why": "No source describes で for because followed by だ at the end of a sentence; an unusual ending can stand out to a speaker. Asked as a question, not a finding."
+  }
+ ],
+ "left_standard": [
+  {
+   "ref": "5",
+   "words": "神のひとり子の名前を信じとらんからだ",
+   "question_for_a_speaker": "6節では「〜だったでだ」と理由の「で」を使っていますが、ここは「から」です。ここも「信じとらんでだ」のほうが自然ですか、それとも「から」のままでいいですか。"
+  }
+ ]
+}

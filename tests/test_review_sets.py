@@ -1,5 +1,5 @@
 """The review sets of the verifier page (mts/review_sets.py): screen text and the home-dialect drafts."""
-import json, os, sys, tempfile, shutil, unittest
+import json, os, re, sys, tempfile, shutil, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'mts'))
@@ -26,7 +26,9 @@ class TestReviewSets(unittest.TestCase):
         self.assertTrue(line('Back', '戻る' + chr(0x2014)))
 
     def test_dialect_sets_read_the_hand_over_and_refuse_a_withheld_run(self):
-        self.assertEqual(set(review_sets.RUNS), {'nagoya', 'mikawa', 'osaka'})
+        self.assertEqual(set(review_sets.RUNS), {'nagoya', 'mikawa', 'osaka', 'mikawaeast', 'nagoyamarkbook', 'nagoyamarkhome'})
+        self.assertTrue(all(re.fullmatch('[a-z]+', k) for k in review_sets.RUNS))  # the verifier page reads ?set=([a-z]+)
+        self.assertEqual(review_sets.RUNS['osaka'][0], 'Jhn.3.14-21.ja-osaka.modern')  # register modern mixed, its gate open
         shown = review_sets.sets()[1]
         for name in review_sets.RUNS:
             self.assertEqual(name in shown, not review_sets.withheld(name), name)  # a withheld run is left out of the page
@@ -36,7 +38,7 @@ class TestReviewSets(unittest.TestCase):
                 continue
             items, info = review_sets.dialect_items(name)
             verses = [i for i in items if i['kind'] == 'dialect']
-            self.assertEqual(len(verses), 8)
+            self.assertEqual(len(verses), 7 if review_sets.RUNS[name][0].startswith('Mrk.1.9-15') else 8)
             self.assertTrue(all(i['meaning'] and i['state'] == 'draft' for i in verses))
             self.assertTrue(info['label']['native'])
         tmp = tempfile.mkdtemp()

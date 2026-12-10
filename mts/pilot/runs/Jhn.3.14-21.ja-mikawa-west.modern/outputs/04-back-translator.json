@@ -1,0 +1,122 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, in the same way that Moses lifted up the snake in the wilderness, the Son of Man too must be lifted up.",
+   "unclear_words": [
+    {
+     "word": "上げられんといかん",
+     "why": "Regional form. Literally 'if [he] is not lifted up, it will not do', which I read as 'must be lifted up'. The ん here is the negative, not a potential or a question."
+    },
+    {
+     "word": "人の子",
+     "why": "Literally 'child of a person / of man'. I wrote 'Son of Man'; the Japanese itself does not mark it as a title, so 'the child of man' is also a fair reading. Who is meant is not said in the line."
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that the people who believe, all of them, may have eternal life in [the Son of Man].",
+   "unclear_words": [
+    {
+     "word": "［人の子］にあって",
+     "why": "にあって is formal 'in / being in'. It is not clear whether 'in [the Son of Man]' goes with 'believe' or with 'have eternal life'. The word order puts it with 'have eternal life'."
+    },
+    {
+     "word": "信じとる",
+     "why": "Regional form of 信じている, 'are believing / believe'. No object is given in this line."
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "For, God loved the world in this way, and gave the only child. So that the people who believe in [the only child], all of them, do not perish but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "世の中",
+     "why": "Everyday word for 'the world / society / the way things are among people'. I wrote 'the world' every time; it leans toward 'human society' more than 'the earth'."
+    },
+    {
+     "word": "こんなふうに",
+     "why": "'In this way / like this'. It can be read as 'so much' or as 'in this manner'; the Japanese leans to manner."
+    },
+    {
+     "word": "ひとり子",
+     "why": "'Only child'. Whose child is not stated in this line, though the subject is God."
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "For, the reason God sent [his own] child into the world was not to judge the world, but so that the world would be saved through [the child].",
+   "unclear_words": [
+    {
+     "word": "さばく",
+     "why": "'Judge'. It can lean toward 'condemn' or toward 'decide a case'; the word itself does not settle which."
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "The person who believes in [the only child] is not judged. But the person who does not believe has already been judged. Because [they] do not believe the name of God's only child.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "Regional negative of the passive, 'is not judged'. In standard Japanese the same shape could look like a potential, but here I read ん as the negative."
+    },
+    {
+     "word": "名前を信じとらん",
+     "why": "Literally 'does not believe the name'. The particle is を, so it is 'believe the name', not 'believe in the name'."
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "Judgment is this kind of thing. Even though the light has come into the world, people loved the darkness more than the light. Because their own deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "来とる",
+     "why": "Regional form of 来ている. It can mean 'has come (and is here)' or 'is coming'. I took 'has come'."
+    },
+    {
+     "word": "でだ",
+     "why": "Regional で meaning 'because' (standard から), with だ added: 'it is because'."
+    },
+    {
+     "word": "悪",
+     "why": "'Evil'. A stronger, more formal word than 悪い 'bad' used in line 7; I kept them apart as 'evil' and 'bad'."
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "For, everyone who is doing bad things hates the light and does not come to the light. So that their own deeds will not be exposed.",
+   "unclear_words": [
+    {
+     "word": "来ん",
+     "why": "Regional negative, 'does not come'."
+    },
+    {
+     "word": "あばかれん",
+     "why": "'Not be exposed / not be laid bare'. Same regional negative ん on a passive."
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But the person who does the truth comes to the light. So that it becomes clear that their own deeds are things done in God.",
+   "unclear_words": [
+    {
+     "word": "真理を行う",
+     "why": "Literally 'does / carries out the truth'. Odd in Japanese as in English; I left it literal."
+    },
+    {
+     "word": "神にあって",
+     "why": "'In God', formal にあって as in line 2. It could also be read as 'by God' or 'in union with God'; the line does not say which."
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "I recognized this as a passage from the Gospel of John (chapter 3, the 'God so loved the world' passage). That may pull me toward familiar English wording, for example 'Son of Man', 'only begotten', 'believe in the name'. I tried to resist this: I wrote 'only child', 'believe the name' (as the Japanese says with を), 'in this way' rather than 'so', and 'the world' for 世の中 even though it leans to 'society'. Where I may still have smoothed the wording from memory, it is most likely in line 1 ('Son of Man' as a title) and line 4 ('his own' child)."
+}

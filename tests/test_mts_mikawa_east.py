@@ -21,7 +21,7 @@ def pointers(t):
 class Reference(unittest.TestCase):
 
     def test_same_shape_as_west(self):
-        self.assertEqual(set(EAST) - {'confidence_key'}, set(WEST) - {'confidence_key'})
+        self.assertEqual(set(EAST) - {'confidence_key'}, set(WEST) - {'confidence_key', 'register'})  # West has the register modern mixed (2026-12-10); East has no run with it
         self.assertEqual({k for f in WEST['features'] for k in f} - {'gaj'}, {k for f in EAST['features'] for k in f} - {'gaj'})
         self.assertEqual(EAST['status'], WEST['status'])
 
@@ -75,7 +75,7 @@ class Markers(unittest.TestCase):
         west = pl.load(os.path.join(drafts, 'Jhn.3.14-21.ja-mikawa-west.json'))
         nagoya = pl.load(os.path.join(drafts, 'Jhn.3.14-21.ja-nagoya.json'))
         self.assertEqual([p for v in west['verses'] for p in pointers(v['text'])], [])  # every form in it is shared with the east
-        self.assertIn('N1', {p[0] for v in nagoya['verses'] for p in pointers(v['text'])})
+        self.assertLessEqual({p[0] for v in nagoya['verses'] for p in pointers(v['text'])}, {'N1', 'N2', 'N3', 'N4', 'N5'})  # modern mixed (2026-12-10): few Nagoya-only forms are left, and any found is a Nagoya one
 
     def test_negatives(self):
         neg = re.compile(EAST['negatives'])

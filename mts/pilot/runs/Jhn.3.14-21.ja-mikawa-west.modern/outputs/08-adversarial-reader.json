@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Long ago Moses lifted up a snake in the wild land, and in the same way someone called 人の子 has to be lifted up, so that everyone who believes gets a life that never ends. God loved the world so much that he gave his only child, so that whoever believes in that child does not perish but gets that never ending life. God did not send the child to judge the world but so the world could be saved through him; whoever believes is not judged, and whoever does not believe is judged already, because they do not believe the name of God's only child. The judgment is that light came into the world and people loved the dark more, because what they did was bad. People doing bad things hate the light and stay away so they are not exposed, but people who do the truth come to the light so it shows that what they did was done in God.",
+ "findings": [
+  {
+   "id": "AR1",
+   "ref": "JHN 3:14",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "モーセが荒れ野で蛇を上げた",
+   "problem": "A listener who has never read the story hears 蛇を上げた as offering a snake (上げる as 差し上げる, お供えを上げる) or as raising a snake up to be worshipped. In a home where 蛇 is a 神様's messenger or a 白蛇 brings luck, this sounds like snake worship or an offering to a snake god, not a bronze figure set on a pole for healing.",
+   "evidence": "上げる is the everyday verb for giving to someone above you and for putting offerings before a 神棚 or 仏壇 (お線香を上げる, お供えを上げる). Nothing in the line says what kind of snake, on what, or why.",
+   "greek": "Μωϋσῆς ὕψωσεν τὸν ὄφιν ἐν τῇ ἐρήμῳ (lifted up high, set on a pole; Num 21:8-9)",
+   "rule": "may_explain_in_notes; reader hears 神 as one of many gods",
+   "suggestion": "Keep the image but make it physical: 蛇を［棒の上に］高く上げた, or 掲げた, and give Num 21 in a note."
+  },
+  {
+   "id": "AR2",
+   "ref": "JHN 3:14",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "人の子も上げられんといかん",
+   "problem": "上げられる is also the potential form, so read aloud it can be heard as 'the Son of Man also has to be able to lift (it)', as if he too must lift a snake. A joking cousin will take it as a test of strength. Nothing tells the listener that the lifting is done to him, or that it points to the cross.",
+   "evidence": "In spoken Mikawa speech 上げられる (can lift) and 上げられる (be lifted) sound the same, and the first word after 人の子も repeats the active 上げた of the line before, which pushes toward 'he also lifts'.",
+   "greek": "οὕτως ὑψωθῆναι δεῖ τὸν υἱὸν τοῦ ἀνθρώπου (aorist passive infinitive: be lifted up)",
+   "rule": "decided_wording covers only the firmness of the must; this is about voice, not dialect",
+   "suggestion": "Keep the firm must and make the passive plain: 人の子も［同じように］高く上げられんといかん, or a note that he is the one lifted."
+  },
+  {
+   "id": "AR3",
+   "ref": "JHN 3:21",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "真理を行う人",
+   "problem": "For a Japanese family 真理 at once brings オウム真理教 to mind, and 真理を行う sounds like a cult slogan. It is also not a phrase anyone says at home: you can tell the truth or follow it, but 'do the truth' is heard as doing some secret doctrine.",
+   "evidence": "真理 is a book word in daily speech, and its best known use in the news is the name of the sect behind the 1995 subway attack.",
+   "greek": "ὁ δὲ ποιῶν τὴν ἀλήθειαν",
+   "rule": "reading_level: readable aloud without help; key terms as listed (check whether 真理 is a fixed key term before changing)",
+   "suggestion": "If 真理 is fixed, add a short note; otherwise ask the speaker about plain wording in Mikawa form, such as ほんとのことをやっとる人."
+  },
+  {
+   "id": "AR4",
+   "ref": "JHN 3:18",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "けど、信じとらん人は、もうさばかれとる。",
+   "problem": "Said at a family table in plain home speech, this lands as a verdict on the people sitting there: 'you who don't believe are already condemned'. Someone who wants to use the text wrongly can throw this line at a parent or sibling as it is. The plain とる ending makes it sound like a finished fact about them, not a warning given in love.",
+   "evidence": "もう + とる reads as 'it's already done to you'; there is no softening and no word showing the speaker is sad about it.",
+   "greek": "ὁ δὲ μὴ πιστεύων ἤδη κέκριται (perfect passive: stands judged already)",
+   "rule": "formality: serious and warm",
+   "suggestion": "Keep the meaning; a question for the reviewer whether a note on 3:17 next to it (not sent to judge) is enough, or whether the line needs a calmer ending such as もうさばかれとるんだ."
+  },
+  {
+   "id": "AR5",
+   "ref": "JHN 3:16",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神はこんなふうに世の中を愛して、ひとり子を与えたんだ",
+   "problem": "A listener who thinks of many gods and of 人身御供 hears a god handing over his only child as a gift or a sacrifice to someone, and asks 'gave him to whom?'. 与えた with no receiver sounds like giving a child away, which a grandmother will find cold rather than loving.",
+   "evidence": "与える needs a receiver in daily speech; with none given, the listener fills it in. 神 is heard as one of many gods (profile reader).",
+   "greek": "ὥστε τὸν υἱὸν τὸν μονογενῆ ἔδωκεν",
+   "rule": "may_explain_in_notes: that 神 here is the one God who made everything",
+   "suggestion": "Consider ［世の中に］与えた in brackets, or a note that the gift is to the world."
+  },
+  {
+   "id": "AR6",
+   "ref": "JHN 3:15-16",
+   "category": "religious-misreading",
+   "severity": "minor",
+   "draft_words": "永遠のいのちを持つ",
+   "problem": "A listener hears 不老不死, never dying in the body. Someone raised with karma and rebirth may hear an endless round of lives, which is what Buddhism tries to escape, so it sounds like a threat, not a gift.",
+   "evidence": "永遠のいのち has no everyday use outside churches; the nearest common ideas are immortality and 輪廻.",
+   "greek": "ἔχῃ ζωὴν αἰώνιον",
+   "rule": "key terms as listed; may_explain_in_notes",
+   "suggestion": "Keep the term; add a note that it means life with God that death does not end."
+  },
+  {
+   "id": "AR7",
+   "ref": "JHN 3:14-15",
+   "category": "unclear-who",
+   "severity": "minor",
+   "draft_words": "人の子も上げられんといかん。それは、信じとる人がみんな、［人の子］にあって",
+   "problem": "人の子 is heard as 'somebody's kid' or 'a human child', not as a title Jesus uses for himself. The listener cannot tell who is meant, and in 3:15 the bracket repeats the same puzzle. 信じとる人 also has no object in 3:15: believing what?",
+   "evidence": "In daily Japanese 人の子 means someone else's child (人の子を叱る). The passage never says Jesus.",
+   "greek": "τὸν υἱὸν τοῦ ἀνθρώπου; ἵνα πᾶς ὁ πιστεύων ἐν αὐτῷ ἔχῃ",
+   "rule": "may_explain_in_notes: who is speaking",
+   "suggestion": "Keep 人の子 as the key term and put in a note that Jesus uses it of himself."
+  },
+  {
+   "id": "AR8",
+   "ref": "JHN 3:18-19",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "さばかれん / さばかれとる / さばきっていうのは",
+   "problem": "Heard aloud with no kanji, さばく is also 捌く, to cut up a fish or sell off goods. A joking cousin will say 'like a fish?' after もうさばかれとる, and the serious line becomes a laugh.",
+   "evidence": "In a home in Mikawa, 魚をさばく is the most common use of the word heard in a kitchen; the draft writes it in kana.",
+   "greek": "κρίνω, κρίσις",
+   "rule": "reading_level: readable aloud without help",
+   "suggestion": "A question for the speaker: whether 裁かれん in kanji, or context alone, is enough; the key term likely stays."
+  },
+  {
+   "id": "AR9",
+   "ref": "JHN 3:19",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "人は光より闇のほうを愛した",
+   "problem": "In plain home speech, 闇のほうを愛した sounds like a line from an anime villain (中二病), and a younger cousin will laugh. 闇 today also brings 闇バイト to mind. The serious charge loses weight.",
+   "evidence": "愛した with an abstract object like 闇 is not said at home; it sounds like stage or manga talk.",
+   "greek": "ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς",
+   "rule": "keep_as_is: images of light and darkness; formality: no stage effect",
+   "suggestion": "Keep 光 and 闇 and 愛した (key image); a question for the speaker whether 闇のほうが好きだった or a note softens it without losing the verb."
+  },
+  {
+   "id": "AR10",
+   "ref": "JHN 3:19",
+   "category": "register",
+   "severity": "minor",
+   "draft_words": "自分らの行いが悪だったでだ。",
+   "problem": "悪だった (noun 悪 plus だった) is stiff, and でだ stacked at the end sounds forced, as if the dialect was pushed in. A local in their 20s to 40s would say 悪かったで or 悪かったからだ. Line 3:18 ends with からだ in the same role, so the switch to でだ here stands out.",
+   "evidence": "3:18 神のひとり子の名前を信じとらんからだ; 3:19 悪だったでだ. The profile says not to force a dialect form into every sentence.",
+   "greek": "ἦν γὰρ αὐτῶν πονηρὰ τὰ ἔργα",
+   "rule": "register rule: do not force a dialect form into every sentence; where_the_dialect_shows: で for because",
+   "suggestion": "自分らのやっとることが悪かったでだ is one option, or 悪かったからだ; ask the speaker which a younger local says."
+  },
+  {
+   "id": "AR11",
+   "ref": "JHN 3:15, 3:21",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "［人の子］にあって / 神にあってなされたもんだ",
+   "problem": "にあって and なされた are written Bible language; no one in a Mikawa home says them. Put next to the casual もんだ in 3:21, なされたもん sounds odd, half sermon and half kitchen, and a listener may not know what 'in God' means at all.",
+   "evidence": "なされた is a literary passive of する; にあって is a written form for 'in'. Both clash with the plain home register the profile asks for.",
+   "greek": "ἐν αὐτῷ; ὅτι ἐν θεῷ ἐστιν εἰργασμένα",
+   "rule": "formality: home speech, plain forms; register: no old words a young local would not say",
+   "suggestion": "Ask the speaker about 神と一緒にやったもん or 神によってやったもん, and keep ἐν readings in a note."
+  },
+  {
+   "id": "AR12",
+   "ref": "JHN 3:16, 3:17, 3:20",
+   "category": "tone-light",
+   "severity": "question",
+   "draft_words": "というのも、",
+   "problem": "Three lines start with というのも, so the passage sounds like someone giving excuses or a lecture with reasons piled up. In 3:16 it also makes こんなふうに point back to the snake, so the listener asks 'loved the world like a snake on a pole?'. Same for 3:20 where 悪いことをやっとる人 sounds like 'bad guys, criminals', so the family hears it as about others, not about them.",
+   "evidence": "Lines 3, 4 and 7 each open with というのも; 悪いことをやっとる is the common phrase for someone breaking the law.",
+   "greek": "οὕτως γὰρ (3:16); οὐ γὰρ (3:17); πᾶς γὰρ ὁ φαῦλα πράσσων (3:20)",
+   "rule": "keep_as_is: the number of times a word is repeated (γάρ repeats in the Greek)",
+   "suggestion": "A question for the reviewer: keep the repeat (it follows γάρ), but check aloud whether one of them can be だって or dropped, and whether こんなふうに needs ［それほど］ to point forward."
+  }
+ ]
+}

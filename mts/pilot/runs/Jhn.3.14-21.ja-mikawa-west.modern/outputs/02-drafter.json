@@ -1,0 +1,800 @@
+{
+ "passage": "Jhn.3.14-21",
+ "profile": "ja-mikawa-west",
+ "label": "機械の下書き。人はまだ確かめていません。聖書本文ではありません（DRAFT, NOT SCRIPTURE）",
+ "verses": [
+  {
+   "ref": "Jhn.3.14",
+   "text": "そして、モーセが荒れ野で蛇を上げたのと同じように、人の子も上げられんといかん。",
+   "added": [],
+   "notes": [
+    "The serpent is the bronze snake Moses set on a pole in the wilderness (Numbers 21:8-9). Source: the Greek and the Old Testament reference.",
+    "上げる here can mean both raised on a pole (pointing to the cross) and raised to honor; the Greek word carries both. Source: source brief, ambiguities.",
+    "人の子 (the Son of Man) is a title Jesus uses for himself, not 'a human child'."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart (καὶ そして, καθὼς ... οὕτως のと同じように ... も, δεῖ んといかん, the passive 上げられ), and nothing is added.",
+     "concern": "そして for καὶ is light; a reviewer may prefer no word at all at the start."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Moses, the wilderness and the serpent stay in the text as real history, and the background goes to a note.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "人の子 is kept as a fixed title and not turned into 'a person' or 'this man'.",
+     "concern": "A reader new to the Bible may hear 人の子 as 'a human child'; the note must carry the title."
+    },
+    {
+     "id": "NO-ANTI-JUDAISM",
+     "answer": "Moses is the model the Son's lifting matches; there is no contrast word and no criticism of him.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "δεῖ: 上げられんといかん (a firm must, as decided on 2026-12-10); other option 上げられなならん, which may sound older.",
+    "ὑψωθῆναι: 上げられる keeps the same verb as Moses' act; other option 高く上げられる, which leans to 'exalted'.",
+    "τὸν ὄφιν with the article: plain 蛇; other option その蛇 or あの蛇 to show one specific snake."
+   ],
+   "term_map": [
+    {
+     "strong": "G3475",
+     "words_in_draft": [
+      "モーセ"
+     ]
+    },
+    {
+     "strong": "G5312",
+     "words_in_draft": [
+      "上げた",
+      "上げられ"
+     ]
+    },
+    {
+     "strong": "G3789",
+     "words_in_draft": [
+      "蛇"
+     ]
+    },
+    {
+     "strong": "G2048",
+     "words_in_draft": [
+      "荒れ野"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子"
+     ]
+    },
+    {
+     "strong": "G0444",
+     "words_in_draft": [
+      "人"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "καὶ",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "καθὼς",
+     "words_in_draft": "のと同じように"
+    },
+    {
+     "greek": "οὕτως",
+     "words_in_draft": "同じように ... も"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "上げられんといかん",
+     "standard": "上げられなければならない",
+     "reference": "M04",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Plain negative ん in a must; いかん itself is shared with standard speech. The decided wording asks for a must firmer than 必要がある."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.15",
+   "text": "それは、信じとる人がみんな、［人の子］にあって永遠のいのちを持つためだ。",
+   "added": [
+    "［人の子］"
+   ],
+   "notes": [
+    "The Byzantine text and the Textus Receptus read 'everyone who believes in him should not perish but have eternal life', as in verse 16. This draft follows SBL. Source: STEPBible TAGNT variants.",
+    "にあって may go with 持つ (has life in him) or with 信じとる (believes in him); the Greek allows both."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "ἵνα is それは ... ためだ, πᾶς is みんな, the ongoing participle is 信じとる, ἐν αὐτῷ is ［人の子］にあって with the name marked as added, and ζωὴν αἰώνιον is 永遠のいのち.",
+     "concern": "Naming the Son for αὐτῷ is an added word; check that the bracket is wanted rather than a bare pronoun-less sentence."
+    }
+   ],
+   "uncertain": [
+    "ἐν αὐτῷ: attached to 持つ here; other option ［人の子］を信じとる人がみんな, attaching it to believing.",
+    "ἔχῃ: 持つ; other option 持っとる to show possession now."
+   ],
+   "term_map": [
+    {
+     "strong": "G4100",
+     "words_in_draft": [
+      "信じとる"
+     ]
+    },
+    {
+     "strong": "G0166",
+     "words_in_draft": [
+      "永遠の"
+     ]
+    },
+    {
+     "strong": "G2222",
+     "words_in_draft": [
+      "いのち"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "それは ... ためだ"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "信じとる",
+     "standard": "信じている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Ongoing state, matching the present participle."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "text": "というのも、神はこんなふうに世の中を愛して、ひとり子を与えたんだ。［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。",
+   "added": [
+    "［ひとり子］"
+   ],
+   "notes": [
+    "神 here is the one God who made all things, not one of many gods.",
+    "ひとり子 renders a Greek word that means 'only, unique, one of a kind'; older readings take it as 'only begotten'. Source: source brief, ambiguities.",
+    "Some Greek manuscripts (the Byzantine text) read 'his only Son'. This draft follows SBL.",
+    "Whether Jesus is still speaking here or John comments is not settled by the Greek; no quotation mark is opened (P12, Q4)."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "γὰρ is というのも, οὕτως is こんなふうに, ὥστε with the real result is て ... 与えたんだ, ἵνα is ためだ, and the repeated name for εἰς αὐτὸν is marked.",
+     "concern": "ὥστε is carried only by て; a reviewer should check that the giving reads as something that really happened."
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神 is used, with a note that it is the one Creator.",
+     "concern": "The profile says the reader hears 神 as one of many gods unless told; the note is needed."
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "ひとり子 is the Son, given by God and so distinct from him; nothing makes him a lesser being.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "ひとり子 keeps the Son unique, and みんな leaves no limit on who may believe.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "The Son is kept as ひとり子, the title shared with verse 18.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "οὕτως: こんなふうに (manner, which can point back to the lifting up in 3:14); other option こんなに (degree, 'so much'). 3:14 uses 同じように, so the echo of the same Greek word is not heard.",
+    "εἰς αὐτὸν: ［ひとり子］を, naming the Son; other option leaving the object out.",
+    "ἔδωκεν: 与えた; other option 差し出した, leaning to 'gave up to death'.",
+    "μὴ ἀπόληται ἀλλ᾽: 滅びるんじゃなくて keeps 'not this but that'; other option 滅びんで, which could be heard as a reason."
+   ],
+   "term_map": [
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛して"
+     ]
+    },
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "ひとり子"
+     ]
+    },
+    {
+     "strong": "G3439",
+     "words_in_draft": [
+      "ひとり子"
+     ]
+    },
+    {
+     "strong": "G4100",
+     "words_in_draft": [
+      "信じとる"
+     ]
+    },
+    {
+     "strong": "G0622",
+     "words_in_draft": [
+      "滅びる"
+     ]
+    },
+    {
+     "strong": "G0166",
+     "words_in_draft": [
+      "永遠の"
+     ]
+    },
+    {
+     "strong": "G2222",
+     "words_in_draft": [
+      "いのち"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "ὥστε",
+     "words_in_draft": "愛して ... 与えたんだ"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "ためだ"
+    },
+    {
+     "greek": "ἀλλ᾽",
+     "words_in_draft": "んじゃなくて"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "信じとる",
+     "standard": "信じている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Ongoing believing, matching the present participle."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "text": "というのも、神が［自分の］子を世の中に送ったのは、世の中をさばくためじゃなくて、世の中が［子］を通して救われるためだ。",
+   "added": [
+    "［自分の］",
+    "［子］"
+   ],
+   "notes": [
+    "さばく here, as in verse 18, means the verdict of guilt; the Greek uses one word for judge and condemn. Source: preface Q9.",
+    "The Byzantine text reads 'his Son' here; ［自分の］ happens to match it, but in this draft it is an added word."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart; ［自分の］ is added so that bare 子 is not heard as 'a kid', and ［子］ names the Son for αὐτοῦ.",
+     "concern": "Both brackets are added words; check that they help and do not crowd the line."
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神 is the one sender, the same word as in verse 16.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "The Son is sent by God and so kept distinct from him, with nothing that lowers him.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "The Son is kept as the Son of God the sender.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "τὸν υἱὸν: ［自分の］子; other option ［ひとり］子 or 神の子 (Q12).",
+    "ἀπέστειλεν: 送った; other option 遣わした, more formal and closer to 'sent on a mission'.",
+    "κρίνῃ: さばく (key term); other option 'condemn' would need an exception by verse."
+   ],
+   "term_map": [
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中",
+      "世の中",
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G2919",
+     "words_in_draft": [
+      "さばく"
+     ]
+    },
+    {
+     "strong": "G4982",
+     "words_in_draft": [
+      "救われる"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "ἵνα (first)",
+     "words_in_draft": "さばくため"
+    },
+    {
+     "greek": "ἀλλ᾽",
+     "words_in_draft": "じゃなくて"
+    },
+    {
+     "greek": "ἵνα (second)",
+     "words_in_draft": "救われるためだ"
+    }
+   ],
+   "dialect_forms": []
+  },
+  {
+   "ref": "Jhn.3.18",
+   "text": "［ひとり子］を信じとる人は、さばかれん。けど、信じとらん人は、もうさばかれとる。神のひとり子の名前を信じとらんからだ。",
+   "added": [
+    "［ひとり子］"
+   ],
+   "notes": [
+    "もう (already): the judgment is not only in the future; the one who does not believe stands under it now. Verse 17 says God sent the Son to save. Source: preface Q14.",
+    "名前 stands for the person and who he is."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Both halves mirror the Greek: 信じとる / 信じとらん, さばかれん / もうさばかれとる, ὅτι is からだ, and only the name for εἰς αὐτὸν is added.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神 is the one God whose only Son is named.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "神のひとり子 is a title of who Jesus is, not 'a son of a god'.",
+     "concern": "神のひとり子 could be heard as a child of one god among many without the note on 神."
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "Believing in the name of the only Son is kept as the one dividing line the Greek draws.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "Son of God is kept as a title with ひとり子.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "πεπίστευκεν (perfect): 信じとらん, a settled state; other option 信じてこんかった, which stresses the past.",
+    "εἰς αὐτὸν: ［ひとり子］を; other option leaving the object out.",
+    "ὅτι: からだ (standard); other option 信じとらんでだ with the local で, not sure it is natural."
+   ],
+   "term_map": [
+    {
+     "strong": "G4100",
+     "words_in_draft": [
+      "信じとる",
+      "信じとらん",
+      "信じとらん"
+     ]
+    },
+    {
+     "strong": "G2919",
+     "words_in_draft": [
+      "さばかれん",
+      "さばかれとる"
+     ]
+    },
+    {
+     "strong": "G3686",
+     "words_in_draft": [
+      "名前"
+     ]
+    },
+    {
+     "strong": "G3439",
+     "words_in_draft": [
+      "ひとり子"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "ひとり子"
+     ]
+    },
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "δὲ",
+     "words_in_draft": "けど"
+    },
+    {
+     "greek": "ὅτι",
+     "words_in_draft": "からだ"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "信じとる",
+     "standard": "信じている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Ongoing believing."
+    },
+    {
+     "form": "さばかれん",
+     "standard": "さばかれない",
+     "reference": "M04",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Plain negative."
+    },
+    {
+     "form": "信じとらん",
+     "standard": "信じていない",
+     "reference": "M05",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "とる with ん for an ongoing and settled not-believing; the reference marks it inference for Mikawa."
+    },
+    {
+     "form": "さばかれとる",
+     "standard": "さばかれている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "The state that remains, matching the Greek perfect."
+    },
+    {
+     "form": "けど",
+     "standard": "けれど",
+     "reference": "M11",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "But, the modern form."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.19",
+   "text": "さばきっていうのは、こういうことだ。光が世の中に来とるのに、人は光より闇のほうを愛した。自分らの行いが悪だったでだ。",
+   "added": [],
+   "notes": [
+    "光 may point to the Son who came into the world and also to God's truth shown openly; the Greek allows both. The image is kept as light.",
+    "愛した is the same word as God's love in verse 16, now turned toward darkness."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart: δέ is left to the flow, ὅτι is こういうこと, καὶ is のに, μᾶλλον ... ἢ is より ... のほう, γὰρ is でだ, and nothing is added.",
+     "concern": "δέ has no word of its own; it is a mild link and Japanese carries it by starting a new sentence."
+    }
+   ],
+   "uncertain": [
+    "ὅτι: 'that', the content of the judgment (こういうことだ); other option 'because'.",
+    "μᾶλλον ... ἢ: 光より闇のほう (more than); other option 光じゃなくて闇を (instead of).",
+    "καὶ: のに, an 'and yet' turn; other option plain て.",
+    "γὰρ: でだ with the local で; other option からだ, if a speaker finds でだ unnatural at the end of a sentence."
+   ],
+   "term_map": [
+    {
+     "strong": "G2920",
+     "words_in_draft": [
+      "さばき"
+     ]
+    },
+    {
+     "strong": "G5457",
+     "words_in_draft": [
+      "光",
+      "光"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛した"
+     ]
+    },
+    {
+     "strong": "G0444",
+     "words_in_draft": [
+      "人"
+     ]
+    },
+    {
+     "strong": "G4655",
+     "words_in_draft": [
+      "闇"
+     ]
+    },
+    {
+     "strong": "G4190",
+     "words_in_draft": [
+      "悪だった"
+     ]
+    },
+    {
+     "strong": "G2041",
+     "words_in_draft": [
+      "行い"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "δέ",
+     "words_in_draft": "(new sentence)"
+    },
+    {
+     "greek": "ὅτι",
+     "words_in_draft": "こういうことだ"
+    },
+    {
+     "greek": "καὶ",
+     "words_in_draft": "のに"
+    },
+    {
+     "greek": "ἢ",
+     "words_in_draft": "より ... のほう"
+    },
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "でだ"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "来とる",
+     "standard": "来ている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Has come and is here now, matching the Greek perfect."
+    },
+    {
+     "form": "悪だったでだ",
+     "standard": "悪だったからだ",
+     "reference": "M08",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "で for because is sourced; closing a reason sentence with でだ is not described in the reference."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.20",
+   "text": "というのも、悪いことをやっとる人はみんな、光を憎んで、光のところへ来ん。自分の行いがあばかれんようにだ。",
+   "added": [],
+   "notes": [
+    "あばかれる: exposed and so shown to be wrong; the Greek word holds both."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart: γὰρ というのも, πᾶς みんな, φαῦλα πράσσων 悪いことをやっとる, light said twice, ἵνα μὴ んようにだ; nothing is added.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "πράσσων: やっとる (practicing), kept apart from 行う in 3:21; other option しとる.",
+    "ἐλεγχθῇ: あばかれる (exposed); other option 責められる (convicted).",
+    "πρὸς τὸ φῶς: 光のところへ; other option 光のほうへ."
+   ],
+   "term_map": [
+    {
+     "strong": "G5337",
+     "words_in_draft": [
+      "悪いこと"
+     ]
+    },
+    {
+     "strong": "G3404",
+     "words_in_draft": [
+      "憎んで"
+     ]
+    },
+    {
+     "strong": "G5457",
+     "words_in_draft": [
+      "光",
+      "光"
+     ]
+    },
+    {
+     "strong": "G2041",
+     "words_in_draft": [
+      "行い"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "καὶ",
+     "words_in_draft": "憎んで"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "ようにだ"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "やっとる",
+     "standard": "やっている",
+     "reference": "M03",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Habitual doing, matching the present participle."
+    },
+    {
+     "form": "来ん",
+     "standard": "来ない",
+     "reference": "M04",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Plain negative; the reference lists 来ん."
+    },
+    {
+     "form": "あばかれんように",
+     "standard": "あばかれないように",
+     "reference": "M07",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "Negative purpose built from ん; the reference marks it inference, though the register accepts あばかれんようにだ as natural."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.21",
+   "text": "けど、真理を行う人は、光のところへ来る。自分の行いが神にあってなされたもんだと、明らかになるようにだ。",
+   "added": [],
+   "notes": [
+    "神にあって means done in God: in fellowship with him, by his help, and in keeping with his will; the Greek leaves which open. Source: preface Q13.",
+    "真理を行う is doing what is true and faithful, not only telling the truth."
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart: δὲ けど, ἵνα ようにだ, ὅτι と, ἐν θεῷ 神にあって, the perfect passive なされたもんだ; nothing is added.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神にあって can only mean the one God (Q13).",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "ποιῶν τὴν ἀλήθειαν: 真理を行う; 行う shares a kanji with 行い (ἔργον), which suggests a word family the Greek does not have here. Other option 真理に生きる, which narrows the idiom.",
+    "εἰργασμένα: なされた; the Greek family with ἔργα (行い) is not heard. Other option 行われた, which keeps the family but then clashes with 真理を行う.",
+    "ὅτι: 'that' (と); other option 'because' (なされたもんだで).",
+    "φανερωθῇ: 明らかになる; other option はっきり見える."
+   ],
+   "term_map": [
+    {
+     "strong": "G0225",
+     "words_in_draft": [
+      "真理"
+     ]
+    },
+    {
+     "strong": "G5457",
+     "words_in_draft": [
+      "光"
+     ]
+    },
+    {
+     "strong": "G2041",
+     "words_in_draft": [
+      "行い"
+     ]
+    },
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "δὲ",
+     "words_in_draft": "けど"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "ようにだ"
+    },
+    {
+     "greek": "ὅτι",
+     "words_in_draft": "と"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "けど",
+     "standard": "けれど",
+     "reference": "M11",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "But, the modern form."
+    }
+   ]
+  }
+ ]
+}

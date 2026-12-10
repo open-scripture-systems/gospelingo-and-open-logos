@@ -1,0 +1,555 @@
+{
+ "id": "ja-nagoya.Jhn.3.14-21",
+ "passage": "Jhn.3.14-21",
+ "language": {
+  "code": "ja",
+  "name": "Japanese, Nagoya speech",
+  "direction": "ltr",
+  "dialect": "ja-nagoya"
+ },
+ "label": {
+  "native": "これは機械の下書きです。人はまだ確かめていません。聖書本文ではありません。おかしいところを教えてください。",
+  "en": "A machine draft. No person has checked it yet. It is not Scripture. Please tell us what is wrong."
+ },
+ "status": "machine draft, not checked by people",
+ "human_review": "none; one wording was chosen by K20 M4 Pro master session on 2026-12-10, nothing else",
+ "origin": "model-draft",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "base_text": "SBL, as tagged in STEPBible TAGNT, CC BY 4.0",
+ "licence_of_the_draft": "not decided. The roles that wrote it got the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. The dialect reference they got restates single facts, with credit, from papers, a grammar atlas with research terms and Wikipedia (CC BY-SA). Someone who knows licences should look before a text is called CC0.",
+ "run": "mts/pilot/runs/Jhn.3.14-21.ja-nagoya.modern",
+ "deviation": [
+  "This run applies the register \"modern mixed\" decided on 2026-12-10 (mts/METHOD.md, Register: modern mixed): a speaker in their 20s to 40s, mostly standard Japanese, the dialect in endings, copula, negation, a few common verbs and the respectful style. It is set in the profile and the dialect file, and drafter version 3, dialect checker version 2 and adversarial reader version 2 apply it. The earlier run aimed at a speaker of about 60.",
+  "Other inputs changed on 2026-12-10 by a person's decision, relayed by the project's master session: the key term for God in home editions is 神, not 神さま (keyterms/ja.json, preface Q3, Q12, Q13); the profile's register lists the person's answers to the questions about the first drafts (decided_wording, accepted_either), so the drafter and the checkers saw them.",
+  "The base text is SBL, not Byz, on the master's decision of 2026-12-10 (the MACULA ids and Open Logos alignments are SBLGNT). Stage (b) and (b2) were built from data already here with meaning.py --base SBL and passage_context.py --base SBL, with no new code. The SBL words are those STEPBible TAGNT tags for that edition; their order is TAGNT's line order, which TAGNT marks as undisplaced in all eight verses, and was not checked against a printed SBLGNT. The text differs from Byz in 3:15 (ἐν αὐτῷ, without μὴ ἀπόληται ἀλλ᾽), 3:16 and 3:17 (without αὐτοῦ) and the order of 3:19 (αὐτῶν πονηρὰ).",
+  "Because the base text changed, the source brief is new: a fresh source reader wrote it in the Nagoya run (Jhn.3.14-21.ja-nagoya.modern), and the Osaka and West Mikawa runs reuse it. The earlier runs used the Byz brief of the earlier Nagoya run.",
+  "Each model role was a fresh agent on claude-opus-5-5, handed only this message, the same for every role: \"Read the file <prompt path> and do exactly what it says. That file is your whole task. Open no other file and run no command except what you need to read that file and to write your answer. The file is long: read it in parts if you need to. Write your answer, only the JSON it asks for, to <answer path>, and nothing else. Then reply with the single word done.\" The session that started the agents had read the Greek and the earlier runs; it wrote no role's answer and changed none. No audit.json was written: the agents' transcripts were not read for this run.",
+  "No editor changed a verse, so there is no recheck.",
+  "Steps that differ from the earlier Nagoya run: a new source reader (above); drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself.",
+  "After the roles, the K20 M4 Pro master session chose wording under its standing rule to decide without waiting (person.json, pipeline.py decide): in 3:19 the link that said \"and yet\" becomes a plain \"and\", and the written link for \"for\" in 3:16 and 3:17 becomes a spoken one, as in the Osaka draft. A fresh recheck-person agent called 3:16 and 3:17 the same and 3:19 worse, because the source brief reads this kai as an \"and yet\" turn. So the gate stays closed on 3:19, where the doctrine reader and the recheck disagree; a person has to choose between them.",
+  "The session that wrote the decision file first listed the wrong bracketed word under \"added\" in 3:17. It corrected that list before any role read the file; the log keeps both lines of the decision (log.jsonl), and no verse text changed."
+ ],
+ "withheld": false,
+ "withheld_because": [],
+ "checker_findings_judged_not_a_bar": [
+  {
+   "id": "decision-Jhn.3.19",
+   "why": "Jhn.3.19: the change a person chose was not read again, or was called worse",
+   "judged": {
+    "why": "3:19 reads with a plain そして; the Greek has καί, and the church Bibles read it as のに. Which link a local would say is put to the reviewer as a question on the site (QUESTIONS-EXTRA.json), where native readers are the check; the draft stays labelled Draft. Decided on the standing instruction of 2026-12-10 to make these calls without waiting.",
+    "who": "K20 M4 Pro master session",
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "doctrine-reader-3",
+   "why": "doctrine-reader, Jhn.3.19: Most words trace: そして (de), さばきというのは、こういうことだ (haute estin he krisis), 光が世の中に来とる (to phos eleluthen eis ton kosmon), 人は光より闇のほうを愛した (egapesan hoi anthropoi mallon to skotos e to phos), 自分たちの行いが悪だったで (en gar auton ponera ta erga). But それなのに ('and yet, despite that') renders a plain kai and adds a contrast the word itself does not state. Many readers take this kai as adversative, so it is a question, not an error.",
+   "judged": {
+    "why": "3:19 reads with a plain そして; the Greek has καί, and the church Bibles read it as のに. Which link a local would say is put to the reviewer as a question on the site (QUESTIONS-EXTRA.json), where native readers are the check; the draft stays labelled Draft. Decided on the standing instruction of 2026-12-10 to make these calls without waiting.",
+    "who": "K20 M4 Pro master session",
+    "date": "2026-12-10"
+   }
+  }
+ ],
+ "numbers": {
+  "meaning_units": 25,
+  "units_by_status_first_draft": {
+   "kept": 25
+  },
+  "findings_by_role": {
+   "shape-and-terms": 13,
+   "back-translator": 19,
+   "accuracy-checker": 9,
+   "doctrine-reader": 11,
+   "adversarial-reader": 12,
+   "dialect-checker": 3
+  },
+  "findings": 67,
+  "editor_decisions": {
+   "fixed": 2,
+   "not-a-problem": 40,
+   "open-disagreement": 25
+  },
+  "verses_edited": 0,
+  "open_disagreements": 12,
+  "script_counts_first_draft": {
+   "key_term_places": 53,
+   "key_term_places_kept": 53,
+   "linking_words": 24,
+   "linking_words_not_found": 8,
+   "added_spans": 5,
+   "characters": 407,
+   "dialect_forms": 22,
+   "dialect_forms_sourced": 20,
+   "dialect_forms_unsure": 2,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 7,
+   "negatives_found_in_draft": 9,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_counts_final_text": {
+   "key_term_places": 53,
+   "key_term_places_kept": 53,
+   "linking_words": 24,
+   "linking_words_not_found": 7,
+   "added_spans": 5,
+   "characters": 413,
+   "dialect_forms": 22,
+   "dialect_forms_sourced": 20,
+   "dialect_forms_unsure": 2,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 7,
+   "negatives_found_in_draft": 11,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_findings_final_text": 15,
+  "answers_refused": 0,
+  "models": [
+   "K20 M4 Pro master session",
+   "claude-opus-5-5"
+  ],
+  "longest_run_shared_with_an_existing_text_in_characters": {
+   "bungo": 4,
+   "jpnm": 14,
+   "kougo": 11
+  },
+  "for_comparison_longest_run_two_published_texts_share": {
+   "bungo and jpnm": 5,
+   "bungo and kougo": 6,
+   "jpnm and kougo": 11
+  },
+  "open_choices_the_drafter_listed_itself": 30,
+  "dialect_forms_by_status_first_draft": {
+   "shared-with-neighbors": 14
+  }
+ },
+ "unsure_words": [
+  {
+   "ref": "Jhn.3.14",
+   "form": "〜んといかん",
+   "standard": "〜なければならない",
+   "why": "The ん is sourced (F06), but the whole 'must' pattern with いかん is not described in the reference; a speaker should say whether it is natural here.",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "form": "あばかれんように",
+   "standard": "あばかれないように",
+   "why": "Built from ん; the reference marks んように as inference.",
+   "says": "drafter: no source"
+  }
+ ],
+ "questions_for_people": [
+  {
+   "id": "D1",
+   "ref": "Jhn.3.14",
+   "question": "14節を声に出して読んだとき、「蛇を上げた」「上げられんといかん」は「高く持ち上げた」「持ち上げられないといけない」とすぐ聞こえますか。それとも「あげた（与えた）」や「上げられない」と聞こえますか。"
+  },
+  {
+   "id": "D2",
+   "ref": "Jhn.3.14",
+   "question": "14節の「人の子」は、注で「イエスが自分を指す呼び名」と説明するだけでわかりますか。それとも本文に［イエス］と足したほうがいいですか。"
+  },
+  {
+   "id": "D3",
+   "ref": "Jhn.3.16",
+   "question": "16節は「こんなふうに愛した」のままがいいですか。14節と同じ「そのように愛した」がいいですか。それとも「それほどまでに愛した」がいいですか。"
+  },
+  {
+   "id": "D4",
+   "ref": "Jhn.3.15, Jhn.3.21",
+   "question": "「神にあって行われた」「［人の子］にあって」は、家で読んで意味が通じますか。通じないなら「神とつながって」のような言い方のほうがいいですか。"
+  },
+  {
+   "id": "D5",
+   "ref": "Jhn.3.16",
+   "question": "16節「神は世の中をこんなふうに愛したんだわ」の「だわ」は、あたたかく聞こえますか、軽く聞こえますか。軽いなら「愛したんだ」にしますか。"
+  },
+  {
+   "id": "D6",
+   "ref": "Jhn.3.17",
+   "question": "17節は「神が［自分の］子を世の中に送った」と「神が子を世の中に送った」のどちらがいいですか。"
+  },
+  {
+   "id": "D7",
+   "ref": "Jhn.3.17",
+   "question": "「世の中をさばく」「世の中が救われる」は、「社会」の話に聞こえますか、それとも「世の人々」の話に聞こえますか。"
+  },
+  {
+   "id": "D9",
+   "ref": "Jhn.3.19",
+   "question": "19節「自分たちの行いが悪だったで」は、「悪かったで」のほうが自然ですか。"
+  },
+  {
+   "id": "D10",
+   "ref": "Jhn.3.20-21",
+   "question": "20節と21節を読んで、「よい行いをすれば救われる」という意味に聞こえますか。聞こえるなら、そうではないと説明する短い注をつけますか。"
+  },
+  {
+   "id": "D11",
+   "ref": "Jhn.3.21",
+   "question": "21節「真理を行っとる人」は、家で聞いて意味がわかりますか。わからないなら「真理に従って生きとる人」のほうがいいですか。"
+  },
+  {
+   "id": "D12",
+   "ref": "whole passage, Jhn.3.18",
+   "question": "全体を読んで、方言がわざとらしい、または重すぎると感じるところはありますか。特に18節はどうですか。"
+  }
+ ],
+ "verses": [
+  {
+   "ref": "Jhn.3.14",
+   "text": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんといかん。",
+   "text_with_added_words_marked": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんといかん。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "4f4c82da9fd673e5",
+   "notes": [
+    {
+     "text": "モーセが荒れ野で青銅の蛇を竿の上に掲げた出来事（民数記21章）を指す。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「上げられる」は、十字架の上に上げられることと、高く上げられて栄光を受けることの両方に読める（ヨハネ12:32-33参照）。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「人の子」はイエスが自分を指して使う呼び名で、「ある人の子ども」という意味ではない。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "δεῖ as 上げられんといかん (must); the other option is standard 上げられなければならない, which is stiffer at a home table.",
+    "οὕτως as そのように after ように; the other option is 同じように, which makes the comparison plainer but is less close to 'thus'.",
+    "ὑψωθῆναι: 上げられる keeps one verb for both clauses; 高く上げられる would lean toward 'exalted' and lose the match with the serpent."
+   ],
+   "standard_text": "モーセが荒野で蛇を上げたように、人の子も上げられなければなりません。"
+  },
+  {
+   "ref": "Jhn.3.15",
+   "text": "それは、信じとる人がみんな、人の子にあって永遠のいのちを持つためだ。",
+   "text_with_added_words_marked": "それは、信じとる人がみんな、［人の子］にあって永遠のいのちを持つためだ。",
+   "added": [
+    "［人の子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "48dcff979e0b5db4",
+   "notes": [
+    {
+     "text": "「［人の子］にあって」は「人の子に結ばれて」という意味。ギリシア語の「彼にあって」は「信じる」にかかるとも読め、その場合は「［人の子］を信じとる人がみんな、永遠のいのちを持つ」となる。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "ビザンティン本文などは「彼を信じる者が一人も滅びず、永遠のいのちを持つ」と16節と同じ形で読む。この下書きはSBL本文に従う。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "ἐν αὐτῷ taken with ἔχῃ (have life in him); the other option takes it with πιστεύων (everyone who believes in him), given in a note.",
+    "Naming the pronoun as ［人の子］ because that is what the Greek just said (Q12); the other option leaves it out.",
+    "Base text is SBL here; the Byzantine reading εἰς αὐτὸν μὴ ἀπόληται ἀλλ᾽ is given in a note, not in the text."
+   ],
+   "standard_text": "それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。"
+  },
+  {
+   "ref": "Jhn.3.16",
+   "text": "なんでかっていうと、神は世の中をこんなふうに愛したんだわ。それで、ひとり子を与えたんだ。それは、ひとり子を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。",
+   "text_with_added_words_marked": "なんでかっていうと、神は世の中をこんなふうに愛したんだわ。それで、ひとり子を与えたんだ。それは、［ひとり子］を信じとる人がみんな、滅びるんじゃなくて、永遠のいのちを持つためだ。",
+   "added": [
+    "［ひとり子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "957eeb9371c24aba",
+   "notes": [
+    {
+     "text": "ここで「神」は、すべてを造った唯一の神を指す。多くの神々の一つではない。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「こんなふうに」は、14節の「そのように」と同じ語。神の愛し方が、子が上げられることと結びついている。「これほどまでに」と程度の意味に読む人もいる。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「ひとり子」は「ただひとりの、比べるもののない子」とも「ひとりだけ生まれた子」とも訳される。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "ギリシア語には引用符がない。16節から21節がイエスの言葉の続きか、ヨハネの説明かは、学者や訳によって分かれる。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "ビザンティン本文は「自分のひとり子」と「自分の」を加える。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "οὕτως as こんなふうに (manner, echoing 3:14); the other option is これほど (degree, 'so much').",
+    "ὥστε as それで ... 与えたんだ (an actual result in a new sentence); the other option is one sentence with 与えるほどに, which reads more like degree.",
+    "τὸν υἱὸν τὸν μονογενῆ as one word ひとり子, which holds both key terms 子 and ひとり子; the other option is ひとり子である子, which is heavy.",
+    "μὴ ἀπόληται ἀλλ᾽ as 滅びるんじゃなくて (keeps the sharp 'not ... but'); the other option is 滅びんで (Nagoya, F07), which loses the 'but'.",
+    "愛した: plain verb for God (Q5); respectful option listed in dialect_forms."
+   ],
+   "standard_text": "神は世をこれほどまでに愛し、そのひとり子をお与えになりました。それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "text": "なんでかっていうと、神が自分の子を世の中に送ったのは、世の中をさばくためじゃない。そうじゃなくて、神の子によって世の中が救われるためだ。",
+   "text_with_added_words_marked": "なんでかっていうと、神が［自分の］子を世の中に送ったのは、世の中をさばくためじゃない。そうじゃなくて、［神の子］によって世の中が救われるためだ。",
+   "added": [
+    "［自分の］",
+    "［神の子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "c0b5f0bc7f36812a",
+   "notes": [
+    {
+     "text": "「さばく」はここでは、有罪の判決を下すという意味。17節から19節まで同じ語が続く。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "神は子を確かに送った。否定されているのは送った目的の「さばくため」のほう。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "ビザンティン本文は「自分の子」と読む。SBL本文にはこの語がないので［　］で示した。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "［自分の］子 added so that bare 子 is not heard as 'a child'; the other option is plain 子 with no addition.",
+    "δι᾽ αὐτοῦ as ［神の子］によって (Q12); the other option is to leave the agent unnamed.",
+    "οὐ placed with the purpose (送ったのは ... さばくためじゃない) so the sending itself is not denied.",
+    "κρίνῃ as さばく (Q9); the other option is 'condemn' (罪に定める), explained in a note instead."
+   ],
+   "standard_text": "神が御子を世に遣わされたのは、世を裁くためではなく、御子を通して世が救われるためです。"
+  },
+  {
+   "ref": "Jhn.3.18",
+   "text": "神の子を信じとる人は、さばかれん。けど、信じとらん人は、もうさばかれとる。神のひとり子の名前を信じとらんからだ。",
+   "text_with_added_words_marked": "［神の子］を信じとる人は、さばかれん。けど、信じとらん人は、もうさばかれとる。神のひとり子の名前を信じとらんからだ。",
+   "added": [
+    "［神の子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "66df494a9d2efdb4",
+   "notes": [
+    {
+     "text": "「もうさばかれとる」は、判決がすでに出ていて、その下にいるという意味。17節が先に、神は救うために子を送ったと言っている。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「名前」は、その人そのもの、その人が誰であるかを表す。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "ἤδη κέκριται as もうさばかれとる (already, a settled state); the other option is すでにさばかれている (standard). まあ for 'already' (F30) is not used.",
+    "Both μὴ πιστεύων (present) and μὴ πεπίστευκεν (perfect) come out as 信じとらん; the perfect's settled state is carried by とらん, but the two Greek tenses are not told apart.",
+    "［神の子］を at the start may be dropped (accepted_either); kept here."
+   ],
+   "standard_text": "御子を信じる者は裁かれません。信じない者はすでに裁かれています。神のひとり子の名を信じていないからです。"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "text": "そして、さばきというのは、こういうことだ。光が世の中に来とる。そして、人は光より闇のほうを愛した。自分たちの行いが悪だったで。",
+   "text_with_added_words_marked": "そして、さばきというのは、こういうことだ。光が世の中に来とる。そして、人は光より闇のほうを愛した。自分たちの行いが悪だったで。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "bc9dbc3c5f907a22",
+   "notes": [
+    {
+     "text": "「光」は、世に来た子を指すとも、神の真実が明らかになることの像とも読める。どちらも含むと読む人も多い。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「愛した」は16節で神が世の中を愛したのと同じ語。ここでは人が闇のほうを愛した。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「人」は男だけでなく、人間一般を指す。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "ὅτι as 'that' (こういうことだ: the content of the judgment); the other option is 'because'.",
+    "μᾶλλον ... ἢ as 光より闇のほうを (preference); the other option is 光ではなく闇を (choice of one against the other).",
+    "καὶ as それなのに (the 'and yet' turn); the other option is plain そして, which loses the turn.",
+    "αὐτῶν as 自分たちの to keep the weight on 'their own'; the other option is その人たちの.",
+    "γὰρ as sentence-final で; the other option is からだ (F13)."
+   ],
+   "standard_text": "その裁きとは、光が世に来たのに、人々が光よりも闇を愛したということです。彼らの行いが悪かったからです。"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "text": "なぜかというと、悪いことをしとる人はみんな、光を憎んで、光のところに来ん。自分の行いがあばかれんようにだ。",
+   "text_with_added_words_marked": "なぜかというと、悪いことをしとる人はみんな、光を憎んで、光のところに来ん。自分の行いがあばかれんようにだ。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "026823bd957a97b0",
+   "notes": [
+    {
+     "text": "「あばかれる」は、明るみに出されて、悪いと示されることを指す。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "19節の「悪」と20節の「悪いこと」は、ギリシア語でも別の語。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "ἐλεγχθῇ as あばかれる (exposed and shown wrong); the other options are 明るみに出される (exposed only) or とがめられる (rebuked only).",
+    "πράσσων as しとる, kept different from 行っとる for ποιῶν in 3:21; the other option is 繰り返しとる to stress the habit.",
+    "γὰρ as なぜかというと; the other option is というのも, already used twice."
+   ],
+   "standard_text": "悪を行う者は皆、光を憎み、自分の行いが明るみに出されないように、光のもとへ来ません。"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "text": "けど、真理を行っとる人は、光のところに来る。自分の行いが、神にあって行われたもんだと、はっきり表されるようにだ。",
+   "text_with_added_words_marked": "けど、真理を行っとる人は、光のところに来る。自分の行いが、神にあって行われたもんだと、はっきり表されるようにだ。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "11ff26d72887cbea",
+   "notes": [
+    {
+     "text": "「真理を行う」は、本当のことを言うだけでなく、真実なことを生き方として行うこと。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「神にあって」は、神と結ばれて、神の力によって、神のみこころに沿って、という意味に読める。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「ように」の後の「〜と」は「〜だから」とも読める（行いが神にあってなされたので、表に出せる）。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "ὅτι as 'that' (〜もんだと); the other option is 'because'.",
+    "ποιῶν as 行っとる and εἰργασμένα as 行われた: this keeps the ἔργον family (行い / 行われた) but ποιῶν also shares 行; the other option for ποιῶν is している, which loses the idiom 真理を行う.",
+    "φανερωθῇ as はっきり表される, set against あばかれる in 3:20; the other option is 明らかにされる.",
+    "αὐτοῦ as 自分の to mirror 3:20; the other option is その人の."
+   ],
+   "standard_text": "しかし、真理を行う者は、自分の行いが神にあってなされたことが明らかになるように、光のもとへ来ます。」"
+  }
+ ],
+ "standard_text": {
+  "id": "jpnm",
+  "name": "フリーダム・バイブル (Japanese Freedom Bible)",
+  "licence": "Public Domain",
+  "source_url": "https://ebible.org/Scriptures/jpnm_usfm.zip",
+  "note": "Laid beside the draft for comparison. No role saw it."
+ },
+ "local_guide": {
+  "id": "ja-nagoya.Jhn.3.14-21",
+  "region": "名古屋",
+  "passage": "Jhn.3.14-21",
+  "kind": "local guide, beside the text and not part of it",
+  "label_ja": "地域のガイドです。聖書の訳文ではありません。機械が書き、人はまだ確かめていません。",
+  "label_en": "A local guide. It is not part of the translation. Written by a machine and not yet checked by people.",
+  "status": "machine draft, not checked by people",
+  "origin": "model-draft",
+  "model": "claude-opus-5-5",
+  "date": "2026-12-04",
+  "rule": "Local information stays here and never enters the translation (preface P6; project decision, 2026-12-04).",
+  "license": "CC BY-SA 4.0",
+  "notes": [
+   {
+    "id": "g1",
+    "ref": "Jhn.3.16",
+    "heading": "ここで「神さま」と言うとき",
+    "text": "名古屋で「神さま」と言えば、「熱田さん」と呼ばれる熱田神宮を思う人も多いでしょう。この箇所の「神さま」は、土地や家の神さまのことではありません。世界のすべてを造った、ただひとりの神のことです。聖書はその神が「世の中」の人みんなを愛したと言っています。",
+    "sources": [
+     {
+      "name": "愛知県の公式観光サイト Aichi Now, 熱田神宮 (the name 熱田さん; read through a search summary)",
+      "url": "https://aichinow.pref.aichi.jp/spots/detail/10/",
+      "license": "facts cited only"
+     },
+     {
+      "name": "Wikipedia 熱田神宮",
+      "url": "https://ja.wikipedia.org/wiki/熱田神宮",
+      "license": "CC BY-SA 4.0 (facts restated)"
+     }
+    ]
+   }
+  ],
+  "what_belongs_here": "A local note answers a question that a listener there would really ask. A fact that is only interesting is left out. What is said about local life has to come from people who live there; this one note is a first try by a model and waits for them."
+ }
+}

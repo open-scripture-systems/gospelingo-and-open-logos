@@ -6,12 +6,34 @@
  "dialect": "ja-mikawa-west",
  "status": "proposed by a model; a person who grew up with the speech decides",
  "reader": "Someone who grew up around Okazaki or Anjo and uses the local speech with family. Has heard of Jesus but has not read a Bible, or has read one that felt far away. Hears 神 as one of many gods unless told otherwise.",
- "speaker_the_text_sounds_like": "One person of about 60 from West Mikawa, speaking calmly and seriously at home to a grown family member.",
- "age": "about 60 (born in the 1960s)",
+ "speaker_the_text_sounds_like": "One person in their 20s to 40s from West Mikawa, talking now, calmly and seriously at home to a family member. Mostly standard words and grammar, with the local endings, copula and negation; not the speech of the oldest generation, not slang.",
+ "age": "20s to 40s, talking now (register modern mixed, 2026-12-10; the first drafts aimed at about 60)",
  "formality": "home speech, plain forms, serious and warm; no です and ます, no stage effect",
  "dialect_strength": "light to middle: the grammar that people really use (とる, ん, おる, で), standard words otherwise, standard spelling. No じゃん, だら or りん, because the passage states and does not chat. Much of this is the same as in Nagoya, and that is honest.",
  "reading_level": "sentences that can be said in one breath; common kanji; readable aloud without help",
- "register": "plain style in home speech. Respect for God and Jesus is carried by seriousness and by the word 神さま, not by respectful verbs (open question Q5); the respectful form is listed beside each verb",
+ "register": {
+  "id": "modern mixed",
+  "decided": "2026-12-10, by the project lead (mts/METHOD.md, Register: modern mixed)",
+  "speaker": "someone in their 20s to 40s, talking now",
+  "rules": [
+   "The speaker is in their 20s to 40s and talks now.",
+   "Words and grammar are mostly standard Japanese.",
+   "The dialect shows mainly in sentence endings, the copula and negation, a few very common verbs, and the respectful style.",
+   "No old or rural words that a young local would not say. Forms the dialect file marks \"avoid for modern mixed\" are not used.",
+   "Do not force a dialect form into every sentence. Use standard Japanese where a local would.",
+   "Where a speaker says \"either\" about two forms, both are accepted, and the draft keeps its choice.",
+   "A checker does not flag a standard form that locals commonly mix in. It flags dialect that is too heavy or old-fashioned, as well as dialect that is missing or wrong."
+  ],
+  "where_the_dialect_shows": "West Mikawa: ん, とる or てる, おる, で for because, じゃった where the meaning has finality",
+  "plain_style_and_respect": "plain style in home speech. Respect for God and Jesus is carried by seriousness and by the word 神, not by respectful verbs (open question Q5); the respectful form is listed beside each verb. Whether a younger speaker would use てみえる for God is a question for a speaker.",
+  "decided_wording": [
+   "The must in 3:14 is firmer than 上げられる必要がある."
+  ],
+  "accepted_either": [
+   "あばかれんようにだ is natural."
+  ],
+  "decided_wording_source": "decided by a person on 2026-12-10 (answers to the questions about the first drafts, relayed by the project's master session)"
+ },
  "keep_as_is": [
   "names in the usual Japanese forms",
   "key terms as listed (preface P3)",
@@ -19,7 +41,7 @@
   "the number of times a word is repeated"
  ],
  "may_explain_in_notes": [
-  "that 神さま here is the one God who made everything",
+  "that 神 here is the one God who made everything",
   "who is speaking",
   "other readings of the Greek"
  ],

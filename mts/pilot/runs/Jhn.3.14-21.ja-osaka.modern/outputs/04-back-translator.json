@@ -1,0 +1,126 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "So, in the same way that Moses lifted up the snake in the wilderness, the Son of Man too has to be lifted up.",
+   "unclear_words": [
+    {
+     "word": "上げられんならん",
+     "why": "regional: Kansai contraction of 上げられなければならない, 'must be lifted up'; a firm must, not a wish or a prediction"
+    },
+    {
+     "word": "上げ",
+     "why": "two meanings: plain 'raise, lift up'; the text does not say how (on a pole, on a cross, in honor), so I kept 'lift up' both times"
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that everyone who is believing will have eternal life in [the Son of Man].",
+   "unclear_words": [
+    {
+     "word": "信じてる",
+     "why": "regional/colloquial form of 信じている; can mean 'is believing' (ongoing) or 'believes' (state); I used 'is believing' throughout"
+    },
+    {
+     "word": "にあって",
+     "why": "two meanings: 'in' (in union with) or 'being with / through'; the line does not say whether 'in [the Son of Man]' goes with 'believing' or with 'have eternal life'; the word order puts it with 'have'"
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "Because God loved the world in this way and gave the only child. That is so that everyone who is believing in [the only child] will not perish, but will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "愛しはって / 与えはった",
+     "why": "regional: Kansai honorific はる, a soft respect for God; English has no matching word, so it does not show in the translation"
+    },
+    {
+     "word": "このように",
+     "why": "two meanings: 'in this way' (manner) or 'this much' (degree); I kept 'in this way'"
+    },
+    {
+     "word": "んやから",
+     "why": "regional: 'because it is that...'; the first sentence ends as a reason with no main clause it attaches to"
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "Why? Because God's sending the child into the world was not in order to judge the world, but so that the world would be saved through [the only child].",
+   "unclear_words": [
+    {
+     "word": "子",
+     "why": "who is meant: here plain 子 'the child', not ひとり子 'the only child' as in the bracket later in the same line; I kept the two different"
+    },
+    {
+     "word": "なんでかって",
+     "why": "regional/colloquial: 'the reason why is', introducing an explanation of the line before"
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "A person who is believing in [the only child] is not judged. But a person who does not believe has already been judged. It is because they are not believing in the name of God's only child.",
+   "unclear_words": [
+    {
+     "word": "さばかれへん",
+     "why": "regional: Kansai negative of さばかれる, 'is not judged'; could also be read 'will not be judged'"
+    },
+    {
+     "word": "信じへん / 信じてへん",
+     "why": "regional: Kansai negatives; 信じへん 'does not believe' (plain), 信じてへん 'is not believing' (ongoing state); kept different"
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "So, the judgment is this kind of thing. Even though the light has come into the world, people loved darkness more than the light. It is because their own deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "来てるのに",
+     "why": "来ている can mean 'has come (and is here)' or 'is coming'; I chose 'has come'"
+    },
+    {
+     "word": "悪やった",
+     "why": "regional: 悪 (noun, 'evil') + Kansai past copula やった; 'were evil'. Different from 悪い 'bad' in line 7, so I used 'evil' here and 'bad' there"
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "Why? Because everyone who is doing bad things hates the light and does not come to the place of the light. It is so that their own deeds will not be exposed.",
+   "unclear_words": [
+    {
+     "word": "来えへん",
+     "why": "regional: Kansai negative of 来る, 'does not come'"
+    },
+    {
+     "word": "あばかれへんため",
+     "why": "regional: Kansai negative passive of あばく, 'so as not to be exposed / laid bare'"
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But a person who does the truth comes to the place of the light. It is so that it will be made clear that their own deeds are things done in God.",
+   "unclear_words": [
+    {
+     "word": "真理を行う",
+     "why": "literally 'does the truth'; odd in Japanese and kept odd in English"
+    },
+    {
+     "word": "神にあって",
+     "why": "two meanings, same as にあって in line 2: 'in God' (in union with God) or 'with / by God'; I kept 'in'"
+    },
+    {
+     "word": "もん",
+     "why": "regional/colloquial for もの, 'thing(s)'"
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "I recognized this as a Kansai (Osaka) style rendering of John 3:14-21 from the Bible. I tried to translate only the Japanese in front of me and not fill in from familiar English versions. Places where memory could pull: 'Son of Man', 'eternal life', 'only child' (I did not write 'only begotten Son' and kept 'child' for 子), 'lifted up', and 'does the truth' in line 8, which I left literal. In line 4 the text says plain 子 'the child' where a familiar version says 'his Son'; I kept 'the child'. Words like 'whoever' and 'should not perish' from familiar versions were not used; I followed the Japanese wording ('everyone who is believing', 'will not perish')."
+}

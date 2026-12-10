@@ -1,0 +1,50 @@
+{
+ "edits": [
+  {
+   "ref": "Jhn.3.16",
+   "verdict": "same",
+   "why": "γὰρ 'for' is still rendered as an explaining link: なんでかっていうと says 'the reason is', as というのも did. The link to 3:14-15 is kept, nothing is added or lost. The change is register only, and it is used the same way in 3:17 and 3:20, so the three γὰρ links still sound alike."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "verdict": "same",
+   "why": "Two changes. γὰρ: なんでかっていうと for というのも, same as 3:16. τὸν υἱὸν: the Greek has 'the Son' with no possessive, so both ［自分の］ and ［神の］ are added words, and both stay marked. ［神の］子 follows Q12 and cannot be heard as anyone's son but God's, while 自分の was also clear here. The cost is that 神が［神の］子を says 神 twice and comes close to the title 'Son of God', which the Greek keeps for 3:18 (τοῦ μονογενοῦς υἱοῦ τοῦ θεοῦ); the brackets show it is not in this verse. No key term, repetition or link is broken: 世の中 three times, さばく, and the οὐ ... ἀλλ᾽ purpose contrast all stand."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "verdict": "worse",
+   "why": "Greek: ὅτι τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον, καὶ ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς. The source brief says this καὶ carries an 'and yet' turn: the light came and still people chose darkness. 来とるのに kept that turn; 来とる。そして、 is a plain 'and then' and drops it. The split also makes a new sentence, so it is less clear that both clauses together are what αὕτη ... ἡ κρίσις ὅτι points to; a reader can take the judgment to be only 'the light has come'. The perfect ἐλήλυθεν (来とる), 愛した as the echo of 3:16, and 光 and 世の中 are all kept."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "verdict": "same",
+   "why": "γὰρ 'for' explaining 3:19 is still an explaining link with なんでかっていうと, the same as というのも. The rest of the verse is unchanged, and the mirror with 3:21 (来ん / 来る, あばかれん / 明らかになる) stands."
+  }
+ ],
+ "findings": [
+  {
+   "id": "RC-3.19-1",
+   "ref": "Jhn.3.19",
+   "category": "link-lost",
+   "severity": "minor",
+   "draft_words": "光が世の中に来とる。そして、人は光より闇のほうを愛した。",
+   "problem": "The 'and yet' turn of καὶ is lost, and splitting the sentence loosens the tie of both clauses to ἡ κρίσις ὅτι.",
+   "evidence": "Before the edit: 来とるのに、人は. The source brief (Jhn.3.19.u3) lists as must_keep: 'καὶ, which here carries an and yet turn: the light came and still they chose darkness'. P2 says the way sentences are joined is fixed. The after text joins with plain そして and a full stop.",
+   "greek": "ὅτι τὸ φῶς ἐλήλυθεν εἰς τὸν κόσμον, καὶ ἠγάπησαν οἱ ἄνθρωποι",
+   "rule": "P2",
+   "suggestion": "Keep one sentence with the turn, for example 光が世の中に来とるのに、人は光より闇のほうを愛した。 If the person wants a plain 'and' because καὶ is only 'and', keep one sentence (来とって、人は...) so both clauses stay the content of the judgment, and add a note that καὶ can be heard as 'and yet'."
+  },
+  {
+   "id": "RC-3.17-1",
+   "ref": "Jhn.3.17",
+   "category": "addition",
+   "severity": "question",
+   "draft_words": "神が［神の］子を",
+   "problem": "The added ［神の］ is marked and allowed by Q12, but it says 神 twice in a row and sounds close to the title 'Son of God', which the Greek uses in 3:18, not here.",
+   "evidence": "The Greek has τὸν υἱὸν with no genitive. Q12 allows そのひとり子 or 神の子, whichever the Greek has just said; 3:16 has just said τὸν υἱὸν τὸν μονογενῆ.",
+   "greek": "ἀπέστειλεν ὁ θεὸς τὸν υἱὸν εἰς τὸν κόσμον",
+   "rule": "P10, Q12",
+   "suggestion": "For the person: keep ［神の］子, or use ［ひとり］子 or 子 alone, since 神が already names the sender and 3:16 has just named the ひとり子."
+  }
+ ]
+}

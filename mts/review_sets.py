@@ -1,6 +1,6 @@
 """Review sets for people who read Japanese: the Japanese screen text of the learning app, and the home-dialect drafts.
 
-Both go on the verifier page (/learn/check/?set=ui, ?set=nagoya, ?set=mikawa, ?set=osaka), one line per item, so that a reader can mark
+Both go on the verifier page (/learn/check/?set=ui, ?set=nagoya, ?set=mikawa, ?set=osaka, ?set=mikawaeast, ?set=nagoyamarkbook, ?set=nagoyamarkhome), one line per item, so that a reader can mark
 each one Natural, Understandable but stiff or Wrong and write what they would say. Nothing here makes new wording.
 
   ui       Every two-language string of frontends/learn/index.html, check.html and common.js (the pairs written as
@@ -10,7 +10,10 @@ each one Natural, Understandable but stiff or Wrong and write what they would sa
            "ja" edition). A finding is shown beside the line as a note from the computer, never applied by itself.
   nagoya,  The verses and the questions for people of an MTS run's hand-over (pilot/runs/<run>/HANDOVER.json), read as they
   mikawa,  are. A withheld run is refused, as on the dialect pages (scripts/dialect_pages.py), and sets() leaves it out.
-  osaka
+  osaka,
+  mikawaeast,
+  nagoyamarkbook,
+  nagoyamarkhome
 
   python3 -I mts/review_sets.py ui        # the strings with a finding, and the counts
   python3 -I mts/review_sets.py nagoya    # the items of one dialect set
@@ -23,9 +26,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LEARN = os.path.join(ROOT, 'frontends', 'learn')
 UI_FILES = ('index.html', 'check.html', 'common.js')
-RUNS = {'nagoya': ('Jhn.3.14-21.ja-nagoya', {'en': 'Nagoya dialect', 'ja': '名古屋弁'}),
-        'mikawa': ('Jhn.3.14-21.ja-mikawa-west', {'en': 'West Mikawa dialect', 'ja': '西三河弁'}),
-        'osaka': ('Jhn.3.14-21.ja-osaka', {'en': 'Osaka dialect', 'ja': '大阪弁'})}
+# Set names are lower-case letters only: the verifier page reads ?set=([a-z]+). The runs of 2026-12-10 in the register "modern mixed"
+# (pilot/runs/*.modern) stand here where their own gate is open; Nagoya and West Mikawa keep the earlier runs while theirs are withheld.
+RUNS = {'nagoya': ('Jhn.3.14-21.ja-nagoya.modern', {'en': 'Nagoya dialect', 'ja': '名古屋弁'}),
+        'mikawa': ('Jhn.3.14-21.ja-mikawa-west.modern', {'en': 'West Mikawa dialect', 'ja': '西三河弁'}),
+        'osaka': ('Jhn.3.14-21.ja-osaka.modern', {'en': 'Osaka dialect', 'ja': '大阪弁'}),
+        'mikawaeast': ('Jhn.3.14-21.ja-mikawa-east', {'en': 'East Mikawa dialect', 'ja': '東三河弁'}),
+        'nagoyamarkbook': ('Mrk.1.9-15.ja-nagoya-story-book', {'en': 'Nagoya dialect, Mark read as a book', 'ja': '名古屋弁（マルコ、本の語り）'}),
+        'nagoyamarkhome': ('Mrk.1.9-15.ja-nagoya-story-home', {'en': 'Nagoya dialect, Mark told at home', 'ja': '名古屋弁（マルコ、家での語り）'})}
+BOOKS = {'Jhn': ('John', 'ヨハネ'), 'Mrk': ('Mark', 'マルコ')}
 PAGES = ('nagoya', 'mikawa')  # the sets that also have a page under languages/
 DASHES = (chr(0x2014), chr(0x2013))
 PARTS = {'onboarding': {'en': 'first setup', 'ja': 'はじめの設定'}, 'home': {'en': 'home', 'ja': 'ホーム'},
@@ -132,6 +141,14 @@ def ui_items(folder=LEARN):
     return items
 
 
+def q_ref(r, en, ja, passage):
+    """Where a question points: one or more verses (Mrk.1.10, Mrk.1.12 -> Mark 1:10, 1:12), or the whole passage."""
+    parts = [x.strip().split('.', 1)[1].replace('.', ':') for x in r.split(',') if x.strip().count('.') >= 2]
+    if not parts:
+        return {'en': '%s %s' % (en, passage), 'ja': '%s %s' % (ja, passage)}
+    return {'en': en + ' ' + ', '.join(parts), 'ja': ja + ' ' + ', '.join(parts)}
+
+
 def dialect_items(name, runs=os.path.join(HERE, 'pilot', 'runs')):
     """The verifier page's items of one dialect set: each verse of the hand-over beside the Freedom Bible, then its questions."""
     run, lang = RUNS[name]
@@ -140,18 +157,19 @@ def dialect_items(name, runs=os.path.join(HERE, 'pilot', 'runs')):
     assert all(v['origin'] == 'model-draft' for v in d['verses']), run
     ref = lambda r: r.split('.', 1)[1].replace('.', ':')
     passage = ref(run.split('.ja-')[0])  # Jhn.3.14-21 -> 3:14-21
+    en, ja = BOOKS[run.split('.')[0]]
     items = []
     for v in d['verses']:
         items.append({'id': 'dialect:%s:%s#%s' % (name, v['ref'], v['draft_sha'][:8]), 'set': name, 'kind': 'dialect', 'state': 'draft',
-                      'where': {'en': '%s, John %s' % (lang['en'], passage), 'ja': '%s：ヨハネ %s' % (lang['ja'], passage)},
-                      'ref': {'en': 'John ' + ref(v['ref']), 'ja': 'ヨハネ ' + ref(v['ref'])},
+                      'where': {'en': '%s, %s %s' % (lang['en'], en, passage), 'ja': '%s：%s %s' % (lang['ja'], ja, passage)},
+                      'ref': {'en': en + ' ' + ref(v['ref']), 'ja': ja + ' ' + ref(v['ref'])},
                       'text': v['text_with_added_words_marked'], 'reading': '', 'pronunciation': '', 'meaning': v['standard_text']})
     extra = os.path.join(runs, run, 'QUESTIONS-EXTRA.json')  # questions a person added for the reviewer after the run
     more = _load(extra)['questions'] if os.path.exists(extra) else []
     for q in d.get('questions_for_people', []) + more:
         items.append({'id': 'dialect:%s:%s' % (name, q['id']), 'set': name, 'kind': 'question', 'state': 'draft',
                       'where': {'en': '%s, questions' % lang['en'], 'ja': '%s：質問' % lang['ja']},
-                      'ref': {'en': 'John ' + ref(q['ref']), 'ja': 'ヨハネ ' + ref(q['ref'])},
+                      'ref': q_ref(q['ref'], en, ja, passage),
                       'text': q['question'], 'reading': '', 'pronunciation': '', 'meaning': ''})
     return items, {'run': run, 'name': lang, 'label': d['label'], 'model': d.get('model', ''), 'date': d.get('date', '')}
 
