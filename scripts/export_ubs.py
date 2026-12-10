@@ -9,7 +9,10 @@ Written to frontends/study/ubs/g/<first three characters>.json and frontends/stu
 to word-study/ubs/ and hebrew/ubs/. These files are adapted from the UBS dictionaries and so are CC BY-SA 4.0 themselves;
 they are kept apart from every other data file so nothing else takes that condition (like the ULT and UST rings).
 
-Per Strong's number: a list of senses, each [domain, definition, [glosses], number of references, Louw-Nida code].
+Per Strong's number: a list of senses, each [domain, definition, [glosses], number of references, Louw-Nida code,
+verses], where verses are the sense's references as the page encodes them (book index * 1e6 + chapter * 1e3 + verse,
+the book index counted in the page's own book list: Matthew = 0 on the Greek page, Genesis = 0 on the Hebrew page),
+each verse once, packed as base-36 differences joined by '.' like the Hebrew lexicon's references.
 Changes made here: only the fields above are kept (the comments, which quote modern translations, are left out);
 the dictionary's link markup is reduced to the word it shows; senses of one Strong's number are listed in file order.
 """
@@ -34,7 +37,34 @@ def plain(t):
     return re.sub(r'\(\s*\)', '', t).strip(' ;,')
 
 
-def senses(entry):
+FIRST_BOOK = {'g': 40, 'h': 1}   # UBS references are BBBCCCVVV...: book 40 is Matthew, book 1 is Genesis
+
+
+def verses(refs, lang):
+    out = set()
+    for r in refs or []:
+        if len(r) >= 9 and r[:9].isdigit():
+            b, c, v = int(r[:3]) - FIRST_BOOK[lang], int(r[3:6]), int(r[6:9])
+            if 0 <= b < (27 if lang == 'g' else 39) and c and v:
+                out.add(b * 1000000 + c * 1000 + v)
+    return sorted(out)
+
+
+def pack(nums):
+    """[1001001, 1001005] -> 'lfih.4': base-36 differences, as the Hebrew lexicon packs its references."""
+    prev, parts = 0, []
+    for n in nums:
+        d, digits, prev = n - prev, '', n
+        while True:
+            d, r = divmod(d, 36)
+            digits = '0123456789abcdefghijklmnopqrstuvwxyz'[r] + digits
+            if not d:
+                break
+        parts.append(digits)
+    return '.'.join(parts)
+
+
+def senses(entry, lang='g'):
     out = []
     for b in entry.get('BaseForms') or []:
         for m in b.get('LEXMeanings') or []:
@@ -45,15 +75,16 @@ def senses(entry):
             definition = plain(s.get('DefinitionShort') or s.get('DefinitionLong') or '')
             glosses = [plain(g) for g in s.get('Glosses') or [] if plain(g)]
             if definition or glosses:
-                out.append([plain(dom), definition, glosses, len(m.get('LEXReferences') or []), m.get('LEXEntryCode') or ''])
+                vs = verses(m.get('LEXReferences'), lang)
+                out.append([plain(dom), definition, glosses, len(vs), m.get('LEXEntryCode') or '', pack(vs)])
     return out
 
 
-def load(path):
+def load(path, lang='g'):
     by = defaultdict(list)
     with open(path, encoding='utf-8-sig') as f:
         for e in json.load(f):
-            ss = senses(e)
+            ss = senses(e, lang)
             for code in e.get('StrongCodes') or []:
                 if re.match(r'^[GH]\d{4}$', code) and ss:
                     by[code].extend(x for x in ss if x not in by[code])
@@ -67,7 +98,7 @@ def main():
         if not os.path.exists(path):
             print('no', os.path.relpath(path, ROOT), '(run scripts/fetch_data.sh): the Word Study pages will have no Senses box')
             continue
-        by = load(path)
+        by = load(path, lang)
         buckets = defaultdict(dict)
         for k, v in by.items():
             buckets[k[:3]][k] = v
