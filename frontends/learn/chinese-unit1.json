@@ -32,7 +32,7 @@
   "year": "1919",
   "note": {"en": "The classic Protestant Chinese Bible, in the public domain. Its style is older than everyday speech.", "ja": "プロテスタント教会で長く読まれてきた中国語聖書で、パブリックドメインです。文体は日常の話しことばより古いものです。"},
   "others": {"en": "Newer Chinese Bibles, and the 1988 edition of this one with new punctuation, are not used here. Traditional characters show the 1919 text as Wikisource prints it.", "ja": "新しい中国語聖書と、この聖書の1988年の新標点版は、ここでは使っていません。繁体字では、ウィキソースの1919年の本文をそのまま表示します。"},
-  "changes": {"en": "Changes made here, which are ours and not the translators': for simplified characters the text is changed from traditional with OpenCC and the comma mark of 1919 is written as today's comma (in traditional characters it is shown as Wikisource prints it), the verse is cut into pieces, a word is left blank in some exercises, a footnote is left out, and a line of pinyin is shown beside the text. No word is changed.", "ja": "ここで加えた変更（翻訳者ではなく私たちによるもの）：簡体字ではOpenCC で繁体字から変え、1919年の読点を今の読点で書き（繁体字ではウィキソースのとおりに表示）、節を区切りに分け、一部の練習でことばを空欄にし、脚注を省き、ピンインの行を本文のそばに表示しています。ことばは変えていません。"}
+  "changes": {"en": "Changes made here, which are ours and not the translators': for simplified characters the text is changed from traditional with OpenCC and the comma mark of 1919 is written as today's comma (in traditional characters it is shown as Wikisource prints it), the verse is cut into pieces, a word is left blank in some exercises, a footnote is left out, and a line of pinyin is shown beside the text. No word is changed.", "ja": "ここで加えた変更（翻訳者ではなく私たちによるもの）：簡体字では OpenCC で繁体字から変え、1919年の読点（、）を今のコンマ（，）で書き（繁体字ではウィキソースのとおりに表示）、節を区切りに分け、一部の練習でことばを空欄にし、脚注を省き、ピンインの行を本文のそばに表示しています。ことばは変えていません。"}
  },
  "roman": {
   "name": {"en": "Hanyu Pinyin", "ja": "ピンイン（漢語拼音）"},
