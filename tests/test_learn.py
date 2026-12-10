@@ -443,6 +443,12 @@ class TestPairs(unittest.TestCase):
             self.assertIn('code', c['for'], code)
             self.assertIn('en', c['check_language']['name'], code)
 
+    def test_the_learner_lands_on_a_course_for_their_language(self):
+        # after "I speak 日本語" reloads the page, the course picked is one taught in Japanese (English), not the saved Japanese course
+        self.assertIn('function fitLang()', APP)
+        self.assertIn("    fitLang();\n", APP)
+        self.assertTrue(os.path.exists(os.path.join(ROOT, 'scripts', 'learn_walk_en_ja.py')))
+
     def test_the_page_follows_the_pair(self):
         self.assertIn("var ML = (UR && CUR.for && CUR.for.code) || 'en';", APP)  # meanings are tagged with the source language
         self.assertNotIn("<span lang=\"en\">' + esc(x.en)", APP)
@@ -548,7 +554,7 @@ class TestOpenCourses(unittest.TestCase):
                        "'<p><a class=\"lr-link\" href=\"./check/?course=' + esc(code) + '\">' + CT('howReview', c) + '</a></p>'",  # the way to the review page
                        "CT('draft') + '</p>' + ownNote() + '</div>"):
             self.assertIn(needle, APP, needle)
-        self.assertEqual(APP.count("CT('draft') + '</p>' + ownNote() + '</div>"), 3)  # the home, the unit list, the credit page
+        self.assertEqual(APP.count("CT('draft') + '</p>' + ownNote() + '</div>"), 4)  # the home, the unit list, the credit page, the card course's Reading page
         for needle in ("var only = (/[?&]course=([a-z]{2,3})\\b/.exec(location.search) || [])[1];", "CT('howTitle', c)", "data-own>' + esc(c.draft_note.own)", "function risk(it)"):
             self.assertIn(needle, CHECK, needle)
         for page, words in ((read('frontends', 'home', 'sources.html'), ('Reina-Valera 1909', 'Chinese Union Version', 'machine draft that no native Spanish speaker has checked', 'machine draft that no native Chinese speaker has checked')),

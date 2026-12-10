@@ -209,7 +209,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn('There are no lessons in any other language.', body)
         self.assertIn('ほかの言語のレッスンは、まだありません。', body)
         packs = [d for d in os.listdir(os.path.join(ROOT, 'lessons')) if os.path.exists(os.path.join(ROOT, 'lessons', d, 'pack.json'))]
-        self.assertEqual(sorted(packs), ['gospel-spanish', 'template'])  # a new pack: the sentences above must change with it
+        self.assertEqual(sorted(packs), ['gospel-english-ja', 'gospel-spanish', 'template'])  # a new pack: the sentences above must change with it
+        self.assertIn('A second draft pack turns the Gospel Japanese lessons around', body)
         self.assertIn('One more pack exists as a first draft, in Spanish', body)  # the Spanish pack: one draft lesson, said as such
         self.assertIn('スペイン語の最初の下書き', body)
         self.assertEqual(body.count('class="ows-en"'), body.count('class="ows-ja" lang="ja"'))

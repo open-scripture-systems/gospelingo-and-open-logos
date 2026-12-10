@@ -1,0 +1,602 @@
+{
+ "about": "Verse cards of the learning app for the course English from Japanese (Learn English from Japanese in the Gospel), file 2: the five verses of unit 3 (John 1:1 to 5), the four verses of unit 4 (Psalm 23:1 to 4) and the three verses of unit 5 (Matthew 28:18 to 20), in the Berean Standard Bible (BSB, public domain). MACHINE-MADE DRAFT: the piece cuts, the Japanese meanings of the pieces and words, the words list and the notes were made by a computer on 2026-12-10, and the Japanese has not been checked by a native Japanese speaker; every card has an empty checked_by and is shown as a draft. The English verse text is read from frontends/learn/text-eng.json and is not typed here except as the pieces, which must join back (with one space between pieces) into that verse text exactly; each word text appears in its verse as written. The meanings follow the English order of the pieces, so they are glosses for a learner, not a Japanese translation of the verse.",
+ "text": "eng",
+ "cards": [
+  {
+   "ref": "Jhn.1.1",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "In the beginning",
+     "meaning": "初めに"
+    },
+    {
+     "text": "was the Word,",
+     "meaning": "ことばがあった。"
+    },
+    {
+     "text": "and the Word",
+     "meaning": "そして、ことばは"
+    },
+    {
+     "text": "was with God,",
+     "meaning": "神とともにあった。"
+    },
+    {
+     "text": "and the Word",
+     "meaning": "そして、ことばは"
+    },
+    {
+     "text": "was God.",
+     "meaning": "神であった。"
+    }
+   ],
+   "words": [
+    {
+     "text": "Word",
+     "meaning": "ことば（キリストを指す名前）"
+    },
+    {
+     "text": "with",
+     "meaning": "〜とともに、〜と一緒に"
+    }
+   ],
+   "note": {
+    "ja": "Word は大文字で始まっているので、ふつうの「単語」ではなく、キリストを指す名前です。the Word で「（あの）ことば」という一人の方を表します。",
+    "en": "Word starts with a capital letter, so it is not an ordinary word here but a name for Christ. \"The Word\" points to one person."
+   }
+  },
+  {
+   "ref": "Jhn.1.2",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "He",
+     "meaning": "この方は"
+    },
+    {
+     "text": "was",
+     "meaning": "いた"
+    },
+    {
+     "text": "with God",
+     "meaning": "神とともに"
+    },
+    {
+     "text": "in the beginning.",
+     "meaning": "初めに。"
+    }
+   ],
+   "words": [
+    {
+     "text": "He",
+     "meaning": "彼、この方（ここでは「ことば」を指す）"
+    },
+    {
+     "text": "was",
+     "meaning": "いた、あった（be の過去形）"
+    }
+   ],
+   "note": {
+    "ja": "この訳では、神やキリストを指す He は文の途中でも大文字で書かれます。ここの He は1節の「ことば」のことです。",
+    "en": "This translation writes He with a capital letter when it means God or Christ, even in the middle of a sentence. Here He is the Word of verse 1."
+   }
+  },
+  {
+   "ref": "Jhn.1.3",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "Through Him",
+     "meaning": "この方によって"
+    },
+    {
+     "text": "all things were made,",
+     "meaning": "すべてのものは造られた。"
+    },
+    {
+     "text": "and without Him",
+     "meaning": "この方によらずに"
+    },
+    {
+     "text": "nothing was made",
+     "meaning": "何ひとつ造られなかった、"
+    },
+    {
+     "text": "that has been made.",
+     "meaning": "造られたもののうちで。"
+    }
+   ],
+   "words": [
+    {
+     "text": "things",
+     "meaning": "もの（thing の複数形）"
+    },
+    {
+     "text": "made",
+     "meaning": "造る（make の過去分詞）"
+    },
+    {
+     "text": "nothing",
+     "meaning": "何も〜ない"
+    }
+   ],
+   "note": {
+    "ja": "were made は「be 動詞＋過去分詞」の受け身で、「造られた」という意味です。nothing を使うと、not がなくても「何も〜ない」という否定の文になります。",
+    "en": "\"Were made\" is the passive (be + past participle): something was made by someone. With nothing, the sentence is negative even without not."
+   }
+  },
+  {
+   "ref": "Jhn.1.4",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "In Him",
+     "meaning": "この方のうちに"
+    },
+    {
+     "text": "was life,",
+     "meaning": "いのちがあった。"
+    },
+    {
+     "text": "and that life",
+     "meaning": "そして、そのいのちは"
+    },
+    {
+     "text": "was the light",
+     "meaning": "光であった、"
+    },
+    {
+     "text": "of men.",
+     "meaning": "人々の。"
+    }
+   ],
+   "words": [
+    {
+     "text": "light",
+     "meaning": "光、明かり"
+    },
+    {
+     "text": "men",
+     "meaning": "人々（man の複数形）"
+    }
+   ],
+   "note": {
+    "ja": "In Him was life は、ふつうの語順 Life was in Him を入れかえて「この方のうちに」を前に出した形です。ここの men は男性だけでなく、人間みんなを指す古い言い方です。",
+    "en": "\"In Him was life\" turns the usual order \"Life was in Him\" around to put \"in Him\" first. Here men is an older way to say all people, not only males."
+   }
+  },
+  {
+   "ref": "Jhn.1.5",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "The Light",
+     "meaning": "光は"
+    },
+    {
+     "text": "shines",
+     "meaning": "輝いている"
+    },
+    {
+     "text": "in the darkness,",
+     "meaning": "闇の中で。"
+    },
+    {
+     "text": "and the darkness",
+     "meaning": "そして、闇は"
+    },
+    {
+     "text": "has not overcome it.",
+     "meaning": "それに打ち勝たなかった。"
+    }
+   ],
+   "words": [
+    {
+     "text": "shines",
+     "meaning": "輝く（shine の三人称単数形）"
+    },
+    {
+     "text": "darkness",
+     "meaning": "闇、暗やみ"
+    },
+    {
+     "text": "overcome",
+     "meaning": "打ち勝つ"
+    }
+   ],
+   "note": {
+    "ja": "has not overcome は現在完了形で、「今に至るまで一度も打ち勝っていない」という意味になります。shines の s は、主語が三人称単数（The Light）で今のことを言うときにつきます。",
+    "en": "\"Has not overcome\" is the present perfect: up to now the darkness has never won. The s on shines is added because the subject (The Light) is one thing and the verb is in the present."
+   }
+  },
+  {
+   "ref": "Psa.23.1",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "A Psalm of David.",
+     "meaning": "ダビデの賛歌。"
+    },
+    {
+     "text": "The LORD",
+     "meaning": "主は"
+    },
+    {
+     "text": "is my shepherd;",
+     "meaning": "私の羊飼い。"
+    },
+    {
+     "text": "I shall not want.",
+     "meaning": "私は乏しいことがない。"
+    }
+   ],
+   "words": [
+    {
+     "text": "Psalm",
+     "meaning": "詩篇の歌、賛歌"
+    },
+    {
+     "text": "LORD",
+     "meaning": "主（神の名を表す）"
+    },
+    {
+     "text": "shepherd",
+     "meaning": "羊飼い"
+    },
+    {
+     "text": "want",
+     "meaning": "欠ける、乏しい（古い意味）"
+    }
+   ],
+   "note": {
+    "ja": "want はふつう「ほしい」ですが、ここでは「欠ける、足りない」という古い意味です。I shall not want で「私は何も欠けることがない」となります。",
+    "en": "Want usually means to wish for something, but here it has its old meaning, to lack. \"I shall not want\" means I will lack nothing."
+   }
+  },
+  {
+   "ref": "Psa.23.2",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "He makes me",
+     "meaning": "主は私を"
+    },
+    {
+     "text": "lie down",
+     "meaning": "伏させる、"
+    },
+    {
+     "text": "in green pastures;",
+     "meaning": "緑の牧場に。"
+    },
+    {
+     "text": "He leads me",
+     "meaning": "主は私を導く、"
+    },
+    {
+     "text": "beside quiet waters.",
+     "meaning": "静かな水のほとりへ。"
+    }
+   ],
+   "words": [
+    {
+     "text": "lie",
+     "meaning": "横になる"
+    },
+    {
+     "text": "pastures",
+     "meaning": "牧場、牧草地（pasture の複数形）"
+    },
+    {
+     "text": "leads",
+     "meaning": "導いて行く、先に立って連れて行く"
+    },
+    {
+     "text": "beside",
+     "meaning": "〜のそばに"
+    },
+    {
+     "text": "quiet",
+     "meaning": "静かな"
+    }
+   ],
+   "note": {
+    "ja": "make＋人＋動詞の原形で「人に〜させる」という意味です。He makes me lie down は「主は私を横にならせる」、つまり休ませてくださるということです。",
+    "en": "Make + person + plain verb means to have someone do something. \"He makes me lie down\" means He has me lie down, so He gives me rest."
+   }
+  },
+  {
+   "ref": "Psa.23.3",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "He restores",
+     "meaning": "主は生き返らせる、"
+    },
+    {
+     "text": "my soul;",
+     "meaning": "私のたましいを。"
+    },
+    {
+     "text": "He guides me",
+     "meaning": "主は私を連れて行く、"
+    },
+    {
+     "text": "in the paths",
+     "meaning": "道へ、"
+    },
+    {
+     "text": "of righteousness",
+     "meaning": "義の"
+    },
+    {
+     "text": "for the sake of",
+     "meaning": "〜のために、"
+    },
+    {
+     "text": "His name.",
+     "meaning": "ご自分の名の。"
+    }
+   ],
+   "words": [
+    {
+     "text": "restores",
+     "meaning": "元に戻す、回復させる"
+    },
+    {
+     "text": "soul",
+     "meaning": "たましい"
+    },
+    {
+     "text": "guides",
+     "meaning": "案内する"
+    },
+    {
+     "text": "righteousness",
+     "meaning": "義、正しさ"
+    },
+    {
+     "text": "sake",
+     "meaning": "ため（for the sake of で「〜のために」）"
+    }
+   ],
+   "note": {
+    "ja": "for the sake of 〜 は「〜のために」というまとまった言い方です。ここでは、主がご自分の名にかけて私を導いてくださる、という意味です。",
+    "en": "\"For the sake of\" is a set phrase meaning for the good of or because of. Here the LORD guides me because of His own name."
+   }
+  },
+  {
+   "ref": "Psa.23.4",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "Even though I walk",
+     "meaning": "たとえ私が歩くとしても、"
+    },
+    {
+     "text": "through the valley",
+     "meaning": "谷を通って"
+    },
+    {
+     "text": "of the shadow of death,",
+     "meaning": "死の陰の。"
+    },
+    {
+     "text": "I will fear no evil,",
+     "meaning": "私はわざわいを恐れない。"
+    },
+    {
+     "text": "for You are with me;",
+     "meaning": "あなたが私とともにおられるからです。"
+    },
+    {
+     "text": "Your rod and Your staff,",
+     "meaning": "あなたのむちとあなたの杖、"
+    },
+    {
+     "text": "they comfort me.",
+     "meaning": "それが私を慰めます。"
+    }
+   ],
+   "words": [
+    {
+     "text": "shadow",
+     "meaning": "陰、影"
+    },
+    {
+     "text": "fear",
+     "meaning": "恐れる"
+    },
+    {
+     "text": "rod",
+     "meaning": "むち、棒"
+    },
+    {
+     "text": "staff",
+     "meaning": "杖"
+    },
+    {
+     "text": "comfort",
+     "meaning": "慰める"
+    }
+   ],
+   "note": {
+    "ja": "Even though は「たとえ〜でも」という意味で、つらいことがあっても、という気持ちを表します。for You are with me の for は「なぜなら」という意味です。",
+    "en": "\"Even though\" means \"even if it is true that\", for hard times. In \"for You are with me\", for means because."
+   }
+  },
+  {
+   "ref": "Mat.28.18",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "Then Jesus came to them",
+     "meaning": "そのとき、イエスは彼らのところに来て"
+    },
+    {
+     "text": "and said,",
+     "meaning": "言われた。"
+    },
+    {
+     "text": "“All authority",
+     "meaning": "「すべての権威が"
+    },
+    {
+     "text": "in heaven and on earth",
+     "meaning": "天においても地においても"
+    },
+    {
+     "text": "has been given",
+     "meaning": "与えられています、"
+    },
+    {
+     "text": "to Me.",
+     "meaning": "わたしに。"
+    }
+   ],
+   "words": [
+    {
+     "text": "Then",
+     "meaning": "そのとき、それから"
+    },
+    {
+     "text": "Jesus",
+     "meaning": "イエス"
+    },
+    {
+     "text": "authority",
+     "meaning": "権威"
+    },
+    {
+     "text": "given",
+     "meaning": "与える（give の過去分詞）"
+    }
+   ],
+   "note": {
+    "ja": "has been given は現在完了の受け身で、「（すでに）与えられていて、今もその状態だ」という意味です。“ から始まるのはイエスのことばで、20節の終わりの ” まで続きます。",
+    "en": "\"Has been given\" is the present perfect passive: it was given and is still His now. Jesus' words start at “ and go on to the ” at the end of verse 20."
+   }
+  },
+  {
+   "ref": "Mat.28.19",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "Therefore go",
+     "meaning": "ですから、行って"
+    },
+    {
+     "text": "and make disciples",
+     "meaning": "弟子としなさい、"
+    },
+    {
+     "text": "of all nations,",
+     "meaning": "あらゆる国の人々を。"
+    },
+    {
+     "text": "baptizing them",
+     "meaning": "彼らにバプテスマを授けなさい、"
+    },
+    {
+     "text": "in the name of the Father,",
+     "meaning": "父の名によって、"
+    },
+    {
+     "text": "and of the Son,",
+     "meaning": "子の、"
+    },
+    {
+     "text": "and of the Holy Spirit,",
+     "meaning": "聖霊の（名によって）。"
+    }
+   ],
+   "words": [
+    {
+     "text": "Therefore",
+     "meaning": "ですから、それゆえ"
+    },
+    {
+     "text": "disciples",
+     "meaning": "弟子（disciple の複数形）"
+    },
+    {
+     "text": "nations",
+     "meaning": "国々、諸国の民（nation の複数形）"
+    },
+    {
+     "text": "baptizing",
+     "meaning": "バプテスマを授ける（baptize の -ing 形）"
+    },
+    {
+     "text": "Holy",
+     "meaning": "聖なる"
+    }
+   ],
+   "note": {
+    "ja": "go and make は命令の形で、「行って、〜しなさい」という意味です。make disciples of all nations は「あらゆる国の人々を弟子にする」と読みます。",
+    "en": "\"Go and make\" is a command: go, and do this. \"Make disciples of all nations\" means to make people of every nation into disciples."
+   }
+  },
+  {
+   "ref": "Mat.28.20",
+   "checked_by": "",
+   "pieces": [
+    {
+     "text": "and teaching them",
+     "meaning": "また、彼らに教えなさい、"
+    },
+    {
+     "text": "to obey all",
+     "meaning": "すべてを守るように、"
+    },
+    {
+     "text": "that I have commanded you.",
+     "meaning": "わたしがあなたがたに命じたことの。"
+    },
+    {
+     "text": "And surely",
+     "meaning": "そして、確かに"
+    },
+    {
+     "text": "I am with you always,",
+     "meaning": "わたしはいつもあなたがたとともにいます、"
+    },
+    {
+     "text": "even to the end",
+     "meaning": "終わりまでも、"
+    },
+    {
+     "text": "of the age.”",
+     "meaning": "世の。」"
+    }
+   ],
+   "words": [
+    {
+     "text": "obey",
+     "meaning": "従う、守る"
+    },
+    {
+     "text": "commanded",
+     "meaning": "命じる（command の過去分詞）"
+    },
+    {
+     "text": "surely",
+     "meaning": "確かに、必ず"
+    },
+    {
+     "text": "always",
+     "meaning": "いつも"
+    },
+    {
+     "text": "age",
+     "meaning": "時代、世"
+    }
+   ],
+   "note": {
+    "ja": "surely は「確かに、必ず」と約束を強めることばです。the end of the age は「世の終わり」、つまりこの時代が終わるときまで、という意味です。",
+    "en": "Surely makes a promise stronger: certainly. \"The end of the age\" means the close of this present time."
+   }
+  }
+ ]
+}

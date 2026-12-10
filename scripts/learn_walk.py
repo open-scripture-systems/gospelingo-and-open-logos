@@ -32,7 +32,7 @@ ORDER_JS = '''() => {
   const key = a => a.slice().sort().join('|');
   const cands = [];
   D.verses.concat(...Object.values(D.courses || {}).map(c => c.verses)).forEach(v => { const t = v.pieces.map(p => p.text); for (let i = 0; i + tiles.length <= t.length; i++) cands.push(t.slice(i, i + tiles.length)); });
-  D.speaking.forEach(L => L.phrases.forEach(p => cands.push(p.parts.map(x => x[0]))));
+  D.speaking.concat(...Object.values(D.courses || {}).map(c => c.speaking || [])).forEach(L => (L.phrases || []).forEach(p => p.parts && cands.push(p.parts.map(x => x[0]))));
   const hit = cands.find(c => c.length === tiles.length && key(c) === key(tiles));
   return hit || null; }'''
 problems = []
@@ -111,7 +111,7 @@ def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False, course=''):
         if page.query_selector('#lr-body .lr-gap'):
             seen['kinds'].add('gap')
             if not urdu and not course and not page.query_selector('#lr-body .lr-big.lr-latin .lr-gap'): note(tag, 'fill the gap is not in romaji for a romaji learner')
-            if course and 'No %s reader has checked this' % course not in page.inner_text('.lr-foot') and 'を読める人は、まだ誰も確認していません' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no reader has checked it: ' + q[:40])
+            if course and 'No %s reader has checked this' % course not in page.inner_text('.lr-foot') and 'を読める人は、まだ誰も確認していません' not in page.inner_text('.lr-foot') and '確認をまだ受けていません' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no reader has checked it: ' + q[:40])
             if urdu and page.locator('#lr-body .lr-gap').count() != 2: note(tag, 'fill the gap: the blank is not in both lines (Urdu and Roman)')
         if page.query_selector('#lr-pool'):
             seen['kinds'].add('order')

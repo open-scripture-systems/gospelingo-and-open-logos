@@ -1,0 +1,94 @@
+{
+ "id": "gospel-english-ja",
+ "title": {"en": "Learn English from Japanese in the Gospel", "ja": "福音で学ぶ英語"},
+ "description": {"en": "Short daily lessons for Japanese speakers who are starting English: the phrases of a first conversation about Jesus with an English-speaking friend.", "ja": "英語を学び始めた日本語話者のための、毎日の短いレッスンです。英語を話す友だちとイエスさまについて初めて話すときのフレーズを学びます。"},
+ "language": {
+  "code": "en",
+  "name": {"en": "English", "ja": "英語"},
+  "listener": {"en": "an English speaker", "ja": "英語を話す人"},
+  "direction": "ltr",
+  "pronunciation": "",
+  "speech": "en-US"
+ },
+ "meaning_language": "ja",
+ "licence": "MIT",
+ "review": {
+  "status": "draft",
+  "note": {"en": "Draft, written with a computer's help. The English is simple everyday English. The Japanese meanings and notes have not been checked by a native Japanese speaker yet, and nobody has checked any phrase yet.", "ja": "下書きで、コンピューターの助けを借りて書きました。英語は簡単な日常の英語です。日本語の意味と説明は、まだ日本語を母語とする人が確かめていません。どのフレーズも、まだだれも確かめていません。"}
+ },
+ "lessons": [
+  {
+   "id": "hello",
+   "title": {"en": "Hello and who you are", "ja": "あいさつと自己紹介"},
+   "goal": {"en": "Greet someone in English, say your name and where you are from, and ask their name.", "ja": "英語であいさつをして、名前と出身を言い、相手の名前をたずねる。"},
+   "note": {"en": "Say \"Nice to meet you\" only the first time you meet someone; the next time, say \"Good to see you.\" English has no phrase like よろしくお願いします, so after names people often say \"Glad to meet you\" with a smile. \"I'm Sam\" is a sample: say your own name in place of Sam. English speakers use first names soon, and add nothing like さん.", "ja": "「Nice to meet you」は初めて会ったときだけ言います。二回目からは「Good to see you」と言います。英語には「よろしくお願いします」にあたる決まった言い方がないので、名前を言ったあと、笑顔で「Glad to meet you」とよく言います。「I'm Sam」は例なので、Sam のところに自分の名前を入れて言いましょう。英語を話す人はすぐに下の名前で呼び合い、「さん」のようなことばは付けません。"},
+   "phrases": [
+    {"id": "konnichiwa", "text": "Hi there.", "meaning": "こんにちは。", "pronunciation": "", "parts": [["Hi", ""], ["there.", ""]], "checked_by": ""},
+    {"id": "hajimemashite", "text": "Nice to meet you.", "meaning": "はじめまして。（初めて会ったときに言います）", "pronunciation": "", "parts": [["Nice", ""], ["to meet", ""], ["you.", ""]], "checked_by": ""},
+    {"id": "watashi-wa", "text": "I'm Sam.", "meaning": "わたしはサムです。", "pronunciation": "", "parts": [["I'm", ""], ["Sam.", ""]], "checked_by": ""},
+    {"id": "amerika-kara", "text": "I'm from Japan.", "meaning": "日本から来ました。", "pronunciation": "", "parts": [["I'm from", ""], ["Japan.", ""]], "checked_by": ""},
+    {"id": "onamae", "text": "What's your name?", "meaning": "お名前は何ですか。", "pronunciation": "", "parts": [["What's", ""], ["your name?", ""]], "checked_by": ""},
+    {"id": "yoroshiku", "text": "Glad to meet you.", "meaning": "よろしくお願いします。（自己紹介のあとに言います）", "pronunciation": "", "parts": [["Glad", ""], ["to meet", ""], ["you.", ""]], "checked_by": ""}
+   ],
+   "verses": []
+  },
+  {
+   "id": "open",
+   "title": {"en": "Starting a conversation about faith", "ja": "信仰の話を始める"},
+   "goal": {"en": "Say that you are a Christian, and ask gentle questions about church, the Bible and God.", "ja": "自分がクリスチャンだと伝え、教会・聖書・神さまについてやさしくたずねる。"},
+   "note": {"en": "If someone asks \"Are you a Christian?\", answer \"Yes, I am.\" In many English-speaking countries a lot of people call themselves Christian, so \"I go to church every week\" tells them more. \"Have you ever...?\" asks about experience, like 〜したことがありますか. Say \"go to church\" with no \"the\" when you mean going to worship. Asking and listening first is still better than a long explanation.", "ja": "「Are you a Christian?（クリスチャンですか）」と聞かれたら、「Yes, I am.」と答えます。英語を話す国の多くでは、自分をクリスチャンだと言う人が多いので、「I go to church every week」と言うと、もっとよく伝わります。「Have you ever...?」は「〜したことがありますか」と経験をたずねる言い方です。礼拝に行くという意味のときは、「the」を付けずに「go to church」と言います。長く説明するより、まず質問して聞くほうがよいのは英語でも同じです。"},
+   "phrases": [
+    {"id": "kurisuchan", "text": "I'm a Christian.", "meaning": "わたしはクリスチャンです。", "pronunciation": "", "parts": [["I'm", ""], ["a Christian.", ""]], "checked_by": ""},
+    {"id": "maishuu", "text": "I go to church every week.", "meaning": "毎週、教会に行っています。", "pronunciation": "", "parts": [["I go", ""], ["to church", ""], ["every week.", ""]], "checked_by": ""},
+    {"id": "kyoukai-koto", "text": "Have you ever been to church?", "meaning": "教会に行ったことがありますか。", "pronunciation": "", "parts": [["Have you", ""], ["ever been", ""], ["to church?", ""]], "checked_by": ""},
+    {"id": "seisho-koto", "text": "Have you ever read the Bible?", "meaning": "聖書を読んだことがありますか。", "pronunciation": "", "parts": [["Have you", ""], ["ever read", ""], ["the Bible?", ""]], "checked_by": ""},
+    {"id": "dou-omoimasu", "text": "What do you think about God?", "meaning": "神さまについて、どう思いますか。", "pronunciation": "", "parts": [["What do you", ""], ["think", ""], ["about God?", ""]], "checked_by": ""},
+    {"id": "hanashi", "text": "Can I share a little of my story?", "meaning": "わたしの話を少ししてもいいですか。", "pronunciation": "", "parts": [["Can I share", ""], ["a little", ""], ["of my story?", ""]], "checked_by": ""}
+   ],
+   "verses": []
+  },
+  {
+   "id": "questions",
+   "title": {"en": "Questions people ask", "ja": "よく聞かれる質問"},
+   "goal": {"en": "Answer simply who God is and who Jesus is, and say it is fine not to know everything.", "ja": "神さまはだれか、イエスさまはだれかを簡単に答え、全部知らなくてもいいと伝える。"},
+   "note": {"en": "\"Who is...?\" is the question, and \"... is ...\" is the answer: \"Who is Jesus?\" \"Jesus is the Son of God.\" \"I'm still learning too\" and \"Let's look it up in the Bible together\" are honest answers to a hard question. They keep the conversation open, and they point to the Bible rather than to you.", "ja": "「Who is...?（〜はだれですか）」と聞かれたら、「... is ...」で答えます。たとえば「Who is Jesus?」「Jesus is the Son of God.」です。「I'm still learning too（わたしもまだ学んでいます）」と「Let's look it up in the Bible together（一緒に聖書で調べてみましょう）」は、難しい質問への正直な答えです。会話を続けることができ、自分ではなく聖書を指し示します。"},
+   "phrases": [
+    {"id": "kamisama-dare", "text": "Who is God?", "meaning": "神さまはだれですか。", "pronunciation": "", "parts": [["Who is", ""], ["God?", ""]], "checked_by": ""},
+    {"id": "tsukutta-kata", "text": "God is the one who made everything.", "meaning": "神さまは、すべてを造った方です。", "pronunciation": "", "parts": [["God is", ""], ["the one", ""], ["who made", ""], ["everything.", ""]], "checked_by": ""},
+    {"id": "iesu-dare", "text": "Who is Jesus?", "meaning": "イエスさまはだれですか。", "pronunciation": "", "parts": [["Who is", ""], ["Jesus?", ""]], "checked_by": ""},
+    {"id": "kami-no-ko", "text": "Jesus is the Son of God.", "meaning": "イエスさまは神の子です。", "pronunciation": "", "parts": [["Jesus is", ""], ["the Son", ""], ["of God.", ""]], "checked_by": ""},
+    {"id": "mada-manande", "text": "I'm still learning too.", "meaning": "わたしもまだ学んでいます。", "pronunciation": "", "parts": [["I'm", ""], ["still learning", ""], ["too.", ""]], "checked_by": ""},
+    {"id": "issho-ni", "text": "Let's look it up in the Bible together.", "meaning": "一緒に聖書で調べてみましょう。", "pronunciation": "", "parts": [["Let's look it up", ""], ["in the Bible", ""], ["together.", ""]], "checked_by": ""}
+   ],
+   "verses": []
+  },
+  {
+   "id": "good-news",
+   "title": {"en": "The good news", "ja": "福音（よい知らせ）"},
+   "goal": {"en": "Say in short sentences that God loves us, that Jesus died for our sins and rose again, and that whoever believes has eternal life.", "ja": "神さまがわたしたちを愛していること、イエスさまが罪のために死んでよみがえったこと、信じる人は永遠のいのちを得ることを短い文で言う。"},
+   "note": {"en": "In English it is normal and warm to say \"God loves you\" straight to someone's face. \"Sin\" is a church word, and many English speakers hear it as \"doing bad things\", so say what you mean by it: turning away from the God who made us.", "ja": "英語では、「God loves you（神さまはあなたを愛しています）」と相手に直接言うのは自然で、温かく聞こえます。「sin（罪）」は教会のことばで、英語を話す人の多くは「悪いことをすること」という意味に受け取ります。「造り主である神から離れること」と、意味を説明しましょう。"},
+   "phrases": [
+    {"id": "aishite-imasu", "text": "God loves you.", "meaning": "神さまはあなたを愛しています。", "pronunciation": "", "parts": [["God", ""], ["loves", ""], ["you.", ""]], "checked_by": ""},
+    {"id": "juujika", "text": "Jesus died on the cross for our sins.", "meaning": "イエスさまは、わたしたちの罪のために十字架で死にました。", "pronunciation": "", "parts": [["Jesus died", ""], ["on the cross", ""], ["for our sins.", ""]], "checked_by": ""},
+    {"id": "yomigaeri", "text": "And on the third day he rose again.", "meaning": "そして、三日目によみがえりました。", "pronunciation": "", "parts": [["And", ""], ["on the third day", ""], ["he rose again.", ""]], "checked_by": ""},
+    {"id": "eien", "text": "Whoever believes has eternal life.", "meaning": "信じる人は、永遠のいのちを得ます。", "pronunciation": "", "parts": [["Whoever believes", ""], ["has", ""], ["eternal life.", ""]], "checked_by": ""}
+   ],
+   "verses": []
+  },
+  {
+   "id": "pray",
+   "title": {"en": "Praying together, and next time", "ja": "一緒に祈る、また会う"},
+   "goal": {"en": "Offer to pray, ask what to pray for, pray a short prayer, and ask to meet again.", "ja": "祈ってもいいかたずね、何を祈ってほしいか聞き、短く祈り、また会う約束をする。"},
+   "note": {"en": "\"Can I pray for you?\" sounds warm and kind in English, and many people say yes even if they do not go to church. Always ask first, keep it short, and pray for what they told you. Many English prayers begin with \"Heavenly Father\" and end with \"In Jesus' name I pray. Amen.\"", "ja": "英語で「Can I pray for you?（あなたのために祈ってもいいですか）」と言うと、温かく、やさしく聞こえます。教会に行っていない人でも、「はい」と言う人は多くいます。必ず先にたずね、短く、相手が話してくれたことのために祈りましょう。英語の祈りは、よく「Heavenly Father（天のお父さま）」で始まり、「In Jesus' name I pray. Amen.（イエスさまのお名前で祈ります。アーメン）」で終わります。"},
+   "phrases": [
+    {"id": "inotte-mo", "text": "Can I pray for you?", "meaning": "あなたのために祈ってもいいですか。", "pronunciation": "", "parts": [["Can I", ""], ["pray", ""], ["for you?", ""]], "checked_by": ""},
+    {"id": "hoshii-koto", "text": "Is there anything you'd like me to pray for?", "meaning": "何か祈ってほしいことはありますか。", "pronunciation": "", "parts": [["Is there anything", ""], ["you'd like me", ""], ["to pray for?", ""]], "checked_by": ""},
+    {"id": "ten-no", "text": "Heavenly Father,", "meaning": "天のお父さま、（祈りの始めによく言います）", "pronunciation": "", "parts": [["Heavenly", ""], ["Father,", ""]], "checked_by": ""},
+    {"id": "amen", "text": "In Jesus' name I pray. Amen.", "meaning": "イエスさまのお名前で祈ります。アーメン。", "pronunciation": "", "parts": [["In Jesus' name", ""], ["I pray.", ""], ["Amen.", ""]], "checked_by": ""},
+    {"id": "mata", "text": "Can we meet again?", "meaning": "また会えますか。", "pronunciation": "", "parts": [["Can we", ""], ["meet again?", ""]], "checked_by": ""},
+    {"id": "arigatou", "text": "Thank you for today.", "meaning": "今日はありがとうございました。", "pronunciation": "", "parts": [["Thank you", ""], ["for today.", ""]], "checked_by": ""}
+   ],
+   "verses": []
+  }
+ ]
+}
