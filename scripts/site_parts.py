@@ -274,9 +274,6 @@ def variant(draft, ja):
           'English translations, a lexicon and Word Study. New Testament.' % (('Kougo-yaku and Bungo-yaku with furigana' if both else 'the Bungo-yaku of 1917 with furigana') + (', the Denmo Bible, a modern Japanese draft of 13 books' if 'denmo' not in HELD_TEXTS else '') + (', and the Freedom Bible, a public domain draft from eBible.org' if 'jpnm' not in HELD_TEXTS else '')))
     jp = ('本文を並べて読める作業画面です。タイルはドラッグで動かせます。%s、単語ごとに文法の付いたギリシア語、英訳、辞書、語句研究。新約聖書。'
           % (('口語訳と文語訳（ふりがな付き）' if both else '文語訳（大正改訳 1917、ふりがな付き）') + ('、現代語の電網聖書（13書の草稿）' if 'denmo' not in HELD_TEXTS else '') + ('、eBible.org のフリーダム・バイブル（パブリックドメインの草案）' if 'jpnm' not in HELD_TEXTS else '')))
-    if draft:
-        en += ' The links from Japanese words to Greek words are a machine draft. Only a small sample has been checked by a person, and the page marks them as a draft.'
-        jp += '日本語の語とギリシア語の語の対応は機械による下書きです。人が確認したのは一部の抜き取りだけで、画面にも下書きと表示しています。'
     # The quoted tagline says what kind of tool this is by comparison only (Kentaro, 2026-11-28); the line under the card says so.
     section = ('  <section class="allin" aria-labelledby="allin-h"><div><p class="kicker">All-in-one study</p>'
                '<h2 id="allin-h">Study Workspace</h2><p class="allin-lead">Everything in one screen. To use one thing at a time, the single tools are below.</p><p>%s</p><a class="allin-go" href="./workspace/">Open the Study Workspace</a>'
@@ -443,10 +440,10 @@ DESCRIBE_JA = {
     'learn/check': '日本語がよく読める方へ。レッスンのフレーズ、聖句の区切り、ことばを一つずつ確かめ、どう聞こえるかを知らせるページです。お名前は不要です。',
     '': 'どの言語の人にも、聖書を開く。普通のクリスチャンが、言語、文化、教会、一人ひとりの働きのために聖書を開いていくのを手伝います。無料でオープンです。日本語から始めました。',
     'gospel-japanese': '日本語をまだ知らない英語話者のための毎日の短いレッスン。日本人の友だちとイエスさまについて初めて話すときのフレーズ、聖句、質問を学びます。無料、アカウント不要。下書き。',
-    'languages': '家で話すことばで聖書を。地域のことばや方言のいまの段階、本文の作り方と確かめ方、提案のしかたをまとめました。始まったばかりで、あるのは、だれも確かめていない一か所の機械の下書き二つだけです。',
-    'languages/nagoya': 'ヨハネによる福音書3章14節から21節の、名古屋弁の最初の下書きです。コンピュータが作り、人はまだ確かめていません。聖書本文ではありません。',
-    'languages/mikawa': 'ヨハネによる福音書3章14節から21節の、西三河弁の最初の下書きです。コンピュータが作り、人はまだ確かめていません。聖書本文ではありません。',
-    'lessons': '英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。いまあるのは「福音を伝える日本語」（下書き）だけです。',
+    'languages': '家で話すことばで聖書を。地域のことばや方言のいまの段階、本文の作り方と確かめ方、提案のしかたをまとめました。始まったばかりで、あるのは二つの方言による一か所の最初の下書きです。',
+    'languages/nagoya': 'ヨハネによる福音書3章14節から21節の、名古屋弁の最初の下書きです。聖書本文ではありません。',
+    'languages/mikawa': 'ヨハネによる福音書3章14節から21節の、西三河弁の最初の下書きです。聖書本文ではありません。',
+    'lessons': '英語を話す人のために、あなたのことばで福音を伝える短いレッスンを書く方法。書くもの、聖句の選び方、確かめる人、提案のしかたをまとめました。プログラミングの知識はいりません。',
     'read': 'Open Scripture Systems の全体を一ページにまとめました。ビジョンとミッション、一緒に作れるもの、なぜ行うのか、すべての取り組み、新着、だれが決めるのか。ホームは短い案内です。',
     'tract': '新しい友だちに渡す無料のカード。表にはイエスさまの「よい知らせ」と聖句、裏にはモンスター対戦のスマホゲームで使えるタイプ相性表です。日本語と英語、名刺とはがきのサイズ。非売品。',
     'why': 'Open Scripture Systems のそれぞれの取り組みの理由、必要とされている公開の根拠、これまでの歩み、役立つ可能性のある人の数、懸念をまとめました。',
@@ -547,7 +544,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
     en['workspace'] = 'Study Workspace'
     en['workshop'], en['join'] = 'Open Logos, the list of tools', 'Join us, for volunteers'
     en['languages'] = 'Local languages and dialects: where each one stands, and how to propose one'
-    en['languages/nagoya'], en['languages/mikawa'] = 'Machine draft in the Nagoya dialect, not checked', 'Machine draft in the West Mikawa dialect, not checked'
+    en['languages/nagoya'], en['languages/mikawa'] = 'First draft in the Nagoya dialect', 'First draft in the West Mikawa dialect'
     en['lessons'] = 'Gospel lessons in your language: how to write and propose them'
     en['read'] = 'Read: the whole story on one page (vision, mission, every project, who decides)'
     en['tract'] = 'A free card for a new friend: the good news of Jesus on the front, a type matchup chart on the back'
@@ -570,7 +567,7 @@ def write_crawl_files(site, describe_en, with_workspace=True, draft=False, ja='k
               '- Texts and data: SBLGNT and STEPBible TAGNT, TAHOT and TIPNR (CC BY 4.0), Berean Standard Bible, World English Bible, King James Version' + (', 口語訳 (1954)' if ja == 'kougo' and with_workspace else '') + ' and 文語訳 (1917) (public domain), unfoldingWord ULT, UST and Translation Notes (CC BY-SA 4.0), OpenBible.info cross references (CC BY 4.0), Abbott-Smith lexicon (1922).',
               '- No copyrighted translation is used (no ESV, NIV, 新改訳, 新共同訳 or 聖書協会共同訳).']
     if with_workspace and draft:
-        lines.append('- In the Study Workspace, the links from Japanese words to Greek words are a machine draft. A person has checked only a small sample, and the page marks them as a draft. Do not cite them as a checked concordance.')
+        lines.append('- In the Study Workspace, the links from Japanese words to Greek words are a draft: please do not cite them as a checked concordance.')
     lines += ['- It is a study aid and a work in progress, not a replacement for a full Bible software library, and it is not affiliated with any Bible software company.', '',
               '## More', '', '- [Sources and licences](%ssources/)' % SITE_URL, '- [Updates, newest first](%supdates/)' % SITE_URL, '- [Sitemap](%ssitemap.xml)' % SITE_URL, '']
     open(os.path.join(site, 'llms.txt'), 'w', encoding='utf8').write('\n'.join(lines))

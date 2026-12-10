@@ -89,8 +89,9 @@ The word (with its `lang`), a short gloss, then the Strong's number in mono. A c
 ```
 
 Every label is a word; color only supports it (added also has a dashed border). Use Scripture for Bible text, Added for
-words not in the source (a translation's additions, machine work), Conflicts where sources disagree, Draft for anything
-not yet checked by a person, Under construction for Lab pages.
+words not in the source (a translation's additions), Conflicts where sources disagree, Under construction for Lab pages,
+and Draft only for a course or text in another language or a dialect that its speakers have not reviewed yet, inside the
+course picker or on that text (design/README.md, principle 2). Never on a project card, never for how something was made.
 
 ## Tables
 
@@ -146,11 +147,11 @@ section (when it was last checked, a licence).
 ## Draft banner
 
 ```html
-<div class="ows-draft" role="note"><p>Draft. This is machine work that a person has not checked yet.</p></div>
+<div class="ows-draft" role="note"><p>A first draft. It is not Scripture. Please tell us what is wrong.</p></div>
 ```
 
-At the top of anything machine-made or unchecked, before the content it describes. Say what is a draft and who has not
-checked it yet; promise nothing about when.
+Only at the top of a dialect draft or a course in another language that its speakers have not reviewed (principle 2).
+Say what the text is and how to help; never how it was made, and promise nothing about when.
 
 ## Statement box
 
@@ -303,7 +304,7 @@ their last visit, until read; a first visit only remembers the latest entry). Th
 <button type="button" class="ows-label ows-label-draft" hidden>Draft</button>
 ```
 
-- For a warning or a note a reader has read and wants out of the way (the workspace's draft banner, a text's note).
+- For a warning or a note a reader has read and wants out of the way (a text's note).
 - Closed is kept on the device (`localStorage`, wrapped in try/catch) per notice, as a fingerprint of its text: a notice
   whose text changes shows again.
 - A closed draft notice is never gone: its `ows-label-draft` chip stays in view, and pressing it opens the notice again.

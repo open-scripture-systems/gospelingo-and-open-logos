@@ -109,12 +109,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="../join/#propose"', body)
         self.assertIn('id="propose"', page('join'))
         # Freedom Bible Review: its proper name, what it is reviewed against, who checks, and the source
-        for part in ('Japanese Freedom Bible (eBible.org id jpnm)', 'Byzantine Greek text', 'a person checks each row',
+        for part in ('Japanese Freedom Bible (eBible.org id jpnm)', 'Byzantine Greek text', 'A person checks each row',
                      'href="https://ebible.org/find/details.php?id=jpnm"'):
             self.assertIn(part, body)
-        # the Japanese Strong's concordance says it is being built and keeps the draft, unverified wording
-        self.assertIn('<span class="ows-label ows-label-draft">Being built</span>', body)
-        self.assertIn('“draft, unverified”', body)
+        # the Japanese Strong's concordance says it is being built; no project card says how its text was made
+        self.assertIn('<span class="ows-label ows-label-beta">Being built</span>', body)
+        self.assertNotIn('unverified', body)
         # one line for other teams, and a button to a contact path that already exists (no address, no promise)
         self.assertIn('<a class="ows-btn" href="../join/#form">Collaborate with us</a>', body)
         self.assertIn('id="form"', page('join'))
@@ -156,8 +156,9 @@ class SiteTests(unittest.TestCase):
     def test_languages_page_claims_nothing_that_does_not_exist(self):
         s = page('languages')
         body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
-        self.assertIn('Nobody has checked them, and they are not Scripture.', body)
-        self.assertIn('だれも確かめていません。下書きは聖書ではありません。', body)
+        self.assertIn('There are first drafts of one passage in two dialects.', body)
+        self.assertIn('二つの方言で、一か所の最初の下書きがあります。', body)
+        self.assertNotIn('computer', body.split('id="languages"')[0])
         # each language has exactly one stage, one of the five the page explains, in both languages
         stages = [re.sub(r'^\d\. ', '', t) for t in re.findall(r'<h3>(\d\. .*?)</h3>', body)]
         self.assertEqual(stages[:5], ['Idea', 'Draft', 'Looking for speakers', 'Under review', 'Checked'])
@@ -186,14 +187,16 @@ class SiteTests(unittest.TestCase):
             d = dialect_pages.load(run)  # fails for a withheld run
             body = page(folder).split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
             first = body.index(d['verses'][0]['text_with_added_words_marked'])
-            for label in (d['label']['native'], d['label']['en']):
+            for label in ('最初の下書きです。聖書本文ではありません。', 'A first draft. It is not Scripture.'):  # the page's own label, which says nothing of how it was made
                 self.assertLess(body.index(label), first)
+            for told in (d['label']['native'], d['label']['en'], d['local_guide']['label_en']):
+                self.assertNotIn(told, body)
             self.assertEqual(body.count('class="ows-card draft-verse"'), len(d['verses']))
             for v in d['verses']:
                 self.assertIn('data-sha="%s"' % v['draft_sha'], body)
                 self.assertIn('<p class="draft-text" lang="ja">%s</p>' % html.escape(v['text_with_added_words_marked'], quote=False), body)
                 self.assertIn(v['standard_text'], body)
-            guide = body.index(d['local_guide']['label_ja'])  # local information stays apart from the text and its notes
+            guide = body.index('地域のガイドです。聖書の訳文ではありません。')  # local information stays apart from the text and its notes
             self.assertGreater(guide, body.rindex('class="draft-text"'))
             for n in d['local_guide']['notes']:
                 self.assertGreater(body.index(n['text']), guide)
@@ -206,13 +209,10 @@ class SiteTests(unittest.TestCase):
     def test_lessons_page_says_what_exists_and_warns_before_it_asks(self):
         s = page('lessons')
         body = s.split('<div class="wrap"', 1)[1].split('<footer', 1)[0]
-        self.assertIn('There are no lessons in any other language.', body)
-        self.assertIn('ほかの言語のレッスンは、まだありません。', body)
+        self.assertIn('The lessons that exist today are in', body)
         packs = [d for d in os.listdir(os.path.join(ROOT, 'lessons')) if os.path.exists(os.path.join(ROOT, 'lessons', d, 'pack.json'))]
         self.assertEqual(sorted(packs), ['gospel-english-ja', 'gospel-spanish', 'template'])  # a new pack: the sentences above must change with it
-        self.assertIn('A second draft pack turns the Gospel Japanese lessons around', body)
-        self.assertIn('One more pack exists as a first draft, in Spanish', body)  # the Spanish pack: one draft lesson, said as such
-        self.assertIn('スペイン語の最初の下書き', body)
+        self.assertIn('いまあるレッスンは', body)
         self.assertEqual(body.count('class="ows-en"'), body.count('class="ows-ja" lang="ja"'))
         # the warning for people at risk comes before the way to propose, in the words of the Join us page, where the link leads
         self.assertEqual(body.count('href="../join/#propose"'), 2)
@@ -256,7 +256,7 @@ class SiteTests(unittest.TestCase):
         # the Lab has no page of its own (2026-11-28): its projects are in the home page's list, each marked as a draft,
         # and the old address, which is permanent, forwards there
         for name, href in (('Translation Benchmark', '../lab/translation-benchmark/'), ('Translation System', '../lab/translation-system/')):
-            self.assertIn('<a href="%s">%s</a> <span class="ows-label ows-label-draft">Draft</span>' % (href, name), home)
+            self.assertIn('<a href="%s">%s</a> <span class="ows-label ows-label-beta">Under construction</span>' % (href, name), home)
         self.assertIn('id="projects"', home)
         self.assertNotIn('href="../lab/"', home)
         self.assertIn('id="projects"', page())  # the permanent /#projects address lands on the two groups of the short home
@@ -722,8 +722,8 @@ class LatinSearchTests(unittest.TestCase):
             with open(os.path.join(SITE, 'workspace', 'data', 'manifest.json'), encoding='utf8') as f:
                 m = json.load(f)
             # what the pages say about the workspace must match what this build holds
-            self.assertEqual('machine draft' in ll, m['alignment']['present'])
-            self.assertEqual('machine draft' in page('workshop'), m['alignment']['present'])
+            self.assertEqual('do not cite them as a checked concordance' in ll, m['alignment']['present'])
+            self.assertNotIn('machine draft', page('workshop'))  # the tools page says what the workspace is, not how its links were made
             self.assertEqual('口語訳' in ll, 'kougo' in m['texts'])
             self.assertEqual('Kougo-yaku' in page('workshop'), 'kougo' in m['texts'])
             self.assertEqual(os.path.exists(os.path.join(SITE, 'workspace', 'data', 't', 'kougo')), 'kougo' in m['texts'])
