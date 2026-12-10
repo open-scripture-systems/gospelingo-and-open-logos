@@ -44,7 +44,7 @@ def main(book):
     rows.sort(key=lambda r: (r["chapter"], r["verse"], ORDER[r["confidence"]]))
     chapters = sorted({r["chapter"] for r in rows})
     out = ["# Freedom Bible (jpnm) suggestions: %s" % name, "",
-           "**AI helped draft every row below. Each row needs a person to check it against the Greek before anything is sent to eBible.org.**", "",
+           "**Each row needs a person to check it against the Greek before anything is sent to eBible.org.**", "",
            "- Translation under review: jpnm (Japanese Freedom Bible, public domain, ebible.org/jpnm, source files dated 2026-11-25).",
            "- Master text: Greek Byzantine text (Robinson-Pierpont 2018, public domain). Numbers like G2112 are Strong's numbers.",
            "- Cross-check only: 口語訳 1955.",

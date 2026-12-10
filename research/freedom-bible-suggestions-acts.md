@@ -1,6 +1,6 @@
 # Freedom Bible (jpnm) suggestions: Acts
 
-**AI helped draft every row below. Each row needs a person to check it against the Greek before anything is sent to eBible.org.**
+**Each row needs a person to check it against the Greek before anything is sent to eBible.org.**
 
 - Translation under review: jpnm (Japanese Freedom Bible, public domain, ebible.org/jpnm, source files dated 2026-11-25).
 - Master text: Greek Byzantine text (Robinson-Pierpont 2018, public domain). Numbers like G2112 are Strong's numbers.
