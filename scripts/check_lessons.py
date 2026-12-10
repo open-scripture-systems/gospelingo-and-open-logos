@@ -26,7 +26,7 @@ WHO = re.compile(r'^(speaker|reviewer|reader|leader) [0-9]+$')
 NOT_OPEN = re.compile(r'all rights reserved|fair use|unknown|not sure|no idea|to be asked|pending|^\?+$', re.I)
 EMAIL = re.compile(r'[^\s@]+@[^\s@]+\.[^\s@]+')
 FIELDS = {
-    'the pack': 'about id title description language licence review bible verses lessons',
+    'the pack': 'about id title description language meaning_language licence review bible verses lessons',
     'language': 'code name listener direction pronunciation speech fonts',
     'review': 'status note',
     'bible': 'version licence source credit',

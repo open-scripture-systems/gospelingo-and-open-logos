@@ -384,12 +384,106 @@ def open_course(unit, text=None):
     return script_course(U, lambda ref: X['verses'][ref], short, X['credit'], X['licence'], '../sources/', alt_of=(lambda ref: trad[ref]) if trad else None)
 
 
+# English for Japanese speakers (Kentaro, 2026-12-10: "Learn English from Japanese in the Gospel"): the Japanese course's
+# card shape turned around. English verses from the Berean Standard Bible (text-eng.json, public domain), cut into pieces
+# with Japanese meanings (cards-eng-*.json, a machine draft), the Freedom Bible verse beside each for the whole meaning,
+# the same units, and the Gospel Japanese conversation mirrored (lessons/gospel-english-ja/pack.json).
+EN_CARDS = [os.path.join(ROOT, 'frontends', 'learn', n) for n in ('cards-eng-1.json', 'cards-eng-2.json')]
+EN_PACK = os.path.join(ROOT, 'lessons', 'gospel-english-ja', 'pack.json')
+JAPANESE = {'code': 'ja', 'name': {'en': 'Japanese', 'ja': '日本語', 'own': '日本語'}}
+EN_UNITS = [  # (unit, its title, the verses)
+    (1, {'en': 'The Gospel in five verses', 'ja': '五つの聖句で知る福音'}, ['Gen.1.1', 'Rom.6.23', 'Jhn.3.16', 'Jhn.3.17', 'Mat.6.9']),
+    (2, {'en': "The Lord's Prayer", 'ja': '主の祈り'}, ['Mat.6.10', 'Mat.6.11', 'Mat.6.12', 'Mat.6.13']),
+    (3, {'en': 'In the beginning was the Word', 'ja': '初めに言葉があった'}, ['Jhn.1.%d' % n for n in range(1, 6)]),
+    (4, {'en': 'The Lord is my shepherd', 'ja': '主は私の羊飼い'}, ['Psa.23.%d' % n for n in range(1, 5)]),
+    (5, {'en': 'Go and make disciples', 'ja': '行って弟子としなさい'}, ['Mat.28.%d' % n for n in range(18, 21)]),
+]
+EN_JHN317 = ({'en': 'Sent to save.', 'ja': '救うために遣わされた。'},
+             {'en': 'Thank God that He sent His Son to save, not to condemn.', 'ja': '罪に定めるためではなく、救うために御子を遣わされた神に感謝しましょう。'})
+
+
+def english_lines(t):
+    """A why or pray line of the Japanese course, said for a learner of English."""
+    return {'en': t['en'].replace('in Japanese', 'in English').replace('learn Japanese', 'learn English'),
+            'ja': t['ja'].replace('日本語で', '英語で').replace('日本語を学ぶ', '英語を学ぶ')}
+
+
+def english_course(data=None):
+    """English for Japanese speakers, as a card course (see EN_UNITS), or None when a file is missing."""
+    data = data or WS_DATA
+    text = os.path.join(ROOT, 'frontends', 'learn', 'text-eng.json')
+    if not all(os.path.exists(p) for p in EN_CARDS + [text]):
+        return None
+    X = lesson_pack.load(text)
+    assert X['licence'] == 'Public domain' and X['source_id'] == 'bsb', text
+    cards = {c['ref']: c for p in EN_CARDS for c in lesson_pack.load(p)['cards']}
+    lines = {r: (why, pray) for r, why, pray in READING + READING2 + READING3 + READING4 + READING5}
+    lines['Jhn.3.17'] = EN_JHN317
+    refs = dict(UNIT_REFS, **{v['ref']: v['reference'] for v in lesson_pack.load(lesson_pack.JAPANESE)['verses']})
+    refs['Jhn.3.17'] = {'en': 'John 3:17', 'ja': 'ヨハネによる福音書 3:17'}
+    verses, reading, items = [], [], []
+    for unit, _title, rs in EN_UNITS:
+        for ref in rs:
+            c, text_ = cards[ref], X['verses'][ref]
+            assert ' '.join(p['text'] for p in c['pieces']) == text_, '%s: the pieces of the English card are not the verse' % ref
+            st = 'open'  # Kentaro, 2026-12-10: Japanese in the app is not a draft (only the dialects are); open to correction
+            book, ch, n = ref.split('.')
+            jp = os.path.join(data, 't', 'jpnm', book, ch + '.json')  # the whole verse in Japanese: the Freedom Bible (public domain)
+            line = ''.join(seg[0] for seg in lesson_pack.load(jp)['v'][n]) if os.path.exists(jp) else None
+            pieces = [{'id': 'piece:en:%s:%d' % (ref, i + 1), 'text': p['text'], 'reading': '', 'pronunciation': '', 'meaning': p['meaning'], 'ruby': None, 'state': st}
+                      for i, p in enumerate(c['pieces'])]
+            words = [{'id': 'en:%s:%s' % (ref, w['text']), 'text': w['text'], 'reading': '', 'pronunciation': '', 'meaning': w['meaning'], 'ruby': None, 'state': st} for w in c['words']]
+            verses.append({'id': 'verse:en:' + ref, 'ref': ref, 'reference': refs[ref], 'text': text_, 'pieces': pieces, 'words': words, 'note': c.get('note'), 'state': st,
+                           'line': {'text': line, 'lang': 'ja', 'credit': {'en': 'Freedom Bible', 'ja': 'フリーダム・バイブル'}} if line else None})
+            why, pray = lines[ref]
+            reading.append({'id': 'read-en-' + ref, 'ref': ref, 'why': english_lines(why), 'pray': english_lines(pray), 'state': st, 'unit': unit})
+            where = {'en': 'English, Reading: ' + refs[ref]['en'], 'ja': '英語・読む：' + refs[ref]['ja']}
+            items.append({'id': 'verse:en:' + ref, 'kind': 'verse', 'lang': 'en', 'where': where, 'text': text_, 'reading': '', 'pronunciation': '',
+                          'meaning': ' '.join(p['meaning'] for p in pieces), 'state': st})
+            items += [{'id': p['id'], 'kind': 'piece', 'lang': 'en', 'where': where, 'text': p['text'], 'reading': '', 'pronunciation': '', 'meaning': p['meaning'], 'state': st} for p in pieces]
+            items += [{'id': 'word:' + w['id'], 'kind': 'word', 'lang': 'en', 'where': where, 'text': w['text'], 'reading': '', 'pronunciation': '', 'meaning': w['meaning'], 'state': st} for w in words]
+    seen = [w['text'] for v in verses for w in v['words']]
+    assert len(seen) == len(set(seen)), 'a word is taught twice'
+    lang = {'code': 'en', 'name': {'en': 'English', 'ja': '英語', 'own': 'English'}, 'listener': {'en': 'an English speaker', 'ja': '英語を話す人'}, 'direction': 'ltr', 'speech': 'en-US'}
+    speaking, conversations = [], []
+    if os.path.exists(EN_PACK):
+        pk = lesson_pack.load(EN_PACK)
+        assert pk.get('meaning_language') == 'ja' and pk['language']['code'] == 'en', EN_PACK
+        speaking, more = pack_speaking(lang, pk)
+        for x in [L for L in speaking] + [ph for L in speaking for ph in L['phrases']] + more:  # Japanese is not a draft: open to correction
+            if x.get('state') in ('draft', 'review'):
+                x['state'] = 'open'
+        items += more
+        by_lesson = {L['id']: S['id'] for L, S in zip(pk['lessons'], speaking)}
+        for cv in CONVERSATIONS:  # the Gospel Japanese conversations, by phrase id, turned around
+            if cv['lesson'] in by_lesson:
+                conversations.append(dict(cv, id='en-' + cv['id'], lesson=by_lesson[cv['lesson']], state='open', turns=[[who, 'en:' + pid] for who, pid in cv['turns']]))
+    return {
+        'kind': 'cards', 'language': lang, 'for': JAPANESE, 'check_language': JAPANESE, 'state': 'open', 'join': ' ',
+        'bible': {'version': 'Berean Standard Bible', 'credit': {'en': 'Berean Standard Bible', 'ja': 'Berean Standard Bible'}, 'full': X['credit'], 'licence': X['licence'],
+                  'licence_url': '../sources/', 'changes': {'en': 'Shown here cut into pieces, with Japanese meanings and notes, open to correction; the Freedom Bible (public domain) is shown beside each verse.',
+                                                           'ja': 'ここでは区切りに分け、日本語の意味と説明（訂正歓迎）を添えています。各節の横にフリーダム・バイブル（パブリックドメイン）を表示しています。'}},
+        'bibles': [{'id': 'bsb', 'name': {'en': 'Berean Standard Bible', 'ja': 'Berean Standard Bible'}, 'year': '2023', 'ready': True,
+                    'note': {'en': 'A modern English translation in the public domain.', 'ja': 'パブリックドメインの現代英語訳です。'}}],
+        'bible_note': {'en': 'English verses from the Berean Standard Bible, public domain.', 'ja': '英語の聖句は Berean Standard Bible（パブリックドメイン）です。'},
+        'roman': None, 'scripts': [{'id': 'latin', 'name': {'en': 'English', 'ja': '英語'}, 'note': {'en': 'English, as it is written.', 'ja': '英語をそのまま読みます。'}}],
+        'unit_titles': {str(u): t for u, t, _ in EN_UNITS},
+        'draft_note': {'en': 'The Japanese meanings and notes are open to correction: tell us anything that reads wrong or unnatural.',
+                       'ja': '日本語の意味と説明は、いつでも訂正を歓迎します。おかしな所や不自然な所があればお知らせください。',
+                       'own': '日本語の意味と説明は、いつでも訂正を歓迎します。おかしな所や不自然な所があればお知らせください。'},
+        'safety': False, 'unit': EN_UNITS[0][1], 'verses': verses, 'words': [], 'reading': reading, 'speaking': speaking, 'conversations': conversations, 'items': items,
+    }
+
+
 def courses(urdu=None):
     """Every course besides Japanese that this build carries, by language code, in the order the first screen lists them."""
     out = {}
     c = urdu_course() if (SHOW_URDU if urdu is None else urdu) else None
     if c:
         out['ur'] = c
+    c = english_course()
+    if c:
+        out['en'] = c
     for unit in OPEN_UNITS:
         c = open_course(unit)
         if c:
@@ -560,7 +654,7 @@ def fill(s, page='app', verses=True, urdu=None):
         data['courses'] = {}
         for code, course in cs.items():  # each course's items after the Japanese ones, marked with their language, and the credit of its text
             data['items'] = data['items'] + course['items']
-            data['courses'][code] = {k: course[k] for k in ('language', 'for', 'check_language', 'bible', 'roman', 'draft_note', 'safety')}
+            data['courses'][code] = {k: course[k] for k in ('language', 'for', 'check_language', 'state', 'bible', 'roman', 'draft_note', 'safety')}
         if 'ur' in cs:
             data['urdu'] = data['courses']['ur']
         # after every course: the review sets, each shown only on its own address (?set=ui, ?set=nagoya, ?set=mikawa)

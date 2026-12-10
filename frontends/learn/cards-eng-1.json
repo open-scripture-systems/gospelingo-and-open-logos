@@ -1,0 +1,193 @@
+{
+ "about": "Verse cards of the learning course English from Japanese (Learn English from Japanese in the Gospel) for the Berean Standard Bible (eng, public domain), the five verses of Reading unit 1 (Genesis 1:1, Romans 6:23, John 3:16 and 17, Matthew 6:9) and the four verses of unit 2 (Matthew 6:10 to 13). MACHINE-MADE DRAFT: the piece cuts, the Japanese meanings of the pieces and words, the words list and the notes were made by a computer on 2026-12-10 and no person has checked them; the Japanese meanings and notes have not been checked by a native Japanese speaker, every card has an empty checked_by and is shown as a draft. The English verse text is read from frontends/learn/text-eng.json and is not typed here except as the pieces, which must join back into it exactly (the piece texts joined with single spaces equal the verse). The Japanese whole-verse line is not in this file: it comes from the Freedom Bible (jpnm) elsewhere.",
+ "text": "eng",
+ "cards": [
+  {
+   "ref": "Gen.1.1",
+   "checked_by": "",
+   "pieces": [
+    {"text": "In the beginning", "meaning": "初めに"},
+    {"text": "God created", "meaning": "神は創造された"},
+    {"text": "the heavens", "meaning": "天を"},
+    {"text": "and the earth.", "meaning": "そして地を。"}
+   ],
+   "words": [
+    {"text": "beginning", "meaning": "初め、始まり"},
+    {"text": "created", "meaning": "創造する、造る"},
+    {"text": "heavens", "meaning": "天、空"},
+    {"text": "earth", "meaning": "地、地上"}
+   ],
+   "note": {
+    "ja": "In the beginning は「初めに」という決まった言い方です。heavens は heaven の複数形で、空とその上にあるもの全体を指しています。",
+    "en": "In the beginning is a set phrase that means 初めに. Heavens is the plural of heaven: it means the sky and everything above it."
+   }
+  },
+  {
+   "ref": "Rom.6.23",
+   "checked_by": "",
+   "pieces": [
+    {"text": "For the wages of sin", "meaning": "罪の報酬は"},
+    {"text": "is death,", "meaning": "死である。"},
+    {"text": "but the gift of God", "meaning": "しかし、神の賜物は"},
+    {"text": "is eternal life", "meaning": "永遠の命である"},
+    {"text": "in Christ Jesus our Lord.", "meaning": "私たちの主キリスト・イエスにある。"}
+   ],
+   "words": [
+    {"text": "wages", "meaning": "報酬、賃金"},
+    {"text": "sin", "meaning": "罪"},
+    {"text": "death", "meaning": "死"},
+    {"text": "gift", "meaning": "贈り物、賜物"},
+    {"text": "eternal", "meaning": "永遠の"}
+   ],
+   "note": {
+    "ja": "wages は複数形ですが、動詞は is です。「罪の報酬」をひとつのまとまりとして考えているからです。but が、前半の「死」と後半の「永遠の命」を対比させています。",
+    "en": "Wages is plural, but the verb is is, because the wages of sin is taken as one idea. But sets death against eternal life."
+   }
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checked_by": "",
+   "pieces": [
+    {"text": "For God so loved the world", "meaning": "神はそれほどに世を愛された"},
+    {"text": "that He gave", "meaning": "それで与えられた"},
+    {"text": "His one and only Son,", "meaning": "ご自分のひとり子を。"},
+    {"text": "that everyone who believes in Him", "meaning": "それは、御子を信じる者がみな"},
+    {"text": "shall not perish", "meaning": "滅びることなく"},
+    {"text": "but have eternal life.", "meaning": "永遠の命を持つためである。"}
+   ],
+   "words": [
+    {"text": "loved", "meaning": "愛する"},
+    {"text": "world", "meaning": "世界、世"},
+    {"text": "Son", "meaning": "息子、御子"},
+    {"text": "believes", "meaning": "信じる"},
+    {"text": "perish", "meaning": "滅びる"}
+   ],
+   "note": {
+    "ja": "so loved ... that は「それほどに愛したので…」という形で、that のあとにその結果が続きます。He や His が大文字で始まるのは、神を指しているからです。",
+    "en": "So loved ... that means loved so much that; the words after that tell what came of it. He and His start with a capital letter because they mean God."
+   }
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checked_by": "",
+   "pieces": [
+    {"text": "For God did not send", "meaning": "神は遣わされなかった"},
+    {"text": "His Son into the world", "meaning": "御子を世に"},
+    {"text": "to condemn the world,", "meaning": "世を罪に定めるために。"},
+    {"text": "but to save the world", "meaning": "そうではなく、世を救うために"},
+    {"text": "through Him.", "meaning": "御子によって。"}
+   ],
+   "words": [
+    {"text": "send", "meaning": "遣わす、送る"},
+    {"text": "condemn", "meaning": "罪に定める"},
+    {"text": "save", "meaning": "救う"},
+    {"text": "through", "meaning": "～を通して、～によって"}
+   ],
+   "note": {
+    "ja": "to condemn と to save の to は「～するために」という目的を表します。not ... but ～ は「…ではなく～」という形です。",
+    "en": "The to in to condemn and to save shows purpose: in order to. Not ... but means not this one, but that one."
+   }
+  },
+  {
+   "ref": "Mat.6.9",
+   "checked_by": "",
+   "pieces": [
+    {"text": "So then,", "meaning": "それで、"},
+    {"text": "this is how", "meaning": "このように"},
+    {"text": "you should pray:", "meaning": "祈りなさい。"},
+    {"text": "‘Our Father", "meaning": "私たちの父よ"},
+    {"text": "in heaven,", "meaning": "天におられる"},
+    {"text": "hallowed be", "meaning": "聖なるものとされますように"},
+    {"text": "Your name.", "meaning": "あなたの名が。"}
+   ],
+   "words": [
+    {"text": "pray", "meaning": "祈る"},
+    {"text": "Father", "meaning": "父"},
+    {"text": "hallowed", "meaning": "聖なるものとされた"},
+    {"text": "name", "meaning": "名前、名"}
+   ],
+   "note": {
+    "ja": "hallowed be Your name は古い言い方で、「あなたの名が聖なるものとされますように」という願いを表します。Your が大文字なのは、神に向かって話しているからです。",
+    "en": "Hallowed be Your name is an old way to make a wish: may Your name be kept holy. Your has a capital letter because the prayer speaks to God."
+   }
+  },
+  {
+   "ref": "Mat.6.10",
+   "checked_by": "",
+   "pieces": [
+    {"text": "Your kingdom come,", "meaning": "あなたの御国が来ますように。"},
+    {"text": "Your will be done,", "meaning": "あなたの御心が行われますように。"},
+    {"text": "on earth", "meaning": "地でも"},
+    {"text": "as it is in heaven.", "meaning": "天で行われているように。"}
+   ],
+   "words": [
+    {"text": "kingdom", "meaning": "国、王国"},
+    {"text": "will", "meaning": "意志、御心"},
+    {"text": "done", "meaning": "行われる、なされる"}
+   ],
+   "note": {
+    "ja": "Your kingdom come は comes ではなく come です。これも「来ますように」という願いの形だからです。ここの will は未来を表す will ではなく、「意志、御心」という名詞です。",
+    "en": "Your kingdom come uses come, not comes, because it is a wish: may it come. Here will is a noun for what someone wants, not the will of the future."
+   }
+  },
+  {
+   "ref": "Mat.6.11",
+   "checked_by": "",
+   "pieces": [
+    {"text": "Give us", "meaning": "私たちに与えてください"},
+    {"text": "this day", "meaning": "今日"},
+    {"text": "our daily", "meaning": "私たちの日ごとの"},
+    {"text": "bread.", "meaning": "パンを。"}
+   ],
+   "words": [
+    {"text": "Give", "meaning": "与える"},
+    {"text": "daily", "meaning": "日ごとの、毎日の"},
+    {"text": "bread", "meaning": "パン"}
+   ],
+   "note": {
+    "ja": "Give us は命令の形ですが、ここでは神へのお願いです。this day は today（今日）の古い言い方です。",
+    "en": "Give us is the command form, but here it is a request to God. This day is an older way to say today."
+   }
+  },
+  {
+   "ref": "Mat.6.12",
+   "checked_by": "",
+   "pieces": [
+    {"text": "And forgive us", "meaning": "私たちを赦してください"},
+    {"text": "our debts,", "meaning": "私たちの負い目を。"},
+    {"text": "as we also", "meaning": "私たちも"},
+    {"text": "have forgiven", "meaning": "赦したように"},
+    {"text": "our debtors.", "meaning": "私たちに負い目のある人を。"}
+   ],
+   "words": [
+    {"text": "forgive", "meaning": "赦す、許す"},
+    {"text": "debts", "meaning": "負い目、借り"},
+    {"text": "debtors", "meaning": "負い目のある人、借りのある人"}
+   ],
+   "note": {
+    "ja": "have forgiven は現在完了形で、「すでに赦した」ことを表します。debt に -or がつくと debtor になり、「負い目のある人」という意味になります。",
+    "en": "Have forgiven is the present perfect: we have already forgiven. Adding -or to debt makes debtor, a person who owes a debt."
+   }
+  },
+  {
+   "ref": "Mat.6.13",
+   "checked_by": "",
+   "pieces": [
+    {"text": "And lead us", "meaning": "そして私たちを導いて"},
+    {"text": "not into temptation,", "meaning": "誘惑に陥らせないでください。"},
+    {"text": "but deliver us", "meaning": "むしろ私たちを救い出してください"},
+    {"text": "from the evil one.’", "meaning": "悪い者から。"}
+   ],
+   "words": [
+    {"text": "lead", "meaning": "導く"},
+    {"text": "temptation", "meaning": "誘惑"},
+    {"text": "deliver", "meaning": "救い出す"},
+    {"text": "evil", "meaning": "悪い、悪"}
+   ],
+   "note": {
+    "ja": "lead us not into は古い語順で、今の英語なら do not lead us into と言います。the evil one は「悪い者」で、one がつくと人を指します。",
+    "en": "Lead us not into is an old word order; today we say do not lead us into. The evil one means a person: the one who is evil."
+   }
+  }
+ ]
+}
