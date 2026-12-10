@@ -10,6 +10,12 @@ Plain list of what is thin or unchecked, so a volunteer can find it. The page fo
   kanji mode a tile shows the pack text as it is, with no furigana.
 - **All Japanese interface text was written by a machine and is unchecked**: the string tables in `index.html`,
   `check.html` and `common.js`, the page texts, the lesson "why" lines and the names of the tracks.
+  Since 2026-12-10 every fixed string of those tables is listed for a Japanese reader at `/learn/check/?set=ui`, with the
+  English it came from and the findings of the MTS register and key-term checks (`mts/review_sets.py`). The page texts
+  outside the tables and the lesson lines are not in that list yet.
+- **The home-dialect drafts (Nagoya, West Mikawa; John 3:14-21) have not been read by a speaker.** Their verses and the
+  run's questions for people are listed at `/learn/check/?set=nagoya` and `?set=mikawa`, read from each run's
+  `HANDOVER.json`. East Mikawa is withheld by its run and is not listed.
 - **The prayer prompts at the end of each Reading lesson were written by a machine and are unchecked**, in English and
   in Japanese (`scripts/learn_pack.py`, `READING`).
 - **The speaking phrases, their romaji and the lesson notes are the Gospel Japanese pack's draft**; no native speaker has

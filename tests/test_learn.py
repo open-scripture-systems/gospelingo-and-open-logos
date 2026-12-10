@@ -323,6 +323,7 @@ class TestPages(unittest.TestCase):
             m = re.search(r'<script id="l[rc]-data" type="application/json">(.*?)</script>', s, flags=re.S)
             d = json.loads(m.group(1).replace('<\\/', '</'))
             more = sum(len(c['items']) for c in learn_pack.build()['courses'].values()) if page == 'check' else 0  # the verifier page lists every course's items after the Japanese ones
+            more += len(learn_pack.review_sets.sets()[0]) if page == 'check' else 0  # and then the review sets (screen text, dialect drafts)
             self.assertEqual(len(d['items']), len(DATA['items']) + more)
             self.assertIn(learn_pack.NAME, s)
         man = json.loads(learn_pack.manifest())

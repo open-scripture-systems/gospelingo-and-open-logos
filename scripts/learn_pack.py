@@ -23,6 +23,8 @@ import check_lessons  # WHO: what counts as a mark in checked_by (a role with a 
 import lesson_pack
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'mts'))
+import review_sets  # noqa: E402  the sets for readers of Japanese: screen text (ui) and the home-dialect drafts (nagoya, mikawa)
 # The public name, approved by Kentaro on 2026-12-07; he accepts that it may have to change later. One word, capital G
 # only. This is the one place the name is written, and the page lives at /learn/, so a change of name is one edit and
 # moves no link.
@@ -552,6 +554,9 @@ def fill(s, page='app', verses=True, urdu=None):
             data['courses'][code] = {k: course[k] for k in ('language', 'bible', 'roman', 'draft_note', 'safety')}
         if 'ur' in cs:
             data['urdu'] = data['courses']['ur']
+        # after every course: the review sets, each shown only on its own address (?set=ui, ?set=nagoya, ?set=mikawa)
+        set_items, data['sets'] = review_sets.sets()
+        data['items'] = data['items'] + set_items
     with open(os.path.join(ROOT, 'frontends', 'learn', 'common.js'), encoding='utf8') as f:
         common = f.read()
     helper = ''
@@ -563,8 +568,9 @@ def fill(s, page='app', verses=True, urdu=None):
         assert s.count('__PRONOUNCE__') == 1
         s = s.replace('__PRONOUNCE__', helper)
     assert s.count('__DATA__') == 1 and s.count('__COMMON__') == 1
-    s = s.replace('__NAME_JA__', NAME_JA).replace('__NAME__', NAME).replace('__COMMON__', common.replace('</', '<\\/'))
+    s = s.replace('__COMMON__', common.replace('</', '<\\/'))
     s = s.replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    s = s.replace('__NAME_JA__', NAME_JA).replace('__NAME__', NAME)  # after the data: the screen-text set quotes lines that hold the name
     left = re.findall(r'__[A-Z_]+__', s)
     assert not left, left
     return s
