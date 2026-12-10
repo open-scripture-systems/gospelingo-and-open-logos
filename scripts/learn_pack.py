@@ -657,6 +657,10 @@ def build(verses=True, urdu=None, kougo=None):
     if 'ur' in cs:
         out['urdu'] = cs['ur']  # the name the Urdu course has had since 2026-12-07 (tests and the walk read it)
     out['courses'] = cs
+    import learn_pairs  # mix and match: the verse units of any two languages with a Bible here (scripts/learn_pairs.py)
+    pr = learn_pairs.pairs(cs, jp, out['language'])
+    if pr:
+        out['pairs'] = pr
     return out
 
 

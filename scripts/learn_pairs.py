@@ -1,0 +1,355 @@
+"""Mix and match in the learning app (/learn/): "I speak X, I want to learn Y" for any two languages that have a Bible in
+the app (Kentaro, 2026-12-10: "make the origin language and the target language mix and match").
+
+The fixed courses stay as they are: Japanese for English speakers, English for Japanese speakers, and Spanish, Mandarin
+Chinese and Urdu for English speakers each keep their own units, phrases and conversations. Every other pair gets the verse
+units: the verses of the five units of the English course (learn_pack.EN_UNITS), read in the language being learned with the
+learner's own Bible beside each verse as the help text, built back from its pieces, and kept on the review ladder as a whole
+verse. The Bibles are verse-parallel, so this works for any pair. Where both languages of a pair have words in the partial
+Strong's concordance (data/concordance/, see its README), the words of a verse are taught too, each meaning taken from the
+learner's own Bible by its Strong's number; no meaning is made up.
+
+Two files are written by this script from the downloaded Bibles in data/raw (gitignored; scripts/fetch_data.sh), and are kept
+in git so a build needs nothing else:
+
+    frontends/learn/pair-verses.json     the unit verses in the Spanish, Chinese, Japanese and Urdu Bibles of the app
+    data/concordance/strongs.tsv          the partial concordance: one row for each Strong's number in each unit verse
+
+    python3 scripts/learn_pairs.py --refresh     write both files again (needs data/raw and frontends/workspace/data)
+    python3 scripts/learn_pairs.py               print what the two files hold
+
+The English verses are in frontends/learn/text-eng.json already. No word of any verse is typed here.
+"""
+import csv, io, json, os, re, sys, zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEARN = os.path.join(ROOT, 'frontends', 'learn')
+VERSES_FILE = os.path.join(LEARN, 'pair-verses.json')
+CONC_DIR = os.path.join(ROOT, 'data', 'concordance')
+CONC_FILE = os.path.join(CONC_DIR, 'strongs.tsv')
+RAW = os.path.join(ROOT, 'data', 'raw')
+WS_T = os.path.join(ROOT, 'frontends', 'workspace', 'data', 't')
+LANGS = ('en', 'ja', 'es', 'zh', 'ur')  # every language with a Bible in the app, in the order the picker lists them
+CONC_LANGS = LANGS
+# The eBible.org USFM files of the two Bibles whose verses are kept beside the app (as text-spa-pdt.json and
+# text-cmn-ccb.json keep John 3:16-17): the book's file in each zip.
+USFM = {'spapddpt': ('spapddpt-usfm/spapddpt_usfm.zip', {'Gen': '02-GEN', 'Psa': '20-PSA', 'Mat': '70-MAT', 'Jhn': '73-JHN', 'Rom': '75-ROM'}),
+        'cmncbs': ('cmncbs-usfm/cmncbs_usfm.zip', {'Gen': '02-GEN', 'Psa': '20-PSA', 'Mat': '46-MAT', 'Jhn': '49-JHN', 'Rom': '51-ROM'}),
+        'cmncbt': ('cmncbt-usfm/cmncbt_usfm.zip', {'Gen': '02-GEN', 'Psa': '20-PSA', 'Mat': '46-MAT', 'Jhn': '49-JHN', 'Rom': '51-ROM'})}
+BOOK_EN = {'Gen': 'Genesis', 'Psa': 'Psalm', 'Mat': 'Matthew', 'Jhn': 'John', 'Rom': 'Romans'}
+# Strong's numbers of words that carry grammar more than meaning (articles, conjunctions, prepositions, pronouns, particles):
+# not taught as words, though their rows stay in the concordance.
+STOP = set(('G3588 G2532 G1161 G1063 G3754 G846 G1722 G1519 G2443 G3361 G3756 G1537 G1223 G4314 G575 G1909 G3778 G1473 G4771 '
+            'G5620 G235 G3779 G3739 G1438 G5613 G2531 G3767 G1487 G302 G5100 G3326 G5228 G1565 G4862 G2193 G3844 G1699 G4675 G3450 '
+            'G4571 G3165 G2248 G2254 G2257 G5209 G5213 G5216 G3427 G1700 G4671 G4675 G2249 G5210 G846 G3739 '
+            'H853 H3588 H834 H3808 H5921 H413 H4480 H5973 H1571 H389 H3605 H3651 H2088 H1931 H589 H859 H3027 H6440 H8033 H854 H996').split())
+
+
+def strip_usfm(s):
+    """A verse of a USFM file as it reads: notes and cross references out, the attributes of a word (\\w word|strong="G1"\\w*)
+    off, every other marker taken off with its text kept, spaces joined. No word is changed."""
+    s = re.sub(r'\\f\s.*?\\f\*', '', s, flags=re.S)
+    s = re.sub(r'\\x\s.*?\\x\*', '', s, flags=re.S)
+    s = re.sub(r'\\\+?w\s+([^|\\]*?)(\|[^\\]*)?\\\+?w\*', r'\1', s)
+    s = re.sub(r'^\\(s\d?|ms\d?|mr|r|d|sp|cl)\b.*$', '', s, flags=re.M)  # headings and other lines that are not verse text
+    s = re.sub(r'\\\+?[a-z]+\d?\*?', ' ', s)
+    s = re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(r' ([,.;:!?»”’)，。；：！？、])', r'\1', s)
+    return s
+
+
+def usfm_words(s):
+    """The tagged words of a verse in order: (word, Strong's number) with the number written G1 or H1."""
+    s = re.sub(r'\\f\s.*?\\f\*', '', s, flags=re.S)
+    out, end = [], None
+    for m in re.finditer(r'\\\+?w\s+([^|\\]*?)\|[^\\]*?strong="([GH]\d+)[a-z]?"[^\\]*?\\\+?w\*', s):
+        next_to = end is not None and not s[end:m.start()].strip()  # nothing but space since the word before
+        out.append((m.group(1).strip(), m.group(2), next_to))
+        end = m.end()
+    return out
+
+
+def usfm_verse(book_text, ch, v):
+    """The raw USFM of one verse: from its \\v marker to the next verse or chapter."""
+    cm = re.search(r'\\c %s\b(.*?)(?=\\c \d|\Z)' % ch, book_text, flags=re.S)
+    assert cm, (ch, v)
+    vm = re.search(r'\\v %s\s(.*?)(?=\\v \d|\Z)' % v, cm.group(1), flags=re.S)
+    assert vm, (ch, v)
+    return vm.group(1)
+
+
+def read_zip(bible, book):
+    path, files = USFM[bible]
+    with zipfile.ZipFile(os.path.join(RAW, path)) as z:
+        name = next(n for n in z.namelist() if os.path.basename(n).startswith(files[book]))
+        return z.read(name).decode('utf8'), os.path.basename(name)
+
+
+def built_verse(text, ref):
+    book, ch, n = ref.split('.')
+    with open(os.path.join(WS_T, text, book, ch + '.json'), encoding='utf8') as f:
+        v = json.load(f)['v'][n]
+    return v if isinstance(v, str) else ''.join(seg[0] for seg in v)
+
+
+def unit_refs():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import learn_pack
+    return [r for _, _, rs in learn_pack.EN_UNITS for r in rs]
+
+
+def refresh():
+    """Write pair-verses.json and strongs.tsv from data/raw and the built workspace texts."""
+    refs = unit_refs()
+    with open(os.path.join(LEARN, 'text-spa-pdt.json'), encoding='utf8') as f:
+        pdt = json.load(f)
+    with open(os.path.join(LEARN, 'text-cmn-ccb.json'), encoding='utf8') as f:
+        ccb = json.load(f)
+    out = {'about': 'The verses of the five Reading units of /learn/ in the Bibles of the app other than the Berean Standard Bible '
+                    '(frontends/learn/text-eng.json has those), for the verse units of any pair of languages (scripts/learn_pairs.py). '
+                    'Spanish and Chinese are read from the eBible.org USFM files with the markup taken off (notes, Strong\'s numbers, '
+                    'red letters and italics are not shown); Japanese and Urdu are read from the built Study Workspace texts. No word '
+                    'is changed. The credit, licence and changes of each Bible are in its own record: text-spa-pdt.json, '
+                    'text-cmn-ccb.json, the Urdu course and the Freedom Bible course (scripts/learn_pack.py), and on the sources page.',
+           'texts': {}}
+    es, es_words, files = {}, {}, {}
+    zs, zt = {}, {}
+    for ref in refs:
+        book, ch, n = ref.split('.')
+        t, fn = read_zip('spapddpt', book)
+        raw = usfm_verse(t, ch, n)
+        es[ref], es_words[ref] = strip_usfm(raw), usfm_words(raw)
+        files.setdefault('es', set()).add(fn)
+        t, fn = read_zip('cmncbs', book)
+        zs[ref] = strip_usfm(usfm_verse(t, ch, n)).replace(' ', '')  # Chinese has no spaces: a line break of the poetry is not a character
+        files.setdefault('zhs', set()).add(fn)
+        t, fn = read_zip('cmncbt', book)
+        zt[ref] = strip_usfm(usfm_verse(t, ch, n)).replace(' ', '')
+        files.setdefault('zht', set()).add(fn)
+    for ref in ('Jhn.3.16', 'Jhn.3.17'):  # the same reading as the verses the courses already show (#85)
+        assert es[ref] == pdt['verses'][ref], (ref, es[ref])
+        assert zs[ref] == ccb['verses'][ref], (ref, zs[ref])
+        assert zt[ref] == ccb['traditional']['verses'][ref], (ref, zt[ref])
+    out['texts']['es'] = {'id': 'spa-pdt', 'record': 'text-spa-pdt.json', 'source_url': pdt['source_url'], 'source_files': sorted(files['es']),
+                          'source_date': pdt['source_date'], 'verses': es}
+    out['texts']['zh'] = {'id': 'cmn-ccb', 'record': 'text-cmn-ccb.json', 'source_url': ccb['source_url'], 'source_files': sorted(files['zhs']),
+                          'source_date': ccb['source_date'], 'verses': zs,
+                          'traditional': {'source_url': ccb['traditional']['source_url'], 'source_files': sorted(files['zht']), 'verses': zt}}
+    out['texts']['ja'] = {'id': 'jpnm', 'record': 'the Freedom Bible course (scripts/learn_pack.py, jpnm_course)', 'source': 'frontends/workspace/data/t/jpnm',
+                          'verses': {r: built_verse('jpnm', r) for r in refs}}
+    out['texts']['ur'] = {'id': 'urdoucv', 'record': 'the Urdu course (scripts/learn_pack.py, urdu_course)', 'source': 'frontends/workspace/data/t/urd',
+                          'verses': {r: built_verse('urd', r) for r in refs}}
+    with open(VERSES_FILE, 'w', encoding='utf8') as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    write_concordance(refs, es_words)
+
+
+def bsb_rows(refs):
+    """The Berean interlinear table (data/raw/bsb.tsv, public domain): for each unit verse, every original-language word with
+    its Strong's number and the BSB English words for it, in the order of the table."""
+    want = {'%s %s:%s' % (BOOK_EN[r.split('.')[0]] + ('s' if r.startswith('Psa') else ''), r.split('.')[1], r.split('.')[2]): r for r in refs}
+    want.update({'%s %s:%s' % (BOOK_EN[r.split('.')[0]], r.split('.')[1], r.split('.')[2]): r for r in refs})
+    out, cur = {}, None
+    with open(os.path.join(RAW, 'bsb.tsv'), encoding='utf8', errors='replace') as f:
+        rd = csv.reader(f, delimiter='\t')
+        next(rd)
+        for row in rd:
+            if len(row) < 19:
+                continue
+            if row[12].strip():
+                cur = want.get(row[12].strip())
+            if not cur:
+                continue
+            num = ('H' + row[10].strip()) if row[10].strip() else ('G' + row[11].strip()) if row[11].strip() else ''
+            eng = re.sub(r'[\[\]]', '', row[18]).strip()
+            if num and eng not in ('', '-', 'vvv', '. . .'):
+                out.setdefault(cur, []).append((num, row[5].strip(), eng))
+    return out
+
+
+def write_concordance(refs, es_words):
+    bsb = bsb_rows(refs)
+    rows = []
+    for ref in refs:
+        order, by = [], {}
+        for num, orig, eng in bsb.get(ref, []):
+            if num not in by:
+                order.append(num)
+                by[num] = {'orig': orig, 'en': [], 'es': []}
+            if eng not in by[num]['en']:
+                by[num]['en'].append(eng)
+        prev = None
+        for word, num, next_to in es_words.get(ref, []):
+            word = word.strip('.,;:¡!¿?«»“”"\'()')
+            if not word:
+                continue
+            if num not in by:
+                order.append(num)
+                by[num] = {'orig': '', 'en': [], 'es': []}
+            if prev == num and next_to and by[num]['es']:  # words next to each other with one number are one rendering ("por medio de")
+                by[num]['es'][-1] += ' ' + word
+            elif word not in by[num]['es']:
+                by[num]['es'].append(word)
+            prev = num
+        for num in order:
+            rows.append([ref, num, by[num]['orig'], ' | '.join(by[num]['en']), ' | '.join(by[num]['es']), '', '', ''])
+    os.makedirs(CONC_DIR, exist_ok=True)
+    with open(CONC_FILE, 'w', encoding='utf8', newline='') as f:
+        w = csv.writer(f, delimiter='\t', lineterminator='\n')
+        w.writerow(['ref', 'strong', 'original', 'en', 'es', 'ja', 'zh', 'ur'])
+        w.writerows(rows)
+
+
+def load_concordance():
+    """{ref: [[strong, {lang: [forms]}], ...]} from strongs.tsv, in verse order, the grammar words left out."""
+    out = {}
+    if not os.path.exists(CONC_FILE):
+        return out
+    with open(CONC_FILE, encoding='utf8') as f:
+        rd = csv.DictReader(f, delimiter='\t')
+        for row in rd:
+            if row['strong'] in STOP:
+                continue
+            forms = {k: [x.strip() for x in row[k].split('|') if x.strip()] for k in CONC_LANGS}
+            forms = {k: v for k, v in forms.items() if v}
+            if len(forms) >= 2:
+                out.setdefault(row['ref'], []).append([row['strong'], forms])
+    return out
+
+
+def coverage():
+    """Rows of the concordance with a word in each language, and the number of rows."""
+    n, have = 0, {k: 0 for k in CONC_LANGS}
+    with open(CONC_FILE, encoding='utf8') as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            n += 1
+            for k in CONC_LANGS:
+                have[k] += bool(row[k].strip())
+    return n, have
+
+
+# ---------- the pieces of a verse where no card cuts it: after each mark that ends a phrase, five words at most ----------
+ENDS = ',.;:!?»”’)' + '\u060c\u06d4\u061b\u061f'
+ZH_ENDS = '，。；：！？、”’」'
+
+
+def cut(text, lang):
+    if lang == 'zh':
+        out, cur = [], ''
+        for c in text:
+            cur += c
+            if c in ZH_ENDS and len(cur.strip(ZH_ENDS + '“‘「 ')) >= 2:
+                out.append(cur); cur = ''
+        if cur:
+            if out and len(cur) < 3:
+                out[-1] += cur
+            else:
+                out.append(cur)
+        fine = []
+        for p in out:  # a long phrase in halves
+            fine += [p[:len(p) // 2], p[len(p) // 2:]] if len(p) > 14 else [p]
+        assert ''.join(fine) == text
+        return fine, ''
+    words, out, cur = text.split(' '), [], []
+    for w in words:
+        cur.append(w)
+        if w[-1:] in ENDS or len(cur) >= 5:
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    if len(out) > 1 and len(out[-1]) == 1:
+        last = out.pop()
+        out[-1] = out[-1] + last
+    pieces = [' '.join(p) for p in out]
+    assert ' '.join(pieces) == text
+    return pieces, ' '
+
+
+def pairs(cs, jp, base_language):
+    """What the page needs to make the verse units of any pair, or None when a part is missing.
+
+    cs: learn_pack.courses() (the fixed courses, by target language), jp: learn_pack.jpnm_course() (the Japanese Bible of
+    the app), base_language: the Japanese course's language. A language is offered only where its course and its verses are
+    in this build, so a build without Urdu has no Urdu here either."""
+    if not os.path.exists(VERSES_FILE) or 'en' not in cs:
+        return None
+    with open(VERSES_FILE, encoding='utf8') as f:
+        PV = json.load(f)['texts']
+    en = cs['en']
+    refs = [v['ref'] for v in en['verses']]
+    reference = {v['ref']: v['reference'] for v in en['verses']}
+    langs, verses = {}, {}
+
+    def entry(lang, bible, scripts, join, roman=None):
+        return {'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')}, 'bible': bible, 'scripts': scripts,
+                'join': join, 'roman': roman}
+
+    eb = dict(en['bible'], changes={'en': 'Shown here cut into pieces.', 'ja': 'ここでは区切りに分けています。'})
+    langs['en'] = entry(en['language'], eb, en['scripts'], ' ')
+    verses['en'] = {v['ref']: {'text': v['text'], 'pieces': [{'text': p['text']} for p in v['pieces']]} for v in en['verses']}
+    if jp:
+        lang = dict(base_language, direction='ltr')
+        jb = {'version': jp['bible']['version'], 'credit': jp['bible']['credit'], 'licence': 'Public domain', 'licence_url': '../sources/',
+              'full': {'en': 'The Holy Bible in the Japanese Language, Freedom Bible translation (フリーダム・バイブル), from eBible.org (jpnm), public domain',
+                       'ja': '日本語の聖書、フリーダム・バイブル（eBible.org、jpnm）、パブリックドメイン'},
+              'changes': {'en': 'Shown here cut into pieces, with a line in romaji.', 'ja': 'ここでは区切りに分け、ローマ字の行を添えています。'}}
+        langs['ja'] = entry(lang, jb, [{'id': 'kanji', 'name': {'en': 'Kanji and kana', 'ja': '漢字とかな'}, 'note': {'en': 'As Japanese Bibles are printed, with romaji under it.', 'ja': '日本語の聖書の印刷と同じ形で、下にローマ字を表示します。'}},
+                                      {'id': 'roman', 'name': {'en': 'Romaji first', 'ja': 'まずローマ字'}, 'note': {'en': 'Letters you know, with the Japanese under them.', 'ja': '知っている文字で読みます。下に日本語を表示します。'}}],
+                            '', {'name': {'en': 'romaji', 'ja': 'ローマ字'}, 'note': {'en': 'The romaji is the Hepburn spelling of the cards.', 'ja': 'ローマ字はカードのヘボン式つづりです。'}})
+        jv = {v['ref']: v for v in jp['verses']}
+        verses['ja'] = {}
+        for r in refs:
+            if r in jv:
+                assert jv[r]['text'] == PV['ja']['verses'][r], r
+                verses['ja'][r] = {'text': jv[r]['text'], 'pieces': [{'text': p['text'], 'pronunciation': p['pronunciation']} for p in jv[r]['pieces']]}
+    for code in ('es', 'zh', 'ur'):
+        if code not in cs or code not in PV:
+            continue
+        c = cs[code]
+        if code == 'ur':
+            assert all(v['text'] == PV['ur']['verses'][v['ref']] for v in c['verses'])  # the course and these verses are one text
+        b = dict(c['bible'], changes={'en': 'Shown here cut into pieces.', 'ja': 'ここでは区切りに分けています。'})
+        if 'Biblica' in json.dumps(c['bible']['full']):  # Biblica's terms: the changes listed, and that Biblica does not necessarily endorse them
+            b['changes'] = {'en': 'Changes made here, which are ours and not Biblica\'s: the verse is cut into pieces. The wording itself is not changed. Not a product of Biblica, which does not necessarily endorse this page.',
+                            'ja': 'ここで加えた変更（Biblica ではなく私たちによるもの）：節を区切りに分けています。本文のことば自体は変えていません。Biblica の製品ではなく、Biblica がこのページを承認しているとは限りません。'}
+            orig = 'The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.'
+            full = b['full'] if isinstance(b['full'], str) else b['full']['en']
+            if 'open.bible' not in full:
+                b['changes'] = {k: v + (' ' + orig if k == 'en' else ' 原著作物は www.biblica.com と open.bible で無料で公開されています。') for k, v in b['changes'].items()}
+        scripts = [s for s in c['scripts'] if s['id'] != 'roman']
+        langs[code] = entry(c['language'], b, scripts, '' if code == 'zh' else ' ')
+        verses[code] = {}
+        T = PV[code]
+        for r in refs:
+            text = T['verses'].get(r)
+            if not text:
+                continue
+            ps, join = cut(text, code)
+            v = {'text': text, 'pieces': [{'text': p} for p in ps]}
+            alt = (T.get('traditional') or {}).get('verses', {}).get(r)
+            if alt and len(alt) == len(text):  # the traditional edition, character for character, cut at the same places
+                at = 0
+                for p in v['pieces']:
+                    p['alt'] = alt[at:at + len(p['text'])]
+                    at += len(p['text'])
+                v['alt'] = alt
+            verses[code][r] = v
+    fixed = {'en>ja': 'ja'}
+    for code, c in cs.items():
+        fixed[c['for']['code'] + '>' + code] = code
+    return {
+        'langs': [langs[k] for k in LANGS if k in langs], 'verses': verses, 'refs': refs, 'reference': reference,
+        'units': [[u, t, rs] for u, t, rs in __import__('learn_pack').EN_UNITS], 'fixed': fixed,
+        'strongs': load_concordance(),
+    }
+
+
+if __name__ == '__main__':
+    if '--refresh' in sys.argv:
+        refresh()
+    with open(VERSES_FILE, encoding='utf8') as f:
+        PV = json.load(f)['texts']
+    print('pair-verses.json: ' + ', '.join('%s %d verses' % (k, len(v['verses'])) for k, v in PV.items()))
+    n, have = coverage()
+    print('strongs.tsv: %d rows; ' % n + ', '.join('%s %d' % (k, have[k]) for k in CONC_LANGS))
