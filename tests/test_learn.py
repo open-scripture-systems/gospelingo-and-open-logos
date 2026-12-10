@@ -80,8 +80,8 @@ class TestData(unittest.TestCase):
         # maintainer, and that correction is always welcome (Kentaro, 2026-12-09: draft labels off where he checked)
         self.assertIn('The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged.', APP)
         self.assertIn('聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。', APP)
-        self.assertIn("made with a computer\'s help and reviewed by the maintainer", APP)
-        self.assertIn('always open to correction and feedback', APP)
+        for gone in ("made with a computer", 'reviewed by the maintainer', 'machine draft'):  # no made-by-AI notes (Kentaro, 2026-12-10)
+            self.assertNotIn(gone, APP)
         self.assertNotIn('聖句は口語訳（1954/1955年）で、言葉は変えていません', APP)  # the About note no longer says the verses are from the Kougo-yaku
         for src in (APP, CHECK, json.dumps(DATA, ensure_ascii=False), json.dumps(JCARDS, ensure_ascii=False), read('scripts', 'learn_pack.py').split('def state(')[0].split('BIBLES = [')[1]):
             for claim in ('are checked by a person', 'checked piece by piece', '人が確認済みです', '人が確かめた'):
@@ -444,12 +444,12 @@ class TestPairs(unittest.TestCase):
             self.assertIn('en', c['check_language']['name'], code)
 
     def test_japanese_is_not_labelled_draft_on_the_review_page(self):
-        # Kentaro, 2026-12-10: anything in Japanese is not a draft, except the dialects
-        self.assertIn("function jo(it) { return !it.lang && it.kind !== 'dialect' && it.state === 'draft' ? 'open' : it.state; }", CHECK)
-        self.assertIn("C.stateLabel(dl ? 'draft' : 'open')", CHECK)
+        # Kentaro, 2026-12-10: no Draft or not-checked badge for Japanese; the dialect sets keep their tag
+        self.assertIn("(dl ? C.stateLabel('draft') + ' ' : '')", CHECK)
         self.assertIn("uiText: ['Japanese', '日本語']", CHECK)
+        self.assertIn("<summary>' + (/^(review|checked)$/.test(it.state) ? C.stateLabel(it.state) + ' ' : '')", CHECK)
         self.assertIn('<div class="ows-note" role="note">\n    <p class="ows-en">The Bible verses are from the Freedom Bible', APP)
-        self.assertIn("T('twoM') + ' ' + C.stateLabel('open')", APP)
+        self.assertIn("return '<h3>' + T('twoM') + '</h3>", APP)
 
     def test_english_for_japanese_speakers_is_not_a_draft(self):
         # Kentaro, 2026-12-10: anything in Japanese is not a draft, except the dialects; the Japanese meanings are open to correction
@@ -521,7 +521,7 @@ class TestOpenCourses(unittest.TestCase):
             self.assertEqual((c['state'], c['language']['code'], c['language']['direction']), ('draft', code, 'ltr'))
             self.assertEqual((len(c['verses']), len(c['reading']), len(c['words'])), (2, 8, n_words))
             self.assertTrue(all(i['state'] == 'draft' and i['lang'] == code for i in c['items']))  # nothing says checked
-            self.assertTrue(all(k in c['draft_note'] and c['draft_note'][k] for k in ('en', 'ja', 'own')))  # the draft line, in the course's own language too
+            self.assertIsNone(c['draft_note'])  # no note on any screen (Kentaro, 2026-12-10)
             self.assertEqual(c['bible']['licence'], 'Public domain')
             self.assertEqual([r['id'] for r in c['reading']], ['%s-r%d' % (code, n) for n in range(1, 9)])
             self.assertTrue(all(i['id'].split(':')[1] == code or i['id'].startswith('script:%s-' % code) for i in c['items']), code)  # ids carry the language
@@ -566,31 +566,21 @@ class TestOpenCourses(unittest.TestCase):
         for code in ('es', 'zh'):  # a word is shown without the mark that follows it in the verse
             self.assertFalse([w['text'] for w in self.C[code]['words'] if re.search('[,.%s%s%s]' % (chr(0xFF0C), chr(0x3002), chr(0x3000)), w['text'])])
 
-    def test_every_screen_of_a_draft_course_says_so(self):
-        for needle in ("(c.state === 'draft' ? ' (' + T('draftWord') + ')' : '') + '</b> ' + C.stateLabel(c.state === 'draft' ? 'draft' : c.state)",   # the name in the language choice carries "(draft)"
-                       "function ownNote(c) {", "data-own>' + esc(o) + '</p>'",       # the draft line in the course's own language
-                       "'<p><a class=\"lr-link\" href=\"./check/?course=' + esc(code) + '\">' + CT('howReview', c) + '</a></p>'",  # the way to the review page
-                       "draftBox('draft')"):
-            self.assertIn(needle, APP, needle)
-        self.assertEqual(APP.count("draftBox('draft')"), 4)  # the home, the unit list, the credit page, the card course's Reading page
-        self.assertIn("function draftBox(k) { return DRAFTC ? '<div class=\"ows-draft\" role=\"note\"><p>' + CT(k) + '</p>' + ownNote() + '</div>'", APP)
-        for needle in ("var only = (/[?&]course=([a-z]{2,3})\\b/.exec(location.search) || [])[1];", "CT('howTitle', c)", "data-own>' + esc(c.draft_note.own)", "function risk(it)"):
+    def test_a_draft_course_carries_only_its_tag(self):
+        self.assertIn("(c.state === 'draft' ? ' ' + C.stateLabel('draft') : '')", APP)  # in the course picker, and nowhere else
+        for needle in ("var only = (/[?&]course=([a-z]{2,3})\\b/.exec(location.search) || [])[1];", "CT('howTitle', c)", "function risk(it)"):
             self.assertIn(needle, CHECK, needle)
         for page, words in ((read('frontends', 'home', 'sources.html'), ('Reina-Valera 1909', 'Chinese Union Version')),
-                            (read('README.md'), ('Spanish and Mandarin Chinese are machine drafts that no native speaker has checked yet',)),
                             (read('NOTICE.md'), ('spaRV1909', 'zh.wikisource.org', 'OpenCC', 'pypinyin', 'CC-CEDICT'))):
             for w in words:
                 self.assertIn(w, page, w)
 
 @needs_urdu
 class TestUrduSaysWhatItIs(unittest.TestCase):
-    """Urdu is published as a draft. Every Urdu view says so, in English and in Japanese: the Draft label and the sentence
-    that no Urdu reader has checked it. The strings are in the built pages, and each view's code puts them on the screen;
-    scripts/learn_walk.py (ur-375, ur-1280) looks for them on the screen itself."""
-    # the sentences are put together from the course's own language name (CS in both pages), so every course says them
-    EN, JA = "noReader: ['No ' + e + ' reader has checked this.'", "j + 'を読める人は、まだ誰も確認していません。']"
-    PICK = "pick: ['The ' + e + ' lessons are a computer\\'s draft. No ' + e + ' reader has checked them yet. The Bible text is the ' + v + ', unchanged.'"
-    PICK_JA = "j + 'のレッスンは、コンピュータによる下書きです。' + j + 'を読める人は、まだ誰も確認していません。聖書本文は ' + v + ' で、変更していません。']"
+    """Kentaro, 2026-12-10: no made-by-AI, computer-written or not-checked notes, banners or badges in the app. A course that
+    is still a draft carries one Draft tag, in the course picker, and nothing else says it. Credits and licences stay."""
+    GONE = ('machine draft', "computer\\'s draft", 'made by a computer', 'has checked this', 'has checked them', '機械による下書き',
+            'コンピュータによる下書き', 'まだ誰も確認していません', '確認を受けていません')
 
     def pages(self):
         out = [('filled app', learn_pack.fill(APP, urdu=True)), ('filled check', learn_pack.fill(CHECK, 'check', urdu=True))]
@@ -600,57 +590,31 @@ class TestUrduSaysWhatItIs(unittest.TestCase):
                 out.append(('site/' + folder, read('site', folder, 'index.html')))
         return out
 
-    def test_the_strings_are_in_the_built_pages(self):
+    def test_no_note_reaches_a_screen(self):
+        self.assertIn("  function draftBox() { return ''; }", APP)
+        self.assertIn("  function urFlag() { return ''; }", APP)
+        self.assertIn("return c ? '<p class=\"lr-foot\"><a class=\"lr-link\"", APP)  # under a step: only the way to send a correction
+        self.assertNotIn('lr-urline', APP)
+        self.assertNotIn('convDraft', APP)
+        self.assertIn("(c.state === 'draft' ? ' ' + C.stateLabel('draft') : '')", APP)  # the one Draft tag, in the course picker
+        self.assertNotIn('data-urflag', CHECK)
+        self.assertNotIn('data-own', CHECK)
+
+    def test_the_data_carries_no_note(self):
+        blob = json.dumps(learn_pack.build(), ensure_ascii=False)
+        for f in ('urdu-unit1.json', 'spanish-unit1.json', 'chinese-unit1.json'):
+            d = json.loads(read('frontends', 'learn', f))
+            shown = json.dumps([d['bible'].get('note'), d['bible'].get('changes'), (d.get('roman') or {}).get('note'), d.get('pron_note')], ensure_ascii=False)
+            for w in self.GONE + ('draft', 'computer', 'コンピュータ', '下書き'):
+                self.assertNotIn(w, shown, (f, w))
+        for w in ('reviewed by the maintainer', 'open to correction', '訂正歓迎'):
+            self.assertNotIn(w, blob)
+
+    def test_the_built_pages_say_nothing_of_it(self):
         for name, s in self.pages():
-            for needle in (self.EN, self.JA, "draft: ['Draft', '下書き']"):
-                self.assertIn(needle, s, (name, needle))
-            if 'check' not in name:
-                self.assertIn(self.PICK, s, name)
-                self.assertIn(self.PICK_JA, s, name)
-
-    def test_every_urdu_view_shows_them(self):
-        flag = APP[APP.index('  function urFlag() {'):]
-        flag = flag[:flag.index('\n')]
-        self.assertIn("C.stateLabel('draft')", flag)
-        self.assertIn("function jo(st) { return !UR && st === 'draft' ? 'open' : st; }", APP)  # Urdu keeps Draft; Japanese shows open to correction
-        self.assertIn("CT('noReader')", flag)
-        views = {  # the view, and the line of the app that draws its top
-            'every lesson step': "(st.again ? T('again') : T('step') + ' ' + k + ' ' + T('of') + ' ' + TOTAL) + '</p>' + (UR ? urFlag() : '') +",
-            'under every lesson step': "C.stateLabel(jo(c.state)) + (DRAFTC ? ' <span class=\"lr-muted\">' + CT('noReader') + '</span>' : '')",
-            'the unit list': "h += urFlag() + draftBox('draft')",
-            'the end of a lesson with words': "T('youCanWords') + '</h2>' + urFlag()",
-            'the end of the unit': "T('youCanRead') + '</h2>' + urFlag()",
-            'the home': "T('tracks') + '</h2>' + (UR ? urFlag() : '')",
-            'a track that is not made': "T(name) + '</h2>' + urFlag()",
-            'the credit page': "T('creditTitle') + '</h2>' + urFlag()",
-            'every other course in the language choice': "(c.state === 'draft' ? ' (' + T('draftWord') + ')' : '') + '</b> ' + C.stateLabel(c.state === 'draft' ? 'draft' : c.state) + '<span class=\"lr-small\">' + CT('tag', c)",
-            'under the language choice when such a course is picked': "<p class=\"lr-urflag\" data-urflag><span id=\"lr-urstate\">' + C.stateLabel(u0 ? u0.state : 'draft') + '</span> <span id=\"lr-urpick\">' + (u0 ? CT('pick', u0) : '')",
-        }
-        for view, code in views.items():
-            self.assertEqual(APP.count(code), 1, view)
-        for view, code in (('above the Urdu items of the verifier page', "\"><p data-urflag>' + C.stateLabel(c.state && c.state !== 'draft' ? c.state : 'draft') + ' ' + CT('noReader', c)"),
-                           ('every Urdu item of the verifier page', "(ur ? '<p class=\"lr-small\" data-urflag>' + C.stateLabel(it.state) + ' <b>' + CT('noReader', UD)"),
-                           ('the row of every item', "<summary>' + C.stateLabel(jo(it))")):
-            self.assertEqual(CHECK.count(code), 1, view)
-        self.assertIn("tag: ['A draft that no ' + e + ' reader has checked'", APP)
-        walk = read('scripts', 'learn_walk.py')
-        for needle in ("flag(page, tag, 'step \"%s\"' % q[:40], top=True)", "ウルドゥー語を読める人は、まだ誰も確認していません", '[data-ows-control="big"]', "The Urdu lessons are a computer's draft."):
-            self.assertIn(needle, walk)
-
-    def test_the_public_pages_say_it_too(self):
-        page = read('frontends', 'home', 'sources.html')
-        en = 'The learning app shows John 3:16-17 of this text in its Urdu lessons'
-        self.assertEqual(page.count(en), 1)
-        para = page[page.index(en):]
-        para = para[:para.index('</p>')]
-        for needle in ('cut into pieces', 'left blank', 'Roman letters', 'The wording is not changed'):  # what changed, not how it was made (2026-12-10)
-            self.assertIn(needle, para)
-        self.assertIn('本文のことばは変えていません', json.loads(read('frontends', 'i18n', 'ja.json'))['text'][para])
-        log = json.loads(read('frontends', 'updates.json'))
-        entry = [u for u in log if 'Urdu reading unit' in u['en']]
-        self.assertEqual(len(entry), 1)
-        self.assertIn('It is a draft.', entry[0]['en'])  # what it is, not how it was made (2026-12-10)
-        self.assertIn('下書きです。', entry[0]['ja'])
+            body = re.sub(r'<script id="l[rc]-data".*?</script>', '', s, flags=re.S)  # the data keeps each item's state for the review page
+            for w in ('machine draft', 'made by a computer', 'reviewed by the maintainer'):
+                self.assertNotIn(w, body, (name, w))
 
 
 @needs_urdu
@@ -734,7 +698,7 @@ class TestUrdu(unittest.TestCase):
         for x in [U['roman']['note']] + U['roman']['rules'] + [m['note'] for m in U['scripts']]:
             self.assertTrue(x['en'] and x['ja'])
         self.assertIn('no fixed spelling', U['roman']['note']['en'])
-        self.assertIn('draft', U['roman']['note']['en'])
+        self.assertNotIn('draft', U['roman']['note']['en'])
         self.assertIn("esc(B(u.roman.note))", APP)  # said on the screen where the script is chosen
         self.assertEqual([m['id'] for m in U['scripts']], ['roman', 'urdu'])
         self.assertEqual([m['name']['en'] for m in U['scripts']], ['Roman Urdu first', 'Urdu script (Nastaliq)'])
@@ -808,7 +772,7 @@ class TestUrdu(unittest.TestCase):
         tokens = read('design', 'tokens.css')
         self.assertIn('--urdu-naskh: "Noto Naskh Arabic"', tokens)
         self.assertNotIn('Nastaliq', tokens.split('--urdu-naskh:')[1].split(';')[0])
-        for needle in ("' lang=\"' + CODE + '\" dir=\"' + (RTL ? 'rtl' : 'ltr') + '\"'", "T('naskh')", "(rtl() ? ' dir=\"rtl\"' : '')", "notMade('speaking', 'speak')", "notMade('translating', 'trans')", "T('notMeasuredYet')", "CT('noReader')", "draftBox('draft')"):
+        for needle in ("' lang=\"' + CODE + '\" dir=\"' + (RTL ? 'rtl' : 'ltr') + '\"'", "T('naskh')", "(rtl() ? ' dir=\"rtl\"' : '')", "notMade('speaking', 'speak')", "notMade('translating', 'trans')", "T('notMeasuredYet')"):
             self.assertIn(needle, APP, needle)
         self.assertNotIn("classList.add('lr-ur')", APP)  # the class of Urdu text is never put on the page itself: it would turn the whole page right to left
         for needle in ('family=Noto+Nastaliq+Urdu', 'family=Noto+Naskh+Arabic', 'media="print"'):
@@ -1108,7 +1072,7 @@ class TestFreedomBible(unittest.TestCase):
         self.assertEqual([v['text'] for v in KDATA['jpnm']['verses']], [v['text'] for v in DATA['verses']])
         ids = [i['id'] for i in KDATA['items']]
         self.assertEqual(len(ids), len(set(ids)))  # the two Bibles' items never share an id
-        self.assertEqual(KDATA['bibles'][1]['note']['en'], 'Word helps made, as a draft that no one has checked yet.')
+        self.assertEqual(KDATA['bibles'][1]['note']['en'], 'With word helps.')
         old = learn_pack.SHOW_KOUGO
         try:
             learn_pack.SHOW_KOUGO = True
@@ -1137,9 +1101,9 @@ class TestFreedomBible(unittest.TestCase):
     def test_the_credit_is_on_every_freedom_bible_screen(self):
         p = self.pairs()
         self.assertIn('the Freedom Bible, from eBible.org, public domain', p['jpCredit'][0])
-        self.assertIn("made with a computer\\'s help and reviewed by the maintainer", p['jpCredit'][0])
+        self.assertNotIn('computer', p['jpCredit'][0])
         self.assertIn('フリーダム・バイブル（eBible.org、パブリックドメイン）', p['jpCredit'][1])
-        self.assertIn("if (JM) return '<p class=\"lr-credit lr-small\" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('open')", APP)
+        self.assertIn("if (JM) return '<p class=\"lr-credit lr-small\" data-credit>' + T('jpCredit') + ' <a href", APP)
         self.assertIn("(UR || o.verse ? creditLine() : '')", APP)       # every Reading step
         self.assertIn("verse: true, steps: steps", APP)
         self.assertGreaterEqual(APP.count('creditLine()'), 8)            # the Reading list, the Translating list and verse, the end
@@ -1169,5 +1133,5 @@ class TestOpeningLine(unittest.TestCase):
         self.assertIn('ほかの国の言葉で聖書を読み', ja.group(2))
         for m in (en, ja):
             self.assertNotIn('lr-jaonly', m.group(1))  # shown for the Urdu course too
-        self.assertIn('Japanese came first. Urdu, Spanish and Mandarin Chinese are machine drafts that no native speaker has checked yet.', APP)
+        self.assertIn('Japanese came first, then Urdu, Spanish and Mandarin Chinese, and an English course for Japanese speakers.', APP)
         self.assertNotIn('Japanese friend', APP + read('scripts', 'build_site.py').split("'learn':")[1].split('\n')[0])
