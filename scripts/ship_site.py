@@ -102,29 +102,69 @@ def mark_staging(top):
     print('staging marks on', n, 'pages')
 
 
-def keep_previews(live):
+def stage_copy(repo=None):
+    """The kept copy of the staging repo (OWS_SITE_CACHE + '-staging'), brought up to what the server has now, or ''.
+
+    Every staging push is one fresh commit with the whole site (about 250 MB). Without a copy of what staging already
+    holds, git has to download it once (for the preview/ folder) and upload all of it again: 18 minutes on 2026-12-09.
+    With the copy on disk, the preview folder is read from it and the push sends only the files that changed."""
+    base = os.path.expanduser(os.environ.get('OWS_SITE_CACHE') or '')
+    if not base:
+        return ''
+    cache, repo = base + '-staging', repo or STAGE_REPO
+    try:
+        if os.path.isfile(os.path.join(cache, 'HEAD')):
+            run('git', *CRED, 'fetch', '-q', '--depth', '1', repo, '+refs/heads/main:refs/heads/main', cwd=cache)
+        else:
+            os.makedirs(os.path.dirname(cache) or '.', exist_ok=True)
+            run('git', *CRED, 'clone', '-q', '--bare', '--depth', '1', repo, cache)
+        return cache
+    except subprocess.CalledProcessError as e:
+        print('the kept copy of staging could not be used (%s): the whole site is sent instead' % e, flush=True)
+        return ''
+
+
+def keep_previews(live, cache='', repo=None):
     """Carry staging's preview/ folder (unlisted, password-protected previews sent to people) into the new push,
-    since every stage push replaces the whole staging repo."""
+    since every stage push replaces the whole staging repo. Read from the kept copy when there is one."""
     tmp = tempfile.mkdtemp()
-    if subprocess.run(['git', *CRED, 'clone', '-q', '--depth', '1', STAGE_REPO, tmp]).returncode == 0:
-        src = os.path.join(tmp, 'preview')
-        if os.path.isdir(src):
-            shutil.copytree(src, os.path.join(live, 'preview'), dirs_exist_ok=True)
-            print('kept staging previews:', ', '.join(sorted(os.listdir(src))))
+    ok = False
+    if cache:
+        has = subprocess.run(['git', 'ls-tree', '-d', '--name-only', 'main', 'preview'], cwd=cache, capture_output=True, text=True)
+        if has.returncode == 0:
+            ok = True
+            if has.stdout.strip():
+                tar = subprocess.run(['git', 'archive', 'main', 'preview'], cwd=cache, capture_output=True)
+                ok = tar.returncode == 0 and subprocess.run(['tar', '-x', '-C', tmp], input=tar.stdout).returncode == 0
+    if not ok:
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp = tempfile.mkdtemp()
+        ok = subprocess.run(['git', *CRED, 'clone', '-q', '--depth', '1', repo or STAGE_REPO, tmp]).returncode == 0
+    src = os.path.join(tmp, 'preview')
+    if ok and os.path.isdir(src):
+        shutil.copytree(src, os.path.join(live, 'preview'), dirs_exist_ok=True)
+        print('kept staging previews:', ', '.join(sorted(os.listdir(src))))
     shutil.rmtree(tmp, ignore_errors=True)
 
 
-def push_stage(live, head):
+def push_stage(live, head, repo=None):
     """One fresh commit with the whole overlaid site, force-pushed, so the staging repo never grows a history."""
+    repo = repo or STAGE_REPO
+    cache = stage_copy(repo)
     shutil.rmtree(os.path.join(live, '.git'))
-    keep_previews(live)
+    keep_previews(live, cache, repo)
     mark_staging(live)
     run('git', 'init', '-q', '-b', 'main', cwd=live)
+    if cache:  # git then knows which files staging already has, and the push carries only the rest
+        with open(os.path.join(live, '.git', 'objects', 'info', 'alternates'), 'w') as f:
+            f.write(os.path.join(os.path.abspath(cache), 'objects') + '\n')
     run('git', 'add', '-A', cwd=live)
     run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
         'staging of gospelingo-and-open-logos %s' % head[:7], cwd=live)
-    run('git', *CRED, 'push', '-q', '--force', STAGE_REPO, 'main', cwd=live)
+    run('git', *CRED, 'push', '-q', '--force', repo, 'main', cwd=live)
     pushed = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
+    if repo != STAGE_REPO:
+        return pushed
     env = gh_env()
     if subprocess.run(['gh', 'api', 'repos/%s/pages' % STAGE_SLUG], capture_output=True, env=env).returncode:
         run('gh', 'api', '-X', 'POST', 'repos/%s/pages' % STAGE_SLUG, '-f', 'source[branch]=main', '-f', 'source[path]=/')
