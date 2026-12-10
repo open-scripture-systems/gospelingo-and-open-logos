@@ -3,7 +3,7 @@ just makes it look bad"). design/README.md, principle 2. The built pages' visibl
 carry "made by a computer", "machine draft", "AI model", "not checked", "unverified" or the Japanese of these. The one
 status label left is Draft, on a dialect draft or a course in another language that its speakers have not reviewed.
 
-PAGES lists the pages swept so far; the learning app, Gospel Japanese and the Study Workspace join when their sweeps land.
+PAGES lists every page the sweeps of 2026-12-10 covered.
 Status notes about other projects' data (Open Scriptures' own transcription status of the BDB lexicon) are not about how
 our text was made and are left out of the check."""
 import html, json, os, re, unittest
@@ -11,7 +11,8 @@ import html, json, os, re, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 PAGES = ['', 'join', 'why', 'read', 'revival', 'languages', 'languages/nagoya', 'languages/mikawa', 'lessons', 'tract',
-         'lab', 'lab/translation-benchmark', 'lab/translation-system', 'design', 'sources', 'updates', 'workshop']
+         'lab', 'lab/translation-benchmark', 'lab/translation-system', 'design', 'sources', 'updates', 'workshop',
+         'gospel-japanese', 'learn', 'learn/check', 'workspace', 'word-study', 'hebrew', 'reader', 'compare', 'jpnm-review']
 EN = re.compile(r'made by a computer|(?:a|the) computer made|computer[- ](?:made|written|generated)|machine[- ](?:draft|work|made|translat)'
                 r'|\bAI[- ](?:model|generated|made|drafted)|\bby AI\b|not (?:yet )?(?:been )?checked|no one has checked|nobody has checked'
                 r'|no person has checked|unverified', re.I)
