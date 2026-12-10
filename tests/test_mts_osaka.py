@@ -73,7 +73,7 @@ class Markers(unittest.TestCase):
 
     def test_nagoya_and_mikawa_drafts_are_pointed_at(self):
         drafts = os.path.join(MTS, 'pilot', 'drafts')
-        for name, want in (('ja-nagoya', 'N1'), ('ja-mikawa-west', 'N5'), ('ja-mikawa-east', 'N2')):
+        for name, want in (('ja-nagoya', 'N5'), ('ja-mikawa-west', 'N5'), ('ja-mikawa-east', 'N2')):  # the modern mixed drafts keep fewer markers (2026-12-10)
             d = pl.load(os.path.join(drafts, 'Jhn.3.14-21.%s.json' % name))
             self.assertIn(want, {p[0] for v in d['verses'] for p in pointers(v['text'])}, name)
 
@@ -112,7 +112,7 @@ class ProfileAndRun(unittest.TestCase):
             self.assertTrue(all(v['status'] == 'machine draft, not checked by people' for v in h['verses']))
 
     def test_runs_in_register_modern_mixed(self):
-        for name, open_gate in (('ja-osaka', True), ('ja-nagoya', False), ('ja-mikawa-west', False)):
+        for name, open_gate in (('ja-osaka', True), ('ja-nagoya', True), ('ja-mikawa-west', True)):  # Nagoya and Mikawa opened by JUDGED.json on 3:19 (2026-12-10)
             run = os.path.join(MTS, 'pilot', 'runs', 'Jhn.3.14-21.%s.modern' % name)
             man = pl.load(os.path.join(run, 'run.json'))
             self.assertEqual((man['profile'], man['base'], man['open_standard_text']), (name, 'SBL', 'jpnm'))

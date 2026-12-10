@@ -28,8 +28,8 @@ LEARN = os.path.join(ROOT, 'frontends', 'learn')
 UI_FILES = ('index.html', 'check.html', 'common.js')
 # Set names are lower-case letters only: the verifier page reads ?set=([a-z]+). The runs of 2026-12-10 in the register "modern mixed"
 # (pilot/runs/*.modern) stand here where their own gate is open; Nagoya and West Mikawa keep the earlier runs while theirs are withheld.
-RUNS = {'nagoya': ('Jhn.3.14-21.ja-nagoya', {'en': 'Nagoya dialect', 'ja': '名古屋弁'}),
-        'mikawa': ('Jhn.3.14-21.ja-mikawa-west', {'en': 'West Mikawa dialect', 'ja': '西三河弁'}),
+RUNS = {'nagoya': ('Jhn.3.14-21.ja-nagoya.modern', {'en': 'Nagoya dialect', 'ja': '名古屋弁'}),
+        'mikawa': ('Jhn.3.14-21.ja-mikawa-west.modern', {'en': 'West Mikawa dialect', 'ja': '西三河弁'}),
         'osaka': ('Jhn.3.14-21.ja-osaka.modern', {'en': 'Osaka dialect', 'ja': '大阪弁'}),
         'mikawaeast': ('Jhn.3.14-21.ja-mikawa-east', {'en': 'East Mikawa dialect', 'ja': '東三河弁'}),
         'nagoyamarkbook': ('Mrk.1.9-15.ja-nagoya-story-book', {'en': 'Nagoya dialect, Mark read as a book', 'ja': '名古屋弁（マルコ、本の語り）'}),

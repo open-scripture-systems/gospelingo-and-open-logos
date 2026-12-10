@@ -1,0 +1,12 @@
+{
+ "decision-Jhn.3.19": {
+  "why": "3:19 reads with a plain そして; the Greek has καί, and the church Bibles read it as のに. Which link a local would say is put to the reviewer as a question on the site (QUESTIONS-EXTRA.json), where native readers are the check; the draft stays labelled Draft. Decided on the standing instruction of 2026-12-10 to make these calls without waiting.",
+  "who": "K20 M4 Pro master session",
+  "date": "2026-12-10"
+ },
+ "doctrine-reader-3": {
+  "why": "3:19 reads with a plain そして; the Greek has καί, and the church Bibles read it as のに. Which link a local would say is put to the reviewer as a question on the site (QUESTIONS-EXTRA.json), where native readers are the check; the draft stays labelled Draft. Decided on the standing instruction of 2026-12-10 to make these calls without waiting.",
+  "who": "K20 M4 Pro master session",
+  "date": "2026-12-10"
+ }
+}

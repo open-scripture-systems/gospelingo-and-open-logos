@@ -8,8 +8,8 @@ import html, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(ROOT, 'mts', 'pilot', 'runs')
 PAGES = {  # site folder -> (run, English name, Japanese name)
-    'languages/nagoya': ('Jhn.3.14-21.ja-nagoya', 'Nagoya dialect', '名古屋弁'),
-    'languages/mikawa': ('Jhn.3.14-21.ja-mikawa-west', 'West Mikawa dialect', '西三河弁'),
+    'languages/nagoya': ('Jhn.3.14-21.ja-nagoya.modern', 'Nagoya dialect', '名古屋弁'),
+    'languages/mikawa': ('Jhn.3.14-21.ja-mikawa-west.modern', 'West Mikawa dialect', '西三河弁'),
 }
 esc = lambda s: html.escape(s, quote=False)
 jdate = lambda d: '%d年%d月%d日' % tuple(int(x) for x in d.split('-'))
@@ -33,6 +33,9 @@ def both(tag, en, ja, attrs=''):
 def page(folder):
     run, name, name_ja = PAGES[folder]
     d = load(run)
+    with open(os.path.join(RUNS, run, 'run.json'), encoding='utf8') as f:
+        base = json.load(f).get('base', 'Byz')
+    greek_en, greek_ja = {'SBL': ('the SBL Greek New Testament', 'SBL ギリシア語新約聖書'), 'Byz': ('the Byzantine text', 'ビザンチン型の本文')}[base]
     num = lambda ref: ref.split('.')[2]
     verses = ''
     for v in d['verses']:
@@ -95,8 +98,8 @@ ul.facts { margin: var(--sp-3) 0 0; padding-left: 1.3em; max-width: var(--measur
         'name': name,
         'h1': both('h1', 'John 3:14-21, a first draft in the %s' % name, 'ヨハネ 3:14-21<br>%sの最初の下書き' % name_ja),
         'label': label,
-        'how': both('p', 'Made from the Greek on %s. The Greek is the Byzantine text. Words in <span class="nobr">［ ］</span> are not in the Greek and were added to make the sentence clear. Under each verse is the Japanese Freedom Bible in standard Japanese, so that you can compare.' % d['date'],
-                    '%sに、ギリシア語から作りました。もとにしたのはビザンチン型の本文です。<span class="nobr">［ ］</span>の中は、ギリシア語にはなく、文を分かりやすくするために足したことばです。比べられるように、各節の下に共通語のフリーダム・バイブルを置きました。' % jdate(d['date']))
+        'how': both('p', ('Made from the Greek on %s. The Greek is ' + greek_en + '. Words in <span class="nobr">［ ］</span> are not in the Greek and were added to make the sentence clear. Under each verse is the Japanese Freedom Bible in standard Japanese, so that you can compare.') % d['date'],
+                    ('%sに、ギリシア語から作りました。もとにしたのは' + greek_ja + 'です。<span class="nobr">［ ］</span>の中は、ギリシア語にはなく、文を分かりやすくするために足したことばです。比べられるように、各節の下に共通語のフリーダム・バイブルを置きました。') % jdate(d['date']))
                + both('p', 'Please do not copy or print it as a Bible text. Its licence is not decided yet.', '聖書の本文として写したり印刷したりしないでください。この下書きのライセンスは、まだ決まっていません。'),
         'verses': verses,
         'guide_h': both('h2', 'A local note, apart from the text', '本文とは別の、地域の人への注'),
