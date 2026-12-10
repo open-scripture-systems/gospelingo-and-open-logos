@@ -26,6 +26,7 @@ UI_FILES = ('index.html', 'check.html', 'common.js')
 RUNS = {'nagoya': ('Jhn.3.14-21.ja-nagoya', {'en': 'Nagoya dialect', 'ja': '名古屋弁'}),
         'mikawa': ('Jhn.3.14-21.ja-mikawa-west', {'en': 'West Mikawa dialect', 'ja': '西三河弁'}),
         'osaka': ('Jhn.3.14-21.ja-osaka', {'en': 'Osaka dialect', 'ja': '大阪弁'})}
+PAGES = ('nagoya', 'mikawa')  # the sets that also have a page under languages/
 DASHES = (chr(0x2014), chr(0x2013))
 PARTS = {'onboarding': {'en': 'first setup', 'ja': 'はじめの設定'}, 'home': {'en': 'home', 'ja': 'ホーム'},
          'lesson': {'en': 'lessons', 'ja': 'レッスン'}, 'translating': {'en': 'translating', 'ja': '翻訳'},
@@ -145,7 +146,9 @@ def dialect_items(name, runs=os.path.join(HERE, 'pilot', 'runs')):
                       'where': {'en': '%s, John %s' % (lang['en'], passage), 'ja': '%s：ヨハネ %s' % (lang['ja'], passage)},
                       'ref': {'en': 'John ' + ref(v['ref']), 'ja': 'ヨハネ ' + ref(v['ref'])},
                       'text': v['text_with_added_words_marked'], 'reading': '', 'pronunciation': '', 'meaning': v['standard_text']})
-    for q in d.get('questions_for_people', []):
+    extra = os.path.join(runs, run, 'QUESTIONS-EXTRA.json')  # questions a person added for the reviewer after the run
+    more = _load(extra)['questions'] if os.path.exists(extra) else []
+    for q in d.get('questions_for_people', []) + more:
         items.append({'id': 'dialect:%s:%s' % (name, q['id']), 'set': name, 'kind': 'question', 'state': 'draft',
                       'where': {'en': '%s, questions' % lang['en'], 'ja': '%s：質問' % lang['ja']},
                       'ref': {'en': 'John ' + ref(q['ref']), 'ja': 'ヨハネ ' + ref(q['ref'])},
@@ -167,6 +170,7 @@ def sets():
         if withheld(name):
             continue
         its, info = dialect_items(name)
+        info['page'] = name in PAGES  # a one-page reading of the draft on the site (scripts/dialect_pages.py)
         items += its
         about[name] = info
     return items, about

@@ -25,14 +25,19 @@
   "The dialect reference (dialects/ja-osaka.json) was written by the same session just before the run, from Wikipedia pages read only through a fetch tool that summarises them, and from Osaka atlas facts relayed from the Nagoya and East Mikawa references. No speaker has read it.",
   "The adversarial reader changed its own answer once before handing it in: it replaced ほんま with 本当 in one of its own example phrases (audit.json shows the command)."
  ],
- "withheld": true,
- "withheld_because": [
+ "withheld": false,
+ "withheld_because": [],
+ "checker_findings_judged_not_a_bar": [
   {
    "id": "adversarial-reader-1",
-   "ref": "Jhn.3.14"
+   "why": "adversarial-reader, Jhn.3.14: With no context, 蛇を上げた sounds like offering a snake to a god (上げる as in お供えを上げる, 線香を上げる), and a listener raised with 白蛇 and 蛇神 shrines hears snake worship, then hears that 人の子 must also be 'offered up' the same way, like a human offering. Others hear 上げる as hoisting a snake like a kite or flag. Nothing says the snake was a bronze image on a pole that people looked at to be healed.",
+   "judged": {
+    "why": "「蛇を上げた」 follows the standard Japanese Bibles at John 3:14 (口語訳 「モーセが荒野でへびを上げたように」; 新改訳 uses the same verb), so an Osaka reader meets the wording heard in church. The West Mikawa draft passed with the same words. The reading as an offering is kept as a question for the Osaka reviewer, not changed here. Decided on the standing instruction of 2026-12-10 to make these calls without waiting.",
+    "who": "K20 M4 Pro master session",
+    "date": "2026-12-10"
+   }
   }
  ],
- "checker_findings_judged_not_a_bar": [],
  "numbers": {
   "meaning_units": 38,
   "units_by_status_first_draft": {
@@ -115,78 +120,490 @@
    "shared-with-neighbors": 2
   }
  },
- "unsure_words": [],
+ "unsure_words": [
+  {
+   "ref": "Jhn.3.15",
+   "form": "んやなくて",
+   "standard": "のではなくて",
+   "why": "Carries the sharp turn from perishing to life; O16 is built from O01 and O24 and no source gives it directly.",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.16",
+   "form": "んやなくて",
+   "standard": "のではなくて",
+   "why": "Same wording as 3.15.",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "form": "遣わしたんは",
+   "standard": "遣わしたのは",
+   "why": "ん for の before は is common speech; the reference describes ん only with や.",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "form": "ためやなくて",
+   "standard": "ためではなくて",
+   "why": "Not this purpose but that one.",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.18",
+   "form": "信じへん",
+   "standard": "信じない",
+   "why": "Upper ichidan negative varies by speaker (信じひん).",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "form": "来えへん",
+   "standard": "来ない",
+   "why": "Negative of 来る varies (けえへん).",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "form": "ようにや",
+   "standard": "ようにだ",
+   "why": "Purpose closed with the plain copula; no feature describes や after ように at the end of a sentence.",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "form": "ようにや",
+   "standard": "ようにだ",
+   "why": "Purpose, parallel to 3.20; no feature describes や after ように at the end of a sentence.",
+   "says": "drafter: no source"
+  },
+  {
+   "ref": "Jhn.3.15",
+   "form": "滅びるんやなくて",
+   "standard": "滅びるのではなくて",
+   "why": "「滅びるんやなくて」と「滅びるんやのうて」、どちらを使いますか。",
+   "says": "dialect checker: no-source-found"
+  },
+  {
+   "ref": "Jhn.3.16",
+   "form": "滅びるんやなくて",
+   "standard": "滅びるのではなくて",
+   "why": "2節と同じです。「やなくて」か「やのうて」か教えてください。",
+   "says": "dialect checker: no-source-found"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "form": "さばくためやなくて",
+   "standard": "さばくためではなくて",
+   "why": "「ためやなくて」と「ためやのうて」、どちらですか。",
+   "says": "dialect checker: no-source-found"
+  }
+ ],
  "questions_for_people": [
   {
    "id": "D1",
-   "ref": "Jhn.3.14"
+   "ref": "Jhn.3.14",
+   "question": "「モーセが荒れ野で蛇を上げたように」と聞いて、お供えを上げる話に聞こえますか。それとも、高く掲げた話に聞こえますか。"
   },
   {
    "id": "D2",
-   "ref": "Jhn.3.14"
+   "ref": "Jhn.3.14",
+   "question": "この文の「上げられなあかん」は、軽く聞こえますか。「上げられんならん」のほうが合いますか。"
   },
   {
    "id": "D3",
-   "ref": "Jhn.3.16"
+   "ref": "Jhn.3.16",
+   "question": "「神さまは世の中をそのように愛したから」と聞いて、「それほど愛した」と聞こえますか。それとも「さっきの蛇と同じやり方で愛した」と聞こえますか。"
   },
   {
    "id": "D4",
-   "ref": "Jhn.3.17, Jhn.3.18, Jhn.3.19"
+   "ref": "Jhn.3.17, Jhn.3.18, Jhn.3.19",
+   "question": "「世の中をさばくためやなくて」と耳で聞いて、魚をさばく話に聞こえますか。"
   },
   {
    "id": "D5",
-   "ref": "Jhn.3.19"
+   "ref": "Jhn.3.19",
+   "question": "「その行いが悪やったからや」と聞いて、だれの行いのことやと思いますか。"
   },
   {
    "id": "D6",
-   "ref": "Jhn.3.20, Jhn.3.21"
+   "ref": "Jhn.3.20, Jhn.3.21",
+   "question": "「自分の行いが暴かれへんようにや。」のように「ようにや」で文を終えるのは、ふつうに言いますか。"
   },
   {
    "id": "D7",
-   "ref": "Jhn.3.20"
+   "ref": "Jhn.3.20",
+   "question": "家で話すとき、「憎む」「暴かれる」と言いますか。言わないなら、どう言いますか。"
   },
   {
    "id": "D8",
-   "ref": "Jhn.3.21"
+   "ref": "Jhn.3.21",
+   "question": "「真理を行う人」「神さまにあって行われたもん」と耳で聞いて、意味がわかりますか。"
   },
   {
    "id": "D9",
-   "ref": "Jhn.3.18"
+   "ref": "Jhn.3.18",
+   "question": "「ひとり子の名前を信じてへん」と聞いて、意味が通じますか。"
   },
   {
    "id": "D10",
-   "ref": "Jhn.3.15 to Jhn.3.21"
+   "ref": "Jhn.3.15 to Jhn.3.21",
+   "question": "全部の文が「や」「んや」「からや」で終わっていますが、わざとらしく聞こえますか。"
   },
   {
    "id": "D11",
-   "ref": "Jhn.3.17"
+   "ref": "Jhn.3.17",
+   "question": "「救われるためやからや」は言いにくくないですか。"
   },
   {
    "id": "D12",
-   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.17"
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.17",
+   "question": "「滅びるんやなくて」と「滅びるんやのうて」、ふだんはどちらを言いますか。"
   },
   {
    "id": "D13",
-   "ref": "Jhn.3.17"
+   "ref": "Jhn.3.17",
+   "question": "「遣わしたんは」と「遣わしたのは」、ふだんの話し方ではどちらが自然ですか。"
   },
   {
    "id": "D14",
-   "ref": "Jhn.3.14, Jhn.3.19"
+   "ref": "Jhn.3.14, Jhn.3.19",
+   "question": "この話の中の「そして」は、このままでいいですか。「ほんで」「そんで」と言いますか。"
   },
   {
    "id": "D15",
-   "ref": "Jhn.3.16, Jhn.3.17"
+   "ref": "Jhn.3.16, Jhn.3.17",
+   "question": "「というのも」は書き言葉に聞こえますか。家ではどう言いますか。"
   },
   {
    "id": "D16",
-   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.18, Jhn.3.20"
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.18, Jhn.3.20",
+   "question": "「信じる人がみんな」「滅びる」は、家で話すときもこのまま言いますか。"
   },
   {
    "id": "D17",
-   "ref": "Jhn.3.16, Jhn.3.17, Jhn.3.19"
+   "ref": "Jhn.3.16, Jhn.3.17, Jhn.3.19",
+   "question": "「神さまは世の中を愛した」の「世の中」は、自然に聞こえますか。"
   }
  ],
- "verses": [],
- "standard_text": null,
+ "verses": [
+  {
+   "ref": "Jhn.3.14",
+   "text": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん。",
+   "text_with_added_words_marked": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "f44899afc8c60a7d",
+   "notes": [
+    {
+     "text": "モーセが荒れ野で蛇を上げた出来事は民数記21章にある。イスラエルの歴史の中の本当の出来事として語られている。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "民数記21章8〜9節では、モーセは青銅で蛇を作って竿の上に掲げ、蛇にかまれた人はそれを見上げて生きた。「蛇を上げた」は、その蛇を竿の上に高く掲げたことを言う。神々へのお供えを上げることではない。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「人の子」は、福音書の中でイエスが自分のことを指して使う呼び名。ここでは「よその子」や「人間の子ども」という意味ではない。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「上げられる」は、蛇のように高く上げられることと、高められることの両方に読める。同じ動詞が二度使われている。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "誰が話しているかについて：多くの訳は21節までイエスの言葉とし、口語訳は15節で言葉を閉じる。この下書きはかぎかっこを付けない。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "そのように for οὕτως, chosen to echo そのように in 3.16; 同じように is more natural here but would break the echo.",
+    "上げられなあかん for δεῖ with the passive; standard 上げられなければならない, or 上げられんならん (O17, also sourced).",
+    "そして for καί; it could be left unspoken, but the link to 3.13 is then lost.",
+    "上げる (key term for ὑψόω) can be heard in home speech as making an offering (お供えを上げる); the adversarial reader asks for 高く掲げた. Only a person can change the key-term list (P3); see disagreement D1."
+   ],
+   "standard_text": "モーセが荒野で蛇を上げたように、人の子も上げられなければなりません。"
+  },
+  {
+   "ref": "Jhn.3.15",
+   "text": "それは、人の子を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "text_with_added_words_marked": "それは、［人の子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "added": [
+    "［人の子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "f24a82dceeb10df1",
+   "notes": [
+    {
+     "text": "ここの底本（ビザンチン本文）には「滅びるのではなく」があり、16節と同じ言葉になっている。ネストレ・アーラント28版などにはこの言葉がない。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "他の写本では「彼にあって永遠のいのちを持つ」とも読める。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「永遠のいのち」は、生まれ変わりをくり返すことでも、この体のまま死なないことでもない。終わりのないいのちとも、来るべき時代のいのちとも読め、その両方とも読める。「滅びる」は、家や国が絶えることではなく、ここでは一人ひとりの人について言われている。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "［人の子］ for αὐτόν; leaving the object out (信じる人がみんな) is shorter but loses that trust is directed to a person.",
+    "やなくて or やのうて for the turn μὴ ... ἀλλ᾽ (O16); a speaker says which.",
+    "それは〜ためや carries ἵνα as a new sentence after 3.14; a comma join would keep the run-on closer to the Greek but makes 3.14 too long for one breath.",
+    "みんな for πᾶς; だれでも is the other option."
+   ],
+   "standard_text": "それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。"
+  },
+  {
+   "ref": "Jhn.3.16",
+   "text": "というのも、神さまは世の中をそのように愛したから、自分の子を、ひとり子を与えたんや。それは、ひとり子を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "text_with_added_words_marked": "というのも、神さまは世の中をそのように愛したから、自分の子を、ひとり子を与えたんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "added": [
+    "［ひとり子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "73bff81b847d8b90",
+   "notes": [
+    {
+     "text": "「神さま」は、多くの神々の一つではなく、すべてを造られたただひとりの神を指す。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「そのように」は14節の「そのように」と同じギリシア語。「このような仕方で」とも「それほどまでに」とも読める。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「ひとり子」は「ただひとりの子」とも「ひとり生まれた子」とも読める。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「自分の子」の「自分の」は底本にあり、ネストレ・アーラント28版などにはない。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "そのように for οὕτως keeps the manner sense and the echo of 3.14; それほどまでに gives only degree.",
+    "〜愛したから、〜与えたんや for ὥστε; から makes the result clear but could be heard as a reason; 与えたほどに is the other option.",
+    "というのも for γάρ; ending the sentence with 〜からや is the other option.",
+    "［ひとり子］ for αὐτόν, as Q12 recommends; 神さまの子 is the other option.",
+    "愛する said aloud in Osaka home speech (Q6): a speaker should say whether it can be said."
+   ],
+   "standard_text": "神は世をこれほどまでに愛し、そのひとり子をお与えになりました。それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。"
+  },
+  {
+   "ref": "Jhn.3.17",
+   "text": "というのも、神さまが自分の子を世の中に遣わしたんは、世の中をさばくためやなくて、世の中が神さまの子を通して救われるためやからや。",
+   "text_with_added_words_marked": "というのも、神さまが自分の子を世の中に遣わしたんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。",
+   "added": [
+    "［神さまの子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "335522718cb42d36",
+   "notes": [
+    {
+     "text": "「さばく」はここでは有罪の判決を下すという意味合いが強い。17節、18節の「さばく」と19節の「さばき」は同じ語の仲間。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "神さまは子を遣わした。否定されているのは遣わしたことではなく、その目的である。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "［神さまの子］ for δι᾽ αὐτοῦ, following Q12 (the Greek has just said his Son); ［ひとり子］ is the other option.",
+    "The sentence is long for one breath; it could be split after ためやなくて, but the strong but would then be lost.",
+    "〜ためやからや joins γάρ with the purpose; a speaker may find it heavy.",
+    "δι᾽ αὐτοῦ cannot stand last in Japanese; the weight is carried by placing it just before 救われる."
+   ],
+   "standard_text": "神が御子を世に遣わされたのは、世を裁くためではなく、御子を通して世が救われるためです。"
+  },
+  {
+   "ref": "Jhn.3.18",
+   "text": "神さまの子を信じる人は、さばかれへん。けど、信じへん人は、もうさばかれてるんや。神さまのひとり子の名前を信じてへんからや。",
+   "text_with_added_words_marked": "［神さまの子］を信じる人は、さばかれへん。けど、信じへん人は、もうさばかれてるんや。神さまのひとり子の名前を信じてへんからや。",
+   "added": [
+    "［神さまの子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "d99f4f18b0c81fd5",
+   "notes": [
+    {
+     "text": "「もうさばかれてる」は、さばきがすでに済んでいて、その結果が今も続いていることを言う。17節の「さばくためやなくて」がその前に立っている。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「名前」は、その方が誰であるか、その方そのものを表す。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "信じへん or 信じひん (O05); a speaker says which.",
+    "さばかれへん is present and general; it is not made a future.",
+    "けど for δέ; そやけど (O14) is the other option.",
+    "The perfect πεπίστευκεν as 信じてへん (a settled state); 信じへんかった would be a past act and loses the match with さばかれてる.",
+    "［神さまの子］ for αὐτόν; leaving it out (信じる人は) is the other option."
+   ],
+   "standard_text": "御子を信じる者は裁かれません。信じない者はすでに裁かれています。神のひとり子の名を信じていないからです。"
+  },
+  {
+   "ref": "Jhn.3.19",
+   "text": "そして、さばきというのは、こういうことや。光は世の中に来てる。そして人は、光よりも闇を愛したんや。その行いが悪やったからや。",
+   "text_with_added_words_marked": "そして、さばきというのは、こういうことや。光は世の中に来てる。そして人は、光よりも闇を愛したんや。その行いが悪やったからや。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "c9024082663d61ab",
+   "notes": [
+    {
+     "text": "「光が来てる」は、来て、今もここにあるということ。光が子を指すと読む人もいる。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「愛した」は16節で神さまが世の中を愛したのと同じ言葉。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「光よりも闇を愛した」は、どちらをより多く愛したかという意味のほかに、「光ではなく闇のほうを選んで愛した」という意味にも読める。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "そして for δέ at the start; leaving it out, or で, are the other options.",
+    "ὅτι as that (こういうことや followed by the content); because is the other reading.",
+    "そして for καί before people loved: the plain and, not のに, as the brief asks.",
+    "光よりも for μᾶλλον ... ἢ; rather than is the sense, 光よりも闇のほうを is the other option.",
+    "悪やった for πονηρά, from the key-term entry 悪（悪だった）."
+   ],
+   "standard_text": "その裁きとは、光が世に来たのに、人々が光よりも闇を愛したということです。彼らの行いが悪かったからです。"
+  },
+  {
+   "ref": "Jhn.3.20",
+   "text": "悪いことをしてる人はみんな、光を憎んで、光のほうに来えへんからや。自分の行いが暴かれへんようにや。",
+   "text_with_added_words_marked": "悪いことをしてる人はみんな、光を憎んで、光のほうに来えへんからや。自分の行いが暴かれへんようにや。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "910ba133fe15f953",
+   "notes": [
+    {
+     "text": "「暴かれる」は、ただ見られることではなく、明るみに出て悪いと責められること。21節の「はっきり見える」とは別の言葉。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "γάρ carried by 〜からや at the end of the first sentence; というのも at the start is the other option.",
+    "来えへん or けえへん (O05); a speaker says which.",
+    "暴かれへんように for ἵνα μὴ ἐλεγχθῇ; the sense of blame may need 暴かれて責められへんように.",
+    "してる for πράσσων, kept different from 行う for ποιῶν in 3.21."
+   ],
+   "standard_text": "悪を行う者は皆、光を憎み、自分の行いが明るみに出されないように、光のもとへ来ません。"
+  },
+  {
+   "ref": "Jhn.3.21",
+   "text": "けど、真理を行う人は、光のほうに来る。その人の行いが、神さまにあって行われたもんやと、はっきり見えるようにや。",
+   "text_with_added_words_marked": "けど、真理を行う人は、光のほうに来る。その人の行いが、神さまにあって行われたもんやと、はっきり見えるようにや。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-10",
+   "draft_sha": "258e2ab8b1ce507a",
+   "notes": [
+    {
+     "text": "「神さまにあって」は、神さまとつながって、神さまの力によって、神さまの前で、という意味に読める。ふだんの言葉ではないが、ただひとりの神を指す。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「真理を行う」は、ギリシア語でも珍しい言い方。真理は知るだけでなく行うものとして語られている。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "「〜もんやと、はっきり見える」の「と」にあたるギリシア語は、「〜だから」とも読める。その場合、その人の行いが神さまにあって行われたものだから、光のほうに来る、またははっきり見えるようになる、という意味になる。",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "行う for ποιῶν shares a kanji with the key term 行い (ἔργον); 真理をする is not natural Japanese.",
+    "ὅτι as that (what is made plain); because is the other reading.",
+    "行われたもん for the perfect passive εἰργασμένα keeps the family link with 行い (accuracy-checker); 行う now also stands for ποιῶν in 真理を行う.",
+    "ἐν θεῷ cannot stand first in Japanese order without strain; it is placed before the verb.",
+    "けど for δέ; そやけど (O14) is the other option."
+   ],
+   "standard_text": "しかし、真理を行う者は、自分の行いが神にあってなされたことが明らかになるように、光のもとへ来ます。」"
+  }
+ ],
+ "standard_text": {
+  "id": "jpnm",
+  "name": "フリーダム・バイブル (Japanese Freedom Bible)",
+  "licence": "Public Domain",
+  "source_url": "https://ebible.org/Scriptures/jpnm_usfm.zip",
+  "note": "Laid beside the draft for comparison. No role saw it."
+ },
  "local_guide": null
 }

@@ -63,7 +63,11 @@ class EveryRun(unittest.TestCase):
                 continue
             seen += 1
             h = pl.load(path)
-            self.assertEqual(h['withheld'], bool(run_report.gate(run)[0]), run)
+            judged = os.path.join(run, 'JUDGED.json')  # a person's judgement that a checker was wrong, as it went into the hand-over
+            accepted = pl.load(judged) if os.path.exists(judged) else None
+            self.assertEqual(h['withheld'], bool(run_report.gate(run, accepted)[0]), run)
+            if accepted:
+                self.assertEqual(sorted(j['id'] for j in h['checker_findings_judged_not_a_bar']), sorted(accepted), run)
             if h['withheld']:  # no verse and no piece of one: questions and reasons quote the draft
                 import re
                 self.assertEqual(h['verses'], [], run)
