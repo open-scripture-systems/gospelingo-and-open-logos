@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-10",
+  "en": "In Word Study and Hebrew Word Study, each sense in the Senses box now opens the list of verses where the word carries that meaning, from the UBS dictionaries.",
+  "ja": "Word Study と Hebrew Word Study の「語義」欄で、意味ごとに、その意味で使われている節の一覧を開けるようになりました。UBS の辞書によるものです。"
+ },
+ {
   "date": "2026-12-09",
   "en": "Word Study and Hebrew Word Study now have a Senses box: each meaning of the word with its domain, a definition, glosses and how many times it occurs, from the open dictionaries of the United Bible Societies (CC BY-SA 4.0). The definitions are in English.",
   "ja": "Word Study と Hebrew Word Study に「語義」の欄を加えました。語の意味ごとに、意味領域、定義、訳語、出てくる回数を示します。聖書協会世界連盟（UBS）のオープン辞書（CC BY-SA 4.0）によるものです。定義は英語のままです。"
