@@ -1,6 +1,6 @@
 # Kougo-yaku alignment: unlinked adverbs, proper names and two verbs checked, no changes (2026-12-09)
 
-**A machine read by the K5 M1 Air oss-content lane. Not a reviewer verdict.**
+**Not a reviewer verdict.**
 
 Two more classes from the unlinked-word count (`scripts/kougo_unlinked.py`, #51, with the difflib matcher). Each
 was read for links the draft could have made: a usual rendering of the word sitting in the 口語訳 line with no link
