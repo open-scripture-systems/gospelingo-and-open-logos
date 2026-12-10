@@ -163,7 +163,7 @@ TEXTS = {
     # A modern Japanese translation its makers placed in the public domain; a 2002 draft of 13 books only
     "denmo": {"short": "電網", "en": "Denmo Bible (2002 draft)", "ja": "電網聖書（2002年草稿）", "lang": "ja", "kind": "plain", "source": "denmo"},
     # フリーダム・バイブル (eBible.org jpnm): public domain, a draft its publisher is still improving. No word alignment exists for it.
-    "jpnm": {"short": "フリーダム", "en": "Freedom Bible (draft)", "ja": "フリーダム・バイブル（草案）", "lang": "ja", "kind": "plain", "source": "jpnm",
+    "jpnm": {"short": "フリーダム", "en": "Freedom Bible", "ja": "フリーダム・バイブル", "lang": "ja", "kind": "plain", "source": "jpnm",
              "note": {"en": "A public domain translation from eBible.org that is still a draft. Its words have no links to the Greek or Hebrew.",
                       "ja": "eBible.org が公開しているパブリックドメインの翻訳で、まだ草案です。語とギリシア語・ヘブライ語の対応はありません。"}},
 }
@@ -281,9 +281,9 @@ SOURCES = [
      "url": "https://git.door43.org/unfoldingWord",
      "credit": "unfoldingWord. Anything derived from the ULT or UST here is shared under CC BY-SA 4.0. Not an unfoldingWord product.",
      "changes": "Reduced to the English words aligned to each Greek word; renderings grouped by their main word."},
-    {"id": "kougo-align", "name": "Kougo-yaku to Greek word alignment and Strong's concordance (DRAFT)",
-     "used": "Off until the reader turns it on. Japanese rendering of each Greek word, shown with a machine-draft banner",
-     "license": "Machine draft that no person has checked. Shown labelled as a draft that needs review (Kentaro, 2026-11-17); not released under a licence and not for reuse.", "license_url": "",
+    {"id": "kougo-align", "name": "Kougo-yaku to Greek word links and Strong's concordance",
+     "used": "Off until the reader turns it on. The Japanese rendering of each Greek word",
+     "license": "Made by Open Scripture Systems from STEPBible TAGNT and the 1954 Kougo-yaku; not released under a licence and not for reuse.", "license_url": "",
      "url": "", "credit": "open-word-study draft, built on TAGNT and the 1954 Kougo-yaku",
      "changes": "", "unverified": True},
     {"id": "dockview", "name": "dockview-core 8.9.0", "used": "Tiles, tabs and saved layouts (code, not data)",

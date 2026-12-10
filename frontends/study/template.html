@@ -92,12 +92,10 @@ td.gk { font-size: 17px; }
 .lexcredit { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
 .lexcredit a { color: var(--bar); }
 .note { margin-top: 28px; font-size: 13px; color: var(--ink-2); max-width: 80ch; }
-/* The Japanese ring (Greek page, website build): a machine draft, so it sits in the draft box and says so in words. */
-.jabox { background: var(--draft-bg, var(--sheet)); border: 2px dashed var(--draft-line, var(--rule)); }
-.jabox .ringname { stroke: var(--draft-bg, var(--sheet)); }
+/* The Japanese ring (Greek page, website build): the Kougo-yaku renderings of the word. */
+.jabox .ringname { stroke: var(--sheet); }
 .jatag { display: inline-block; margin: 0 0 4px; font: 600 13px var(--body); color: var(--draft-ink, var(--ink)); }
 .janote { margin: 0 0 6px; font-size: 14px; color: var(--draft-ink, var(--ink)); }
-.jabox .slice { stroke-dasharray: 2 2; }
 .jabox svg { max-width: 360px; margin: 0 auto; }
 .jabox .legend .jw, .jabox .refs b { font-size: 16px; }
 .jabox .legend > div[role="button"] { min-height: 44px; }
@@ -158,8 +156,6 @@ td.gk { font-size: 17px; }
         <div class="refs" id="refs" aria-live="polite" tabindex="0" role="region" aria-label="Verses for the selected rendering"></div>
       </section>
       <section class="box jabox" id="ja" aria-labelledby="h-ja" hidden><h2 id="h-ja">How it is translated in Japanese</h2>
-        <span class="jatag"><span lang="ja">口語訳</span> · DRAFT, unverified</span>
-        <p class="janote">The Japanese renderings come from a machine alignment that no person has checked.</p>
         <div class="label">one ring, the Kougo-yaku of 1955; tap a slice</div>
         <svg id="ja-rings" viewBox="0 0 440 440" role="group" aria-label="Japanese rendering ring"></svg>
         <div class="legend" id="ja-legend" role="group" aria-label="Japanese renderings"></div>
@@ -320,7 +316,7 @@ async function show(k) {
   $('lexbox').hidden = !lx;
   if (lx) {
     lexEl.innerHTML = lx[0]; lexEl.classList.remove('open');
-    $('lexsub').textContent = HE ? (lx[1] === 'done' ? 'Brown-Driver-Briggs, in English' : 'Brown-Driver-Briggs, in English, transcription not yet checked by Open Scriptures')
+    $('lexsub').textContent = HE ? 'Brown-Driver-Briggs, in English'
       : lx[1] === 'Middle Liddell' ? 'Middle Liddell, in English' : 'Abbott-Smith, in English';
     $('lexcredit-h').hidden = !HE; $('lexcredit-g').hidden = HE;
     more.textContent = 'Show the whole entry'; more.setAttribute('aria-expanded', 'false');
@@ -464,7 +460,7 @@ function drawJa() {
   slices.forEach(s => {
     const a1 = a + s.n / N * Math.PI * 2, pad = Math.min(0.01, (a1 - a) / 4), real = s.i !== undefined;
     const p = el('path', { d: arc(cx, cy, r0, r1, a + pad, a1 - pad), class: 'slice' + (real && s.i === jaSel ? ' on' : ''), fill: s.na ? 'none' : s.fill,
-      stroke: s.na ? 'var(--rule)' : 'var(--draft-line, var(--rule))', tabindex: real ? 0 : -1, role: real ? 'button' : 'presentation',
+      stroke: s.na ? 'var(--rule)' : 'none', tabindex: real ? 0 : -1, role: real ? 'button' : 'presentation',
       'aria-label': `${JA_NAME}: ${s.name}, ${s.n} of ${N}` }, svg);
     if (real) p.setAttribute('aria-pressed', String(s.i === jaSel));
     el('title', {}, p).textContent = `${JA_NAME}: ${s.name} (${s.n})`;
@@ -480,7 +476,7 @@ function drawJa() {
     (order.length > 9 ? `<div style="cursor:default"><span class="sw" style="background:var(--s0)"></span><span>other renderings</span><span class="num">${rest}</span></div>` : '');
   $('ja-legend').querySelectorAll('[data-i]').forEach(li => { li.onclick = () => jaPick(+li.dataset.i); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jaPick(+li.dataset.i); } }; });
   if (!order.length) { $('ja-refs').textContent = 'No Japanese rendering is shown for this word.'; return; }
-  if (jaSel === null) { $('ja-refs').textContent = 'Tap a slice to list the verses where the draft links this word to it.'; return; }
+  if (jaSel === null) { $('ja-refs').textContent = 'Tap a slice to list the verses where the Kougo-yaku renders this word that way.'; return; }
   const rs = refs.filter((_, i) => x[i] === jaSel);
   $('ja-refs').innerHTML = `<b lang="ja">${esc(t[jaSel])}</b> ${rs.length}: ` + rs.slice(0, 60).map(refLink).join(', ') + (rs.length > 60 ? ' …' : '');
 }

@@ -674,7 +674,8 @@ class Page(unittest.TestCase):
         self.assertTrue(page.evaluate("document.querySelector('#rail details[data-menu=\"more\"]').open"))
         self.assertEqual(page.locator(".top #alignFlag").count(), 0)        # the draft switch moved out of the top bar
         if draft_built():
-            self.assertIn("未検証", page.inner_text("#rail .flag"))          # and says what it is in words
+            self.assertIn("日本語の語の対応", page.inner_text("#rail .flag"))   # a plain name, no not-checked label (Kentaro, 2026-12-10)
+            self.assertNotIn("未検証", page.inner_text("#rail .flag"))
         self.assertEqual(self.errors, [])
 
     def test_tile_options_hold_the_link_set_and_the_greek_switches(self):
@@ -859,22 +860,22 @@ class Page(unittest.TestCase):
         self.assertEqual(page.eval_on_selector_all(".ringpair svg.rings", "ns => ns.map(n => n.dataset.ring)"), ["en"])
         self.assertEqual(page.locator('.ringcol.off[data-ring="ja"] [data-flag-on]').count(), 1)
         self.assertGreaterEqual(page.locator('.iw.same[data-s="G3056"]').count(), 4)
-        # flag on: draft banner, Japanese links, concordance renderings
+        # flag on: Japanese links and concordance renderings, with no made-by-AI or not-checked banner (Kentaro, 2026-12-10)
         page.check("#alignFlag")
         page.wait_for_selector(".ws .rend")
-        self.assertTrue(page.is_visible("#draftBanner"))
+        self.assertFalse(page.is_visible("#draftBanner"))
         self.assertIn("言", page.inner_text(".ws .rend"))
         self.assertEqual(page.inner_text('.jl.hit'), "言")
-        # review state: every link here is a machine draft; the article and a lone particle show as unlinked
+        # review state: the article and a lone particle show as unlinked
         self.assertIn("st-m", page.get_attribute(".jl.hit", "class"))
-        self.assertIn("未確認", page.get_attribute(".jl.hit", "title"))
+        self.assertNotIn("未確認", page.get_attribute(".jl.hit", "title"))
         self.assertEqual(page.inner_text('.iw[data-g="1:4"] .j'), "未リンク")       # ὁ
         self.assertIn("冠詞", page.get_attribute('.iw[data-g="1:4"] .j', "title"))
         self.assertIn("助詞", page.get_attribute('.iw[data-g="1:1"] .j', "title"))  # ἐν, drafted as に
         self.assertEqual(page.locator('.jl[data-s="G3588"]').count(), 0)
         self.assertTrue(page.is_visible("#alignLegend"))
-        self.assertRegex(page.inner_text("#alignLegend"), r"機械の下書き.*576")
-        self.assertIn("未確認", page.inner_text(".ws .here"))
+        self.assertRegex(page.inner_text("#alignLegend"), r"対応あり.*576")       # plain counts, no made-by-AI label
+        self.assertNotIn("未確認", page.inner_text(".ws .here"))
         if os.environ.get("WORKSPACE_SHOT"):
             page.screenshot(path=os.environ["WORKSPACE_SHOT"])
         # the rings: four translations, and the Kougo-yaku ring only while the flag is on

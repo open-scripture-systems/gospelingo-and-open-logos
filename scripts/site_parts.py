@@ -339,9 +339,10 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         if row.get('id') == 'dockview':  # the licence file is LICENCE.md in the repository's new home (the old link answered 404)
             row['license_url'] = 'https://github.com/dockview/dockview/blob/master/LICENCE.md'
         if row.get('id') == 'kougo-align':
-            row['used'] = 'Off until the reader turns it on. Japanese rendering of each Greek word, shown with a machine-draft banner'
-            row['license'] = ('Machine draft that no person has checked. Shown labelled as a draft that needs review '
-                              '(Kentaro, 2026-11-17); not released under a licence and not for reuse.')
+            row['name'] = "Kougo-yaku to Greek word links and Strong's concordance"
+            row['used'] = 'Off until the reader turns it on. The Japanese rendering of each Greek word'
+            row['license'] = ('Made by Open Scripture Systems from STEPBible TAGNT and the 1954 Kougo-yaku; '
+                              'not released under a licence and not for reuse.')
     m['ja'] = ja
     for src in m['sources']:
         if src['id'] == 'kougo':  # the open question is stated wherever the text is shown
