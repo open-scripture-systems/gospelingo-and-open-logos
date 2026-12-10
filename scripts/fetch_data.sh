@@ -15,6 +15,12 @@ curl -sfL -o data/raw/bsb_tables.xlsx https://bereanbible.com/bsb_tables.xlsx
 # Brown-Driver-Briggs (Open Scriptures Hebrew Lexicon, CC BY 4.0; BDB text public domain) for the Hebrew Word Study
 mkdir -p data/raw/lexicon
 curl -sfL -o data/raw/lexicon/oshb-bdb.xml https://raw.githubusercontent.com/openscriptures/HebrewLexicon/master/BrownDriverBriggs.xml
+# Clear-Bible word alignments (CC BY 4.0; the target text's own licence is in each toml): scripts/import_clear_alignments.py
+C="https://raw.githubusercontent.com/Clear-Bible/Alignments/main/data"
+mkdir -p data/raw/clear/spa/RV09
+for f in alignments/RV09/SBLGNT-RV09-manual.json alignments/RV09/SBLGNT-RV09-manual.toml targets/RV09/nt_RV09.tsv; do
+  curl -sfL -o "data/raw/clear/spa/RV09/$(basename $f)" "$C/spa/$f"
+done
 # UBS open dictionaries (CC BY-SA 4.0), English: senses for the Word Study pages (scripts/export_ubs.py)
 U="https://raw.githubusercontent.com/ubsicap/ubs-open-license/main/dictionaries"
 curl -sfL -o data/raw/lexicon/ubs-greek-en.json "$U/greek/JSON/UBSGreekNTDic-v1.1-en.JSON"
