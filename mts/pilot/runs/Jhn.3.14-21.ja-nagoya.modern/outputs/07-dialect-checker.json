@@ -1,0 +1,135 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "上げられんといかん",
+   "standard": "上げられないといけない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": "「上げられんといかん」は、今の名古屋の人がまじめに話すときに自然ですか。「上げられなあかん」のような関西の言い方には聞こえませんか。"
+  },
+  {
+   "ref": "2",
+   "form": "信じとる",
+   "standard": "信じている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "3",
+   "form": "愛したんだわ",
+   "standard": "愛したんだよ",
+   "status": "shared-with-neighbors",
+   "source": "F02 (confidence C, WP-N)",
+   "question_for_a_speaker": "神の愛を言う大事な文で「愛したんだわ」と言うと、軽く聞こえませんか。それとも、まじめに家族に話すときの自然な言い方ですか。"
+  },
+  {
+   "ref": "3",
+   "form": "信じとる",
+   "standard": "信じている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じとる",
+   "standard": "信じている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "さばかれん",
+   "standard": "さばかれない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じとらん（2回）",
+   "standard": "信じていない",
+   "status": "shared-with-neighbors",
+   "source": "F10",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "さばかれとる",
+   "standard": "さばかれている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": "「もうさばかれとる」は自然ですか。「さばかれてまっとる」のように言いたくなりますか。"
+  },
+  {
+   "ref": "6",
+   "form": "来とる",
+   "standard": "来ている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "悪だったで",
+   "standard": "悪だったから",
+   "status": "shared-with-neighbors",
+   "source": "F12",
+   "question_for_a_speaker": "「自分たちの行いが悪だったで。」のように、理由の「で」で文を終えるのは自然ですか。「悪だったでだ」や「悪だったからだ」のほうが言いやすいですか。"
+  },
+  {
+   "ref": "7",
+   "form": "しとる",
+   "standard": "している",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "来ん",
+   "standard": "来ない",
+   "status": "shared-with-neighbors",
+   "source": "F06",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "あばかれんように",
+   "standard": "あばかれないように",
+   "status": "shared-with-neighbors",
+   "source": "F07 (confidence I for んように)",
+   "question_for_a_speaker": "「あばかれんようにだ」は、今の名古屋の人が言いますか。「あばかれないようにだ」のほうが自然ですか。"
+  },
+  {
+   "ref": "8",
+   "form": "行っとる",
+   "standard": "行っている",
+   "status": "shared-with-neighbors",
+   "source": "F04",
+   "question_for_a_speaker": ""
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "whole passage",
+   "what": "Light density: about fifteen dialect forms in eight verses, almost all とる and ん, one だわ, one で for because. No がや, がね, なも, fused spelling, や copula, Kansai はる or Mikawa forms.",
+   "why": "As a question for a speaker: 全体を読んで、笑われたり、わざとらしいと感じたりするところはありますか。私の見るかぎり、名物の語尾は使っていないので、caricature の危険は低いと思います。"
+  },
+  {
+   "ref": "5",
+   "what": "Four dialect forms in one verse: さばかれん, 信じとらん, さばかれとる, 信じとらん.",
+   "why": "The verse may feel heavier than the rest. 5節は方言が多すぎると感じますか。"
+  },
+  {
+   "ref": "3",
+   "what": "だわ on the sentence about God's love.",
+   "why": "The reference allows だわ once or twice in a passage (F02, confidence C), but on the key sentence it may sound casual to some ears; a question for a speaker, not a finding."
+  }
+ ],
+ "left_standard": []
+}

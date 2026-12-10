@@ -1,0 +1,149 @@
+{
+ "what_i_understood": "Like Moses put a snake up high in the wilderness, a certain 'son of a person' has to be put up high too, so that everyone who believes has a life that never ends. God loved the world so much that he gave his only child, so that people who believe in that child do not perish but have that endless life. God did not send his child to judge the world but so the world would be saved through him. Whoever believes is not judged, but whoever does not believe is already judged, because they do not believe in the name of God's only child. Light has come, but people loved darkness because what they did was bad; people who do bad things avoid the light so they are not exposed, while people who do the truth come to the light so it is clear their deeds were done in God.",
+ "findings": [
+  {
+   "id": "AR-1",
+   "ref": "3:14",
+   "category": "misheard",
+   "severity": "major",
+   "draft_words": "モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんといかん",
+   "problem": "Read aloud, 蛇を上げた is first heard as あげた 'gave a snake' or 'offered a snake' (as to a shrine), not 'lifted it up high'. 上げられる then sounds like 'be given' or 'be offered up'. The listener does not know the Moses story, so nothing tells them it means raised on a pole, and nothing hints at the cross.",
+   "evidence": "In everyday speech あげる is mostly 'give'; 神様にあげる means offering. The spoken sentence has no kanji to help.",
+   "greek": "ὕψωσεν ... ὑψωθῆναι (lift up, exalt)",
+   "rule": "Where can a line be heard in another way than it seems to mean?",
+   "suggestion": "Use a verb that can only mean raising high, such as 高く掲げた / 高く掲げられんといかん, or 竿の上に上げた, and explain the Moses story in a note. Drop the doubled そのように."
+  },
+  {
+   "id": "AR-2",
+   "ref": "3:14-15",
+   "category": "unclear-who",
+   "severity": "major",
+   "draft_words": "人の子も ... ［人の子］にあって永遠のいのちを持つ",
+   "problem": "人の子 to this listener means 'a human's child', anyone at all. Nothing says it is Jesus or that he is speaking of himself, so 'a child of people has to be lifted up' is a riddle with no subject.",
+   "evidence": "The reader profile has not read a Bible. 人の子 is a title only inside church speech.",
+   "greek": "τὸν υἱὸν τοῦ ἀνθρώπου",
+   "rule": "Where is it unclear who did what?",
+   "suggestion": "Keep 人の子 as a key term but say in a note that it is Jesus' name for himself, or add ［イエス］ once at first mention."
+  },
+  {
+   "id": "AR-3",
+   "ref": "3:20-21",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "悪いことをしとる人はみんな、光を憎んで ... けど、真理を行っとる人は、光のところに来る",
+   "problem": "A listener who thinks in karma hears a moral sorting: bad people stay away, good people come to the light, and the good deeds earn it. Together with 3:19 自分たちの行いが悪だったで, the passage sounds like salvation by good behavior, and the believing of 3:15-18 drops out of view.",
+   "evidence": "行い, 悪, 行っとる all point to deeds; 因果応報 is the frame most Japanese listeners bring.",
+   "greek": "ὁ φαῦλα πράσσων ... ὁ δὲ ποιῶν τὴν ἀλήθειαν",
+   "rule": "Which word would a person who thinks of many gods, or of karma, hear wrongly?",
+   "suggestion": "Keep the text, and add a note that 'doing the truth' here is tied to coming to the light, that is to Jesus, not to earning merit."
+  },
+  {
+   "id": "AR-4",
+   "ref": "3:18",
+   "category": "tone-harsh",
+   "severity": "major",
+   "draft_words": "けど、信じとらん人は、もうさばかれとる",
+   "problem": "Said at a family table, this sounds like a verdict on the person listening, or on grandparents who never believed: 'you are already condemned'. Someone wanting to use the text wrongly can throw this line at relatives. The plain ending with とる makes it sound like a settled fact, said flatly.",
+   "evidence": "The line stands alone after a short sentence, with no softening and no reason given until the next sentence.",
+   "greek": "ὁ δὲ μὴ πιστεύων ἤδη κέκριται",
+   "rule": "Where does the tone make ... a warm one sound like scolding?",
+   "suggestion": "Keep the meaning; make sure the reading keeps it joined to 3:17 (God did not send him to judge). A note can say the point is the offer, not a pronouncement on particular people."
+  },
+  {
+   "id": "AR-5",
+   "ref": "3:15, 3:21",
+   "category": "hard-word",
+   "severity": "major",
+   "draft_words": "［人の子］にあって / 神にあって行われたもん",
+   "problem": "にあって is church translation Japanese. Nobody in Nagoya says 'X にあって' in home speech; it sounds like a written sermon and the listener cannot tell if it means 'in', 'through', 'because of' or 'with'. In 3:21 the passive 行われた adds a second blur: done by whom?",
+   "evidence": "The register asks for home speech of a 20s to 40s speaker; にあって is neither home speech nor dialect.",
+   "greek": "ἐν αὐτῷ (3:15); ἐν θεῷ εἰργασμένα (3:21)",
+   "rule": "unsayable / hard-word: a line that a person would not say at home",
+   "suggestion": "3:15 ［人の子］とつながって or ［人の子］によって; 3:21 神と一緒にやったもんだと or 神によってやれたもんだと."
+  },
+  {
+   "id": "AR-6",
+   "ref": "3:16",
+   "category": "religious-misreading",
+   "severity": "major",
+   "draft_words": "神は世の中をこんなふうに愛したんだわ",
+   "problem": "神 with no help is heard as a kami, one god among many, maybe a local god. The listener does not hear the one God who made everything. Also こんなふうに points forward to 'like this' but the listener expects a description and only gets それで, so 'how' is lost.",
+   "evidence": "Profile: 'Hears 神 as one of many gods unless told otherwise.' This is the first line where 神 acts.",
+   "greek": "οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον",
+   "rule": "Which word would a person who thinks of many gods ... hear wrongly?",
+   "suggestion": "Add the allowed note on 神 at its first use. For こんなふうに, consider それほどまでに or ここまで so the 'so much' sense is clear."
+  },
+  {
+   "id": "AR-7",
+   "ref": "3:16",
+   "category": "tone-light",
+   "severity": "minor",
+   "draft_words": "愛したんだわ。それで、ひとり子を与えたんだ。",
+   "problem": "だわ is the only sentence-final particle with color in the passage, and it lands on the most serious line. Next to the flat だ everywhere else it stands out as chatty, like reporting gossip ('he loved it, y'know'). A listener from outside Nagoya, or from television, also hears だわ as feminine.",
+   "evidence": "Every other sentence ends in plain だ or a verb; only 3:16 carries だわ.",
+   "greek": "ἠγάπησεν",
+   "rule": "Where does the tone make a serious sentence sound light?",
+   "suggestion": "Ask a speaker whether だわ here sounds warm or light; if light, use 愛したんだ and keep the warmth in the words."
+  },
+  {
+   "id": "AR-8",
+   "ref": "3:18",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "神のひとり子の名前を信じとらんからだ",
+   "problem": "'Believe in the name' sounds like trusting a magic name, like a charm or a mantra you chant. Someone wanting to use the text wrongly can say saying the name is what saves.",
+   "evidence": "名前を信じる is not a normal Japanese phrase; 名前 is a label, not the person.",
+   "greek": "εἰς τὸ ὄνομα τοῦ μονογενοῦς υἱοῦ τοῦ θεοῦ",
+   "rule": "Where can a line be heard in another way than it seems to mean?",
+   "suggestion": "Keep 名 as a key term if required, and note that the name stands for the person; or 神のひとり子［そのもの］を信じとらん."
+  },
+  {
+   "id": "AR-9",
+   "ref": "3:19",
+   "category": "laughable",
+   "severity": "minor",
+   "draft_words": "人は光より闇のほうを愛した。自分たちの行いが悪だったで。",
+   "problem": "闇のほうを愛した and 行いが悪だった sound like a manga villain or 中二病 talk; a cousin will laugh 'darkness lover'. 闇 also calls up 闇バイト and 闇金 today. 悪だった as a bare noun is stage language.",
+   "evidence": "Ordinary speech says 悪かった, not 悪だった. 闇を愛する is a set phrase in games and anime.",
+   "greek": "ἠγάπησαν ... μᾶλλον τὸ σκότος ἢ τὸ φῶς· ἦν γὰρ αὐτῶν πονηρὰ τὰ ἔργα",
+   "rule": "Which line would be laughed at when read aloud at a family table?",
+   "suggestion": "Keep light and darkness (keep_as_is). Change 悪だったで to 悪かったで; consider 闇のほうが好きだった or 闇のほうを選んだ only if 愛した need not repeat."
+  },
+  {
+   "id": "AR-10",
+   "ref": "3:17",
+   "category": "misheard",
+   "severity": "minor",
+   "draft_words": "世の中をさばくためじゃない ... 世の中が救われるためだ",
+   "problem": "世の中 means society, 'the way things are'. 世の中をさばく sounds like criticizing society, and 世の中が救われる like fixing society, a social reform message, not people being saved. 救われる also carries a Buddhist sense (救い of Amida) that the listener will bring.",
+   "evidence": "世の中 is used for society and public life in everyday speech (世の中おかしい).",
+   "greek": "κρίνῃ τὸν κόσμον ... σωθῇ ὁ κόσμος",
+   "rule": "Where can a line be heard in another way than it seems to mean?",
+   "suggestion": "If the key term list allows, 世の人 or 世の中の人 makes it people. Otherwise a short note."
+  },
+  {
+   "id": "AR-11",
+   "ref": "3:21",
+   "category": "hard-word",
+   "severity": "minor",
+   "draft_words": "真理を行っとる人",
+   "problem": "'Doing truth' is not Japanese; truth is something you know or say, not do. The listener will stop and guess 'telling the truth' or 'being honest', which narrows the meaning to honesty.",
+   "evidence": "真理を行う does not occur in ordinary speech; 真理 itself is a philosophy word.",
+   "greek": "ὁ δὲ ποιῶν τὴν ἀλήθειαν",
+   "rule": "hard-word",
+   "suggestion": "真理に従って生きとる人 or ほんとのことに沿って生きとる人, keeping 真理 if it is a listed key term."
+  },
+  {
+   "id": "AR-12",
+   "ref": "3:14",
+   "category": "unclear-who",
+   "severity": "question",
+   "draft_words": "上げられんといかん",
+   "problem": "The passive with no agent and 'must' sounds like a rule or fate: who lifts him up, and who says it must happen? A careful grandmother may hear it as a punishment the son must undergo. Also, spoken quickly, 上げられん alone could be heard as 'cannot be raised' before といかん arrives.",
+   "evidence": "In Nagoya speech られん is also the potential negative 'cannot'.",
+   "greek": "ὑψωθῆναι δεῖ",
+   "rule": "Where is it unclear who did what?",
+   "suggestion": "Ask a speaker whether 上げられんといかん reads cleanly in one breath without being heard as 'cannot be raised'; keep the draft if it does, otherwise 上げられやなかん. A note can say it is God's plan."
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up the snake in the wild land, the son of man too, in that same way, must be lifted up.",
+   "unclear_words": [
+    {
+     "word": "上げられんといかん",
+     "why": "regional: read as 'must be lifted up' (ん = ない, といかん = 'it will not do if not'). 上げる is plain 'raise, lift up'; it does not say how or for what."
+    },
+    {
+     "word": "荒れ野",
+     "why": "'rough, wild land'; could be desert or wilderness, the text does not say which."
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that all the people who are believing may have eternal life in [the son of man].",
+   "unclear_words": [
+    {
+     "word": "信じとる",
+     "why": "regional progressive (とる = ている): 'are believing' or 'believe'. The line does not say what they believe in."
+    },
+    {
+     "word": "［人の子］にあって",
+     "why": "two readings: 'in [the son of man]' may go with 'believing' or with 'have eternal life'; the word order puts it next to 'have'."
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "back_translation": "That is because God loved the world in this way, you know. And so he gave his only child. That is so that all the people who are believing in [the only child] do not perish, but have eternal life.",
+   "unclear_words": [
+    {
+     "word": "こんなふうに",
+     "why": "two meanings: 'in this way, like this' (manner) or 'this much' (degree). Literally it is manner."
+    },
+    {
+     "word": "愛したんだわ",
+     "why": "regional sentence ending だわ, a soft assertion ('you know', 'I tell you'), not the female だわ of standard speech."
+    },
+    {
+     "word": "世の中",
+     "why": "'the world' in the sense of society, the world people live in."
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "That is also because the reason God sent [his own] child into the world is not to judge the world. Not that, but so that the world may be saved by [the child of God].",
+   "unclear_words": [
+    {
+     "word": "子",
+     "why": "plain 'child'; here and in [the child of God] the text does not say 'son'."
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "The person who is believing in [the child of God] is not judged. But the person who is not believing has already been judged. Because he is not believing in the name of God's only child.",
+   "unclear_words": [
+    {
+     "word": "さばかれん",
+     "why": "regional negative (ん = ない): 'is not judged' or 'will not be judged'; Japanese does not mark the tense here."
+    },
+    {
+     "word": "さばかれとる",
+     "why": "regional progressive/resultative: 'has been judged, is in a judged state'."
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And, judgment is this kind of thing. Light has come into the world. Even so, people loved darkness more than light. Because their own deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "来とる",
+     "why": "regional とる: 'has come and is here', a present state, not simple past."
+    },
+    {
+     "word": "だったで",
+     "why": "regional で = 'because' (standard から); not the particle で 'at, by'."
+    },
+    {
+     "word": "人",
+     "why": "'people' in general or 'a person'; Japanese does not mark number."
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "The reason is, all the people who are doing bad things hate the light and do not come to the light. So that their own deeds will not be exposed.",
+   "unclear_words": [
+    {
+     "word": "来ん",
+     "why": "regional negative: 'do not come'."
+    },
+    {
+     "word": "あばかれん",
+     "why": "regional negative of the passive: 'not be exposed, not be laid bare'."
+    },
+    {
+     "word": "悪いこと",
+     "why": "'bad things'; a different word from 悪 'evil' in line 6, so a different English word is kept."
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But the person who is doing the truth comes to the light. So that it may be clearly shown that his own deeds are things done in God.",
+   "unclear_words": [
+    {
+     "word": "真理を行っとる",
+     "why": "literally 'doing the truth'; odd in Japanese as in English, kept as it stands."
+    },
+    {
+     "word": "神にあって",
+     "why": "'in God'; could also mean 'by God' or 'in union with God'. Same にあって as line 2."
+    },
+    {
+     "word": "もん",
+     "why": "colloquial もの: 'thing(s)'."
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The lines read like a regional (Nagoya-style) rendering of a well-known Bible passage about Moses lifting up the snake and God loving the world. Knowing it may pull an English reader toward familiar words; I kept literal choices instead ('child' not 'Son', 'son of man' only where 人の子 stands, 'in this way' for こんなふうに, 'perish' only for 滅びる, 'doing the truth'), and translated only what the Japanese says."
+}

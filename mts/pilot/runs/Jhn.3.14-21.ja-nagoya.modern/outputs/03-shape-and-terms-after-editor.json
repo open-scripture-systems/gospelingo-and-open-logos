@@ -1,0 +1,152 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "来とる、来る、来ん",
+   "problem": "ἔρχομαι stands 3 times; the draft renders it: 来とる、来る、来ん",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S2",
+   "ref": "Jhn.3.14",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "こんなふうに、そのように",
+   "problem": "οὕτω, οὕτως stands 2 times; the draft renders it: こんなふうに、そのように",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S3",
+   "ref": "Jhn.3.15",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "1 linking words in the Greek, 0 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S4",
+   "ref": "Jhn.3.16",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "4 linking words in the Greek, 3 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S5",
+   "ref": "Jhn.3.18",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "2 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S6",
+   "ref": "Jhn.3.19",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "5 linking words in the Greek, 4 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S7",
+   "ref": "Jhn.3.20",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "3 linking words in the Greek, 2 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S8",
+   "ref": "Jhn.3.21",
+   "category": "links",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "3 linking words in the Greek, 1 named and found in the draft",
+   "evidence": "passage context, connections",
+   "rule": "P2"
+  },
+  {
+   "id": "S9",
+   "ref": "Jhn.3.14",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "上げられん（といかん）",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S10",
+   "ref": "Jhn.3.14",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜んといかん",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S11",
+   "ref": "Jhn.3.16",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜んだ",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S12",
+   "ref": "Jhn.3.18",
+   "category": "dialect-form-not-in-text",
+   "severity": "minor",
+   "draft_words": "〜からだ",
+   "problem": "declared, but the verse does not have it",
+   "evidence": "dialect_forms",
+   "rule": "D4"
+  },
+  {
+   "id": "S13",
+   "ref": "Jhn.3.14",
+   "category": "negation",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "0 negatives in the Greek, 2 found in the draft",
+   "evidence": "TAGNT: G3361, G3364, G3365, G3366, G3367, G3368, G3369, G3371, G3380, G3383, G3756, G3761, G3762, G3763, G3764, G3765, G3768, G3777, G3780",
+   "rule": "P13"
+  }
+ ],
+ "counts": {
+  "key_term_places": 53,
+  "key_term_places_kept": 53,
+  "linking_words": 24,
+  "linking_words_not_found": 7,
+  "added_spans": 5,
+  "characters": 407,
+  "dialect_forms": 22,
+  "dialect_forms_sourced": 20,
+  "dialect_forms_unsure": 2,
+  "dialect_marker_hits": 0,
+  "negatives_in_greek": 7,
+  "negatives_found_in_draft": 9,
+  "numbers_in_greek": 0,
+  "numbers_found_in_draft": 0,
+  "names_in_greek": 1,
+  "names_found_in_draft": 1
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "answers": [
+  {
+   "ref": "Jhn.3.14",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "Every Greek word has a counterpart: そして (kai), ように (kathos), モーセ (Mouses), 荒れ野で (en te eremo), 蛇を上げた (hypsosen ton ophin), そのように (houtos), 上げられんといかん (hypsothenai dei), 人の子 (ton huion tou anthropou). The も in 人の子も only carries the as/so correlation of kathos and houtos; nothing unbracketed adds content."
+  },
+  {
+   "ref": "Jhn.3.14",
+   "checkpoint": "KEEP-HISTORY",
+   "answer": "kept",
+   "why": "モーセ, 荒れ野 and the act of lifting up the serpent stay in the text as a real event. Nothing is turned into an abstraction, and the Numbers 21 background is left for a note."
+  },
+  {
+   "ref": "Jhn.3.14",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "kept",
+   "why": "人の子 keeps 'the Son of Man' as a title of Jesus (the Daniel 7 title), not 'a human being' in general. The verse has neither 'Christ' nor 'Son of God'."
+  },
+  {
+   "ref": "Jhn.3.14",
+   "checkpoint": "NO-ANTI-JUDAISM",
+   "answer": "kept",
+   "why": "Moses is set beside the Son of Man as a likeness (ように ... そのように), not against him. No contrast word is added. The Greek has none."
+  },
+  {
+   "ref": "Jhn.3.15",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "ため (hina), 信じとる人がみんな (pas ho pisteuon), ［人の子］にあって (en auto, with the referent marked in brackets as MACULA gives it), 永遠のいのちを持つ (eche zoen aionion). それは only picks up the purpose clause. The draft rightly leaves out 'not perish but', which only the TR and Byzantine texts have here."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "というのは (gar), こんなふうに (houtos), 神は ... 愛した (egapesen ho theos), 世の中を (ton kosmon), それで (hoste), ひとり子を与えた (ton huion ton monogene edoken, ひとり子 covering both Son and monogenes), それは ... ため (hina), ［ひとり子］を信じとる (pisteuon eis auton, referent bracketed), 人がみんな (pas), 滅びるんじゃなくて (me apoletai all'), 永遠のいのちを持つ (eche zoen aionion). Nothing is lost."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "kept",
+   "why": "神 stands alone as the one who loves the whole 世の中 and gives his ひとり子, which in this context can only be the one God. Bare 神 can also name one kami among many in Japanese, so Q3 asks for a note that this is the one God who made all things; the draft text alone does not show that note."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "NIC-SON-IS-GOD",
+   "answer": "kept",
+   "why": "The verse does not state the Son's deity, and the draft does not lessen him: ひとり子 is the unique Son, not 'a godlike one'. He is kept distinct from the Father, since 神 gives the ひとり子."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "CHRIST-ALONE",
+   "answer": "kept",
+   "why": "ひとり子 keeps the Son unique, and life is tied to believing in him (［ひとり子］を信じとる). 信じとる人がみんな keeps 'everyone who believes' open, neither widened to other ways nor narrowed."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "kept",
+   "why": "ひとり子, given by 神, reads as the title of who Jesus is (God's only Son), not 'a son of a god'. 'Christ' does not occur."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "というのも (gar), 神が ... 送った (apesteilen ho theos), 子を (ton huion), 世の中に (eis ton kosmon), 世の中をさばくためじゃない (ou ... hina krine ton kosmon), そうじゃなくて (all'), 世の中が救われるため (hina sothe ho kosmos), ［神の子］によって (di' autou, referent bracketed). ［自分の］ is marked as added; it matches the 'his' of the Byzantine and TR texts, which SBL does not have."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "kept",
+   "why": "神 is the one who sends his Son into the world to save it; the context reads as the one God. The same note on bare 神 (Q3) applies."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "NIC-SON-IS-GOD",
+   "answer": "kept",
+   "why": "The Son is sent by God (神が［自分の］子を ... 送った) and saves the world through himself, so he is distinct from the Father. Nothing calls him 'a god' or a lesser divine being."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "kept",
+   "why": "子 and ［神の子］ refer to Jesus as God's Son, a title, not a godly man."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "［神の子］を信じとる人は (ho pisteuon eis auton, referent bracketed), さばかれん (ou krinetai), けど (de), 信じとらん人は (ho me pisteuon), もうさばかれとる (ede kekritai, the perfect kept as a standing state), 神のひとり子の名前を (eis to onoma tou monogenous huiou tou theou), 信じとらんから (hoti me pepisteuken). All words are there."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "kept",
+   "why": "神のひとり子 names the one God whose only Son this is. The note on bare 神 (Q3) applies."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "NIC-SON-IS-GOD",
+   "answer": "kept",
+   "why": "神のひとり子 keeps the Son distinct from God the Father and unique; nothing renders him 'a god' or 'godlike'."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "CHRIST-ALONE",
+   "answer": "kept",
+   "why": "Not being judged is tied to believing in him, and being already judged to not believing in the name of the only Son. That keeps him as the one way without widening or narrowing who may believe."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "checkpoint": "MESSIAH-SON",
+   "answer": "kept",
+   "why": "神のひとり子 keeps 'the only Son of God' as a title of who Jesus is."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "concern",
+   "why": "Most words trace: そして (de), さばきというのは、こういうことだ (haute estin he krisis), 光が世の中に来とる (to phos eleluthen eis ton kosmon), 人は光より闇のほうを愛した (egapesan hoi anthropoi mallon to skotos e to phos), 自分たちの行いが悪だったで (en gar auton ponera ta erga). But それなのに ('and yet, despite that') renders a plain kai and adds a contrast the word itself does not state. Many readers take this kai as adversative, so it is a question, not an error."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "なぜかというと (gar), 悪いことをしとる人はみんな (pas ho phaula prasson), 光を憎んで (misei to phos), 光のところに来ん (ouk erchetai pros to phos), 自分の行いがあばかれんように (hina me elenchthe ta erga autou). Every word has a counterpart."
+  },
+  {
+   "ref": "Jhn.3.21",
+   "checkpoint": "ADD-NOTHING",
+   "answer": "kept",
+   "why": "けど (de), 真理を行っとる人は (ho poion ten aletheian), 光のところに来る (erchetai pros to phos), はっきり表されるように (hina phanerothe), 自分の行いが (autou ta erga), 神にあって行われたもんだと (hoti en theo estin eirgasmena). はっきり is within the sense of phaneroo, 'be made plain'."
+  },
+  {
+   "ref": "Jhn.3.21",
+   "checkpoint": "NIC-ONE-GOD",
+   "answer": "kept",
+   "why": "神にあって, as Q13 decides, can only mean the one God and avoids 神さまの中で, which could be heard as 'among the gods'."
+  }
+ ],
+ "not_covered_by_checkpoints": [
+  {
+   "ref": "Jhn.3.14",
+   "what": "The cross and its necessity: 'lifted up' (hypsoo) points to the crucifixion and, in John, also to exaltation, and dei makes it something that must happen in God's plan. 上げられんといかん keeps both the lifting and the must; a note can give the double sense and the Numbers 21:8-9 background."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "God's love as the source of salvation: the gift of the only Son flows from God's love for the world. Also the two outcomes, perishing or eternal life, decided by believing in the Son. 滅びる keeps the full weight (P13)."
+  },
+  {
+   "ref": "Jhn.3.17",
+   "what": "The incarnation and mission of the Son (sent into the world) and the purpose of that mission: saving the world through him, not condemning it."
+  },
+  {
+   "ref": "Jhn.3.18",
+   "what": "Judgment now: the one who does not believe already stands judged (perfect tense). The draft keeps もうさばかれとる without softening (Q14), with verse 17 before it."
+  },
+  {
+   "ref": "Jhn.3.19",
+   "what": "Judgment as a verdict, and human sin: the light has come, and people loved darkness because their deeds were evil. 愛した echoes 愛した in verse 16 (P4)."
+  },
+  {
+   "ref": "Jhn.3.20",
+   "what": "Sin hides from the light: whoever does evil hates the light and will not come, so that his deeds are not exposed."
+  },
+  {
+   "ref": "Jhn.3.21",
+   "what": "Works done 'in God': the deeds of the one who does the truth are shown to have been done in God. Readers differ on how far this means God's enabling grace; a note should not settle it."
+  },
+  {
+   "ref": "Jhn.3.16",
+   "what": "Who is speaking in 3:16-21 (Q4): Jesus, or John's own comment. The draft opens no quotation mark, which takes no side."
+  }
+ ],
+ "findings": [
+  {
+   "id": "DOC-1",
+   "ref": "Jhn.3.19",
+   "category": "other",
+   "severity": "question",
+   "draft_words": "それなのに",
+   "problem": "それなのに ('and yet, despite that') adds an explicit contrast where the Greek has kai ('and').",
+   "evidence": "Verse 19 joins 'the light has come into the world' and 'people loved darkness rather than light' with kai. P2 keeps the links between sentences close to the Greek.",
+   "greek": "καὶ ἠγάπησαν οἱ ἄνθρωποι μᾶλλον τὸ σκότος ἢ τὸ φῶς",
+   "rule": "ADD-NOTHING",
+   "suggestion": "Ask the reviewer whether a plain そして or で is enough here, or whether the adversative reading of kai, which many readers hold in good faith, should stay with a note."
+  },
+  {
+   "id": "DOC-2",
+   "ref": "Jhn.3.16",
+   "category": "one-god",
+   "severity": "question",
+   "draft_words": "神は世の中をこんなふうに愛したんだわ",
+   "problem": "Bare 神 (also in 3:17, 3:18, 3:21) can name one kami among many in Japanese. The context points to the one God, but Q3 asks for a note saying so, and the draft text does not show it.",
+   "evidence": "Preface Q3: 'Both need a note that this is the one God who made all things.'",
+   "greek": "ὁ θεὸς",
+   "rule": "NIC-ONE-GOD",
+   "suggestion": "Check that the note on 神 as the one Creator goes with this passage at its first use in 3:16."
+  }
+ ]
+}

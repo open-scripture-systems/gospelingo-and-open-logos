@@ -1,47 +1,43 @@
 {
  "passage": "Jhn.3.14-21",
  "profile": "ja-osaka",
- "stage_b": "pilot/stage_b/Jhn.3.14-21.Byz.json",
+ "stage_b": "pilot/stage_b/Jhn.3.14-21.SBL.json",
  "label": "DRAFT, NOT SCRIPTURE. A machine draft that no person has checked. 機械の下書きです。人はまだ確かめていません。聖書本文ではありません。",
  "verses": [
   {
    "ref": "Jhn.3.14",
-   "text": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんならん。",
+   "text": "ほんで、モーセが荒れ野で蛇を上げたのと同じように、人の子も上げられんならん。",
    "added": [],
    "notes": [
-    "モーセが荒れ野で蛇を上げた出来事は民数記21章にある。イスラエルの歴史の中の本当の出来事として語られている。",
-    "民数記21章8〜9節では、モーセは青銅で蛇を作って竿の上に掲げ、蛇にかまれた人はそれを見上げて生きた。「蛇を上げた」は、その蛇を竿の上に高く掲げたことを言う。神々へのお供えを上げることではない。",
-    "「人の子」は、福音書の中でイエスが自分のことを指して使う呼び名。ここでは「よその子」や「人間の子ども」という意味ではない。",
-    "「上げられる」は、蛇のように高く上げられることと、高められることの両方に読める。同じ動詞が二度使われている。",
-    "誰が話しているかについて：多くの訳は21節までイエスの言葉とし、口語訳は15節で言葉を閉じる。この下書きはかぎかっこを付けない。"
+    "モーセが荒れ野で蛇を上げた話は民数記21章にある出来事です。",
+    "「上げられる」はギリシア語で、柱の上に上げられること（十字架を指す）と、高められることの両方に読めます。",
+    "「人の子」はイエスがご自分を呼ぶ呼び名で、ただの「人間」という意味ではありません。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart and nothing is added; the article on the snake is not rendered with a demonstrative.",
-     "concern": "τὸν ὄφιν has an article (a known snake); the draft says only 蛇. A person may want あの蛇."
+     "answer": "Every Greek word has a counterpart: and (ほんで), just as / so (のと同じように), Moses, lifted up, the serpent, in the wilderness, must be lifted up (上げられんならん), the Son of Man; nothing is added.",
+     "concern": "One phrase のと同じように carries both καθὼς and οὕτως; a reader should check that the 'so' is still heard."
     },
     {
      "id": "KEEP-HISTORY",
-     "answer": "Moses and the wilderness stay in the text as real history, with the background in a note.",
+     "answer": "Moses, the serpent and the wilderness stay as a real event, and the background goes in a note.",
      "concern": ""
     },
     {
      "id": "MESSIAH-SON",
-     "answer": "人の子 is kept as a title with both words; no Christ appears in this verse.",
+     "answer": "人の子 is kept as a fixed title, not turned into 'a human being'.",
      "concern": ""
     },
     {
      "id": "NO-ANTI-JUDAISM",
-     "answer": "Moses is the model the Son of Man is compared with, joined by そして and ように with no contrast.",
+     "answer": "Moses is the model the Son's lifting matches; no contrast word is used.",
      "concern": ""
     }
    ],
    "uncertain": [
-    "そのように for οὕτως, chosen to echo そのように in 3.16; 同じように is more natural here but would break the echo.",
-    "上げられなあかん for δεῖ with the passive; standard 上げられなければならない, or 上げられんならん (O17, also sourced).",
-    "そして for καί; it could be left unspoken, but the link to 3.13 is then lost.",
-    "上げる (key term for ὑψόω) can be heard in home speech as making an offering (お供えを上げる); the adversarial reader asks for 高く掲げた. Only a person can change the key-term list (P3); see disagreement D1."
+    "のと同じように for καθὼς ... οὕτως in one phrase; other option: two sentences, モーセが荒れ野で蛇を上げた。それと同じように、人の子も上げられんならん。",
+    "蛇 without a demonstrative; other option: あの蛇, to show the article (one specific snake), which would be an added word."
    ],
    "term_map": [
     {
@@ -51,9 +47,10 @@
      ]
     },
     {
-     "strong": "G2048",
+     "strong": "G5312",
      "words_in_draft": [
-      "荒れ野"
+      "上げた",
+      "上げられんならん"
      ]
     },
     {
@@ -63,10 +60,9 @@
      ]
     },
     {
-     "strong": "G5312",
+     "strong": "G2048",
      "words_in_draft": [
-      "上げた",
-      "上げられ"
+      "荒れ野"
      ]
     },
     {
@@ -84,70 +80,70 @@
     {
      "strong": "G3779",
      "words_in_draft": [
-      "そのように"
+      "同じように"
      ]
     }
    ],
    "links": [
     {
      "greek": "καὶ",
-     "words_in_draft": "そして"
+     "words_in_draft": "ほんで"
     },
     {
      "greek": "καθὼς",
-     "words_in_draft": "ように"
+     "words_in_draft": "のと同じように"
     },
     {
      "greek": "οὕτως",
-     "words_in_draft": "そのように"
+     "words_in_draft": "同じように"
     }
    ],
    "dialect_forms": [
     {
-     "form": "んならん",
-     "standard": "なければならない",
+     "form": "ほんで",
+     "standard": "そして",
+     "reference": "O27",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Decided wording: そして becomes ほんで."
+    },
+    {
+     "form": "上げられんならん",
+     "standard": "上げられなければならない",
      "reference": "O17",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "δεῖ is a divine necessity: んならん (O17, the older and firmer Osaka must, shared with Nagoya) rather than なあかん, which sounds like a parent telling a child to tidy up."
+     "why": "Decided wording: the firmer んならん for the divine must at 3:14."
     }
    ]
   },
   {
    "ref": "Jhn.3.15",
-   "text": "それは、［人の子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "text": "それは、信じてる人がみんな、［人の子］にあって永遠のいのちを持つためや。",
    "added": [
     "［人の子］"
    ],
    "notes": [
-    "ここの底本（ビザンチン本文）には「滅びるのではなく」があり、16節と同じ言葉になっている。ネストレ・アーラント28版などにはこの言葉がない。",
-    "他の写本では「彼にあって永遠のいのちを持つ」とも読める。",
-    "「永遠のいのち」は、生まれ変わりをくり返すことでも、この体のまま死なないことでもない。終わりのないいのちとも、来るべき時代のいのちとも読め、その両方とも読める。「滅びる」は、家や国が絶えることではなく、ここでは一人ひとりの人について言われている。"
+    "「人の子にあって」は、ギリシア語では「永遠のいのちを持つ」にかかるとも、「信じる」にかかるとも読めます。",
+    "ビザンチン本文などでは、この節は16節と同じく「彼を信じる者が滅びることなく、永遠のいのちを持つため」となっています。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart; 人の子 stands for αὐτόν and is marked as added.",
-     "concern": "Check that ［人の子］ for the pronoun is acceptable, as Q12 asks, rather than leaving the object out."
+     "answer": "Purpose (それは...ためや), everyone (みんな), the ongoing believing (信じてる), in him, having and eternal life are all heard; ［人の子］ stands for αὐτῷ and is marked.",
+     "concern": "［人の子］ adds a third 人 and 子 to the count; a person should say whether a marked name is right here or the pronoun should be left out."
     }
    ],
    "uncertain": [
-    "［人の子］ for αὐτόν; leaving the object out (信じる人がみんな) is shorter but loses that trust is directed to a person.",
-    "やなくて or やのうて for the turn μὴ ... ἀλλ᾽ (O16); a speaker says which.",
-    "それは〜ためや carries ἵνα as a new sentence after 3.14; a comma join would keep the run-on closer to the Greek but makes 3.14 too long for one breath.",
-    "みんな for πᾶς; だれでも is the other option."
+    "［人の子］にあって attaches 'in him' to having life; other option: ［人の子］を信じてる人がみんな, attaching it to believing.",
+    "Naming the Son for αὐτῷ; other option: leave it out (信じてる人がみんな、永遠のいのちを持つため), which loses 'in him'.",
+    "信じてる for the present participle; other option: plain 信じる."
    ],
    "term_map": [
     {
      "strong": "G4100",
      "words_in_draft": [
-      "信じる"
-     ]
-    },
-    {
-     "strong": "G0622",
-     "words_in_draft": [
-      "滅びる"
+      "信じてる"
      ]
     },
     {
@@ -166,21 +162,17 @@
    "links": [
     {
      "greek": "ἵνα",
-     "words_in_draft": "ためや"
-    },
-    {
-     "greek": "ἀλλ᾽",
-     "words_in_draft": "んやなくて"
+     "words_in_draft": "それは...ためや"
     }
    ],
    "dialect_forms": [
     {
-     "form": "んやなくて",
-     "standard": "のではなくて",
-     "reference": "O02, O16",
-     "sure": "unsure",
+     "form": "信じてる",
+     "standard": "信じている",
+     "reference": "O10",
+     "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Carries the sharp turn from perishing to life; O16 is built from O01 and O24 and no source gives it directly."
+     "why": "The Osaka progressive てる for the ongoing participle."
     },
     {
      "form": "ためや",
@@ -188,61 +180,69 @@
      "reference": "O01",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Plain copula at the end of the purpose sentence."
+     "why": "The plain copula や."
     }
    ]
   },
   {
    "ref": "Jhn.3.16",
-   "text": "というのも、神さまは世の中をそのように愛しはったから、自分の子を、ひとり子を与えはったんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "text": "神はこのように世の中を愛しはって、ひとり子を与えはったんやから。それは、［ひとり子］を信じてる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
    "added": [
     "［ひとり子］"
    ],
    "notes": [
-    "「神さま」は、多くの神々の一つではなく、すべてを造られたただひとりの神を指す。",
-    "「そのように」は14節の「そのように」と同じギリシア語。「このような仕方で」とも「それほどまでに」とも読める。",
-    "「ひとり子」は「ただひとりの子」とも「ひとり生まれた子」とも読める。",
-    "「自分の子」の「自分の」は底本にあり、ネストレ・アーラント28版などにはない。"
+    "ここで「神」は、すべてを造られたただひとりの神のことです。",
+    "「このように」のギリシア語（οὕτως）は、「このようなしかたで」とも「これほどまでに」とも読めます。14節の「同じように」と同じ言葉です。",
+    "「ひとり子」は、ギリシア語で「ただひとりの、比べるもののない」とも「ひとりだけ生まれた」とも読める言葉です。",
+    "「与えた」は、世に送ったことと、十字架の死に渡したことの両方に読めます。",
+    "16節から21節が、イエスがニコデモに話し続けている言葉なのか、ヨハネの言葉なのかは、聖書によって分かれます。ギリシア語にかぎかっこはありません。",
+    "ビザンチン本文では「彼のひとり子」となっています。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart; ［ひとり子］ stands for αὐτόν and is marked.",
-     "concern": ""
+     "answer": "For (んやから), in this way (このように), God loved the world, gave the only Son, purpose (それは...ためや), everyone, ongoing believing, not perish but have eternal life are all heard; ［ひとり子］ for αὐτὸν is marked.",
+     "concern": "ὥστε is carried by the て-form 愛しはって, which may sound like sequence more than result; a person should check that the actual giving as the result of the love is heard."
     },
     {
      "id": "NIC-ONE-GOD",
-     "answer": "神さま is used, with a note that it is the one Creator.",
-     "concern": "Without the note, 神さま can still be heard as one kami among many."
+     "answer": "神 is used as the edition's fixed word and a note says it is the one God who made all things.",
+     "concern": "Bare 神 can be heard as one of many gods by this reader; the note carries that weight."
     },
     {
      "id": "NIC-SON-IS-GOD",
-     "answer": "The Son is 自分の子 and ひとり子, kept distinct from God the Father as the one who is given; nothing makes him a lesser god.",
+     "answer": "ひとり子 is the Son given by God, distinct from the Father who gives him, and nothing makes him less.",
      "concern": ""
     },
     {
      "id": "CHRIST-ALONE",
-     "answer": "ひとり子 keeps the Son unique, and みんな keeps everyone who believes included.",
+     "answer": "ひとり子 keeps him the only Son, and みんな keeps no limit on who believes.",
      "concern": ""
     },
     {
      "id": "MESSIAH-SON",
-     "answer": "自分の子, ひとり子 reads as God's own Son, not a son of a god.",
+     "answer": "The Son is kept as ひとり子, a title of who he is.",
      "concern": ""
     }
    ],
    "uncertain": [
-    "そのように for οὕτως keeps the manner sense and the echo of 3.14; それほどまでに gives only degree.",
-    "〜愛したから、〜与えたんや for ὥστε; から makes the result clear but could be heard as a reason; 与えたほどに is the other option.",
-    "というのも for γάρ; ending the sentence with 〜からや is the other option.",
-    "［ひとり子］ for αὐτόν, as Q12 recommends; 神さまの子 is the other option.",
-    "愛する said aloud in Osaka home speech (Q6): a speaker should say whether it can be said."
+    "このように for οὕτως (manner, echoing 3:14); other option: こんなにも (degree).",
+    "んやから for γὰρ; other option: a sentence opener such as なんでかって, as in 3:17 and 3:20.",
+    "愛しはって、ひとり子を与えはった for ὥστε with the indicative; other option: ひとり子を与えはったほど愛しはった.",
+    "［ひとり子］ for αὐτὸν adds a third ひとり子 to the passage count of μονογενής; other option: leave the pronoun out.",
+    "滅びるんやなくて for μὴ ἀπόληται ἀλλ᾽; other option: 滅びることなく (standard, more written)."
    ],
    "term_map": [
     {
      "strong": "G2316",
      "words_in_draft": [
-      "神さま"
+      "神"
+     ]
+    },
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛しはって"
      ]
     },
     {
@@ -252,15 +252,9 @@
      ]
     },
     {
-     "strong": "G0025",
-     "words_in_draft": [
-      "愛しはった"
-     ]
-    },
-    {
      "strong": "G5207",
      "words_in_draft": [
-      "子"
+      "ひとり子"
      ]
     },
     {
@@ -272,7 +266,7 @@
     {
      "strong": "G4100",
      "words_in_draft": [
-      "信じる"
+      "信じてる"
      ]
     },
     {
@@ -296,26 +290,26 @@
     {
      "strong": "G3779",
      "words_in_draft": [
-      "そのように"
+      "このように"
      ]
     }
    ],
    "links": [
     {
-     "greek": "γὰρ",
-     "words_in_draft": "というのも"
+     "greek": "οὕτως",
+     "words_in_draft": "このように"
     },
     {
-     "greek": "οὕτως",
-     "words_in_draft": "そのように"
+     "greek": "γὰρ",
+     "words_in_draft": "んやから"
     },
     {
      "greek": "ὥστε",
-     "words_in_draft": "愛したから"
+     "words_in_draft": "愛しはって、...与えはった"
     },
     {
      "greek": "ἵνα",
-     "words_in_draft": "ためや"
+     "words_in_draft": "それは...ためや"
     },
     {
      "greek": "ἀλλ᾽",
@@ -324,20 +318,36 @@
    ],
    "dialect_forms": [
     {
-     "form": "与えはったんや",
-     "standard": "与えたのだ",
+     "form": "愛しはって, 与えはった",
+     "standard": "愛して, 与えた",
+     "reference": "O19",
+     "sure": "sourced",
+     "respectful_alternative": "愛して, 与えた (plain)",
+     "why": "はる, used lightly, for what God does, as a person chose on 2026-12-10."
+    },
+    {
+     "form": "んやから",
+     "standard": "のだから",
      "reference": "O02",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "God is the doer: はる, the respectful verb of everyday Osaka (O19), on 愛しはった and 与えはった."
+     "why": "Explaining or giving the reason with の plus や, carrying γὰρ."
     },
     {
      "form": "んやなくて",
      "standard": "のではなくて",
-     "reference": "O02, O16",
+     "reference": "O16",
      "sure": "unsure",
      "respectful_alternative": "",
-     "why": "Same wording as 3.15."
+     "why": "Not this but that; built from O01 and the reference lists it as unsure (やなくて or やのうて)."
+    },
+    {
+     "form": "信じてる",
+     "standard": "信じている",
+     "reference": "O10",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Ongoing believing."
     },
     {
      "form": "ためや",
@@ -345,60 +355,58 @@
      "reference": "O01",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Plain copula."
+     "why": "The plain copula."
     }
    ]
   },
   {
    "ref": "Jhn.3.17",
-   "text": "というのも、神さまが自分の子を世の中に遣わしはったんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。",
+   "text": "なんでかって、神が子を世の中に遣わしはったのは、世の中をさばくためやなくて、［ひとり子］を通して世の中が救われるためやから。",
    "added": [
-    "［神さまの子］"
+    "［ひとり子］"
    ],
    "notes": [
-    "「さばく」はここでは有罪の判決を下すという意味合いが強い。17節、18節の「さばく」と19節の「さばき」は同じ語の仲間。",
-    "神さまは子を遣わした。否定されているのは遣わしたことではなく、その目的である。"
+    "「さばく」はギリシア語で一つの言葉です。ここでは有罪の判決を下すという意味で使われています。",
+    "ビザンチン本文では「彼の子」となっています。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart; ［神さまの子］ stands for αὐτοῦ and is marked.",
-     "concern": "［神さまの子］ adds a fifth 神さま to the passage; a person may prefer ［ひとり子］ or another wording."
+     "answer": "For (なんでかって...から), the denied purpose, God sent the Son into the world, to judge the world, but (やなくて) so that the world is saved, through him are all heard; ［ひとり子］ for αὐτοῦ is marked.",
+     "concern": ""
     },
     {
      "id": "NIC-ONE-GOD",
-     "answer": "神さま is the one who sends, the same word as in 3.16.",
+     "answer": "神 stays the one God who sends, with the note given at 3:16.",
      "concern": ""
     },
     {
      "id": "NIC-SON-IS-GOD",
-     "answer": "The Son is sent by God and is the one through whom the world is saved; he is kept distinct from the Father.",
-     "concern": ""
+     "answer": "The Son is distinct from God the sender and is the one through whom the world is saved.",
+     "concern": "Bare 子 after 神が may be heard as 'a child'; a speaker should check it."
     },
     {
      "id": "MESSIAH-SON",
-     "answer": "自分の子 and 神さまの子 read as a title of who Jesus is.",
+     "answer": "子 and ［ひとり子］ keep him the Son, not a godly man.",
      "concern": ""
     }
    ],
    "uncertain": [
-    "［神さまの子］ for δι᾽ αὐτοῦ, following Q12 (the Greek has just said his Son); ［ひとり子］ is the other option.",
-    "The sentence is long for one breath; it could be split after ためやなくて, but the strong but would then be lost.",
-    "〜ためやからや joins γάρ with the purpose; a speaker may find it heavy.",
-    "δι᾽ αὐτοῦ cannot stand last in Japanese; the weight is carried by placing it just before 救われる."
+    "なんでかって for γὰρ; other option: no opener, with the final から alone carrying it.",
+    "子 for τὸν υἱὸν without a modifier; other option: ［ひとり子］ or ［神の］子, marked.",
+    "［ひとり子］を通して for δι᾽ αὐτοῦ; other option: leave the pronoun out (世の中が救われるため), which loses 'through him'.",
+    "The sentence keeps 遣わしはったのは as decided; the negation sits on the purpose (ためやなくて), not on the sending."
    ],
    "term_map": [
     {
      "strong": "G2316",
      "words_in_draft": [
-      "神さま",
-      "神さま"
+      "神"
      ]
     },
     {
      "strong": "G5207",
      "words_in_draft": [
-      "子",
       "子"
      ]
     },
@@ -426,7 +434,7 @@
    "links": [
     {
      "greek": "γὰρ",
-     "words_in_draft": "というのも"
+     "words_in_draft": "なんでかって...から"
     },
     {
      "greek": "ἵνα",
@@ -443,12 +451,12 @@
    ],
    "dialect_forms": [
     {
-     "form": "遣わしはったんは",
+     "form": "遣わしはったのは",
      "standard": "遣わしたのは",
-     "reference": "O02",
-     "sure": "unsure",
-     "respectful_alternative": "",
-     "why": "God is the doer: はる (O19)."
+     "reference": "O19",
+     "sure": "sourced",
+     "respectful_alternative": "遣わしたのは (plain)",
+     "why": "Decided wording: 遣わしはったのは, not 遣わしはったんは."
     },
     {
      "form": "ためやなくて",
@@ -456,67 +464,65 @@
      "reference": "O16",
      "sure": "unsure",
      "respectful_alternative": "",
-     "why": "Not this purpose but that one."
+     "why": "Not this but that; the reference lists it as unsure."
     },
     {
-     "form": "ためやからや",
-     "standard": "ためだからだ",
-     "reference": "O01, O13",
+     "form": "ためやから",
+     "standard": "ためだから",
+     "reference": "O01",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Plain copula with から for the reason link."
+     "why": "The copula や with から (O13)."
     }
    ]
   },
   {
    "ref": "Jhn.3.18",
-   "text": "［神さまの子］を信じる人は、さばかれへん。けど、信じへん人は、もうさばかれてるんや。神さまのひとり子の名前を信じてへんからや。",
+   "text": "［ひとり子］を信じてる人は、さばかれへん。けど、信じへん人は、もうさばかれてる。神のひとり子の名前を信じてへんからや。",
    "added": [
-    "［神さまの子］"
+    "［ひとり子］"
    ],
    "notes": [
-    "「もうさばかれてる」は、さばきがすでに済んでいて、その結果が今も続いていることを言う。17節の「さばくためやなくて」がその前に立っている。",
-    "「名前」は、その方が誰であるか、その方そのものを表す。"
+    "「もうさばかれてる」は、さばきが先のことだけではなく、信じないままでいる今すでにその下にある、という意味です。17節の言葉がその前に立っています。",
+    "「名前」は、その方ご自身と、その方がだれであるかを表します。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart; ［神さまの子］ stands for αὐτόν and is marked.",
+     "answer": "The believer is not judged, but (けど) the one not believing is already judged, because (から) he has not believed in the name of the only Son of God; ［ひとり子］ for αὐτὸν is marked.",
      "concern": ""
     },
     {
      "id": "NIC-ONE-GOD",
-     "answer": "神さま in the full title is the same word for the one God.",
+     "answer": "神 in 神のひとり子 is the one God, as noted at 3:16.",
      "concern": ""
     },
     {
      "id": "NIC-SON-IS-GOD",
-     "answer": "神さまのひとり子 keeps the full title and keeps the Son distinct from the Father.",
+     "answer": "神のひとり子 names the Son as God's only Son, distinct from the Father.",
      "concern": ""
     },
     {
      "id": "CHRIST-ALONE",
-     "answer": "Believing in the name of the one and only Son is the dividing line, as in the Greek.",
+     "answer": "Believing in the name of the only Son is kept as the line between judged and not judged, without widening or narrowing it.",
      "concern": ""
     },
     {
      "id": "MESSIAH-SON",
-     "answer": "神さまのひとり子 is a title, not a son of a god.",
+     "answer": "神のひとり子 is kept as a title of who Jesus is.",
      "concern": ""
     }
    ],
    "uncertain": [
-    "信じへん or 信じひん (O05); a speaker says which.",
-    "さばかれへん is present and general; it is not made a future.",
-    "けど for δέ; そやけど (O14) is the other option.",
-    "The perfect πεπίστευκεν as 信じてへん (a settled state); 信じへんかった would be a past act and loses the match with さばかれてる.",
-    "［神さまの子］ for αὐτόν; leaving it out (信じる人は) is the other option."
+    "もうさばかれてる keeps the full weight of 'already judged' (Q14); other option: none softer is allowed.",
+    "信じてへん for the perfect πεπίστευκεν (a state that remains); other option: 信じてこんかった, which is heavier dialect.",
+    "信じへん for the present participle, as decided; a speaker may say 信じひん."
    ],
    "term_map": [
     {
      "strong": "G4100",
      "words_in_draft": [
-      "信じる",
+      "信じてる",
       "信じへん",
       "信じてへん"
      ]
@@ -543,15 +549,13 @@
     {
      "strong": "G5207",
      "words_in_draft": [
-      "子",
-      "子"
+      "ひとり子"
      ]
     },
     {
      "strong": "G2316",
      "words_in_draft": [
-      "神さま",
-      "神さま"
+      "神"
      ]
     }
    ],
@@ -572,64 +576,55 @@
      "reference": "O04",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Plain negative."
+     "why": "The plain Osaka negative へん."
     },
     {
      "form": "信じへん",
      "standard": "信じない",
      "reference": "O05",
-     "sure": "unsure",
-     "respectful_alternative": "",
-     "why": "Upper ichidan negative varies by speaker (信じひん)."
-    },
-    {
-     "form": "さばかれてるんや",
-     "standard": "さばかれているのだ",
-     "reference": "O10, O02",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "The state that remains (perfect), stated firmly."
+     "why": "Decided wording: the negative of 信じる is 信じへん."
     },
     {
-     "form": "信じてへん",
-     "standard": "信じていない",
+     "form": "さばかれてる, 信じてる, 信じてへん",
+     "standard": "さばかれている, 信じている, 信じていない",
      "reference": "O10",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Settled state of not having believed."
+     "why": "てる and てへん for a state that goes on or remains."
     },
     {
      "form": "からや",
      "standard": "からだ",
-     "reference": "O13, O01",
+     "reference": "O01",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Reason link."
+     "why": "The plain copula with から (O13)."
     }
    ]
   },
   {
    "ref": "Jhn.3.19",
-   "text": "そして、さばきというのは、こういうことや。光は世の中に来てる。そして人は、光よりも闇を愛したんや。その行いが悪やったからや。",
+   "text": "ほんで、さばきは、こういうことや。光が世の中に来てるのに、人々は光より闇のほうを愛した。自分たちの行いが悪やったからや。",
    "added": [],
    "notes": [
-    "「光が来てる」は、来て、今もここにあるということ。光が子を指すと読む人もいる。",
-    "「愛した」は16節で神さまが世の中を愛したのと同じ言葉。",
-    "「光よりも闇を愛した」は、どちらをより多く愛したかという意味のほかに、「光ではなく闇のほうを選んで愛した」という意味にも読める。"
+    "「光」は、世に来られた御子を指すとも、神が真理を現されることの像とも読めます。",
+    "「光より闇のほうを愛した」は、光を退けて闇を選んだとも、光より闇を多く愛したとも読めます。",
+    "ビザンチン本文では、この節の語順が少し違いますが、意味は同じです。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart and nothing is added.",
-     "concern": "αὐτῶν is rendered as その; check that it is heard as the people's own deeds."
+     "answer": "This is the judgment, that the light has come into the world, and yet (のに) people loved the darkness rather than the light, for (からや) their deeds were evil; nothing is added.",
+     "concern": ""
     }
    ],
    "uncertain": [
-    "そして for δέ at the start; leaving it out, or で, are the other options.",
-    "ὅτι as that (こういうことや followed by the content); because is the other reading.",
-    "そして for καί before people loved: the plain and, not のに, as the brief asks.",
-    "光よりも for μᾶλλον ... ἢ; rather than is the sense, 光よりも闇のほうを is the other option.",
-    "悪やった for πονηρά, from the key-term entry 悪（悪だった）."
+    "ほんで for the mild δέ; other option: no link word.",
+    "こういうことや with the content after it reads ὅτι as 'that'; other option: 'because', 光が世の中に来てるからや.",
+    "光より闇のほうを for μᾶλλον ... ἢ (preference); other option: 光よりも闇を (degree).",
+    "自分たちの for αὐτῶν placed for weight; other option: その人たちの."
    ],
    "term_map": [
     {
@@ -660,7 +655,7 @@
     {
      "strong": "G0444",
      "words_in_draft": [
-      "人"
+      "人々"
      ]
     },
     {
@@ -691,7 +686,7 @@
    "links": [
     {
      "greek": "δέ",
-     "words_in_draft": "そして、さばき"
+     "words_in_draft": "ほんで"
     },
     {
      "greek": "ὅτι",
@@ -699,11 +694,11 @@
     },
     {
      "greek": "καὶ",
-     "words_in_draft": "そして人は"
+     "words_in_draft": "のに"
     },
     {
      "greek": "ἢ",
-     "words_in_draft": "よりも"
+     "words_in_draft": "より...ほうを"
     },
     {
      "greek": "γὰρ",
@@ -712,12 +707,20 @@
    ],
    "dialect_forms": [
     {
-     "form": "こういうことや",
-     "standard": "こういうことだ",
+     "form": "ほんで",
+     "standard": "そして",
+     "reference": "O27",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Decided wording: そして becomes ほんで."
+    },
+    {
+     "form": "こういうことや, 悪やった, からや",
+     "standard": "こういうことだ, 悪だった, からだ",
      "reference": "O01",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Plain copula."
+     "why": "The plain copula や."
     },
     {
      "form": "来てる",
@@ -725,45 +728,28 @@
      "reference": "O10",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "The perfect: the light came and is here."
-    },
-    {
-     "form": "愛したんや",
-     "standard": "愛したのだ",
-     "reference": "O02",
-     "sure": "sourced",
-     "respectful_alternative": "",
-     "why": "States the shocking fact; people are the subject, so no respectful form."
-    },
-    {
-     "form": "悪やった",
-     "standard": "悪だった",
-     "reference": "O01",
-     "sure": "sourced",
-     "respectful_alternative": "",
-     "why": "Past of the copula や."
+     "why": "The perfect 'has come and is here' as a remaining state."
     }
    ]
   },
   {
    "ref": "Jhn.3.20",
-   "text": "悪いことをしてる人はみんな、光を憎んで、光のほうに来えへんからや。自分の行いが暴かれへんようにや。",
+   "text": "なんでかって、悪いことをしてる人はみんな、光を憎んで、光のところに来えへん。自分の行いがあばかれへんためや。",
    "added": [],
    "notes": [
-    "「暴かれる」は、ただ見られることではなく、明るみに出て悪いと責められること。21節の「はっきり見える」とは別の言葉。"
+    "「あばかれる」は、明るみに出されて、悪いと示されることです。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart and nothing is added.",
+     "answer": "For (なんでかって), everyone who practices bad things hates the light and does not come to the light, so that his deeds are not exposed; nothing is added.",
      "concern": ""
     }
    ],
    "uncertain": [
-    "γάρ carried by 〜からや at the end of the first sentence; というのも at the start is the other option.",
-    "来えへん or けえへん (O05); a speaker says which.",
-    "暴かれへんように for ἵνα μὴ ἐλεγχθῇ; the sense of blame may need 暴かれて責められへんように.",
-    "してる for πράσσων, kept different from 行う for ποιῶν in 3.21."
+    "なんでかって for γὰρ, the same opener as 3:17; other option: no opener.",
+    "あばかれへん for ἐλεγχθῇ (exposed and shown wrong); other option: 責められへん (convicted).",
+    "来えへん for the negative of 来る; other option: standard 来ない, or こうへん, which the reference does not list."
    ],
    "term_map": [
     {
@@ -801,7 +787,7 @@
    "links": [
     {
      "greek": "γὰρ",
-     "words_in_draft": "からや"
+     "words_in_draft": "なんでかって"
     },
     {
      "greek": "καὶ",
@@ -809,7 +795,7 @@
     },
     {
      "greek": "ἵνα",
-     "words_in_draft": "ようにや"
+     "words_in_draft": "あばかれへんためや"
     }
    ],
    "dialect_forms": [
@@ -819,7 +805,7 @@
      "reference": "O10",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "A way of acting that goes on."
+     "why": "Habitual practicing."
     },
     {
      "form": "来えへん",
@@ -827,61 +813,52 @@
      "reference": "O05",
      "sure": "unsure",
      "respectful_alternative": "",
-     "why": "Negative of 来る varies (けえへん)."
+     "why": "The reference gives 来えへん and けえへん for 来る (confidence C); a speaker says which one a person in their 20s to 40s uses."
     },
     {
-     "form": "暴かれへん",
-     "standard": "暴かれない",
+     "form": "あばかれへん",
+     "standard": "あばかれない",
      "reference": "O04",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Plain negative."
+     "why": "The plain negative へん."
     },
     {
-     "form": "からや",
-     "standard": "からだ",
-     "reference": "O13, O01",
+     "form": "ためや",
+     "standard": "ためだ",
+     "reference": "O01",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Reason closed with the plain copula."
-    },
-    {
-     "form": "ようにや",
-     "standard": "ようにだ",
-     "reference": "O01",
-     "sure": "unsure",
-     "respectful_alternative": "",
-     "why": "Purpose closed with the plain copula; no feature describes や after ように at the end of a sentence."
+     "why": "The plain copula."
     }
    ]
   },
   {
    "ref": "Jhn.3.21",
-   "text": "けど、真理を行う人は、光のほうに来る。その人の行いが、神さまにあって行われたもんやと、はっきり見えるようにや。",
+   "text": "けど、真理を行う人は、光のところに来る。自分の行いが、神にあって行われたもんやと明らかにされるためや。",
    "added": [],
    "notes": [
-    "「神さまにあって」は、神さまとつながって、神さまの力によって、神さまの前で、という意味に読める。ふだんの言葉ではないが、ただひとりの神を指す。",
-    "「真理を行う」は、ギリシア語でも珍しい言い方。真理は知るだけでなく行うものとして語られている。",
-    "「〜もんやと、はっきり見える」の「と」にあたるギリシア語は、「〜だから」とも読める。その場合、その人の行いが神さまにあって行われたものだから、光のほうに来る、またははっきり見えるようになる、という意味になる。"
+    "「真理を行う」は、本当のことを言うだけでなく、真実なことを生き方として行うことです。",
+    "「神にあって」は、神と結ばれて、神の力によって、神のみこころに従って、のどれとも読めます。ここでの神は、すべてを造られたただひとりの神です。",
+    "「〜もんやと」は「〜ということが」とも「〜からこそ」とも読めます。"
    ],
    "checkpoint_answers": [
     {
      "id": "ADD-NOTHING",
-     "answer": "Every Greek word has a counterpart and nothing is added.",
+     "answer": "But (けど), the one doing the truth comes to the light, so that his deeds are made plain, that they have been done in God; nothing is added.",
      "concern": ""
     },
     {
      "id": "NIC-ONE-GOD",
-     "answer": "神さまにあって is used, as Q13 recommends, so it can only mean the one God.",
+     "answer": "神にあって follows Q13 and a note says it is the one God.",
      "concern": ""
     }
    ],
    "uncertain": [
-    "行う for ποιῶν shares a kanji with the key term 行い (ἔργον); 真理をする is not natural Japanese.",
-    "ὅτι as that (what is made plain); because is the other reading.",
-    "行われたもん for the perfect passive εἰργασμένα keeps the family link with 行い (accuracy-checker); 行う now also stands for ποιῶν in 真理を行う.",
-    "ἐν θεῷ cannot stand first in Japanese order without strain; it is placed before the verb.",
-    "けど for δέ; そやけど (O14) is the other option."
+    "真理を行う for ποιῶν τὴν ἀλήθειαν; other option: 真理を生きてる, which narrows the idiom.",
+    "行われた for εἰργασμένα keeps the family with 行い, but 行う is also used for ποιέω in this verse; other option: なされた, which loses the family.",
+    "もんやと reads ὅτι as 'that'; other option: 'because', 神にあって行われたもんやから.",
+    "明らかにされる for φανερωθῇ; other option: はっきり見えるようにされる."
    ],
    "term_map": [
     {
@@ -905,19 +882,13 @@
     {
      "strong": "G2316",
      "words_in_draft": [
-      "神さま"
+      "神"
      ]
     },
     {
      "strong": "G2064",
      "words_in_draft": [
       "来る"
-     ]
-    },
-    {
-     "strong": "G2038",
-     "words_in_draft": [
-      "行われた"
      ]
     }
    ],
@@ -928,7 +899,7 @@
     },
     {
      "greek": "ἵνα",
-     "words_in_draft": "ようにや"
+     "words_in_draft": "明らかにされるためや"
     },
     {
      "greek": "ὅτι",
@@ -937,28 +908,12 @@
    ],
    "dialect_forms": [
     {
-     "form": "けど",
-     "standard": "けれど",
-     "reference": "O15",
-     "sure": "sourced",
-     "respectful_alternative": "",
-     "why": "Contrast with the person in 3.20; also standard."
-    },
-    {
-     "form": "行われたもんや",
-     "standard": "行われたものだ",
+     "form": "もんやと, ためや",
+     "standard": "ものだと, ためだ",
      "reference": "O01",
      "sure": "sourced",
      "respectful_alternative": "",
-     "why": "Plain copula; もん is common speech."
-    },
-    {
-     "form": "ようにや",
-     "standard": "ようにだ",
-     "reference": "O01",
-     "sure": "unsure",
-     "respectful_alternative": "",
-     "why": "Purpose, parallel to 3.20; no feature describes や after ように at the end of a sentence."
+     "why": "The plain copula や."
     }
    ]
   }
@@ -967,19 +922,16 @@
   "model_requested": "claude-opus-5-5",
   "model_served": "claude-opus-5-5",
   "pipeline": "mts/pipeline.py",
-  "run": "pilot/runs/Jhn.3.14-21.ja-osaka",
+  "run": "pilot/runs/Jhn.3.14-21.ja-osaka.modern",
   "roles": {
    "source-reader": "claude-opus-5-5",
    "drafter": "claude-opus-5-5",
    "back-translator": "claude-opus-5-5",
-   "adversarial-reader": "claude-opus-5-5",
-   "dialect-checker": "claude-opus-5-5",
    "doctrine-reader": "claude-opus-5-5",
+   "dialect-checker": "claude-opus-5-5",
+   "adversarial-reader": "claude-opus-5-5",
    "accuracy-checker": "claude-opus-5-5",
-   "editor": "claude-opus-5-5",
-   "recheck": "claude-opus-5-5",
-   "person": "project lead, relayed by the K20 M4 Pro master",
-   "recheck-person": "claude-opus-5-5"
+   "editor": "claude-opus-5-5"
   },
   "stage": "d (model-draft)",
   "human_review": "pending"

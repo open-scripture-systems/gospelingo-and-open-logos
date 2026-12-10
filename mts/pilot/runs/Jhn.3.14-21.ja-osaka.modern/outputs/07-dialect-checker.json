@@ -1,0 +1,234 @@
+{
+ "forms": [
+  {
+   "ref": "1",
+   "form": "ほんで",
+   "standard": "そして",
+   "status": "shared-with-neighbors",
+   "source": "O27",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "1",
+   "form": "上げられんならん",
+   "standard": "上げられなければならない",
+   "status": "shared-with-neighbors",
+   "source": "O17",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "2",
+   "form": "信じてる",
+   "standard": "信じている",
+   "status": "described-for-this-place",
+   "source": "O10",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "2",
+   "form": "ためや",
+   "standard": "ためだ",
+   "status": "described-for-this-place",
+   "source": "O01",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "3",
+   "form": "愛しはって",
+   "standard": "愛されて",
+   "status": "described-for-this-place",
+   "source": "O19",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "3",
+   "form": "与えはったんやから",
+   "standard": "与えられたのだから",
+   "status": "described-for-this-place",
+   "source": "O19, O02, O13",
+   "question_for_a_speaker": "「愛しはって、与えはったんやから」と、はるが一文に二回続くのは重く聞こえませんか。"
+  },
+  {
+   "ref": "3",
+   "form": "信じてる",
+   "standard": "信じている",
+   "status": "described-for-this-place",
+   "source": "O10",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "3",
+   "form": "滅びるんやなくて",
+   "standard": "滅びるのではなくて",
+   "status": "no-source-found",
+   "source": "O02, O16 (O16 is an inference, no source opened gives やなくて for Osaka)",
+   "question_for_a_speaker": "「滅びるんやなくて」と「滅びるんやのうて」、ふだん言うのはどちらですか。"
+  },
+  {
+   "ref": "3",
+   "form": "ためや",
+   "standard": "ためだ",
+   "status": "described-for-this-place",
+   "source": "O01",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "4",
+   "form": "なんでかって",
+   "standard": "なぜなら, というのは",
+   "status": "no-source-found",
+   "source": "none",
+   "question_for_a_speaker": "文の頭の「なんでかって」は、家で落ち着いてまじめに話すときに自然ですか。「なんでかというと」や「なんでかいうたら」のほうが言いますか。"
+  },
+  {
+   "ref": "4",
+   "form": "遣わしはったのは",
+   "standard": "遣わされたのは",
+   "status": "described-for-this-place",
+   "source": "O19",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "4",
+   "form": "ためやなくて",
+   "standard": "ためではなくて",
+   "status": "no-source-found",
+   "source": "O16 (inference)",
+   "question_for_a_speaker": "「さばくためやなくて」と「さばくためやのうて」、どちらが自然ですか。"
+  },
+  {
+   "ref": "4",
+   "form": "ためやから",
+   "standard": "ためだから",
+   "status": "described-for-this-place",
+   "source": "O01, O13",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "さばかれへん",
+   "standard": "さばかれない",
+   "status": "described-for-this-place",
+   "source": "O04",
+   "question_for_a_speaker": "「さばかれへん」は「さばかれない（受け身）」と聞こえますか。それとも「さばけない（できない）」と聞こえますか（O08 の れへん、例：行かれへん）。"
+  },
+  {
+   "ref": "5",
+   "form": "信じへん",
+   "standard": "信じない",
+   "status": "described-for-this-place",
+   "source": "O05",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "さばかれてる",
+   "standard": "さばかれている",
+   "status": "described-for-this-place",
+   "source": "O10",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "5",
+   "form": "信じてへんからや",
+   "standard": "信じていないからだ",
+   "status": "described-for-this-place",
+   "source": "O10, O01",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "ほんで",
+   "standard": "そして",
+   "status": "shared-with-neighbors",
+   "source": "O27",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "こういうことや",
+   "standard": "こういうことだ",
+   "status": "described-for-this-place",
+   "source": "O01",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "来てる",
+   "standard": "来ている",
+   "status": "described-for-this-place",
+   "source": "O10",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "6",
+   "form": "悪やったからや",
+   "standard": "悪だったからだ, 悪かったからだ",
+   "status": "described-for-this-place",
+   "source": "O01",
+   "question_for_a_speaker": "「行いが悪やった」は自然ですか。「行いが悪かった」や「悪いもんやった」のほうが言いますか。"
+  },
+  {
+   "ref": "7",
+   "form": "なんでかって",
+   "standard": "なぜなら, というのは",
+   "status": "no-source-found",
+   "source": "none",
+   "question_for_a_speaker": "「なんでかって」が4節と7節で二回出ます。くり返しても自然ですか。"
+  },
+  {
+   "ref": "7",
+   "form": "してる",
+   "standard": "している",
+   "status": "described-for-this-place",
+   "source": "O10",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "7",
+   "form": "来えへん",
+   "standard": "来ない",
+   "status": "described-for-this-place",
+   "source": "O05",
+   "question_for_a_speaker": "「来えへん」と「けえへん」、ふだん言うのはどちらですか。"
+  },
+  {
+   "ref": "7",
+   "form": "あばかれへん",
+   "standard": "あばかれない",
+   "status": "described-for-this-place",
+   "source": "O04",
+   "question_for_a_speaker": "「あばかれへんため」は「あばかれないため（受け身）」と聞こえますか。「あばけない」と聞こえることはありませんか。"
+  },
+  {
+   "ref": "8",
+   "form": "けど",
+   "standard": "けれど",
+   "status": "no-source-found",
+   "source": "O15 (inference; also standard)",
+   "question_for_a_speaker": ""
+  },
+  {
+   "ref": "8",
+   "form": "行われたもんや",
+   "standard": "行われたものだ",
+   "status": "described-for-this-place",
+   "source": "O01 (や); もん for もの: no source found",
+   "question_for_a_speaker": ""
+  }
+ ],
+ "mixing": [],
+ "caricature_risk": [
+  {
+   "ref": "2, 3, 4, 5, 6, 7, 8",
+   "what": "Almost every sentence ends in や (ためや, からや, ことや; eight times in eight verses).",
+   "why": "The register says not to force a dialect form into every sentence. No famous endings, stage forms or sound spelling appear, so the overall risk looks low, but a speaker should say whether the steady や at each line end sounds like a performance. Question: 「文の終わりがほとんど全部「や」になっています。続けて聞いて、わざとらしく聞こえませんか。」"
+  },
+  {
+   "ref": "4, 7",
+   "what": "なんでかって at the start of two sentences.",
+   "why": "It leans toward chatty talk between two people; in a calm statement it may sound casual. Not in the reference, so this is a question, not a finding."
+  }
+ ],
+ "left_standard": []
+}

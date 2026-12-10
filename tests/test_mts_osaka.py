@@ -111,6 +111,26 @@ class ProfileAndRun(unittest.TestCase):
         else:
             self.assertTrue(all(v['status'] == 'machine draft, not checked by people' for v in h['verses']))
 
+    def test_runs_in_register_modern_mixed(self):
+        for name, open_gate in (('ja-osaka', True), ('ja-nagoya', False), ('ja-mikawa-west', False)):
+            run = os.path.join(MTS, 'pilot', 'runs', 'Jhn.3.14-21.%s.modern' % name)
+            man = pl.load(os.path.join(run, 'run.json'))
+            self.assertEqual((man['profile'], man['base'], man['open_standard_text']), (name, 'SBL', 'jpnm'))
+            self.assertIn('modern mixed', man['deviation'][0])
+            self.assertEqual(pl.verify(run), [], run)
+            self.assertEqual(pl.load(os.path.join(MTS, 'profiles', name + '.json'))['register']['id'], 'modern mixed')
+            self.assertEqual(pl.load(os.path.join(MTS, 'dialects', name + '.json'))['register']['id'], 'modern mixed')
+            versions = {e['role']: e['version'] for e in pl.read_log(run) if e['accepted']}
+            self.assertEqual((versions['drafter'], versions['dialect-checker'], versions['adversarial-reader']), (3, 2, 2))
+            self.assertTrue(all(e['author'] in ('claude-opus-5-5', 'mts/pipeline.py') for e in pl.read_log(run)))
+            h = pl.load(os.path.join(run, 'HANDOVER.json'))
+            self.assertEqual(h['withheld'], not open_gate, run)
+            self.assertIn('聖書本文ではありません', h['label']['native'])
+        text = ' '.join(v['text'] for v in pl.current_verses(os.path.join(MTS, 'pilot', 'runs', 'Jhn.3.14-21.ja-osaka.modern')))
+        for want in ('上げられんならん', '遣わしはったのは', '信じへん', 'ほんで'):  # the person's answers of 2026-12-10
+            self.assertIn(want, text)
+        self.assertNotIn('というのも', text)
+
     def test_no_dashes(self):
         for path in NEW + [os.path.join(ROOT, 'tests', 'test_mts_osaka.py')]:
             with open(path, encoding='utf-8') as f:

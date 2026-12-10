@@ -1,0 +1,170 @@
+{
+ "id": "ja-nagoya.Jhn.3.14-21",
+ "passage": "Jhn.3.14-21",
+ "language": {
+  "code": "ja",
+  "name": "Japanese, Nagoya speech",
+  "direction": "ltr",
+  "dialect": "ja-nagoya"
+ },
+ "label": {
+  "native": "これは機械の下書きです。人はまだ確かめていません。聖書本文ではありません。おかしいところを教えてください。",
+  "en": "A machine draft. No person has checked it yet. It is not Scripture. Please tell us what is wrong."
+ },
+ "status": "machine draft, not checked by people",
+ "human_review": "none",
+ "origin": "model-draft",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "base_text": "SBL, as tagged in STEPBible TAGNT, CC BY 4.0",
+ "licence_of_the_draft": "not decided. The roles that wrote it got the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. The dialect reference they got restates single facts, with credit, from papers, a grammar atlas with research terms and Wikipedia (CC BY-SA). Someone who knows licences should look before a text is called CC0.",
+ "run": "mts/pilot/runs/Jhn.3.14-21.ja-nagoya.modern",
+ "deviation": [
+  "This run applies the register \"modern mixed\" decided on 2026-12-10 (mts/METHOD.md, Register: modern mixed): a speaker in their 20s to 40s, mostly standard Japanese, the dialect in endings, copula, negation, a few common verbs and the respectful style. It is set in the profile and the dialect file, and drafter version 3, dialect checker version 2 and adversarial reader version 2 apply it. The earlier run aimed at a speaker of about 60.",
+  "Other inputs changed on 2026-12-10 by a person's decision, relayed by the project's master session: the key term for God in home editions is 神, not 神さま (keyterms/ja.json, preface Q3, Q12, Q13); the profile's register lists the person's answers to the questions about the first drafts (decided_wording, accepted_either), so the drafter and the checkers saw them.",
+  "The base text is SBL, not Byz, on the master's decision of 2026-12-10 (the MACULA ids and Open Logos alignments are SBLGNT). Stage (b) and (b2) were built from data already here with meaning.py --base SBL and passage_context.py --base SBL, with no new code. The SBL words are those STEPBible TAGNT tags for that edition; their order is TAGNT's line order, which TAGNT marks as undisplaced in all eight verses, and was not checked against a printed SBLGNT. The text differs from Byz in 3:15 (ἐν αὐτῷ, without μὴ ἀπόληται ἀλλ᾽), 3:16 and 3:17 (without αὐτοῦ) and the order of 3:19 (αὐτῶν πονηρὰ).",
+  "Because the base text changed, the source brief is new: a fresh source reader wrote it in the Nagoya run (Jhn.3.14-21.ja-nagoya.modern), and the Osaka and West Mikawa runs reuse it. The earlier runs used the Byz brief of the earlier Nagoya run.",
+  "Each model role was a fresh agent on claude-opus-5-5, handed only this message, the same for every role: \"Read the file <prompt path> and do exactly what it says. That file is your whole task. Open no other file and run no command except what you need to read that file and to write your answer. The file is long: read it in parts if you need to. Write your answer, only the JSON it asks for, to <answer path>, and nothing else. Then reply with the single word done.\" The session that started the agents had read the Greek and the earlier runs; it wrote no role's answer and changed none. No audit.json was written: the agents' transcripts were not read for this run.",
+  "No editor changed a verse, so there is no recheck.",
+  "Steps that differ from the earlier Nagoya run: a new source reader (above); drafter version 3 and editor version 2 in place of version 1; the back-translator and the adversarial reader on claude-opus-5-5 in place of claude-sonnet-5-5. The person's choice of 2026-12-04 for 3:19 (行いが悪だった) did not need to be put in again: the drafter wrote 悪だった itself. No pipeline.py decide and no recheck-person."
+ ],
+ "withheld": true,
+ "withheld_because": [
+  {
+   "id": "doctrine-reader-3",
+   "ref": "Jhn.3.19"
+  }
+ ],
+ "checker_findings_judged_not_a_bar": [],
+ "numbers": {
+  "meaning_units": 25,
+  "units_by_status_first_draft": {
+   "kept": 25
+  },
+  "findings_by_role": {
+   "shape-and-terms": 13,
+   "back-translator": 19,
+   "accuracy-checker": 9,
+   "doctrine-reader": 11,
+   "adversarial-reader": 12,
+   "dialect-checker": 3
+  },
+  "findings": 67,
+  "editor_decisions": {
+   "fixed": 2,
+   "not-a-problem": 40,
+   "open-disagreement": 25
+  },
+  "verses_edited": 0,
+  "open_disagreements": 12,
+  "script_counts_first_draft": {
+   "key_term_places": 53,
+   "key_term_places_kept": 53,
+   "linking_words": 24,
+   "linking_words_not_found": 8,
+   "added_spans": 5,
+   "characters": 407,
+   "dialect_forms": 22,
+   "dialect_forms_sourced": 20,
+   "dialect_forms_unsure": 2,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 7,
+   "negatives_found_in_draft": 9,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_counts_final_text": {
+   "key_term_places": 53,
+   "key_term_places_kept": 53,
+   "linking_words": 24,
+   "linking_words_not_found": 7,
+   "added_spans": 5,
+   "characters": 407,
+   "dialect_forms": 22,
+   "dialect_forms_sourced": 20,
+   "dialect_forms_unsure": 2,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 7,
+   "negatives_found_in_draft": 9,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_findings_final_text": 13,
+  "answers_refused": 0,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "longest_run_shared_with_an_existing_text_in_characters": {
+   "bungo": 4,
+   "jpnm": 14,
+   "kougo": 11
+  },
+  "for_comparison_longest_run_two_published_texts_share": {
+   "bungo and jpnm": 5,
+   "bungo and kougo": 6,
+   "jpnm and kougo": 11
+  },
+  "open_choices_the_drafter_listed_itself": 30,
+  "dialect_forms_by_status_first_draft": {
+   "shared-with-neighbors": 14
+  }
+ },
+ "unsure_words": [],
+ "questions_for_people": [
+  {
+   "id": "D1",
+   "ref": "Jhn.3.14"
+  },
+  {
+   "id": "D2",
+   "ref": "Jhn.3.14"
+  },
+  {
+   "id": "D3",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "D4",
+   "ref": "Jhn.3.15, Jhn.3.21"
+  },
+  {
+   "id": "D5",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "D6",
+   "ref": "Jhn.3.17"
+  },
+  {
+   "id": "D7",
+   "ref": "Jhn.3.17"
+  },
+  {
+   "id": "D8",
+   "ref": "Jhn.3.19"
+  },
+  {
+   "id": "D9",
+   "ref": "Jhn.3.19"
+  },
+  {
+   "id": "D10",
+   "ref": "Jhn.3.20-21"
+  },
+  {
+   "id": "D11",
+   "ref": "Jhn.3.21"
+  },
+  {
+   "id": "D12",
+   "ref": "whole passage, Jhn.3.18"
+  }
+ ],
+ "verses": [],
+ "standard_text": null,
+ "local_guide": null
+}

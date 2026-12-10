@@ -214,7 +214,9 @@ speaker of about 60. The register "modern mixed" replaces that:
 It is set as `register` in each profile and dialect file that uses it (`ja-osaka`, `ja-nagoya`, `ja-mikawa-west`), and the drafter
 (version 3), the dialect checker (version 2) and the adversarial reader (version 2) apply it. No source the dialect files opened
 describes speakers of that age group: the register is a person's decision, and speakers judge the result. The runs made with it are
-`pilot/runs/Jhn.3.14-21.ja-{osaka,nagoya,mikawa-west}.modern`. They are machine drafts, not Scripture, like everything here.
+`pilot/runs/Jhn.3.14-21.ja-{osaka,nagoya,mikawa-west}.modern`, on the SBL text (SBLGNT as tagged in STEPBible TAGNT), with 神 for God
+(preface Q3, decided the same day). The Osaka run passed its gate; the Nagoya and West Mikawa runs are withheld by theirs (`pilot/README.md`).
+They are machine drafts, not Scripture, like everything here.
 
 ## Where the pilot stands (2026-11-28)
 
