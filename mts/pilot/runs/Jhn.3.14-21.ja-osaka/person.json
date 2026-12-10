@@ -1,0 +1,421 @@
+{
+ "said_by": "project lead, relayed by the K20 M4 Pro master",
+ "date": "2026-12-10",
+ "how": "Answers given on 2026-12-10 to the questions about the Osaka draft: なあかん is too light for the divine must; use はる for what God does; keep 信じへん, やなくて, からや and ようにや.",
+ "decision": "3:14 上げられなあかん becomes 上げられんならん (O17, a firmer must). God takes はる: 愛しはった, 与えはった (3:16), 遣わしはった (3:17). Everything else is kept.",
+ "edits": [
+  {
+   "ref": "Jhn.3.14",
+   "before": "上げられなあかん",
+   "after": "上げられんならん",
+   "because_of": [
+    "dialect-checker-3",
+    "adversarial-reader-12",
+    "back-translator-1"
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "before": "愛したから、自分の子を、ひとり子を与えたんや",
+   "after": "愛しはったから、自分の子を、ひとり子を与えはったんや",
+   "because_of": [
+    "back-translator-5"
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "before": "遣わしたんは",
+   "after": "遣わしはったんは",
+   "because_of": [
+    "dialect-checker-6"
+   ]
+  }
+ ],
+ "revised_verses": [
+  {
+   "ref": "Jhn.3.14",
+   "text": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんならん。",
+   "added": [],
+   "notes": [
+    "モーセが荒れ野で蛇を上げた出来事は民数記21章にある。イスラエルの歴史の中の本当の出来事として語られている。",
+    "民数記21章8〜9節では、モーセは青銅で蛇を作って竿の上に掲げ、蛇にかまれた人はそれを見上げて生きた。「蛇を上げた」は、その蛇を竿の上に高く掲げたことを言う。神々へのお供えを上げることではない。",
+    "「人の子」は、福音書の中でイエスが自分のことを指して使う呼び名。ここでは「よその子」や「人間の子ども」という意味ではない。",
+    "「上げられる」は、蛇のように高く上げられることと、高められることの両方に読める。同じ動詞が二度使われている。",
+    "誰が話しているかについて：多くの訳は21節までイエスの言葉とし、口語訳は15節で言葉を閉じる。この下書きはかぎかっこを付けない。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart and nothing is added; the article on the snake is not rendered with a demonstrative.",
+     "concern": "τὸν ὄφιν has an article (a known snake); the draft says only 蛇. A person may want あの蛇."
+    },
+    {
+     "id": "KEEP-HISTORY",
+     "answer": "Moses and the wilderness stay in the text as real history, with the background in a note.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "人の子 is kept as a title with both words; no Christ appears in this verse.",
+     "concern": ""
+    },
+    {
+     "id": "NO-ANTI-JUDAISM",
+     "answer": "Moses is the model the Son of Man is compared with, joined by そして and ように with no contrast.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "そのように for οὕτως, chosen to echo そのように in 3.16; 同じように is more natural here but would break the echo.",
+    "上げられなあかん for δεῖ with the passive; standard 上げられなければならない, or 上げられんならん (O17, also sourced).",
+    "そして for καί; it could be left unspoken, but the link to 3.13 is then lost.",
+    "上げる (key term for ὑψόω) can be heard in home speech as making an offering (お供えを上げる); the adversarial reader asks for 高く掲げた. Only a person can change the key-term list (P3); see disagreement D1."
+   ],
+   "term_map": [
+    {
+     "strong": "G3475",
+     "words_in_draft": [
+      "モーセ"
+     ]
+    },
+    {
+     "strong": "G2048",
+     "words_in_draft": [
+      "荒れ野"
+     ]
+    },
+    {
+     "strong": "G3789",
+     "words_in_draft": [
+      "蛇"
+     ]
+    },
+    {
+     "strong": "G5312",
+     "words_in_draft": [
+      "上げた",
+      "上げられ"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子"
+     ]
+    },
+    {
+     "strong": "G0444",
+     "words_in_draft": [
+      "人"
+     ]
+    },
+    {
+     "strong": "G3779",
+     "words_in_draft": [
+      "そのように"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "καὶ",
+     "words_in_draft": "そして"
+    },
+    {
+     "greek": "καθὼς",
+     "words_in_draft": "ように"
+    },
+    {
+     "greek": "οὕτως",
+     "words_in_draft": "そのように"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "んならん",
+     "standard": "なければならない",
+     "reference": "O17",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "δεῖ is a divine necessity: んならん (O17, the older and firmer Osaka must, shared with Nagoya) rather than なあかん, which sounds like a parent telling a child to tidy up."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.16",
+   "text": "というのも、神さまは世の中をそのように愛しはったから、自分の子を、ひとり子を与えはったんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "added": [
+    "［ひとり子］"
+   ],
+   "notes": [
+    "「神さま」は、多くの神々の一つではなく、すべてを造られたただひとりの神を指す。",
+    "「そのように」は14節の「そのように」と同じギリシア語。「このような仕方で」とも「それほどまでに」とも読める。",
+    "「ひとり子」は「ただひとりの子」とも「ひとり生まれた子」とも読める。",
+    "「自分の子」の「自分の」は底本にあり、ネストレ・アーラント28版などにはない。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart; ［ひとり子］ stands for αὐτόν and is marked.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神さま is used, with a note that it is the one Creator.",
+     "concern": "Without the note, 神さま can still be heard as one kami among many."
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "The Son is 自分の子 and ひとり子, kept distinct from God the Father as the one who is given; nothing makes him a lesser god.",
+     "concern": ""
+    },
+    {
+     "id": "CHRIST-ALONE",
+     "answer": "ひとり子 keeps the Son unique, and みんな keeps everyone who believes included.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "自分の子, ひとり子 reads as God's own Son, not a son of a god.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "そのように for οὕτως keeps the manner sense and the echo of 3.14; それほどまでに gives only degree.",
+    "〜愛したから、〜与えたんや for ὥστε; から makes the result clear but could be heard as a reason; 与えたほどに is the other option.",
+    "というのも for γάρ; ending the sentence with 〜からや is the other option.",
+    "［ひとり子］ for αὐτόν, as Q12 recommends; 神さまの子 is the other option.",
+    "愛する said aloud in Osaka home speech (Q6): a speaker should say whether it can be said."
+   ],
+   "term_map": [
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神さま"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G0025",
+     "words_in_draft": [
+      "愛しはった"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子"
+     ]
+    },
+    {
+     "strong": "G3439",
+     "words_in_draft": [
+      "ひとり子"
+     ]
+    },
+    {
+     "strong": "G4100",
+     "words_in_draft": [
+      "信じる"
+     ]
+    },
+    {
+     "strong": "G0622",
+     "words_in_draft": [
+      "滅びる"
+     ]
+    },
+    {
+     "strong": "G0166",
+     "words_in_draft": [
+      "永遠の"
+     ]
+    },
+    {
+     "strong": "G2222",
+     "words_in_draft": [
+      "いのち"
+     ]
+    },
+    {
+     "strong": "G3779",
+     "words_in_draft": [
+      "そのように"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "οὕτως",
+     "words_in_draft": "そのように"
+    },
+    {
+     "greek": "ὥστε",
+     "words_in_draft": "愛したから"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "ためや"
+    },
+    {
+     "greek": "ἀλλ᾽",
+     "words_in_draft": "んやなくて"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "与えはったんや",
+     "standard": "与えたのだ",
+     "reference": "O02",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "God is the doer: はる, the respectful verb of everyday Osaka (O19), on 愛しはった and 与えはった."
+    },
+    {
+     "form": "んやなくて",
+     "standard": "のではなくて",
+     "reference": "O02, O16",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "Same wording as 3.15."
+    },
+    {
+     "form": "ためや",
+     "standard": "ためだ",
+     "reference": "O01",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Plain copula."
+    }
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "text": "というのも、神さまが自分の子を世の中に遣わしはったんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。",
+   "added": [
+    "［神さまの子］"
+   ],
+   "notes": [
+    "「さばく」はここでは有罪の判決を下すという意味合いが強い。17節、18節の「さばく」と19節の「さばき」は同じ語の仲間。",
+    "神さまは子を遣わした。否定されているのは遣わしたことではなく、その目的である。"
+   ],
+   "checkpoint_answers": [
+    {
+     "id": "ADD-NOTHING",
+     "answer": "Every Greek word has a counterpart; ［神さまの子］ stands for αὐτοῦ and is marked.",
+     "concern": "［神さまの子］ adds a fifth 神さま to the passage; a person may prefer ［ひとり子］ or another wording."
+    },
+    {
+     "id": "NIC-ONE-GOD",
+     "answer": "神さま is the one who sends, the same word as in 3.16.",
+     "concern": ""
+    },
+    {
+     "id": "NIC-SON-IS-GOD",
+     "answer": "The Son is sent by God and is the one through whom the world is saved; he is kept distinct from the Father.",
+     "concern": ""
+    },
+    {
+     "id": "MESSIAH-SON",
+     "answer": "自分の子 and 神さまの子 read as a title of who Jesus is.",
+     "concern": ""
+    }
+   ],
+   "uncertain": [
+    "［神さまの子］ for δι᾽ αὐτοῦ, following Q12 (the Greek has just said his Son); ［ひとり子］ is the other option.",
+    "The sentence is long for one breath; it could be split after ためやなくて, but the strong but would then be lost.",
+    "〜ためやからや joins γάρ with the purpose; a speaker may find it heavy.",
+    "δι᾽ αὐτοῦ cannot stand last in Japanese; the weight is carried by placing it just before 救われる."
+   ],
+   "term_map": [
+    {
+     "strong": "G2316",
+     "words_in_draft": [
+      "神さま",
+      "神さま"
+     ]
+    },
+    {
+     "strong": "G5207",
+     "words_in_draft": [
+      "子",
+      "子"
+     ]
+    },
+    {
+     "strong": "G2889",
+     "words_in_draft": [
+      "世の中",
+      "世の中",
+      "世の中"
+     ]
+    },
+    {
+     "strong": "G2919",
+     "words_in_draft": [
+      "さばく"
+     ]
+    },
+    {
+     "strong": "G4982",
+     "words_in_draft": [
+      "救われる"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "greek": "γὰρ",
+     "words_in_draft": "というのも"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "さばくため"
+    },
+    {
+     "greek": "ἀλλ᾽",
+     "words_in_draft": "やなくて"
+    },
+    {
+     "greek": "ἵνα",
+     "words_in_draft": "救われるため"
+    }
+   ],
+   "dialect_forms": [
+    {
+     "form": "遣わしはったんは",
+     "standard": "遣わしたのは",
+     "reference": "O02",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "God is the doer: はる (O19)."
+    },
+    {
+     "form": "ためやなくて",
+     "standard": "ためではなくて",
+     "reference": "O16",
+     "sure": "unsure",
+     "respectful_alternative": "",
+     "why": "Not this purpose but that one."
+    },
+    {
+     "form": "ためやからや",
+     "standard": "ためだからだ",
+     "reference": "O01, O13",
+     "sure": "sourced",
+     "respectful_alternative": "",
+     "why": "Plain copula with から for the reason link."
+    }
+   ]
+  }
+ ]
+}

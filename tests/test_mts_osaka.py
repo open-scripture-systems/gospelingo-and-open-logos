@@ -104,7 +104,7 @@ class ProfileAndRun(unittest.TestCase):
         self.assertTrue(man['deviation'])
         self.assertEqual(pl.verify(RUN), [])
         h = pl.load(os.path.join(RUN, 'HANDOVER.json'))
-        self.assertEqual(h['human_review'], 'none')
+        self.assertTrue(h['human_review'].startswith('none; one wording was chosen by'), h['human_review'])  # the 2026-12-10 decisions (person.json)
         self.assertIn('聖書本文ではありません', h['label']['native'])
         if h['withheld']:  # no verse and no piece of one while its own gate holds it back
             self.assertEqual(h['verses'], [])

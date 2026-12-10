@@ -12,7 +12,7 @@
   "en": "A machine draft. No person has checked it yet. It is not Scripture. Please tell us what is wrong."
  },
  "status": "machine draft, not checked by people",
- "human_review": "none",
+ "human_review": "none; one wording was chosen by project lead, relayed by the K20 M4 Pro master on 2026-12-10, nothing else",
  "origin": "model-draft",
  "model": "claude-opus-5-5",
  "date": "2026-12-10",
@@ -83,22 +83,23 @@
    "linking_words": 25,
    "linking_words_not_found": 0,
    "added_spans": 4,
-   "characters": 409,
+   "characters": 415,
    "dialect_forms": 26,
    "dialect_forms_sourced": 18,
    "dialect_forms_unsure": 8,
-   "dialect_marker_hits": 0,
+   "dialect_marker_hits": 3,
    "negatives_in_greek": 8,
-   "negatives_found_in_draft": 8,
+   "negatives_found_in_draft": 9,
    "numbers_in_greek": 0,
    "numbers_found_in_draft": 0,
    "names_in_greek": 1,
    "names_found_in_draft": 1
   },
-  "script_findings_final_text": 5,
+  "script_findings_final_text": 9,
   "answers_refused": 0,
   "models": [
-   "claude-opus-5-5"
+   "claude-opus-5-5",
+   "project lead, relayed by the K20 M4 Pro master"
   ],
   "longest_run_shared_with_an_existing_text_in_characters": {
    "bungo": 4,
@@ -137,9 +138,9 @@
   },
   {
    "ref": "Jhn.3.17",
-   "form": "遣わしたんは",
+   "form": "遣わしはったんは",
    "standard": "遣わしたのは",
-   "why": "ん for の before は is common speech; the reference describes ん only with や.",
+   "why": "God is the doer: はる (O19).",
    "says": "drafter: no source"
   },
   {
@@ -201,16 +202,6 @@
  ],
  "questions_for_people": [
   {
-   "id": "D1",
-   "ref": "Jhn.3.14",
-   "question": "「モーセが荒れ野で蛇を上げたように」と聞いて、お供えを上げる話に聞こえますか。それとも、高く掲げた話に聞こえますか。"
-  },
-  {
-   "id": "D2",
-   "ref": "Jhn.3.14",
-   "question": "この文の「上げられなあかん」は、軽く聞こえますか。「上げられんならん」のほうが合いますか。"
-  },
-  {
    "id": "D3",
    "ref": "Jhn.3.16",
    "question": "「神さまは世の中をそのように愛したから」と聞いて、「それほど愛した」と聞こえますか。それとも「さっきの蛇と同じやり方で愛した」と聞こえますか。"
@@ -236,11 +227,6 @@
    "question": "家で話すとき、「憎む」「暴かれる」と言いますか。言わないなら、どう言いますか。"
   },
   {
-   "id": "D8",
-   "ref": "Jhn.3.21",
-   "question": "「真理を行う人」「神さまにあって行われたもん」と耳で聞いて、意味がわかりますか。"
-  },
-  {
    "id": "D9",
    "ref": "Jhn.3.18",
    "question": "「ひとり子の名前を信じてへん」と聞いて、意味が通じますか。"
@@ -259,11 +245,6 @@
    "id": "D12",
    "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.17",
    "question": "「滅びるんやなくて」と「滅びるんやのうて」、ふだんはどちらを言いますか。"
-  },
-  {
-   "id": "D13",
-   "ref": "Jhn.3.17",
-   "question": "「遣わしたんは」と「遣わしたのは」、ふだんの話し方ではどちらが自然ですか。"
   },
   {
    "id": "D14",
@@ -289,14 +270,14 @@
  "verses": [
   {
    "ref": "Jhn.3.14",
-   "text": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん。",
-   "text_with_added_words_marked": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん。",
+   "text": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんならん。",
+   "text_with_added_words_marked": "そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんならん。",
    "added": [],
    "status": "machine draft, not checked by people",
    "origin": "model-draft",
    "model": "claude-opus-5-5",
    "date": "2026-12-10",
-   "draft_sha": "f44899afc8c60a7d",
+   "draft_sha": "30772183d55afbe1",
    "notes": [
     {
      "text": "モーセが荒れ野で蛇を上げた出来事は民数記21章にある。イスラエルの歴史の中の本当の出来事として語られている。",
@@ -379,8 +360,8 @@
   },
   {
    "ref": "Jhn.3.16",
-   "text": "というのも、神さまは世の中をそのように愛したから、自分の子を、ひとり子を与えたんや。それは、ひとり子を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
-   "text_with_added_words_marked": "というのも、神さまは世の中をそのように愛したから、自分の子を、ひとり子を与えたんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "text": "というのも、神さまは世の中をそのように愛しはったから、自分の子を、ひとり子を与えはったんや。それは、ひとり子を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
+   "text_with_added_words_marked": "というのも、神さまは世の中をそのように愛しはったから、自分の子を、ひとり子を与えはったんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。",
    "added": [
     "［ひとり子］"
    ],
@@ -388,7 +369,7 @@
    "origin": "model-draft",
    "model": "claude-opus-5-5",
    "date": "2026-12-10",
-   "draft_sha": "73bff81b847d8b90",
+   "draft_sha": "c11d688eeed7c965",
    "notes": [
     {
      "text": "「神さま」は、多くの神々の一つではなく、すべてを造られたただひとりの神を指す。",
@@ -426,8 +407,8 @@
   },
   {
    "ref": "Jhn.3.17",
-   "text": "というのも、神さまが自分の子を世の中に遣わしたんは、世の中をさばくためやなくて、世の中が神さまの子を通して救われるためやからや。",
-   "text_with_added_words_marked": "というのも、神さまが自分の子を世の中に遣わしたんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。",
+   "text": "というのも、神さまが自分の子を世の中に遣わしはったんは、世の中をさばくためやなくて、世の中が神さまの子を通して救われるためやからや。",
+   "text_with_added_words_marked": "というのも、神さまが自分の子を世の中に遣わしはったんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。",
    "added": [
     "［神さまの子］"
    ],
@@ -435,7 +416,7 @@
    "origin": "model-draft",
    "model": "claude-opus-5-5",
    "date": "2026-12-10",
-   "draft_sha": "335522718cb42d36",
+   "draft_sha": "65df6ad0c061a71f",
    "notes": [
     {
      "text": "「さばく」はここでは有罪の判決を下すという意味合いが強い。17節、18節の「さばく」と19節の「さばき」は同じ語の仲間。",

@@ -17,7 +17,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん。 |
+| Draft | そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられんならん。 |
+| First draft, before the editor | そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | モーセが荒野で蛇を上げたように、人の子も上げられなければなりません。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | And, just as Moses lifted up the snake in the wilderness, the Son of Man too, in that same way, has to be lifted up. |
 | Note | モーセが荒れ野で蛇を上げた出来事は民数記21章にある。イスラエルの歴史の中の本当の出来事として語られている。 |
@@ -41,7 +42,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | というのも、神さまは世の中をそのように愛したから、自分の子を、ひとり子を与えたんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。 |
+| Draft | というのも、神さまは世の中をそのように愛しはったから、自分の子を、ひとり子を与えはったんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。 |
+| First draft, before the editor | というのも、神さまは世の中をそのように愛したから、自分の子を、ひとり子を与えたんや。それは、［ひとり子］を信じる人がみんな、滅びるんやなくて、永遠のいのちを持つためや。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | 神は世をこれほどまでに愛し、そのひとり子をお与えになりました。それは、この方を信じる者がだれも滅びることなく、永遠の命を持つためです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | Because, God loved the world in that way, so he gave his own child, the only child. That is so that all the people who believe in [the only child], instead of perishing, will have eternal life. |
 | Note | 「神さま」は、多くの神々の一つではなく、すべてを造られたただひとりの神を指す。 |
@@ -53,7 +55,8 @@ Made by `mts/run_report.py` from the files in this folder. Who saw what is in `m
 
 | | |
 |---|---|
-| Draft | というのも、神さまが自分の子を世の中に遣わしたんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。 |
+| Draft | というのも、神さまが自分の子を世の中に遣わしはったんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。 |
+| First draft, before the editor | というのも、神さまが自分の子を世の中に遣わしたんは、世の中をさばくためやなくて、世の中が［神さまの子］を通して救われるためやからや。 |
 | フリーダム・バイブル (Japanese Freedom Bible) | 神が御子を世に遣わされたのは、世を裁くためではなく、御子を通して世が救われるためです。 |
 | Back-translation of the first draft, by a reader who saw only the Japanese | Because, the reason God sent his own child into the world is not to judge the world, but so that the world will be saved through [God's child]. |
 | Note | 「さばく」はここでは有罪の判決を下すという意味合いが強い。17節、18節の「さばく」と19節の「さばき」は同じ語の仲間。 |
@@ -117,10 +120,10 @@ These count what the roles wrote. They are not a score, and fewer findings do no
 | verses edited | 1 |
 | open disagreements | 17 |
 | script counts first draft | key term places 54; key term places kept 54; linking words 25; linking words not found 14; added spans 4; characters 409; dialect forms 25; dialect forms sourced 19; dialect forms unsure 6; dialect marker hits 0; negatives in greek 8; negatives found in draft 8; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
-| script counts final text | key term places 54; key term places kept 54; linking words 25; linking words not found 0; added spans 4; characters 409; dialect forms 26; dialect forms sourced 18; dialect forms unsure 8; dialect marker hits 0; negatives in greek 8; negatives found in draft 8; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
-| script findings final text | 5 |
+| script counts final text | key term places 54; key term places kept 54; linking words 25; linking words not found 0; added spans 4; characters 415; dialect forms 26; dialect forms sourced 18; dialect forms unsure 8; dialect marker hits 3; negatives in greek 8; negatives found in draft 9; numbers in greek 0; numbers found in draft 0; names in greek 1; names found in draft 1 |
+| script findings final text | 9 |
 | answers refused | 0 |
-| models | claude-opus-5-5 |
+| models | claude-opus-5-5, project lead, relayed by the K20 M4 Pro master |
 | longest run shared with an existing text in characters | bungo 4; jpnm 14; kougo 11 |
 | for comparison longest run two published texts share | bungo and jpnm 5; bungo and kougo 6; jpnm and kougo 11 |
 | open choices the drafter listed itself | 35 |
@@ -131,14 +134,14 @@ These count what the roles wrote. They are not a score, and fewer findings do no
 
 Nothing here was averaged. The draft keeps the wording it had, and a person answers.
 
-### D1, Jhn.3.14: 蛇を上げた / 上げられなあかん: whether 上げる is heard as making an offering
+### D1, Jhn.3.14: 蛇を上げた / 上げられなあかん: whether 上げる is heard as making an offering (a person has decided this, see below)
 
 - adversarial-reader: In home speech 上げる is said of offerings (お供えを上げる, 線香を上げる). With snake shrines around Osaka, 蛇を上げた can be heard as snake worship, and the Son of Man as a human offering. Use 高く掲げた or 竿の上に高く上げた, or add ［青銅の蛇を竿に］.
 - drafter and key-term list: 上げる is the key term for ὑψόω (P3). The same verb must stand for the snake and for the Son of Man, and it carries both raised high and exalted (units 3.14, easily_lost). Another verb breaks the comparison; a note now tells the Numbers 21 story.
 - In the draft now: そして、モーセが荒れ野で蛇を上げたように、人の子も、そのように上げられなあかん。
 - Question: 「モーセが荒れ野で蛇を上げたように」と聞いて、お供えを上げる話に聞こえますか。それとも、高く掲げた話に聞こえますか。
 
-### D2, Jhn.3.14: 上げられなあかん: whether なあかん is too light for this solemn must
+### D2, Jhn.3.14: 上げられなあかん: whether なあかん is too light for this solemn must (a person has decided this, see below)
 
 - dialect-checker: あかん is one of the best-known Kansai words (O29); in this heavy line it may sound light.
 - adversarial-reader: なあかん is how a parent nags; God's must can sound like a chore. Ask whether ならへん or 上げられることになってる carries the weight better.
@@ -186,7 +189,7 @@ Nothing here was averaged. The draft keeps the wording it had, and a person answ
 - In the draft now: 光を憎んで、 / 自分の行いが暴かれへんように
 - Question: 家で話すとき、「憎む」「暴かれる」と言いますか。言わないなら、どう言いますか。
 
-### D8, Jhn.3.21: 真理を行う人 / 神さまにあって行われたもん
+### D8, Jhn.3.21: 真理を行う人 / 神さまにあって行われたもん (a person has decided this, see below)
 
 - adversarial-reader: にあって is Bible-translation Japanese, and read aloud 神さまにあって can be heard as 神さまに会って, like a vision. 真理を行う sounds like a slogan of a new religion. Use 神さまと一緒にやったことや, and 本当のことをする人 or 真実に生きる人.
 - dialect-checker: 真理を行う and 神さまにあって may be too stiff; how would one say them at home?
@@ -223,7 +226,7 @@ Nothing here was averaged. The draft keeps the wording it had, and a person answ
 - In the draft now: 滅びるんやなくて (3.15, 3.16), さばくためやなくて (3.17)
 - Question: 「滅びるんやなくて」と「滅びるんやのうて」、ふだんはどちらを言いますか。
 
-### D13, Jhn.3.17: 遣わしたんは
+### D13, Jhn.3.17: 遣わしたんは (a person has decided this, see below)
 
 - drafter: ん for の before は is common speech; marked unsure, because the reference describes ん only with や.
 - dialect-checker: No source; 遣わしたのは may be better.
@@ -267,6 +270,19 @@ A new reader compared each change with the Greek:
 - Jhn.3.21: better. εἰργασμένα (from ἐργάζομαι) belongs to the same family as τὰ ἔργα, which the verse renders 行い. With 行われた the reader now hears 行い and 行われた together, so the deeds/done link the brief asks for (Jhn.3.21.u4, easily_lost on 3.21) is kept, where なされた broke it. Meaning is unchanged: the perfect is still kept by 行われたもん (done and standing as done), it is still passive so the person is not praised as the doer, and 神さまにあって still stands before it with its weight. なされた is also a more formal, written word than 行われた, so the change does not move away from home speech. One small cost is noted as a finding: 行う now also renders ποιῶν in the same verse.
 - Finding, Jhn.3.21 (question): After the edit one Japanese verb, 行う, renders two Greek verbs in the same verse: ποιῶν (does the truth) and εἰργασμένα (have been done). In the Greek the second verb echoes ἔργα, not ποιῶν. The Japanese now ties doing the truth to the deeds done in God more closely than the Greek wording does. The contrast the brief protects (ποιῶν against πράσσων in 3.20, here 行う against してる) is still kept, so this is not a loss of meaning, only a link the Greek does not make by wording.
 
+## What a person decided
+
+3:14 上げられなあかん becomes 上げられんならん (O17, a firmer must). God takes はる: 愛しはった, 与えはった (3:16), 遣わしはった (3:17). Everything else is kept. (project lead, relayed by the K20 M4 Pro master, 2026-12-10; Answers given on 2026-12-10 to the questions about the Osaka draft: なあかん is too light for the divine must; use はる for what God does; keep 信じへん, やなくて, からや and ようにや.)
+
+- Jhn.3.14: 上げられなあかん → 上げられんならん (it answers dialect-checker-3, adversarial-reader-12, back-translator-1)
+- Jhn.3.16: 愛したから、自分の子を、ひとり子を与えたんや → 愛しはったから、自分の子を、ひとり子を与えはったんや (it answers back-translator-5)
+- Jhn.3.17: 遣わしたんは → 遣わしはったんは (it answers dialect-checker-6)
+
+A new reader with the Greek looked at it: Jhn.3.14: same. δεῖ is necessity. Both 上げられなあかん and 上げられんならん say must, not will or should, so the necessity stays as strong. The verb 上げる is unchanged, so ὑψόω is still heard twice (ὕψωσεν, ὑψωθῆναι: 上げた, 上げられ), and the passive with no doer stays. The comparison καθὼς ... οὕτως (ように ... そのように) is untouched. Whether んならん is what a speaker of about 60 says at home (Q10), and its source (D4), are for speakers to judge; this role does not judge naturalness.; Jhn.3.16: same. The edit adds the respectful ending はる to the verbs with God as subject: 愛しはった for ἠγάπησεν and 与えはった for ἔδωκεν. The Greek has no respect forms (Q5), but はる adds no content: God is still the one who loves and the one who gives, both are still told as completed facts (aorist), 与える stays give and is still a different verb from 遣わす in 3.17, the result link ὥστε (から) and the order putting the Son before gave are unchanged. One small cost: the love verb in 3.19 (ἠγάπησαν, 愛した) now differs in its ending from 3.16, so the echo is a little less exact. The stem 愛する is kept, so the echo stands. See the finding.; Jhn.3.17: same. 遣わしはった adds only the respectful ending to ἀπέστειλεν, matching 3.16, so God's verbs are treated the same way in both verses. The not still falls on the purpose, not on the sending (遣わしはったんは、... さばくためやなくて), so it does not sound as if God did not send his Son. Send stays a different verb from give, and world still comes three times.
+- Finding, Jhn.3.16 (question): The Greek uses the same verb, in the same aorist form apart from the person, for God loving the world and for people loving the darkness. After the edit, God's love has the respectful はる and the people's love does not. The stem 愛する is the same, so the echo is kept, but the endings now mark the two subjects apart, which the Greek does not do. A reader may still hear the irony; this is a question, not a bar.
+
+Nobody has said yes to the draft as a whole: no speaker and no reader of Greek has checked it.
+
 ## Words where real usage is not known
 
 No published description was found for these, or it describes other speech. A model's feeling is not a source.
@@ -275,7 +291,7 @@ No published description was found for these, or it describes other speech. A mo
 |---|---|---|---|---|
 | Jhn.3.15 | んやなくて | のではなくて | Carries the sharp turn from perishing to life; O16 is built from O01 and O24 and no source gives it directly. | drafter: no source |
 | Jhn.3.16 | んやなくて | のではなくて | Same wording as 3.15. | drafter: no source |
-| Jhn.3.17 | 遣わしたんは | 遣わしたのは | ん for の before は is common speech; the reference describes ん only with や. | drafter: no source |
+| Jhn.3.17 | 遣わしはったんは | 遣わしたのは | God is the doer: はる (O19). | drafter: no source |
 | Jhn.3.17 | ためやなくて | ためではなくて | Not this purpose but that one. | drafter: no source |
 | Jhn.3.18 | 信じへん | 信じない | Upper ichidan negative varies by speaker (信じひん). | drafter: no source |
 | Jhn.3.20 | 来えへん | 来ない | Negative of 来る varies (けえへん). | drafter: no source |

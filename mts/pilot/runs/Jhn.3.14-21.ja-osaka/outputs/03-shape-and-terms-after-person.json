@@ -1,0 +1,112 @@
+{
+ "findings": [
+  {
+   "id": "S1",
+   "ref": "Jhn.3.19",
+   "category": "repetition",
+   "severity": "question",
+   "draft_words": "来えへん、来てる、来る",
+   "problem": "ἔρχομαι stands 3 times; the draft renders it: 来えへん、来てる、来る",
+   "evidence": "passage context, repetition",
+   "rule": "P4"
+  },
+  {
+   "id": "S2",
+   "ref": "Jhn.3.16",
+   "category": "dialect-respect",
+   "severity": "question",
+   "draft_words": "はった",
+   "problem": "a respectful form in the text: the profile asks for plain verbs (Q5)",
+   "evidence": "GAJ 6-273, 6-284; WP-K",
+   "rule": "D2"
+  },
+  {
+   "id": "S3",
+   "ref": "Jhn.3.16",
+   "category": "dialect-respect",
+   "severity": "question",
+   "draft_words": "はった",
+   "problem": "a respectful form in the text: the profile asks for plain verbs (Q5)",
+   "evidence": "GAJ 6-273, 6-284; WP-K",
+   "rule": "D2"
+  },
+  {
+   "id": "S4",
+   "ref": "Jhn.3.17",
+   "category": "dialect-respect",
+   "severity": "question",
+   "draft_words": "はった",
+   "problem": "a respectful form in the text: the profile asks for plain verbs (Q5)",
+   "evidence": "GAJ 6-273, 6-284; WP-K",
+   "rule": "D2"
+  },
+  {
+   "id": "S5",
+   "ref": "Jhn.3.17",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "ためやからや",
+   "problem": "called sourced, but 'O01, O13' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S6",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "さばかれてるんや",
+   "problem": "called sourced, but 'O10, O02' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S7",
+   "ref": "Jhn.3.18",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "からや",
+   "problem": "called sourced, but 'O13, O01' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S8",
+   "ref": "Jhn.3.20",
+   "category": "dialect-source",
+   "severity": "major",
+   "draft_words": "からや",
+   "problem": "called sourced, but 'O13, O01' is not a feature in the reference",
+   "evidence": "mts/dialects",
+   "rule": "D4"
+  },
+  {
+   "id": "S9",
+   "ref": "Jhn.3.14",
+   "category": "negation",
+   "severity": "question",
+   "draft_words": "",
+   "problem": "0 negatives in the Greek, 1 found in the draft",
+   "evidence": "TAGNT: G3361, G3364, G3365, G3366, G3367, G3368, G3369, G3371, G3380, G3383, G3756, G3761, G3762, G3763, G3764, G3765, G3768, G3777, G3780",
+   "rule": "P13"
+  }
+ ],
+ "counts": {
+  "key_term_places": 54,
+  "key_term_places_kept": 54,
+  "linking_words": 25,
+  "linking_words_not_found": 0,
+  "added_spans": 4,
+  "characters": 415,
+  "dialect_forms": 26,
+  "dialect_forms_sourced": 18,
+  "dialect_forms_unsure": 8,
+  "dialect_marker_hits": 3,
+  "negatives_in_greek": 8,
+  "negatives_found_in_draft": 9,
+  "numbers_in_greek": 0,
+  "numbers_found_in_draft": 0,
+  "names_in_greek": 1,
+  "names_found_in_draft": 1
+ }
+}
