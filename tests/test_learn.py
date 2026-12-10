@@ -487,6 +487,14 @@ class TestOpenCourses(unittest.TestCase):
         self.assertEqual(self.C['zh']['speaking'], [])  # none yet, and the app says "not made yet"
         self.assertIn("if (UR && h === 'speaking' && !DATA.speaking.length) return notMade('speaking', 'speak');", APP)
         self.assertIn("(UR ? urFlag() + '<div class=\"ows-draft\" role=\"note\"><p>' + CT('draftSpeak') + '</p>' + ownNote() + '</div>' : '')", APP)
+        zh = self.C['zh']  # traditional characters: the 1919 text as Wikisource prints it, token for token beside the simplified one
+        self.assertIn('hant', [sc['id'] for sc in zh['scripts']])
+        for v in zh['verses']:
+            self.assertEqual(len(v['tokens']), len([t for t in v['tokens'] if t.get('a')]))
+            self.assertEqual(''.join(p['alt'] for p in v['pieces']), v['alt'])
+        self.assertEqual({w['text']: w['alt'] for w in zh['words']}['独生子'], '獨生子')
+        self.assertIn(('爱', '愛'), [(l['letter'], l['alt']) for r in zh['reading'] if r['script'] for l in r['script']['letters']])
+        self.assertIn("urLines(esc(script() === 'hant' && x.alt ? x.alt : x.text)", APP)
         self.assertIs(self.C['zh']['safety'], True)   # the safety note of the verifier page, as for Urdu
         self.assertIs(self.C['es']['safety'], False)
 
