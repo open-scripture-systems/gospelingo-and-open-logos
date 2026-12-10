@@ -61,7 +61,7 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 .a2foot { max-width: 1180px; margin: 0 auto 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   font: 13px/1.5 var(--a2-ui); color: var(--ink-2); }
 .osslogo { display: inline-flex; flex: none; } .osslogo img { display: block; }
-.a2name { display: inline-flex; align-items: center; gap: 8px; }
+.brandname { display: inline-flex; align-items: center; gap: 8px; }
 .a2by { display: flex; align-items: center; gap: 10px; }
 .ows-page footer { max-width: var(--col-max); margin: var(--sp-7) auto 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .ows-page footer::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: var(--sp-4); }  /* reading pages: the footer sits in the same column as the text */
@@ -79,11 +79,11 @@ h1 { font-size: clamp(30px, 5vw, 46px) !important; line-height: 1.05 !important;
 CONTROLS = site_parts.CONTROLS
 TEXT_BUTTON = CONTROLS
 # One navigation: every tool page links home and to the Study Workspace, and the workspace lists every tool in its rail.
-BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) + 'Open Logos</span>' + site_parts.WS_LINK +
+BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="brandname">' + site_parts.brand_mark('{home}', 28) + 'Open Logos</span>' + site_parts.WS_LINK +
        '<span>Free Bible study tools from open data</span></div>' + TEXT_BUTTON + '</nav>\n')
 HOME_BAR = '<div class="a2bar a2bar-home">' + TEXT_BUTTON + '</div>\n'
 # The group's own pages (the home page is the site root, Join us is join/): the group's name, not the workshop's
-GROUP_BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="a2name">' + site_parts.brand_mark('{home}', 28) +
+GROUP_BAR = ('<nav class="a2bar" aria-label="Site"><div class="a2links">' + site_parts.HOME_BTN + '<span class="brandname">' + site_parts.brand_mark('{home}', 28) +
              'Open Scripture Systems</span><a class="a2ws" href="{home}languages/">Local languages</a></div>' + TEXT_BUTTON + '</nav>\n')
 
 # Larger text: one button at the top right of every page, for readers who find small print hard. The choice is kept

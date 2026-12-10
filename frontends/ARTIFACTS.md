@@ -5,7 +5,6 @@
 | base | dist/index.html | https://claude.ai/artifact/XR9MCnaRK3GbQa27DxU6c5 |
 | illustrated (story-first ministry, e.g. BibleProject) | dist/illustrated.html | https://claude.ai/artifact/HKVoGwFFbnwxdipg1UEGVD |
 | reading-app (e.g. YouVersion) | dist/reading-app.html | https://claude.ai/artifact/LAAviF1tMSqijDwKbycRzV |
-| acts2 | dist/acts2.html | https://claude.ai/artifact/Tco3NJeQwkJykN9NgQQGzS |
 | gateway | dist/gateway.html | https://claude.ai/artifact/9Pt8VX7sYyZvyfohdbd8KG |
 | biola | dist/biola.html | https://claude.ai/artifact/ASmPqMv3YkUitfUafbzjZH |
 | southern | dist/southern.html | https://claude.ai/artifact/Snouedu7vSFW89VqL9LaXY |
