@@ -1,0 +1,105 @@
+{
+ "about": "What each agent did with its tools, read from the transcripts of the session on 2026-12-10 (the transcripts are not in the repository). \"opened\" lists every file an agent read with the file tool. \"shell_named\" lists the files its shell commands named. Every command was searched for file names: they named only the agent's own prompt, its own answer file and its own helper script. That is a search of the text and no proof. Each agent was started by one session that had read the Greek and other runs; the agents themselves got only the path of their prompt and of their answer file. The agents also had the standing instructions of the machine in their context (writing rules, no Bible text). Tokens are what the tool reported for the whole agent, its fixed overhead included.",
+ "roles": {
+  "drafter": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "02-drafter.txt"
+   ],
+   "shell_named": [
+    "02-drafter.json"
+   ],
+   "tokens_reported": 152858
+  },
+  "back-translator": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "04-back-translator.txt"
+   ],
+   "shell_named": [
+    "04-back-translator.json"
+   ],
+   "tokens_reported": 99421
+  },
+  "doctrine-reader": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "06-doctrine-reader.txt"
+   ],
+   "shell_named": [
+    "06-doctrine-reader.json"
+   ],
+   "tokens_reported": 133346
+  },
+  "dialect-checker": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "07-dialect-checker.txt"
+   ],
+   "shell_named": [
+    "07-dialect-checker.json"
+   ],
+   "tokens_reported": 112350
+  },
+  "adversarial-reader": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "08-adversarial-reader.txt"
+   ],
+   "shell_named": [
+    "08-adversarial-reader.json"
+   ],
+   "tokens_reported": 104475,
+   "note": "it ran sed on its own answer file once, replacing ほんま with 本当 in one of its own example phrases, before it handed the answer in"
+  },
+  "accuracy-checker": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "05-accuracy-checker.txt"
+   ],
+   "shell_named": [
+    "05-accuracy-checker.json"
+   ],
+   "tokens_reported": 149501
+  },
+  "editor": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "09-editor.txt"
+   ],
+   "shell_named": [
+    "09-editor.json",
+    "09-editor.txt",
+    "check09.py"
+   ],
+   "tokens_reported": 198109,
+   "note": "it read its own prompt file in parts with sed and awk, and wrote check09.py to check its own answer"
+  },
+  "recheck": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "opened": [
+    "10-recheck.txt"
+   ],
+   "shell_named": [
+    "10-recheck.json"
+   ],
+   "tokens_reported": 132700
+  }
+ }
+}

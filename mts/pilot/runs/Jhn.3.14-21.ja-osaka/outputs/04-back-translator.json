@@ -1,0 +1,105 @@
+{
+ "verses": [
+  {
+   "n": "1",
+   "back_translation": "And, just as Moses lifted up the snake in the wilderness, the Son of Man too, in that same way, has to be lifted up.",
+   "unclear_words": [
+    {
+     "word": "上げられなあかん",
+     "why": "regional (Kansai) form of 上げられなければならない: 'has to be lifted up'. 上げる is plain 'raise / lift up'; it does not by itself say how or where."
+    },
+    {
+     "word": "人の子",
+     "why": "literally 'child of a person / human's child'. Rendered 'Son of Man' as a title; it could also be read as 'a human child'. Who is meant is not said in the line."
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "back_translation": "That is so that all the people who believe in [the Son of Man], instead of perishing, will have eternal life.",
+   "unclear_words": []
+  },
+  {
+   "n": "3",
+   "back_translation": "Because, God loved the world in that way, so he gave his own child, the only child. That is so that all the people who believe in [the only child], instead of perishing, will have eternal life.",
+   "unclear_words": [
+    {
+     "word": "そのように",
+     "why": "'in that way / like that'. It points back to something said before, but no earlier manner is stated in this line, so it is unclear whether it means 'that much' or 'in that manner'."
+    },
+    {
+     "word": "自分の子を、ひとり子を",
+     "why": "the object is said twice: 'his own child, the only child'. The text repeats it; kept as is."
+    },
+    {
+     "word": "神さま",
+     "why": "神 with the friendly honorific さま; 'God' in a warm, everyday register."
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "back_translation": "Because, the reason God sent his own child into the world is not to judge the world, but so that the world will be saved through [God's child].",
+   "unclear_words": [
+    {
+     "word": "世の中",
+     "why": "everyday word for 'the world / society / people at large'. Rendered 'the world' throughout."
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "back_translation": "The person who believes in [God's child] is not judged. But the person who does not believe is already judged. It is because they do not believe in the name of God's only child.",
+   "unclear_words": [
+    {
+     "word": "さばかれへん / 信じへん / 信じてへん",
+     "why": "regional (Kansai) negatives: 'is not judged', 'does not believe', 'is not believing'."
+    }
+   ]
+  },
+  {
+   "n": "6",
+   "back_translation": "And, judgment is this kind of thing. The light has come into the world. And people loved darkness more than the light. It is because their deeds were evil.",
+   "unclear_words": [
+    {
+     "word": "来てる",
+     "why": "'has come / is here' (state after coming); could also be read as 'is coming'."
+    },
+    {
+     "word": "その行い",
+     "why": "'those deeds / their deeds': who その points to (the people) is inferred, not stated."
+    }
+   ]
+  },
+  {
+   "n": "7",
+   "back_translation": "It is because everyone who is doing bad things hates the light and does not come toward the light. It is so that their own deeds will not be exposed.",
+   "unclear_words": [
+    {
+     "word": "来えへん",
+     "why": "regional (Kansai) 'does not come'."
+    },
+    {
+     "word": "暴かれへん",
+     "why": "regional negative of 暴かれる: 'will not be exposed / laid bare'."
+    }
+   ]
+  },
+  {
+   "n": "8",
+   "back_translation": "But the person who does the truth comes toward the light. It is so that it can be clearly seen that that person's deeds are things done in God.",
+   "unclear_words": [
+    {
+     "word": "真理を行う",
+     "why": "literally 'does / practices the truth'; odd in plain English, kept literal."
+    },
+    {
+     "word": "神さまにあって",
+     "why": "'in God'. Could mean 'in union with God', 'by God' or 'before God'; the line does not say which."
+    }
+   ]
+  }
+ ],
+ "recognized_the_text": "yes",
+ "recognition_note": "The lines read like a passage from the Gospel of John (chapter 3). Knowing it could pull the English toward a familiar Bible wording, for example 'so loved' in line 3 or 'lifted up' in line 1. I tried to translate only what the Japanese says: line 3 keeps 'in that way' and the doubled 'his own child, the only child' because they stand in the text, and line 6 keeps 'has come' from 来てる. 'Son of Man' for 人の子 and 'eternal life' for 永遠のいのち are literal and also match familiar wording."
+}

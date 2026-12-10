@@ -1,0 +1,191 @@
+{
+ "id": "ja-osaka.Jhn.3.14-21",
+ "passage": "Jhn.3.14-21",
+ "language": {
+  "code": "ja",
+  "name": "Japanese, Osaka speech",
+  "direction": "ltr",
+  "dialect": "ja-osaka"
+ },
+ "label": {
+  "native": "これは機械の下書きです。人はまだ確かめていません。聖書本文ではありません。おかしいところを教えてください。",
+  "en": "A machine draft. No person has checked it yet. It is not Scripture. Please tell us what is wrong."
+ },
+ "status": "machine draft, not checked by people",
+ "human_review": "none",
+ "origin": "model-draft",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-10",
+ "base_text": "Byzantine text (Robinson-Pierpont 2005 order), words as tagged in STEPBible TAGNT, CC BY 4.0",
+ "licence_of_the_draft": "not decided. The roles that wrote it got the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. The dialect reference they got restates single facts, with credit, from papers, a grammar atlas with research terms and Wikipedia (CC BY-SA). Someone who knows licences should look before a text is called CC0.",
+ "run": "mts/pilot/runs/Jhn.3.14-21.ja-osaka",
+ "deviation": [
+  "Each model role was a fresh agent (claude-opus-5-5) that was given only its prompt file. The agents were started by one session that had itself read the Greek, the West Mikawa run and its hand-over before the run; that session wrote no role's answer and changed none. The back-translator and the adversarial reader ran on claude-opus-5-5, not on claude-sonnet-5-5 as in the West Mikawa run, so the drafter and the blind readers are the same model.",
+  "The dialect reference (dialects/ja-osaka.json) was written by the same session just before the run, from Wikipedia pages read only through a fetch tool that summarises them, and from Osaka atlas facts relayed from the Nagoya and East Mikawa references. No speaker has read it.",
+  "The adversarial reader changed its own answer once before handing it in: it replaced ほんま with 本当 in one of its own example phrases (audit.json shows the command)."
+ ],
+ "withheld": true,
+ "withheld_because": [
+  {
+   "id": "adversarial-reader-1",
+   "ref": "Jhn.3.14"
+  }
+ ],
+ "checker_findings_judged_not_a_bar": [],
+ "numbers": {
+  "meaning_units": 38,
+  "units_by_status_first_draft": {
+   "kept": 38
+  },
+  "findings_by_role": {
+   "shape-and-terms": 23,
+   "back-translator": 13,
+   "accuracy-checker": 5,
+   "doctrine-reader": 11,
+   "adversarial-reader": 12,
+   "dialect-checker": 16
+  },
+  "findings": 80,
+  "editor_decisions": {
+   "fixed": 26,
+   "not-a-problem": 27,
+   "open-disagreement": 27
+  },
+  "verses_edited": 1,
+  "open_disagreements": 17,
+  "script_counts_first_draft": {
+   "key_term_places": 54,
+   "key_term_places_kept": 54,
+   "linking_words": 25,
+   "linking_words_not_found": 14,
+   "added_spans": 4,
+   "characters": 409,
+   "dialect_forms": 25,
+   "dialect_forms_sourced": 19,
+   "dialect_forms_unsure": 6,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 8,
+   "negatives_found_in_draft": 8,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_counts_final_text": {
+   "key_term_places": 54,
+   "key_term_places_kept": 54,
+   "linking_words": 25,
+   "linking_words_not_found": 0,
+   "added_spans": 4,
+   "characters": 409,
+   "dialect_forms": 26,
+   "dialect_forms_sourced": 18,
+   "dialect_forms_unsure": 8,
+   "dialect_marker_hits": 0,
+   "negatives_in_greek": 8,
+   "negatives_found_in_draft": 8,
+   "numbers_in_greek": 0,
+   "numbers_found_in_draft": 0,
+   "names_in_greek": 1,
+   "names_found_in_draft": 1
+  },
+  "script_findings_final_text": 5,
+  "answers_refused": 0,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "longest_run_shared_with_an_existing_text_in_characters": {
+   "bungo": 4,
+   "jpnm": 14,
+   "kougo": 11
+  },
+  "for_comparison_longest_run_two_published_texts_share": {
+   "bungo and jpnm": 5,
+   "bungo and kougo": 6,
+   "jpnm and kougo": 11
+  },
+  "open_choices_the_drafter_listed_itself": 35,
+  "recheck": {
+   "better": 1
+  },
+  "dialect_forms_by_status_first_draft": {
+   "described-for-this-place": 17,
+   "no-source-found": 6,
+   "shared-with-neighbors": 2
+  }
+ },
+ "unsure_words": [],
+ "questions_for_people": [
+  {
+   "id": "D1",
+   "ref": "Jhn.3.14"
+  },
+  {
+   "id": "D2",
+   "ref": "Jhn.3.14"
+  },
+  {
+   "id": "D3",
+   "ref": "Jhn.3.16"
+  },
+  {
+   "id": "D4",
+   "ref": "Jhn.3.17, Jhn.3.18, Jhn.3.19"
+  },
+  {
+   "id": "D5",
+   "ref": "Jhn.3.19"
+  },
+  {
+   "id": "D6",
+   "ref": "Jhn.3.20, Jhn.3.21"
+  },
+  {
+   "id": "D7",
+   "ref": "Jhn.3.20"
+  },
+  {
+   "id": "D8",
+   "ref": "Jhn.3.21"
+  },
+  {
+   "id": "D9",
+   "ref": "Jhn.3.18"
+  },
+  {
+   "id": "D10",
+   "ref": "Jhn.3.15 to Jhn.3.21"
+  },
+  {
+   "id": "D11",
+   "ref": "Jhn.3.17"
+  },
+  {
+   "id": "D12",
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.17"
+  },
+  {
+   "id": "D13",
+   "ref": "Jhn.3.17"
+  },
+  {
+   "id": "D14",
+   "ref": "Jhn.3.14, Jhn.3.19"
+  },
+  {
+   "id": "D15",
+   "ref": "Jhn.3.16, Jhn.3.17"
+  },
+  {
+   "id": "D16",
+   "ref": "Jhn.3.15, Jhn.3.16, Jhn.3.18, Jhn.3.20"
+  },
+  {
+   "id": "D17",
+   "ref": "Jhn.3.16, Jhn.3.17, Jhn.3.19"
+  }
+ ],
+ "verses": [],
+ "standard_text": null,
+ "local_guide": null
+}

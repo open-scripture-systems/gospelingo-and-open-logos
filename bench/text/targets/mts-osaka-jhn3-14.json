@@ -1,0 +1,23 @@
+{
+ "id": "mts-osaka-jhn3-14",
+ "name": "MTS draft, Osaka speech, John 3:14-21",
+ "language": "ja",
+ "year": 2026,
+ "publisher": "Open Scripture Systems (machine draft, not released)",
+ "licence": "Not decided (a person decides)",
+ "can_publish_text": false,
+ "kind": "mts-draft",
+ "source_url": "mts/pilot/runs/Jhn.3.14-21.ja-osaka in this repository",
+ "base_text": "Byzantine text (Robinson-Pierpont 2005 order), words as tagged in STEPBible TAGNT",
+ "notes": "DRAFT, NOT SCRIPTURE. Eight verses. No person has reviewed it, and no speaker has rated it.",
+ "scope": [
+  "Jhn.3.14-21"
+ ],
+ "dialect": "ja-osaka",
+ "standard_target": "jpnm",
+ "passage_checks": [
+  "Jhn.3.14-21"
+ ],
+ "text_source": "mts/pilot/runs/Jhn.3.14-21.ja-osaka/bench.jsonl, written by mts/run_report.py",
+ "draft": "mts/pilot/drafts/Jhn.3.14-21.ja-osaka.json"
+}

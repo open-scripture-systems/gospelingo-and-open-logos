@@ -1,6 +1,6 @@
 """Review sets for people who read Japanese: the Japanese screen text of the learning app, and the home-dialect drafts.
 
-Both go on the verifier page (/learn/check/?set=ui, ?set=nagoya, ?set=mikawa), one line per item, so that a reader can mark
+Both go on the verifier page (/learn/check/?set=ui, ?set=nagoya, ?set=mikawa, ?set=osaka), one line per item, so that a reader can mark
 each one Natural, Understandable but stiff or Wrong and write what they would say. Nothing here makes new wording.
 
   ui       Every two-language string of frontends/learn/index.html, check.html and common.js (the pairs written as
@@ -9,7 +9,8 @@ each one Natural, Understandable but stiff or Wrong and write what they would sa
            the register of the reader profile (profiles/ja-seeker.json, です・ます) and the key terms (keyterms/ja.json, the
            "ja" edition). A finding is shown beside the line as a note from the computer, never applied by itself.
   nagoya,  The verses and the questions for people of an MTS run's hand-over (pilot/runs/<run>/HANDOVER.json), read as they
-  mikawa   are. A withheld run is refused, as on the dialect pages (scripts/dialect_pages.py).
+  mikawa,  are. A withheld run is refused, as on the dialect pages (scripts/dialect_pages.py), and sets() leaves it out.
+  osaka
 
   python3 -I mts/review_sets.py ui        # the strings with a finding, and the counts
   python3 -I mts/review_sets.py nagoya    # the items of one dialect set
@@ -23,7 +24,8 @@ ROOT = os.path.dirname(HERE)
 LEARN = os.path.join(ROOT, 'frontends', 'learn')
 UI_FILES = ('index.html', 'check.html', 'common.js')
 RUNS = {'nagoya': ('Jhn.3.14-21.ja-nagoya', {'en': 'Nagoya dialect', 'ja': '名古屋弁'}),
-        'mikawa': ('Jhn.3.14-21.ja-mikawa-west', {'en': 'West Mikawa dialect', 'ja': '西三河弁'})}
+        'mikawa': ('Jhn.3.14-21.ja-mikawa-west', {'en': 'West Mikawa dialect', 'ja': '西三河弁'}),
+        'osaka': ('Jhn.3.14-21.ja-osaka', {'en': 'Osaka dialect', 'ja': '大阪弁'})}
 DASHES = (chr(0x2014), chr(0x2013))
 PARTS = {'onboarding': {'en': 'first setup', 'ja': 'はじめの設定'}, 'home': {'en': 'home', 'ja': 'ホーム'},
          'lesson': {'en': 'lessons', 'ja': 'レッスン'}, 'translating': {'en': 'translating', 'ja': '翻訳'},
@@ -151,10 +153,19 @@ def dialect_items(name, runs=os.path.join(HERE, 'pilot', 'runs')):
     return items, {'run': run, 'name': lang, 'label': d['label'], 'model': d.get('model', ''), 'date': d.get('date', '')}
 
 
+def withheld(name, runs=os.path.join(HERE, 'pilot', 'runs')):
+    """True while the run's own gate holds its hand-over back (run_report.gate): such a set is listed in RUNS but not shown."""
+    d = _load(os.path.join(runs, RUNS[name][0], 'HANDOVER.json'))
+    return bool(d['withheld'] or d['withheld_because'])
+
+
 def sets():
-    """Everything the verifier page needs for the three sets: the items and, per set, what to say above them."""
+    """Everything the verifier page needs for the sets: the items and, per set, what to say above them. A withheld run is left out,
+    and comes in by itself once a person has opened its gate."""
     items, about = ui_items(), {'ui': {'name': {'en': 'Japanese screen text', 'ja': '画面の日本語'}}}
     for name in RUNS:
+        if withheld(name):
+            continue
         its, info = dialect_items(name)
         items += its
         about[name] = info

@@ -17,7 +17,7 @@ import review  # noqa: E402
 
 LABEL_JA = '機械の下書きです。人はまだ確かめていません。聖書本文ではありません。'
 MARKS = ('言う', '言うけど少し変', '言わない', '笑ってしまう')  # the same words as ANSWERS in bench/text/engine/dialect.py
-PLACE = {'ja-nagoya': '名古屋', 'ja-mikawa-west': '西三河'}
+PLACE = {'ja-nagoya': '名古屋', 'ja-mikawa-west': '西三河', 'ja-osaka': '大阪'}
 E = html.escape
 
 CSS = ''':root{--bg:#f6f7f5;--paper:#fff;--fg:#20261f;--soft:#5b6558;--line:#c9d0c5;--accent:#2f5d46;--accent-fg:#fff;--warn-bg:#fbeede;--warn:#7a3c06}
