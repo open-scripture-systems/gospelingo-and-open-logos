@@ -26,17 +26,17 @@
  "review": {
   "status": "draft",
   "note": {
-   "en": "Draft, a sample of the lesson format. The phrases and notes were drafted with the help of an AI tool, without a native Spanish speaker, and nobody has checked them yet. The verse is copied from the Reina-Valera 1909 (public domain, from eBible.org) with its old spelling unchanged; nobody has compared it with the source letter by letter yet.",
-   "ja": "下書きで、レッスンの形の見本です。フレーズと説明は、AI ツールの助けを借りて、スペイン語を母語とする人なしで書きました。まだだれも確かめていません。聖句はレイナ・バレラ1909年版（パブリックドメイン、eBible.org より）から、古いつづりのまま写しました。原文と一字ずつ比べる確認は、まだだれもしていません。"
+   "en": "Draft, a sample of the lesson format. The phrases and notes were drafted with the help of an AI tool, without a native Spanish speaker, and nobody has checked them yet. The verse is the Palabra de Dios para ti (copyright 2020 Asociacion Biblica Latinoamericana, CC BY 4.0, from eBible.org), taken from its source file with the markup removed and no word changed.",
+   "ja": "下書きで、レッスンの形の見本です。フレーズと説明は、AI ツールの助けを借りて、スペイン語を母語とする人なしで書きました。まだだれも確かめていません。聖句は Palabra de Dios para ti（copyright 2020 Asociacion Biblica Latinoamericana、CC BY 4.0、eBible.org より）で、元のファイルから記号を取り除き、ことばは変えずに入れました。"
   }
  },
  "bible": {
-  "version": "Reina-Valera 1909",
-  "licence": "Public Domain / Dominio Público (the licence lines on the text's own page at eBible.org)",
-  "source": "https://ebible.org/spaRV1909/copyright.htm",
+  "version": "Palabra de Dios para ti",
+  "licence": "CC BY 4.0 (\"This translation is made available to you under the terms of the Creative Commons Attribution license 4.0.\", on the text's own page at eBible.org)",
+  "source": "https://ebible.org/spapddpt/copr.htm",
   "credit": {
-   "en": "Reina-Valera 1909 (public domain)",
-   "ja": "レイナ・バレラ1909年版（パブリックドメイン）"
+   "en": "Palabra de Dios para ti, copyright © 2020 Asociacion Biblica Latinoamericana, from eBible.org (CC BY 4.0)",
+   "ja": "Palabra de Dios para ti、copyright © 2020 Asociacion Biblica Latinoamericana、eBible.org より（CC BY 4.0）"
   }
  },
  "verses": [
@@ -46,26 +46,26 @@
     "en": "John 3:16",
     "ja": "ヨハネによる福音書 3章16節"
    },
-   "text": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+   "text": "Dios amó tanto al mundo que dio a su Hijo Unigénito, para que todo el que cree en Él no perezca, sino tenga vida eterna.",
    "pieces": [
     {
-     "text": "Porque de tal manera amó Dios al mundo,",
-     "meaning": "For God so loved the world"
+     "text": "Dios amó tanto al mundo",
+     "meaning": "God loved the world so much"
     },
     {
-     "text": "que ha dado á su Hijo unigénito,",
-     "meaning": "that he has given his only begotten Son,"
+     "text": "que dio a su Hijo Unigénito,",
+     "meaning": "that he gave his one and only Son,"
     },
     {
-     "text": "para que todo aquel que en él cree,",
+     "text": "para que todo el que cree en Él",
      "meaning": "so that everyone who believes in him"
     },
     {
-     "text": "no se pierda,",
+     "text": "no perezca,",
      "meaning": "would not perish,"
     },
     {
-     "text": "mas tenga vida eterna.",
+     "text": "sino tenga vida eterna.",
      "meaning": "but have eternal life."
     }
    ],
@@ -75,8 +75,8 @@
      "meaning": "loved"
     },
     {
-     "text": "Hijo unigénito",
-     "meaning": "only begotten Son, the one and only Son"
+     "text": "Hijo Unigénito",
+     "meaning": "one and only Son"
     },
     {
      "text": "vida eterna",
@@ -84,8 +84,8 @@
     }
    ],
    "hear": {
-    "en": "This Bible is from 1909 and keeps some old forms. \"á\" is the old spelling of \"a\" (to); today it has no accent. \"mas\" without an accent means \"but\", not \"más\" (more). Many Spanish speakers know this verse from church, often in a newer version, so the wording they know may differ a little.",
-    "ja": "この聖書は1909年のもので、古い形が残っています。「á」は「a」（～に）の古いつづりで、今はアクセント記号を付けません。アクセントのない「mas」は「しかし」という意味で、「más」（もっと）ではありません。この節を教会で知っている人は多いですが、新しい訳で覚えていることが多く、言い回しが少し違うかもしれません。"
+    "en": "This is a modern translation. Many Spanish speakers know this verse from church in another translation, often the older Reina-Valera, so the wording they know may differ a little. Él, Hijo and Unigénito have capital letters because they speak of God and his Son.",
+    "ja": "これは現代の翻訳です。この節を教会で知っている人は多いですが、別の訳（古いレイナ・バレラ訳など）で覚えていることが多く、言い回しが少し違うかもしれません。Él、Hijo、Unigénito は神と御子を指すので大文字で書かれています。"
    },
    "checked_by": ""
   }

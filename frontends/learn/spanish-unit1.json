@@ -1,22 +1,29 @@
 {
  "_readme": [
   "MACHINE DRAFT. NO SPANISH SPEAKER HAS CHECKED ANY OF THIS FILE.",
-  "Spanish Reading unit 1 of the learning app (frontends/learn), John 3:16-17. It mirrors the shape of urdu-unit1.json. Every screen made from it must say that it is a draft and that no Spanish speaker has checked it.",
-  "What is NOT in this file: the Bible text. The two verses are in text-spa.json, taken unchanged from the Reina-Valera 1909 as published by eBible.org (spaRV1909, public domain). This file points at the words of a verse by number only. A word (token) is a run of characters between spaces, so punctuation stays attached to its word. Nothing of the verses is typed here, so nothing can be mistyped.",
+  "Spanish Reading unit 1 of the learning app (frontends/learn), John 3:16-17. It mirrors the shape of urdu-unit1.json.",
+  "What is NOT in this file: the Bible text. The two verses are in text-spa-pdt.json, taken from the Palabra de Dios para ti (eBible.org spapddpt, copyright 2020 Asociacion Biblica Latinoamericana, CC BY 4.0) as its USFM file gives them, with the markup taken off and no word changed. This file points at the words of a verse by number only. A word (token) is a run of characters between spaces, so punctuation stays attached to its word. Nothing of the verses is typed here, so nothing can be mistyped.",
+  "Since 2026-12-10 this unit uses the Palabra de Dios para ti. The earlier unit on the Reina-Valera 1909 (public domain) is kept as spanish-unit1-rv1909.json with its text in text-spa.json; to switch back, see OPEN_UNITS in scripts/learn_pack.py.",
   "What IS in this file, all of it made by a computer and unchecked: where each verse is cut into pieces (a count of words for each piece) and the English meaning of each piece; the pronunciation line (one respelled word for each word of the verse, in order); the word list with English meanings; the lessons; the short notes on Spanish spelling and sound.",
-  "The meanings were compared by the computer with the Strong's numbers that eBible.org prints on each word of this same public-domain text. That comparison is not a check by a person.",
   "The pronunciation line in each verse's 'roman' key is NOT a standard spelling. It is a rough say-it-like-English aid for Latin American pronunciation, lower case ASCII letters and hyphens only. It is a draft for a verifier to change.",
   "Every item made from this file gets the state in 'state' below (draft).",
   "Safety (binding): no name, initial, town or church of any helper or checker goes into this file, its history or any page made from it."
  ],
  "state": "draft",
- "text": "spa",
- "source": "spaRV1909",
+ "text": "spa-pdt",
+ "source": "spapddpt",
  "tokens": "words",
  "language": {
   "code": "es",
-  "name": {"en": "Spanish", "ja": "スペイン語", "own": "Español"},
-  "listener": {"en": "a Spanish speaker", "ja": "スペイン語を話す人"},
+  "name": {
+   "en": "Spanish",
+   "ja": "スペイン語",
+   "own": "Español"
+  },
+  "listener": {
+   "en": "a Spanish speaker",
+   "ja": "スペイン語を話す人"
+  },
   "direction": "ltr",
   "speech": "es-MX"
  },
@@ -26,12 +33,21 @@
   "own": "Este curso es un borrador hecho por computadora. Todavía no lo ha revisado ningún hablante nativo de español. Las correcciones son bienvenidas."
  },
  "bible": {
-  "id": "rv1909",
-  "version": "Reina-Valera 1909",
-  "year": "1909",
-  "note": {"en": "A classic Spanish Bible in the public domain. Its Spanish is older than everyday speech (vosotros forms, \"porque de tal manera\").", "ja": "パブリックドメインの、古典的なスペイン語聖書です。そのスペイン語は日常の話しことばより古い形です（vosotros の形や「porque de tal manera」など）。"},
-  "others": {"en": "Newer Spanish Bibles are under copyright and are not used here.", "ja": "新しいスペイン語の聖書は著作権で保護されているため、ここでは使っていません。"},
-  "changes": {"en": "Changes made here: the verse is cut into pieces, a word is left blank in some exercises, and a pronunciation line is shown beside the text. The wording itself is not changed; it is the text as eBible.org publishes it.", "ja": "ここで加えた変更：節を区切りに分け、一部の練習でことばを空欄にし、発音の行を本文のそばに表示しています。本文のことば自体は変えていません。eBible.org が公開しているとおりの本文です。"}
+  "id": "pdt",
+  "version": "Palabra de Dios para ti",
+  "year": "2020",
+  "note": {
+   "en": "A modern Spanish translation from Latin America, in the Spanish people speak today, under an open licence (CC BY 4.0).",
+   "ja": "ラテンアメリカで訳された現代のスペイン語聖書です。今日話されているスペイン語で書かれ、オープンなライセンス（CC BY 4.0）で公開されています。"
+  },
+  "others": {
+   "en": "Other Spanish Bibles are not offered here. The Reina-Valera 1909 (public domain) is kept as a fallback.",
+   "ja": "ほかのスペイン語聖書は、ここでは選べません。レイナ・バレラ訳（1909年、パブリックドメイン）を予備として残しています。"
+  },
+  "changes": {
+   "en": "Changes made here, which are ours: the verse is cut into pieces, a word is left blank in some exercises, and a say-it line is shown beside the text. The red letters for the words of Jesus and the italics for a word the translators added (su in John 3:17) are not shown. The wording itself is not changed. Asociacion Biblica Latinoamericana does not necessarily endorse these changes.",
+   "ja": "ここで加えた変更（私たちによるもの）：節を区切りに分け、一部の練習でことばを空欄にし、発音の行を本文のそばに表示しています。イエスのことばを示す赤い文字と、翻訳者が補ったことばを示す斜体（ヨハネ3:17の su）は表示していません。本文のことば自体は変えていません。Asociacion Biblica Latinoamericana がこれらの変更を承認しているわけではありません。"
+  }
  },
  "roman": null,
  "pron_note": {
@@ -39,204 +55,786 @@
   "ja": "発音の行は、おおまかな手引きです。英語のつもりで読むと、ラテンアメリカのスペイン語に近い音になります。正式なつづりではありません。"
  },
  "scripts": [
-  {"id": "latin", "name": {"en": "Spanish", "ja": "スペイン語"}, "note": {"en": "Latin letters you know, read left to right, with a say-it-like-English line one tap away.", "ja": "知っているラテン文字を左から右へ読みます。英語風の発音の手引きはボタン一つで表示できます。"}}
+  {
+   "id": "latin",
+   "name": {
+    "en": "Spanish",
+    "ja": "スペイン語"
+   },
+   "note": {
+    "en": "Latin letters you know, read left to right, with a say-it-like-English line one tap away.",
+    "ja": "知っているラテン文字を左から右へ読みます。英語風の発音の手引きはボタン一つで表示できます。"
+   }
+  }
  ],
- "unit": {"en": "God so loved the world: John 3:16 to 17", "ja": "神は世を愛された：ヨハネ3:16から17"},
+ "unit": {
+  "en": "God so loved the world: John 3:16 to 17",
+  "ja": "神は世を愛された：ヨハネ3:16から17"
+ },
  "verses": [
   {
    "ref": "Jhn.3.16",
-   "reference": {"en": "John 3:16", "ja": "ヨハネによる福音書 3:16"},
-   "roman": "por-keh deh tahl mah-neh-rah ah-moh dyos ahl moon-doh keh ah dah-doh ah soo ee-hoh oo-nee-heh-nee-toh pah-rah keh toh-doh ah-kel keh en el kreh-eh noh seh pyehr-dah mahs ten-gah bee-dah eh-tehr-nah",
+   "reference": {
+    "en": "John 3:16",
+    "ja": "ヨハネによる福音書 3:16"
+   },
+   "roman": "dyos ah-moh tahn-toh ahl moon-doh keh dyoh ah soo ee-hoh oo-nee-heh-nee-toh pah-rah keh toh-doh el keh kreh-eh en el noh peh-rehs-kah see-noh ten-gah bee-dah eh-tehr-nah",
    "pieces": [
-    [1, "For"],
-    [3, "in such a way"],
-    [4, "God loved the world,"],
-    [7, "that he has given his only Son,"],
-    [8, "so that everyone who believes in him"],
-    [3, "would not be lost,"],
-    [4, "but have eternal life."]
+    [
+     2,
+     "God loved"
+    ],
+    [
+     3,
+     "the world so much"
+    ],
+    [
+     2,
+     "that he gave"
+    ],
+    [
+     4,
+     "his one and only Son,"
+    ],
+    [
+     8,
+     "so that everyone who believes in him"
+    ],
+    [
+     2,
+     "would not perish,"
+    ],
+    [
+     4,
+     "but have eternal life."
+    ]
    ]
   },
   {
    "ref": "Jhn.3.17",
-   "reference": {"en": "John 3:17", "ja": "ヨハネによる福音書 3:17"},
-   "roman": "por-keh noh en-byoh dyos ah soo ee-hoh ahl moon-doh pah-rah keh kon-deh-neh ahl moon-doh mahs pah-rah keh el moon-doh seh-ah sahl-boh por el",
+   "reference": {
+    "en": "John 3:17",
+    "ja": "ヨハネによる福音書 3:17"
+   },
+   "roman": "por-keh dyos noh en-byoh ah soo ee-hoh ahl moon-doh pah-rah hoos-gahr ahl moon-doh see-noh pah-rah keh el moon-doh seh-ah sahl-boh por meh-dyoh deh el",
    "pieces": [
-    [1, "For"],
-    [3, "God did not send"],
-    [5, "his Son into the world"],
-    [5, "to condemn the world,"],
-    [3, "but so that"],
-    [4, "the world might be saved"],
-    [2, "through him."]
+    [
+     1,
+     "For"
+    ],
+    [
+     3,
+     "God did not send"
+    ],
+    [
+     5,
+     "his Son into the world"
+    ],
+    [
+     4,
+     "to judge the world,"
+    ],
+    [
+     3,
+     "but so that"
+    ],
+    [
+     4,
+     "the world might be saved"
+    ],
+    [
+     4,
+     "through him."
+    ]
    ]
   }
  ],
  "words": [
-  {"id": "dios", "at": ["Jhn.3.16", 6, 6], "meaning": "God"},
-  {"id": "mundo", "at": ["Jhn.3.17", 9, 9], "meaning": "world"},
-  {"id": "hijo", "at": ["Jhn.3.16", 14, 14], "meaning": "son"},
-  {"id": "unigenito", "at": ["Jhn.3.16", 15, 15], "meaning": "only (one and only, only-begotten)"},
-  {"id": "que", "at": ["Jhn.3.16", 9, 9], "meaning": "that", "avoid": ["para-que"]},
-  {"id": "para-que", "at": ["Jhn.3.16", 16, 17], "meaning": "so that, in order that", "avoid": ["que"]},
-  {"id": "el", "at": ["Jhn.3.16", 22, 22], "meaning": "he, him"},
-  {"id": "no", "at": ["Jhn.3.16", 24, 24], "meaning": "not"},
-  {"id": "por", "at": ["Jhn.3.17", 22, 22], "meaning": "through, by"},
-  {"id": "cree", "at": ["Jhn.3.16", 23, 23], "meaning": "believes"},
-  {"id": "vida", "at": ["Jhn.3.16", 29, 29], "meaning": "life"},
-  {"id": "eterna", "at": ["Jhn.3.16", 30, 30], "meaning": "eternal"},
-  {"id": "amo", "at": ["Jhn.3.16", 5, 5], "meaning": "loved"},
-  {"id": "ha-dado", "at": ["Jhn.3.16", 10, 11], "meaning": "has given"},
-  {"id": "se-pierda", "at": ["Jhn.3.16", 25, 26], "meaning": "be lost, perish"},
-  {"id": "mas", "at": ["Jhn.3.16", 27, 27], "meaning": "but (an older word; today people say pero)"},
-  {"id": "envio", "at": ["Jhn.3.17", 3, 3], "meaning": "sent"},
-  {"id": "condene", "at": ["Jhn.3.17", 12, 12], "meaning": "condemn (in the form used after para que)"},
-  {"id": "sea-salvo", "at": ["Jhn.3.17", 20, 21], "meaning": "be saved"}
+  {
+   "id": "dios",
+   "at": [
+    "Jhn.3.16",
+    1,
+    1
+   ],
+   "meaning": "God"
+  },
+  {
+   "id": "mundo",
+   "at": [
+    "Jhn.3.17",
+    9,
+    9
+   ],
+   "meaning": "world"
+  },
+  {
+   "id": "hijo",
+   "at": [
+    "Jhn.3.16",
+    10,
+    10
+   ],
+   "meaning": "son"
+  },
+  {
+   "id": "unigenito",
+   "at": [
+    "Jhn.3.16",
+    11,
+    11
+   ],
+   "meaning": "one and only (only-begotten)"
+  },
+  {
+   "id": "que",
+   "at": [
+    "Jhn.3.16",
+    6,
+    6
+   ],
+   "meaning": "that",
+   "avoid": [
+    "para-que"
+   ]
+  },
+  {
+   "id": "para-que",
+   "at": [
+    "Jhn.3.16",
+    12,
+    13
+   ],
+   "meaning": "so that, in order that",
+   "avoid": [
+    "que"
+   ]
+  },
+  {
+   "id": "el",
+   "at": [
+    "Jhn.3.16",
+    19,
+    19
+   ],
+   "meaning": "he, him"
+  },
+  {
+   "id": "no",
+   "at": [
+    "Jhn.3.16",
+    20,
+    20
+   ],
+   "meaning": "not"
+  },
+  {
+   "id": "en",
+   "at": [
+    "Jhn.3.16",
+    18,
+    18
+   ],
+   "meaning": "in"
+  },
+  {
+   "id": "cree",
+   "at": [
+    "Jhn.3.16",
+    17,
+    17
+   ],
+   "meaning": "believes"
+  },
+  {
+   "id": "vida",
+   "at": [
+    "Jhn.3.16",
+    24,
+    24
+   ],
+   "meaning": "life"
+  },
+  {
+   "id": "eterna",
+   "at": [
+    "Jhn.3.16",
+    25,
+    25
+   ],
+   "meaning": "eternal"
+  },
+  {
+   "id": "amo",
+   "at": [
+    "Jhn.3.16",
+    2,
+    2
+   ],
+   "meaning": "loved"
+  },
+  {
+   "id": "dio",
+   "at": [
+    "Jhn.3.16",
+    7,
+    7
+   ],
+   "meaning": "gave"
+  },
+  {
+   "id": "perezca",
+   "at": [
+    "Jhn.3.16",
+    21,
+    21
+   ],
+   "meaning": "perish (in the form used after para que)"
+  },
+  {
+   "id": "sino",
+   "at": [
+    "Jhn.3.16",
+    22,
+    22
+   ],
+   "meaning": "but (rather), after a no"
+  },
+  {
+   "id": "envio",
+   "at": [
+    "Jhn.3.17",
+    4,
+    4
+   ],
+   "meaning": "sent"
+  },
+  {
+   "id": "juzgar",
+   "at": [
+    "Jhn.3.17",
+    11,
+    11
+   ],
+   "meaning": "to judge"
+  },
+  {
+   "id": "sea-salvo",
+   "at": [
+    "Jhn.3.17",
+    19,
+    20
+   ],
+   "meaning": "be saved"
+  }
  ],
  "lessons": [
   {
-   "id": "es-r1", "verse": "Jhn.3.16",
-   "title": {"en": "God and the world", "ja": "神と世"},
-   "why": {"en": "Two words at the centre of the verse, and the five vowels.", "ja": "この節の中心にある二つのことばと、五つの母音。"},
-   "words": ["dios", "mundo"],
-   "do": ["script", "meet", "meaning", "say", "listen"],
+   "id": "es-r1",
+   "verse": "Jhn.3.16",
+   "title": {
+    "en": "God and the world",
+    "ja": "神と世"
+   },
+   "why": {
+    "en": "Two words at the centre of the verse, and the five vowels.",
+    "ja": "この節の中心にある二つのことばと、五つの母音。"
+   },
+   "words": [
+    "dios",
+    "mundo"
+   ],
+   "do": [
+    "script",
+    "meet",
+    "meaning",
+    "say",
+    "listen"
+   ],
    "script": {
     "points": [
-     {"en": "Spanish uses the Latin letters you already know, and it is read from left to right.", "ja": "スペイン語は、すでに知っているラテン文字を使い、左から右へ読みます。"},
-     {"en": "Almost every letter is said, and each vowel has one sound that does not change from word to word.", "ja": "ほとんどすべての文字を発音します。母音はそれぞれ一つの音で、ことばによって変わりません。"},
-     {"en": "When i or u stands next to another vowel, the two glide together into one beat: Dios is one beat, like dyos.", "ja": "i や u がほかの母音の隣にあると、二つが続けて一拍になります。Dios は一拍で、dyos のように発音します。"}
+     {
+      "en": "Spanish uses the Latin letters you already know, and it is read from left to right.",
+      "ja": "スペイン語は、すでに知っているラテン文字を使い、左から右へ読みます。"
+     },
+     {
+      "en": "Almost every letter is said, and each vowel has one sound that does not change from word to word.",
+      "ja": "ほとんどすべての文字を発音します。母音はそれぞれ一つの音で、ことばによって変わりません。"
+     },
+     {
+      "en": "When i or u stands next to another vowel, the two glide together into one beat: Dios is one beat, like dyos.",
+      "ja": "i や u がほかの母音の隣にあると、二つが続けて一拍になります。Dios は一拍で、dyos のように発音します。"
+     }
     ],
     "letters": [
-     {"letter": "a", "name": "a", "sound": {"en": "ah, as in father", "ja": "ア"}},
-     {"letter": "e", "name": "e", "sound": {"en": "eh, as in met", "ja": "エ"}},
-     {"letter": "i", "name": "i", "sound": {"en": "ee, as in see", "ja": "イ"}},
-     {"letter": "o", "name": "o", "sound": {"en": "oh, as in more, short and without a glide", "ja": "オ"}},
-     {"letter": "u", "name": "u", "sound": {"en": "oo, as in moon", "ja": "ウ（唇を丸める）"}}
+     {
+      "letter": "a",
+      "name": "a",
+      "sound": {
+       "en": "ah, as in father",
+       "ja": "ア"
+      }
+     },
+     {
+      "letter": "e",
+      "name": "e",
+      "sound": {
+       "en": "eh, as in met",
+       "ja": "エ"
+      }
+     },
+     {
+      "letter": "i",
+      "name": "i",
+      "sound": {
+       "en": "ee, as in see",
+       "ja": "イ"
+      }
+     },
+     {
+      "letter": "o",
+      "name": "o",
+      "sound": {
+       "en": "oh, as in more, short and without a glide",
+       "ja": "オ"
+      }
+     },
+     {
+      "letter": "u",
+      "name": "u",
+      "sound": {
+       "en": "oo, as in moon",
+       "ja": "ウ（唇を丸める）"
+      }
+     }
     ],
     "marks": []
    }
   },
   {
-   "id": "es-r2", "verse": "Jhn.3.16",
-   "title": {"en": "The Son", "ja": "御子"},
-   "why": {"en": "Two words about the Son, a silent letter, and where the stress falls.", "ja": "御子についての二つのことば、発音しない文字、そして強く読む場所。"},
-   "words": ["hijo", "unigenito"],
-   "do": ["script", "meet", "meaning", "say", "listen"],
+   "id": "es-r2",
+   "verse": "Jhn.3.16",
+   "title": {
+    "en": "The Son",
+    "ja": "御子"
+   },
+   "why": {
+    "en": "Two words about the Son, a silent letter, and where the stress falls.",
+    "ja": "御子についての二つのことば、発音しない文字、そして強く読む場所。"
+   },
+   "words": [
+    "hijo",
+    "unigenito"
+   ],
+   "do": [
+    "script",
+    "meet",
+    "meaning",
+    "say",
+    "listen"
+   ],
    "script": {
     "points": [
-     {"en": "A word that ends in a vowel, n or s is stressed on the beat before the last: HI-jo, MUN-do. A word that ends in any other consonant is stressed on the last beat.", "ja": "母音、n、s で終わることばは、最後から二番目の拍を強く読みます（HI-jo、MUN-do）。それ以外の子音で終わることばは、最後の拍を強く読みます。"},
-     {"en": "A written accent shows a stress that breaks this rule: unigénito is stressed on gé.", "ja": "この決まりに合わないときは、アクセント記号で強く読む場所を示します。unigénito は gé を強く読みます。"}
+     {
+      "en": "A word that ends in a vowel, n or s is stressed on the beat before the last: HI-jo, MUN-do. A word that ends in any other consonant is stressed on the last beat.",
+      "ja": "母音、n、s で終わることばは、最後から二番目の拍を強く読みます（HI-jo、MUN-do）。それ以外の子音で終わることばは、最後の拍を強く読みます。"
+     },
+     {
+      "en": "A written accent shows a stress that breaks this rule: Unigénito is stressed on gé.",
+      "ja": "この決まりに合わないときは、アクセント記号で強く読む場所を示します。Unigénito は gé を強く読みます。"
+     }
     ],
     "letters": [
-     {"letter": "h", "name": "hache", "sound": {"en": "silent: Hijo starts with the sound ee", "ja": "発音しない：Hijo は「イ」の音で始まる"}},
-     {"letter": "j", "name": "jota", "sound": {"en": "a strong h from the back of the mouth", "ja": "のどの奥から出す強い h（ハ行に近い音）"}},
-     {"letter": "g", "name": "ge", "sound": {"en": "before e or i, the same sound as j; before a, o, u, a hard g as in go", "ja": "e と i の前では j と同じ音。a, o, u の前では go の g"}}
+     {
+      "letter": "h",
+      "name": "hache",
+      "sound": {
+       "en": "silent: Hijo starts with the sound ee",
+       "ja": "発音しない：Hijo は「イ」の音で始まる"
+      }
+     },
+     {
+      "letter": "j",
+      "name": "jota",
+      "sound": {
+       "en": "a strong h from the back of the mouth",
+       "ja": "のどの奥から出す強い h（ハ行に近い音）"
+      }
+     },
+     {
+      "letter": "g",
+      "name": "ge",
+      "sound": {
+       "en": "before e or i, the same sound as j; before a, o, u, a hard g as in go",
+       "ja": "e と i の前では j と同じ音。a, o, u の前では go の g"
+      }
+     }
     ],
     "marks": [
-     {"mark": "´", "name": "acento (tilde)", "sound": {"en": "the vowel under it carries the stress", "ja": "この記号の付いた母音を強く読む"}, "example": ["Jhn.3.16", 15, 15]}
+     {
+      "mark": "´",
+      "name": "acento (tilde)",
+      "sound": {
+       "en": "the vowel under it carries the stress",
+       "ja": "この記号の付いた母音を強く読む"
+      },
+      "example": [
+       "Jhn.3.16",
+       11,
+       11
+      ]
+     }
     ]
    }
   },
   {
-   "id": "es-r3", "verse": "Jhn.3.16",
-   "title": {"en": "The little words that hold it together", "ja": "文をつなぐ小さなことば"},
-   "why": {"en": "Five small words. In Spanish they come before the word they belong to, as in English.", "ja": "五つの小さなことば。スペイン語では英語と同じく、かかることばの前に置きます。"},
-   "words": ["que", "para-que", "el", "no", "por"],
-   "do": ["script", "meet", "gapwords", "listen"],
+   "id": "es-r3",
+   "verse": "Jhn.3.16",
+   "title": {
+    "en": "The little words that hold it together",
+    "ja": "文をつなぐ小さなことば"
+   },
+   "why": {
+    "en": "Five small words. In Spanish they come before the word they belong to, as in English.",
+    "ja": "五つの小さなことば。スペイン語では英語と同じく、かかることばの前に置きます。"
+   },
+   "words": [
+    "que",
+    "para-que",
+    "el",
+    "no",
+    "en"
+   ],
+   "do": [
+    "script",
+    "meet",
+    "gapwords",
+    "listen"
+   ],
    "script": {
     "points": [
-     {"en": "One idea of grammar: Spanish joins two small words into one. al is a (to) and el (the) said together: al mundo, to the world.", "ja": "文法のポイントを一つ：スペイン語は二つの小さなことばを一つにまとめます。al は a（〜へ）と el（その）を合わせた形です。al mundo は「世へ」。"},
-     {"en": "The accent on él (he, him) does not change the sound. It only tells it apart from el (the).", "ja": "él（彼）のアクセント記号は音を変えません。el（定冠詞）と区別するためだけのものです。"},
-     {"en": "This Bible is from 1909 and writes the small word á with an accent. Today it is written a, and the sound is the same.", "ja": "この聖書は1909年のもので、小さなことば á にアクセント記号を付けています。今は a と書き、音は同じです。"}
+     {
+      "en": "One idea of grammar: Spanish joins two small words into one. al is a (to) and el (the) said together: al mundo, to the world.",
+      "ja": "文法のポイントを一つ：スペイン語は二つの小さなことばを一つにまとめます。al は a（〜へ）と el（その）を合わせた形です。al mundo は「世へ」。"
+     },
+     {
+      "en": "The accent on él (he, him) does not change the sound. It only tells it apart from el (the): todo el que cree en Él, everyone who believes in him.",
+      "ja": "él（彼）のアクセント記号は音を変えません。el（定冠詞）と区別するためだけのものです。todo el que cree en Él は「彼を信じる人はみな」。"
+     },
+     {
+      "en": "This Bible writes Él, Hijo and Unigénito with a capital letter because they speak of God and his Son. The sound is the same.",
+      "ja": "この聖書は、神と御子を指すので Él、Hijo、Unigénito を大文字で書いています。音は同じです。"
+     }
     ],
     "letters": [
-     {"letter": "q", "name": "cu", "sound": {"en": "always written qu and said k; the u is silent (que is keh)", "ja": "いつも qu と書き、k と発音する。u は発音しない（que は「ケ」）"}},
-     {"letter": "r", "name": "ere", "sound": {"en": "one quick tap of the tongue behind the teeth, like the tt in butter said fast", "ja": "舌先で歯ぐきを一度はじく音（日本語のラ行に近い）"}},
-     {"letter": "p", "name": "pe", "sound": {"en": "p, with no puff of breath after it", "ja": "p（息を強く出さない）"}}
+     {
+      "letter": "q",
+      "name": "cu",
+      "sound": {
+       "en": "always written qu and said k; the u is silent (que is keh)",
+       "ja": "いつも qu と書き、k と発音する。u は発音しない（que は「ケ」）"
+      }
+     },
+     {
+      "letter": "r",
+      "name": "ere",
+      "sound": {
+       "en": "one quick tap of the tongue behind the teeth, like the tt in butter said fast",
+       "ja": "舌先で歯ぐきを一度はじく音（日本語のラ行に近い）"
+      }
+     },
+     {
+      "letter": "p",
+      "name": "pe",
+      "sound": {
+       "en": "p, with no puff of breath after it",
+       "ja": "p（息を強く出さない）"
+      }
+     }
     ],
     "marks": [
-     {"mark": "´", "name": "tilde diacrítica", "sound": {"en": "no change in sound: it tells two words apart, él (he) and el (the)", "ja": "音は変わらない：él（彼）と el（定冠詞）を区別する"}, "example": ["Jhn.3.16", 22, 22]}
+     {
+      "mark": "´",
+      "name": "tilde diacrítica",
+      "sound": {
+       "en": "no change in sound: it tells two words apart, él (he) and el (the)",
+       "ja": "音は変わらない：él（彼）と el（定冠詞）を区別する"
+      },
+      "example": [
+       "Jhn.3.16",
+       19,
+       19
+      ]
+     }
     ]
    }
   },
   {
-   "id": "es-r4", "verse": "Jhn.3.16",
-   "title": {"en": "Faith and life", "ja": "信仰といのち"},
-   "why": {"en": "Three words of the promise, then two pieces of the verse.", "ja": "約束の三つのことば、それから節の二つの区切り。"},
-   "words": ["cree", "vida", "eterna"],
-   "do": ["script", "meet", "meaning", "pieces"],
-   "pieces": [5, 7],
+   "id": "es-r4",
+   "verse": "Jhn.3.16",
+   "title": {
+    "en": "Faith and life",
+    "ja": "信仰といのち"
+   },
+   "why": {
+    "en": "Three words of the promise, then two pieces of the verse.",
+    "ja": "約束の三つのことば、それから節の二つの区切り。"
+   },
+   "words": [
+    "cree",
+    "vida",
+    "eterna"
+   ],
+   "do": [
+    "script",
+    "meet",
+    "meaning",
+    "pieces"
+   ],
+   "pieces": [
+    5,
+    7
+   ],
    "script": {
     "points": [
-     {"en": "Two vowels of the same kind are each said: cree has two beats, cre-e.", "ja": "同じ母音が二つ並ぶときは、それぞれ発音します。cree は cre-e の二拍です。"},
-     {"en": "Words that describe come after the word they describe: vida eterna is life eternal.", "ja": "説明することばは、説明されることばの後ろに置きます。vida eterna は「いのち・永遠の」の順です。"}
+     {
+      "en": "Two vowels of the same kind are each said: cree has two beats, cre-e.",
+      "ja": "同じ母音が二つ並ぶときは、それぞれ発音します。cree は cre-e の二拍です。"
+     },
+     {
+      "en": "Words that describe come after the word they describe: vida eterna is life eternal.",
+      "ja": "説明することばは、説明されることばの後ろに置きます。vida eterna は「いのち・永遠の」の順です。"
+     }
     ],
     "letters": [
-     {"letter": "v", "name": "uve", "sound": {"en": "said like b: vida starts like bee", "ja": "b と同じ音：vida は「ビ」で始まる"}},
-     {"letter": "c", "name": "ce", "sound": {"en": "before e or i, s in Latin America (th as in thin in most of Spain); before a, o, u or a consonant, k", "ja": "e と i の前では、ラテンアメリカでは s（スペインの多くの地域では thin の th）。a, o, u や子音の前では k"}},
-     {"letter": "t", "name": "te", "sound": {"en": "t, with the tongue on the teeth and no puff of breath", "ja": "t（舌を歯に付け、息を強く出さない）"}}
+     {
+      "letter": "v",
+      "name": "uve",
+      "sound": {
+       "en": "said like b: vida starts like bee",
+       "ja": "b と同じ音：vida は「ビ」で始まる"
+      }
+     },
+     {
+      "letter": "c",
+      "name": "ce",
+      "sound": {
+       "en": "before e or i, s in Latin America (th as in thin in most of Spain); before a, o, u or a consonant, k",
+       "ja": "e と i の前では、ラテンアメリカでは s（スペインの多くの地域では thin の th）。a, o, u や子音の前では k"
+      }
+     },
+     {
+      "letter": "t",
+      "name": "te",
+      "sound": {
+       "en": "t, with the tongue on the teeth and no puff of breath",
+       "ja": "t（舌を歯に付け、息を強く出さない）"
+      }
+     }
     ],
     "marks": []
    }
   },
   {
-   "id": "es-r5", "verse": "Jhn.3.16",
-   "title": {"en": "Loved, given, lost", "ja": "愛した・与えた・滅びる"},
-   "why": {"en": "The words of the first half of the verse, then its first four pieces.", "ja": "節の前半のことば、それから最初の四つの区切り。"},
-   "words": ["amo", "ha-dado", "se-pierda", "mas"],
-   "do": ["script", "meet", "pieces", "meaning"],
-   "pieces": [1, 2, 3, 4],
+   "id": "es-r5",
+   "verse": "Jhn.3.16",
+   "title": {
+    "en": "Loved, gave, perish",
+    "ja": "愛した・与えた・滅びる"
+   },
+   "why": {
+    "en": "The words of the first half of the verse, then its first four pieces.",
+    "ja": "節の前半のことば、それから最初の四つの区切り。"
+   },
+   "words": [
+    "amo",
+    "dio",
+    "perezca",
+    "sino"
+   ],
+   "do": [
+    "script",
+    "meet",
+    "pieces",
+    "meaning"
+   ],
+   "pieces": [
+    1,
+    2,
+    3,
+    4
+   ],
    "script": {
     "points": [
-     {"en": "An accent can change the meaning. amó, stressed at the end, is \"he loved\"; amo, without the accent, is \"I love\".", "ja": "アクセント記号で意味が変わることがあります。終わりを強く読む amó は「彼は愛した」、記号のない amo は「私は愛する」です。"},
-     {"en": "mas without an accent is an older word for \"but\". más with an accent is \"more\". They sound the same.", "ja": "記号のない mas は「しかし」の古い言い方です。記号の付いた más は「もっと」。音は同じです。"},
-     {"en": "The h of ha is silent, so ha dado is said ah DAH-doh.", "ja": "ha の h は発音しないので、ha dado は「ア・ダード」のように読みます。"}
+     {
+      "en": "An accent can change the meaning. amó, stressed at the end, is \"he loved\"; amo, without the accent, is \"I love\".",
+      "ja": "アクセント記号で意味が変わることがあります。終わりを強く読む amó は「彼は愛した」、記号のない amo は「私は愛する」です。"
+     },
+     {
+      "en": "dio (he gave) is one beat, like dyoh: the i glides into the o.",
+      "ja": "dio（彼は与えた）は一拍で、dyoh のように読みます。i が o に続けて流れます。"
+     },
+     {
+      "en": "sino means \"but rather\" and comes after a no: no perezca, sino tenga, not perish, but have.",
+      "ja": "sino は「そうではなく」という意味で、no の後に来ます。no perezca, sino tenga は「滅びず、むしろ持つ」。"
+     }
     ],
     "letters": [
-     {"letter": "d", "name": "de", "sound": {"en": "d, with the tongue on the teeth; between vowels it is soft, close to th in this", "ja": "d（舌を歯に付ける）。母音の間ではやわらかく、this の th に近い"}},
-     {"letter": "s", "name": "ese", "sound": {"en": "s as in sun, never z", "ja": "s（sun の s。z にはならない）"}},
-     {"letter": "m", "name": "eme", "sound": {"en": "m", "ja": "m"}}
+     {
+      "letter": "d",
+      "name": "de",
+      "sound": {
+       "en": "d, with the tongue on the teeth; between vowels it is soft, close to th in this",
+       "ja": "d（舌を歯に付ける）。母音の間ではやわらかく、this の th に近い"
+      }
+     },
+     {
+      "letter": "s",
+      "name": "ese",
+      "sound": {
+       "en": "s as in sun, never z",
+       "ja": "s（sun の s。z にはならない）"
+      }
+     },
+     {
+      "letter": "m",
+      "name": "eme",
+      "sound": {
+       "en": "m",
+       "ja": "m"
+      }
+     }
     ],
     "marks": [
-     {"mark": "´", "name": "acento (tilde)", "sound": {"en": "stress on the last beat: a-MÓ", "ja": "最後の拍を強く読む：a-MÓ"}, "example": ["Jhn.3.16", 5, 5]}
+     {
+      "mark": "´",
+      "name": "acento (tilde)",
+      "sound": {
+       "en": "stress on the last beat: a-MÓ",
+       "ja": "最後の拍を強く読む：a-MÓ"
+      },
+      "example": [
+       "Jhn.3.16",
+       2,
+       2
+      ]
+     }
     ]
    }
   },
   {
-   "id": "es-r6", "verse": "Jhn.3.16",
-   "title": {"en": "Build John 3:16", "ja": "ヨハネ3:16を組み立てる"},
-   "why": {"en": "Put the seven pieces in order.", "ja": "七つの区切りを正しい順に並べます。"},
+   "id": "es-r6",
+   "verse": "Jhn.3.16",
+   "title": {
+    "en": "Build John 3:16",
+    "ja": "ヨハネ3:16を組み立てる"
+   },
+   "why": {
+    "en": "Put the seven pieces in order.",
+    "ja": "七つの区切りを正しい順に並べます。"
+   },
    "words": [],
-   "do": ["build", "gap", "listenpiece"]
+   "do": [
+    "build",
+    "gap",
+    "listenpiece"
+   ]
   },
   {
-   "id": "es-r7", "verse": "Jhn.3.17",
-   "title": {"en": "Why the Son came: John 3:17", "ja": "御子が来られた理由：ヨハネ3:17"},
-   "why": {"en": "The next verse, mostly in words you know, and three new ones.", "ja": "次の節。ほとんどが知っていることばで、新しいことばは三つです。"},
-   "words": ["envio", "condene", "sea-salvo"],
-   "do": ["script", "meet", "pieces", "say"],
-   "pieces": [1, 2, 3, 4, 5, 6, 7],
+   "id": "es-r7",
+   "verse": "Jhn.3.17",
+   "title": {
+    "en": "Why the Son came: John 3:17",
+    "ja": "御子が来られた理由：ヨハネ3:17"
+   },
+   "why": {
+    "en": "The next verse, mostly in words you know, and three new ones.",
+    "ja": "次の節。ほとんどが知っていることばで、新しいことばは三つです。"
+   },
+   "words": [
+    "envio",
+    "juzgar",
+    "sea-salvo"
+   ],
+   "do": [
+    "script",
+    "meet",
+    "pieces",
+    "say"
+   ],
+   "pieces": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
    "script": {
     "points": [
-     {"en": "The accent on envió puts the stress on the last beat, and the v is said like b: en-BYOH.", "ja": "envió はアクセント記号のある最後の拍を強く読み、v は b のように発音します：en-BYOH。"},
-     {"en": "These three letters are not in these two verses, but you will meet them on almost any page of a Spanish Bible.", "ja": "次の三つの文字はこの二つの節には出てきませんが、スペイン語の聖書のほとんどどのページにも出てきます。"}
+     {
+      "en": "The accent on envió puts the stress on the last beat, and the v is said like b: en-BYOH.",
+      "ja": "envió はアクセント記号のある最後の拍を強く読み、v は b のように発音します：en-BYOH。"
+     },
+     {
+      "en": "z is in juzgar and perezca. ñ and ll are not in these two verses, but you will meet them on almost any page of a Spanish Bible.",
+      "ja": "z は juzgar と perezca に出てきます。ñ と ll はこの二つの節には出てきませんが、スペイン語の聖書のほとんどどのページにも出てきます。"
+     }
     ],
     "letters": [
-     {"letter": "ñ", "name": "eñe", "sound": {"en": "ny, as in canyon", "ja": "ニャ行の音（canyon の ny）"}},
-     {"letter": "ll", "name": "elle", "sound": {"en": "y as in yes, in most places", "ja": "多くの地域で、yes の y（ヤ行またはジャ行に近い音）"}},
-     {"letter": "z", "name": "zeta", "sound": {"en": "s in Latin America (th as in thin in most of Spain)", "ja": "ラテンアメリカでは s（スペインの多くの地域では thin の th）"}}
+     {
+      "letter": "ñ",
+      "name": "eñe",
+      "sound": {
+       "en": "ny, as in canyon",
+       "ja": "ニャ行の音（canyon の ny）"
+      }
+     },
+     {
+      "letter": "ll",
+      "name": "elle",
+      "sound": {
+       "en": "y as in yes, in most places",
+       "ja": "多くの地域で、yes の y（ヤ行またはジャ行に近い音）"
+      }
+     },
+     {
+      "letter": "z",
+      "name": "zeta",
+      "sound": {
+       "en": "s in Latin America (th as in thin in most of Spain)",
+       "ja": "ラテンアメリカでは s（スペインの多くの地域では thin の th）"
+      }
+     }
     ],
     "marks": [],
-    "example": ["Jhn.3.17", 3, 3]
+    "example": [
+     "Jhn.3.17",
+     4,
+     4
+    ]
    }
   },
   {
-   "id": "es-r8", "verse": "Jhn.3.16",
-   "title": {"en": "Read it aloud", "ja": "声に出して読む"},
-   "why": {"en": "All of John 3:16, aloud, and your own voice played back.", "ja": "ヨハネ3:16の全体を声に出して読み、自分の声を聞き直します。"},
+   "id": "es-r8",
+   "verse": "Jhn.3.16",
+   "title": {
+    "en": "Read it aloud",
+    "ja": "声に出して読む"
+   },
+   "why": {
+    "en": "All of John 3:16, aloud, and your own voice played back.",
+    "ja": "ヨハネ3:16の全体を声に出して読み、自分の声を聞き直します。"
+   },
    "words": [],
-   "do": ["aloud"],
-   "pray": {"en": "Thank God, in your own words, that he gave his only Son. Then pray for one Spanish-speaking friend by name.", "ja": "ひとり子をお与えになった神に、自分の言葉で感謝しましょう。それから、スペイン語を話す友だち一人の名前を挙げて祈りましょう。"}
+   "do": [
+    "aloud"
+   ],
+   "pray": {
+    "en": "Thank God, in your own words, that he gave his only Son. Then pray for one Spanish-speaking friend by name.",
+    "ja": "ひとり子をお与えになった神に、自分の言葉で感謝しましょう。それから、スペイン語を話す友だち一人の名前を挙げて祈りましょう。"
+   }
   }
  ]
 }

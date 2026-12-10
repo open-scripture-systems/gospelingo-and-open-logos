@@ -98,3 +98,18 @@ counts as a different character from the new one. Greek is never marked.
 
 Rule for adding a text: one row here and one row in SOURCES in scripts/build_workspace.py, with the
 licence read at its own source. The build stops if a source row names one of the left-out texts (NET, 新改訳, Rahlfs, ESV, NIV); that is a check of the names in the source list only, so a restricted text added under another name would not be caught by it. The rule is kept by reading the licence, not by the check.
+
+## Learning app texts outside the workspace (2026-12-10)
+
+These are not part of the workspace build; their full rows are in NOTICE.md and on the sources page. They are listed here
+so a search for a Bible text finds every place it is used.
+
+- Spanish lessons: Palabra de Dios para ti (eBible.org spapddpt), copyright © 2020 Asociacion Biblica Latinoamericana,
+  CC BY 4.0 (https://ebible.org/spapddpt/copr.htm, read 2026-12-10). John 3:16-17 only, in frontends/learn/text-spa-pdt.json.
+- Mandarin Chinese lessons: Open Chinese Contemporary Bible of Biblica (当代译本, eBible.org cmncbs simplified and cmncbt
+  traditional), CC BY-SA 4.0 (https://ebible.org/cmncbs/copr.htm and https://ebible.org/cmncbt/copr.htm, read 2026-12-10).
+  John 3:16-17 only, in frontends/learn/text-cmn-ccb.json, with the credit line "The original work by Biblica, Inc. is
+  available for free at www.biblica.com and open.bible."
+- Fallbacks, kept with their own units and not shown: the Reina-Valera 1909 (public domain, frontends/learn/text-spa.json)
+  and the Chinese Union Version of 1919 (public domain, frontends/learn/text-cmn.json). OPEN_FALLBACK in
+  scripts/learn_pack.py switches the app back to them.

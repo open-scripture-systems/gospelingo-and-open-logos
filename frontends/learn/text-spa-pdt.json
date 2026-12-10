@@ -1,0 +1,31 @@
+{
+ "id": "spa-pdt",
+ "ebible_id": "spapddpt",
+ "name": {
+  "en": "Palabra de Dios para ti",
+  "ja": "パラブラ・デ・ディオス・パラ・ティ（神のことばをあなたに）",
+  "own": "Palabra de Dios para ti"
+ },
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "copyright_url": "https://ebible.org/spapddpt/copr.htm",
+ "licence_text": "This translation is made available to you under the terms of the Creative Commons Attribution license 4.0. You may share and redistribute this Bible translation or extracts from it in any format, provided that: You include the above copyright and source information. If you make any changes to the text, you must indicate that you did so in a way that makes it clear that the original licensor is not necessarily endorsing your changes.",
+ "copyright": "The Holy Bible in Spanish, Palabra de Dios para ti translation, copyright © 2020 Asociacion Biblica Latinoamericana. Translation by: Asociacion Biblica Latinoamericana. Contributor: Latinamerican Textual Bible Foundation, Inc.",
+ "source_url": "https://ebible.org/Scriptures/spapddpt_usfm.zip",
+ "source_file": "73-JHNspapddpt.usfm",
+ "source_date": "2026-12-07",
+ "retrieved": "2026-12-10",
+ "credit": {
+  "en": "The Holy Bible in Spanish, Palabra de Dios para ti translation, copyright © 2020 Asociacion Biblica Latinoamericana (contributor: Latinamerican Textual Bible Foundation, Inc.), from eBible.org (spapddpt)",
+  "ja": "スペイン語聖書 Palabra de Dios para ti、copyright © 2020 Asociacion Biblica Latinoamericana（協力：Latinamerican Textual Bible Foundation, Inc.）、eBible.org（spapddpt）より"
+ },
+ "short": {
+  "en": "Palabra de Dios para ti, © 2020 Asociacion Biblica Latinoamericana, eBible.org",
+  "ja": "Palabra de Dios para ti、© 2020 Asociacion Biblica Latinoamericana、eBible.org"
+ },
+ "verses": {
+  "Jhn.3.16": "Dios amó tanto al mundo que dio a su Hijo Unigénito, para que todo el que cree en Él no perezca, sino tenga vida eterna.",
+  "Jhn.3.17": "Porque Dios no envió a su Hijo al mundo para juzgar al mundo, sino para que el mundo sea salvo por medio de Él."
+ },
+ "changes": "Read from the USFM file with its markup taken off: the red letters for the words of Jesus (\\wj), the Strong's numbers on the words (\\w ...|strong) and the italics that mark a word the translators added (\\add, su in John 3:17) are not shown. No word is changed. Asociacion Biblica Latinoamericana does not necessarily endorse these changes or the way the verses are shown in the app."
+}

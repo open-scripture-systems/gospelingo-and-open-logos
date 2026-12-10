@@ -510,7 +510,8 @@ class TestSiteAudit(unittest.TestCase):
 
 
 class TestOpenCourses(unittest.TestCase):
-    """Spanish and Mandarin Chinese: machine drafts in the shape of the Urdu unit, on public-domain text kept beside them."""
+    """Spanish and Mandarin Chinese: machine drafts in the shape of the Urdu unit, on openly licensed modern Bibles kept beside
+    them (since 2026-12-10), with the public-domain units before them kept as fallbacks."""
 
     def setUp(self):
         self.C = learn_pack.build()['courses']
@@ -522,7 +523,7 @@ class TestOpenCourses(unittest.TestCase):
             self.assertEqual((len(c['verses']), len(c['reading']), len(c['words'])), (2, 8, n_words))
             self.assertTrue(all(i['state'] == 'draft' and i['lang'] == code for i in c['items']))  # nothing says checked
             self.assertIsNone(c['draft_note'])  # no note on any screen (Kentaro, 2026-12-10)
-            self.assertEqual(c['bible']['licence'], 'Public domain')
+            self.assertEqual((c['bible']['licence'], c['bible']['licence_url']), {'es': ('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'), 'zh': ('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/')}[code])
             self.assertEqual([r['id'] for r in c['reading']], ['%s-r%d' % (code, n) for n in range(1, 9)])
             self.assertTrue(all(i['id'].split(':')[1] == code or i['id'].startswith('script:%s-' % code) for i in c['items']), code)  # ids carry the language
         es = self.C['es']['speaking']  # Spanish has one Speaking lesson, from its lesson pack; every phrase is a draft
@@ -531,37 +532,54 @@ class TestOpenCourses(unittest.TestCase):
         self.assertEqual(self.C['zh']['speaking'], [])  # none yet, and the app says "not made yet"
         self.assertIn("if (UR && h === 'speaking' && !DATA.speaking.length) return notMade('speaking', 'speak');", APP)
         self.assertIn("(UR ? urFlag() + draftBox('draftSpeak') : '')", APP)
-        zh = self.C['zh']  # traditional characters: the 1919 text as Wikisource prints it, token for token beside the simplified one
+        zh = self.C['zh']  # traditional characters: the traditional-script edition of the same Bible, token for token beside the simplified one
         self.assertIn('hant', [sc['id'] for sc in zh['scripts']])
         for v in zh['verses']:
             self.assertEqual(len(v['tokens']), len([t for t in v['tokens'] if t.get('a')]))
             self.assertEqual(''.join(p['alt'] for p in v['pieces']), v['alt'])
-        self.assertEqual({w['text']: w['alt'] for w in zh['words']}['独生子'], '獨生子')
+        self.assertEqual({w['text']: w['alt'] for w in zh['words']}['独一'], '獨一')
         self.assertIn(('爱', '愛'), [(l['letter'], l['alt']) for r in zh['reading'] if r['script'] for l in r['script']['letters']])
         self.assertIn("urLines(esc(script() === 'hant' && x.alt ? x.alt : x.text)", APP)
         self.assertIs(self.C['zh']['safety'], True)   # the safety note of the verifier page, as for Urdu
         self.assertIs(self.C['es']['safety'], False)
 
-    def test_the_verses_are_the_public_domain_text_exactly(self):
-        for code, name in (('es', 'spa'), ('zh', 'cmn')):
+    def test_the_verses_are_the_open_text_exactly(self):
+        han = lambda t: len(re.findall('[%s-%s]' % (chr(0x4E00), chr(0x9FFF)), t))
+        for code, name, ebible in (('es', 'spa-pdt', 'spapddpt'), ('zh', 'cmn-ccb', 'cmncbs')):
             X = json.loads(read('frontends', 'learn', 'text-%s.json' % name))
-            self.assertEqual(X['licence'], 'Public domain')
+            self.assertEqual(X['ebible_id'], ebible)
+            self.assertEqual(X['source_url'], 'https://ebible.org/Scriptures/%s_usfm.zip' % ebible)
+            self.assertEqual(X['copyright_url'], 'https://ebible.org/%s/copr.htm' % ebible)
+            self.assertTrue(X['changes'] and X['retrieved'] and X['licence_text'])
+            for v in X['verses'].values():
+                self.assertNotIn('\\', v)  # no USFM markup left
+                self.assertNotIn('|', v)
             if code == 'es':
-                self.assertTrue(X['source_url'].startswith('https://ebible.org/Scriptures/') and X['licence_url'].startswith('https://ebible.org/details.php?id=' + X['ebible_id']))
-            else:  # the 1919 Chinese Union Version from Wikisource: simplified by OpenCC, the 1919 comma written as today's, no word changed
-                from_trad = X['traditional']['verses']
-                self.assertTrue(X['source_url'].startswith('https://zh.wikisource.org/wiki/') and X['source_revision'] and 'OpenCC' in X['changes'])
-                self.assertNotIn('ebible_id', X)
-                self.assertIn('不至', X['verses']['Jhn.3.16'])   # the wording of 1919
-                self.assertNotIn('不致', X['verses']['Jhn.3.16'])  # not the 1988 edition's
-                self.assertEqual([len(re.findall('[%s-%s]' % (chr(0x4E00), chr(0x9FFF)), from_trad[r])) for r in sorted(from_trad)], [30, 28])  # as many characters as the simplified verses
+                self.assertEqual(X['licence'], 'CC BY 4.0')
+                self.assertIn('Asociacion Biblica Latinoamericana', X['credit']['en'])
+                self.assertTrue(X['verses']['Jhn.3.16'].startswith('Dios amó tanto al mundo que dio a su Hijo Unigénito,'))
+            else:  # Biblica's terms: the copyright notice, the original-work line, the same licence; traditional is its own edition
+                self.assertEqual(X['licence'], 'CC BY-SA 4.0')
+                line = 'The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.'
+                self.assertEqual(X['attribution'], line)
+                self.assertIn(line, X['credit']['en'])
+                self.assertIn(line, self.C['zh']['bible']['changes']['en'])
+                self.assertIn('Biblica does not necessarily endorse', self.C['zh']['bible']['changes']['en'])
+                self.assertIn('2011, 2022', X['credit']['en'])  # the simplified edition's notice
+                self.assertIn('2012, 2023', X['credit']['en'])  # and the traditional edition's
+                trad = X['traditional']
+                self.assertEqual(trad['ebible_id'], 'cmncbt')
+                self.assertIn('不致', X['verses']['Jhn.3.16'])
+                self.assertIn('上帝', X['verses']['Jhn.3.16'])
+                self.assertEqual([han(X['verses'][r]) for r in sorted(X['verses'])], [35, 32])
+                self.assertEqual([han(trad['verses'][r]) for r in sorted(trad['verses'])], [35, 32])  # token for token
             for v in self.C[code]['verses']:
                 self.assertEqual(v['text'], X['verses'][v['ref']], v['ref'])  # read from the file, never typed
                 self.assertEqual(self.C[code]['join'].join(p['text'] for p in v['pieces']), v['text'], v['ref'])  # the pieces are the verse
                 self.assertEqual(len(v['tokens']), sum(p['to'] - p['from'] for p in v['pieces']))
         self.assertEqual(learn_pack.tokens_of('ab cd', 'words'), (['ab', 'cd'], ' '))
         zh = self.C['zh']['verses'][0]
-        self.assertEqual(len(zh['tokens']), 30)  # one token for each character; the marks ride on them
+        self.assertEqual(len(zh['tokens']), 35)  # one token for each character; the marks ride on them
         self.assertTrue(all(len(re.findall('[%s-%s]' % (chr(0x4E00), chr(0x9FFF)), t['t'])) == 1 for t in zh['tokens']))
         for code in ('es', 'zh'):  # a word is shown without the mark that follows it in the verse
             self.assertFalse([w['text'] for w in self.C[code]['words'] if re.search('[,.%s%s%s]' % (chr(0xFF0C), chr(0x3002), chr(0x3000)), w['text'])])
@@ -570,10 +588,36 @@ class TestOpenCourses(unittest.TestCase):
         self.assertIn("(c.state === 'draft' ? ' ' + C.stateLabel('draft') : '')", APP)  # in the course picker, and nowhere else
         for needle in ("var only = (/[?&]course=([a-z]{2,3})\\b/.exec(location.search) || [])[1];", "CT('howTitle', c)", "function risk(it)"):
             self.assertIn(needle, CHECK, needle)
-        for page, words in ((read('frontends', 'home', 'sources.html'), ('Reina-Valera 1909', 'Chinese Union Version')),
-                            (read('NOTICE.md'), ('spaRV1909', 'zh.wikisource.org', 'OpenCC', 'pypinyin', 'CC-CEDICT'))):
+        biblica = 'The original work by Biblica, Inc. is available for free at'
+        for page, words in ((read('frontends', 'home', 'sources.html'), ('Palabra de Dios para ti', 'Open Chinese Contemporary Bible', biblica, 'https://ebible.org/spapddpt/copr.htm',
+                                                                          'https://ebible.org/cmncbs/copr.htm', 'https://ebible.org/cmncbt/copr.htm', 'Reina-Valera 1909', 'Chinese Union Version', 'fallback')),
+                            (read('NOTICE.md'), ('spapddpt', 'cmncbs', 'cmncbt', biblica, 'spaRV1909', 'zh.wikisource.org', 'OpenCC', 'pypinyin', 'CC-CEDICT', 'Fallback')),
+                            (read('SOURCES.md'), ('spapddpt', 'cmncbs', 'cmncbt', 'OPEN_FALLBACK')),
+                            (read('frontends', 'learn', 'KNOWN-GAPS.md'), ('text-spa-pdt.json', 'text-cmn-ccb.json', 'OPEN_FALLBACK'))):
             for w in words:
                 self.assertIn(w, page, w)
+
+    def test_a_gap_word_is_in_its_lessons_verse(self):
+        """"Which word is missing?" blanks a word inside the lesson's verse, so every gapwords word must stand in that verse."""
+        for code in ('es', 'zh'):
+            c = self.C[code]
+            words = {w['id']: w for w in c['words']}
+            for L in c['reading']:
+                if 'gapwords' in L['do']:
+                    self.assertEqual({words[w]['ref'] for w in L['words']}, {L['ref']}, L['id'])
+
+    def test_the_fallbacks_still_build(self):
+        """The public-domain units before 2026-12-10 stay as fallbacks, each with its own cuts and text; OPEN_FALLBACK switches."""
+        self.assertIs(learn_pack.OPEN_FALLBACK, False)
+        self.assertEqual([os.path.basename(u) for u in learn_pack.OPEN_UNITS], ['spanish-unit1.json', 'chinese-unit1.json'])
+        for unit, code, licence, start in (('spanish-unit1-rv1909.json', 'es', 'Public domain', 'Porque de tal manera'), ('chinese-unit1-cuv1919.json', 'zh', 'Public domain', chr(0x3000) + '神爱世人')):
+            c = learn_pack.open_course(os.path.join(ROOT, 'frontends', 'learn', unit))
+            self.assertEqual((c['language']['code'], c['bible']['licence']), (code, licence))
+            self.assertTrue(c['verses'][0]['text'].startswith(start), unit)
+            self.assertEqual(len(c['reading']), 8)
+        X = json.loads(read('frontends', 'learn', 'text-cmn.json'))  # the 1919 wording, not the 1988 edition's
+        self.assertIn('不至', X['verses']['Jhn.3.16'])
+        self.assertEqual(json.loads(read('frontends', 'learn', 'text-spa.json'))['licence'], 'Public domain')
 
 @needs_urdu
 class TestUrduSaysWhatItIs(unittest.TestCase):
