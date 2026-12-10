@@ -20,14 +20,19 @@
  "licence_of_the_draft": "not decided. The roles that wrote it got the Greek word data (CC BY 4.0), no share-alike notes and no existing Bible. The dialect reference they got restates single facts, with credit, from papers, a grammar atlas with research terms and Wikipedia (CC BY-SA). Someone who knows licences should look before a text is called CC0.",
  "run": "mts/pilot/runs/Mrk.1.9-15.ja-nagoya-story-home",
  "deviation": [],
- "withheld": true,
- "withheld_because": [
+ "withheld": false,
+ "withheld_because": [],
+ "checker_findings_judged_not_a_bar": [
   {
    "id": "accuracy-checker-4",
-   "ref": "Mrk.1.10"
+   "why": "accuracy-checker, Mrk.1.10: Bare 霊 does not mark the definite, known Spirit. The back-translator heard 'a spirit', and at a home table 霊 alone can be heard as a ghost. The Spirit as a person beside Father and Son (TRINITY checkpoint) is not carried. The same word in verse 4 then inherits the problem.",
+   "judged": {
+    "why": "A review by native readers on the site is the check for this draft, and the draft stays labelled Draft (machine draft, not Scripture). The finding is kept as a question for those readers, not changed here. Decided by the K20 M4 Pro master on 2026-12-10, relayed to this session.",
+    "who": "K20 M4 Pro master session",
+    "date": "2026-12-10"
+   }
   }
  ],
- "checker_findings_judged_not_a_bar": [],
  "numbers": {
   "meaning_units": 22,
   "units_by_status_first_draft": {
@@ -107,78 +112,409 @@
  "questions_for_people": [
   {
    "id": "D1",
-   "ref": "Mrk.1.9"
+   "ref": "Mrk.1.9",
+   "question": "家で話を始めるとき、「そのころのことだわ。」は自然ですか。それとも「そのころのことだ。」や「その日々のころ」のほうがいいですか。"
   },
   {
    "id": "D2",
-   "ref": "Mrk.1.15"
+   "ref": "Mrk.1.15",
+   "question": "「時が満ちたんだ。神さまの国が近づいたんだ。」の間に「そして」を入れたほうが、二つがつながって聞こえますか。"
   },
   {
    "id": "D3",
-   "ref": "Mrk.1.10, Mrk.1.12"
+   "ref": "Mrk.1.10, Mrk.1.12",
+   "question": "家で「霊が降りてきた」と聞いたら、神さまの霊だと分かりますか、それとも幽霊のように聞こえますか。"
   },
   {
    "id": "D4",
-   "ref": "Mrk.1.13"
+   "ref": "Mrk.1.13",
+   "question": "「それに、獣と一緒におった。そして天使たちが仕えとった。」は、まじめな話に聞こえますか、それとも獣と仲良くしとったような軽い話に聞こえますか。"
   },
   {
    "id": "D5",
-   "ref": "Mrk.1.15"
+   "ref": "Mrk.1.15",
+   "question": "「時が満ちたんだ」と聞いて、「神さまが決めた時が来た」と分かりますか、それとも「期限が来た」と聞こえますか。"
   },
   {
    "id": "D6",
-   "ref": "Mrk.1.11"
+   "ref": "Mrk.1.11",
+   "question": "父親が大人の息子に「おまえはわたしの子だ」と言うのを聞いて、あたたかく聞こえますか、きつく聞こえますか。"
   },
   {
    "id": "D7",
-   "ref": "Mrk.1.10"
+   "ref": "Mrk.1.10",
+   "question": "「霊が鳩のように自分の上に降りてくるのを」と聞いて、「自分」はイエスのことに聞こえますか、話している人のことに聞こえますか。"
   },
   {
    "id": "D8",
-   "ref": "Mrk.1.12"
+   "ref": "Mrk.1.12",
+   "question": "「霊が［イエス］を荒れ野へ追い出すんだ。」は、話の中で自然に聞こえますか、それとも罰で追い出された話や言いまちがいに聞こえますか。"
   },
   {
    "id": "D9",
-   "ref": "Mrk.1.15"
+   "ref": "Mrk.1.15",
+   "question": "家でイエスの言葉を伝えるとき、「悔い改めなさい。そして福音を信じなさい。」と言いますか。言わないなら、命令の重さを残して何と言いますか。"
   },
   {
    "id": "D10",
-   "ref": "Mrk.1.14"
+   "ref": "Mrk.1.14",
+   "question": "「ヨハネが引き渡されてから」と聞いて、ヨハネが捕まったことだと分かりますか。"
   },
   {
    "id": "D11",
-   "ref": "Mrk.1.11"
+   "ref": "Mrk.1.11",
+   "question": "「天から声がした。『おまえはわたしの子だ。』」と聞いて、神さまの声だと分かりますか。"
   },
   {
    "id": "D12",
-   "ref": "Mrk.1.9, Mrk.1.12, Mrk.1.14, Mrk.1.15"
+   "ref": "Mrk.1.9, Mrk.1.12, Mrk.1.14, Mrk.1.15",
+   "question": "「福音」「洗礼」「荒れ野」は、聞いただけで意味が分かりますか。"
   },
   {
    "id": "D13",
-   "ref": "Mrk.1.14, Mrk.1.15"
+   "ref": "Mrk.1.14, Mrk.1.15",
+   "question": "「神さまの国の福音を知らせとった。そうやって、こう言っとった。」は、家の話として自然に聞こえますか。"
   },
   {
    "id": "D14",
-   "ref": "Mrk.1.9, Mrk.1.10"
+   "ref": "Mrk.1.9, Mrk.1.10",
+   "question": "イエスがなぜ洗礼を受けたかや、天が裂けたことについて、聖書のほかの箇所を示す短い注をこの本文につけますか、それとも学びの手引きに回しますか。"
   },
   {
    "id": "D15",
-   "ref": "Mrk.1.13"
+   "ref": "Mrk.1.13",
+   "question": "この節は「おって」「とった」「おった」「とった」と続きますが、重く聞こえますか。"
   },
   {
    "id": "D16",
-   "ref": "Mrk.1.9-15"
+   "ref": "Mrk.1.9-15",
+   "question": "全体を聞いて、名古屋の人が家で家族に話しとるように聞こえますか。"
   },
   {
    "id": "D17",
-   "ref": "Mrk.1.11"
+   "ref": "Mrk.1.11",
+   "question": "家で「愛する子」と声に出して言えますか。"
   },
   {
    "id": "D18",
-   "ref": "Mrk.1.10"
+   "ref": "Mrk.1.10",
+   "question": "話の中で「そしたら、水から上がってくるところで」と言いますか、それとも「ほんで」や「それで」と言いますか。"
   }
  ],
- "verses": [],
- "standard_text": null,
+ "verses": [
+  {
+   "ref": "Mrk.1.9",
+   "text": "そのころのことだわ。イエスがガリラヤのナザレから来て、ヨルダン川でヨハネから洗礼を受けた。",
+   "text_with_added_words_marked": "そのころのことだわ。イエスがガリラヤのナザレから来て、ヨルダン［川］でヨハネから洗礼を受けた。",
+   "added": [
+    "［川］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-06",
+   "draft_sha": "63c6b28799c55e15",
+   "notes": [
+    {
+     "text": "ヨルダン is the river Jordan; the word 川 is added so a listener hears that it is a river (place name, STEPBible TAGNT).",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "\"That time\" (そのころ) is the time when John was baptizing in the wilderness, told just before in Mark 1:4-8.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "The Greek εἰς τὸν Ἰορδάνην can mean \"in the Jordan\" or \"into the Jordan\"; the draft says で (in), the other reading is into the water.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "Καὶ ἐγένετο ἐν ἐκείναις ταῖς ἡμέραις rendered as one opener そのころのことだわ; the other option is a fuller そのころ、こういうことがあった, which is longer to say.",
+    "ἡμέρα (day) comes again in 1:13 as 四十日; here そのころ has no 日, so the repeated word is not heard twice. The other option is その日々のころ, which is not home speech.",
+    "だわ at the end of the opener: a storyteller's plain statement (F02, confidence C); the other option is plain そのころのことだ.",
+    "ヨハネから洗礼を受けた for ἐβαπτίσθη ὑπὸ Ἰωάννου; the other option is ヨハネに洗礼を受けた. Both keep John as the one who baptizes."
+   ],
+   "standard_text": "そのころ、イエスはガリラヤのナザレから来られ、ヨルダン川でヨハネからバプテスマを受けられた。"
+  },
+  {
+   "ref": "Mrk.1.10",
+   "text": "そしたら、水から上がってくるところで、すぐ、見たんだ。天が引き裂かれていって、霊が鳩のように自分の上に降りてくるのを。",
+   "text_with_added_words_marked": "そしたら、水から上がってくるところで、すぐ、見たんだ。天が引き裂かれていって、霊が鳩のように自分の上に降りてくるのを。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-06",
+   "draft_sha": "f3c1bce99cb50c66",
+   "notes": [
+    {
+     "text": "天 is plural in the Greek (\"the heavens\"); Japanese has no plural here. The same 天 is where the voice comes from in 1:11.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "The Greek word for the heavens here is a strong word, \"to tear, to rip\"; Mark uses the same word for the temple curtain torn in two (Mark 15:38).",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "霊 here is the Spirit of God, the same 霊 who drives Jesus out in 1:12, not a ghost or a person's own spirit.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "\"Like a dove\" may compare the way the Spirit came down, or what was seen; the Greek allows both.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "Editor's change: 上がってくるとすぐ became 上がってくるところで、すぐ, because とすぐ was heard as 'as soon as he had come up' and the Greek present participle has him seeing while still coming up (accuracy-checker-5).",
+    "The sentence is turned around (見たんだ。... のを。) so each part can be said in one breath; the other option is one long sentence ending in のを見た.",
+    "引き裂かれていって for the present passive σχιζομένους (torn as he watches); the other option is 裂けていって, which is softer.",
+    "自分の上に for ἐπ᾽ αὐτόν (upon him); the other option is 自分のほうへ (toward him), the second reading in the source brief. Whether 自分 is heard as the teller is open for a speaker (D7).",
+    "そしたら for the opening καὶ; the other option is plain そして (open for a speaker, D18).",
+    "The keyterm 霊 is used as listed; in home speech it may be heard as a ghost, so a person may want an edition exception such as 神さまの霊 with 神さまの marked as added (D3)."
+   ],
+   "standard_text": "イエスが水から上がると、すぐに天が裂け、霊が鳩のようにご自分の上に下って来るのをご覧になった。"
+  },
+  {
+   "ref": "Mrk.1.11",
+   "text": "すると、天から声がした。「おまえはわたしの子だ。愛する子、わたしが喜んどる子だ。」",
+   "text_with_added_words_marked": "すると、天から声がした。「おまえはわたしの子だ。愛する［子］、わたしが喜んどる［子］だ。」",
+   "added": [
+    "［子］",
+    "［子］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-06",
+   "draft_sha": "8a4b6cdc4a40da0b",
+   "notes": [
+    {
+     "text": "The voice does not say its name; what it says (\"my Son\") shows that it is God speaking.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "\"My Son\" here is a title of who Jesus is, not \"a son of a god\".",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "The Byzantine text reads ἐν ᾧ, \"in whom\" (pointing to the Son); several other editions read ἐν σοί, \"in you\" (STEPBible TAGNT). The draft follows the Byzantine text.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "The Greek verb for \"I am pleased\" can also be read as a past act, \"I have chosen him\" or \"I took delight in him\".",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "おまえ for the emphatic σύ: a 60-year-old father in Nagoya says おまえ to a grown son, warmly; the other options are あんた (not in the dialect reference) or あなた (book speech).",
+    "愛する［子］、わたしが喜んどる［子］ keeps \"the beloved\" as its own title and keeps \"in whom\" pointing to the Son; the other option is わたしの愛する子, which merges the two articles.",
+    "喜んどる reads the aorist εὐδόκησα as a present state; the other option is 喜んだ (a past act of favor or choosing).",
+    "The person addressed stays おまえ, and the relative clause points to the Son, as in the Byzantine ἐν ᾧ; the draft does not say わたしはおまえを喜んどる, which is the reading of other editions."
+   ],
+   "standard_text": "すると天から声がした。「あなたはわたしの愛する子、わたしの喜びとする者である。」"
+  },
+  {
+   "ref": "Mrk.1.12",
+   "text": "それからすぐ、霊がイエスを荒れ野へ追い出すんだ。",
+   "text_with_added_words_marked": "それからすぐ、霊が［イエス］を荒れ野へ追い出すんだ。",
+   "added": [
+    "［イエス］"
+   ],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-06",
+   "draft_sha": "4eb4b8d23a07515d",
+   "notes": [
+    {
+     "text": "The Greek says \"drives out\" in the present tense in the middle of a past story, to make the scene vivid; Mark uses the same verb for driving out demons.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "荒れ野 is empty land where no one lives.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "追い出す for ἐκβάλλει, the strong sense; the other option is 送り出す (sends out), the milder reading.",
+    "The present tense is kept as 追い出すんだ inside a past telling; the other option is 追い出した, which is flatter.",
+    "［イエス］ for αὐτόν; the other option is to leave the object out, which Japanese allows but which leaves the listener asking who."
+   ],
+   "standard_text": "するとすぐに、霊はイエスを荒野へ追いやった。"
+  },
+  {
+   "ref": "Mrk.1.13",
+   "text": "そして四十日、そこの荒れ野におって、サタンに試されとった。それに、獣と一緒におった。そして天使たちが仕えとった。",
+   "text_with_added_words_marked": "そして四十日、そこの荒れ野におって、サタンに試されとった。それに、獣と一緒におった。そして天使たちが仕えとった。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-06",
+   "draft_sha": "0d79273c9617d53e",
+   "notes": [
+    {
+     "text": "そこ (\"there\") is in the Byzantine text; NA28 and several other editions do not have it (STEPBible TAGNT).",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "The Greek word for \"tested\" can mean tested (put to the proof) or tempted (drawn toward wrong).",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "獣 are wild animals. Mark does not say whether they were a danger to him or at peace with him.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "\"Serving\" can include bringing food; Mark does not say whether it was during or at the end of the forty days.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "四十日 goes with おって (he stayed forty days and was tested in that time); the other reading ties forty days to the testing itself.",
+    "試されとった for πειραζόμενος; the keyterm 試される is used, and the reading \"tempted\" (誘惑される) is in the note only.",
+    "それに for the καὶ before ἦν μετὰ τῶν θηρίων; the other option is plain そして, which would make three そして in two verses.",
+    "仕えとった has no object; the Greek αὐτῷ (him) is left out as Japanese allows, since Jesus is plain from the verse.",
+    "獣 (けもの) for θηρία; the other option is 野の獣, with 野の marked as added."
+   ],
+   "standard_text": "イエスは四十日間荒野にいて、サタンの誘惑を受けられた。野の獣と共におられ、御使いたちが仕えていた。"
+  },
+  {
+   "ref": "Mrk.1.14",
+   "text": "ヨハネが引き渡されてからのことだ。イエスはガリラヤに来て、神さまの国の福音を知らせとった。",
+   "text_with_added_words_marked": "ヨハネが引き渡されてからのことだ。イエスはガリラヤに来て、神さまの国の福音を知らせとった。",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-06",
+   "draft_sha": "85da90f8dac62b8f",
+   "notes": [
+    {
+     "text": "神さま here is the one God who made all things, not one god among many.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "\"Handed over\": Mark does not say here who handed John over; Mark 6:17 tells that Herod had him put in prison.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "\"The good news of the kingdom of God\" is the Byzantine reading; NA28 and several other editions read \"the good news of God\" (STEPBible TAGNT).",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "国 here means God ruling as king, not a country on a map.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "δέ is carried by the new-scene opener 〜からのことだ, which matches 1:9; the other option is さて at the start.",
+    "来て, 知らせとった turns the participle κηρύσσων into a second verb with ongoing aspect; the other option is 知らせながら来た, which is harder to say in one breath.",
+    "来た repeats 来て from 1:9 (ἦλθεν twice); a speaker may prefer 行った here, but that would break the repeated word.",
+    "知らせる is the keyterm for κηρύσσω; it may sound lighter than a public announcement."
+   ],
+   "standard_text": "ヨハネが捕らえられた後、イエスはガリラヤに来て、神の御国の福音を宣べ伝え、"
+  },
+  {
+   "ref": "Mrk.1.15",
+   "text": "そうやって、こう言っとった。「時が満ちたんだ。神さまの国が近づいたんだ。悔い改めなさい。そして福音を信じなさい。」",
+   "text_with_added_words_marked": "そうやって、こう言っとった。「時が満ちたんだ。神さまの国が近づいたんだ。悔い改めなさい。そして福音を信じなさい。」",
+   "added": [],
+   "status": "machine draft, not checked by people",
+   "origin": "model-draft",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-06",
+   "draft_sha": "8a4e920f6359200d",
+   "notes": [
+    {
+     "text": "神さま here is the one God who made all things.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "時 is the time God appointed, not clock time.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "\"Has come near\" can mean close at hand or already here; the Greek tense says it has happened and stands now.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "悔い改める is a turning of the whole person back to God, not only feeling sorry.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    },
+    {
+     "text": "Jesus' words end at the end of this verse in the WEB, ULT and Kougo-yaku.",
+     "kind": "about the passage",
+     "origin": "model-draft",
+     "status": "not checked by people"
+    }
+   ],
+   "other_possible_readings": [
+    "そうやって for καὶ λέγων ties the saying to the proclaiming of 1:14; the other option is そして.",
+    "The second καὶ (ἤγγικεν) has no word; the two short statements stand side by side, and the other option is そして or the て form (満ちて).",
+    "満ちたんだ and 近づいたんだ keep the two perfects as done and standing now; the other option for the second is 近づいとる, which can be heard as \"is still on its way\".",
+    "悔い改めなさい and 信じなさい: なさい is standard Japanese; the other options are 悔い改めよ (book speech) or a home form such as 悔い改めや, which the dialect reference does not give for a command like this.",
+    "Because the verse is short and the key terms are fixed, the wording sits near common Japanese Bibles; the ん endings and the split commands come from the Greek, not from a known translation."
+   ],
+   "standard_text": "こう言われた。「時は満ち、神の御国は近づいた。悔い改めて、福音を信じなさい。」"
+  }
+ ],
+ "standard_text": {
+  "id": "jpnm",
+  "name": "フリーダム・バイブル (Japanese Freedom Bible)",
+  "licence": "Public Domain",
+  "source_url": "https://ebible.org/Scriptures/jpnm_usfm.zip",
+  "note": "Laid beside the draft for comparison. No role saw it."
+ },
  "local_guide": null
 }
