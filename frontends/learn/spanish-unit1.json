@@ -29,14 +29,14 @@
   "id": "rv1909",
   "version": "Reina-Valera 1909",
   "year": "1909",
-  "note": {"en": "A classic Spanish Bible in the public domain. Its Spanish is older than everyday speech (vosotros forms, \"porque de tal manera\"). The word helps here are a machine draft that no Spanish speaker has checked.", "ja": "パブリックドメインの、古典的なスペイン語聖書です。そのスペイン語は日常の話しことばより古い形です（vosotros の形や「porque de tal manera」など）。ここでのことばの手引きは機械による下書きで、スペイン語を話す人の確認を受けていません。"},
+  "note": {"en": "A classic Spanish Bible in the public domain. Its Spanish is older than everyday speech (vosotros forms, \"porque de tal manera\").", "ja": "パブリックドメインの、古典的なスペイン語聖書です。そのスペイン語は日常の話しことばより古い形です（vosotros の形や「porque de tal manera」など）。"},
   "others": {"en": "Newer Spanish Bibles are under copyright and are not used here.", "ja": "新しいスペイン語の聖書は著作権で保護されているため、ここでは使っていません。"},
-  "changes": {"en": "Changes made here: the verse is cut into pieces, a word is left blank in some exercises, and a pronunciation line made by a computer is shown beside the text. The wording itself is not changed; it is the text as eBible.org publishes it.", "ja": "ここで加えた変更：節を区切りに分け、一部の練習でことばを空欄にし、コンピュータで作った発音の行を本文のそばに表示しています。本文のことば自体は変えていません。eBible.org が公開しているとおりの本文です。"}
+  "changes": {"en": "Changes made here: the verse is cut into pieces, a word is left blank in some exercises, and a pronunciation line is shown beside the text. The wording itself is not changed; it is the text as eBible.org publishes it.", "ja": "ここで加えた変更：節を区切りに分け、一部の練習でことばを空欄にし、発音の行を本文のそばに表示しています。本文のことば自体は変えていません。eBible.org が公開しているとおりの本文です。"}
  },
  "roman": null,
  "pron_note": {
-  "en": "The pronunciation line is a rough aid made by a computer: read it as if it were English and you will be close to Latin American Spanish. It is not a standard spelling, and no Spanish speaker has checked it.",
-  "ja": "発音の行は、コンピュータで作ったおおまかな手引きです。英語のつもりで読むと、ラテンアメリカのスペイン語に近い音になります。正式なつづりではなく、スペイン語を話す人の確認も受けていません。"
+  "en": "The pronunciation line is a rough aid: read it as if it were English and you will be close to Latin American Spanish. It is not a standard spelling.",
+  "ja": "発音の行は、おおまかな手引きです。英語のつもりで読むと、ラテンアメリカのスペイン語に近い音になります。正式なつづりではありません。"
  },
  "scripts": [
   {"id": "latin", "name": {"en": "Spanish", "ja": "スペイン語"}, "note": {"en": "Latin letters you know, read left to right, with a say-it-like-English line one tap away.", "ja": "知っているラテン文字を左から右へ読みます。英語風の発音の手引きはボタン一つで表示できます。"}}

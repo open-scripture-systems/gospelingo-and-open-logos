@@ -117,20 +117,20 @@ __COMMON__
     /* the review sets (mts/review_sets.py): screen text and the home-dialect drafts */
     uiText: ['Japanese', '日本語'], uiMeaning: ['English it came from', 'もとの英語'],
     dlText: ['Dialect draft', '方言の下書き'], dlMeaning: ['Freedom Bible (standard Japanese)', 'フリーダム・バイブル（標準語）'],
-    machine: ['Note from the computer (it may be wrong)', 'コンピューターからのメモ（まちがっているかもしれません）'],
+    machine: ['Note', 'メモ'],
     answer: ['Your answer (only if you want to)', 'あなたの答え（答えられる場合だけ）'],
     copySet: ['Copy, to paste into a chat', 'コピーする（チャットに貼る用）'],
     others: ['Other things to review', 'ほかに確認できるもの'],
     uiTitle: ['Check the Japanese on the screens', '画面の日本語を確認する'],
-    uiNote: ['Every Japanese line on the screens of this app was written with a computer\'s help and is open to correction. Each line shows the English it came from. A short note from the computer stands under a few lines; it may be wrong.',
-             'このアプリの画面の日本語は、コンピューターの助けを借りて書いたもので、いつでも訂正を歓迎します。各行に、もとの英語を並べています。いくつかの行には、コンピューターからの短いメモがあります（まちがっているかもしれません）。'],
+    uiNote: ['Each Japanese line on the screens of this app, with the English it came from. A short note stands under a few lines.',
+             'このアプリの画面の日本語の一行ずつに、もとの英語を並べています。いくつかの行には短いメモがあります。'],
     uiHow: [['Open a line and read the Japanese as if you met it in an app.', '行を開いて、アプリで見かけたつもりで日本語を読んでください。'],
             ['Choose Natural, Understandable but stiff, or Wrong. If it is not natural, write how you would say it.', '「自然」「分かるが硬い」「間違い」から選んでください。自然でなければ、自分ならどう言うかを書いてください。'],
             ['Send your marks with the button, or copy them and paste them into a chat. Nothing is sent until you press.', 'ボタンで送るか、コピーしてチャットに貼ってください。押すまで何も送信されません。'],
             ['The first setup and the home screen come first. Checking only those is already a big help.', '最初は「はじめの設定」と「ホーム」です。そこだけでも、とても助かります。']],
     dlTitle: ['Draft in the %s: help check it', '%sの下書きを確認する'],
-    dlNote: ['A computer put John 3:14-21 into the %s. Under each verse stands the same verse in standard Japanese (the Freedom Bible). Words in [ ] are not in the Greek; they were added to make the meaning clear. The question is whether people at home would say it like this when they speak seriously.',
-             'ヨハネ 3:14-21 を、コンピューターが%sにしたものです。各節の下に、同じ節の標準語（フリーダム・バイブル）を並べています。［ ］の中は、ギリシア語にはなく、意味を分かりやすくするために足したことばです。家でまじめに話すとき、こう言うかどうかを見てください。'],
+    dlNote: ['John 3:14-21 in the %s. Under each verse stands the same verse in standard Japanese (the Freedom Bible). Words in [ ] are not in the Greek; they were added to make the meaning clear. The question is whether people at home would say it like this when they speak seriously.',
+             'ヨハネ 3:14-21 の%sです。各節の下に、同じ節の標準語（フリーダム・バイブル）を並べています。［ ］の中は、ギリシア語にはなく、意味を分かりやすくするために足したことばです。家でまじめに話すとき、こう言うかどうかを見てください。'],
     dlHow: [['Read each verse aloud.', '各節を声に出して読んでください。'],
             ['Choose Natural, Understandable but stiff, or Wrong, and write how you would say it.', '「自然」「分かるが硬い」「間違い」から選び、自分ならどう言うかを書いてください。'],
             ['If your own speech is from another place (Nagoya, West or East Mikawa, or elsewhere), please say which in a comment.', 'ご自分の言葉がどこのものか（名古屋、西三河、東三河など）をコメントに書いていただけると助かります。'],
@@ -144,9 +144,8 @@ __COMMON__
     var e = c.language.name.en, j = c.language.name.ja, re = c.roman ? c.roman.name.en : '', rj = c.roman ? c.roman.name.ja : '';
     var ce = (c.check_language || c.language).name.en, cj = (c.check_language || c.language).name.ja;
     if (ce !== e) return {  /* a course whose target is checked text (a Bible) and whose meanings are in the learner's language */
-      noReader: ['The ' + ce + ' meanings and notes are open to correction.', cj + 'の意味と説明は、いつでも訂正を歓迎します。'],
-      note: ['The ' + ce + ' meanings and notes of the ' + e + ' items below were written with a computer\'s help and are open to correction. The ' + e + ' Bible text is not changed; for a verse, the question is whether the ' + ce + ' meanings are right.',
-             '以下の' + e + 'の項目に付けた' + cj + 'の意味と説明はコンピュータの助けを借りて書いたもので、いつでも訂正を歓迎します。' + e + 'の聖書本文は変えません。聖句については、' + cj + 'の意味が正しいかどうかを見てください。'],
+      noReader: ['', ''],
+      note: ['The ' + e + ' Bible text is not changed; for a verse, the question is whether the ' + ce + ' meanings are right.', e + 'の聖書本文は変えません。聖句については、' + cj + 'の意味が正しいかどうかを見てください。'],
       howTitle: ['How to review this course', 'このコースの確認のしかた'],
       how1: ['Open an item below. Read the ' + e + ' and the ' + ce + ' meaning a learner is shown.', '下の項目を開き、' + e + 'と、学ぶ人に示す' + cj + 'の意味を読んでください。'],
       how2: ['Mark the ' + ce + ' Natural, Understandable but stiff, or Wrong, and write what you would say instead.', cj + 'について「自然」「分かるが硬い」「間違い」のどれかを選び、どう言い換えるかを書いてください。'],
@@ -156,9 +155,8 @@ __COMMON__
       onlyLink: ['Review only this course', 'このコースだけを確認する']
     };
     return {
-      noReader: ['No ' + e + ' reader has checked this.', j + 'を読める人は、まだ誰も確認していません。'],
-      note: ['The ' + e + ' items below are a machine draft. No one who reads ' + e + ' has checked any of them. The wording of the Bible text is not changed here; for a verse, the question is whether the pieces, the English meanings and the ' + re + ' line are right. The ' + re + ' line is a draft too.',
-             '以下の' + j + 'の項目は、機械による下書きです。' + j + 'を読める人は、まだどれも確認していません。聖書本文のことばはここでは変えません。聖句については、区切り、英語の意味、' + rj + 'の行が正しいかどうかを見てください。' + rj + 'の行も下書きです。'],
+      noReader: ['', ''],
+      note: ['The wording of the Bible text is not changed here; for a verse, the question is whether the pieces, the English meanings and the ' + re + ' line are right.', '聖書本文のことばはここでは変えません。聖句については、区切り、英語の意味、' + rj + 'の行が正しいかどうかを見てください。'],
       howTitle: ['How to review the ' + e + ' course', j + 'コースの確認のしかた'],
       how1: ['Open an item below. Read the ' + e + ' and the English meaning a learner is shown.', '下の項目を開き、' + j + 'と、学ぶ人に示す英語の意味を読んでください。'],
       how2: ['Mark it Natural, Understandable but stiff, or Wrong, and write what you would say instead.', '「自然」「分かるが硬い」「間違い」のどれかを選び、どう言い換えるかを書いてください。'],
@@ -191,7 +189,7 @@ __COMMON__
     var dl = set !== 'ui', nm = setName(set), f = function (k) { return JA ? S[k][1] : S[k][0]; };
     var how = (dl ? S.dlHow : S.uiHow).map(function (x) { return '<li>' + esc(x[JA ? 1 : 0]) + '</li>'; }).join('');
     return '<h1>' + esc(dl ? f('dlTitle').replace('%s', nm) : f('uiTitle')) + '</h1>' +
-      '<div class="' + (dl ? 'ows-draft' : 'ows-note') + '" role="note"><p>' + C.stateLabel(dl ? 'draft' : 'open') + ' ' + esc(dl ? B({ en: SETS[set].label.en, ja: SETS[set].label.native }) : f('uiNote')) + '</p>' +
+      '<div class="ows-note" role="note"><p>' + (dl ? C.stateLabel('draft') + ' ' : '') + esc(dl ? B({ en: SETS[set].label.en, ja: SETS[set].label.native }) : f('uiNote')) + '</p>' +
       (dl ? '<p>' + esc(f('dlNote').replace('%s', nm)) + '</p>' : '') +
       '<h3>' + esc(JA ? '確認のしかた' : 'How to review') + '</h3><ol>' + how + '</ol>' +
       (dl && SETS[set].page ? '<p><a href="../../languages/' + esc(set) + '/">' + T('dlPage') + '</a></p>' : '') + '</div>';
@@ -237,14 +235,13 @@ __COMMON__
       var c = co(it);
       if (c && !seen[it.lang]) {  /* above a course's items: that it is a draft, in English or Japanese and in its own language, how to review it, and its credit */
         seen[it.lang] = 1;
-        h += (where ? '</ul>' : '') + '<div class="ows-draft" role="note" id="lc-' + (it.lang === 'ur' ? 'urdu' : esc(it.lang)) + '"><p data-urflag>' + C.stateLabel(c.state && c.state !== 'draft' ? c.state : 'draft') + ' ' + CT('noReader', c) + '</p><p>' + CT('note', c) + '</p>' +
-          (c.draft_note && c.draft_note.own ? '<p lang="' + esc((c.check_language || c.language).code) + '" data-own>' + esc(c.draft_note.own) + '</p>' : '') +
+        h += (where ? '</ul>' : '') + '<div class="ows-note" role="note" id="lc-' + (it.lang === 'ur' ? 'urdu' : esc(it.lang)) + '">' + (c.state === 'draft' ? '<p>' + C.stateLabel('draft') + '</p>' : '') + '<p>' + CT('note', c) + '</p>' +
           '<h3>' + CT('howTitle', c) + '</h3><ol><li>' + CT('how1', c) + '</li><li>' + CT('how2', c) + '</li><li>' + CT('how3', c) + '</li><li>' + CT('how4', c) + '</li></ol>' +
           (only ? '' : '<p><a href="./?course=' + esc(it.lang) + '">' + CT('onlyLink', c) + '</a></p>') + creditLine(c) + '</div>';
         where = '';
       }
       if (B(it.where) !== where) { h += (where ? '</ul>' : '') + '<h3>' + esc(where = B(it.where)) + '</h3><ul class="lc-list">'; }
-      h += '<li><details class="ows-more lc-item" data-id="' + esc(it.id) + '"><summary>' + C.stateLabel(jo(it)) + ' <span class="lr-small">' + TT('kind', it.kind) + (it.ref ? ' ' + esc(B(it.ref)) : '') + '</span> <span class="lc-ja' + (c ? cls(c) + '"' + attrs(c) : '"' + TL) + '>' + esc(it.text) + '</span>' +
+      h += '<li><details class="ows-more lc-item" data-id="' + esc(it.id) + '"><summary>' + (/^(review|checked)$/.test(it.state) ? C.stateLabel(it.state) + ' ' : '') + '<span class="lr-small">' + TT('kind', it.kind) + (it.ref ? ' ' + esc(B(it.ref)) : '') + '</span> <span class="lc-ja' + (c ? cls(c) + '"' + attrs(c) : '"' + TL) + '>' + esc(it.text) + '</span>' +
            '<span class="lc-mine">' + esc(mine(it)) + '</span></summary><div class="lc-body"></div></details></li>';
     });
     app.innerHTML = h + (where ? '</ul>' : '') + (set || only || !Object.keys(SETS).length ? '' : setLinks());
@@ -265,9 +262,9 @@ __COMMON__
     var n = it.n, UD = co(it), ur = !!UD, safe = risk(it), ask = it.kind === 'question', canCopy = safe || !!it.set;
     var tLabel = it.kind === 'ui' ? T('uiText') : it.kind === 'dialect' ? T('dlText') + (it.ref ? ' (' + esc(B(it.ref)) + ')' : '') : ask ? TT('kind', 'question') + (it.ref ? ' (' + esc(B(it.ref)) + ')' : '') : T('text');
     var mLabel = it.kind === 'ui' ? T('uiMeaning') : it.kind === 'dialect' ? T('dlMeaning') : T('meaning');
-    body.innerHTML = (ur ? '<p class="lr-small" data-urflag>' + C.stateLabel(it.state) + ' <b>' + CT('noReader', UD) + '</b></p>' : '') + '<dl><div><dt>' + (ur ? esc(B(UD.language.name)) : tLabel) + '</dt><dd class="lc-text' + (ur ? cls(UD) + '"' + attrs(UD) : '"' + TL) + '>' + esc(it.text) + '</dd></div>' +
+    body.innerHTML = '<dl><div><dt>' + (ur ? esc(B(UD.language.name)) : tLabel) + '</dt><dd class="lc-text' + (ur ? cls(UD) + '"' + attrs(UD) : '"' + TL) + '>' + esc(it.text) + '</dd></div>' +
       (it.reading && it.reading !== it.text ? '<div><dt>' + T('reading') + '</dt><dd' + TL + '>' + esc(it.reading) + '</dd></div>' : '') +
-      (it.pronunciation ? '<div><dt>' + (ur && UD.roman ? esc(B(UD.roman.name)) + ' (' + T('draftRoman') + ')' : T('romaji')) + '</dt><dd>' + esc(it.pronunciation) + '</dd></div>' : '') +
+      (it.pronunciation ? '<div><dt>' + (ur && UD.roman ? esc(B(UD.roman.name)) : T('romaji')) + '</dt><dd>' + esc(it.pronunciation) + '</dd></div>' : '') +
       (it.meaning ? '<div><dt>' + mLabel + '</dt><dd lang="' + (it.kind === 'dialect' ? 'ja' : esc(UD && UD.for ? UD.for.code : 'en')) + '">' + esc(it.meaning) + '</dd></div>' : '') +
       (it.check && it.check.length ? '<div><dt>' + T('machine') + '</dt><dd><ul class="lc-check">' + it.check.map(function (c) { return '<li>' + esc(B(c)) + '</li>'; }).join('') + '</ul></dd></div>' : '') + '</dl>' + (ur ? creditLine(UD) + C.sayButtons(VC[it.lang], it.text) : C.sayButtons(vc, it.text.replace(/ \/ /g, '。'))) +
       (ask ? '' : '<span class="lc-label" id="lc-h' + n + '">' + T('how') + '</span><div class="lc-verdicts" role="group" aria-labelledby="lc-h' + n + '">' +

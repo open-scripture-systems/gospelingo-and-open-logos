@@ -65,7 +65,7 @@ KOUGO_OFF = {'en': '口語訳 (Kougo-yaku, 1955): coming back once its readings 
 # Courses whose Bible text is public domain and kept beside the unit (text-<id>.json): Spanish and Mandarin Chinese, each a
 # machine draft until a native speaker has checked it.
 OPEN_UNITS = [os.path.join(ROOT, 'frontends', 'learn', n) for n in ('spanish-unit1.json', 'chinese-unit1.json')]
-OPEN_CHANGES = {'en': 'Shown here with changes of ours: cut into pieces, and with a say-it line made by a computer.', 'ja': '私たちによる変更があります：区切りに分け、コンピュータで作った発音の行を添えています。'}
+OPEN_CHANGES = {'en': 'Shown here cut into pieces, with a say-it line.', 'ja': 'ここでは区切りに分け、発音の行を添えています。'}
 SPEAKING_PACKS = {'es': os.path.join(ROOT, 'lessons', 'gospel-spanish', 'pack.json')}  # a course's Speaking lessons, where a lesson pack exists (a draft)
 SAFETY = ('ur', 'zh')
 # The source language of a course ("I speak"; LibreLingo's "For speakers of"): the language of its meanings, hints and feedback.
@@ -150,7 +150,7 @@ BIBLES = [
      'note': {'en': 'Freedom Bible (フリーダム・バイブル): a modern Japanese translation in the public domain, still being revised by its translator.',
               'ja': 'フリーダム・バイブル：パブリックドメインの現代日本語訳で、翻訳者がいまも改訂を続けています。'}},
     {'id': 'kougo', 'name': {'en': '口語訳 Kougo-yaku', 'ja': '口語訳'}, 'year': '1954/1955', 'ready': True,
-     'note': {'en': 'Word helps made, as a draft that no one has checked yet.', 'ja': 'ことばの手引きがあります（下書きで、まだ誰も確認していません）。'}},
+     'note': {'en': 'With word helps.', 'ja': 'ことばの手引きがあります。'}},
     {'id': 'bungo', 'name': {'en': '文語訳 Bungo-yaku', 'ja': '文語訳'}, 'year': '1917', 'ready': False,
      'note': {'en': 'Word helps not made yet.', 'ja': 'ことばの手引きがまだありません。'}},
 ]
@@ -360,7 +360,8 @@ def script_course(U, text_of, short, full, licence, licence_url, alt_of=None):
         'bible': {'version': b['version'], 'credit': short, 'full': full, 'licence': licence, 'licence_url': licence_url, 'changes': b['changes']},
         'bibles': [{'id': b['id'], 'name': {'en': b['version'], 'ja': b['version']}, 'year': b['year'], 'ready': True, 'note': b['note']}], 'bible_note': b['others'],
         'roman': U.get('roman') or {'name': {'en': 'say-it', 'ja': '発音の目安'}, 'note': U['pron_note'], 'rules': []}, 'join': tokens_of('', 'words')[1] if mode != 'chars' else '',
-        'draft_note': U.get('draft_note'), 'safety': code in SAFETY, 'scripts': U['scripts'], 'unit': U['unit'], 'verses': verses, 'words': [words[w['id']] for w in U['words']], 'reading': lessons, 'items': items, 'speaking': [],
+        'draft_note': None,  # no made-by-AI or not-checked notes on any screen (Kentaro, 2026-12-10)
+        'safety': code in SAFETY, 'scripts': U['scripts'], 'unit': U['unit'], 'verses': verses, 'words': [words[w['id']] for w in U['words']], 'reading': lessons, 'items': items, 'speaking': [],
     }
 
 
@@ -461,16 +462,14 @@ def english_course(data=None):
     return {
         'kind': 'cards', 'language': lang, 'for': JAPANESE, 'check_language': JAPANESE, 'state': 'open', 'join': ' ',
         'bible': {'version': 'Berean Standard Bible', 'credit': {'en': 'Berean Standard Bible', 'ja': 'Berean Standard Bible'}, 'full': X['credit'], 'licence': X['licence'],
-                  'licence_url': '../sources/', 'changes': {'en': 'Shown here cut into pieces, with Japanese meanings and notes, open to correction; the Freedom Bible (public domain) is shown beside each verse.',
-                                                           'ja': 'ここでは区切りに分け、日本語の意味と説明（訂正歓迎）を添えています。各節の横にフリーダム・バイブル（パブリックドメイン）を表示しています。'}},
+                  'licence_url': '../sources/', 'changes': {'en': 'Shown here cut into pieces, with Japanese meanings and notes; the Freedom Bible (public domain) is shown beside each verse.',
+                                                           'ja': 'ここでは区切りに分け、日本語の意味と説明を添えています。各節の横にフリーダム・バイブル（パブリックドメイン）を表示しています。'}},
         'bibles': [{'id': 'bsb', 'name': {'en': 'Berean Standard Bible', 'ja': 'Berean Standard Bible'}, 'year': '2023', 'ready': True,
                     'note': {'en': 'A modern English translation in the public domain.', 'ja': 'パブリックドメインの現代英語訳です。'}}],
         'bible_note': {'en': 'English verses from the Berean Standard Bible, public domain.', 'ja': '英語の聖句は Berean Standard Bible（パブリックドメイン）です。'},
         'roman': None, 'scripts': [{'id': 'latin', 'name': {'en': 'English', 'ja': '英語'}, 'note': {'en': 'English, as it is written.', 'ja': '英語をそのまま読みます。'}}],
         'unit_titles': {str(u): t for u, t, _ in EN_UNITS},
-        'draft_note': {'en': 'The Japanese meanings and notes are open to correction: tell us anything that reads wrong or unnatural.',
-                       'ja': '日本語の意味と説明は、いつでも訂正を歓迎します。おかしな所や不自然な所があればお知らせください。',
-                       'own': '日本語の意味と説明は、いつでも訂正を歓迎します。おかしな所や不自然な所があればお知らせください。'},
+        'draft_note': None,
         'safety': False, 'unit': EN_UNITS[0][1], 'verses': verses, 'words': [], 'reading': reading, 'speaking': speaking, 'conversations': conversations, 'items': items,
     }
 
@@ -683,7 +682,7 @@ def manifest():
     """The web app manifest of /learn/ (installable, opens on its own). The colors are the paper and navy of design/tokens.css;
     the icons are the app's own (the Open Scripture Systems ring with a G), beside the page."""
     icon = lambda size, purpose='any': {'src': './icon-%s.png' % size, 'sizes': '%s' % size.split('-')[0] + 'x' + size.split('-')[0], 'type': 'image/png', 'purpose': purpose}
-    return json.dumps({'id': './', 'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in another language. Free, no account. A draft.',
+    return json.dumps({'id': './', 'name': NAME, 'short_name': NAME, 'description': 'Learn to read Scripture and talk about the Gospel in another language. Free, no account.',
                        'start_url': './', 'scope': './', 'display': 'standalone', 'lang': 'en', 'background_color': '#f3f1f1', 'theme_color': '#1f3a5f',
                        'icons': [icon('192'), icon('512'), icon('512-maskable', 'maskable')]}, ensure_ascii=False, indent=1) + '\n'
 

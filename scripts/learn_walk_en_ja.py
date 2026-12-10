@@ -1,5 +1,5 @@
 """Walk of the English course for Japanese speakers (the en-from-ja pair): python3 scripts/learn_walk_en_ja.py BASE_URL OUTDIR
-The first screen asks "I speak", choosing 日本語 turns the site Japanese, English is the only course offered, open to correction and not labelled Draft;
+The first screen asks "I speak", choosing 日本語 turns the site Japanese, English is the only course offered, with no label;
 lessons, speaking with its conversation, the five units and the review page are walked at 375 and 1280 wide."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,8 +27,8 @@ with sync_playwright() as pw:
         p.click('#lr-next'); p.wait_for_timeout(300)
         opts = p.eval_on_selector_all('#lr-app .ows-choice', 'els => els.map(e => e.dataset.v)')
         txt = p.inner_text('#lr-app .ows-choice[data-v="en"]') if opts else ''
-        check(opts == ['en'] and '下書き' not in txt and '訂正歓迎' in txt, '%d: I want to learn lists English only, open to correction, not a draft: %s %s' % (w, opts, txt.replace('\n', ' ')[:60]))
-        check(p.locator('#lr-urline [data-own][lang="ja"]').count() == 1 and '下書き' not in p.inner_text('#lr-urline'), '%d: the correction line in Japanese under the choice, no Draft' % w)
+        check(opts == ['en'] and '下書き' not in txt and '訂正歓迎' not in txt, '%d: I want to learn lists English only, with no label: %s %s' % (w, opts, txt.replace('\n', ' ')[:60]))
+        check(p.locator('#lr-urline').count() == 0, '%d: no note under the choice' % w)
         p.screenshot(path=os.path.join(OUT, 'learn-%d.png' % w), full_page=True)
         for _ in range(5):
             if not p.query_selector('#lr-next'): break
@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         p.goto(BASE + '/learn/check/?course=en'); p.wait_for_selector('#lc-en')
         langs = p.evaluate("() => [...new Set([...document.querySelectorAll('details.lc-item .lc-ja')].map(e => e.getAttribute('lang')))]")
         box = p.inner_text('#lc-en')
-        check(langs == ['en'] and '訂正を歓迎' in box and '下書き' not in box, '%d: review page lists the English course, open to correction, no Draft' % w)
+        check(langs == ['en'] and '訂正' not in box and '下書き' not in box, '%d: review page lists the English course, with no note or label' % w)
         p.screenshot(path=os.path.join(OUT, 'check-%d.png' % w), full_page=True)
         check(not errs, '%d: no page errors %s' % (w, errs[:2]))
         p.close()

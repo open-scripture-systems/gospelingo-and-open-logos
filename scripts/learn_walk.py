@@ -66,22 +66,20 @@ def checks(page, tag, where):
 CREDIT_JS = """() => { const c = [...document.querySelectorAll('#lr-app [data-credit]')].filter(e => e.offsetParent).map(e => e.textContent).join(' ');
   const a = document.querySelector('#lr-app [data-credit] a[rel~=license]');
   return /Biblica/.test(c) && /Open Urdu Contemporary Version/.test(c) && c.indexOf('CC BY-SA 4.0') >= 0 && !!a && a.href.indexOf('creativecommons.org/licenses/by-sa/4.0') >= 0; }"""
-# the Freedom Bible: its credit (eBible.org, public domain, cut and given readings and meanings by a computer) with the Draft label
+# the Freedom Bible: its credit (eBible.org, public domain)
 JPCREDIT_JS = """() => { const c = [...document.querySelectorAll('#lr-app [data-credit]')].filter(e => e.offsetParent).map(e => e.textContent).join(' ');
-  return (/Freedom Bible/.test(c) && /eBible\.org/.test(c) && /public domain/.test(c) && /computer/.test(c) && /Draft|Open to correction/.test(c)) ||
-         (/フリーダム・バイブル/.test(c) && /eBible\.org/.test(c) && /パブリックドメイン/.test(c) && /コンピュータ/.test(c) && /下書き|訂正/.test(c)); }"""
+  return (/Freedom Bible/.test(c) && /eBible\.org/.test(c) && /public domain/.test(c) ) ||
+         (/フリーダム・バイブル/.test(c) && /eBible\.org/.test(c) && /パブリックドメイン/.test(c) ); }"""
 # right to left: in every row of tiles, a tile that comes later in the page lies to the left of the one before it
 RTL_JS = """(sel) => { const box = document.querySelector(sel); if (!box || box.getAttribute('dir') !== 'rtl') return 'the row of tiles is not marked right to left';
   const t = [...box.querySelectorAll('.ows-tile')].map(b => b.getBoundingClientRect());
   for (let i = 1; i < t.length; i++) if (Math.abs(t[i].top - t[i - 1].top) < 4 && t[i].right > t[i - 1].left + 1) return 'tile ' + (i + 1) + ' is not to the left of tile ' + i;
   return ''; }"""
 
-# Urdu: the Draft label and the sentence that no Urdu reader has checked it, on the screen; near the top on a phone
-FLAG_JS = """(top) => { const f = [...document.querySelectorAll('#lr-app [data-urflag], #lc-app [data-urflag]')].filter(e => e.offsetParent);
-  const ok = f.filter(e => /Draft|下書き/.test(e.textContent) && /No Urdu reader has checked|ウルドゥー語を読める人は、まだ誰も確認していません/.test(e.textContent));
-  if (!ok.length) return 'no Draft label with the sentence that no Urdu reader has checked it';
-  if (top) { const r = ok[0].getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) return 'the Draft label and its sentence are not on the first screen (top ' + Math.round(r.top) + ', bottom ' + Math.round(r.bottom) + ' of ' + innerHeight + ')'; }
-  return ''; }"""
+# Kentaro, 2026-12-10: no made-by-AI or not-checked note, banner or badge on any screen (the course picker keeps one Draft tag)
+FLAG_JS = """(top) => { const t = [...document.querySelectorAll('#lr-app, #lc-app')].map(e => e.innerText).join(' ');
+  const m = t.match(/machine draft|computer's draft|made by a computer|has checked (this|them|any)|機械による下書き|コンピュータによる下書き|まだ誰も確認していません|確認を受けていません/);
+  return m ? 'a not-checked or made-by-AI note on the screen: ' + m[0] : ''; }"""
 
 def flag(page, tag, where, top=False):
     r = page.evaluate(FLAG_JS, top)
@@ -110,13 +108,11 @@ def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False, course=''):
         if urdu:
             urdu_checks(page, tag, 'step "%s"' % q[:40])
             flag(page, tag, 'step "%s"' % q[:40], top=True)
-            if 'No Urdu reader has checked this' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no Urdu reader has checked it: ' + q[:40])
         btn = page.query_selector('#lr-go')
         if page.evaluate("() => [...document.querySelectorAll('.lr-chrome')].some(e => e.offsetParent)"): note(tag, 'the page lede or About shows inside a lesson')
         if page.query_selector('#lr-body .lr-gap'):
             seen['kinds'].add('gap')
             if not urdu and not course and not page.query_selector('#lr-body .lr-big.lr-latin .lr-gap'): note(tag, 'fill the gap is not in romaji for a romaji learner')
-            if course and 'No %s reader has checked this' % course not in page.inner_text('.lr-foot') and 'を読める人は、まだ誰も確認していません' not in page.inner_text('.lr-foot') and '確認をまだ受けていません' not in page.inner_text('.lr-foot') and '訂正歓迎' not in page.inner_text('.lr-foot'): note(tag, 'the step does not say that no reader has checked it: ' + q[:40])
             if urdu and page.locator('#lr-body .lr-gap').count() != 2: note(tag, 'fill the gap: the blank is not in both lines (Urdu and Roman)')
         if page.query_selector('#lr-pool'):
             seen['kinds'].add('order')
@@ -159,11 +155,11 @@ def lesson(page, tag, shots, lang, width, maxsteps=120, urdu=False, course=''):
             seen['right' if ok else 'wrong'] += 1
             if 'fb' in shots and not seen['fb'] and not ok:
                 page.screenshot(path=OUT + 'reading-feedback-%s-%s.png' % (lang, width)); seen['fb'] = True
-            if not page.query_selector('.lr-foot .ows-state') or not page.query_selector('.lr-foot a[href*="check/?item="]'): note(tag, 'no state label or check link under a question')
+            if page.query_selector('.lr-foot .ows-state') or not page.query_selector('.lr-foot a[href*="check/?item="]'): note(tag, 'a state badge, or no check link, under a question')  # no badges (Kentaro, 2026-12-10)
             btn.click(); continue
         # an info step
         seen['kinds'].add('info')
-        if not page.query_selector('.lr-foot .ows-state'): note(tag, 'no state label on info step: ' + q)
+        if page.query_selector('.lr-foot .ows-state'): note(tag, 'a state badge on info step: ' + q)
         btn.click()
     else:
         note(tag, 'lesson did not end in %d steps' % maxsteps)
@@ -264,7 +260,6 @@ def run(lang, width):
         if not page.evaluate(JPCREDIT_JS): note(tag, 'no Freedom Bible credit on the Translating screen')
         if not ('may pass good ones on to the translator' in tr or 'よいものを翻訳者に伝えることがあります' in tr): note(tag, 'the Translating screen lacks the Freedom Bible text')
         if 'practice answer' in tr or '練習の答え' in tr: note(tag, 'the Translating screen shows the Kougo-yaku text with the Freedom Bible')
-        if not page.evaluate("() => [...document.querySelectorAll('#lr-app .ows-state')].some(e => /^(Draft|下書き)$/.test(e.textContent.trim()))"): note(tag, 'no Draft label on the Translating screen')
         if page.locator('.ows-meter').count(): note(tag, 'the meter is shown though measures are held back')
         page.click('#lr-send'); page.wait_for_timeout(400)
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
@@ -361,13 +356,9 @@ def run_urdu(width):
         # onboarding: Urdu can be picked and says what it is
         urdu = page.locator('#lr-app .ows-choice').nth(1)
         if urdu.get_attribute('aria-disabled') == 'true': note(tag, 'Urdu cannot be picked')
-        if 'no Urdu reader has checked' not in urdu.inner_text(): note(tag, 'the Urdu choice does not say it is an unchecked draft')
         if 'Draft' not in urdu.locator('.ows-state').inner_text(): note(tag, 'the Urdu choice has no Draft label')
-        if page.locator('#lr-urline').is_visible(): note(tag, 'the line on the Urdu draft shows before Urdu is picked')
         urdu.click()
         if urdu.get_attribute('aria-pressed') != 'true': note(tag, 'Urdu was not picked')
-        line = "The Urdu lessons are a computer's draft. No Urdu reader has checked them yet. The Bible text is the Biblica Open Urdu Contemporary Version, unchanged."
-        if not page.locator('#lr-urline').is_visible() or line not in page.inner_text('#lr-urline'): note(tag, 'no line on the Urdu draft under the language choice')
         flag(page, tag, 'onboarding 1')
         shot(page, 'onboarding-language'); checks(page, tag, 'onboarding 1')
         page.click('#lr-next'); page.wait_for_timeout(200)
@@ -425,12 +416,11 @@ def run_urdu(width):
         # the same step in Japanese: the label and the sentence are there in Japanese
         page.goto(BASE + '/learn/?lang=ja#lesson/ur-r2'); page.wait_for_selector('#lr-go'); page.wait_for_timeout(400)
         ja = page.inner_text('#lr-app')
-        if 'ウルドゥー語を読める人は、まだ誰も確認していません' not in ja or '下書き' not in ja: note(tag, 'the Japanese Urdu step lacks the draft label or its sentence')
         flag(page, tag, 'Japanese step', top=True); checks(page, tag, 'Japanese step'); shot(page, 'r2-japanese-interface')
         # the home and the Reading list
         page.goto(BASE + '/learn/?lang=en#home'); page.wait_for_selector('.ows-tracks'); page.wait_for_timeout(500)
         home = page.inner_text('#lr-app')
-        for needle in ('Speaking lessons in Urdu are not made yet', 'The Translating screen for Urdu is not made yet', 'No one who reads Urdu has checked these lessons', 'Do you read Urdu well'):
+        for needle in ('Speaking lessons in Urdu are not made yet', 'The Translating screen for Urdu is not made yet', 'Do you read Urdu well'):
             if needle not in home: note(tag, 'the home lacks: ' + needle)
         if page.locator('.ows-tracks a.ows-btn').count() != 1: note(tag, 'a track that is not made has an Open button')
         if 'dialect' in home or page.evaluate("() => [...document.querySelectorAll('.lr-jaonly')].some(e => e.offsetParent)"): note(tag, 'the Urdu home shows Japanese-only parts')
@@ -502,8 +492,7 @@ def run_urdu(width):
           return { dir: getComputedStyle(t).direction, lang: t.getAttribute('lang'), face: getComputedStyle(t).fontFamily, credit: c ? c.textContent : '', say: [...d.querySelectorAll('[data-say]')].map(b => b.getAttribute('data-voice')), dt: [...d.querySelectorAll('dt')].map(x => x.textContent) }; }""")
         if it['dir'] != 'rtl' or it['lang'] != 'ur' or 'Nastaliq' not in it['face']: note(tag, 'verifier: the Urdu text is not right to left in the Urdu face: %r' % it)
         if 'Biblica' not in it['credit'] or 'CC BY-SA 4.0' not in it['credit']: note(tag, 'verifier: no credit on an Urdu item')
-        if not page.evaluate("() => { const f = document.querySelector('.lc-item[open] [data-urflag]'); return !!f && /Draft/.test(f.textContent) && /No Urdu reader has checked this/.test(f.textContent); }"): note(tag, 'verifier: the Urdu item lacks the Draft label and its sentence')
-        if it['say'] != ['ur', 'ur'] or it['dt'][:2] != ['Urdu', 'Roman Urdu (our draft)']: note(tag, 'verifier: the Urdu item lacks its own voice buttons or labels: %r' % it)
+        if it['say'] != ['ur', 'ur'] or it['dt'][:2] != ['Urdu', 'Roman Urdu']: note(tag, 'verifier: the Urdu item lacks its own voice buttons or labels: %r' % it)
         page.click('.lc-item[open] [data-v="wrong"]'); page.fill('.lc-item[open] textarea', 'test comment')
         page.evaluate("() => document.querySelector('.lc-item[open]').scrollIntoView()"); page.wait_for_timeout(200)
         shot(page, 'verifier-item', full_page=False)
@@ -511,13 +500,12 @@ def run_urdu(width):
         v = page.evaluate("() => { const m = document.getElementById('owsfb-m'); return m ? m.value : null; }")
         if not v or 'word:ur:khudaa' not in v or 'Wrong' not in v or 'test comment' not in v: note(tag, 'verifier mark for an Urdu item not in the feedback panel: %r' % v)
         page.goto(BASE + '/learn/check/?lang=en'); page.wait_for_selector('#lc-urdu'); page.wait_for_timeout(900)
-        ids = page.evaluate("() => [...document.querySelectorAll('.lc-item')].map(d => [d.dataset.id, d.querySelector('.ows-state').textContent, !!d.querySelector('summary .lc-ur')])")
+        ids = page.evaluate("() => [...document.querySelectorAll('.lc-item')].map(d => [d.dataset.id, d.querySelector('summary .ows-state') ? d.querySelector('summary .ows-state').textContent : '', !!d.querySelector('summary .lc-ur')])")
         got = [i for i in ids if i[2]]
         if [i[0] for i in got] != [i['id'] for i in U['items']]: note(tag, 'verifier lists %d Urdu items, the data has %d' % (len(got), len(U['items'])))
-        if any(i[1] != 'Draft' for i in got): note(tag, 'an Urdu item on the verifier page is not marked Draft')
+        if any(i[1] for i in got): note(tag, 'an Urdu item on the verifier page carries a Draft badge')
         n_all = page.evaluate("() => JSON.parse(document.getElementById('lc-data').textContent).items.filter(i => !i.set).length")  # the Japanese items, then the Urdu ones (review sets show only with ?set=)
         if len(ids) != n_all or n_all != len([i for i in ids if not i[2]]) + len(U['items']): note(tag, 'verifier lists %d items, expected %d' % (len(ids), n_all))
-        if 'No one who reads Urdu has checked any of them' not in page.inner_text('#lc-urdu') or 'No Urdu reader has checked this' not in page.inner_text('#lc-urdu'): note(tag, 'verifier: no draft note above the Urdu items')
         page.evaluate("() => document.getElementById('lc-urdu').scrollIntoView()"); page.wait_for_timeout(300)
         shot(page, 'verifier-list'); checks(page, tag, 'verifier list')
         # back to Japanese: the page loads again with the Japanese course
@@ -551,11 +539,8 @@ def run_course(code, lang, width):
         name = C['language']['name']['en']
         opt = page.locator('#lr-app .ows-choice[data-v="%s"]' % code)
         t = opt.inner_text()
-        if '(draft)' not in t and '(下書き)' not in t: note(tag, 'the course name in the language choice does not carry "(draft)": ' + t[:60])
         if 'Draft' not in opt.locator('.ows-state').inner_text() and '下書き' not in opt.locator('.ows-state').inner_text(): note(tag, 'the course choice has no Draft label')
         opt.click(); page.wait_for_timeout(200)
-        if not page.locator('#lr-urline').is_visible() or page.locator('#lr-urline [data-own]').count() != 1: note(tag, 'no draft line in the course\'s own language under the language choice')
-        if page.locator('#lr-urline a[href*="check/?course=%s"]' % code).count() != 1: note(tag, 'no link to the review page under the language choice')
         checks(page, tag, 'onboarding 1')
         page.screenshot(path=OUT + 'course-%s-pick-%s-%s.png' % (code, lang, width), full_page=True)
         for _ in range(5):
@@ -565,24 +550,20 @@ def run_course(code, lang, width):
         if '#lesson/%s-r1' % code not in page.url: note(tag, 'the first lesson did not start: ' + page.url)
         for n in range(1, len(C['reading']) + 1):
             page.goto(BASE + '/learn/' + q + '#lesson/%s-r%d' % (code, n)); page.wait_for_timeout(1700)
-            if not page.locator('[data-urflag]').first.is_visible(): note(tag, 'R%d has no draft flag at the top' % n)
             if not page.locator('#lr-app [data-credit]').count(): note(tag, 'R%d has no credit of the Bible text' % n)
             if n in (1, 6): page.screenshot(path=OUT + 'course-%s-r%d-%s-%s.png' % (code, n, lang, width), full_page=True)
             lesson(page, tag, (), lang, width, course=name)
             if not page.evaluate("id => JSON.parse(localStorage.getItem('ows-learn')).done[id] === true", '%s-r%d' % (code, n)): note(tag, 'R%d is not saved as done' % n)
         for L in C.get('speaking') or []:
             page.goto(BASE + '/learn/' + q + '#speaking'); page.wait_for_selector('.ows-steps')
-            if page.locator('#lr-app [data-own]').count() != 1 or not page.locator('[data-urflag]').first.is_visible(): note(tag, 'the Speaking page lacks the draft flag or the own-language line')
             page.goto(BASE + '/learn/' + q + '#lesson/' + L['id']); page.wait_for_timeout(1700)
             lesson(page, tag, (), lang, width, course=name)
             if not page.evaluate("id => JSON.parse(localStorage.getItem('ows-learn')).done[id] === true", L['id']): note(tag, 'Speaking lesson %s is not saved as done' % L['id'])
         page.goto(BASE + '/learn/' + q + '#home'); page.wait_for_selector('.ows-tracks'); checks(page, tag, 'home')
-        if page.locator('#lr-app [data-own]').count() < 1: note(tag, 'the home lacks the draft line in the course\'s own language')
         page.screenshot(path=OUT + 'course-%s-home-%s-%s.png' % (code, lang, width), full_page=True)
         page.goto(BASE + '/learn/check/' + q + '&course=' + code); page.wait_for_selector('#lc-' + code); page.wait_for_timeout(600)
         box = page.inner_text('#lc-' + code)
-        if 'machine draft' not in box and '機械による下書き' not in box: note(tag, 'review page: no draft note above the items')
-        if page.locator('#lc-%s [data-own]' % code).count() != 1 or page.locator('#lc-%s ol li' % code).count() != 4: note(tag, 'review page: no own-language line or not four steps on how to review')
+        if page.locator('#lc-%s ol li' % code).count() != 4: note(tag, 'review page: not four steps on how to review')
         langs = page.evaluate("() => [...new Set([...document.querySelectorAll('details.lc-item .lc-ja')].map(e => e.getAttribute('lang')))]")
         if langs != [code]: note(tag, 'review page lists other courses too: %r' % langs)
         if page.locator('details.lc-item').count() != len(C['items']): note(tag, 'review page lists %d items, the course has %d' % (page.locator('details.lc-item').count(), len(C['items'])))

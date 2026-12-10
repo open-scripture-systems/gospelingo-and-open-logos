@@ -22,13 +22,13 @@
   "id": "oucv",
   "version": "Biblica Open Urdu Contemporary Version",
   "year": "2024",
-  "note": {"en": "The one open Urdu Bible in Urdu script. Its word helps here are a machine draft that no Urdu reader has checked.", "ja": "ウルドゥー文字で書かれた、自由に使える唯一のウルドゥー語聖書です。ここでのことばの手引きは機械による下書きで、ウルドゥー語を読める人の確認を受けていません。"},
+  "note": {"en": "The one open Urdu Bible in Urdu script.", "ja": "ウルドゥー文字で書かれた、自由に使える唯一のウルドゥー語聖書です。"},
   "others": {"en": "Other Urdu Bibles exist, but they may not be changed or reused here, or they are printed in Devanagari letters for readers in India.", "ja": "ほかにもウルドゥー語の聖書はありますが、ここで変更や再利用が許されていないか、インドの読者向けにデーヴァナーガリー文字で印刷されたものです。"},
-  "changes": {"en": "Changes made here, which are ours and not Biblica's: the verse is cut into pieces, a word is left blank in some exercises, and a line in Roman letters, made by a computer, is shown beside the text. The wording itself is not changed. Not a product of Biblica, which does not necessarily endorse this page.", "ja": "ここで加えた変更（Biblica ではなく私たちによるもの）：節を区切りに分け、一部の練習でことばを空欄にし、コンピュータで作ったローマ字の行を本文のそばに表示しています。本文のことば自体は変えていません。Biblica の製品ではなく、Biblica がこのページを承認しているとは限りません。"}
+  "changes": {"en": "Changes made here, which are ours and not Biblica's: the verse is cut into pieces, a word is left blank in some exercises, and a line in Roman letters is shown beside the text. The wording itself is not changed. Not a product of Biblica, which does not necessarily endorse this page.", "ja": "ここで加えた変更（Biblica ではなく私たちによるもの）：節を区切りに分け、一部の練習でことばを空欄にし、ローマ字の行を本文のそばに表示しています。本文のことば自体は変えていません。Biblica の製品ではなく、Biblica がこのページを承認しているとは限りません。"}
  },
  "roman": {
   "name": {"en": "Roman Urdu", "ja": "ローマ字のウルドゥー語"},
-  "note": {"en": "Roman Urdu has no fixed spelling, and people write the same word in several ways. The spelling here is one simple scheme made by a computer. It is a draft that no Urdu reader has checked.", "ja": "ローマ字のウルドゥー語には決まったつづりがなく、同じことばでも人によって書き方が違います。ここのつづりは、コンピュータで作った一つの簡単な方式です。ウルドゥー語を読める人の確認を受けていない下書きです。"},
+  "note": {"en": "Roman Urdu has no fixed spelling, and people write the same word in several ways. The spelling here is one simple scheme.", "ja": "ローマ字のウルドゥー語には決まったつづりがなく、同じことばでも人によって書き方が違います。ここのつづりは、一つの簡単な方式です。"},
   "rules": [
    {"en": "Short vowels: a, i, u. Long vowels are written twice: aa, ee, oo. The vowels e and o are always long. Two vowels that glide together: ai, au.", "ja": "短い母音は a, i, u。長い母音は二つ重ねて aa, ee, oo。e と o はいつも長い音です。続けて発音する二重の母音は ai, au。"},
    {"en": "A vowel said through the nose has n after it (men, naheen).", "ja": "鼻に抜ける母音は、後ろに n を書きます（men, naheen）。"},

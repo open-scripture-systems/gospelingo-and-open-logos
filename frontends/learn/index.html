@@ -140,11 +140,11 @@ html.lr-in .lr-chrome { display: none !important; }
   <div id="about"></div>
   <h2 class="ows-en">About</h2>
   <h2 class="ows-ja" lang="ja">このページについて</h2>
-  <p class="ows-en">__NAME__ is for American Christians who want to help reach unreached nations. It trains you in a language: to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it. Japanese came first. Urdu, Spanish and Mandarin Chinese are machine drafts that no native speaker has checked yet. For Japanese speakers there is an English course; its Japanese meanings and notes are open to correction.</p>
-  <p class="ows-ja" lang="ja">__NAME_JA__は、まだ福音が届いていない国々に福音を届ける手伝いをしたい、アメリカのクリスチャンのためのものです。一つの言葉を、聖書を読み、福音について会話し、翻訳と確認を手伝えるようになるまで学びます。最初は日本語です。ウルドゥー語、スペイン語、中国語は機械による下書きで、母語話者の確認はまだ受けていません。日本語を話す方のための英語コースもあります（日本語の意味と説明は訂正歓迎です）。</p>
+  <p class="ows-en">__NAME__ is for American Christians who want to help reach unreached nations. It trains you in a language: to read Scripture in it, to have a gospel conversation in it, and to help translate and verify in it. Japanese came first, then Urdu, Spanish and Mandarin Chinese, and an English course for Japanese speakers.</p>
+  <p class="ows-ja" lang="ja">__NAME_JA__は、まだ福音が届いていない国々に福音を届ける手伝いをしたい、アメリカのクリスチャンのためのものです。一つの言葉を、聖書を読み、福音について会話し、翻訳と確認を手伝えるようになるまで学びます。最初は日本語で、ウルドゥー語、スペイン語、中国語、日本語を話す方のための英語コースもあります。</p>
   <div class="ows-note" role="note">
-    <p class="ows-en">The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged. How each verse is cut into pieces, the readings, the romaji and the English meanings were made with a computer's help and reviewed by the maintainer, as were the exercises and the speaking phrases. We are always open to correction and feedback on all of it: use "Help check this" under any question, or the <a href="./check/">page for people who check the lessons</a>.</p>
-    <p class="ows-ja" lang="ja">聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。節の区切り方、読み、ローマ字、英語の意味はコンピュータの助けを借りて作り、練習問題や会話のフレーズと一緒に、運営者が確認しました。どんなことでも、いつでも訂正とご意見を歓迎します。各問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確認する人のページ</a>からお知らせください。</p>
+    <p class="ows-en">The Bible verses are from the Freedom Bible (フリーダム・バイブル, from eBible.org, public domain), with the wording unchanged.</p>
+    <p class="ows-ja" lang="ja">聖句はフリーダム・バイブル（eBible.org、パブリックドメイン）で、言葉は変えていません。</p>
   </div>
   <p class="ows-en">Free, with no account. Your choices and your progress are kept only in this browser on this device. The voice is the Japanese voice your device already has, so it can sound mechanical. A recording of your own voice stays in the page and is never uploaded. See <a href="../sources/">sources and licences</a>. Anything wrong or unnatural: use "Help check this" under a question, or the <a href="./check/">page for people who check the lessons</a>.</p>
   <p class="ows-ja" lang="ja">無料で、アカウントは不要です。選んだ設定と進み具合は、この端末のこのブラウザにだけ保存されます。音声は端末に入っている日本語の読み上げなので、機械的に聞こえることがあります。自分の声の録音はページの中だけにあり、どこにも送信されません。<a href="../sources/">出典とライセンス</a>をご覧ください。間違いや不自然なところは、問題の下の「確認を手伝う」か、<a href="./check/">レッスンを確かめる方のページ</a>からお知らせください。</p>
@@ -236,8 +236,8 @@ __COMMON__
     keepAsk: ['Replace the progress in this browser with the copy saved on ', 'このブラウザの進み具合を、'], keepAsk2: ['?', 'に保存した控えで置き換えますか？'],
     keepBad: ['This file is not a progress copy from this app, so nothing was changed.', 'このファイルは進み具合の控えではないので、何も変えていません。'],
     keepLast: ['Last copy saved: ', '前回の控え：'], keepNever: ['No copy saved yet.', 'まだ控えはありません。'],
-    extra: ['Extra: home dialects', '番外：ふるさとの方言'], extraD: ['One passage in the Nagoya and the West Mikawa dialect. Machine drafts that nobody has checked; they are not Scripture.', '一つの箇所の名古屋弁と西三河弁。だれも確かめていない機械の下書きで、聖書本文ではありません。'],
-    nagoya: ['Nagoya dialect draft', '名古屋弁の下書き'], mikawa: ['West Mikawa dialect draft', '西三河弁の下書き'],
+    extra: ['Extra: home dialects', '番外：ふるさとの方言'], extraD: ['John 3:14-21 in the Nagoya and the West Mikawa dialect.', 'ヨハネ3:14-21を名古屋弁と西三河弁で。'],
+    nagoya: ['Nagoya dialect', '名古屋弁'], mikawa: ['West Mikawa dialect', '西三河弁'],
     next: ['Next: Open Logos', '次へ：みことば工房'], nextD: ['Deep study of the same verses: the Greek and Hebrew behind each word.', '同じ聖句をさらに深く。一語一語の背後にあるギリシア語とヘブライ語。'],
     workshop: ['Go to Open Logos', 'みことば工房を開く'],
     /* the line that stands by the name wherever the site shows it; the same words as the site's own pages (frontends/i18n/ja.json) */
@@ -264,7 +264,6 @@ __COMMON__
     conv: ['Conversation', '会話'], convD: ['Your friend speaks. Pick the reply that fits. At the end you read the whole conversation aloud.', '友だちが話します。合う返事を選んでください。最後に会話全体を声に出して読みます。'],
     friendSays: ['Your friend says:', '友だちが言います：'], pickReply: ['Pick your reply.', '返事を選んでください。'],
     convAll: ['Read the whole conversation aloud', '会話全体を声に出して読む'], friend: ['Friend', '友だち'], you: ['You', 'あなた'],
-    convDraft: ['Which line answers which was arranged for this lesson and has not been checked by a Japanese speaker.', 'どの文がどの文への返事かは、このレッスンのために並べたもので、日本語を話す人の確認を受けていません。'],
     /* translating */
     trLede: ['Read a verse piece by piece beside its meaning. If a piece could be said more naturally, write how. The verses are the Kougo-yaku (1954/1955), a fixed text that no editors change any more, so what you write is a practice answer.', '節を区切りごとに、意味と並べて読みます。もっと自然に言える区切りがあれば、書いてください。聖句は口語訳（1954/1955年）です。口語訳はもう誰も手を加えない決まった本文なので、書いたものは練習の答えになります。'],
     trNot: ['This is not a translation editor. Translation teams have their own tools for that work.', 'これは翻訳の編集画面ではありません。翻訳チームには、その作業のための専用の道具があります。'],
@@ -276,13 +275,13 @@ __COMMON__
     /* Translating with the Freedom Bible: a draft that its translator still revises */
     trLedeJ: ['Read a verse piece by piece beside its meaning. If a piece could be said more naturally, write how. The verses are the Freedom Bible, a modern translation that is still a draft: its translator still revises it.', '節を区切りごとに、意味と並べて読みます。もっと自然に言える区切りがあれば、書いてください。聖句はフリーダム・バイブルです。まだ草案の現代訳で、翻訳者がいまも改訂を続けています。'],
     goesJ: ['It goes, with the verse reference, to the people who maintain __NAME__. They check suggestions against the Greek or Hebrew and may pass good ones on to the translator, who chooses what to use.', '節の箇所と一緒に、__NAME_JA__の管理者に届きます。管理者は提案をギリシア語やヘブライ語と照らして確かめ、よいものを翻訳者に伝えることがあります。何を使うかは翻訳者が判断します。'],
-    jpCredit: ['Bible text: the Freedom Bible, from eBible.org, public domain. Shown here cut into pieces, with readings and meanings made with a computer\'s help and reviewed by the maintainer.', '聖書本文：フリーダム・バイブル（eBible.org、パブリックドメイン）。ここでは区切りに分け、コンピュータの助けを借りて作り運営者が確認した読みと意味を添えています。'],
+    jpCredit: ['Bible text: the Freedom Bible, from eBible.org, public domain. Shown here cut into pieces.', '聖書本文：フリーダム・バイブル（eBible.org、パブリックドメイン）。ここでは区切りに分けています。'],
     sources: ['Sources and licences', '出典とライセンス'],
     greek: ['See the Greek or Hebrew behind this verse in Open Logos', 'この節の背後にあるギリシア語・ヘブライ語を、みことば工房で見る'],
     twoM: ['Two measures of this translation', 'この翻訳の二つの見方'], twoMD: ['Side by side, never added into one number.', '並べて示し、一つの数字に足すことはしません。'],
     natural: ['Natural', '自然さ'], naturalD: ['How easily it reads today', 'いまの読者にとっての読みやすさ'],
     preserves: ['Preserves the original', '原文の保持'], preservesD: ['How closely it follows the Greek and Hebrew', 'ギリシア語とヘブライ語にどれだけ沿っているか'],
-    notMeasured: ['not measured', '未計測'], mFoot: ['Measured by a computer, for the whole translation, and open to correction until people rate it.', '翻訳全体についての、コンピュータによる計測です。人が評価するまでは、訂正を歓迎する仮の値です。'],
+    notMeasured: ['not measured', '未計測'], mFoot: ['An automatic measure, for the whole translation.', '翻訳全体についての自動の計測です。'],
     mHow: ['How this is measured', '計測の方法'],
     mNot: ['Two measures of this translation, how natural it reads and how closely it preserves the original, are not shown yet.', 'この翻訳の二つの見方（読んだときの自然さと、原文をどれだけ保っているか）は、まだ表示していません。'],
     suggestion: ['Suggestion for a more natural wording', 'より自然な言い方の提案'],
@@ -297,7 +296,7 @@ __COMMON__
     letter: ['Letter', '文字'], lname: ['Name', '名前'], sound: ['Sound', '音'], asIn: ['as in', '例：'],
     gapSmall: ['Which small word is missing?', '抜けている小さなことばはどれですか？'],
     youCanWords: ['You can now read these words', 'これらのことばが読めるようになりました'],
-    credit: ['Bible text', '聖書本文'], changedCut: ['Shown here with one change of ours: cut into pieces.', '私たちによる変更：区切りに分けています。'], changedShort: ['Shown here with changes of ours: cut into pieces, and with a line in Roman letters made by a computer.', '私たちによる変更があります：区切りに分け、コンピュータで作ったローマ字の行を添えています。'],
+    credit: ['Bible text', '聖書本文'], changedCut: ['Shown here with one change of ours: cut into pieces.', '私たちによる変更：区切りに分けています。'], changedShort: ['Shown here cut into pieces, with a line in Roman letters.', 'ここでは区切りに分け、ローマ字の行を添えています。'],
     fullCredit: ['Full credit, licence and changes', 'クレジット、ライセンス、変更点の全文'], creditTitle: ['The Bible text, its licence and what is changed here', '聖書本文、そのライセンス、ここでの変更点'],
     romanTitle: ['How the Roman letters are spelled', 'ローマ字のつづり方'], studyUrdu: ['Read John 3 in Urdu in Open Logos', 'みことば工房でヨハネ3章をウルドゥー語で読む'],
     noVoice: ['No ' + N.en + ' voice was found on this device, so the Listen buttons are off and the listening questions are left out. Most phones and computers can add one in their speech settings.', 'この端末には' + N.ja + 'の読み上げ音声が見つからないので、「聞く」ボタンは使えず、聞き取りの問題は出ません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。']
@@ -307,40 +306,23 @@ __COMMON__
   function CS(c) {
     var e = (c.check_language || c.language).name.en, j = (c.check_language || c.language).name.ja, v = c.bible.version, re = c.roman ? c.roman.name.en : '', rj = c.roman ? c.roman.name.ja : '';  /* who must check it: a reader of the language that is not the learner's */
     if (c.check_language && c.check_language.code !== c.language.code) return {  /* the target is checked text (a Bible); what is unchecked is the learner's own language */
-      tag: ['The ' + v + ', with ' + e + ' meanings', v + '、' + j + 'の意味つき'],
-      noReader: ['The ' + e + ' meanings and notes are open to correction.', j + 'の意味と説明は、いつでも訂正を歓迎します。'],
-      pick: ['The ' + c.language.name.en + ' verses are the ' + v + ', unchanged.', c.language.name.ja + 'の聖句は ' + v + ' で、本文のことばは変えていません。'], draft: [c.draft_note.en, c.draft_note.ja],
       speak: ['Speaking lessons in ' + c.language.name.en + ' are not made yet.', c.language.name.ja + 'の「話す」レッスンは、まだ作られていません。'],
       trans: ['The Translating screen for this course is not made yet.', 'このコースの「翻訳を手伝う」画面は、まだ作られていません。'],
       next: ['These are all the units for now.', 'いまある単元はここまでです。'],
       helpCheck: ['Something wrong or unnatural in the ' + e + '? Tell us', j + 'のおかしな所・不自然な所を知らせる'],
       howReview: ['How to send corrections', '訂正の送り方'], showRoman: ['', ''], q2: ['', ''],
-      draftSpeak: ['The ' + e + ' meanings and notes of these phrases were written with a computer\'s help and are open to correction.', 'このフレーズの' + j + 'の意味と説明はコンピュータの助けを借りて書いたもので、いつでも訂正を歓迎します。']
     };
     return {
       q2: ['How do you want to read ' + e + '?', j + 'をどの文字で読みますか？'],
-      tag: ['A draft that no ' + e + ' reader has checked', j + 'を読める人が未確認の下書き'],
-      noReader: ['No ' + e + ' reader has checked this.', j + 'を読める人は、まだ誰も確認していません。'],
-      pick: ['The ' + e + ' lessons are a computer\'s draft. No ' + e + ' reader has checked them yet. The Bible text is the ' + v + ', unchanged.', j + 'のレッスンは、コンピュータによる下書きです。' + j + 'を読める人は、まだ誰も確認していません。聖書本文は ' + v + ' で、変更していません。'],
       speak: ['Speaking lessons in ' + e + ' are not made yet.', j + 'の「話す」レッスンは、まだ作られていません。'],
       trans: ['The Translating screen for ' + e + ' is not made yet.', j + 'の「翻訳を手伝う」画面は、まだ作られていません。'],
-      draft: ['Draft. No one who reads ' + e + ' has checked these lessons. The Bible text is the ' + v + ', and its wording is not changed. Where the verses are cut, the English meanings, the ' + re + ' line and the notes on the writing were made by a computer.',
-              '下書きです。このレッスンは、' + j + 'を読める人の確認を受けていません。聖書本文は ' + v + ' で、本文のことばは変えていません。節の区切り方、英語の意味、' + rj + 'の行、文字の説明は、コンピュータで作ったものです。'],
-      next: ['More units come only after ' + (/^[AEIOU]/.test(e) ? 'an ' : 'a ') + e + ' reader has checked this one.', '次の単元は、この単元を' + j + 'を読める人が確かめてから作ります。'],
+      next: ['These are all the units for now.', 'いまある単元はここまでです。'],
       helpCheck: ['Do you read ' + e + ' well? Help check the lessons', j + 'がよく読める方へ：レッスンの確認を手伝う'],
-      draftSpeak: ['Draft. No one who speaks ' + e + ' has checked these phrases or the notes; a computer helped write them.', '下書きです。このフレーズと説明は、コンピュータの助けを借りて書いたもので、' + j + 'を話す人の確認を受けていません。'],
       howReview: ['How to review this course', 'このコースの確認のしかた'],
       showRoman: ['Show the ' + re + ' line', rj + 'の行を表示']
     };
   }
   function CT(k, c) { return CS(c || CUR)[k][JA ? 1 : 0]; }
-  /* the course's own draft line: in its language, for a reader who has just arrived, with the way to the review page */
-  function ownNote(c) {
-    c = c || CUR;
-    var o = c.draft_note && c.draft_note.own, code = c.language.code, ocode = (c.check_language || c.language).code;  /* the own-language line is for the reader who must check it */
-    return (o ? '<p lang="' + esc(ocode) + '" dir="' + (c.language.direction === 'rtl' && ocode === code ? 'rtl' : 'ltr') + '" data-own>' + esc(o) + '</p>' : '') +
-      '<p><a class="lr-link" href="./check/?course=' + esc(code) + '">' + CT('howReview', c) + '</a></p>';
-  }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var app = document.getElementById('lr-app');
   /* A lesson or review opened straight from its address waits until the device has said whether it has a voice (at most
@@ -536,16 +518,15 @@ __COMMON__
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ block: 'start' });
   }
-  function jo(st) { return !UR && st === 'draft' ? 'open' : st; }  /* Japanese: reviewed by the maintainer, open to correction (2026-12-09); Urdu stays Draft */
   function foot(c) {  /* under every exercise: who has checked it, and the way to the verifier page at this item */
-    return c ? '<p class="lr-foot">' + C.stateLabel(jo(c.state)) + (DRAFTC ? ' <span class="lr-muted">' + CT('noReader') + '</span>' : '') + ' <a class="lr-link" href="./check/?item=' + encodeURIComponent(c.id) + '">' + T('helpCheck') + '</a></p>' : '';
+    return c ? '<p class="lr-foot"><a class="lr-link" href="./check/?item=' + encodeURIComponent(c.id) + '">' + T('helpCheck') + '</a></p>' : '';
   }
-  function draftBox(k) { return DRAFTC ? '<div class="ows-draft" role="note"><p>' + CT(k) + '</p>' + ownNote() + '</div>' : '<p>' + CT(k) + '</p>' + ownNote(); }
-  function urFlag() { if (!DRAFTC) return ''; return '<p class="lr-urflag" data-urflag>' + C.stateLabel('draft') + ' <span>' + CT('noReader') + '</span></p>'; }  /* a course that no reader has checked: at the top of every view */
+  function draftBox() { return ''; }  /* no made-by-AI or not-checked notes (Kentaro, 2026-12-10) */
+  function urFlag() { return ''; }
   /* Urdu: the credit of the Bible text and its licence, on every lesson screen, and the note that it is shown with changes */
   function licenceLink() { var b = DATA.bible; return '<a href="' + esc(b.licence_url) + '" rel="license noopener">' + esc(b.licence) + '</a>'; }
   function creditLine() {
-    if (JM) return '<p class="lr-credit lr-small" data-credit>' + T('jpCredit') + ' ' + C.stateLabel('open') + ' <a href="../sources/">' + T('sources') + '</a></p>';
+    if (JM) return '<p class="lr-credit lr-small" data-credit>' + T('jpCredit') + ' <a href="../sources/">' + T('sources') + '</a></p>';
     return UR ? '<p class="lr-credit lr-small" data-credit>' + T('credit') + ': ' + esc(B(DATA.bible.credit)) + ' ' + licenceLink() + '. ' + (CUR.roman ? T('changedShort') : T('changedCut')) + ' <a href="#credit">' + T('fullCredit') + '</a></p>' : '';
   }
   function creditFull() {
@@ -583,7 +564,7 @@ __COMMON__
       return [
       SRC.length < 2 ? null : { q: 'q0', key: 'from', lead: T('purpose'), opts: SRC.map(function (x) { return { v: x.code, h: '<b lang="' + esc(x.code) + '">' + esc(x.name.own) + '</b><span class="lr-small">' + esc(B(x.name)) + '</span>' }; }) },
       { q: 'q1', key: 'lang', lead: SRC.length < 2 ? T('purpose') : '', opts: [{ v: 'ja', h: '<b>' + T('japanese') + '</b>' }].concat(CL.map(function (c) {  /* every other course is a draft, and its name says so */
-          return { v: c.language.code, h: '<b>' + esc(B(c.language.name)) + (c.state === 'draft' ? ' (' + T('draftWord') + ')' : '') + '</b> ' + C.stateLabel(c.state === 'draft' ? 'draft' : c.state) + '<span class="lr-small">' + CT('tag', c) + '</span>' }; }),
+          return { v: c.language.code, h: '<b>' + esc(B(c.language.name)) + '</b>' + (c.state === 'draft' ? ' ' + C.stateLabel('draft') : '') }; }),
           COURSES.ur ? [] : [{ v: 'ur', off: true, h: '<b>' + T('urdu') + '</b><span class="lr-small">' + T('prepared') + '</span>' }]).filter(function (o) { return forOf(o.v) === pick.from; }) },
       u && u.scripts.length < 2 ? null :
       u ? { q: 'q2', title: CT('q2', u), key: 'script', note: T('q2note') + ' ' + esc(B(u.roman.note)), opts: u.scripts.map(function (o) {
@@ -604,7 +585,7 @@ __COMMON__
         '<h2 class="lr-q">' + title + '</h2>' + (s.lead ? '<p>' + s.lead + '</p>' : '') +
         '<div class="ows-choices" role="group" aria-label="' + title + '">' + s.opts.map(function (o) {
           return '<button type="button" class="ows-choice" data-v="' + esc(o.v) + '" aria-pressed="' + (String(pick[s.key]) === String(o.v)) + '"' + (o.off ? ' aria-disabled="true"' : '') + '><span>' + o.h + '</span></button>';
-        }).join('') + '</div>' + (CL.length ? '<div id="lr-urline"' + (u0 ? '' : ' hidden') + '><p class="lr-urflag" data-urflag><span id="lr-urstate">' + C.stateLabel(u0 ? u0.state : 'draft') + '</span> <span id="lr-urpick">' + (u0 ? CT('pick', u0) : '') + '</span></p><div id="lr-urown">' + (u0 ? ownNote(u0) : '') + '</div></div>' : '') + (s.note ? '<p class="lr-muted">' + s.note + '</p>' : '') +
+        }).join('') + '</div>' +  (s.note ? '<p class="lr-muted">' + s.note + '</p>' : '') +
         '<div class="lr-act lr-say">' + (k ? '<button type="button" class="ows-btn" id="lr-prev">' + T('backStep') + '</button>' : '') +
         '<button type="button" class="ows-btn ows-btn-main" id="lr-next">' + (k === screens.length - 1 ? T('begin') : T('cont')) + '</button></div>';
       app.innerHTML = h;
@@ -620,8 +601,6 @@ __COMMON__
             var ur = COURSES[pick.lang] || null, modes = ur ? ur.scripts.map(function (m) { return m.id; }) : ['romaji', 'kana', 'kanji'];
             if (modes.indexOf(pick.script) < 0) pick.script = modes[0];
             pick.bible = ur ? ur.bibles[0].id : JDEF;
-            var line = document.getElementById('lr-urline');
-            if (line) { line.hidden = !ur; document.getElementById('lr-urpick').textContent = ur ? CT('pick', ur) : ''; document.getElementById('lr-urstate').innerHTML = C.stateLabel(ur ? ur.state : 'draft'); document.getElementById('lr-urown').innerHTML = ur ? ownNote(ur) : ''; }
           }
           [].forEach.call(app.querySelectorAll('.ows-choice'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
         });
@@ -667,7 +646,7 @@ __COMMON__
       '<p class="lr-muted">' + T('tracksNote') + '</p><ul class="ows-tracks">' +
       [['1', 'reading', trackState(DATA.reading), '#reading'], ['2', 'speaking', trackState(DATA.speaking), '#speaking', 'speak'], ['3', 'translating', 'draft', '#translating', 'trans']].map(function (t, i) {
         if (UR && i && !(i === 1 && DATA.speaking.length)) return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + CT(t[4]) + '</p><p><span class="ows-state">' + T('notMade') + '</span></p></li>';  /* an honest line, no button */
-        return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p><p>' + C.stateLabel(jo(t[2])) + '</p>' +
+        return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p>' +
                '<a class="ows-btn' + (i === 0 ? ' ows-btn-main' : '') + '" href="' + t[3] + '" aria-label="' + T('open') + ': ' + T(t[1]) + '">' + T('open') + '</a></li>';
       }).join('') + '</ul>' +
       '<h2>' + T('review') + '</h2>' + (d.length ? '<p>' + d.length + T('dueN') + '</p><div class="lr-say"><a class="ows-btn" href="#review">' + T('reviewDue') + '</a></div>' : '<p class="lr-muted">' + T('noneDue') + '</p>') +
@@ -686,7 +665,7 @@ __COMMON__
   /* ---------- a track: its unit and lessons ---------- */
   function row(href, name, sub, st, done, due) {
     return '<li><a class="ows-step' + (due ? ' is-due' : done ? ' is-done' : '') + '" href="' + href + '"><span class="ows-step-mark" aria-hidden="true"></span>' +
-      '<span class="ows-step-text"><b>' + name + '</b><span>' + sub + '</span>' + (st ? C.stateLabel(jo(st)) : '') + '</span>' +
+      '<span class="ows-step-text"><b>' + name + '</b><span>' + sub + '</span></span>' +
       (due ? '<span class="ows-step-word">' + T('due') + '</span>' : done ? '<span class="ows-step-word">' + T('done') + '</span>' : '') + '</a></li>';
   }
   function backHome() { return '<p><a class="ows-btn" href="#home">' + T('home') + '</a></p>'; }
@@ -721,7 +700,7 @@ __COMMON__
     onScript = null;
     var ro = CUR.roman || { name: { en: '', ja: '' }, note: { en: '', ja: '' }, rules: [] };
     app.innerHTML = backHome() + '<h2>' + T('creditTitle') + '</h2>' + urFlag() + creditFull() + draftBox('draft') +
-      (CUR.roman ? '<h3>' + (CODE === 'ur' ? T('romanTitle') : esc(B(ro.name))) + ' ' + C.stateLabel('draft') + '</h3><p>' + esc(B(ro.note)) + '</p><ul class="lr-points">' + ro.rules.map(function (x) { return '<li>' + esc(B(x)) + '</li>'; }).join('') + '</ul>' : '') +
+      (CUR.roman ? '<h3>' + (CODE === 'ur' ? T('romanTitle') : esc(B(ro.name))) + '</h3><p>' + esc(B(ro.note)) + '</p><ul class="lr-points">' + ro.rules.map(function (x) { return '<li>' + esc(B(x)) + '</li>'; }).join('') + '</ul>' : '') +
       '<p><a class="lr-link" href="../sources/">' + (JA ? '出典とライセンス' : 'Sources and licences') + '</a></p>';
     focusTop();
   }
@@ -1036,7 +1015,7 @@ __COMMON__
   /* ---------- a Speaking lesson: the phrases of the pack, the player's four kinds of question, then a conversation ---------- */
   function conversation(c, L) {
     var steps = [], ck = { id: 'conversation:' + c.id, state: c.state }, i;
-    steps.push(info({ check: ck, html: function () { return '<h2 class="lr-q">' + T('conv') + ': ' + esc(B(c.title)) + '</h2><p>' + T('convD') + '</p><p class="lr-muted">' + T('convDraft') + '</p>'; } }));
+    steps.push(info({ check: ck, html: function () { return '<h2 class="lr-q">' + T('conv') + ': ' + esc(B(c.title)) + '</h2><p>' + T('convD') + '</p>'; } }));
     for (i = 0; i + 1 < c.turns.length; i += 2) (function (f, y, k) {
       var fp = PHRASE[f[1]], yp = PHRASE[y[1]];
       var wrong = shuffle(L.phrases.filter(function (p) { return p.text !== yp.text && p.text !== fp.text; })).slice(0, 2);
@@ -1138,7 +1117,7 @@ __COMMON__
       }).join('') + '</dl></div>';
     };
     if (!M.shown) return '<p class="lr-muted">' + T('mNot') + '</p>';
-    return '<h3>' + T('twoM') + ' ' + C.stateLabel('open') + '</h3><p class="lr-muted">' + T('twoMD') + '</p><div class="ows-meter"><div class="ows-meter-cols">' +
+    return '<h3>' + T('twoM') + '</h3><p class="lr-muted">' + T('twoMD') + '</p><div class="ows-meter"><div class="ows-meter-cols">' +
       col('natural', 'naturalD', M.natural) + col('preserves', 'preservesD', M.preserves) + '</div>' +
       '<p class="ows-meter-foot">' + T('mFoot') + (M.run_date ? ' (' + esc(M.run_date) + ')' : '') + ' <a href="../lab/translation-benchmark/">' + T('mHow') + '</a></p></div>';
   }
@@ -1160,7 +1139,7 @@ __COMMON__
       return focusTop();
     }
     app.innerHTML = '<div class="lr-bar"><a class="ows-btn" href="#translating">' + T('verses') + '</a>' + scriptControl() + '</div>' +
-      '<h2>' + esc(B(v.reference)) + '</h2><p><span class="ows-label ows-label-scripture">' + esc(DATA.bible.version) + '</span> ' + C.stateLabel(v.state) + '</p>' +
+      '<h2>' + esc(B(v.reference)) + '</h2><p><span class="ows-label ows-label-scripture">' + esc(DATA.bible.version) + '</span></p>' +
       '<div class="lr-card lr-verse">' + jp(v.whole, 'lg') + C.sayButtons(vc, v.text) + '</div>' + creditLine() +
       '<p><a class="lr-link" href="../workspace/">' + T('greek') + '</a></p>' + meter() +
       '<h3>' + T('how') + '</h3><p class="lr-muted">' + T('kept') + ' ' + T(JM ? 'goesJ' : 'goes') + '</p><ol class="lr-tr">' + v.pieces.map(function (p, i) {
