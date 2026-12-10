@@ -1,6 +1,6 @@
 # Unlinked prepositions with a free particle in the draft 口語訳 alignment (2026-12-10)
 
-**A machine read by the K5 M1 Air oss-content lane. Not a reviewer verdict.**
+**Not a reviewer verdict.**
 
 Question: are there Greek prepositions the draft left unlinked although the Japanese line has the usual particle for
 them, not yet taken by any link? Guideline 4 of `research/kougo-alignment-guidelines.md` links a preposition only
