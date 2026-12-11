@@ -29,7 +29,8 @@ CONC_DIR = os.path.join(ROOT, 'data', 'concordance')
 CONC_FILE = os.path.join(CONC_DIR, 'strongs.tsv')
 RAW = os.path.join(ROOT, 'data', 'raw')
 WS_T = os.path.join(ROOT, 'frontends', 'workspace', 'data', 't')
-LANGS = ('en', 'ja', 'es', 'zh', 'ur')  # every language with a Bible in the app, in the order the picker lists them
+LANGS = ('en', 'ja', 'es', 'zh', 'ur')
+OWN = {'en': 'English', 'ja': '日本語', 'es': 'Español', 'zh': '中文', 'ur': 'اردو'}  # each language's name in itself, where its course has none  # every language with a Bible in the app, in the order the picker lists them
 CONC_LANGS = LANGS
 # The eBible.org USFM files of the two Bibles whose verses are kept beside the app (as text-spa-pdt.json and
 # text-cmn-ccb.json keep John 3:16-17): the book's file in each zip.
@@ -282,6 +283,7 @@ def pairs(cs, jp, base_language):
     langs, verses = {}, {}
 
     def entry(lang, bible, scripts, join, roman=None):
+        lang = dict(lang, name=dict(lang['name'], own=lang['name'].get('own') or OWN[lang['code']]))  # the picker names each language in itself
         return {'language': {k: lang[k] for k in ('code', 'name', 'listener', 'direction', 'speech')}, 'bible': bible, 'scripts': scripts,
                 'join': join, 'roman': roman}
 
@@ -290,7 +292,8 @@ def pairs(cs, jp, base_language):
     verses['en'] = {v['ref']: {'text': v['text'], 'pieces': [{'text': p['text']} for p in v['pieces']]} for v in en['verses']}
     if jp:
         lang = dict(base_language, direction='ltr')
-        jb = {'version': jp['bible']['version'], 'credit': jp['bible']['credit'], 'licence': 'Public domain', 'licence_url': '../sources/',
+        jb = {'version': jp['bible']['version'], 'credit': {'en': 'Freedom Bible (フリーダム・バイブル), eBible.org', 'ja': 'フリーダム・バイブル（eBible.org）'},  # the licence is the link beside it
+              'licence': 'Public domain', 'licence_url': '../sources/',
               'full': {'en': 'The Holy Bible in the Japanese Language, Freedom Bible translation (フリーダム・バイブル), from eBible.org (jpnm), public domain',
                        'ja': '日本語の聖書、フリーダム・バイブル（eBible.org、jpnm）、パブリックドメイン'},
               'changes': {'en': 'Shown here cut into pieces, with a line in romaji.', 'ja': 'ここでは区切りに分け、ローマ字の行を添えています。'}}
@@ -310,7 +313,7 @@ def pairs(cs, jp, base_language):
         if code == 'ur':
             assert all(v['text'] == PV['ur']['verses'][v['ref']] for v in c['verses'])  # the course and these verses are one text
         b = dict(c['bible'], changes={'en': 'Shown here cut into pieces.', 'ja': 'ここでは区切りに分けています。'})
-        if 'Biblica' in json.dumps(c['bible']['full']):  # Biblica's terms: the changes listed, and that Biblica does not necessarily endorse them
+        if 'Biblica, Inc.' in json.dumps(c['bible']['full'], ensure_ascii=False):  # Biblica's terms: the changes listed, and that Biblica does not necessarily endorse them
             b['changes'] = {'en': 'Changes made here, which are ours and not Biblica\'s: the verse is cut into pieces. The wording itself is not changed. Not a product of Biblica, which does not necessarily endorse this page.',
                             'ja': 'ここで加えた変更（Biblica ではなく私たちによるもの）：節を区切りに分けています。本文のことば自体は変えていません。Biblica の製品ではなく、Biblica がこのページを承認しているとは限りません。'}
             orig = 'The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.'
@@ -335,12 +338,16 @@ def pairs(cs, jp, base_language):
                     at += len(p['text'])
                 v['alt'] = alt
             verses[code][r] = v
+    import learn_pack
+    why = {r: w for r, w, _ in learn_pack.READING + learn_pack.READING2 + learn_pack.READING3 + learn_pack.READING4 + learn_pack.READING5}
+    why['Jhn.3.17'] = learn_pack.EN_JHN317[0]  # the one line under each lesson name: about the verse, in no one language
+    assert not any('Japan' in w['en'] or '日本' in w['ja'] for w in why.values())
     fixed = {'en>ja': 'ja'}
     for code, c in cs.items():
         fixed[c['for']['code'] + '>' + code] = code
     return {
         'langs': [langs[k] for k in LANGS if k in langs], 'verses': verses, 'refs': refs, 'reference': reference,
-        'units': [[u, t, rs] for u, t, rs in __import__('learn_pack').EN_UNITS], 'fixed': fixed,
+        'units': [[u, t, rs] for u, t, rs in learn_pack.EN_UNITS], 'fixed': fixed, 'why': why,
         'strongs': load_concordance(),
     }
 

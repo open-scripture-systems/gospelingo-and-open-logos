@@ -409,7 +409,7 @@ class TestUrduOff(unittest.TestCase):
         on = learn_pack.build(urdu=True)
         self.assertIn('urdu', on)
         self.assertEqual(list(on['courses'])[0], 'ur')  # Urdu is listed first among the other courses
-        rest = lambda d: dict({k: v for k, v in d.items() if k != 'urdu'}, courses={c: v for c, v in d['courses'].items() if c != 'ur'})
+        rest = lambda d: dict({k: v for k, v in d.items() if k not in ('urdu', 'pairs')}, courses={c: v for c, v in d['courses'].items() if c != 'ur'})  # pairs: Urdu is one of its languages (test_learn_pairs)
         self.assertEqual(rest(on), rest(DATA))
         self.assertEqual(json.dumps(rest(on), ensure_ascii=False), json.dumps(rest(DATA), ensure_ascii=False))  # byte for byte, in the same order
         check = json.loads(re.search(r'<script id="lc-data" type="application/json">(.*?)</script>', learn_pack.fill(CHECK, 'check', urdu=True), flags=re.S).group(1).replace('<\\/', '</'))
@@ -495,7 +495,7 @@ class TestSiteAudit(unittest.TestCase):
         self.assertIn("(JA ? '（' + T('today') + '）' : ' (' + T('today') + ')')", APP)
 
     def test_the_whole_verse_in_english_is_english(self):
-        self.assertEqual(APP.count("wholeEn(v)"), 3)  # the gap card and the end screen, and the function itself
+        self.assertEqual(APP.count("wholeEn(v)"), 7)  # the gap card and the end screen, and the function itself; four in the verse units of a pair (mixLesson)
         if os.path.exists(os.path.join(ROOT, 'frontends', 'workspace', 'data', 't', 'bsb', 'Gen', '1.json')) and DATA['verses'] and DATA['verses'][0]['id'].startswith('verse:jpnm:'):
             gen = [v for v in DATA['verses'] if v['ref'] == 'Gen.1.1'][0]
             self.assertEqual(gen['english'], 'In the beginning God created the heavens and the earth.')  # the Berean Standard Bible, not the pieces in Japanese order

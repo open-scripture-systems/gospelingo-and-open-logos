@@ -1458,5 +1458,7 @@
    "STEPBible gloss",
    "STEPBible の語釈"
   ]
- ]
+ ],
+ "Gospelingo verse units for any pair of languages, and a partial Strong's concordance": "ゴスペリンゴの全言語の組み合わせの聖句単元と、部分的なストロング番号コンコーダンス",
+ "The learning app can teach any of its languages to a speaker of any other. For a pair with no course of its own, it shows the verses of its five units in the language being learned, with the learner's own Bible beside each verse, each credited on every screen. The wording is not changed; the verse being learned is cut into pieces. Where both languages have words in the partial Strong's concordance (English from the Berean interlinear tables, Spanish from the Strong's numbers in the Palabra de Dios para ti file), the words of a verse are taught with the learner's own Bible's word for the same number. Japanese, Chinese and Urdu have no words in it yet. The concordance file is shared under CC BY-SA 4.0, because it holds words of these Bibles.": "学習アプリでは、アプリにあるどの言語も、ほかのどの言語を話す人に向けて学べます。専用のコースがない組み合わせでは、五つの単元の聖句を学ぶ言語で表示し、各節の横に学ぶ人自身のことばの聖書を並べます。どちらの聖書も、すべての画面にクレジットを表示します。本文のことばは変えていません。学ぶ側の節は区切りに分けています。両方の言語が部分的なストロング番号コンコーダンスに語を持つ場合（英語は Berean の対訳表から、スペイン語は Palabra de Dios para ti のファイルにあるストロング番号から）、節の語を、同じ番号に対する学ぶ人自身の聖書の語と一緒に教えます。日本語、中国語、ウルドゥー語の語はまだ入っていません。コンコーダンスのファイルはこれらの聖書の語を含むため、CC BY-SA 4.0 で公開しています。"
 }

@@ -113,3 +113,8 @@ so a search for a Bible text finds every place it is used.
 - Fallbacks, kept with their own units and not shown: the Reina-Valera 1909 (public domain, frontends/learn/text-spa.json)
   and the Chinese Union Version of 1919 (public domain, frontends/learn/text-cmn.json). OPEN_FALLBACK in
   scripts/learn_pack.py switches the app back to them.
+- Mix and match (scripts/learn_pairs.py): the 21 verses of the five Reading units in the Palabra de Dios para ti, the Open
+  Chinese Contemporary Bible (both scripts), the Freedom Bible and the Open Urdu Contemporary Version, in
+  frontends/learn/pair-verses.json, for the verse units of any pair of languages. The partial Strong's concordance of those
+  verses (English from the Berean interlinear tables, Spanish from the Strong's tags of the Palabra de Dios para ti file) is
+  in data/concordance/, with its README.
