@@ -2,7 +2,7 @@
 
 The easiest way: the review page (private claude.ai artifact, built from `frontends/jpnm-review/`) shows each row with the Greek word by word, the five checks below, and Keep, Fix or Drop buttons. Start with Mark 1.
 
-AI drafted every row. A row is ready to send only after a person has done the steps below. Mark 1 takes about 10 minutes.
+A row is ready to send only after a person has done the steps below. Mark 1 takes about 10 minutes.
 
 ## What was done, in plain words
 1. Three texts were downloaded: the Japanese Freedom Bible (jpnm) from eBible.org, the Byzantine Greek (Robinson-Pierpont, the text Michael Johnson named as master), and the 口語訳 1955.

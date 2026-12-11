@@ -3,7 +3,7 @@
 Written 2026-11-29 by the K5 M1 Air Sonoma lane oss-ja-strongs-1129, after Kentaro asked the same day: "why don't
 we just generate a Strong's Concordance for all the Japanese translations?"
 
-Status of everything below: the alignment data is a **machine draft**. No person has checked a single link yet.
+Status of everything below: the alignment data is a **draft**. No person has checked a single link yet.
 Nothing here may be shown or described as verified.
 
 Each fact carries where it came from: "read" means a page or file read on 2026-11-29 (by this lane or its research
@@ -108,7 +108,7 @@ No aligner is a verifier. A second aligner only chooses which links a person loo
 ## (f) Recommended order, and keeping the label honest
 
 1. Get the first human numbers: send the existing 50-link 口語訳 sample to two Greek readers (Join us role "If you
-   read Japanese"). Until then every page says 下書き / machine draft, and counts show 0 reviewed.
+   read Japanese"). Until then every page says 下書き / draft, and counts show 0 reviewed.
 2. Finish the Freedom Bible NT with the same method: 168 batches left (`kougo_align_prep.py --text jpnm`, write
    `data/jpnm-align/out/<batch>.tsv`, `kougo_align_check.py --text jpnm`), then a second read.
 3. Show the Freedom Bible links in the workspace only with the 口語訳's labelling: the same draft banner, the same
@@ -119,7 +119,7 @@ No aligner is a verifier. A second aligner only chooses which links a person loo
 6. Old Testament (d), one text first (口語訳 1955 OT).
 7. A second aligner (c) on the M4 Pro to rank links for review.
 
-Rules that keep it honest: a link is "machine draft" until `settle_reviews.py` marks it agreed by two readers (one
+Rules that keep it honest: a link is "draft" until `settle_reviews.py` marks it agreed by two readers (one
 reading the Greek) or settled; a disagreeing second aligner never upgrades or hides a link by itself; review counts
 are shown next to every concordance number; a text joins only after its licence line is read and recorded here; the
 Freedom Bible alignment records the eBible file date because the text still changes.
