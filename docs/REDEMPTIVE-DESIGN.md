@@ -8,7 +8,7 @@ how each principle is checked.
 Every pull request answers the checklist in `.github/pull_request_template.md`, which follows this page. What a script can
 check runs in `make check` (`tests/test_redemptive_design.py`). What needs judgment stays with the person who reviews.
 
-Scripture is cited by reference. Read each passage in its context.
+Scripture is cited by reference, with a short gist in our own words. Read each passage in its context.
 
 ## Where these come from
 
@@ -31,7 +31,7 @@ We credit these groups for their ideas. This page does not speak for any of them
 
 ### 1. Serve the person, not the number
 
-The Son of Man came not to be served but to serve (Mark 10:45); look to the interests of others (Phil 2:3-4).
+Jesus came to serve, not to be served (Mark 10:45); each of us looks to the good of others (Phil 2:3-4).
 A tool succeeds when a person can read, understand or share a passage they could not before, not when they open the app
 more often. (Kelly: depth over scale. CHT: genuine thriving, not engagement. Ellul.)
 
@@ -41,7 +41,7 @@ more often. (Kelly: depth over scale. CHT: genuine thriving, not engagement. Ell
 
 ### 2. Rest is built in, and nobody is shamed
 
-Remember the Sabbath (Exod 20:8-10); the Sabbath was made for man (Mark 2:27); come to me and I will give you rest
+God gave a day of rest (Exod 20:8-10), and it was given for people's good (Mark 2:27); Jesus offers rest to the weary
 (Matt 11:28). (Crouch: a rhythm of work and rest. CHT: respect psychology, do not exploit it. FTC: nagging.)
 
 - The learner chooses the minutes a day. The app says when today's part is done and lets them stop.
@@ -54,8 +54,8 @@ Remember the Sabbath (Exod 20:8-10); the Sabbath was made for man (Mark 2:27); c
 
 ### 3. Every word true
 
-Speak the truth in love (Eph 4:15); lying lips are an abomination to the Lord (Prov 12:22); we refuse to practice
-cunning (2 Cor 4:2).
+Speak the truth in love (Eph 4:15); God delights in people who deal truthfully (Prov 12:22); no deception, only the
+plain truth (2 Cor 4:2).
 
 - No false urgency, no fake scarcity, no inflated numbers of users or verses.
 - Never say "reviewed" or "human translated" where it is not true; say nothing instead. The one status label is Draft,
@@ -67,7 +67,7 @@ cunning (2 Cor 4:2).
 
 ### 4. Steward what people entrust to us
 
-Whoever is faithful in little is faithful in much (Luke 16:10); do to others as you would have them do to you (Luke 6:31).
+Faithful with little, faithful with much (Luke 16:10); treat others as you would want to be treated (Luke 6:31).
 
 - No accounts. Progress stays on the device, with a file the learner can save and restore.
 - No analytics, trackers, ad scripts or third-party scripts. Forms ask for the least: a note, and an email only if the
@@ -78,8 +78,8 @@ Whoever is faithful in little is faithful in much (Luke 16:10); do to others as 
 
 ### 5. Protect the vulnerable
 
-It would be better for him to have a millstone hung around his neck than to cause one of these little ones to stumble
-(Matt 18:6); open your mouth for those who cannot speak (Prov 31:8-9).
+Jesus warns most sternly against causing little ones to stumble (Matt 18:6); speak up for those who cannot speak for
+themselves (Prov 31:8-9).
 
 Some learners are children, some are new to faith, and some live where faith is risky.
 
@@ -90,8 +90,8 @@ Some learners are children, some are new to faith, and some live where faith is 
 
 ### 6. Open to every body
 
-When you give a feast, invite the poor, the crippled, the lame, the blind (Luke 14:13); do not put a stumbling block
-before the blind (Lev 19:14).
+Invite the poor, the disabled and the blind to the feast (Luke 14:13); put no obstacle in front of the blind
+(Lev 19:14).
 
 - English, Japanese and larger text from the top right of every page (`design/README.md`).
 - WCAG 2.2 AA contrast in both themes, keyboard access with a visible focus ring, 44 pixel targets, no sideways scroll
@@ -103,8 +103,8 @@ before the blind (Lev 19:14).
 
 ### 7. Toward people, not away from them
 
-Let us consider how to stir up one another to love and good works, not neglecting to meet together (Heb 10:24-25); two
-are better than one (Eccl 4:9-10). (Crouch: technology in its proper place helps us bond with the real people we have
+Spur one another on to love and good deeds, and keep meeting together (Heb 10:24-25); two are better than one
+(Eccl 4:9-10). (Crouch: technology in its proper place helps us bond with the real people we have
 been given to love. CHT: shared understanding.)
 
 - A tool sends people to read with a friend, to a local church, to a translator or a teacher. It never presents itself as
@@ -114,7 +114,7 @@ been given to love. CHT: shared understanding.)
 
 ### 8. Lament, discern, build, steward
 
-Unless the Lord builds the house, those who build it labor in vain (Ps 127:1); count the cost (Luke 14:28). (FaithTech
+Building is in vain unless the Lord builds (Ps 127:1); count the cost before you build (Luke 14:28). (FaithTech
 Create Cycle. Postman: every technology has a price.)
 
 - **Lament:** a new tool or feature starts from a real need of real people, named in the pull request.

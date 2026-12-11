@@ -27,7 +27,7 @@ SKIP = re.compile(r'(^|/)(vendor|data|dist|node_modules)/|\.min\.js$|/fsrs\.js$|
 GUILT_EN = re.compile(
     r"\bstreaks?\b|don'?t break (?:the|your) (?:chain|streak)|(?:you(?:'ll| will)|or) lose (?:your )?(?:progress|streak|hearts?|lives)"
     r"|\byou missed (?:a day|yesterday|your)|\byou haven'?t (?:practi[cs]ed|studied|read)|\b(?:hearts?|lives) left\b"
-    r"|\bleaderboards?\b|\bXP\b|\bleagues?\b|\blast chance\b|\bhurry\b|\bonly \d+ (?:hours?|minutes?|spots?) left\b", re.I)
+    r"|\bleaderboards?\b|\bXP\b|\bleagues?\b|\blast chance\b|(?<!no )\bhurry\b|\bonly \d+ (?:hours?|minutes?|spots?) left\b", re.I)
 GUILT_JA = re.compile(r'連続記録|ストリーク|記録が途切れ|途切れてしまい|サボ|ランキング|リーダーボード|残りわずか|急いで|今すぐ戻')
 PUSH = re.compile(r'Notification\.requestPermission|new Notification\(|pushManager\.subscribe|PushManager')
 TRACKERS = re.compile(
