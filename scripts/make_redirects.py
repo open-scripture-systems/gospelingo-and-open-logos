@@ -71,7 +71,7 @@ def main():
     open(os.path.join(out, 'README.md'), 'w', encoding='utf8').write(
         '# ' + OLD_PREFIX.strip('/') + ' (moved)\n\nOpen Word (みんなのみことば) moved to ' + NEW + ' (Open Scripture Systems).\n'
         'Every page here sends the reader to the same page there, keeping ?lang=ja and the #hash. Source: '
-        'https://github.com/open-scripture-systems/gospelingo-and-open-logos (scripts/make_redirects.py).\n')
+        'https://github.com/open-scripture-systems/gospelingo-and-open-word (scripts/make_redirects.py).\n')
     print(n, 'pages and 404.html written to', out)
 
 

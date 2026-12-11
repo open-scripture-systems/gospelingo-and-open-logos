@@ -7,7 +7,7 @@
   "licence": "Unreleased draft; licence not decided (Kentaro's call)",
   "can_publish_text": false,
   "kind": "mts-draft",
-  "source_url": "https://github.com/open-scripture-systems/gospelingo-and-open-logos/tree/main/mts/pilot",
+  "source_url": "https://github.com/open-scripture-systems/gospelingo-and-open-word/tree/main/mts/pilot",
   "base_text": "NA28 as tagged in STEPBible TAGNT",
   "notes": "DRAFT, NOT SCRIPTURE. Luke 1:1-4, John 1:1-18, Mark 1:1-15 only (37 verses). Stage (d) hand-drafted in a Claude Code session (Claude Opus 5.5) following mts/prompts/render_v1.md; render.py not run (no API credentials). No human review yet. Mark 1:2 omits 'idou' following a TAGNT edition tag that looks wrong. 'added' spans are [start, end) Python code-point offsets."
 }

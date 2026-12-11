@@ -160,7 +160,7 @@ def push_stage(live, head, repo=None):
             f.write(os.path.join(os.path.abspath(cache), 'objects') + '\n')
     run('git', 'add', '-A', cwd=live)
     run('git', '-c', 'user.name=VadneyK', '-c', 'user.email=VadneyK@users.noreply.github.com', 'commit', '-q', '-m',
-        'staging of gospelingo-and-open-logos %s' % head[:7], cwd=live)
+        'staging of gospelingo-and-open-word %s' % head[:7], cwd=live)
     run('git', *CRED, 'push', '-q', '--force', repo, 'main', cwd=live)
     pushed = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=live, capture_output=True, text=True).stdout.strip()
     if repo != STAGE_REPO:
