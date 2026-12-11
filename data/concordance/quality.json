@@ -1,0 +1,231 @@
+{
+ "reference": "data/kougo-align/out (the Kougo-yaku alignment, all 27 books)",
+ "verses": 7951,
+ "aligner": "eflomal 2.0.0, model 3 (IBM1 + HMM + fertility), 20 runs each direction",
+ "link_level_at_0.5": {
+  "precision": 0.7944,
+  "recall": 0.4153,
+  "aer": 0.4545
+ },
+ "rows": [
+  {
+   "threshold": 0.1,
+   "content_precision": 0.7339,
+   "content_recall": 0.7673,
+   "content_predicted": 69401,
+   "content_gold": 66381,
+   "content_correct": 50932,
+   "content_touch_precision": 0.9028,
+   "grammar_precision": 0.4068,
+   "grammar_recall": 0.6309
+  },
+  {
+   "threshold": 0.15,
+   "content_precision": 0.7701,
+   "content_recall": 0.8012,
+   "content_predicted": 69065,
+   "content_gold": 66381,
+   "content_correct": 53184,
+   "content_touch_precision": 0.8936,
+   "grammar_precision": 0.4489,
+   "grammar_recall": 0.6867
+  },
+  {
+   "threshold": 0.2,
+   "content_precision": 0.794,
+   "content_recall": 0.8192,
+   "content_predicted": 68490,
+   "content_gold": 66381,
+   "content_correct": 54382,
+   "content_touch_precision": 0.8881,
+   "grammar_precision": 0.482,
+   "grammar_recall": 0.7186
+  },
+  {
+   "threshold": 0.25,
+   "content_precision": 0.8127,
+   "content_recall": 0.8275,
+   "content_predicted": 67590,
+   "content_gold": 66381,
+   "content_correct": 54931,
+   "content_touch_precision": 0.887,
+   "grammar_precision": 0.5104,
+   "grammar_recall": 0.7329
+  },
+  {
+   "threshold": 0.3,
+   "content_precision": 0.8306,
+   "content_recall": 0.8317,
+   "content_predicted": 66467,
+   "content_gold": 66381,
+   "content_correct": 55207,
+   "content_touch_precision": 0.8886,
+   "grammar_precision": 0.537,
+   "grammar_recall": 0.734
+  },
+  {
+   "threshold": 0.35,
+   "content_precision": 0.8465,
+   "content_recall": 0.8308,
+   "content_predicted": 65152,
+   "content_gold": 66381,
+   "content_correct": 55149,
+   "content_touch_precision": 0.8926,
+   "grammar_precision": 0.5641,
+   "grammar_recall": 0.7264
+  },
+  {
+   "threshold": 0.4,
+   "content_precision": 0.8622,
+   "content_recall": 0.8269,
+   "content_predicted": 63662,
+   "content_gold": 66381,
+   "content_correct": 54890,
+   "content_touch_precision": 0.8989,
+   "grammar_precision": 0.5927,
+   "grammar_recall": 0.712
+  },
+  {
+   "threshold": 0.45,
+   "content_precision": 0.878,
+   "content_recall": 0.8198,
+   "content_predicted": 61983,
+   "content_gold": 66381,
+   "content_correct": 54420,
+   "content_touch_precision": 0.906,
+   "grammar_precision": 0.6281,
+   "grammar_recall": 0.6943
+  },
+  {
+   "threshold": 0.5,
+   "content_precision": 0.897,
+   "content_recall": 0.8122,
+   "content_predicted": 60106,
+   "content_gold": 66381,
+   "content_correct": 53917,
+   "content_touch_precision": 0.9156,
+   "grammar_precision": 0.678,
+   "grammar_recall": 0.6678
+  },
+  {
+   "threshold": 0.55,
+   "content_precision": 0.9174,
+   "content_recall": 0.7997,
+   "content_predicted": 57864,
+   "content_gold": 66381,
+   "content_correct": 53085,
+   "content_touch_precision": 0.9248,
+   "grammar_precision": 0.776,
+   "grammar_recall": 0.6235
+  },
+  {
+   "threshold": 0.6,
+   "content_precision": 0.9282,
+   "content_recall": 0.7848,
+   "content_predicted": 56124,
+   "content_gold": 66381,
+   "content_correct": 52094,
+   "content_touch_precision": 0.9338,
+   "grammar_precision": 0.7983,
+   "grammar_recall": 0.6003
+  },
+  {
+   "threshold": 0.65,
+   "content_precision": 0.9372,
+   "content_recall": 0.7693,
+   "content_predicted": 54487,
+   "content_gold": 66381,
+   "content_correct": 51066,
+   "content_touch_precision": 0.9415,
+   "grammar_precision": 0.8146,
+   "grammar_recall": 0.5756
+  },
+  {
+   "threshold": 0.7,
+   "content_precision": 0.9456,
+   "content_recall": 0.7538,
+   "content_predicted": 52922,
+   "content_gold": 66381,
+   "content_correct": 50041,
+   "content_touch_precision": 0.9491,
+   "grammar_precision": 0.829,
+   "grammar_recall": 0.5491
+  },
+  {
+   "threshold": 0.75,
+   "content_precision": 0.9531,
+   "content_recall": 0.7371,
+   "content_predicted": 51336,
+   "content_gold": 66381,
+   "content_correct": 48927,
+   "content_touch_precision": 0.9561,
+   "grammar_precision": 0.8446,
+   "grammar_recall": 0.5209
+  },
+  {
+   "threshold": 0.8,
+   "content_precision": 0.9605,
+   "content_recall": 0.7162,
+   "content_predicted": 49494,
+   "content_gold": 66381,
+   "content_correct": 47541,
+   "content_touch_precision": 0.9636,
+   "grammar_precision": 0.8592,
+   "grammar_recall": 0.4879
+  },
+  {
+   "threshold": 0.85,
+   "content_precision": 0.9686,
+   "content_recall": 0.6934,
+   "content_predicted": 47520,
+   "content_gold": 66381,
+   "content_correct": 46029,
+   "content_touch_precision": 0.9716,
+   "grammar_precision": 0.8754,
+   "grammar_recall": 0.4547
+  },
+  {
+   "threshold": 0.9,
+   "content_precision": 0.9761,
+   "content_recall": 0.6672,
+   "content_predicted": 45376,
+   "content_gold": 66381,
+   "content_correct": 44292,
+   "content_touch_precision": 0.9791,
+   "grammar_precision": 0.896,
+   "grammar_recall": 0.4187
+  },
+  {
+   "threshold": 0.95,
+   "content_precision": 0.982,
+   "content_recall": 0.6331,
+   "content_predicted": 42798,
+   "content_gold": 66381,
+   "content_correct": 42029,
+   "content_touch_precision": 0.9849,
+   "grammar_precision": 0.9142,
+   "grammar_recall": 0.3674
+  },
+  {
+   "threshold": 1.0,
+   "content_precision": 0.9884,
+   "content_recall": 0.5578,
+   "content_predicted": 37459,
+   "content_gold": 66381,
+   "content_correct": 37026,
+   "content_touch_precision": 0.9912,
+   "grammar_precision": 0.9412,
+   "grammar_recall": 0.2583
+  }
+ ],
+ "precision_target": 0.95,
+ "threshold": 0.75,
+ "at_threshold": {
+  "content_precision": 0.9531,
+  "ci95": [
+   0.9513,
+   0.9549
+  ],
+  "content_recall": 0.7371
+ }
+}

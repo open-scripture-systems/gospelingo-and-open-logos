@@ -1,6 +1,6 @@
 """Mix and match on /learn/ (scripts/learn_pairs.py): the verse units of any pair of languages, and the partial Strong's
 concordance in data/concordance/."""
-import csv, json, os, re, sys, unittest
+import csv, io, json, os, re, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -48,14 +48,49 @@ class TestConcordance(unittest.TestCase):
             self.rows = list(csv.DictReader(f, delimiter='\t'))
 
     def test_columns_and_verses(self):
-        self.assertEqual(list(self.rows[0]), ['ref', 'strong', 'original', 'en', 'es', 'ja', 'zh', 'ur'])
+        self.assertEqual(list(self.rows[0]), learn_pairs.CONC_COLUMNS)
+        self.assertEqual(learn_pairs.CONC_COLUMNS[:8], ['ref', 'strong', 'original', 'en', 'es', 'ja', 'zh', 'ur'])
         self.assertEqual({r['ref'] for r in self.rows} - set(REFS), set())
         for r in self.rows:
             self.assertRegex(r['strong'], r'^[GH]\d+$')
 
-    def test_gaps_are_empty_never_guessed(self):
-        for k in ('ja', 'zh', 'ur'):  # no Strong's-tagged open text in these languages (data/concordance/README.md)
-            self.assertFalse(any(r[k] for r in self.rows), k)
+    def test_aligned_cells_are_measured_never_guessed(self):
+        """ja, zh and ur come only from data/concordance/aligned.tsv (scripts/concordance_align.py): eflomal links at or above
+        the threshold chosen on the Kougo-yaku (quality.json), never a grammar word, never an Old Testament verse, never a
+        cell a reader rejected, and every word a run of the verse as the app shows it."""
+        q = json.loads(read('data', 'concordance', 'quality.json'))
+        self.assertGreaterEqual(q['at_threshold']['ci95'][0], q['precision_target'])
+        al, _ = learn_pairs.aligned()
+        rejected = {(r['ref'], r['strong'], r['lang'], r['form']) for r in
+                    csv.DictReader(io.StringIO(read('data', 'concordance', 'rejected.tsv')), delimiter='\t')}
+        text = {'ja': 'ja', 'zh': 'zh', 'ur': 'ur'}
+        filled = 0
+        for r in self.rows:
+            for k in ('ja', 'zh', 'ur'):
+                if not r[k]:
+                    self.assertFalse(r[k + '_source'] or r[k + '_confidence'], (r['ref'], k))
+                    continue
+                filled += 1
+                a = al[(r['ref'], r['strong'], k)]
+                self.assertEqual(a['form'], r[k])
+                self.assertIn(r[k + '_source'], ('eflomal', 'eflomal+check'))
+                self.assertGreaterEqual(float(r[k + '_confidence']), q['threshold'], (r['ref'], r['strong'], k))
+                self.assertTrue(r['strong'].startswith('G'), r['ref'])  # the New Testament only
+                self.assertNotIn(r['strong'], learn_pairs.STOP)
+                self.assertNotIn((r['ref'], r['strong'], k, r[k]), rejected)
+                for form in r[k].split(' | '):
+                    self.assertIn(form, PV[text[k]]['verses'][r['ref']], (r['ref'], r['strong'], k, form))
+        self.assertGreater(filled, 150)
+        for r in self.rows:
+            self.assertEqual(r['en_source'], 'berean-tables' if r['en'] else '')
+            self.assertEqual(r['es_source'], 'pdt-tags' if r['es'] else '')
+
+    def test_spot_check_is_recorded(self):
+        rows = list(csv.DictReader(io.StringIO(read('data', 'concordance', 'spot-check.tsv')), delimiter='\t'))
+        for k in ('zh', 'ur'):
+            mine = [r for r in rows if r['lang'] == k]
+            self.assertEqual(len(mine), 30, k)
+            self.assertTrue(all(r['reader'] for r in mine), k)
 
     def test_every_spanish_word_stands_in_its_verse(self):
         for r in self.rows:

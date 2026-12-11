@@ -1,0 +1,231 @@
+ref	strong	lang	text	form	source	confidence	check
+Rom.6.23	G3800	ja	jpnm	報酬	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G266	ja	jpnm	罪	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G2288	ja	jpnm	死	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G5486	ja	jpnm	賜物	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G2316	ja	jpnm	神	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G166	ja	jpnm	永遠	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G2222	ja	jpnm	命	eflomal	1.00	not confirmed
+Rom.6.23	G5547	ja	jpnm	キリスト	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G2424	ja	jpnm	イエス	eflomal+check	1.00	kougo-alignment
+Rom.6.23	G2962	ja	jpnm	主	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G2316	ja	jpnm	神	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G25	ja	jpnm	愛し	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G2889	ja	jpnm	世	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G1325	ja	jpnm	お与え	eflomal	1.00	not confirmed
+Jhn.3.16	G3439	ja	jpnm	ひとり	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G5207	ja	jpnm	子	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G3956	ja	jpnm	だれ	eflomal	0.80	not confirmed
+Jhn.3.16	G4100	ja	jpnm	信じる	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G622	ja	jpnm	滅びる	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G2192	ja	jpnm	持つ	eflomal	0.93	not confirmed
+Jhn.3.16	G166	ja	jpnm	永遠	eflomal+check	1.00	kougo-alignment
+Jhn.3.16	G2222	ja	jpnm	命	eflomal+check	1.00	kougo-alignment
+Jhn.3.17	G2316	ja	jpnm	神	eflomal+check	1.00	kougo-alignment
+Jhn.3.17	G649	ja	jpnm	遣わされた	eflomal	1.00	not confirmed
+Jhn.3.17	G5207	ja	jpnm	御子	eflomal+check	1.00	kougo-alignment
+Jhn.3.17	G2889	ja	jpnm	世	eflomal+check	0.95	kougo-alignment
+Jhn.3.17	G2919	ja	jpnm	裁く	eflomal	1.00	not confirmed
+Jhn.3.17	G4982	ja	jpnm	救われる	eflomal+check	1.00	kougo-alignment
+Mat.6.9	G4336	ja	jpnm	祈りなさい	eflomal+check	1.00	kougo-alignment
+Mat.6.9	G3962	ja	jpnm	父	eflomal+check	1.00	kougo-alignment
+Mat.6.9	G3772	ja	jpnm	天	eflomal+check	1.00	kougo-alignment
+Mat.6.9	G37	ja	jpnm	聖	eflomal	1.00	not confirmed
+Mat.6.9	G3686	ja	jpnm	御名	eflomal+check	1.00	kougo-alignment
+Mat.6.10	G932	ja	jpnm	御国	eflomal+check	1.00	kougo-alignment
+Mat.6.10	G2064	ja	jpnm	来ます	eflomal	1.00	not confirmed
+Mat.6.10	G2307	ja	jpnm	御心	eflomal	0.97	not confirmed
+Mat.6.10	G1096	ja	jpnm	行われている	eflomal+check	0.75	kougo-alignment
+Mat.6.10	G1093	ja	jpnm	地	eflomal+check	1.00	kougo-alignment
+Mat.6.10	G3772	ja	jpnm	天	eflomal+check	1.00	kougo-alignment
+Mat.6.11	G1325	ja	jpnm	お与えください	eflomal+check	1.00	kougo-alignment
+Mat.6.11	G4594	ja	jpnm	今日	eflomal	1.00	not confirmed
+Mat.6.11	G740	ja	jpnm	パン	eflomal	1.00	not confirmed
+Mat.6.12	G863	ja	jpnm	お赦しください | 赦す	eflomal	0.82	not confirmed
+Mat.6.13	G3986	ja	jpnm	誘惑	eflomal	1.00	not confirmed
+Mat.6.13	G4506	ja	jpnm	お救いください	eflomal+check	1.00	kougo-alignment
+Mat.6.13	G4190	ja	jpnm	悪い	eflomal+check	1.00	kougo-alignment
+Jhn.1.1	G746	ja	jpnm	初め	eflomal+check	1.00	kougo-alignment
+Jhn.1.1	G1510	ja	jpnm	あった	eflomal+check	0.78	kougo-alignment
+Jhn.1.1	G3056	ja	jpnm	言葉	eflomal+check	0.80	kougo-alignment
+Jhn.1.2	G2316	ja	jpnm	神	eflomal+check	1.00	kougo-alignment
+Jhn.1.2	G746	ja	jpnm	初め	eflomal+check	1.00	kougo-alignment
+Jhn.1.3	G3956	ja	jpnm	すべて	eflomal+check	1.00	kougo-alignment
+Jhn.1.4	G1510	ja	jpnm	あり | あった	eflomal+check	0.82	kougo-alignment
+Jhn.1.4	G2222	ja	jpnm	命	eflomal+check	0.85	kougo-alignment
+Jhn.1.4	G5457	ja	jpnm	光	eflomal+check	1.00	kougo-alignment
+Jhn.1.4	G444	ja	jpnm	人々	eflomal+check	1.00	kougo-alignment
+Jhn.1.5	G5457	ja	jpnm	光	eflomal+check	1.00	kougo-alignment
+Jhn.1.5	G5316	ja	jpnm	輝いている	eflomal+check	0.95	kougo-alignment
+Jhn.1.5	G4653	ja	jpnm	闇	eflomal	0.80	not confirmed
+Jhn.1.5	G2638	ja	jpnm	打ち勝たなかった	eflomal+check	0.82	kougo-alignment
+Mat.28.18	G2424	ja	jpnm	イエス	eflomal+check	1.00	kougo-alignment
+Mat.28.18	G4334	ja	jpnm	近づいて来て	eflomal+check	1.00	kougo-alignment
+Mat.28.18	G3956	ja	jpnm	すべて	eflomal	1.00	not confirmed
+Mat.28.18	G1849	ja	jpnm	権威	eflomal+check	1.00	kougo-alignment
+Mat.28.18	G3772	ja	jpnm	天	eflomal+check	1.00	kougo-alignment
+Mat.28.18	G1093	ja	jpnm	地	eflomal+check	1.00	kougo-alignment
+Mat.28.18	G1325	ja	jpnm	与えられている	eflomal	1.00	not confirmed
+Mat.28.19	G4198	ja	jpnm	行って	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G3100	ja	jpnm	弟子	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G3956	ja	jpnm	すべて	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G1484	ja	jpnm	国民	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G907	ja	jpnm	バプテスマ	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G3686	ja	jpnm	名	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G3962	ja	jpnm	父	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G5207	ja	jpnm	子	eflomal+check	1.00	kougo-alignment
+Mat.28.19	G4151	ja	jpnm	聖霊	eflomal+check	1.00	kougo-alignment
+Mat.28.20	G1321	ja	jpnm	教えなさい	eflomal+check	1.00	kougo-alignment
+Mat.28.20	G5083	ja	jpnm	守る	eflomal+check	1.00	kougo-alignment
+Mat.28.20	G3956	ja	jpnm	すべて	eflomal	1.00	not confirmed
+Mat.28.20	G1781	ja	jpnm	命じた	eflomal+check	1.00	kougo-alignment
+Mat.28.20	G2400	ja	jpnm	見よ	eflomal+check	1.00	kougo-alignment
+Mat.28.20	G4930	ja	jpnm	終わり	eflomal+check	1.00	kougo-alignment
+Mat.28.20	G165	ja	jpnm	世	eflomal+check	0.93	kougo-alignment
+Rom.6.23	G3800	zh	cmn-ccb	代价	eflomal+check	1.00	macula-cherith
+Rom.6.23	G266	zh	cmn-ccb	罪	eflomal+check	1.00	cc-cedict macula-cherith
+Rom.6.23	G2288	zh	cmn-ccb	死亡	eflomal+check	1.00	cc-cedict macula-cherith
+Rom.6.23	G2316	zh	cmn-ccb	上帝	eflomal+check	1.00	cc-cedict
+Rom.6.23	G166	zh	cmn-ccb	永生	eflomal+check	0.80	cc-cedict macula-cherith
+Rom.6.23	G5547	zh	cmn-ccb	主基督	eflomal+check	1.00	cc-cedict macula-cherith
+Rom.6.23	G2424	zh	cmn-ccb	耶稣	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.16	G2316	zh	cmn-ccb	上帝	eflomal+check	1.00	cc-cedict
+Jhn.3.16	G25	zh	cmn-ccb	爱	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.16	G2889	zh	cmn-ccb	世人	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.16	G1325	zh	cmn-ccb	赐给	eflomal+check	1.00	macula-cherith
+Jhn.3.16	G3439	zh	cmn-ccb	独一	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.16	G5207	zh	cmn-ccb	儿子	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.16	G3956	zh	cmn-ccb	一切	eflomal+check	1.00	macula-cherith
+Jhn.3.16	G4100	zh	cmn-ccb	信	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.16	G622	zh	cmn-ccb	灭亡	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.16	G166	zh	cmn-ccb	永生	eflomal+check	0.90	cc-cedict macula-cherith
+Jhn.3.17	G2316	zh	cmn-ccb	上帝	eflomal+check	0.97	cc-cedict
+Jhn.3.17	G649	zh	cmn-ccb	差	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.17	G5207	zh	cmn-ccb	儿子	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.3.17	G2889	zh	cmn-ccb	世上 | 世人	eflomal+check	0.97	cc-cedict macula-cherith
+Jhn.3.17	G4982	zh	cmn-ccb	拯救	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.9	G4336	zh	cmn-ccb	祷告	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.9	G3962	zh	cmn-ccb	父	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.9	G3772	zh	cmn-ccb	天上	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.9	G3686	zh	cmn-ccb	圣名	eflomal+check	0.78	cc-cedict macula-cherith
+Mat.6.10	G932	zh	cmn-ccb	国度	eflomal+check	1.00	macula-cherith
+Mat.6.10	G2064	zh	cmn-ccb	降临	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.10	G2307	zh	cmn-ccb	旨意	eflomal+check	0.97	macula-cherith
+Mat.6.10	G1093	zh	cmn-ccb	地上	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.10	G3772	zh	cmn-ccb	天上	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.11	G1325	zh	cmn-ccb	赐给	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.11	G4594	zh	cmn-ccb	今天	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.6.11	G1967	zh	cmn-ccb	日用	eflomal+check	0.93	cc-cedict macula-cherith
+Mat.6.12	G863	zh	cmn-ccb	饶恕	eflomal+check	1.00	cc-cedict
+Mat.6.12	G3781	zh	cmn-ccb	得罪	eflomal	0.97	not confirmed
+Mat.6.13	G3986	zh	cmn-ccb	诱惑	eflomal	0.90	not confirmed
+Mat.6.13	G4506	zh	cmn-ccb	救	eflomal+check	1.00	macula-cherith
+Mat.6.13	G4190	zh	cmn-ccb	那恶者	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.1.1	G746	zh	cmn-ccb	太初	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.1.1	G3056	zh	cmn-ccb	道	eflomal+check	0.93	cc-cedict macula-cherith
+Jhn.1.1	G2316	zh	cmn-ccb	上帝	eflomal+check	0.78	cc-cedict
+Jhn.1.2	G2316	zh	cmn-ccb	上帝	eflomal+check	1.00	cc-cedict
+Jhn.1.2	G746	zh	cmn-ccb	太初	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.1.3	G3956	zh	cmn-ccb	万物	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.1.4	G2222	zh	cmn-ccb	生命	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.1.4	G5457	zh	cmn-ccb	光	eflomal+check	1.00	cc-cedict macula-cherith
+Jhn.1.5	G2638	zh	cmn-ccb	吞灭	eflomal	0.90	not confirmed
+Mat.28.18	G2424	zh	cmn-ccb	耶稣	eflomal+check	0.97	cc-cedict macula-cherith
+Mat.28.18	G4334	zh	cmn-ccb	上前	eflomal	1.00	not confirmed
+Mat.28.18	G3956	zh	cmn-ccb	所有	eflomal+check	0.95	cc-cedict macula-cherith
+Mat.28.18	G1849	zh	cmn-ccb	权柄	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.18	G3772	zh	cmn-ccb	天上	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.18	G1325	zh	cmn-ccb	交给	eflomal+check	1.00	macula-cherith
+Mat.28.19	G4198	zh	cmn-ccb	去	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.19	G3100	zh	cmn-ccb	门徒	eflomal+check	0.80	cc-cedict macula-cherith
+Mat.28.19	G1484	zh	cmn-ccb	万民	eflomal	1.00	not confirmed
+Mat.28.19	G907	zh	cmn-ccb	施洗	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.19	G3686	zh	cmn-ccb	名	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.19	G5207	zh	cmn-ccb	子	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.19	G4151	zh	cmn-ccb	圣灵	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.20	G1321	zh	cmn-ccb	教导	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.20	G5083	zh	cmn-ccb	遵守	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.20	G1781	zh	cmn-ccb	吩咐	eflomal+check	1.00	cc-cedict macula-cherith
+Mat.28.20	G2400	zh	cmn-ccb	记住	eflomal	0.95	not confirmed
+Mat.28.20	G165	zh	cmn-ccb	世界	eflomal+check	0.90	cc-cedict macula-cherith
+Rom.6.23	G3800	ur	urdoucv	مزدُوری	eflomal	1.00	not confirmed
+Rom.6.23	G266	ur	urdoucv	گُناہ	eflomal+check	1.00	wiktionary
+Rom.6.23	G2288	ur	urdoucv	موت	eflomal+check	1.00	wiktionary
+Rom.6.23	G5486	ur	urdoucv	بخشش	eflomal	1.00	not confirmed
+Rom.6.23	G2316	ur	urdoucv	خُدا	eflomal+check	1.00	wiktionary
+Rom.6.23	G166	ur	urdoucv	اَبدی	eflomal+check	0.97	wiktionary
+Rom.6.23	G2222	ur	urdoucv	زندگی	eflomal+check	1.00	wiktionary
+Rom.6.23	G5547	ur	urdoucv	المسیح	eflomal	1.00	not confirmed
+Rom.6.23	G2424	ur	urdoucv	یِسوعؔ	eflomal+check	1.00	wiktionary
+Rom.6.23	G2962	ur	urdoucv	خُداوؔند	eflomal+check	1.00	wiktionary
+Jhn.3.16	G2316	ur	urdoucv	خُدا	eflomal+check	1.00	wiktionary
+Jhn.3.16	G25	ur	urdoucv	مَحَبّت	eflomal+check	1.00	wiktionary
+Jhn.3.16	G2889	ur	urdoucv	دُنیا	eflomal+check	1.00	wiktionary
+Jhn.3.16	G1325	ur	urdoucv	دیا	eflomal	0.97	not confirmed
+Jhn.3.16	G3439	ur	urdoucv	اِکلوتا	eflomal+check	1.00	wiktionary
+Jhn.3.16	G5207	ur	urdoucv	بیٹا	eflomal+check	1.00	wiktionary
+Jhn.3.16	G3956	ur	urdoucv	کویٔی	eflomal	0.97	not confirmed
+Jhn.3.16	G4100	ur	urdoucv	ایمان	eflomal	1.00	not confirmed
+Jhn.3.16	G622	ur	urdoucv	ہلاک	eflomal+check	1.00	wiktionary
+Jhn.3.16	G166	ur	urdoucv	اَبدی	eflomal+check	1.00	wiktionary
+Jhn.3.16	G2222	ur	urdoucv	زندگی	eflomal+check	1.00	wiktionary
+Jhn.3.17	G2316	ur	urdoucv	خُدا	eflomal+check	1.00	wiktionary
+Jhn.3.17	G649	ur	urdoucv	بھیجا	eflomal	0.88	not confirmed
+Jhn.3.17	G5207	ur	urdoucv	بیٹے	eflomal+check	1.00	wiktionary
+Jhn.3.17	G2889	ur	urdoucv	دُنیا	eflomal+check	1.00	wiktionary
+Jhn.3.17	G2919	ur	urdoucv	سزا	eflomal	1.00	not confirmed
+Jhn.3.17	G4982	ur	urdoucv	نَجات	eflomal	1.00	not confirmed
+Mat.6.9	G4336	ur	urdoucv	دعا	eflomal	1.00	not confirmed
+Mat.6.9	G3962	ur	urdoucv	باپ	eflomal+check	1.00	wiktionary
+Mat.6.9	G3772	ur	urdoucv	آسمان	eflomal+check	1.00	wiktionary
+Mat.6.9	G37	ur	urdoucv	پاک	eflomal	1.00	not confirmed
+Mat.6.9	G3686	ur	urdoucv	نام	eflomal+check	1.00	wiktionary
+Mat.6.10	G932	ur	urdoucv	بادشاہی	eflomal	1.00	not confirmed
+Mat.6.10	G2064	ur	urdoucv	آئے	eflomal	1.00	not confirmed
+Mat.6.10	G2307	ur	urdoucv	مرضی	eflomal	1.00	not confirmed
+Mat.6.10	G1093	ur	urdoucv	زمین	eflomal+check	1.00	wiktionary
+Mat.6.10	G3772	ur	urdoucv	آسمان	eflomal+check	1.00	wiktionary
+Mat.6.11	G4594	ur	urdoucv	آج	eflomal	1.00	not confirmed
+Mat.6.11	G1967	ur	urdoucv	روز	eflomal+check	1.00	wiktionary
+Mat.6.11	G740	ur	urdoucv	روٹی	eflomal+check	1.00	wiktionary
+Mat.6.12	G863	ur	urdoucv	مُعاف	eflomal+check	0.93	wiktionary
+Mat.6.13	G3986	ur	urdoucv	آزمائش	eflomal	1.00	not confirmed
+Mat.6.13	G4190	ur	urdoucv	شریر	eflomal+check	1.00	wiktionary
+Jhn.1.1	G746	ur	urdoucv	اِبتدا	eflomal+check	1.00	wiktionary
+Jhn.1.1	G3056	ur	urdoucv	کلام	eflomal+check	0.85	wiktionary
+Jhn.1.1	G2316	ur	urdoucv	خُدا	eflomal+check	0.90	wiktionary
+Jhn.1.2	G2316	ur	urdoucv	خُدا	eflomal+check	1.00	wiktionary
+Jhn.1.2	G746	ur	urdoucv	اِبتدا	eflomal+check	1.00	wiktionary
+Jhn.1.3	G3956	ur	urdoucv	سَب	eflomal+check	1.00	wiktionary
+Jhn.1.3	G5565	ur	urdoucv	بغیر	eflomal+check	1.00	wiktionary
+Jhn.1.3	G3761	ur	urdoucv	نہیں	eflomal	0.97	not confirmed
+Jhn.1.4	G2222	ur	urdoucv	زندگی	eflomal+check	0.93	wiktionary
+Jhn.1.4	G5457	ur	urdoucv	نُور	eflomal+check	1.00	wiktionary
+Jhn.1.4	G444	ur	urdoucv	آدمیوں	eflomal	1.00	not confirmed
+Jhn.1.5	G5457	ur	urdoucv	نُور	eflomal+check	1.00	wiktionary
+Jhn.1.5	G5316	ur	urdoucv	چمکتا	eflomal	0.88	not confirmed
+Jhn.1.5	G4653	ur	urdoucv	تاریکی	eflomal+check	0.97	wiktionary
+Jhn.1.5	G2638	ur	urdoucv	مغلُوب	eflomal	1.00	not confirmed
+Mat.28.18	G2424	ur	urdoucv	یِسوعؔ	eflomal+check	1.00	wiktionary
+Mat.28.18	G4334	ur	urdoucv	پاس	eflomal	0.97	not confirmed
+Mat.28.18	G1849	ur	urdoucv	اِختیار	eflomal+check	1.00	wiktionary
+Mat.28.18	G3772	ur	urdoucv	آسمان	eflomal+check	1.00	wiktionary
+Mat.28.18	G1093	ur	urdoucv	زمین	eflomal+check	1.00	wiktionary
+Mat.28.18	G1325	ur	urdoucv	دیا	eflomal	0.97	not confirmed
+Mat.28.19	G4198	ur	urdoucv	جاؤ	eflomal	1.00	not confirmed
+Mat.28.19	G3100	ur	urdoucv	شاگرد	eflomal	1.00	not confirmed
+Mat.28.19	G3956	ur	urdoucv	تمام	eflomal+check	1.00	wiktionary
+Mat.28.19	G1484	ur	urdoucv	قوموں	eflomal	1.00	not confirmed
+Mat.28.19	G907	ur	urdoucv	غُسل	eflomal	1.00	not confirmed
+Mat.28.19	G3686	ur	urdoucv	نام	eflomal+check	1.00	wiktionary
+Mat.28.19	G3962	ur	urdoucv	باپ	eflomal+check	1.00	wiktionary
+Mat.28.19	G5207	ur	urdoucv	بیٹے	eflomal+check	1.00	wiktionary
+Mat.28.19	G40	ur	urdoucv	پاک	eflomal	1.00	not confirmed
+Mat.28.19	G4151	ur	urdoucv	رُوح	eflomal+check	1.00	wiktionary
+Mat.28.20	G1321	ur	urdoucv	تعلیم	eflomal+check	1.00	wiktionary
+Mat.28.20	G5083	ur	urdoucv	عَمل	eflomal	0.97	not confirmed
+Mat.28.20	G3956	ur	urdoucv	سبھی | ہمیشہ	eflomal+check	0.90	wiktionary
+Mat.28.20	G1781	ur	urdoucv	حُکم	eflomal+check	1.00	wiktionary
+Mat.28.20	G2400	ur	urdoucv	دیکھو	eflomal	1.00	not confirmed
+Mat.28.20	G4930	ur	urdoucv	آخِر	eflomal+check	1.00	wiktionary
+Mat.28.20	G165	ur	urdoucv	دُنیا	eflomal	0.93	not confirmed

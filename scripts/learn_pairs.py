@@ -13,7 +13,9 @@ Two files are written by this script from the downloaded Bibles in data/raw (git
 in git so a build needs nothing else:
 
     frontends/learn/pair-verses.json     the unit verses in the Spanish, Chinese, Japanese and Urdu Bibles of the app
-    data/concordance/strongs.tsv          the partial concordance: one row for each Strong's number in each unit verse
+    data/concordance/strongs.tsv          the partial concordance: one row for each Strong's number in each unit verse; its
+                                          Japanese, Chinese and Urdu cells come from data/concordance/aligned.tsv
+                                          (scripts/concordance_align.py), folded in here
 
     python3 scripts/learn_pairs.py --refresh     write both files again (needs data/raw and frontends/workspace/data)
     python3 scripts/learn_pairs.py               print what the two files hold
@@ -194,16 +196,46 @@ def write_concordance(refs, es_words):
                 by[num]['es'].append(word)
             prev = num
         for num in order:
-            rows.append([ref, num, by[num]['orig'], ' | '.join(by[num]['en']), ' | '.join(by[num]['es']), '', '', ''])
+            rows.append([ref, num, by[num]['orig'], ' | '.join(by[num]['en']), ' | '.join(by[num]['es'])])
+    al, kg = aligned()
+    out = []
+    for r in rows:
+        k = (r[0], r[1])
+        a = {lang: al.get(k + (lang,)) for lang in ('ja', 'zh', 'ur')}
+        out.append(r + [a[x]['form'] if a[x] else '' for x in ('ja', 'zh', 'ur')]
+                   + ['berean-tables' if r[3] else '', 'pdt-tags' if r[4] else '']
+                   + [v for x in ('ja', 'zh', 'ur') for v in ((a[x]['source'], a[x]['confidence']) if a[x] else ('', ''))]
+                   + [kg.get(k, '')])
     os.makedirs(CONC_DIR, exist_ok=True)
     with open(CONC_FILE, 'w', encoding='utf8', newline='') as f:
         w = csv.writer(f, delimiter='\t', lineterminator='\n')
-        w.writerow(['ref', 'strong', 'original', 'en', 'es', 'ja', 'zh', 'ur'])
-        w.writerows(rows)
+        w.writerow(CONC_COLUMNS)
+        w.writerows(out)
 
 
-def load_concordance():
-    """{ref: [[strong, {lang: [forms]}], ...]} from strongs.tsv, in verse order, the grammar words left out."""
+CONC_COLUMNS = ['ref', 'strong', 'original', 'en', 'es', 'ja', 'zh', 'ur', 'en_source', 'es_source', 'ja_source', 'ja_confidence',
+                'zh_source', 'zh_confidence', 'ur_source', 'ur_confidence', 'ja_kougo']
+ALIGNED_FILE = os.path.join(CONC_DIR, 'aligned.tsv')   # ja, zh, ur by word alignment (scripts/concordance_align.py)
+KOUGO_FILE = os.path.join(CONC_DIR, 'kougo.tsv')       # the Kougo-yaku words of the unit verses, from data/kougo-align
+
+
+def aligned():
+    """({(ref, strong, lang): row of aligned.tsv}, {(ref, strong): Kougo-yaku words}); empty where a file is missing."""
+    al, kg = {}, {}
+    if os.path.exists(ALIGNED_FILE):
+        with open(ALIGNED_FILE, encoding='utf8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                al[(r['ref'], r['strong'], r['lang'])] = r
+    if os.path.exists(KOUGO_FILE):
+        with open(KOUGO_FILE, encoding='utf8') as f:
+            for r in csv.DictReader(f, delimiter='\t'):
+                kg[(r['ref'], r['strong'])] = r['kougo']
+    return al, kg
+
+
+def load_concordance(langs=None):
+    """{ref: [[strong, {lang: [forms]}], ...]} from strongs.tsv, in verse order, the grammar words left out. langs: the
+    languages of this build (a build without Urdu carries no Urdu word)."""
     out = {}
     if not os.path.exists(CONC_FILE):
         return out
@@ -213,7 +245,7 @@ def load_concordance():
             if row['strong'] in STOP:
                 continue
             forms = {k: [x.strip() for x in row[k].split('|') if x.strip()] for k in CONC_LANGS}
-            forms = {k: v for k, v in forms.items() if v}
+            forms = {k: v for k, v in forms.items() if v and (langs is None or k in langs)}
             if len(forms) >= 2:
                 out.setdefault(row['ref'], []).append([row['strong'], forms])
     return out
@@ -348,7 +380,7 @@ def pairs(cs, jp, base_language):
     return {
         'langs': [langs[k] for k in LANGS if k in langs], 'verses': verses, 'refs': refs, 'reference': reference,
         'units': [[u, t, rs] for u, t, rs in learn_pack.EN_UNITS], 'fixed': fixed, 'why': why,
-        'strongs': load_concordance(),
+        'strongs': load_concordance(set(langs)),
     }
 
 
