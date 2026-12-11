@@ -444,6 +444,7 @@ class Page(unittest.TestCase):
         cls.httpd.shutdown()
 
     def open(self, width=1440, wait=".il .iw", layout="nichiei", **ctx):
+        ctx.setdefault("reduced_motion", "reduce")  # measure sizes at rest: a tile that rises in (design/motion.css) is mid-move for 150 ms
         page = self.browser.new_page(viewport={"width": width, "height": 900 if width > 900 else 740}, **ctx)
         page.add_init_script(SILENT)  # no sound from tests: see SILENT
         if layout == "nichiei":
