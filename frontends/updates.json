@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-10",
+  "en": "Open Logos is now called Open Word. In Japanese the study tools are now みんなのみことば, and the group, Open Scripture Systems, is みことば工房. Gospelingo is ゴスペリンゴ. Every address stays the same.",
+  "ja": "Open Logos の名前を Open Word に変えました。日本語では、学びの道具の名前が「みんなのみことば」に、グループ（Open Scripture Systems）の名前が「みことば工房」になりました。Gospelingo は「ゴスペリンゴ」です。アドレスはすべて変わりません。"
+ },
+ {
+  "date": "2026-12-10",
   "en": "In Word Study and Hebrew Word Study, each sense in the Senses box now opens the list of verses where the word carries that meaning, from the UBS dictionaries.",
   "ja": "Word Study と Hebrew Word Study の「語義」欄で、意味ごとに、その意味で使われている節の一覧を開けるようになりました。UBS の辞書によるものです。"
  },

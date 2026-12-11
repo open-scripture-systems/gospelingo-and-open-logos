@@ -218,12 +218,12 @@ class TestPages(unittest.TestCase):
         for needle in ('natural', 'stiff', 'wrong', 'C.recorder({ save: true', 'cannot receive audio', 'not open yet', 'No name is asked', 'will record your address'):
             self.assertIn(needle, CHECK, needle)
         self.assertIn('unreached nations', APP)
-        self.assertNotIn('Workshop', APP + CHECK + COMMON)  # the advanced study product is Open Logos in English; みことば工房 stays
-        self.assertIn('Open Logos', APP)
-        self.assertIn('みことば工房', APP)
-        ja = json.loads(read('frontends', 'i18n', 'ja.json'))['text']  # the not-affiliated line by the name is the site's own sentence, in both languages
-        line = 'Open Logos is not affiliated with Logos Bible Software or Faithlife. Logos (λόγος) is the Greek word for “word”.'
-        self.assertIn("notAff: ['%s', '%s']" % (line, ja[line]), APP)
+        self.assertNotIn('Workshop', APP + CHECK + COMMON)  # the advanced study product is Open Word in English, みんなのみことば in Japanese (2026-12-10)
+        self.assertIn('Open Word', APP)
+        self.assertIn('みんなのみことば', APP)
+        self.assertNotIn('Open Logos', APP)
+        self.assertNotIn('notAff', APP)  # the not-affiliated line moved to one plain line on the sources page (2026-12-10)
+        self.assertIn('聖書と福音の語学レッスン（無料）', APP)  # the Japanese subtitle under the name
         for src in (APP, CHECK):  # on a phone the site's Feedback button is in the flow on these pages, never over the lesson
             self.assertIn('html body .owsfb-btn { position: static;', src)
         self.assertIn('position: fixed', read('scripts', 'site_parts.py').split('FEEDBACK = ')[1].split('def feedback(')[0])  # the shared button is unchanged
