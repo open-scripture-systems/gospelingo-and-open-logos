@@ -620,7 +620,7 @@ def seo(folder, page_title, describe_en):
             '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="ja" href="%s?lang=ja">\n' % (url, url) +
             '<link rel="alternate" hreflang="x-default" href="%s">\n' % url +
             '<meta property="og:site_name" content="Open Scripture Systems">\n<meta property="og:locale" content="en_US">\n'
-            '<meta property="og:locale:alternate" content="ja_JP">\n'
+            '<meta property="og:locale:alternate" content="ja_JP">\n' +
             og_image_tags(folder) +
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' + videos +
             '<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J=' +
