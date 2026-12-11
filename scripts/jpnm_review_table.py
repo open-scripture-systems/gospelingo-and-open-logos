@@ -30,10 +30,10 @@ def jpnm(path):
             continue
         for f in re.findall(r"\\f \+ (.*?)\\f\*", line):
             f = re.sub(r"\\fr [\d:\-, ]+", "", f)
-            notes.setdefault((ch, v), []).append(re.sub(r"\\\w+\*?\s?", "", f).strip())
+            notes.setdefault((ch, v), []).append(re.sub(r"\\\+?\w+\*?\s?", "", f).strip())
         line = re.sub(r"\\f \+ .*?\\f\*\s?", "", line)
         line = re.sub(r"\\x \+ .*?\\x\*\s?", "", line)
-        line = re.sub(r"\\\w+\*?\s?", "", line)
+        line = re.sub(r"\\\+?\w+\*?\s?", "", line)
         out[(ch, v)] += line.strip()
     return out, notes
 

@@ -1,0 +1,2 @@
+{"book": "1PE", "chapter": 1, "verse": 7, "category": "mistranslation", "current": "称賛と栄光と誉れ", "better": "称賛と誉れと栄光", "reason": "The Byzantine text reads εις επαινον και τιμην και εις δοξαν (G1868 G5092 G1391), 'praise and honor and glory'; the order praise, glory, honor follows the critical text.", "confidence": "medium"}
+{"book": "1PE", "chapter": 1, "verse": 22, "category": "omission", "current": "心から熱く互いに愛し合いなさい。", "better": "清い心から熱く互いに愛し合いなさい。", "reason": "εκ καθαρας καρδιας (G2513 G2588), 'from a pure heart': καθαρας is untranslated.", "confidence": "medium"}

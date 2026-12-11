@@ -1,0 +1,2 @@
+{"book": "2PE", "chapter": 1, "verse": 1, "category": "name-number", "current": "イエス・キリストのしもべであり使徒であるシモン・ペテロから", "better": "イエス・キリストのしもべであり使徒であるシメオン・ペテロから", "reason": "GRK reads συμεων (G4826), Symeon, not σιμων (G4613), Simon.", "confidence": "medium"}
+{"book": "2PE", "chapter": 1, "verse": 3, "category": "addition", "current": "ご自身の栄光と徳によって", "better": "栄光と徳によって", "reason": "The Byzantine text reads δια δοξης και αρετης (G1223 G1391 G703), 'through glory and virtue'; ご自身の renders the critical ιδια (G2398), absent in GRK.", "confidence": "medium"}
