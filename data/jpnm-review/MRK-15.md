@@ -285,4 +285,4 @@ WEB: He bought a linen cloth, and taking him down, wound him in the linen cloth 
 GRK: η 3588 {T-NSF} δε 1161 {CONJ} μαρια 3137 {N-NSF} η 3588 {T-NSF} μαγδαληνη 3094 {N-NSF} και 2532 {CONJ} μαρια 3137 {N-NSF} ιωση 2500 {N-GSM} εθεωρουν 2334 {V-IAI-3P} που 4225 {ADV} τιθεται 5087 {V-PPI-3S}
 JPNM: マグダラのマリアとヨセの母マリアは、イエスが納められた場所を見ていた。
 KOUGO: マグダラのマリヤとヨセの母マリヤとは、イエスが納められた場所を見とどけた。
-WEB: Mary Magdalene and Mary the mother of Joses, saw where he was laid.
+WEB: Mary Magdalene and Mary the mother of Joses saw where he was laid.

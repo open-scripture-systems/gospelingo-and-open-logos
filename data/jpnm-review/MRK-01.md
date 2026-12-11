@@ -8,7 +8,7 @@ WEB: The beginning of the Good News of Jesus Christ, the Son of God.
 
 ## MRK 1:2
 GRK: ως 5613 {ADV} γεγραπται 1125 {V-RPI-3S} εν 1722 {PREP} τοις 3588 {T-DPM} προφηταις 4396 {N-DPM} ιδου 3708 {V-2AMM-2S} εγω 1473 {P-1NS} αποστελλω 649 {V-PAI-1S} τον 3588 {T-ASM} αγγελον 32 {N-ASM} μου 1473 {P-1GS} προ 4253 {PREP} προσωπου 4383 {N-GSN} σου 4771 {P-2GS} ος 3739 {R-NSM} κατασκευασει 2680 {V-FAI-3S} την 3588 {T-ASF} οδον 3598 {N-ASF} σου 4771 {P-2GS} εμπροσθεν 1715 {PREP} σου 4771 {P-2GS}
-JPNM: 預言者たちの書に、こう書かれている。「見よ、わたしはあなたの前に使者を遣わす。彼はあなたの道を整える。
+JPNM: 預言者たちの書に、こう書かれている。「見よ、わたしはあなたの前に使者を遣わす。彼はあなたの前に、あなたの道を整える。
 JPNM-NOTE: 「見よ」はギリシャ語の「ἰδοὺ」に由来し、「見る、注意を向ける、観察する、目を留める」という意味で、しばしば間投詞として用いられる。
 KOUGO: 預言者イザヤの書に、「見よ、わたしは使をあなたの先につかわし、あなたの道を整えさせるであろう。
 WEB: As it is written in the prophets, “Behold, I send my messenger before your face, who will prepare your way before you:
@@ -65,7 +65,8 @@ WEB: Immediately coming up from the water, he saw the heavens parting and the Sp
 
 ## MRK 1:11
 GRK: και 2532 {CONJ} φωνη 5456 {N-NSF} εγενετο 1096 {V-2ADI-3S} εκ 1537 {PREP} των 3588 {T-GPM} ουρανων 3772 {N-GPM} συ 4771 {P-2NS} ει 1510 {V-PAI-2S} ο 3588 {T-NSM} υιος 5207 {N-NSM} μου 1473 {P-1GS} ο 3588 {T-NSM} αγαπητος 27 {A-NSM} εν 1722 {PREP} ω 3739 {R-DSM} ευδοκησα 2106 {V-AAI-1S}
-JPNM: すると天から声がした。「あなたはわたしの愛する子。わたしはあなたを喜びとする。」
+JPNM: すると天から声がした。「 あなたはわたしの愛する子、わたしの喜びとする者である。」
+JPNM-NOTE: NU本文では「わたしはあなたを喜ぶ」となっている。
 KOUGO: すると天から声があった、「あなたはわたしの愛する子、わたしの心にかなう者である」。
 WEB: A voice came out of the sky, “You are my beloved Son, in whom I am well pleased.”
 
@@ -137,7 +138,8 @@ WEB: They were astonished at his teaching, for he taught them as having authorit
 
 ## MRK 1:23
 GRK: και 2532 {CONJ} ην 1510 {V-IAI-3S} εν 1722 {PREP} τη 3588 {T-DSF} συναγωγη 4864 {N-DSF} αυτων 846 {P-GPM} ανθρωπος 444 {N-NSM} εν 1722 {PREP} πνευματι 4151 {N-DSN} ακαθαρτω 169 {A-DSN} και 2532 {CONJ} ανεκραξεν 349 {V-AAI-3S}
-JPNM: ちょうどその時、会堂に汚れた霊につかれた男がいて、叫んだ。
+JPNM: 彼らの会堂に汚れた霊につかれた男がいて、叫んだ。
+JPNM-NOTE: NU本文は「すぐに」を加えている。
 KOUGO: ちょうどその時、けがれた霊につかれた者が会堂にいて、叫んで言った、
 WEB: Immediately there was in their synagogue a man with an unclean spirit, and he cried out,
 

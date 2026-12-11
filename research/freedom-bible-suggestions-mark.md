@@ -2,7 +2,7 @@
 
 **AI helped draft every row below. Each row needs a person to check it against the Greek before anything is sent to eBible.org.**
 
-- Translation under review: jpnm (Japanese Freedom Bible, public domain, ebible.org/jpnm, source files dated 2026-08-19).
+- Translation under review: jpnm (Japanese Freedom Bible, public domain, ebible.org/jpnm, source files dated 2026-11-25).
 - Master text: Greek Byzantine text (Robinson-Pierpont 2018, public domain). Numbers like G2112 are Strong's numbers.
 - Cross-check only: 口語訳 1955.
 - Format per row is the one eBible's editor asked for: translation, book, chapter, verse, current reading, better reading. A one-line reason and a confidence follow.
@@ -10,16 +10,13 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 109 (high 31, medium 70, check-with-a-native-reader 8). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16.
+Rows: 106 (high 30, medium 68, check-with-a-native-reader 8). Chapters covered: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16.
 
 ## Mark 1
 
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
-| jpnm | Mark | 1 | 2 | 彼はあなたの道を整える。 | 彼はあなたの前に、あなたの道を整える。 | εμπροσθεν σου (G1715 G4771) at the end of the verse in the Byzantine text is untranslated. | high |
 | jpnm | Mark | 1 | 5 | エルサレムの人々がみな、ヨハネのもとに出て来た。そして自分たちの罪を告白し | エルサレムの人々が、ヨハネのもとに出て来た。そしてみな、自分たちの罪を告白し | In the Byzantine text παντες (G3956) follows εβαπτιζοντο (G907) and modifies those baptized, not those who came out; jpnm follows the critical word order. | medium |
-| jpnm | Mark | 1 | 11 | あなたはわたしの愛する子。わたしはあなたを喜びとする。 | あなたはわたしの愛する子、わたしの喜びとする者である。 | Byzantine reads εν ω ευδοκησα (G1722 G3739 G2106), in whom I am well pleased, a relative clause. jpnm follows the critical reading εν σοι. WEB agrees with the Byzantine reading here. | medium |
-| jpnm | Mark | 1 | 23 | ちょうどその時、会堂に | 彼らの会堂に; or, if ευθυς (G2112) stays, as in the WEB: すぐに、彼らの会堂に | The Byzantine text (RP) has no ευθυς (G2112) here and has αυτων (G846), their synagogue. Note: WEB has Immediately here, so ask the editor which he wants. If ευθυς stays, render it すぐに: jpnm uses すぐ for G2112 in 41 of the 42 Byzantine verses in Mark that have it, and ちょうどその時 means just at that moment (Kentaro, native reader, 11-11). | medium |
 | jpnm | Mark | 1 | 27 | 権威を伴う新しい教えではないか。この方が命じると、汚れた霊たちさえ従う。 | この新しい教えは何だ。この方は権威をもって汚れた霊たちにさえ命じ、彼らは従う。 | Byzantine reads τις η διδαχη η καινη αυτη οτι κατ εξουσιαν (G5101 G1322 G2537 G3754 G1849): a question, then with authority modifying επιτασσει (G2004). jpnm follows the critical text. WEB agrees with the Byzantine reading here. | medium |
 | jpnm | Mark | 1 | 38 | ほかの近くの町々へ行こう。 | 近くの町々へ行こう。 | The Byzantine text (RP) has no αλλαχου, only εις τας εχομενας κωμοπολεις (G2192 G2969). Note: WEB has elsewhere here, so ask the editor which he wants. | medium |
 | jpnm | Mark | 1 | 41 | 清くなりなさい。」と言われた。 | 清くなりなさい」と言われた。 | Punctuation: a full stop before the closing quote followed by と is inconsistent with 1:25 and 1:37 in the same chapter; the Greek θελω καθαρισθητι (G2309 G2511) is unaffected. | check-with-a-native-reader |
