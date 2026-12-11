@@ -105,10 +105,20 @@ MOTION_JS = """<script>
 """
 # English, Japanese and larger text in the top right corner of every page (design/components.md, "Header controls").
 # The language buttons say where they go (data-lang); the build's language script and text-size script run them.
+# The languages of the site, in the order of the menu: (code, name in its own language, short label on the globe button).
+# A language is one more entry here, plus its strings file (frontends/i18n/<code>.json) and the build's language script.
+LANGS = [('en', 'English', 'EN'), ('ja', '日本語', '日本語')]
+GLOBE = ('<svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" '
+         'stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 '
+         '2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg>')
 CONTROLS = ('<div class="owsctl" data-ows-controls role="group" aria-label="Language and text size">'
-            '<span class="owsseg" role="group" aria-label="Language / 言語">'
-            '<button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>'
-            '<button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span>'
+            '<div class="owslang" data-ows-control="lang" translate="no">'
+            '<button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="Language: English / 言語">'
+            + GLOBE + '<span class="owsglobe-cur">EN</span></button>'
+            '<ul class="owslang-menu" id="owslang-menu" hidden>'
+            + ''.join('<li><button type="button" class="owslang-btn" data-lang="%s" lang="%s" aria-pressed="%s">%s</button></li>'
+                      % (c, c, 'true' if c == 'en' else 'false', name) for c, name, _ in LANGS) +
+            '</ul></div>'
             '<button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false">'
             '<span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div>')
 CONTROLS_CSS = """<style>
@@ -116,17 +126,30 @@ CONTROLS_CSS = """<style>
 .a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .a2bar-home { grid-template-columns: minmax(0, 1fr); }
 .owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--gap-ctl); align-items: center; }
-.owsseg { display: inline-flex; }
+.owslang { position: relative; }
 /* drawn --ctl high (36 on phones), touch area --tap (the invisible edge of .ows-hit in design/components.css) */
-.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
-  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
-.owslang-btn::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
-.owsseg .owslang-btn:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); border-right-width: 1px; }
-.owsseg .owslang-btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; border-left-width: 1px; }
+.owsglobe, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
+  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0;
+  border-radius: var(--r-pill); }
+.owsglobe::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.owsglobe-ic { display: block; flex: none; }
+.owsglobe[aria-expanded="true"] { background: var(--ink); color: var(--sheet); }
+/* the language menu: a list of the languages, each in its own language, under the globe; the current one filled with ink */
+.owslang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 4px; min-width: 11em;
+  background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 0 6px 20px var(--ows-shadow); }
+.owslang-menu[hidden] { display: none; }
+.owslang-menu:not([hidden]) { animation: ows-rise var(--motion-fast) ease both; }
+.owslang-btn { display: flex; align-items: center; width: 100%; min-height: var(--tap); padding: 0 var(--sp-3); margin: 0; border: 0; border-radius: var(--r-sm);
+  font: 600 15px/1.2 var(--font-ui); color: var(--ink); background: transparent; cursor: pointer; text-align: start; }
+.owslang-btn[lang="ja"] { font-family: var(--ja-sans); }
+.owslang-btn[aria-pressed="true"]::after { content: "\\2713"; margin-left: auto; padding-left: var(--sp-3); }
+@media (prefers-reduced-motion: reduce) { .owslang-menu:not([hidden]) { animation: none; } }
 .owsbig-btn { border-radius: var(--r-pill); }
-.owslang-btn:hover, .owsbig-btn:hover { background: var(--paper); }
-.owslang-btn[aria-pressed="true"], .owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
-.owslang-btn:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
+.owslang-btn:hover, .owsglobe:hover, .owsbig-btn:hover { background: var(--paper); }
+.owsglobe[aria-expanded="true"]:hover { background: var(--ink); }
+.owslang-btn[aria-pressed="true"] { background: var(--paper); }
+.owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.owslang-btn:focus-visible, .owsglobe:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
 .a2bar .owsctl span { color: inherit; }
 .owsbig-glyph { font-weight: 700; }
 .owsbig-btn[aria-pressed="true"] .owsbig-glyph::after { content: "−"; margin-left: 2px; }
@@ -292,7 +315,17 @@ KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（
 # for its "clearer letters" switch (both SIL Open Font License). Loaded like the Study Workspace loads its Urdu face below:
 # print, then all, so the stylesheet does not hold up the first paint, and the browser downloads a font file only when
 # Urdu in that face is on screen.
-URDU_FONTS = '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Noto+Naskh+Arabic&display=swap">\n'
+def urdu_fonts(home):
+    """The Urdu faces (Noto Nastaliq Urdu and Noto Naskh Arabic, SIL Open Font License), from the site's own copy."""
+    return '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="%sfonts/urdu.css">\n' % home
+
+
+def copy_fonts(site):
+    """The site's web fonts (frontends/fonts, made by scripts/fetch_fonts.py) to site/fonts/."""
+    out = os.path.join(site, 'fonts')
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    shutil.copytree(os.path.join(F, 'fonts'), out)
 HELD_VCARD = ['vcard.js', 'cards.json']  # the verse card for learners: not on the public site until approved (--with vcard)
 HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる). To hold the Freedom Bible back: ['jpnm']
 WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']
@@ -418,7 +451,7 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
         TOKENS_STYLE + COMPONENTS_STYLE + MOTION_STYLE + '<link rel="stylesheet" href="app.css">' +
         # the Urdu text's face (SIL Open Font License); the browser downloads it only when Urdu is on screen. Loaded like the
         # other web fonts (print, then all), so its stylesheet does not hold up the first paint.
-        ('\n<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">' if 'urd' in m['texts'] else ''))
+        ('\n' + urdu_fonts('../').rstrip('\n') if 'urd' in m['texts'] else ''))
     # The language choice is made before the notices so the draft notice below can be shown in the right language.
     rep('<div role="region" id="notices"', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<div role="region" id="notices"')
     if draft:

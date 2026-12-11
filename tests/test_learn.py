@@ -503,8 +503,8 @@ class TestSiteAudit(unittest.TestCase):
 
     def test_the_urdu_faces_load_only_for_urdu(self):
         build = read('scripts', 'build_site.py')
-        self.assertIn("""s = s.replace(mark, '<template id="ows-urdu-fonts">' + site_parts.URDU_FONTS + '</template>\\n' + mark)""", build)
-        self.assertNotIn("s = site_parts.URDU_FONTS + s", build)
+        self.assertIn("""s = s.replace(mark, '<template id="ows-urdu-fonts">' + site_parts.urdu_fonts('../' * (folder.count('/') + 1)) + '</template>\\n' + mark)""", build)
+        self.assertNotIn("s = site_parts.urdu_fonts", build)
         self.assertIn("if (UR && CODE === 'ur') { var uf = document.getElementById('ows-urdu-fonts');", APP)
         self.assertIn("if (CO.ur && (!only || only === 'ur')) { var uf = document.getElementById('ows-urdu-fonts');", CHECK)
 
@@ -819,8 +819,11 @@ class TestUrdu(unittest.TestCase):
         for needle in ("' lang=\"' + CODE + '\" dir=\"' + (RTL ? 'rtl' : 'ltr') + '\"'", "T('naskh')", "(rtl() ? ' dir=\"rtl\"' : '')", "notMade('speaking', 'speak')", "notMade('translating', 'trans')", "T('notMeasuredYet')"):
             self.assertIn(needle, APP, needle)
         self.assertNotIn("classList.add('lr-ur')", APP)  # the class of Urdu text is never put on the page itself: it would turn the whole page right to left
-        for needle in ('family=Noto+Nastaliq+Urdu', 'family=Noto+Naskh+Arabic', 'media="print"'):
-            self.assertIn(needle, site_parts.URDU_FONTS)  # loaded as the workspace loads its Urdu face, and only in a build with Urdu
+        self.assertIn('media="print"', site_parts.urdu_fonts('../'))  # loaded as the workspace loads its Urdu face, and only in a build with Urdu
+        self.assertIn('href="../fonts/urdu.css"', site_parts.urdu_fonts('../'))  # the site's own copy, so Google sees no visit
+        urdu = read('frontends', 'fonts', 'urdu.css')
+        for needle in ("font-family: 'Noto Nastaliq Urdu'", "font-family: 'Noto Naskh Arabic'"):
+            self.assertIn(needle, urdu)
         self.assertIn("if '\"urdu\":{' in s:", read('scripts', 'build_site.py'))
 
     def test_nothing_about_another_religion_and_no_person(self):

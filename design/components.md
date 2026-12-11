@@ -9,10 +9,13 @@ The build adds the header to every page; never copy it by hand. Markup (`site_pa
 
 ```html
 <div class="owsctl" data-ows-controls role="group" aria-label="Language and text size">
-  <span class="owsseg" role="group" aria-label="Language / 言語">
-    <button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>
-    <button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
-  </span>
+  <div class="owslang" data-ows-control="lang" translate="no">
+    <button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="Language: English / 言語">
+      <svg class="owsglobe-ic" aria-hidden="true">...</svg><span class="owsglobe-cur">EN</span></button>
+    <ul class="owslang-menu" id="owslang-menu" hidden>
+      <li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li>
+      <li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li>
+    </ul></div>
   <button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false">
     <span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button>
 </div>
@@ -20,8 +23,9 @@ The build adds the header to every page; never copy it by hand. Markup (`site_pa
 
 - Top right of the header on every page and every width. The lint fails a page without it.
 - Each button is at least 44 pixels square, has a visible 3 pixel focus ring, and states its state with `aria-pressed`.
-- The language script sets which language button is pressed; the text-size script sets the label (Larger text, Normal
-  text) and the Japanese layer translates it.
+- The globe opens the list of languages (`site_parts.LANGS`), each in its own language; the language script marks the
+  current one, names the globe for screen readers, and moves focus into the list and back. The text-size script sets
+  the label (Larger text, Normal text) and the Japanese layer translates it. `translate="no"` keeps the language names.
 
 ## Reading page
 
