@@ -120,6 +120,10 @@ time out); the Hebrew lexicon uses a compact encoding for that reason.
 
 - `python3 -m unittest discover -s tests`: 92 tests, counts checked against STEPBible TAGNT and TAHOT.
 - Every page was checked at 375 px and in dark mode, and with axe (WCAG 2 A and AA): 0 violations on 2026-11-07.
+- How we build, and what every pull request answers: [docs/REDEMPTIVE-DESIGN.md](docs/REDEMPTIVE-DESIGN.md) (serve the
+  person, rest without shame, true words, data stewardship, accessibility). `tests/test_redemptive_design.py` checks the
+  parts a script can: no streak or guilt copy, no notification prompts, no trackers or outside scripts, alt text, and
+  reduced motion.
 
 ## The public site, one navigation, and links that never die
 
