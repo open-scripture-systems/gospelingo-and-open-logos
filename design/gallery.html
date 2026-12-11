@@ -229,8 +229,8 @@
   <p>Press and hold a button or a choice: it gives a little. Below, a tile rises as it moves when you press it, and the bar grows. Further down any page, each section rises once as it comes into view. With less motion asked for in the device settings, none of this moves.</p>
   <div class="ows-row"><button type="button" class="ows-btn" id="g-grow">Grow the bar</button></div>
   <div class="ows-progress" aria-hidden="true"><span id="g-bar" style="width: 20%"></span></div>
-  <div class="ows-tiles ows-tiles-answer" id="g-ans" aria-label="Your answer"></div>
-  <div class="ows-tiles" id="g-pool"><button type="button" class="ows-tile">In the beginning</button><button type="button" class="ows-tile">was</button><button type="button" class="ows-tile">the Word</button></div>
+  <div class="ows-tiles ows-tiles-answer" id="g-ans" role="group" aria-label="Your answer"></div>
+  <div class="ows-tiles" id="g-pool" role="group" aria-label="Words"><button type="button" class="ows-tile">In the beginning</button><button type="button" class="ows-tile">was</button><button type="button" class="ows-tile">the Word</button></div>
   <script>
   (function () {
     var bar = document.getElementById('g-bar'), a = document.getElementById('g-ans'), p = document.getElementById('g-pool');
