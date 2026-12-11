@@ -40,7 +40,7 @@ def main():
     text = [
         "# Freedom Bible (jpnm) suggestions: all books",
         "",
-        "**AI helped draft every row. Each row needs a person to check it against the Greek before anything is sent to eBible.org.**",
+        "**Each row needs a person to check it against the Greek before anything is sent to eBible.org.**",
         "",
         "How the review works: [freedom-bible-review-howto.md](freedom-bible-review-howto.md). Master text: Robinson-Pierpont 2018 (Byzantine).",
         "Rows marked check-with-a-native-reader are about Japanese wording where the Greek texts agree; a native reader should look at those first.",
