@@ -1,0 +1,61 @@
+ref	strong	lang	form	en	script_check	reader	note
+Jhn.1.1	G2316	zh	上帝	God	cc-cedict	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.1	G3056	zh	道	Word	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.2	G2316	zh	上帝	God	cc-cedict	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.3	G3761	zh	不是	nothing	not confirmed	wrong; K20 M4 Pro (a language model), not a person	οὐδὲ ἕν is 没有一样; 不是 is the second negative of 没有一样不是, not the word for it
+Jhn.1.3	G3956	zh	万物	all things	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Jhn.3.16	G1325	zh	赐给	He gave	macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Jhn.3.16	G25	zh	爱	loved	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Jhn.3.16	G622	zh	灭亡	shall not perish	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Jhn.3.17	G5207	zh	儿子	His Son	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Jhn.3.17	G649	zh	差	send	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.18	G1325	zh	交给	has been given	macula-cherith	ok; K20 M4 Pro (a language model), not a person	ἐδόθη, has been given: 交给
+Mat.28.18	G4334	zh	上前	came to	not confirmed	ok; K20 M4 Pro (a language model), not a person	προσελθών, came to: 上前
+Mat.28.19	G3686	zh	名	name	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.19	G4198	zh	去	go and	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.19	G5207	zh	子	Son	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.19	G907	zh	施洗	baptizing	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.20	G1321	zh	教导	and teaching	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.10	G1093	zh	地上	earth	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.10	G2307	zh	旨意	will	macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.10	G932	zh	国度	kingdom	macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.11	G1325	zh	赐给	Give	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.11	G4594	zh	今天	this day	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.12	G3781	zh	得罪	debtors	not confirmed	ok; K20 M4 Pro (a language model), not a person	debtors rendered as 得罪我们的人; 得罪 is the head of that phrase
+Mat.6.12	G863	zh	饶恕	forgive | have forgiven	cc-cedict	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.13	G3986	zh	诱惑	temptation	not confirmed	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.13	G4190	zh	那恶者	evil one	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.9	G3962	zh	父	Father	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G166	zh	永生	is eternal	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G2316	zh	上帝	of God	cc-cedict	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G2424	zh	耶稣	Jesus	cc-cedict macula-cherith	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.2	G2316	ur	خُدا	God	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.2	G746	ur	اِبتدا	the beginning	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.3	G3761	ur	نہیں	nothing	not confirmed	partial; K20 M4 Pro (a language model), not a person	نہیں carries the negative of کویٔی بھی چیز اَیسی نہیں; the whole phrase renders οὐδὲ ἕν
+Jhn.1.3	G5565	ur	بغیر	without	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.4	G5457	ur	نُور	light	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Jhn.1.5	G5457	ur	نُور	Light	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Jhn.3.16	G3439	ur	اِکلوتا	one and only	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Jhn.3.16	G3956	ur	کویٔی	everyone	not confirmed	ok; K20 M4 Pro (a language model), not a person	πᾶς ὁ πιστεύων as جو کویٔی, whoever
+Jhn.3.16	G4100	ur	ایمان	believes	not confirmed	partial; K20 M4 Pro (a language model), not a person	believes is ایمان لایٔے; ایمان is its noun part
+Jhn.3.17	G2919	ur	سزا	condemn	not confirmed	partial; K20 M4 Pro (a language model), not a person	condemn is سزا دے; سزا is its noun part
+Jhn.3.17	G649	ur	بھیجا	send	not confirmed	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.18	G1325	ur	دیا	has been given	not confirmed	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.18	G2424	ur	یِسوعؔ	Jesus	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.19	G3962	ur	باپ	Father	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.19	G40	ur	پاک	Holy	not confirmed	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.19	G4151	ur	رُوح	Spirit	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.19	G4198	ur	جاؤ	go and	not confirmed	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.20	G2400	ur	دیکھو	surely	not confirmed	ok; K20 M4 Pro (a language model), not a person	ἰδού: دیکھو
+Mat.28.20	G3956	ur	سبھی | ہمیشہ	all | always	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Mat.28.20	G4930	ur	آخِر	end	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.10	G1093	ur	زمین	earth	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.12	G3783	ur	قُصُورواروں	debts	not confirmed	wrong; K20 M4 Pro (a language model), not a person	قُصُورواروں is debtors (G3781); debts (G3783) is قُصُوروں: the two are swapped
+Mat.6.13	G3986	ur	آزمائش	temptation	not confirmed	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.13	G4190	ur	شریر	evil one	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Mat.6.9	G3962	ur	باپ	Father	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G2222	ur	زندگی	life	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G2316	ur	خُدا	of God	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G266	ur	گُناہ	of sin	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G2962	ur	خُداوؔند	Lord	wiktionary	ok; K20 M4 Pro (a language model), not a person	
+Rom.6.23	G3800	ur	مزدُوری	wages	not confirmed	ok; K20 M4 Pro (a language model), not a person	
