@@ -1,0 +1,251 @@
+{
+ "_readme": [
+  "MACHINE DRAFT. NO CHINESE READER HAS SEEN ANY OF THIS FILE.",
+  "Mandarin Chinese Reading unit 1 of the learning app (frontends/learn), John 3:16 to 17. Made to be read by scripts/learn_pack.py in the same way as urdu-unit1.json. Every screen made from it must say that it is a draft and that no Chinese reader has checked it.",
+  "What is NOT in this file: the Bible text. The verses are in text-cmn.json: the Chinese Union Version of 1919 (public domain) as Wikisource gives it, with the characters changed to simplified ones by OpenCC and the 1919 comma mark written as today's comma; no word is changed. This file points at the characters of a verse by number, so nothing of the verses is typed here and nothing can be mistyped.",
+  "The token rule (\"tokens\": \"chars\"): a token is ONE Chinese character. Every punctuation mark and every space (the edition prints a wide space before the word for God) is attached to the END of the character before it. An opening quote mark, and anything between it and the next character, is attached to the START of the character after it (so is the wide space at the start of John 3:16). So the number of tokens of a verse is the number of Chinese characters in it: 30 in John 3:16 and 28 in John 3:17. Numbers in \"at\" count tokens from 1, and both ends are included.",
+  "What IS in this file, all of it made by a computer and unchecked: where each verse is cut into pieces (a count of tokens for each piece) and the English meaning of each piece; the pinyin line (one syllable for each token, in order); the word list with English meanings; the lessons; the short notes on Chinese writing (the only Chinese characters typed here are the single characters of those notes, the tone-mark samples and the Chinese sentence in draft_note).",
+  "The numbers fit the simplified edition only. The traditional edition in text-cmn.json prints a two-character word for God, so its tokens are numbered differently.",
+  "Pinyin: made with pypinyin 0.55.0 (MIT) and then changed by the computer in four places (see 'roman'). The tones of 一 and 不 are written as they are said in the sentence. No reader has checked any of it.",
+  "Every item made from this file gets the state in 'state' below (draft) and a 'Help check this' link in the app.",
+  "Safety (binding): no name, initial, town or church of any helper or checker goes into this file, its history or any page made from it. Nothing here is about any other religion, and nothing may be added that is."
+ ],
+ "state": "draft",
+ "text": "cmn",
+ "source": "zhwikisource-cuv1919",
+ "tokens": "chars",
+ "language": {
+  "code": "zh",
+  "name": {"en": "Mandarin Chinese", "ja": "中国語（普通話）", "own": "中文"},
+  "listener": {"en": "a Chinese speaker", "ja": "中国語を話す人"},
+  "direction": "ltr",
+  "speech": "zh-CN"
+ },
+ "draft_note": {
+  "en": "This course is a machine draft. No native Chinese speaker has checked it yet, and corrections are welcome.",
+  "ja": "このコースは機械による下書きです。中国語を母語とする人の確認はまだ受けていません。訂正を歓迎します。",
+  "own": "本课程是机器生成的初稿，尚未经过中文母语者校对，欢迎指正。"
+ },
+ "bible": {
+  "id": "cuv",
+  "version": "Chinese Union Version (1919)",
+  "year": "1919",
+  "note": {"en": "The classic Protestant Chinese Bible, in the public domain. Its style is older than everyday speech.", "ja": "プロテスタント教会で長く読まれてきた中国語聖書で、パブリックドメインです。文体は日常の話しことばより古いものです。"},
+  "others": {"en": "Newer Chinese Bibles, and the 1988 edition of this one with new punctuation, are not used here. Traditional characters show the 1919 text as Wikisource prints it.", "ja": "新しい中国語聖書と、この聖書の1988年の新標点版は、ここでは使っていません。繁体字では、ウィキソースの1919年の本文をそのまま表示します。"},
+  "changes": {"en": "Changes made here, which are ours and not the translators': for simplified characters the text is changed from traditional with OpenCC and the comma mark of 1919 is written as today's comma (in traditional characters it is shown as Wikisource prints it), the verse is cut into pieces, a word is left blank in some exercises, a footnote is left out, and a line of pinyin is shown beside the text. No word is changed.", "ja": "ここで加えた変更（翻訳者ではなく私たちによるもの）：簡体字ではOpenCC で繁体字から変え、1919年の読点を今の読点で書き（繁体字ではウィキソースのとおりに表示）、節を区切りに分け、一部の練習でことばを空欄にし、脚注を省き、ピンインの行を本文のそばに表示しています。ことばは変えていません。"}
+ },
+ "roman": {
+  "name": {"en": "Hanyu Pinyin", "ja": "ピンイン（漢語拼音）"},
+  "note": {"en": "Pinyin is the standard way to write Mandarin sounds in Latin letters. The pinyin here was made with pypinyin (MIT licence) and adjusted in a few places.", "ja": "ピンインは、中国語（普通話）の音をラテン文字で書く標準の方法です。ここのピンインは pypinyin（MIT ライセンス）で作り、いくつかの所を調整したものです。"},
+  "rules": [
+   {"en": "Every syllable has a tone, and the tone is part of the word. The mark sits on a vowel. First tone (ā): high and level. Second tone (á): rising, like asking \"what?\". Third tone (ǎ): low, dipping. Fourth tone (à): falling sharply, like a firm \"no\".", "ja": "どの音節にも声調があり、声調はことばの一部です。しるしは母音の上に付きます。第一声（ā）：高く平らに。第二声（á）：上がる（「え？」と聞き返す感じ）。第三声（ǎ）：低く抑える。第四声（à）：一気に下がる。"},
+   {"en": "A syllable with no mark has the neutral tone: short and light (de, men, zi).", "ja": "しるしのない音節は軽声です。短く軽く発音します（de, men, zi）。"},
+   {"en": "一 (yī) and 不 (bù) change tone before a fourth tone. Here they are written as they are said: yí qiè, bú zhì, bú shì.", "ja": "一（yī）と 不（bù）は、第四声の前で声調が変わります。ここでは実際の発音どおりに書いています：yí qiè, bú zhì, bú shì。"},
+   {"en": "q is like ch in \"cheese\" and x is like sh in \"she\", both with the tongue flat behind the lower teeth. j is like j in \"jeep\", said the same way.", "ja": "q は「チ」、x は「シ」に近い音で、どちらも舌先を下の歯の裏に付けて平らにします。j は「ジ」に近い音で、同じ舌の形です。"},
+   {"en": "zh, ch and sh are said with the tongue curled back: zh is like j in \"judge\". r is said in the same place.", "ja": "zh, ch, sh は舌を後ろにそらせて発音します。zh は英語 judge の j に近い音です。r も同じ位置で発音します。"},
+   {"en": "c is ts, as in \"cats\" (cì). z is dz (zǐ, zuì). After z, c, s, zh, ch, sh and r, the letter i is only a buzz that holds the consonant, not \"ee\".", "ja": "c は「ツ」の子音（cì）、z は「ヅ」に近い音です（zǐ, zuì）。z, c, s, zh, ch, sh, r の後ろの i は「イ」ではなく、子音をそのまま伸ばした音です。"},
+   {"en": "ü is \"ee\" said with rounded lips. After j, q, x and y it is written u without the dots (ju, qu, xu, yu). It does not occur in these two verses.", "ja": "ü は、唇を丸めて「イ」と言う音です。j, q, x, y の後ろでは点を付けずに u と書きます（ju, qu, xu, yu）。この二つの節には出てきません。"},
+   {"en": "One syllable is written for each character, in lower case, with a space between syllables.", "ja": "一つの漢字に一つの音節を、小文字で、音節の間を空けて書いています。"}
+  ]
+ },
+ "scripts": [
+  {"id": "roman", "name": {"en": "Pinyin first", "ja": "まずピンイン"}, "note": {"en": "Latin letters with tone marks, with the Chinese characters shown small above.", "ja": "声調のしるしが付いたラテン文字で読みます。漢字を上に小さく表示します。"}},
+  {"id": "hanzi", "name": {"en": "Simplified characters", "ja": "漢字（簡体字）"}, "note": {"en": "Simplified characters, as used in mainland China, with pinyin one tap away.", "ja": "中国大陸で使われる簡体字で読みます。ピンインはボタン一つで表示できます。"}}, {"id": "hant", "name": {"en": "Traditional characters", "ja": "漢字（繁体字）"}, "note": {"en": "Traditional characters, as the 1919 Bible was printed and as used in Taiwan and Hong Kong, with pinyin one tap away.", "ja": "1919年の聖書と同じ、台湾や香港で使われる繁体字で読みます。ピンインはボタン一つで表示できます。"}}
+ ],
+ "unit": {"en": "God so loved the world: John 3:16 to 17", "ja": "神は世を愛された：ヨハネ3:16から17"},
+ "verses": [
+  {
+   "ref": "Jhn.3.16",
+   "reference": {"en": "John 3:16", "ja": "ヨハネによる福音書 3:16"},
+   "roman": "shén ài shì rén shèn zhì jiāng tā de dú shēng zǐ cì gěi tā men jiào yí qiè xìn tā de bú zhì miè wáng fǎn dé yǒng shēng",
+   "pieces": [
+    [4, "God loved the people of the world,"],
+    [2, "so much that"],
+    [6, "his only Son (the one given)"],
+    [4, "he gave to them,"],
+    [6, "so that all who believe in him"],
+    [4, "would not come to perish,"],
+    [4, "but instead receive eternal life."]
+   ]
+  },
+  {
+   "ref": "Jhn.3.17",
+   "reference": {"en": "John 3:17", "ja": "ヨハネによる福音書 3:17"},
+   "roman": "yīn wèi shén chāi tā de ér zi jiàng shì bú shì yào dìng shì rén de zuì nǎi shì yào jiào shì rén yīn tā dé jiù",
+   "pieces": [
+    [2, "For"],
+    [6, "God sent his Son"],
+    [2, "down into the world,"],
+    [3, "not in order to"],
+    [5, "judge the people of the world guilty,"],
+    [3, "but rather in order to"],
+    [7, "let the people of the world be saved through him."]
+   ]
+  }
+ ],
+ "words": [
+  {"id": "shen", "at": ["Jhn.3.17", 3, 3], "meaning": "God"},
+  {"id": "shiren", "at": ["Jhn.3.17", 15, 16], "meaning": "the people of the world"},
+  {"id": "dushengzi", "at": ["Jhn.3.16", 10, 12], "meaning": "only Son (the one and only born son)", "avoid": ["erzi"]},
+  {"id": "erzi", "at": ["Jhn.3.17", 7, 8], "meaning": "son", "avoid": ["dushengzi"]},
+  {"id": "ta", "at": ["Jhn.3.16", 8, 8], "meaning": "he, him"},
+  {"id": "de", "at": ["Jhn.3.16", 9, 9], "meaning": "marks belonging, like 's (no English word)"},
+  {"id": "bu", "at": ["Jhn.3.16", 23, 23], "meaning": "not"},
+  {"id": "shi", "at": ["Jhn.3.17", 12, 12], "meaning": "is, to be"},
+  {"id": "jiao", "at": ["Jhn.3.16", 17, 17], "meaning": "to cause, to let (here: so that)"},
+  {"id": "xin", "at": ["Jhn.3.16", 20, 20], "meaning": "believe"},
+  {"id": "yongsheng", "at": ["Jhn.3.16", 29, 30], "meaning": "eternal life"},
+  {"id": "yiqie", "at": ["Jhn.3.16", 18, 19], "meaning": "all, everyone"},
+  {"id": "ai", "at": ["Jhn.3.16", 2, 2], "meaning": "love"},
+  {"id": "ci", "at": ["Jhn.3.16", 13, 13], "meaning": "gave as a gift, granted"},
+  {"id": "miewang", "at": ["Jhn.3.16", 25, 26], "meaning": "perish, be destroyed"},
+  {"id": "chai", "at": ["Jhn.3.17", 4, 4], "meaning": "sent (on a task)"},
+  {"id": "zui", "at": ["Jhn.3.17", 18, 18], "meaning": "sin, guilt"},
+  {"id": "dejiu", "at": ["Jhn.3.17", 27, 28], "meaning": "be saved"}
+ ],
+ "lessons": [
+  {
+   "id": "zh-r1", "verse": "Jhn.3.16",
+   "title": {"en": "God and the world", "ja": "神と世"},
+   "why": {"en": "Two words of the verse, three characters, and the first two tones.", "ja": "この節の二つのことば、三つの漢字、そして最初の二つの声調。"},
+   "words": ["shen", "shiren"],
+   "do": ["script", "meet", "meaning", "say", "listen"],
+   "script": {
+    "points": [
+     {"en": "Chinese has no alphabet. One character is one syllable, and most characters carry a meaning of their own.", "ja": "中国語にはアルファベットがありません。一つの漢字が一つの音節で、ほとんどの漢字はそれだけで意味を持ちます。"},
+     {"en": "There are no spaces between words. A word is one, two or three characters, and the reader finds where it ends.", "ja": "ことばの間に空白はありません。一つのことばは一字から三字で、切れ目は読む人が見つけます。"},
+     {"en": "The tone is part of the word. The same sound with another tone is another word.", "ja": "声調はことばの一部です。同じ音でも声調が違えば別のことばになります。"}
+    ],
+    "letters": [
+     {"letter": "神", "name": "shén", "sound": {"en": "God. Second tone: the voice rises.", "ja": "神。第二声：声が上がります。"}},
+     {"letter": "世", "name": "shì", "sound": {"en": "world, age. Fourth tone: the voice falls. sh with the tongue curled back.", "ja": "世、時代。第四声：声が下がります。sh は舌を後ろにそらせます。"}},
+     {"letter": "人", "name": "rén", "sound": {"en": "person, people. Second tone.", "ja": "人。第二声。"}}
+    ],
+    "marks": [
+     {"mark": "á", "name": "second tone", "sound": {"en": "rising, like asking \"what?\"", "ja": "上がる（「え？」と聞き返す感じ）"}, "example": ["Jhn.3.17", 3, 3]},
+     {"mark": "à", "name": "fourth tone", "sound": {"en": "falling sharply, like a firm \"no\"", "ja": "一気に下がる"}, "example": ["Jhn.3.17", 15, 15]}
+    ]
+   }
+  },
+  {
+   "id": "zh-r2", "verse": "Jhn.3.16",
+   "title": {"en": "The Son", "ja": "御子"},
+   "why": {"en": "Two words for son that share one character, and the other two tones.", "ja": "同じ漢字を持つ「子」の二つのことばと、残りの二つの声調。"},
+   "words": ["dushengzi", "erzi", "ta"],
+   "do": ["script", "meet", "meaning", "say", "listen"],
+   "script": {
+    "points": [
+     {"en": "Words are built from characters. 独 (only, alone; 獨 in traditional characters), 生 (born) and 子 (son) together make \"only Son\".", "ja": "ことばは漢字を組み合わせて作ります。独（繁体字では獨。ただ一つ）、生（生まれる）、子（子）を合わせると「ひとり子」になります。"},
+     {"en": "The same character can be said with a full tone in one word and lightly in another: 子 is zǐ in the first word and a light zi in the second.", "ja": "同じ漢字でも、あることばでは声調をはっきり付け、別のことばでは軽く発音することがあります。子 は一つ目のことばでは zǐ、二つ目では軽い zi です。"}
+    ],
+    "letters": [
+     {"letter": "子", "name": "zǐ", "sound": {"en": "son, child. z is dz, and the i is only a buzz. Third tone.", "ja": "子。z は「ヅ」に近い音で、i は子音を伸ばすだけです。第三声。"}},
+     {"letter": "生", "name": "shēng", "sound": {"en": "to be born, life. First tone.", "ja": "生まれる、いのち。第一声。"}},
+     {"letter": "独", "name": "dú", "sound": {"en": "only, alone. Second tone.", "ja": "ただ一つ、ひとり。第二声。"}},
+     {"letter": "他", "name": "tā", "sound": {"en": "he, him. First tone.", "ja": "彼。第一声。"}}
+    ],
+    "marks": [
+     {"mark": "ā", "name": "first tone", "sound": {"en": "high and level", "ja": "高く平らに"}, "example": ["Jhn.3.16", 8, 8]},
+     {"mark": "ǎ", "name": "third tone", "sound": {"en": "low, dipping", "ja": "低く抑える"}, "example": ["Jhn.3.16", 12, 12]}
+    ]
+   }
+  },
+  {
+   "id": "zh-r3", "verse": "Jhn.3.16",
+   "title": {"en": "The little words that hold it together", "ja": "文をつなぐ小さなことば"},
+   "why": {"en": "Four small words of one character each. Chinese words never change their form, so these do much of the work.", "ja": "一字ずつの小さなことばが四つ。中国語のことばは形が変わらないので、こうしたことばが大事な働きをします。"},
+   "words": ["de", "bu", "shi", "jiao"],
+   "do": ["script", "meet", "gapwords", "listen"],
+   "script": {
+    "points": [
+     {"en": "One idea of grammar: a Chinese word has one form. There are no endings for past, plural or person. Small words and word order show who did what.", "ja": "文法のポイントを一つ：中国語のことばの形は一つです。過去・複数・人称を表す語尾はありません。小さなことばと語順が「だれが何をしたか」を示します。"},
+     {"en": "的 comes after the owner: 他的 is \"his\". It has no tone mark because it is said short and light (the neutral tone).", "ja": "的 は持ち主の後ろに置きます。他的 は「彼の」です。短く軽く発音する（軽声）ので、声調のしるしがありません。"},
+     {"en": "不 is bù by itself. Before a fourth tone it is said bú, as in this verse.", "ja": "不 は単独では bù です。第四声の前では bú と発音します。この節でもそうです。"}
+    ],
+    "letters": [
+     {"letter": "的", "name": "de", "sound": {"en": "marks belonging. Neutral tone: short and light.", "ja": "持ち主を表します。軽声：短く軽く。"}},
+     {"letter": "不", "name": "bù", "sound": {"en": "not. Fourth tone, but bú before another fourth tone.", "ja": "〜ない。第四声。ただし第四声の前では bú。"}},
+     {"letter": "是", "name": "shì", "sound": {"en": "is, to be. Fourth tone.", "ja": "〜である。第四声。"}},
+     {"letter": "叫", "name": "jiào", "sound": {"en": "to call; here, to cause. j with the tongue flat behind the lower teeth. Fourth tone.", "ja": "呼ぶ。ここでは「〜させる」。j は舌先を下の歯の裏に付けます。第四声。"}}
+    ],
+    "marks": []
+   }
+  },
+  {
+   "id": "zh-r4", "verse": "Jhn.3.16",
+   "title": {"en": "Faith and life", "ja": "信仰といのち"},
+   "why": {"en": "Three words of the promise, then two pieces of the verse.", "ja": "約束の三つのことば、それから節の二つの区切り。"},
+   "words": ["xin", "yongsheng", "yiqie"],
+   "do": ["script", "meet", "meaning", "pieces"],
+   "pieces": [5, 7],
+   "script": {
+    "points": [
+     {"en": "x is like sh in \"she\", with the tongue flat behind the lower teeth. It is not the English x.", "ja": "x は「シ」に近い音で、舌先を下の歯の裏に付けて平らにします。英語の x の音ではありません。"},
+     {"en": "一 is yī by itself. Before a fourth tone it is said yí, as in 一切.", "ja": "一 は単独では yī です。第四声の前では yí と発音します（一切）。"}
+    ],
+    "letters": [
+     {"letter": "信", "name": "xìn", "sound": {"en": "to believe, to trust. Fourth tone.", "ja": "信じる。第四声。"}},
+     {"letter": "永", "name": "yǒng", "sound": {"en": "forever. Third tone.", "ja": "永遠に。第三声。"}},
+     {"letter": "一", "name": "yī", "sound": {"en": "one. First tone, but yí before a fourth tone.", "ja": "一。第一声。ただし第四声の前では yí。"}}
+    ],
+    "marks": []
+   }
+  },
+  {
+   "id": "zh-r5", "verse": "Jhn.3.16",
+   "title": {"en": "Love, perish, gave", "ja": "愛・滅び・与えた"},
+   "why": {"en": "Three words of the first half of the verse, then its first four pieces.", "ja": "節の前半の三つのことば、それから最初の四つの区切り。"},
+   "words": ["ai", "ci", "miewang"],
+   "do": ["script", "meet", "pieces", "meaning"],
+   "pieces": [1, 2, 3, 4],
+   "script": {
+    "points": [
+     {"en": "c is ts, as in \"cats\". It is never k or s.", "ja": "c は「ツ」の子音です。k や s の音にはなりません。"},
+     {"en": "Many words are two characters that mean nearly the same thing: 灭 (to put out, destroy; 滅 in traditional characters) and 亡 (to die, be lost) together are \"perish\".", "ja": "意味の近い漢字を二つ重ねたことばがたくさんあります。灭（繁体字では滅。消す、滅ぼす）と 亡（死ぬ、失われる）で「滅びる」になります。"}
+    ],
+    "letters": [
+     {"letter": "爱", "name": "ài", "sound": {"en": "to love. Fourth tone.", "ja": "愛する。第四声。"}},
+     {"letter": "赐", "name": "cì", "sound": {"en": "to give as a gift, to grant. c is ts, and the i is only a buzz. Fourth tone.", "ja": "賜る、与える。c は「ツ」の子音で、i は子音を伸ばすだけです。第四声。"}},
+     {"letter": "灭", "name": "miè", "sound": {"en": "to put out, to destroy. Fourth tone.", "ja": "消す、滅ぼす。第四声。"}},
+     {"letter": "亡", "name": "wáng", "sound": {"en": "to die, to be lost. Second tone.", "ja": "死ぬ、失われる。第二声。"}}
+    ],
+    "marks": []
+   }
+  },
+  {
+   "id": "zh-r6", "verse": "Jhn.3.16",
+   "title": {"en": "Build John 3:16", "ja": "ヨハネ3:16を組み立てる"},
+   "why": {"en": "Put the seven pieces in order.", "ja": "七つの区切りを正しい順に並べます。"},
+   "words": [],
+   "do": ["build", "gap", "listenpiece"]
+  },
+  {
+   "id": "zh-r7", "verse": "Jhn.3.17",
+   "title": {"en": "Why the Son came: John 3:17", "ja": "御子が来られた理由：ヨハネ3:17"},
+   "why": {"en": "The next verse, mostly in words you know, and three new ones.", "ja": "次の節。ほとんどが知っていることばで、新しいことばは三つです。"},
+   "words": ["chai", "zui", "dejiu"],
+   "do": ["script", "meet", "pieces", "say"],
+   "pieces": [1, 2, 3, 4, 5, 6, 7],
+   "script": {
+    "points": [
+     {"en": "Some characters have more than one reading. This one is chāi when it means to send someone on a task, and it has other readings in other words. The pinyin line shows which one is meant.", "ja": "読み方が二つ以上ある漢字があります。この字は「人を遣わす」という意味のときは chāi と読み、ほかのことばでは別の読み方をします。どの読み方かはピンインの行でわかります。"}
+    ],
+    "letters": [
+     {"letter": "差", "name": "chāi", "sound": {"en": "to send on a task. ch with the tongue curled back. First tone.", "ja": "遣わす。ch は舌を後ろにそらせます。第一声。"}},
+     {"letter": "罪", "name": "zuì", "sound": {"en": "sin, guilt. z is dz. Fourth tone.", "ja": "罪。z は「ヅ」に近い音です。第四声。"}},
+     {"letter": "救", "name": "jiù", "sound": {"en": "to save, to rescue. Fourth tone.", "ja": "救う。第四声。"}}
+    ],
+    "marks": [],
+    "example": ["Jhn.3.17", 4, 4]
+   }
+  },
+  {
+   "id": "zh-r8", "verse": "Jhn.3.16",
+   "title": {"en": "Read it aloud", "ja": "声に出して読む"},
+   "why": {"en": "All of John 3:16, aloud, and your own voice played back.", "ja": "ヨハネ3:16の全体を声に出して読み、自分の声を聞き直します。"},
+   "words": [],
+   "do": ["aloud"],
+   "pray": {"en": "Thank God, in your own words, that he gave his only Son. Then pray for one Chinese-speaking friend by name.", "ja": "ひとり子をお与えになった神に、自分の言葉で感謝しましょう。それから、中国語を話す友だち一人の名前を挙げて祈りましょう。"}
+  }
+ ]
+}

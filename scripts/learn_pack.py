@@ -62,9 +62,17 @@ JPNM_CARDS = os.path.join(ROOT, 'frontends', 'learn', 'cards-jpnm.json')
 SHOW_KOUGO = False
 KOUGO_OFF = {'en': '口語訳 (Kougo-yaku, 1955): coming back once its readings are checked against the printed edition.',
              'ja': '口語訳（1955年）：読みがなを紙の版と照らし合わせたあとで、また使えるようにします。'}
-# Courses whose Bible text is public domain and kept beside the unit (text-<id>.json): Spanish and Mandarin Chinese, each a
-# machine draft until a native speaker has checked it.
-OPEN_UNITS = [os.path.join(ROOT, 'frontends', 'learn', n) for n in ('spanish-unit1.json', 'chinese-unit1.json')]
+# Courses whose Bible text is kept beside the unit (text-<id>.json): Spanish and Mandarin Chinese, each a machine draft until
+# a native speaker has checked it. Since 2026-12-10 they use modern open Bibles: Spanish the Palabra de Dios para ti
+# (text-spa-pdt.json, CC BY 4.0) and Chinese the Open Chinese Contemporary Bible of Biblica (text-cmn-ccb.json, CC BY-SA 4.0,
+# simplified and traditional editions). The public-domain units before them stay as fallbacks, each with its own cuts:
+# spanish-unit1-rv1909.json on the Reina-Valera 1909 (text-spa.json) and chinese-unit1-cuv1919.json on the Chinese Union
+# Version of 1919 (text-cmn.json). To switch back, set OPEN_FALLBACK to True (one line); the credits on the sources page,
+# NOTICE.md and SOURCES.md then need the same switch.
+OPEN_FALLBACK = False
+OPEN_UNITS = [os.path.join(ROOT, 'frontends', 'learn', n) for n in
+              (('spanish-unit1-rv1909.json', 'chinese-unit1-cuv1919.json') if OPEN_FALLBACK else ('spanish-unit1.json', 'chinese-unit1.json'))]
+OPEN_LICENCES = {'Public domain': None, 'CC BY 4.0': '/licenses/by/4.0/', 'CC BY-SA 4.0': '/licenses/by-sa/4.0/'}  # the deed's path at Creative Commons
 OPEN_CHANGES = {'en': 'Shown here cut into pieces, with a say-it line.', 'ja': 'ここでは区切りに分け、発音の行を添えています。'}
 SPEAKING_PACKS = {'es': os.path.join(ROOT, 'lessons', 'gospel-spanish', 'pack.json')}  # a course's Speaking lessons, where a lesson pack exists (a draft)
 SAFETY = ('ur', 'zh')
@@ -367,9 +375,11 @@ def script_course(U, text_of, short, full, licence, licence_url, alt_of=None):
 
 
 def open_course(unit, text=None):
-    """A course whose Bible text is a small file in this folder (text-<id>.json): only the verses of its lessons, from a
-    public-domain edition (eBible.org for Spanish; the 1919 Chinese Union Version on Wikisource for Chinese, where the
-    file says what was changed), with where it came from and its licence. None when a file is missing."""
+    """A course whose Bible text is a small file in this folder (text-<id>.json): only the verses of its lessons, with where
+    they came from, the licence and what was changed. Since 2026-12-10: the Palabra de Dios para ti (eBible.org, CC BY 4.0)
+    for Spanish and the Open Chinese Contemporary Bible (eBible.org, CC BY-SA 4.0, a simplified and a traditional edition)
+    for Chinese; the public-domain fallbacks are the Reina-Valera 1909 (eBible.org) and the 1919 Chinese Union Version
+    (Wikisource). None when a file is missing."""
     if not os.path.exists(unit):
         return None
     U = lesson_pack.load(unit)
@@ -378,11 +388,19 @@ def open_course(unit, text=None):
         print('learn_pack: %s is missing, so %s is left out of this build.' % (os.path.relpath(text, ROOT), U['language']['name']['en']), file=sys.stderr)
         return None
     X = lesson_pack.load(text)
-    assert X['licence'] == 'Public domain' and X['source_url'].split('/')[2] in ('ebible.org', 'zh.wikisource.org') and U['source'] in (X.get('ebible_id'), X.get('source_id')), unit
+    assert X['licence'] in OPEN_LICENCES and X['source_url'].split('/')[2] in ('ebible.org', 'zh.wikisource.org') and U['source'] in (X.get('ebible_id'), X.get('source_id')), unit
     U['bible'].setdefault('changes', OPEN_CHANGES)
-    short = {'en': X['credit']['en'].replace(', public domain', ''), 'ja': X['credit']['ja'].replace('、パブリックドメイン', '')}  # the licence is the link beside it
+    if X['licence'] == 'Public domain':
+        short = {'en': X['credit']['en'].replace(', public domain', ''), 'ja': X['credit']['ja'].replace('、パブリックドメイン', '')}  # the licence is the link beside it
+        url = '../sources/'
+    else:  # an open licence: the short credit from the file, the licence linked to its deed, the copyright notice in full
+        short, url = X['short'], X['licence_url']
+        assert url.split('/')[2] == 'creativecommons.org' and url.endswith(OPEN_LICENCES[X['licence']]) and X['copyright_url'].split('/')[2] == 'ebible.org', text
+        if 'Biblica, Inc.' in X['credit']['en']:  # Biblica's terms: name it, list the changes, the original-work line, the same licence
+            assert X['licence'].startswith('CC BY-SA') and all('Biblica' in short[k] for k in short), text
+            assert X['attribution'] in X['credit']['en'] and all(X['attribution'] in U['bible']['changes'][k] for k in ('en', 'ja')), text
     trad = (X.get('traditional') or {}).get('verses') if any(sc['id'] == 'hant' for sc in U['scripts']) else None
-    return script_course(U, lambda ref: X['verses'][ref], short, X['credit'], X['licence'], '../sources/', alt_of=(lambda ref: trad[ref]) if trad else None)
+    return script_course(U, lambda ref: X['verses'][ref], short, X['credit'], X['licence'], url, alt_of=(lambda ref: trad[ref]) if trad else None)
 
 
 # English for Japanese speakers (Kentaro, 2026-12-10: "Learn English from Japanese in the Gospel"): the Japanese course's

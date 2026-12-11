@@ -1,0 +1,45 @@
+{
+ "id": "cmn-ccb",
+ "ebible_id": "cmncbs",
+ "name": {
+  "en": "Open Chinese Contemporary Bible (当代译本)",
+  "ja": "当代訳聖書（オープン版）",
+  "own": "圣经当代译本开放资源"
+ },
+ "licence": "CC BY-SA 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "copyright_url": "https://ebible.org/cmncbs/copr.htm",
+ "licence_text": "This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA. Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.” Notice of copyright must appear on the title or copyright page of the work as follows: Biblica® 圣经当代译本™开放资源 版权所有©1979, 2005, 2007, 2011, 2022 Biblica, Inc. Biblica® Open Chinese Contemporary Bible™ (Simplified Script) Copyright © 1979, 2005, 2007, 2011, 2022 by Biblica, Inc. “Biblica”是国际圣经协会在美国专利和商标局注册的商标。获得授权使用。 “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. You must also make your derivative work available under the same license (CC BY-SA).",
+ "copyright": "Biblica® 圣经当代译本™开放资源 版权所有©1979, 2005, 2007, 2011, 2022 Biblica, Inc. Biblica® Open Chinese Contemporary Bible™ (Simplified Script) Copyright © 1979, 2005, 2007, 2011, 2022 by Biblica, Inc. “Biblica”是国际圣经协会在美国专利和商标局注册的商标。获得授权使用。 “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
+ "attribution": "The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.",
+ "source_url": "https://ebible.org/Scriptures/cmncbs_usfm.zip",
+ "source_file": "49-JHNcmncbs.usfm",
+ "source_date": "2025-05-01",
+ "retrieved": "2026-12-10",
+ "credit": {
+  "en": "Biblica® Open Chinese Contemporary Bible™ (Simplified Script) Copyright © 1979, 2005, 2007, 2011, 2022 by Biblica, Inc. Biblica® Open Chinese Contemporary Bible™ (Traditional Script) Copyright © 1979, 2005, 2007, 2012, 2023 by Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible. From eBible.org (cmncbs, cmncbt)",
+  "ja": "Biblica® 圣经当代译本™开放资源 版权所有©1979, 2005, 2007, 2011, 2022 Biblica, Inc. Biblica® 聖經，當代譯本™開放資源 版權所有©1979, 2005, 2007, 2012, 2023 Biblica, Inc. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible. eBible.org（cmncbs、cmncbt）より"
+ },
+ "short": {
+  "en": "Open Chinese Contemporary Bible, © Biblica, Inc., eBible.org",
+  "ja": "当代訳聖書（オープン版）、© Biblica, Inc.、eBible.org"
+ },
+ "verses": {
+  "Jhn.3.16": "“因为上帝爱世人，甚至将祂独一的儿子赐给他们，叫一切信祂的人不致灭亡，反得永生。",
+  "Jhn.3.17": "上帝差祂的儿子到世上来，不是要定世人的罪，而是要借着祂的儿子拯救世人。"
+ },
+ "traditional": {
+  "ebible_id": "cmncbt",
+  "copyright_url": "https://ebible.org/cmncbt/copr.htm",
+  "source_url": "https://ebible.org/Scriptures/cmncbt_usfm.zip",
+  "source_file": "49-JHNcmncbt.usfm",
+  "source_date": "2025-05-01",
+  "copyright": "Biblica® 聖經，當代譯本™開放資源 版權所有©1979, 2005, 2007, 2012, 2023 Biblica, Inc. Biblica® Open Chinese Contemporary Bible™ (Traditional Script) Copyright © 1979, 2005, 2007, 2012, 2023 by Biblica, Inc. “Biblica” 是國際聖經協會在美國專利和商標局注冊的商標。獲得授權使用。 “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
+  "note": "the traditional-script edition of the same translation, as eBible.org gives it, unchanged",
+  "verses": {
+   "Jhn.3.16": "「因為上帝愛世人，甚至將祂獨一的兒子賜給他們，叫一切信祂的人不致滅亡，反得永生。",
+   "Jhn.3.17": "上帝差祂的兒子到世上來，不是要定世人的罪，而是要藉著祂的兒子拯救世人。"
+  }
+ },
+ "changes": "The simplified verses are the simplified-script edition (cmncbs) and the traditional verses the traditional-script edition (cmncbt), each as its USFM file gives them; no character is changed and nothing is converted. The app cuts each verse into pieces, leaves a word blank in some exercises and shows a line of pinyin beside the text. These changes are ours, and Biblica does not necessarily endorse them. What we publish from it is shared under the same licence, CC BY-SA 4.0."
+}

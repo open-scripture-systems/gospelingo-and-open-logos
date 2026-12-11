@@ -145,41 +145,51 @@ from Google Fonts and are not kept by the worker: offline, a device that has nev
 Arabic-script font, which is readable but not Nastaliq. The offline check ran the Japanese lesson; an offline walk with
 Urdu chosen was not run.
 
-## Spanish and Mandarin Chinese Reading unit 1 (added 2026-12-09, machine drafts)
+## Spanish and Mandarin Chinese Reading unit 1 (added 2026-12-09, machine drafts; new Bible texts 2026-12-10)
 
 **Nothing in either unit has been seen by a native speaker.** They are machine drafts (`spanish-unit1.json`, `chinese-unit1.json`),
-in the shape of the Urdu unit, and every screen says so in English or Japanese and in the course's own language. The review page
-for each is `/learn/check/?course=es` and `/learn/check/?course=zh`. The Bible text is not typed: John 3:16-17 was taken
-from a public-domain text (`text-spa.json`: Reina-Valera 1909 from eBible.org, unchanged; `text-cmn.json`: the Chinese Union
-Version of 1919 from Chinese Wikisource, changed to simplified characters by OpenCC, with the 1919 comma written as today's
-comma and no word changed), with the address and the licence recorded in each file and in NOTICE.md.
+in the shape of the Urdu unit. The review page for each is `/learn/check/?course=es` and `/learn/check/?course=zh`. The Bible
+text is not typed: John 3:16-17 is read from the source file of an openly licensed modern Bible, with the address, the
+licence and the changes recorded in each text file and in NOTICE.md:
+
+- Spanish: the Palabra de Dios para ti (`text-spa-pdt.json`, eBible.org spapddpt, copyright 2020 Asociacion Biblica
+  Latinoamericana, CC BY 4.0, https://ebible.org/spapddpt/copr.htm). The USFM markup is taken off (red letters, Strong's
+  numbers, the italics of the added word su in 3:17); no word is changed.
+- Chinese: the Open Chinese Contemporary Bible of Biblica (`text-cmn-ccb.json`, eBible.org cmncbs for simplified and cmncbt
+  for traditional characters, CC BY-SA 4.0, https://ebible.org/cmncbs/copr.htm). Each script is its own edition as
+  published; nothing is converted.
+
+**Fallbacks.** Until 2026-12-10 the units used public-domain texts: the Reina-Valera 1909 (`text-spa.json`) and the Chinese
+Union Version of 1919 (`text-cmn.json`, simplified by OpenCC from Wikisource). Both stay, each with its own unit and cuts
+(`spanish-unit1-rv1909.json`, `chinese-unit1-cuv1919.json`). To switch back, set `OPEN_FALLBACK = True` in
+`scripts/learn_pack.py` and say so on the sources page, in NOTICE.md and in SOURCES.md. A learner's progress on words whose id
+changed between the two (Spanish dio, perezca, sino, juzgar, en; Chinese 上帝, 独一, 给, 拯救) starts again.
 
 Spanish, for a native speaker to check first:
 
-- **The say-it line** (dyos, moon-doh, ee-hoh, oo-nee-heh-nee-toh ...): a rough aid for an English speaker, Latin American
-  sounds, no stress marked. It is not a standard spelling.
-- **The 1909 wording is older than everyday Spanish**: á with an accent, mas for pero, "de tal manera", "todo aquel que".
-  The notes say so; whether the explanations are right needs a reader.
-- **Meanings**: unigénito as "only (one and only, only-begotten)", se pierda as "be lost, perish", sea salvo as "be saved",
-  condene as "condemn (in the form used after para que)".
-- **The spelling notes** (c and z, ll, j and g, h, r, the stress rule), and the Spanish sentence of the draft note.
+- **The say-it line** (dyos, moon-doh, ee-hoh, oo-nee-heh-nee-toh, peh-rehs-kah, hoos-gahr ...): a rough aid for an English
+  speaker, Latin American sounds, no stress marked. It is not a standard spelling.
+- **Meanings**: Unigénito as "one and only (only-begotten)", perezca as "perish (in the form used after para que)", sino as
+  "but (rather), after a no", juzgar as "to judge", sea salvo as "be saved".
+- **The notes**: that dio is one beat, that sino follows a no, and that this Bible writes Él, Hijo and Unigénito with capitals
+  because they speak of God and his Son.
+- **The spelling notes** (c and z, ll, j and g, h, r, the stress rule).
 - **The voice** is the device's Spanish voice (asked for as es-MX); most devices have one.
 
 Mandarin Chinese, for a native reader to check first:
 
-- **Pinyin**: made with pypinyin, then four readings changed by hand: 差 as chāi, 子 in 独生子 as zǐ, 一 in 一切 as yí and
-  不 in 不致 as bú (written as spoken, not as in a dictionary). 因为 is yīn wèi, 儿子 is ér zi.
-- **Where the verses are cut** (甚至 | 将他的独生子 | 赐给他们; 不是要 | 定世人的罪 | 乃是要) and the English of 将, 叫 and 不致.
-- **The edition**: since 2026-12-09 the text is the 1919 wording from Wikisource (神 edition, a wide space before 神; "不至灭亡",
-  where the 1988 edition with new punctuation reads "不致灭亡"). The first build used eBible.org's file, which turned out to be
-  the 1988 edition, whose public-domain status is disputed; it is no longer used. The simplified characters were made by a
-  computer (OpenCC) from Wikisource's traditional text, and the commas are today's, not those of 1919: a reader should check
-  that the conversion left every character right (为, 赐, 独, 灭, 儿). Since 2026-12-10 a learner can pick traditional characters,
-  which show Wikisource's text as printed (1919 commas); the script cards show each letter in the chosen script.
+- **Pinyin**: written from the standard reading of each character and compared with pypinyin 0.55.0, which agrees on every
+  syllable except 一切 (yí here, yī there), 不致 (bú here, bù there) and 差 (chāi here, chà there). Readings to confirm: 差 as chāi, 一 in 一切 as yí, 不 in 不致 and 不是 as bú
+  (written as spoken), 一 in 独一 as yī, 子 in 儿子 as light zi, 着 in 借着 as zhe, 上 in 世上 as shàng, 来 in 到世上来 as lái.
+- **Where the verses are cut** (因为上帝爱世人 | 甚至 | 将祂独一的儿子 | 赐给他们; 不是要 | 定世人的罪 | 而是要 | 借着祂的儿子) and the
+  English of 将, 叫 and 定...罪 (given as "condemn").
+- **祂**: this edition writes 祂 for "he" when it means God. The notes say so; a reader should say whether that is how to explain it.
+- **The quotation mark**: the edition opens a quotation at the start of John 3:16 (“, 「 in traditional) that closes later in
+  the chapter. It is shown as printed, kept on the first character.
 - **A token is one character**, with the mark after it kept on it, so a blank in "fill the gap" takes its comma with it.
 - **The safety note** of the verifier page is shown for Chinese items too, as for Urdu.
 
-**A second opinion on the meanings, from the UBS dictionaries** (2026-12-09). The United Bible Societies' Dictionary of New
+**A second opinion on the meanings, from the UBS dictionaries** (2026-12-09, made on the fallback texts; not redone for the new texts, so dio, perezca, juzgar, 上帝, 独一 and 拯救 were not compared). The United Bible Societies' Dictionary of New
 Testament Greek has Spanish and Chinese editions under CC BY-SA 4.0 (github.com/ubsicap/ubs-open-license). For the thirteen
 Greek words behind the main words of John 3:16-17 its Spanish and simplified Chinese glosses were read beside the units
 (none of those senses is flagged as machine-made). They agree with the words the two Bibles use and with the English
@@ -190,7 +200,7 @@ enviar / 差遣 for 差, salvar / 拯救 for sea salvo and 得救. Two places to
 gives "único" beside "unigénito". Nothing from the dictionaries is copied into the units or shown to learners.
 
 **Spanish Speaking lesson 1** (six phrases: a greeting, "Soy cristiano", two gentle questions, an offer to pray) comes from
-the draft lesson pack `lessons/gospel-spanish/pack.json`. The phrases and its note on usted and on how "cristiano" is heard
+the draft lesson pack `lessons/gospel-spanish/pack.json`. Its verse, John 3:16, is the Palabra de Dios para ti since 2026-12-10. The phrases and its note on usted and on how "cristiano" is heard
 were written with a computer's help and no Spanish speaker has checked them. It has no say-it line and no conversation yet.
 
 Left out of both, on purpose: Translating, and Speaking for Chinese (each says "not made yet"), notes on what a listener hears, recorded
