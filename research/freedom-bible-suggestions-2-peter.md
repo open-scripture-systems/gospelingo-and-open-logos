@@ -23,7 +23,7 @@ Rows: 8 (high 3, medium 5, check-with-a-native-reader 0). Chapters covered: 1, 2
 
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
-| jpnm | 2 Peter | 2 | 4 | 暗闇の穴に引き渡されました | 暗闇の鎖に引き渡されました | The Byzantine text reads σειραις ζοφου (G4577 G2217), 'chains of darkness'; 穴 renders the critical σιροις, 'pits'. | high |
+| jpnm | 2 Peter | 2 | 4 | 暗闇の穴に引き渡されました | 暗闇の鎖に引き渡されました | The Byzantine text reads σειραις ζοφου (G4577 G2217), 'chains of darkness'; 穴 renders σιροις, 'pits', read by Westcott-Hort, Tregelles and the Tyndale House GNT; NA28 reads σειραις like the Byzantine text (TAGNT edition tags). | high |
 | jpnm | 2 Peter | 2 | 15 | ベオルの子バラム | ボソルの子バラム | The Byzantine text reads του βοσορ (G1007), Bosor; ベオル follows the critical βεωρ, absent in GRK. | medium |
 | jpnm | 2 Peter | 2 | 18 | まさに逃れつつある人々 | 本当に逃れた人々 | The Byzantine text reads οντως αποφυγοντας (G3689 G668, aorist), 'who had truly escaped'; the progressive 逃れつつある follows the critical present αποφευγοντας. | medium |
 

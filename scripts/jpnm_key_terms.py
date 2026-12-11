@@ -1,27 +1,73 @@
 #!/usr/bin/env python3
-"""List verses where a key Greek term appears but the usual jpnm rendering does not.
-Run: python3 -I scripts/jpnm_key_terms.py MRK
+"""Count how jpnm renders key Greek terms across the NT review tables.
+
+For each Strong's number below, every verse whose GRK line has that number is checked for the listed
+Japanese renderings. A rendering used in only a few verses, or in one book only, is a key-term
+question for the translator. Writes research/freedom-bible-key-terms.md.
+Run: python3 -I scripts/jpnm_key_terms.py
 """
-import re, sys, pathlib
-REV = pathlib.Path(__file__).resolve().parent.parent / "data" / "jpnm-review"
-# (label, Strong's numbers that must all be in the verse, accepted Japanese renderings)
-TERMS = [("kingdom of God", ["932", "2316"], ["神の国", "神の王国", "神の御国"]),
-         ("Son of Man", ["5207", "444"], ["人の子"]),
-         ("kyrios", ["2962"], ["主"]),
-         ("aletheia", ["225"], ["真理", "真実", "まこと", "本当"]),
-         ("agape/agapao", ["25"], ["愛"]), ("agape", ["26"], ["愛"]), ("phileo", ["5368"], ["愛", "好", "口づけ", "接吻"]),
-         ("euangelion", ["2098"], ["福音"]), ("hamartia", ["266"], ["罪"]),
-         ("pisteuo", ["4100"], ["信じ", "信頼", "任せ", "信用"]), ("pistis", ["4102"], ["信仰", "信頼"]),
-         ("mathetes", ["3101"], ["弟子"]), ("basileia", ["932"], ["国", "王国", "御国", "王権", "王位"]),
-         ("pneuma", ["4151"], ["霊"]), ("soterizo", ["4982"], ["救", "癒", "治", "いや", "助"]),
-         ("zoe aionios", ["2222", "166"], ["永遠のいのち", "永遠の命"]), ("logos", ["3056"], ["言葉", "ことば", "言", "話", "こと", "勘定", "理由", "うわさ"])]
-for book in sys.argv[1:] or ["MRK"]:
-    for p in sorted(REV.glob(book + "-*.md")):
-        ref = g = None
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.startswith("## "): ref = line[3:]
-            elif line.startswith("GRK: "): g = set(re.findall(r" (\d+) \{", line))
-            elif line.startswith("JPNM: "):
-                for label, nums, ok in TERMS:
-                    if all(n in g for n in nums) and not any(o in line for o in ok):
-                        print(ref, "|", label, "|", line[6:])
+import collections, glob, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TABLES = ROOT / "data" / "jpnm-review"
+OUT = ROOT / "research" / "freedom-bible-key-terms.md"
+TERMS = [
+    ("1577", "εκκλησια", ["教会", "集会", "会衆", "集まり"]),
+    ("5330", "φαρισαιος", ["パリサイ", "ファリサイ"]),
+    ("2411", "ιερον", ["神殿", "宮"]),
+    ("3485", "ναος", ["神殿", "聖所", "宮"]),
+    ("32", "αγγελος", ["御使い", "天使", "使い"]),
+    ("1122", "γραμματευς", ["律法学者", "書記"]),
+    ("5547", "χριστος", ["キリスト", "メシア"]),
+    ("4074", "πετρος", ["ペテロ", "ペトロ"]),
+]
+
+
+def verses():
+    for f in sorted(TABLES.glob("*-*.md")):
+        for sec in f.read_text(encoding="utf-8").split("\n## ")[1:]:
+            lines = sec.split("\n")
+            grk = next((l for l in lines if l.startswith("GRK:")), "")
+            jp = next((l for l in lines if l.startswith("JPNM:")), "")
+            if grk and jp:
+                yield lines[0], set(re.findall(r" (\d+) \{", grk)), jp[6:]
+
+
+def main():
+    data = list(verses())
+    out = ["# Freedom Bible (jpnm): key-term renderings across the New Testament", "",
+           "Built by scripts/jpnm_key_terms.py from the review tables in data/jpnm-review/. Each line counts the verses",
+           "whose Greek has the term and whose jpnm text has the rendering. A rare rendering is listed with its verses;",
+           "some are right on purpose (a town assembly is not a church), so each needs a person's judgment.", ""]
+    for num, greek, opts in TERMS:
+        hits, refs = collections.Counter(), collections.defaultdict(list)
+        for ref, nums, jp in data:
+            if num in nums:
+                for o in opts:
+                    text = jp
+                    for longer in opts:
+                        if longer != o and o in longer:
+                            text = text.replace(longer, "")
+                    if o in text:
+                        hits[o] += 1
+                        refs[o].append(ref)
+        if not hits:
+            continue
+        out.append("## %s (G%s)" % (greek, num))
+        out.append("")
+        top = hits.most_common(1)[0][1]
+        for o, n in hits.most_common():
+            line = "- %s: %d" % (o, n)
+            if n < top and n <= 12:
+                books = sorted({r.split()[0] for r in refs[o]})
+                line += " (%s)" % ", ".join(refs[o])
+                if len(books) == 1 and n > 2:
+                    line += ", all in " + books[0]
+            out.append(line)
+        out.append("")
+    OUT.write_text("\n".join(out), encoding="utf-8")
+    print("terms", len(TERMS))
+
+
+if __name__ == "__main__":
+    main()

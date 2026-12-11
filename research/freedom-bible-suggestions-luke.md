@@ -10,7 +10,7 @@
 - Scope: only omissions, additions, mistranslations, names and numbers, key-term consistency, and typos. No style preferences.
 - Per-verse tables used for the review: `data/jpnm-review/`. Built by `scripts/jpnm_review_table.py`; this file by `scripts/jpnm_suggestions.py`.
 
-Rows: 40 (high 17, medium 23, check-with-a-native-reader 0). Chapters covered: 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24.
+Rows: 41 (high 17, medium 24, check-with-a-native-reader 0). Chapters covered: 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24.
 
 ## Luke 1
 
@@ -152,6 +152,7 @@ Rows: 40 (high 17, medium 23, check-with-a-native-reader 0). Chapters covered: 1
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
 | jpnm | Luke | 22 | 18 | 私は今から後、ぶどうの実からできたものを決して飲まない。 | 私はぶどうの実からできたものを決して飲まない。 | The Byzantine text reads ου μη πιω απο του γενηματος (G3364 G4095 G575 G1081) with no απο του νυν (G575 G3568); 'from now on' follows the critical text. | high |
+| jpnm | Luke | 22 | 62 | そして外へ出て、激しく泣いた。 | そしてペテロは外へ出て、激しく泣いた。 | The Byzantine text reads εξελθων εξω ο πετρος (G4074), naming Peter; the critical text has no ο πετρος, and jpnm follows it. | medium |
 
 ## Luke 23
 

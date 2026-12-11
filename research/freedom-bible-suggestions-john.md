@@ -121,7 +121,7 @@ Rows: 69 (high 24, medium 42, check-with-a-native-reader 3). Chapters covered: 1
 | Translation | Book | Chapter | Verse | Current reading | Better reading | Reason (Greek, Strong's) | Confidence |
 |---|---|---|---|---|---|---|---|
 | jpnm | John | 13 | 2 | 夕食の最中、 | 夕食の時、 | The Byzantine text has the aorist δειπνου γενομενου (G1173 G1096), 'supper having come'; 最中 'in the middle of' renders the critical present γινομενου. | medium |
-| jpnm | John | 13 | 24 | 合図をして、「だれのことを言っておられるのか、尋ねてくれ」と言った。 | 合図をして、だれのことを言っておられるのか尋ねるように促した。 | The Byzantine text has νευει ... πυθεσθαι τις αν ειη περι ου λεγει (G3506 G4441), 'beckoned to him to inquire who it might be'; the direct speech with と言った follows the critical reading και λεγει αυτω ειπε. | high |
+| jpnm | John | 13 | 24 | 合図をして、「だれのことを言っておられるのか、尋ねてくれ」と言った。 | 合図をして、だれのことを言っておられるのか尋ねるように促した。 | The Byzantine text has νευει ... πυθεσθαι τις αν ειη περι ου λεγει (G3506 G4441), 'beckoned to him to inquire who it might be'. The direct speech with と言った follows και λεγει αυτω ειπε, the Westcott-Hort and Tregelles reading; NA28 reads like the Byzantine text here (TAGNT edition tags). | high |
 | jpnm | John | 13 | 26 | シモン・イスカリオテの子ユダに与えられた。 | シモンの子ユダ・イスカリオテに与えられた。 | The Byzantine text has the dative ιουδα σιμωνος ισκαριωτη (G2455 G4613 G2469), so Iscariot names Judas, not Simon; Simon Iscariot follows the critical genitive ισκαριωτου, and it conflicts with verse 2. | high |
 
 ## John 14
