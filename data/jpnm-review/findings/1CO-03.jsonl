@@ -1,0 +1,1 @@
+{"book": "1CO", "chapter": 3, "verse": 5, "category": "addition", "current": "では、アポロとは何者ですか。パウロとは何者ですか。", "better": "では、パウロとは何者ですか。アポロとは何者ですか。", "reason": "The Byzantine text reads τις ουν εστιν παυλος τις δε απολλως (G3972 G625), naming Paul first; putting Apollos first follows the critical text.", "confidence": "medium"}

@@ -1,0 +1,2 @@
+{"book": "ROM", "chapter": 3, "verse": 7, "category": "mistranslation", "current": "しかし、私の偽りによって", "better": "というのは、私の偽りによって", "reason": "The Byzantine text reads ει γαρ (G1487 G1063) 'for if'; 'but' renders the critical ει δε (G1161).", "confidence": "medium"}
+{"book": "ROM", "chapter": 3, "verse": 28, "category": "omission", "current": "私たちは、人は律法の行いとは別に", "better": "ですから私たちは、人は律法の行いとは別に", "reason": "The Byzantine text reads λογιζομεθα ουν (G3049 G3767) 'therefore we conclude'; the inferential ουν (G3767) is not rendered.", "confidence": "medium"}
