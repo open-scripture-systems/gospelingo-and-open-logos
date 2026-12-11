@@ -1,0 +1,104 @@
+{
+ "_readme": "Answers a reader can pick for each question of this run on the review page (/learn/check/?set=osaka), taken from what the question itself names. The page adds \"not sure\" and \"something else\" to every list. sha is the first 8 hex digits of the sha1 of the question text: a question whose text changed has no options until this file is written again (mts/review_sets.py, tests/test_review_sets.py).",
+ "questions": {
+  "D1": {
+   "sha": "751941b1",
+   "options": [
+    "「ひとり子」",
+    "「神の子」",
+    "「子」"
+   ]
+  },
+  "D2": {
+   "sha": "8b67dd3e",
+   "options": [
+    "「神はこのように世の中を愛しはって」",
+    "「神はそれほど世の中を愛しはって」"
+   ]
+  },
+  "D3": {
+   "sha": "34feeabf",
+   "options": [
+    "押しつけるように聞こえる",
+    "押しつけるようには聞こえない"
+   ]
+  },
+  "D4": {
+   "sha": "279a755d",
+   "options": [
+    "「信じてる人がみんな、［人の子］にあって永遠のいのちを持つ」",
+    "「［人の子］を信じてる人がみんな、永遠のいのちを持つ」"
+   ]
+  },
+  "D5": {
+   "sha": "07cf7bbf",
+   "options": [
+    "意味がわかる",
+    "意味がわかりにくい"
+   ]
+  },
+  "D6": {
+   "sha": "621563b2",
+   "options": [
+    "SBL（ネストレ系）の本文",
+    "ビザンチン本文"
+   ]
+  },
+  "D7": {
+   "sha": "a7938429",
+   "options": [
+    "魚をさばくような意味に聞こえる",
+    "そうは聞こえない"
+   ]
+  },
+  "D8": {
+   "sha": "00ef8a88",
+   "options": [
+    "「もうさばかれてる。」で文を切る",
+    "「〜信じてへんからや」まで一つの文につなぐ"
+   ]
+  },
+  "D9": {
+   "sha": "6bc52362",
+   "options": [
+    "「〜されない」に聞こえる",
+    "「〜されることができない」に聞こえる"
+   ]
+  },
+  "D10": {
+   "sha": "b9a7b06a",
+   "options": [
+    "自然に言える",
+    "不自然に聞こえる"
+   ]
+  },
+  "D11": {
+   "sha": "acfc6fc3",
+   "options": [
+    "意味がわかる",
+    "意味がわかりにくい"
+   ]
+  },
+  "D12": {
+   "sha": "6763febf",
+   "options": [
+    "自然",
+    "不自然"
+   ]
+  },
+  "D13": {
+   "sha": "54d34cc0",
+   "options": [
+    "「〜やなくて」と言う",
+    "「〜やのうて」と言う"
+   ]
+  },
+  "D14": {
+   "sha": "e7d64c9e",
+   "options": [
+    "わざとらしく聞こえる",
+    "わざとらしくは聞こえない"
+   ]
+  }
+ }
+}

@@ -104,8 +104,9 @@ def build(name):
     s = s.replace('/*TITLE*/Word Wheel', v['title']).replace('/*H1*/Word Wheel', 'Word Wheel')
     s = s.replace('/*EYEBROW*/', v['eyebrow'])
     s = s.replace('/*EXTRA*/', 'h1, h2 { font-family: var(--display); }\nbody { font-family: var(--body); }\n' + v['extra'])
-    s = s.replace('href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"',
-                  'href="https://fonts.googleapis.com/css2?family=%s&display=swap"' % v['fonts'])
+    # a design study, kept only in frontends/wheel/dist and never on the site: it loads its own study fonts from Google
+    # (the site's pages use the site's own copies, frontends/fonts)
+    s = s.replace('<style>', '<link rel="stylesheet" id="fonts" href="https://fonts.googleapis.com/css2?family=%s&display=swap">\n<style>' % v['fonts'], 1)
     who = ('This is a design study made for a conversation with %s. It is not made by or affiliated with them, '
            'and its colours are chosen for the study, not official. ' % v['who']) if v['who'] else ''
     s = s.replace('/*FORNOTE*/', who)

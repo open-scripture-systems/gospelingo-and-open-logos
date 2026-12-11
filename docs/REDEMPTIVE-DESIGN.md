@@ -72,9 +72,8 @@ Faithful with little, faithful with much (Luke 16:10); treat others as you would
 - No accounts. Progress stays on the device, with a file the learner can save and restore.
 - No analytics, trackers, ad scripts or third-party scripts. Forms ask for the least: a note, and an email only if the
   person wants a reply.
-- **Checked:** `make check` refuses known tracker and analytics hosts and any script loaded from another site. The only
-  outside host the pages load is Google Fonts (stylesheets and font files); it is allowed by name and listed under known
-  gaps below.
+- **Checked:** `make check` refuses known tracker and analytics hosts, and any script or stylesheet loaded from another
+  site. The web fonts are the site's own copies (`frontends/fonts`), so no font host sees a visit.
 
 ### 5. Protect the vulnerable
 
@@ -130,7 +129,7 @@ Read from the source on main and the live site on 2026-12-10.
 | Principle | Evidence |
 |---|---|
 | 1 | The learning app ends a lesson with "what you can now read, not points" (`frontends/learn/index.html`); no points, XP or leaderboards anywhere in the interface. |
-| 2 | "One rest day a week is kept for you."; "You are done for today. Come back tomorrow, or go on if you like."; "Welcome back." after time away; the learner picks the minutes; review runs 12 at a time (`reviewLesson`); no Notification or Push API in any page. |
+| 2 | Days in the Word is a running total that never resets ("Every day you have read is counted."); "You are done for today. Come back tomorrow, or go on if you like."; "Welcome back." after time away; the learner picks the minutes; review runs 12 at a time (`reviewLesson`); no Notification or Push API in any page. |
 | 3 | `tests/test_no_ai_labels.py`; Draft labels only on unreviewed courses; the feedback form's privacy line says what is sent and that Google receives it. |
 | 4 | No accounts; progress in `localStorage` only, with save and restore to a file; no analytics or tracker on any live page; the feedback form sends a note, the page name, its language, and an email only if written, with `credentials: 'omit'` and no referrer. |
 | 6 | EN / JA / larger text on every page (`check_design.py`); contrast tested in both themes; every image on the live home, learn, join, why, lessons and workspace pages has `alt`; `prefers-reduced-motion` in the tokens and in every file that animates. |
@@ -138,12 +137,13 @@ Read from the source on main and the live site on 2026-12-10.
 
 ## Known gaps
 
-1. **Days in the Word can fall to zero.** The count keeps one day off in any seven, but a second day off ends it
-   (`daysInWord` in `frontends/learn/index.html`). A learner who is sick for two days loses the number. That is a streak
-   by another name. Proposed: count every day spent in the Word, and never take days away. Left for the app's owner to
-   decide, because it changes what returning learners see.
-2. **Google Fonts.** Every page loads stylesheets and fonts from Google, so Google sees each visit's address. Self-hosting
-   the fonts would end that; it is a larger change (font files for Japanese are big). Until then the tracker check allows
-   these two hosts by name.
-3. **The review count on the home screen** shows the full number due (for example "143 to review today") after a long break, even
-   though review runs 12 at a time. Proposed: "12 ready to review; the rest will wait."
+None open. The three found in the audit of 2026-12-10 were closed in the next release:
+
+1. **Days in the Word** is now a running total of the days with a finished lesson (`daysInWord` in
+   `frontends/learn/index.html`). A day off takes nothing away and nothing resets it; the line under it says only
+   "Every day you have read is counted."
+2. **Google Fonts.** The fonts are the site's own copies (`frontends/fonts`, made by `scripts/fetch_fonts.py` from the same
+   SIL Open Font License files), so no font host sees a visit. The tracker check allows no outside stylesheet at all.
+   Japanese text uses the reader's own system fonts (Hiragino, Yu, Noto), as the tokens already named first.
+3. **The review count on the home screen** shows at most one set of 12 ("12 ready to review today"), never the whole
+   number waiting after a break (`REVIEW_SET`), in the learning app and in Gospel Japanese.

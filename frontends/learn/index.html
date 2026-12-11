@@ -277,10 +277,10 @@ __COMMON__
     unit2: ['Unit 2', '第2単元'], unitRead2: ['The Lord\'s Prayer', '主の祈り'], unit3: ['Unit 3', '第3単元'], unitRead3: ['In the beginning was the Word', '初めに言葉があった'],
     unit4: ['Unit 4', '第4単元'], unitRead4: ['The Lord is my shepherd', '主は私の羊飼い'], unit5: ['Unit 5', '第5単元'], unitRead5: ['Go and make disciples', '行って弟子としなさい'],
     nextUnits: ['More units come as more verse cards (a verse cut into pieces, with readings and meanings) are made.', '聖句カード（節を区切り、読みと意味を付けたもの）ができしだい、単元を増やしていきます。'],
-    days: ['Days in the Word', 'みことばに親しんだ日数'], day1: ['Day in the Word', 'みことばに親しんだ日数'], again: ['Again', 'もう一度'], bsb: ['Berean Standard Bible, public domain', 'Berean Standard Bible（パブリックドメイン）'], rest: ['One rest day a week is kept for you.', '週に一日の休みは数に入れてあります。'],
+    days: ['Days in the Word', 'みことばに親しんだ日数'], day1: ['Day in the Word', 'みことばに親しんだ日数'], again: ['Again', 'もう一度'], bsb: ['Berean Standard Bible, public domain', 'Berean Standard Bible（パブリックドメイン）'], rest: ['Every day you have read is counted.', '読んだ日をすべて数えています。'],
     welcome: ['Welcome back.', 'おかえりなさい。'], today: ['Today', '今日'], minOf: ['of', '／'],
     doneToday: ['You are done for today. Come back tomorrow, or go on if you like.', '今日の分は終わりです。また明日どうぞ。続けてもかまいません。'],
-    review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' to review today', ' 件、今日の復習があります'],
+    review: ['Review', '復習'], reviewDue: ['Review what is due today', '今日の復習をする'], dueN: [' ready to review today', ' 件、今日復習できます'],
     noneDue: ['Nothing is due for review today.', '今日復習するものはありません。'],
     readUnit: ['Read the unit', '単元を通して読む'], readUnitD: ['All the verses of this unit, one after another. Listen, then read them aloud.', 'この単元の聖句を続けて読みます。聞いてから、声に出して読みましょう。'],
     howTitle: ['How to use this course', 'このコースの使い方'],
@@ -499,20 +499,15 @@ __COMMON__
     delete s.f;
     P.items[id] = s;
   }
+  /* Review runs in sets of 12, and the home screen never shows more than one set: after a long break it says 12, not the
+     whole number waiting (docs/REDEMPTIVE-DESIGN.md, principle 2). */
+  var REVIEW_SET = 12;
   function isDue(id) { return ITEMS[id] && P.items[id] && P.items[id].due <= Date.now(); }
   function dueIds() { return Object.keys(P.items).filter(isDue); }
   function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  /* Days in the Word: days with a finished lesson, counted back from today. One day off in any seven is kept, a second ends the count. */
-  function daysInWord() {
-    var d = new Date(), n = 0, lastGap = -99, i;
-    if (!P.days[dayKey(d)]) d.setDate(d.getDate() - 1);  /* today is not over yet */
-    for (i = 0; i < 3700; i++) {
-      if (P.days[dayKey(d)]) n++;
-      else { if (i - lastGap < 7) break; lastGap = i; }
-      d.setDate(d.getDate() - 1);
-    }
-    return n;
-  }
+  /* Days in the Word: every day with a finished lesson, added up. A day off takes nothing away and nothing resets it
+     (docs/REDEMPTIVE-DESIGN.md, principle 2: a count that can fall to zero shames a learner who rests). */
+  function daysInWord() { return Object.keys(P.days).filter(function (k) { return P.days[k]; }).length; }
   function away() {
     var d = new Date(), y = new Date(); y.setDate(y.getDate() - 1);
     return Object.keys(P.days).length > 0 && !P.days[dayKey(d)] && !P.days[dayKey(y)];
@@ -757,7 +752,7 @@ __COMMON__
         return '<li class="ows-track"><span class="ows-track-num">' + t[0] + '</span><h3>' + T(t[1]) + '</h3><p>' + T(t[1] + 'D') + '</p>' +
                '<a class="ows-btn' + (i === 0 ? ' ows-btn-main' : '') + '" href="' + t[3] + '" aria-label="' + T('open') + ': ' + T(t[1]) + '">' + T('open') + '</a></li>';
       }).join('') + '</ul>' + (MX ? '<p class="lr-muted">' + T('mixMore') + '</p>' : '') +
-      '<h2>' + T('review') + '</h2>' + (d.length ? '<p>' + d.length + T('dueN') + '</p><div class="lr-say"><a class="ows-btn" href="#review">' + T('reviewDue') + '</a></div>' : '<p class="lr-muted">' + T('noneDue') + '</p>') +
+      '<h2>' + T('review') + '</h2>' + (d.length ? '<p>' + Math.min(d.length, REVIEW_SET) + T('dueN') + '</p><div class="lr-say"><a class="ows-btn" href="#review">' + T('reviewDue') + '</a></div>' : '<p class="lr-muted">' + T('noneDue') + '</p>') +
       '<ul class="ows-cards">' +
       (UR ? '' : '<li class="ows-card"><h3>' + T('extra') + ' ' + C.stateLabel('draft') + '</h3><p>' + T('extraD') + '</p>' +
       '<p class="ows-card-src"><a href="../languages/nagoya/">' + T('nagoya') + '</a></p><p class="ows-card-src"><a href="../languages/mikawa/">' + T('mikawa') + '</a></p></li>') +
@@ -1212,7 +1207,7 @@ __COMMON__
     } });
   }
   function reviewLesson() {
-    var ids = shuffle(dueIds()).slice(0, 12);
+    var ids = shuffle(dueIds()).slice(0, REVIEW_SET);
     if (!ids.length) return go('#home');
     reviewRun(ids, T('review'), '#home');
   }
@@ -1332,7 +1327,12 @@ __COMMON__
     home();
     if (h && h !== 'home' && h !== 'about') focusTop();
   }
-  window.addEventListener('hashchange', route);
+  /* moving between screens of the app (home, a track, a lesson) cross-fades, like moving between pages of the site
+     (design/motion.css); a browser without View Transitions, or a reader who asks for less motion, just sees the screen */
+  var calm = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('hashchange', function () {
+    if (document.startViewTransition && !calm) document.startViewTransition(route); else route();
+  });
   route();
 
   /* lessons work offline once the page has been opened: a small service worker for this folder only (sw.js) */

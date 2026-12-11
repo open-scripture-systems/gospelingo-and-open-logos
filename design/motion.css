@@ -1,0 +1,40 @@
+/* Open Scripture Systems motion (design/components.md, "Motion"). Small and purposeful, so the site feels like an app
+   while it stays a static site: a page change cross-fades under a header that stays put, a section rises once as it
+   comes into view, a pressed control gives a little, a step of a lesson rises in, a right answer grows once.
+
+   Rules: durations come only from --motion-fast and --motion-slow (tokens.css), which are 0 when the reader asks for less
+   motion; nothing loops, nothing plays by itself, nothing bounces; nothing is hidden until a script shows it (a section
+   that has not risen yet is fully visible), so a page without scripts, a screenshot and a screen reader see everything;
+   only transform and opacity move, so nothing shifts the layout. scripts/build_site.py puts this file inline on every
+   page (with the tokens) and in the Study Workspace; MOTION_JS in scripts/site_parts.py runs the reveals. */
+
+/* Page to page: the browser's own cross-document View Transitions (Chrome and Edge 126+, Safari 18.2+). A browser without
+   them simply opens the next page, as before. The header bar keeps its place while the page under it changes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: var(--motion-slow); }
+  .a2bar { view-transition-name: ows-bar; }
+}
+
+/* A section rises once as it comes into view (MOTION_JS adds .ows-rise-in; the first screen is never animated). */
+.ows-rise-in { animation: ows-rise var(--motion-slow) ease both; }
+
+/* Pressed: a control gives a little under the finger or the mouse, and comes back. */
+.ows-btn, .ows-choice, .ows-tile, .ows-step, .ows-card, .owslang-btn, .owsbig-btn {
+  transition-property: transform, border-color, background-color, color, box-shadow;
+  transition-duration: var(--motion-fast); transition-timing-function: ease; }
+.ows-btn:active, .ows-choice:not([disabled]):active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+.owslang-btn:active, .owsbig-btn:active { transform: scale(0.97); }
+
+/* Learning app (Gospelingo): each step of a lesson rises in; a tile rises where it lands; the right answer grows once. */
+#lr-body, .ows-tile { animation: ows-rise var(--motion-fast) ease both; }
+.ows-choice.is-right { animation: ows-grow var(--motion-slow) ease; }
+.ows-choice.is-right .ows-choice-word, .ows-choice.is-wrong .ows-choice-word { animation: ows-rise var(--motion-fast) ease both; }
+@keyframes ows-grow { 0%, 100% { transform: none; } 45% { transform: scale(1.03); } }
+@keyframes ows-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ows-rise-in, #lr-body, .ows-tile, .ows-choice.is-right, .ows-choice-word { animation: none; }
+  .ows-btn:active, .ows-choice:active, .ows-tile:active, .ows-step:active, a.ows-card:active,
+  .owslang-btn:active, .owsbig-btn:active { transform: none; }
+}

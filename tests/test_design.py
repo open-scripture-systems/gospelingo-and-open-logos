@@ -1,5 +1,5 @@
 """The design system (design/): contrast of the token pairs in both themes, the lint, and the header controls on built pages."""
-import os, re, subprocess, sys, unittest
+import json, os, re, subprocess, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -115,6 +115,23 @@ class DesignTests(unittest.TestCase):
         for part in ('data-ows-controls', 'data-lang="en"', 'data-lang="ja"', 'data-ows-control="big"', 'aria-pressed'):
             self.assertIn(part, c)
         self.assertNotIn('\u2014', site_parts.CONTROLS_CSS + c + TOKENS)
+
+    def test_the_globe_menu_lists_every_language_and_each_has_its_strings(self):
+        """The top right is the globe language menu plus larger text (design/README.md). Each language of site_parts.LANGS
+        is a button in the menu, named in its own language, and every language but English has its strings file."""
+        import site_parts
+        c = site_parts.CONTROLS
+        self.assertIn('class="owsglobe" aria-expanded="false" aria-controls="owslang-menu"', c)
+        self.assertIn('<ul class="owslang-menu" id="owslang-menu" hidden>', c)
+        self.assertIn('translate="no"', c)  # the Japanese layer leaves the language names as they are
+        self.assertNotIn('owsseg', c + site_parts.CONTROLS_CSS)  # the old EN / JA pill is gone
+        self.assertGreaterEqual(len(site_parts.LANGS), 2)
+        for code, name, short in site_parts.LANGS:
+            self.assertIn('data-lang="%s" lang="%s" aria-pressed="%s">%s</button>' % (code, code, str(code == 'en').lower(), name), c)
+            if code != 'en':
+                with open(os.path.join(ROOT, 'frontends', 'i18n', code + '.json'), encoding='utf8') as f:
+                    self.assertGreater(len(json.load(f)['text']), 500, code)
+        self.assertIn('prefers-reduced-motion', site_parts.CONTROLS_CSS)
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(ROOT, 'site', 'index.html')), 'site/ not built; run scripts/build_site.py')

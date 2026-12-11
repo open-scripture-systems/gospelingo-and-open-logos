@@ -1,0 +1,136 @@
+{
+ "_readme": "Answers a reader can pick for each question of this run on the review page (/learn/check/?set=nagoyamarkbook), taken from what the question itself names. The page adds \"not sure\" and \"something else\" to every list. sha is the first 8 hex digits of the sha1 of the question text: a question whose text changed has no options until this file is written again (mts/review_sets.py, tests/test_review_sets.py).",
+ "questions": {
+  "D1": {
+   "sha": "fb05ffd4",
+   "options": [
+    "9節でも「日」が聞こえたほうがいい",
+    "「そのころ」のままが自然"
+   ]
+  },
+  "D2": {
+   "sha": "4200e12d",
+   "options": [
+    "温かく聞こえる",
+    "乱暴に聞こえる",
+    "ほかの人と比べているように聞こえる"
+   ]
+  },
+  "D3": {
+   "sha": "e9707f0e",
+   "options": [
+    "(1)「おまえのことを、わたしは喜んどる。」",
+    "(2)「おまえこそ、わたしが喜んどる愛する子だ。」",
+    "(3)「わたしは喜んでいる。」"
+   ]
+  },
+  "D4": {
+   "sha": "773c4dfe",
+   "options": [
+    "すぐ分かる",
+    "すぐには分からない"
+   ]
+  },
+  "D5": {
+   "sha": "22984e86",
+   "options": [
+    "神さまの霊だと分かる",
+    "幽霊や死んだ人の霊のように聞こえる"
+   ]
+  },
+  "D6": {
+   "sha": "fe99f4e7",
+   "options": [
+    "(1)「荒れ野へ追い出す。」",
+    "(2)「荒れ野へ追い出した。」",
+    "(3)「荒れ野へ送り出した。」"
+   ]
+  },
+  "D7": {
+   "sha": "04f2cb0e",
+   "options": [
+    "悪いことをさせようとしていた、と分かる",
+    "試験のように聞こえる"
+   ]
+  },
+  "D8": {
+   "sha": "804235c3",
+   "options": [
+    "分かる",
+    "分からない"
+   ]
+  },
+  "D9": {
+   "sha": "e49305c9",
+   "options": [
+    "みんなの前で大きく告げ知らせる、と聞こえる",
+    "だれかにちょっと伝える、と聞こえる"
+   ]
+  },
+  "D10": {
+   "sha": "ff073b1e",
+   "options": [
+    "たくさんの神さまの一人の国",
+    "死んだあとに行く所",
+    "神さまが王として治めること"
+   ]
+  },
+  "D11": {
+   "sha": "77592577",
+   "options": [
+    "もうすぐそばまで来ている",
+    "まだこちらへ向かっている途中"
+   ]
+  },
+  "D12": {
+   "sha": "e0f80ef4",
+   "options": [
+    "分かる",
+    "分からない"
+   ]
+  },
+  "D13": {
+   "sha": "b15638df",
+   "options": [
+    "命令に聞こえる",
+    "説明に聞こえる",
+    "しかっているように聞こえる"
+   ]
+  },
+  "D14": {
+   "sha": "7e81d8f5",
+   "options": [
+    "「そして」と言うし、口に合う",
+    "「そして」とは言わない"
+   ]
+  },
+  "D15": {
+   "sha": "b3aaaedb",
+   "options": [
+    "自然に聞こえる",
+    "わざとらしく聞こえる"
+   ]
+  },
+  "D16": {
+   "sha": "43ac37c7",
+   "options": [
+    "「わたし」と言う",
+    "別の言い方をする"
+   ]
+  },
+  "D17": {
+   "sha": "4422ace7",
+   "options": [
+    "家で口に出して言える",
+    "本のことばに聞こえる"
+   ]
+  },
+  "D18": {
+   "sha": "963497b1",
+   "options": [
+    "分かる",
+    "分からない"
+   ]
+  }
+ }
+}

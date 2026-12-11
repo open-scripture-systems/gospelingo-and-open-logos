@@ -39,7 +39,20 @@ BRAND_HEAD = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="i
 
 # Where else to find the group: LinkedIn and GitHub, each as its own mark with its name (design/components.md, "Find us").
 # The same markup as on the home page and on read/.
-SOCIAL = '<ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul>'
+# LinkedIn's own [in] logo files (frontends/brand/linkedin, from brand.linkedin.com/downloads after the group's owner accepted
+# LinkedIn's brand terms on 2026-12-10), unaltered: black on the light theme, white on the dark one, 21 pixels tall (the
+# minimum LinkedIn names), with clear space of one [in] width before its name (.ows-li in design/components.css).
+LINKEDIN_MARK = ('<picture class="ows-li" style="display:block;flex:none"><source srcset="__HOME__brand/linkedin/InBug-White.png" media="(prefers-color-scheme: dark)">'
+                 '<img src="__HOME__brand/linkedin/InBug-Black.png" width="840" height="779" alt="" aria-hidden="true" style="display:block;height:21px;width:auto"></picture>')
+_SOCIAL = '<ul class="ows-social"><li><a class="ows-btn" href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn">' + LINKEDIN_MARK + '<span>LinkedIn</span></a></li><li><a class="ows-btn" href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg><span>GitHub</span></a></li></ul>'
+
+
+def social(home):
+    """The Find us buttons with the paths of the LinkedIn files from a page that is `home` below the site root."""
+    return _SOCIAL.replace('__HOME__', home)
+
+
+SOCIAL = social('{home}')  # for FOOT, which build_site.py formats with each page's own home
 
 def brand_mark(home, size, cls='osslogo', alt=''):
     """The ring logo as a picture that follows the reader's light or dark mode."""
@@ -58,6 +71,10 @@ def copy_brand(site):
     # mark-g and mark-o: the ring with one letter, the marks of the two groups of work on the home page (2026-12-07)
     for name in ('oss-mark.svg', 'oss-mark-dark.svg', 'oss-mark-sm.svg', 'oss-mark-sm-dark.svg', 'mark-g.svg', 'mark-g-dark.svg', 'mark-o.svg', 'mark-o-dark.svg'):
         shutil.copyfile(os.path.join(src, name), os.path.join(site, 'brand', name))
+    # LinkedIn's own [in] logo files for the Find us buttons (LINKEDIN_MARK), unaltered
+    os.makedirs(os.path.join(site, 'brand', 'linkedin'), exist_ok=True)
+    for name in ('InBug-Black.png', 'InBug-White.png', 'LI-In-Bug.png'):
+        shutil.copyfile(os.path.join(src, 'linkedin', name), os.path.join(site, 'brand', 'linkedin', name))
 
 
 # ---------- The design system (design/README.md) ----------
@@ -66,12 +83,42 @@ with open(os.path.join(DESIGN, 'tokens.css'), encoding='utf8') as _f:
     TOKENS_STYLE = '<!-- ows-tokens: design/tokens.css -->\n<style>\n' + _f.read() + '</style>\n'
 with open(os.path.join(DESIGN, 'components.css'), encoding='utf8') as _f:
     COMPONENTS_STYLE = '<!-- ows-components: design/components.css -->\n<style>\n' + _f.read() + '</style>\n'
+with open(os.path.join(DESIGN, 'motion.css'), encoding='utf8') as _f:
+    # after the tokens and the components, so its transitions win; every page and the Study Workspace carry it
+    MOTION_STYLE = '<!-- ows-motion: design/motion.css -->\n<style>\n' + _f.read() + '</style>\n'
+# The section reveals of design/motion.css: a part of the page below the first screen rises once as it comes into view.
+# Nothing is hidden first: the class that animates is added only when the part enters the screen, so without this script
+# (or with less motion asked for, or in a browser without IntersectionObserver) the page is simply all there.
+MOTION_JS = """<script>
+(function () {
+  if (!('IntersectionObserver' in window) || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.ows-page .wrap > section, .ows-page .wrap > h2, .ows-cards > li, .ows-duo > li, .ows-path > li, .ows-tracks > li, .ows-feature, .tool, .lc-list > li';
+  function start() {
+    var fold = window.innerHeight, seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ows-rise-in'); seen.unobserve(e.target); } });
+    }, { threshold: 0 });
+    [].forEach.call(document.querySelectorAll(SEL), function (el) { if (el.getBoundingClientRect().top > fold) seen.observe(el); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+"""
 # English, Japanese and larger text in the top right corner of every page (design/components.md, "Header controls").
 # The language buttons say where they go (data-lang); the build's language script and text-size script run them.
+# The languages of the site, in the order of the menu: (code, name in its own language, short label on the globe button).
+# A language is one more entry here, plus its strings file (frontends/i18n/<code>.json) and the build's language script.
+LANGS = [('en', 'English', 'EN'), ('ja', '日本語', '日本語')]
+GLOBE = ('<svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" '
+         'stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 '
+         '2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg>')
 CONTROLS = ('<div class="owsctl" data-ows-controls role="group" aria-label="Language and text size">'
-            '<span class="owsseg" role="group" aria-label="Language / 言語">'
-            '<button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>'
-            '<button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></span>'
+            '<div class="owslang" data-ows-control="lang" translate="no">'
+            '<button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="Language: English / 言語">'
+            + GLOBE + '<span class="owsglobe-cur">EN</span></button>'
+            '<ul class="owslang-menu" id="owslang-menu" hidden>'
+            + ''.join('<li><button type="button" class="owslang-btn" data-lang="%s" lang="%s" aria-pressed="%s">%s</button></li>'
+                      % (c, c, 'true' if c == 'en' else 'false', name) for c, name, _ in LANGS) +
+            '</ul></div>'
             '<button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false">'
             '<span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button></div>')
 CONTROLS_CSS = """<style>
@@ -79,17 +126,30 @@ CONTROLS_CSS = """<style>
 .a2bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .a2bar-home { grid-template-columns: minmax(0, 1fr); }
 .owsctl { grid-column: -2; grid-row: 1; justify-self: end; display: flex; flex-wrap: nowrap; gap: var(--gap-ctl); align-items: center; }
-.owsseg { display: inline-flex; }
+.owslang { position: relative; }
 /* drawn --ctl high (36 on phones), touch area --tap (the invisible edge of .ows-hit in design/components.css) */
-.owslang-btn, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
-  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; }
-.owslang-btn::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
-.owsseg .owslang-btn:first-child { border-radius: var(--r-pill) 0 0 var(--r-pill); border-right-width: 1px; }
-.owsseg .owslang-btn:last-child { border-radius: 0 var(--r-pill) var(--r-pill) 0; border-left-width: 1px; }
+.owsglobe, .owsbig-btn { font: 600 15px/1 var(--font-ui); color: var(--ink); background: var(--sheet); border: 2px solid var(--ink); position: relative;
+  min-height: var(--ctl); min-width: var(--tap); padding: 0 var(--ctl-pad); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0;
+  border-radius: var(--r-pill); }
+.owsglobe::after, .owsbig-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%); }
+.owsglobe-ic { display: block; flex: none; }
+.owsglobe[aria-expanded="true"] { background: var(--ink); color: var(--sheet); }
+/* the language menu: a list of the languages, each in its own language, under the globe; the current one filled with ink */
+.owslang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; list-style: none; margin: 0; padding: 4px; min-width: 11em;
+  background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--r-md); box-shadow: 0 6px 20px var(--ows-shadow); }
+.owslang-menu[hidden] { display: none; }
+.owslang-menu:not([hidden]) { animation: ows-rise var(--motion-fast) ease both; }
+.owslang-btn { display: flex; align-items: center; width: 100%; min-height: var(--tap); padding: 0 var(--sp-3); margin: 0; border: 0; border-radius: var(--r-sm);
+  font: 600 15px/1.2 var(--font-ui); color: var(--ink); background: transparent; cursor: pointer; text-align: start; }
+.owslang-btn[lang="ja"] { font-family: var(--ja-sans); }
+.owslang-btn[aria-pressed="true"]::after { content: "\\2713"; margin-left: auto; padding-left: var(--sp-3); }
+@media (prefers-reduced-motion: reduce) { .owslang-menu:not([hidden]) { animation: none; } }
 .owsbig-btn { border-radius: var(--r-pill); }
-.owslang-btn:hover, .owsbig-btn:hover { background: var(--paper); }
-.owslang-btn[aria-pressed="true"], .owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
-.owslang-btn:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
+.owslang-btn:hover, .owsglobe:hover, .owsbig-btn:hover { background: var(--paper); }
+.owsglobe[aria-expanded="true"]:hover { background: var(--ink); }
+.owslang-btn[aria-pressed="true"] { background: var(--paper); }
+.owsbig-btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.owslang-btn:focus-visible, .owsglobe:focus-visible, .owsbig-btn:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); position: relative; z-index: 1; }
 .a2bar .owsctl span { color: inherit; }
 .owsbig-glyph { font-weight: 700; }
 .owsbig-btn[aria-pressed="true"] .owsbig-glyph::after { content: "−"; margin-left: 2px; }
@@ -255,7 +315,17 @@ KOUGO_RISK_JA = '日本では著作権の保護期間が終了しています（
 # for its "clearer letters" switch (both SIL Open Font License). Loaded like the Study Workspace loads its Urdu face below:
 # print, then all, so the stylesheet does not hold up the first paint, and the browser downloads a font file only when
 # Urdu in that face is on screen.
-URDU_FONTS = '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Noto+Naskh+Arabic&display=swap">\n'
+def urdu_fonts(home):
+    """The Urdu faces (Noto Nastaliq Urdu and Noto Naskh Arabic, SIL Open Font License), from the site's own copy."""
+    return '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="%sfonts/urdu.css">\n' % home
+
+
+def copy_fonts(site):
+    """The site's web fonts (frontends/fonts, made by scripts/fetch_fonts.py) to site/fonts/."""
+    out = os.path.join(site, 'fonts')
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    shutil.copytree(os.path.join(F, 'fonts'), out)
 HELD_VCARD = ['vcard.js', 'cards.json']  # the verse card for learners: not on the public site until approved (--with vcard)
 HELD_TEXTS = []  # 電網聖書 approved by Kentaro on 2026-11-18 (card k20-1118-bible-23: 入れる). To hold the Freedom Bible back: ['jpnm']
 WITH = [a for i, a in enumerate(__import__('sys').argv) if i and __import__('sys').argv[i - 1] == '--with']
@@ -378,10 +448,10 @@ def build_workspace(site, draft, preview=False, ja='kougo'):
     # A local run loads the design system through two links (frontends/workspace/tokens.css and components.css point at
     # design/); the site carries both inline, like every other page.
     rep('<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="app.css">',
-        TOKENS_STYLE + COMPONENTS_STYLE + '<link rel="stylesheet" href="app.css">' +
+        TOKENS_STYLE + COMPONENTS_STYLE + MOTION_STYLE + '<link rel="stylesheet" href="app.css">' +
         # the Urdu text's face (SIL Open Font License); the browser downloads it only when Urdu is on screen. Loaded like the
         # other web fonts (print, then all), so its stylesheet does not hold up the first paint.
-        ('\n<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">' if 'urd' in m['texts'] else ''))
+        ('\n' + urdu_fonts('../').rstrip('\n') if 'urd' in m['texts'] else ''))
     # The language choice is made before the notices so the draft notice below can be shown in the right language.
     rep('<div role="region" id="notices"', WS_LANG.replace('__TOOLS__', json.dumps(TOOLS, ensure_ascii=False)).replace('__HOUSE__', json.dumps(HOUSE)) + '<div role="region" id="notices"')
     if draft:

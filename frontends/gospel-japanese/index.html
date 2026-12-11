@@ -118,7 +118,7 @@ __PRONOUNCE__<script>
     right: ['Right.', '正解です。'], wrong: ['Not quite. The answer:', '惜しい。正解は：'],
     finished: ['Lesson finished', 'レッスン完了'], review: ['Review', '復習'],
     reviewDue: ['Review what is due today', '今日の復習をする'], noneDue: ['Nothing is due for review today. Come back tomorrow, or do a lesson again.', '今日復習するものはありません。また明日どうぞ。レッスンをもう一度するのもよいでしょう。'],
-    dueN: [' to review today', ' 件、今日の復習があります'], goal: ['Goal: ', '目標：'], note: ['Good to know', '知っておきたいこと'],
+    dueN: [' ready to review today', ' 件、今日復習できます'], goal: ['Goal: ', '目標：'], note: ['Good to know', '知っておきたいこと'],
     hearTitle: ['What ' + LNG.listener.en + ' hears', LNG.listener.ja + 'にはどう聞こえるか'], words: ['Words in this verse', 'この聖句のことば'],
     first: ['Start with lesson 1. Each lesson takes about five minutes: first learn the phrases, then practise them.', '第1課から始めてください。1課は約5分です。まずフレーズを覚え、それから練習します。'],
     noVoice: ['No ' + N.en + ' voice was found on this device, so the Listen buttons are off. Most phones and computers can add one in their speech settings.', 'この端末には' + N.ja + 'の読み上げ音声が見つからないので、「聞く」ボタンは使えません。多くのスマートフォンやパソコンでは、音声の設定から追加できます。'],
@@ -216,7 +216,7 @@ __PRONOUNCE__<script>
            (P.done[L.id] ? T('again') : T('start')) + '</button></div></li>';
     });
     h += '</ol><h2>' + T('review') + '</h2>';
-    h += d.length ? '<p>' + d.length + T('dueN') + '</p><div class="ows-row"><button type="button" class="ows-btn" id="gj-review">' + T('reviewDue') + '</button></div>'
+    h += d.length ? '<p>' + Math.min(d.length, 12) + T('dueN') + '</p><div class="ows-row"><button type="button" class="ows-btn" id="gj-review">' + T('reviewDue') + '</button></div>'
                   : '<p class="gj-muted">' + T('noneDue') + '</p>';
     app.innerHTML = h;
     [].forEach.call(app.querySelectorAll('[data-lesson]'), function (b) { b.addEventListener('click', function () { learn(b.getAttribute('data-lesson')); }); });

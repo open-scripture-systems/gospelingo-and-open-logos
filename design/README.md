@@ -7,14 +7,15 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
 |---|---|
 | `tokens.css` | The one source of truth: every color (light and dark), font, type size, space, radius, focus ring and touch size. |
 | `components.css` | Shared classes (`ows-` prefix) for hand-written pages and the Study Workspace: buttons, cards, verse blocks, word chips, labels, tables, select, menu, notes, draft banner, feature panel. |
+| `motion.css` | How things move: page changes, sections that rise into view, pressed controls, lesson steps and answers. Durations only from the tokens. |
 | `components.md` | Each component: when to use it, its markup, its accessibility rules. |
 | `gallery.html` | Live examples of everything. Published at `/design/` with the real header and footer. |
 | `color-baseline.json` | Colors outside the tokens still left in older tool files. The numbers may only go down. |
 
 ## Principles
 
-1. **The reader first, in two languages.** Every page works in English and Japanese, and in larger text, from the same
-   three controls in the same place: the top right corner.
+1. **The reader first, in every language of the site.** Every page works in English and Japanese, and in larger text,
+   from the same two controls in the same place, the top right corner: the globe language menu and larger text.
 2. **Say what a text is, not how it was made.** Bible text, words a translation added and places where sources disagree are
    labelled with a word, never by color alone. Pages do not say whether a computer or AI helped make something: no
    "machine-made", "AI", "not checked" or "unverified" notes, banners, badges or tooltips (Kentaro, 2026-12-10: "it just
@@ -53,14 +54,21 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
 - **Controls:** `--ctl` (drawn height of a button), `--ctl-pad` (its side padding), `--gap-ctl` (space between controls
   and between the rows of a bar): 44, 14 and 8, and on phones up to 600 pixels 36, 8 and 4, so bars take less of a small
   screen. The touch area never shrinks: `--tap` (44) through `.ows-hit` (components.md, Buttons).
+- **Motion:** only `--motion-fast` (150 ms) and `--motion-slow` (300 ms), both 0 when the reader asks for less motion,
+  and only the parts in `motion.css` (components.md, Motion). Nothing loops, plays by itself, bounces or hides content.
 - **Shape:** `--r-md` 12 for cards, `--r-lg` 16 for boxes, `--r-xl` 24 for tool panels, `--r-pill` for buttons and chips.
 
 ## The header controls
 
-English, Japanese and larger text sit together at the top right of the header of every page (`site_parts.CONTROLS`):
+The language menu and larger text sit together at the top right of the header of every page (`site_parts.CONTROLS`):
 
-- `EN | 日本語`: two buttons, the current language pressed. A click opens the same page in the other language
-  (`?lang=ja` or `?lang=en`) and keeps the choice in `localStorage` (`ows-lang`) on this device.
+- **Globe language menu** (replaces the `EN | 日本語` pill, 2026-12-10): one globe button that shows the current language
+  (`EN`, `日本語`) and opens a list of the site's languages, each named in its own language (English, 日本語) and the current
+  one checked. Choosing one opens the same page in that language (`?lang=ja`) and keeps the choice in `localStorage`
+  (`ows-lang`) on this device, as before. It is a disclosure: a real button with `aria-expanded`, the list of buttons
+  under it, the arrow keys move in the list, Escape or a click elsewhere closes it and focus returns to the globe. The
+  languages come from `site_parts.LANGS`, so another language is one more entry there plus its strings file
+  (`frontends/i18n/<code>.json`); `tests/test_design.py` checks both.
 - `Aa+ Larger text`: a toggle. On, the whole page is zoomed by a quarter, secondary text turns full ink, and lines and
   targets get more room. The choice is kept in `localStorage` (`ows-text`); `?text=large` opens a page in the mode
   without storing it. It works the same in Japanese. Below 600 pixels the button shows `Aa+` and keeps its full name for

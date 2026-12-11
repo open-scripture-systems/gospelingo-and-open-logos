@@ -44,7 +44,8 @@ class SiteTests(unittest.TestCase):
         for s in (body, read):  # the groups we work beside, and where else to find us
             self.assertIn('<a href="https://faithtech.com">FaithTech</a> and <a href="https://un-dark.io/">Un-dark</a>', s)  # Kentaro, 2026-12-07: "keep Undark on the site"
             # the other sites' own marks, each with its name as text and a name for screen readers
-            self.assertIn('href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><svg class="ows-ic"', s)
+            self.assertIn('href="https://www.linkedin.com/company/open-scripture-systems/" aria-label="Open Scripture Systems on LinkedIn"><picture class="ows-li"', s)
+            self.assertIn('brand/linkedin/InBug-Black.png" width="840" height="779"', s)  # LinkedIn's own file, not a drawing
             self.assertIn('href="https://github.com/open-scripture-systems" aria-label="Open Scripture Systems on GitHub"><svg class="ows-ic"', s)
             self.assertIn('<span>LinkedIn</span>', s)
             self.assertIn('<span>GitHub</span>', s)
@@ -339,9 +340,12 @@ class SiteTests(unittest.TestCase):
 
     def test_one_non_blocking_font_request(self):
         for t in GROUP + TOOLS + ['sources']:
-            links = re.findall(r'<link\b[^>]*fonts\.googleapis\.com[^>]*>', page(t)[:20000])
+            head = page(t)[:20000]
+            links = re.findall(r'<link\b[^>]*fonts/fonts\.css"[^>]*>', head)
             self.assertEqual(len(links), 1, t)
             self.assertIn('media="print"', links[0], t)
+            self.assertNotIn('fonts.googleapis.com', head, t)  # the site's own copy of the fonts: no other company sees the visit
+            self.assertNotIn('fonts.gstatic.com', head, t)
 
     def test_every_page_can_be_shared(self):
         for t in GROUP + TOOLS + ['sources']:

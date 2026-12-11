@@ -3,8 +3,8 @@
 1. Rest, no shame (principle 2) and serve the person (1): the interface copy, in English and Japanese, has no streak to
    lose, no guilt for a missed day, no false urgency, and no points, XP or leaderboards.
 2. Rest (2): no page asks for notification or push permission.
-3. Steward data (4): no tracker or analytics host, and no script loaded from another site. Stylesheets from another site
-   only from Google Fonts, a known gap listed in the doc.
+3. Steward data (4): no tracker or analytics host, and no script or stylesheet loaded from another site. The web fonts
+   are the site's own copies (frontends/fonts, scripts/fetch_fonts.py), so no font host sees a visit.
 4. Open to every body (6): every image has alt (alt="" for decoration), and every file that animates honours
    prefers-reduced-motion; the tokens keep the reduced-motion rule.
 5. The doc and the pull request checklist exist and name every principle.
@@ -37,7 +37,7 @@ TRACKERS = re.compile(
 OUTSIDE_SCRIPT = re.compile(r'<script\b[^>]*\bsrc=["\'](?:https?:)?//([^/"\']+)', re.I)
 OUTSIDE_STYLE = re.compile(r'<link\b[^>]*\brel=["\']stylesheet["\'][^>]*\bhref=["\'](?:https?:)?//([^/"\']+)'
                            r'|<link\b[^>]*\bhref=["\'](?:https?:)?//([^/"\']+)[^>]*\brel=["\']stylesheet', re.I)
-STYLE_HOSTS = {'fonts.googleapis.com', 'fonts.gstatic.com'}  # known gap 2 in docs/REDEMPTIVE-DESIGN.md
+STYLE_HOSTS = set()  # none: the fonts are served from the site (was known gap 2 in docs/REDEMPTIVE-DESIGN.md)
 IMG = re.compile(r'<img\b[^>]*>', re.I)
 MOTION = re.compile(r'@keyframes|\banimation\s*:\s*(?!none)|\btransition\s*:\s*(?!none)|scroll-behavior\s*:\s*smooth', re.I)
 PRINCIPLES = ['Serve the person', 'Rest', 'Every word true', 'Steward', 'Protect the vulnerable', 'Open to every body',

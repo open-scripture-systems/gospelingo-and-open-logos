@@ -1,0 +1,93 @@
+{
+ "_readme": "Answers a reader can pick for each question of this run on the review page (/learn/check/?set=nagoya), taken from what the question itself names. The page adds \"not sure\" and \"something else\" to every list. sha is the first 8 hex digits of the sha1 of the question text: a question whose text changed has no options until this file is written again (mts/review_sets.py, tests/test_review_sets.py).",
+ "questions": {
+  "D1": {
+   "sha": "896ca4ec",
+   "options": [
+    "「高く持ち上げた」とすぐ聞こえる",
+    "「あげた（与えた）」に聞こえる",
+    "「上げられない」に聞こえる"
+   ]
+  },
+  "D2": {
+   "sha": "7593fad2",
+   "options": [
+    "注の説明だけでわかる",
+    "本文に［イエス］と足したほうがいい"
+   ]
+  },
+  "D3": {
+   "sha": "6bb38384",
+   "options": [
+    "「こんなふうに愛した」のままがいい",
+    "「そのように愛した」がいい",
+    "「それほどまでに愛した」がいい"
+   ]
+  },
+  "D4": {
+   "sha": "90f9c7c0",
+   "options": [
+    "このままで意味が通じる",
+    "「神とつながって」のような言い方がいい"
+   ]
+  },
+  "D5": {
+   "sha": "77bbfcf6",
+   "options": [
+    "あたたかく聞こえる",
+    "軽く聞こえるので「愛したんだ」がいい"
+   ]
+  },
+  "D6": {
+   "sha": "dd00d82a",
+   "options": [
+    "「神が［自分の］子を世の中に送った」",
+    "「神が子を世の中に送った」"
+   ]
+  },
+  "D7": {
+   "sha": "abb026ed",
+   "options": [
+    "「社会」の話に聞こえる",
+    "「世の人々」の話に聞こえる"
+   ]
+  },
+  "D9": {
+   "sha": "f69b285d",
+   "options": [
+    "「悪かったで」のほうが自然",
+    "「悪だったで」のままでいい"
+   ]
+  },
+  "D10": {
+   "sha": "5fb4b4d8",
+   "options": [
+    "そういう意味には聞こえない",
+    "そう聞こえるので、短い注をつけたほうがいい",
+    "そう聞こえるが、注はいらない"
+   ]
+  },
+  "D11": {
+   "sha": "8a44d407",
+   "options": [
+    "このままでわかる",
+    "「真理に従って生きとる人」のほうがいい"
+   ]
+  },
+  "D12": {
+   "sha": "3fb1bbac",
+   "options": [
+    "特にない",
+    "18節にある",
+    "ほかの節にある"
+   ]
+  },
+  "E1": {
+   "sha": "a3e26fd7",
+   "options": [
+    "「そして」のままでいい",
+    "「のに」でつなぐほうが自然"
+   ]
+  }
+ }
+}

@@ -34,11 +34,12 @@ HEAD = ('<!doctype html>\n<html lang="en">\n<head>\n'
         '<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
 
 
-# Fonts: Archivo and Inter for the interface, IBM Plex Mono, Gentium Book Plus for Greek (design/tokens.css names them).
-FONTS = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="https://fonts.googleapis.com/css2?'
-         'family=Archivo:wght@400;500;600;650;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&'
-         'family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">\n')
+# Fonts: Archivo and Inter for the interface, IBM Plex Mono, Gentium Book Plus for Greek (design/tokens.css names them),
+# served from the site itself (frontends/fonts, scripts/fetch_fonts.py), so no other company sees a visit.
+def fonts(home):
+    return '<link rel="stylesheet" media="print" onload="this.media=\'all\'" href="%sfonts/fonts.css">\n' % home
+
+
 ICON = site_parts.BRAND_HEAD
 # The design system (design/README.md): the tokens, inline in every page, then the shared rules for the bar and footer.
 # They come after each page's own styles, so the tokens win over any older palette a page still carries.
@@ -116,12 +117,37 @@ LANG_EARLY = ("<script>try{var m=/[?&]lang=(ja|en)\\b/.exec(location.search),l=m
 LANG_JS = """<script data-home="__HOME__">
 (function () {
   var root = document.documentElement, home = document.currentScript.getAttribute('data-home'), ja = root.classList.contains('owsja');
-  [].forEach.call(document.querySelectorAll('.owslang-btn[data-lang]'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-lang') === 'ja') === ja)); });
+  var cur = ja ? 'ja' : 'en';
+  [].forEach.call(document.querySelectorAll('.owslang-btn[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === cur)); });
+  /* The globe button opens the list of languages (design/components.md, Header controls): a disclosure, so Tab, Enter and
+     Space work as for any button; the arrow keys move in the list, Escape or a click elsewhere closes it. */
+  [].forEach.call(document.querySelectorAll('.owslang'), function (box) {
+    var g = box.querySelector('.owsglobe'), menu = box.querySelector('.owslang-menu'), opts = [].slice.call(menu.querySelectorAll('.owslang-btn')),
+        now = opts.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || opts[0];
+    g.querySelector('.owsglobe-cur').textContent = cur === 'ja' ? '日本語' : 'EN';
+    g.setAttribute('aria-label', (cur === 'ja' ? '言語：' : 'Language: ') + now.textContent + (cur === 'ja' ? ' / Language' : ' / 言語'));
+    function show(open, back) {
+      menu.hidden = !open; g.setAttribute('aria-expanded', String(open));
+      if (open) now.focus(); else if (back) g.focus();
+    }
+    g.addEventListener('click', function () { show(menu.hidden); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); show(false, true); return; }
+      var i = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (menu.hidden) { show(true); return; }
+        opts[(Math.max(i, 0) + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus();
+      }
+    });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !box.contains(e.target)) show(false); });
+    box.addEventListener('focusout', function (e) { if (!menu.hidden && e.relatedTarget && !box.contains(e.relatedTarget)) show(false); });
+  });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.owslang-btn');
     if (!b) return;
     var to = b.getAttribute('data-lang') || (ja ? 'en' : 'ja'), u = new URL(location.href);
-    if ((to === 'ja') === ja) return;
+    if (to === cur) { var m = b.closest('.owslang-menu'); if (m) { m.hidden = true; m.parentNode.querySelector('.owsglobe').setAttribute('aria-expanded', 'false'); } return; }
     try { localStorage.setItem('ows-lang', to); } catch (err) {}
     u.searchParams.set('lang', to);
     location.href = u.toString();
@@ -176,7 +202,7 @@ LANG_JS = """<script data-home="__HOME__">
     var oneWordIn = D.oneWordIn, gramIn = D.grammarIn.join(','), abbrIn = D.abbrIn.join(',');
     function text(n) {
       var p = n.parentNode;
-      if (!p || p.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) return;
+      if (!p || p.nodeType !== 1 || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest('[translate="no"]')) return;  /* the language menu names each language in its own words */
       var raw = n.nodeValue, k = norm(raw);
       if (!k || !/[A-Za-z]/.test(k)) return;
       var r = null;
@@ -503,9 +529,9 @@ def main():
         loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
                    '<noscript><p class="owsload">This tool needs JavaScript turned on. このツールには JavaScript が必要です。</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + CHROME_CSS + TEXT_CSS +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + fonts(home) + head + CHROME_CSS + site_parts.MOTION_STYLE + TEXT_CSS +
              (bar.format(home=home) if folder == 'workshop' else ERROR + bar.format(home=home) + loading) +
-             landmark(s[i:]) + FOOT.format(home=home, by=by_line(folder)) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + LANG_JS.replace('__HOME__', home) +
+             landmark(s[i:]) + FOOT.format(home=home, by=by_line(folder)) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + site_parts.MOTION_JS + LANG_JS.replace('__HOME__', home) +
              site_parts.feedback(folder, preview) + site_parts.updates_banner(home) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -549,7 +575,7 @@ def main():
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(folder, title)[0])
         if folder == 'design':  # the gallery shows a copy of the header controls next to its description
-            s = s.replace('__CONTROLS__', CONTROLS)
+            s = s.replace('__CONTROLS__', CONTROLS.replace('owslang-menu"', 'owslang-menu-demo"'))  # a second copy needs its own id
         elif folder == 'gospel-japanese':  # lessons and the checked verse cards go in the page; romaji for the cards comes from WanaKana
             s = gospel_japanese(s, ja == 'kougo')
         elif folder in ('learn', 'learn/check'):  # the app's data: the Gospel Japanese pack, the Freedom Bible cards (the Kougo-yaku cards when learn_pack.SHOW_KOUGO is on), the two measures
@@ -557,7 +583,7 @@ def main():
             if '"urdu":{' in s:  # this build carries the Urdu unit (learn_pack.SHOW_URDU, on unless OWS_URDU=0): its two faces
                 mark = '<script id="l%s-data" type="application/json">' % ('c' if folder == 'learn/check' else 'r')
                 assert s.count(mark) == 1, folder  # kept in the page (inert, before its data) and loaded by it only when Urdu is shown; the site audit of 2026-12-09 found it loading for every learner
-                s = s.replace(mark, '<template id="ows-urdu-fonts">' + site_parts.URDU_FONTS + '</template>\n' + mark)
+                s = s.replace(mark, '<template id="ows-urdu-fonts">' + site_parts.urdu_fonts('../' * (folder.count('/') + 1)) + '</template>\n' + mark)
         elif folder in ('revival', 'why', 'languages', 'lessons', 'tract') or folder in dialect_pages.PAGES:  # plain text with links to its sources; nothing to fill in
             pass
         elif folder.startswith('lab'):  # the Lab: beta projects, each page marked "under construction" (tests check it)
@@ -579,10 +605,11 @@ def main():
                                        '<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % tuple(html.escape(u) for u in form)) if all(form) else
                           '<p class="soon">The form is not open yet. Please come back soon.</p>')
         home = '../' * (folder.count('/') + 1) if folder else './'  # the Lab's project pages are two folders down
+        s = s.replace('__SOCIAL__', site_parts.social(home))  # the Find us buttons of the home page and read/ (LinkedIn's files by path)
         i = s.index('<div class="wrap">')
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + fonts(home) + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + site_parts.MOTION_STYLE + TEXT_CSS +
              (GROUP_BAR.format(home=home) if folder else HOME_BAR) + landmark(s[i:]) +
-             FOOT.format(home=home, by=by_line(folder)) + TEXT_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
+             FOOT.format(home=home, by=by_line(folder)) + TEXT_JS + site_parts.MOTION_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
              site_parts.updates_banner(home) + '\n</html>\n')
         os.makedirs(os.path.join(SITE, folder), exist_ok=True)
         open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
@@ -613,8 +640,8 @@ def main():
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(plain, title)[0])
         i = s.index('<div class="wrap">')
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
-             FOOT.format(home='../', by=by_line(plain)) + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + fonts('../') + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + site_parts.MOTION_STYLE + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
+             FOOT.format(home='../', by=by_line(plain)) + TEXT_JS + site_parts.MOTION_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
              site_parts.updates_banner('../') + '\n</html>\n')
         os.makedirs(os.path.join(SITE, plain), exist_ok=True)
         open(os.path.join(SITE, plain, 'index.html'), 'w', encoding='utf8').write(s)
@@ -656,6 +683,7 @@ def main():
     with open(os.path.join(SITE, 'learn', 'sw.js'), 'w', encoding='utf8') as f:
         f.write(learn_pack.worker(os.path.join(SITE, 'learn')))
     site_parts.copy_brand(SITE)
+    site_parts.copy_fonts(SITE)
     site_parts.write_crawl_files(SITE, dict(DESCRIBE, workspace=site_parts.WS_DESCRIBE), with_ws, draft, ja)
     shutil.copy(os.path.join(ROOT, 'NOTICE.md'), os.path.join(SITE, 'NOTICE.md'))
 

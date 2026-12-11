@@ -55,6 +55,24 @@ class TestReviewSets(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_every_shown_question_has_answers_to_pick(self):
+        """Each question of a shown dialect set offers the answers it names (QUESTION-OPTIONS.json), written against its
+        current text: a question that changed, or a new one, fails here until its options are written."""
+        dash = re.compile('[%s]' % ''.join(review_sets.DASHES))
+        for name in review_sets.RUNS:
+            if review_sets.withheld(name):
+                continue
+            items, _ = review_sets.dialect_items(name)
+            qs = [i for i in items if i['kind'] == 'question']
+            self.assertTrue(qs, name)
+            for q in qs:
+                self.assertGreaterEqual(len(q['options']), 2, q['id'])
+                self.assertEqual(len(set(q['options'])), len(q['options']), q['id'])
+                self.assertFalse(any(dash.search(o) for o in q['options']), q['id'])
+                self.assertFalse(any(o in ('わからない', 'その他') for o in q['options']), q['id'])  # the page adds those two
+        verses = [i for i in review_sets.dialect_items('osaka')[0] if i['kind'] == 'dialect']
+        self.assertTrue(all('options' not in i for i in verses))
+
 
 if __name__ == '__main__':
     unittest.main()

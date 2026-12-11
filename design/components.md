@@ -9,10 +9,13 @@ The build adds the header to every page; never copy it by hand. Markup (`site_pa
 
 ```html
 <div class="owsctl" data-ows-controls role="group" aria-label="Language and text size">
-  <span class="owsseg" role="group" aria-label="Language / 言語">
-    <button type="button" class="owslang-btn" data-ows-control="lang" data-lang="en" lang="en" aria-pressed="true">EN</button>
-    <button type="button" class="owslang-btn" data-ows-control="lang" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
-  </span>
+  <div class="owslang" data-ows-control="lang" translate="no">
+    <button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="Language: English / 言語">
+      <svg class="owsglobe-ic" aria-hidden="true">...</svg><span class="owsglobe-cur">EN</span></button>
+    <ul class="owslang-menu" id="owslang-menu" hidden>
+      <li><button type="button" class="owslang-btn" data-lang="en" lang="en" aria-pressed="true">English</button></li>
+      <li><button type="button" class="owslang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></li>
+    </ul></div>
   <button type="button" class="owsbig-btn" data-ows-control="big" aria-pressed="false">
     <span class="owsbig-glyph" aria-hidden="true">Aa</span><span class="owsbig-lbl">Larger text</span></button>
 </div>
@@ -20,8 +23,9 @@ The build adds the header to every page; never copy it by hand. Markup (`site_pa
 
 - Top right of the header on every page and every width. The lint fails a page without it.
 - Each button is at least 44 pixels square, has a visible 3 pixel focus ring, and states its state with `aria-pressed`.
-- The language script sets which language button is pressed; the text-size script sets the label (Larger text, Normal
-  text) and the Japanese layer translates it.
+- The globe opens the list of languages (`site_parts.LANGS`), each in its own language; the language script marks the
+  current one, names the globe for screen readers, and moves focus into the list and back. The text-size script sets
+  the label (Larger text, Normal text) and the Japanese layer translates it. `translate="no"` keeps the language names.
 
 ## Reading page
 
@@ -321,8 +325,32 @@ content". Three parts carry that on the home page; use them before writing a par
   second way into the same link, hidden from assistive technology so the link is not read twice.
 - **Path** (`ows-path`; `ows-steps` is the lesson list of the learning app): an ordered list of at most four steps, each a small one-colour drawing (`ows-pic`, drawn for
   this site, `aria-hidden`), one bold word and a few more words. Use it only when the order is real.
-- **Find us** (`ows-social`): a list of buttons, each the other site's own mark (`ows-ic`, inline SVG, `aria-hidden`) and
-  its name as text, with an `aria-label` that says whose page opens. The marks are LinkedIn's and GitHub's; they are
-  black on the light theme and white on the dark one (`--other-mark`), never tinted or altered, and smaller than our own ring. A mark is never shown without its name beside it or an accessible name.
+- **Find us** (`ows-social`, built by `site_parts.social`): a list of buttons, each the other site's own mark
+  (`aria-hidden`) and its name as text, with an `aria-label` that says whose page opens. The marks are LinkedIn's and
+  GitHub's, black on the light theme and white on the dark one, never tinted or altered, and smaller than our own ring.
+  GitHub's is drawn inline (`ows-ic`, `--other-mark`). LinkedIn's is LinkedIn's own file from its download page
+  (`ows-li`, `frontends/brand/linkedin`, a `<picture>` that swaps InBug-Black for InBug-White in dark mode), 21 pixels
+  tall (LinkedIn's minimum on screen) with one [in] width of clear space before its name. A mark is never shown without its name beside it or an accessible name.
 
 Words that explain stay one step away (`ows-more`, or the Read page), never deleted.
+
+## Motion (2026-12-10)
+
+The group's owner asked (2026-12-10) that the site feel dynamic and app-like, with the small motions of an app such as
+Duolingo, while it stays a static site. `design/motion.css` holds every motion; a page adds none of its own.
+
+- **Page to page:** the browser's View Transitions cross-fade one page into the next (`@view-transition`), and the header
+  bar (`.a2bar`) keeps its place. A browser without them opens the next page as before. In the learning app, moving
+  between screens (home, a track, a lesson) cross-fades the same way (`document.startViewTransition`).
+- **Into view:** below the first screen, a section, a card or a list row rises once (`ows-rise`, `--motion-slow`) as it
+  comes into view (`site_parts.MOTION_JS` adds `.ows-rise-in`). Nothing is hidden before: without the script the page is
+  all there, and the first screen never moves.
+- **Pressed:** buttons, choices, tiles, lesson rows, link cards and the header controls give a little (`scale(0.97)`)
+  while pressed, in `--motion-fast`. The Study Workspace does the same for its rail, switches, chips and tile tabs, and
+  a tile it opens rises in (`frontends/workspace/app.css`).
+- **Lessons:** each step rises in, a tile rises where it lands, the progress bar grows (`--motion-slow`), the right answer
+  grows once and its word rises in; a wrong answer is shown by its dashed border and word, never by a shake.
+
+Rules: durations only from `--motion-fast` and `--motion-slow`, which are 0 when the reader asks for less motion (and
+the reveals and cross-fades do not run at all then); only `transform` and `opacity` move, so the layout never shifts;
+nothing loops, nothing plays by itself, nothing bounces; larger text and both languages work the same with or without it.

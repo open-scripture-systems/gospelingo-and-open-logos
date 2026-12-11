@@ -1,0 +1,162 @@
+{
+ "_readme": "Answers a reader can pick for each question of this run on the review page (/learn/check/?set=mikawaeast), taken from what the question itself names. The page adds \"not sure\" and \"something else\" to every list. sha is the first 8 hex digits of the sha1 of the question text: a question whose text changed has no options until this file is written again (mts/review_sets.py, tests/test_review_sets.py).",
+ "questions": {
+  "D-314-nyaa": {
+   "sha": "ca9eccf8",
+   "options": [
+    "『上げられにゃあならん』が自然",
+    "『上げられなければならない』のほうがいい"
+   ]
+  },
+  "D-314-youni": {
+   "sha": "873f1a69",
+   "options": [
+    "このままで言う",
+    "もっと短く言う"
+   ]
+  },
+  "D-brackets": {
+   "sha": "010ed006",
+   "options": [
+    "そのまま読んで、よく分かる",
+    "［　］の中を読むと分かりにくい"
+   ]
+  },
+  "D-life-have": {
+   "sha": "e7cdef80",
+   "options": [
+    "永遠のいのちのことだと分かる",
+    "物を持つことに聞こえる",
+    "生まれ変わりや長生きのように聞こえる"
+   ]
+  },
+  "D-316-houtos": {
+   "sha": "ee0daf3f",
+   "options": [
+    "『そのように愛した』ですっと分かる",
+    "『それほど愛した』のほうが分かる"
+   ]
+  },
+  "D-316-sorede": {
+   "sha": "f5dc2553",
+   "options": [
+    "『それで』と言う",
+    "『ほいで』と言う",
+    "『ほいだで』と言う"
+   ]
+  },
+  "D-316-gave": {
+   "sha": "59ee9375",
+   "options": [
+    "軽く聞こえる",
+    "軽くは聞こえない"
+   ]
+  },
+  "D-316-nda": {
+   "sha": "766b6dcb",
+   "options": [
+    "『与えただ』と言い、まじめな話でも自然",
+    "『与えただ』と言うが、まじめな話には合わない",
+    "『与えただ』とは言わない"
+   ]
+  },
+  "D-toiunomo": {
+   "sha": "556a86d5",
+   "options": [
+    "使う",
+    "使わない"
+   ]
+  },
+  "D-njanakute": {
+   "sha": "4d7bd38c",
+   "options": [
+    "『滅びるんじゃなくて』が自然",
+    "『滅びるじゃあなくて』と言う"
+   ]
+  },
+  "D-daredemo": {
+   "sha": "b72a175e",
+   "options": [
+    "『だれでも』と言う",
+    "『だれだって』と言う"
+   ]
+  },
+  "D-317-sabaku": {
+   "sha": "0f352451",
+   "options": [
+    "魚をさばくように聞こえる",
+    "罪を決める『裁く』に聞こえる"
+   ]
+  },
+  "D-318-already": {
+   "sha": "61b8932d",
+   "options": [
+    "おどしや売りこみのように聞こえる",
+    "そうは聞こえない"
+   ]
+  },
+  "D-318-name": {
+   "sha": "d757c680",
+   "options": [
+    "ひとり子を信じない話に聞こえる",
+    "名前をとなえない話に聞こえる"
+   ]
+  },
+  "D-318-kara": {
+   "sha": "5e0de093",
+   "options": [
+    "『信じとらんからだ』が自然",
+    "『で』を使って言う"
+   ]
+  },
+  "D-319-opening": {
+   "sha": "d55bcc78",
+   "options": [
+    "このままでいい",
+    "前の節とつなぐ言葉をつけて言う"
+   ]
+  },
+  "D-319-last": {
+   "sha": "4fcbe24f",
+   "options": [
+    "このままで自然",
+    "不自然に聞こえる"
+   ]
+  },
+  "D-320-abaku": {
+   "sha": "11067ab8",
+   "options": [
+    "家で使う",
+    "家では使わない"
+   ]
+  },
+  "D-320-warui": {
+   "sha": "aa8d1b43",
+   "options": [
+    "軽く聞こえる",
+    "軽くは聞こえない"
+   ]
+  },
+  "D-321-plain": {
+   "sha": "e144a2f5",
+   "options": [
+    "『はっきり見えるためだ』",
+    "『明らかにされるためだ』"
+   ]
+  },
+  "D-321-en-theo": {
+   "sha": "b593367c",
+   "options": [
+    "『神さまに会って』と聞こえる",
+    "そうは聞こえない"
+   ]
+  },
+  "D-whole-density": {
+   "sha": "4b7c7d69",
+   "options": [
+    "わざとらしく方言を入れた感じがする",
+    "家で真面目に話すときの言い方に近い"
+   ]
+  }
+ }
+}
