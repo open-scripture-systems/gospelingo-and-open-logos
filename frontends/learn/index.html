@@ -1332,7 +1332,12 @@ __COMMON__
     home();
     if (h && h !== 'home' && h !== 'about') focusTop();
   }
-  window.addEventListener('hashchange', route);
+  /* moving between screens of the app (home, a track, a lesson) cross-fades, like moving between pages of the site
+     (design/motion.css); a browser without View Transitions, or a reader who asks for less motion, just sees the screen */
+  var calm = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('hashchange', function () {
+    if (document.startViewTransition && !calm) document.startViewTransition(route); else route();
+  });
   route();
 
   /* lessons work offline once the page has been opened: a small service worker for this folder only (sw.js) */

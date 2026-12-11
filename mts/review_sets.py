@@ -20,7 +20,7 @@ each one Natural, Understandable but stiff or Wrong and write what they would sa
 
 Standard library only.
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -149,6 +149,18 @@ def q_ref(r, en, ja, passage):
     return {'en': en + ' ' + ', '.join(parts), 'ja': ja + ' ' + ', '.join(parts)}
 
 
+def q_sha(text):
+    """The fingerprint of a question's text that its options are written against (QUESTION-OPTIONS.json)."""
+    return hashlib.sha1(text.encode('utf8')).hexdigest()[:8]
+
+
+def question_options(run_dir):
+    """The answers a reader can pick for each question of a run (pilot/runs/<run>/QUESTION-OPTIONS.json), by question id.
+    Written by a person from what each question itself names; the page adds "not sure" and "something else"."""
+    p = os.path.join(run_dir, 'QUESTION-OPTIONS.json')
+    return _load(p)['questions'] if os.path.exists(p) else {}
+
+
 def dialect_items(name, runs=os.path.join(HERE, 'pilot', 'runs')):
     """The verifier page's items of one dialect set: each verse of the hand-over beside the Freedom Bible, then its questions."""
     run, lang = RUNS[name]
@@ -166,11 +178,15 @@ def dialect_items(name, runs=os.path.join(HERE, 'pilot', 'runs')):
                       'text': v['text_with_added_words_marked'], 'reading': '', 'pronunciation': '', 'meaning': v['standard_text']})
     extra = os.path.join(runs, run, 'QUESTIONS-EXTRA.json')  # questions a person added for the reviewer after the run
     more = _load(extra)['questions'] if os.path.exists(extra) else []
+    opts = question_options(os.path.join(runs, run))
     for q in d.get('questions_for_people', []) + more:
+        o = opts.get(q['id'])
         items.append({'id': 'dialect:%s:%s' % (name, q['id']), 'set': name, 'kind': 'question', 'state': 'draft',
                       'where': {'en': '%s, questions' % lang['en'], 'ja': '%s：質問' % lang['ja']},
                       'ref': q_ref(q['ref'], en, ja, passage),
-                      'text': q['question'], 'reading': '', 'pronunciation': '', 'meaning': ''})
+                      'text': q['question'], 'reading': '', 'pronunciation': '', 'meaning': '',
+                      # the answers the question names, as a list to pick from on the page; none if the question changed
+                      'options': o['options'] if o and o['sha'] == q_sha(q['question']) else []})
     return items, {'run': run, 'name': lang, 'label': d['label'], 'model': d.get('model', ''), 'date': d.get('date', '')}
 
 

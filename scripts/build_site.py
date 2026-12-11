@@ -503,9 +503,9 @@ def main():
         loading = (f'<p class="owsload" id="ows-load" role="status">Loading the data for this tool.{weight}</p>\n'
                    '<noscript><p class="owsload">This tool needs JavaScript turned on. このツールには JavaScript が必要です。</p></noscript>\n')
         # Styles go before any content so the page never flashes the wrong colors while the data downloads
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + CHROME_CSS + TEXT_CSS +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + head + CHROME_CSS + site_parts.MOTION_STYLE + TEXT_CSS +
              (bar.format(home=home) if folder == 'workshop' else ERROR + bar.format(home=home) + loading) +
-             landmark(s[i:]) + FOOT.format(home=home, by=by_line(folder)) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + LANG_JS.replace('__HOME__', home) +
+             landmark(s[i:]) + FOOT.format(home=home, by=by_line(folder)) + ('' if folder == 'workshop' else FAILSAFE) + TEXT_JS + site_parts.MOTION_JS + LANG_JS.replace('__HOME__', home) +
              site_parts.feedback(folder, preview) + site_parts.updates_banner(home) + '\n</html>\n')
         out = os.path.join(SITE, folder, 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -579,10 +579,11 @@ def main():
                                        '<a class="formgo form-ja" lang="ja" href="%s">フォームを開く</a>' % tuple(html.escape(u) for u in form)) if all(form) else
                           '<p class="soon">The form is not open yet. Please come back soon.</p>')
         home = '../' * (folder.count('/') + 1) if folder else './'  # the Lab's project pages are two folders down
+        s = s.replace('__SOCIAL__', site_parts.social(home))  # the Find us buttons of the home page and read/ (LinkedIn's files by path)
         i = s.index('<div class="wrap">')
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(folder, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + site_parts.MOTION_STYLE + TEXT_CSS +
              (GROUP_BAR.format(home=home) if folder else HOME_BAR) + landmark(s[i:]) +
-             FOOT.format(home=home, by=by_line(folder)) + TEXT_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
+             FOOT.format(home=home, by=by_line(folder)) + TEXT_JS + site_parts.MOTION_JS + LANG_JS.replace('__HOME__', home) + site_parts.feedback(folder or 'home', preview) +
              site_parts.updates_banner(home) + '\n</html>\n')
         os.makedirs(os.path.join(SITE, folder), exist_ok=True)
         open(os.path.join(SITE, folder, 'index.html'), 'w', encoding='utf8').write(s)
@@ -613,8 +614,8 @@ def main():
         title = re.search(r'<title>(.*?)</title>', s).group(1)
         s = s.replace('<title>%s</title>' % title, '<title>%s</title>' % site_parts.titles(plain, title)[0])
         i = s.index('<div class="wrap">')
-        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
-             FOOT.format(home='../', by=by_line(plain)) + TEXT_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
+        s = (HEAD + TEXT_EARLY + LANG_EARLY + meta(plain, title) + ICON + FONTS + s[:i] + CHROME_CSS + site_parts.COMPONENTS_STYLE + site_parts.MOTION_STYLE + TEXT_CSS + bar.format(home='../') + landmark(s[i:]) +
+             FOOT.format(home='../', by=by_line(plain)) + TEXT_JS + site_parts.MOTION_JS + LANG_JS.replace('__HOME__', '../') + site_parts.feedback(plain, preview) +
              site_parts.updates_banner('../') + '\n</html>\n')
         os.makedirs(os.path.join(SITE, plain), exist_ok=True)
         open(os.path.join(SITE, plain, 'index.html'), 'w', encoding='utf8').write(s)

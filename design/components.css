@@ -286,9 +286,12 @@ html.owsbig .ows-page p, html.owsbig .ows-page li, html.owsbig .ows-page td { li
 @media (max-width: 480px) { .ows-path { grid-template-columns: minmax(0, 1fr); } .ows-path > li { grid-template-columns: 40px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: var(--sp-3); align-items: center; } .ows-path .ows-pic { grid-row: span 2; } }
 /* Where to find us: the other site's own mark and its name, as buttons. Each mark is black on the light theme and white
    on the dark one (--other-mark), which is what both owners ask for; never tinted, stretched or joined to another drawing.
-   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is the widely used outline of its mark; LinkedIn
-   asks sites to take the artwork from its own download page, which needs its terms accepted by the group's owner. */
+   GitHub's is the current mark (Octicons mark-github-24). LinkedIn's [in] is LinkedIn's own file from its download page
+   (frontends/brand/linkedin, terms accepted by the group's owner 2026-12-10), black or white by theme, never redrawn: 21
+   pixels tall, the minimum LinkedIn names, with one [in] width of clear space before its name. */
 .ows-social { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .ows-social .ows-btn, .ows-page .wrap .ows-social a.ows-btn { color: var(--ink); gap: var(--sp-2); }
 .ows-ic { display: block; flex: none; color: var(--other-mark); }
+.ows-li { display: block; flex: none; margin-inline-end: calc(23px - var(--sp-2)); }
+.ows-li img { display: block; height: 21px; width: auto; }
 .a2foot .ows-social { margin: 0; } .a2foot .ows-social a.ows-btn { min-height: var(--tap); padding: 0 var(--sp-2); border-color: transparent; background: none; color: inherit; }

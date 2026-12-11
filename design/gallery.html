@@ -225,6 +225,21 @@
     <div class="ows-row" style="margin-top: 12px"><a class="ows-btn" href="#feature">Open it</a></div>
   </div>
 
+  <h2 id="motion">Motion</h2>
+  <p>Press and hold a button or a choice: it gives a little. Below, a tile rises as it moves when you press it, and the bar grows. Further down any page, each section rises once as it comes into view. With less motion asked for in the device settings, none of this moves.</p>
+  <div class="ows-row"><button type="button" class="ows-btn" id="g-grow">Grow the bar</button></div>
+  <div class="ows-progress" aria-hidden="true"><span id="g-bar" style="width: 20%"></span></div>
+  <div class="ows-tiles ows-tiles-answer" id="g-ans" aria-label="Your answer"></div>
+  <div class="ows-tiles" id="g-pool"><button type="button" class="ows-tile">In the beginning</button><button type="button" class="ows-tile">was</button><button type="button" class="ows-tile">the Word</button></div>
+  <script>
+  (function () {
+    var bar = document.getElementById('g-bar'), a = document.getElementById('g-ans'), p = document.getElementById('g-pool');
+    document.getElementById('g-grow').addEventListener('click', function () { var w = parseFloat(bar.style.width); bar.style.width = (w >= 100 ? 20 : w + 20) + '%'; });
+    function move(e) { var t = e.target.closest && e.target.closest('.ows-tile'); if (!t) return; (t.parentNode === p ? a : p).appendChild(t); t.focus(); }
+    a.addEventListener('click', move); p.addEventListener('click', move);
+  })();
+  </script>
+
   <h2 id="footer">Footer</h2>
   <p>The footer at the bottom of this page is the same on every page: sources and licences, no data collected, updates, and the group's name.</p>
 </div>

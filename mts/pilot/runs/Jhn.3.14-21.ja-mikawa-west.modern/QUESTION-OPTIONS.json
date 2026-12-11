@@ -1,0 +1,125 @@
+{
+ "_readme": "Answers a reader can pick for each question of this run on the review page (/learn/check/?set=mikawa), taken from what the question itself names. The page adds \"not sure\" and \"something else\" to every list. sha is the first 8 hex digits of the sha1 of the question text: a question whose text changed has no options until this file is written again (mts/review_sets.py, tests/test_review_sets.py).",
+ "questions": {
+  "D1": {
+   "sha": "579030a7",
+   "options": [
+    "同じ言葉にそろえたほうがいい",
+    "今のままでいい"
+   ]
+  },
+  "D2": {
+   "sha": "5dc36c4c",
+   "options": [
+    "愛したから与えた、と聞こえる",
+    "「愛して、それで与えたんだ」のほうがいい"
+   ]
+  },
+  "D4": {
+   "sha": "e6d08538",
+   "options": [
+    "「高く上げる」意味に聞こえる",
+    "お供えを上げる意味に聞こえる",
+    "「持ち上げることができる」の意味に聞こえる",
+    "「高く上げる」と言ったほうがわかりやすい"
+   ]
+  },
+  "D6": {
+   "sha": "1458107b",
+   "options": [
+    "「［ひとり子］を信じとる人は」のままがいい",
+    "「［子］を信じとる人は」がいい",
+    "「信じとる人は」だけがいい"
+   ]
+  },
+  "D7": {
+   "sha": "21bee9ac",
+   "options": [
+    "その人そのものを信じていない、と聞こえる",
+    "名前だけの話に聞こえる"
+   ]
+  },
+  "D8": {
+   "sha": "59bd4462",
+   "options": [
+    "「〜でだ」が自然",
+    "「〜からだ」が自然",
+    "18節と19節はそろえたほうがいい"
+   ]
+  },
+  "D9": {
+   "sha": "a4e9437d",
+   "options": [
+    "意味がわかる",
+    "わかりにくい",
+    "変な宗教の言葉のように聞こえる"
+   ]
+  },
+  "D10": {
+   "sha": "8ffb3e68",
+   "options": [
+    "このままで通じる",
+    "「行われたもん」のほうがいい",
+    "「やったもん」のほうがいい"
+   ]
+  },
+  "D11": {
+   "sha": "b2addea5",
+   "options": [
+    "冷たく責める言い方に聞こえる",
+    "責めるようには聞こえない",
+    "「もうさばかれとるんだ」のほうが落ち着いて聞こえる"
+   ]
+  },
+  "D12": {
+   "sha": "1a5c7419",
+   "options": [
+    "気になる",
+    "気にならない"
+   ]
+  },
+  "D13": {
+   "sha": "1618f8a3",
+   "options": [
+    "注があったほうがいい",
+    "注はいらない"
+   ]
+  },
+  "D14": {
+   "sha": "45f3ffa2",
+   "options": [
+    "魚をさばく意味が浮かぶ",
+    "浮かばない",
+    "漢字で「裁かれとる」と書いたほうがいい"
+   ]
+  },
+  "D15": {
+   "sha": "f81599ac",
+   "options": [
+    "真面目に聞こえる",
+    "真面目には聞こえない"
+   ]
+  },
+  "D16": {
+   "sha": "5409a67b",
+   "options": [
+    "言い訳のように聞こえる",
+    "言い訳のようには聞こえない"
+   ]
+  },
+  "D17": {
+   "sha": "fee2418f",
+   "options": [
+    "家で落ち着いて話している言葉に聞こえる",
+    "「とる」が続いてわざとらしく聞こえるところがある"
+   ]
+  },
+  "E1": {
+   "sha": "a3e26fd7",
+   "options": [
+    "「そして」のままでいい",
+    "「のに」でつなぐほうが自然"
+   ]
+  }
+ }
+}

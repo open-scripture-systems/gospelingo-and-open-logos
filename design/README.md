@@ -7,6 +7,7 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
 |---|---|
 | `tokens.css` | The one source of truth: every color (light and dark), font, type size, space, radius, focus ring and touch size. |
 | `components.css` | Shared classes (`ows-` prefix) for hand-written pages and the Study Workspace: buttons, cards, verse blocks, word chips, labels, tables, select, menu, notes, draft banner, feature panel. |
+| `motion.css` | How things move: page changes, sections that rise into view, pressed controls, lesson steps and answers. Durations only from the tokens. |
 | `components.md` | Each component: when to use it, its markup, its accessibility rules. |
 | `gallery.html` | Live examples of everything. Published at `/design/` with the real header and footer. |
 | `color-baseline.json` | Colors outside the tokens still left in older tool files. The numbers may only go down. |
@@ -53,6 +54,8 @@ fonts, sizes or controls. If something is missing, add it here first (token, com
 - **Controls:** `--ctl` (drawn height of a button), `--ctl-pad` (its side padding), `--gap-ctl` (space between controls
   and between the rows of a bar): 44, 14 and 8, and on phones up to 600 pixels 36, 8 and 4, so bars take less of a small
   screen. The touch area never shrinks: `--tap` (44) through `.ows-hit` (components.md, Buttons).
+- **Motion:** only `--motion-fast` (150 ms) and `--motion-slow` (300 ms), both 0 when the reader asks for less motion,
+  and only the parts in `motion.css` (components.md, Motion). Nothing loops, plays by itself, bounces or hides content.
 - **Shape:** `--r-md` 12 for cards, `--r-lg` 16 for boxes, `--r-xl` 24 for tool panels, `--r-pill` for buttons and chips.
 
 ## The header controls

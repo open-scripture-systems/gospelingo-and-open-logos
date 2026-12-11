@@ -1,0 +1,134 @@
+{
+ "_readme": "Answers a reader can pick for each question of this run on the review page (/learn/check/?set=nagoyamarkhome), taken from what the question itself names. The page adds \"not sure\" and \"something else\" to every list. sha is the first 8 hex digits of the sha1 of the question text: a question whose text changed has no options until this file is written again (mts/review_sets.py, tests/test_review_sets.py).",
+ "questions": {
+  "D1": {
+   "sha": "7f4c4764",
+   "options": [
+    "「そのころのことだわ。」が自然",
+    "「そのころのことだ。」がいい",
+    "「その日々のころ」がいい"
+   ]
+  },
+  "D2": {
+   "sha": "96c1e0f2",
+   "options": [
+    "「そして」を入れたほうがいい",
+    "入れなくていい"
+   ]
+  },
+  "D3": {
+   "sha": "b7ba36e4",
+   "options": [
+    "神さまの霊だと分かる",
+    "幽霊のように聞こえる"
+   ]
+  },
+  "D4": {
+   "sha": "4da46a8f",
+   "options": [
+    "まじめな話に聞こえる",
+    "軽い話に聞こえる"
+   ]
+  },
+  "D5": {
+   "sha": "8d214f82",
+   "options": [
+    "「神さまが決めた時が来た」と分かる",
+    "「期限が来た」と聞こえる"
+   ]
+  },
+  "D6": {
+   "sha": "b334b30e",
+   "options": [
+    "あたたかく聞こえる",
+    "きつく聞こえる"
+   ]
+  },
+  "D7": {
+   "sha": "d3640806",
+   "options": [
+    "イエスのことに聞こえる",
+    "話している人のことに聞こえる"
+   ]
+  },
+  "D8": {
+   "sha": "24799e81",
+   "options": [
+    "自然に聞こえる",
+    "罰で追い出された話に聞こえる",
+    "言いまちがいに聞こえる"
+   ]
+  },
+  "D9": {
+   "sha": "dd7a7477",
+   "options": [
+    "そう言う",
+    "そうは言わない"
+   ]
+  },
+  "D10": {
+   "sha": "8fdb0b59",
+   "options": [
+    "分かる",
+    "分からない"
+   ]
+  },
+  "D11": {
+   "sha": "d426df9d",
+   "options": [
+    "神さまの声だと分かる",
+    "分からない"
+   ]
+  },
+  "D12": {
+   "sha": "2ffb7c55",
+   "options": [
+    "どれも分かる",
+    "分からない言葉がある"
+   ]
+  },
+  "D13": {
+   "sha": "1faaa96f",
+   "options": [
+    "自然に聞こえる",
+    "不自然に聞こえる"
+   ]
+  },
+  "D14": {
+   "sha": "bb37fb31",
+   "options": [
+    "本文に注をつける",
+    "学びの手引きに回す"
+   ]
+  },
+  "D15": {
+   "sha": "a5fd247a",
+   "options": [
+    "重く聞こえる",
+    "重くは聞こえない"
+   ]
+  },
+  "D16": {
+   "sha": "41067c1c",
+   "options": [
+    "家族に話しとるように聞こえる",
+    "そうは聞こえない"
+   ]
+  },
+  "D17": {
+   "sha": "57b3589f",
+   "options": [
+    "言える",
+    "言いにくい"
+   ]
+  },
+  "D18": {
+   "sha": "3b323dc1",
+   "options": [
+    "「そしたら」と言う",
+    "「ほんで」と言う",
+    "「それで」と言う"
+   ]
+  }
+ }
+}

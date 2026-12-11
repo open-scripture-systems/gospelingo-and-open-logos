@@ -12,3 +12,12 @@ root and the marks in `brand/`.
 The pages show `oss-mark-sm.svg` and `oss-mark-sm-dark.svg`: the same drawing exported by the same build for small
 sizes (whole-unit coordinates, merged paths), 36 KB instead of 99 KB. `oss-mark.svg` and `oss-mark-dark.svg` stay for
 anyone who links to them and for large use.
+
+## LinkedIn [in] logo (`linkedin/`)
+
+LinkedIn's own [in] logo files, unaltered, from https://brand.linkedin.com/downloads (the in-logo zip), used on
+the site after the group's owner accepted LinkedIn's brand terms on 2026-12-10: `InBug-Black.png` on the light theme,
+`InBug-White.png` on the dark one (`site_parts.social`), and `LI-In-Bug.png` (LinkedIn blue) kept for a solid white
+background. Shown at 21 pixels tall, the minimum LinkedIn names for its [in] logo on screen
+(https://brand.linkedin.com/linkedin-logo), with clear space of one [in] width between it and its name. Never recolour,
+crop, stretch or redraw them; take a new version from the download page instead.
