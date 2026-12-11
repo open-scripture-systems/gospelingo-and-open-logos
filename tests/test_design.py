@@ -124,6 +124,7 @@ class DesignTests(unittest.TestCase):
         self.assertIn('class="owsglobe" aria-expanded="false" aria-controls="owslang-menu"', c)
         self.assertIn('<ul class="owslang-menu" id="owslang-menu" hidden>', c)
         self.assertIn('translate="no"', c)  # the Japanese layer leaves the language names as they are
+        self.assertIn('aria-label="EN (English), Language / 言語"><svg', c)  # the name starts with what the button shows (WCAG 2.5.3)
         self.assertNotIn('owsseg', c + site_parts.CONTROLS_CSS)  # the old EN / JA pill is gone
         self.assertGreaterEqual(len(site_parts.LANGS), 2)
         for code, name, short in site_parts.LANGS:

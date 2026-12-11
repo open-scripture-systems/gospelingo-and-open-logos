@@ -125,7 +125,8 @@ LANG_JS = """<script data-home="__HOME__">
     var g = box.querySelector('.owsglobe'), menu = box.querySelector('.owslang-menu'), opts = [].slice.call(menu.querySelectorAll('.owslang-btn')),
         now = opts.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || opts[0];
     g.querySelector('.owsglobe-cur').textContent = cur === 'ja' ? '日本語' : 'EN';
-    g.setAttribute('aria-label', (cur === 'ja' ? '言語：' : 'Language: ') + now.textContent + (cur === 'ja' ? ' / Language' : ' / 言語'));
+    /* the name starts with the words the button shows (WCAG 2.5.3, label in name), then says what it opens */
+    g.setAttribute('aria-label', cur === 'ja' ? '日本語、言語 / Language' : 'EN (English), Language / 言語');
     function show(open, back) {
       menu.hidden = !open; g.setAttribute('aria-expanded', String(open));
       if (open) now.focus(); else if (back) g.focus();
