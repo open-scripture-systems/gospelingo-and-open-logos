@@ -1,0 +1,2 @@
+{"book": "ACT", "chapter": 20, "verse": 5, "category": "addition", "current": "この人たちは先に出発し、", "better": "この人たちは来て、", "reason": "The Byzantine text reads προσελθοντες (G4334), 'having come'; 'set out ahead' renders the critical προελθοντες (G4281).", "confidence": "medium"}
+{"book": "ACT", "chapter": 20, "verse": 13, "category": "addition", "current": "私たちは先に船へ行き", "better": "私たちは船へ行き", "reason": "The Byzantine text reads προσελθοντες επι το πλοιον (G4334 G4143), 'having gone to the ship'; 'ahead' renders the critical προελθοντες (G4281).", "confidence": "medium"}

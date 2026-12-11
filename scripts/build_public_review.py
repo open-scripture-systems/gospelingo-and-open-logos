@@ -16,10 +16,16 @@ SRC = ROOT / "frontends" / "jpnm-review"
 
 # Rows reviewed so far, with the reviewer's note shown on the card.
 REVIEWED = {
-    "308792e276a6": "Keep. The Japanese leaves out 'before you' (εμπροσθεν σου), which both the Greek and the WEB have.",
     "10f62890024b": "Both readings are grammatical Japanese, and the change is small. Sent to eBible as a question: are word-order differences wanted?",
-    "9a04b9f97fde": "Keep the better reading. The current wording reads awkwardly, and it puts the focus on わたし, the speaker. The better reading puts it on the Son, as the Byzantine relative clause 'in whom' does.",
-    "f5a2f5cbec48": "ちょうど means 'right at that moment', not 'immediately'. すぐに or 急に is closer. The WEB has 'Immediately' here, so this went to eBible as a question.",
+}
+
+# Rows a native reader reviewed that the translator has since applied: the jpnm files of 2026-11-25 read the better
+# reading, so they are no longer open suggestions and data-mrk.json marks them dropped (see
+# data/jpnm-review/findings/MRK-01.jsonl and research/freedom-bible-suggestions-mark.md). Kept here as the record.
+APPLIED = {
+    "308792e276a6": "Mark 1:2, before you (εμπροσθεν σου)",
+    "9a04b9f97fde": "Mark 1:11, in whom (εν ω)",
+    "f5a2f5cbec48": "Mark 1:23, no ευθυς; their synagogue",
 }
 
 DESCRIBE_EN = "Suggested corrections to the Japanese Freedom Bible (jpnm) in Mark 1, checked against the Byzantine Greek, with the Greek word by word."

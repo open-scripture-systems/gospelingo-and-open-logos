@@ -1,0 +1,2 @@
+{"book": "ACT", "chapter": 7, "verse": 7, "category": "omission", "current": "しかし、彼らを奴隷にする国民を私は裁く。", "better": "しかし、彼らを奴隷にする国民を私は裁く、と神は言われた。", "reason": "ειπεν ο θεος (G3004 G2316), 'said God', is in GRK and untranslated.", "confidence": "medium"}
+{"book": "ACT", "chapter": 7, "verse": 43, "category": "name-number", "current": "あなたがたの神レファンの星", "better": "あなたがたの神レムファンの星", "reason": "The Byzantine text spells the name ρεμφαν (G4481), Remphan; レファン renders the critical spelling Ραιφαν.", "confidence": "medium"}
