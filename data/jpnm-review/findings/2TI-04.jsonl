@@ -1,0 +1,2 @@
+{"book": "2TI", "chapter": 4, "verse": 14, "category": "mistranslation", "current": "主が彼の行いに応じて報われるでしょう。", "better": "主が彼の行いに応じて報いてくださいますように。", "reason": "The Byzantine text has the optative αποδωη (G591), a wish; the future statement follows the critical αποδωσει.", "confidence": "high"}
+{"book": "2TI", "chapter": 4, "verse": 22, "category": "mistranslation", "current": "恵みがあなたと共にありますように。", "better": "恵みがあなたがたと共にありますように。", "reason": "The Greek reads η χαρις μεθ υμων (G5485 G3326 G4771), plural 'you', but jpnm renders it singular.", "confidence": "medium"}
