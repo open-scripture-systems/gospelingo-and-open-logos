@@ -113,7 +113,7 @@ GLOBE = ('<svg class="owsglobe-ic" viewBox="0 0 24 24" width="18" height="18" ar
          '2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></g></svg>')
 CONTROLS = ('<div class="owsctl" data-ows-controls role="group" aria-label="Language and text size">'
             '<div class="owslang" data-ows-control="lang" translate="no">'
-            '<button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="Language: English / 言語">'
+            '<button type="button" class="owsglobe" aria-expanded="false" aria-controls="owslang-menu" aria-label="EN (English), Language / 言語">'
             + GLOBE + '<span class="owsglobe-cur">EN</span></button>'
             '<ul class="owslang-menu" id="owslang-menu" hidden>'
             + ''.join('<li><button type="button" class="owslang-btn" data-lang="%s" lang="%s" aria-pressed="%s">%s</button></li>'
