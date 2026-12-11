@@ -71,6 +71,12 @@ def copy_brand(site):
     # mark-g and mark-o: the ring with one letter, the marks of the two groups of work on the home page (2026-12-07)
     for name in ('oss-mark.svg', 'oss-mark-dark.svg', 'oss-mark-sm.svg', 'oss-mark-sm-dark.svg', 'mark-g.svg', 'mark-g-dark.svg', 'mark-o.svg', 'mark-o-dark.svg'):
         shutil.copyfile(os.path.join(src, name), os.path.join(site, 'brand', name))
+    # the link-preview cards of each product and language (scripts/build_og.py), at /og/; English, Japanese and Spanish
+    # (Chinese once its font is in), kept at the same addresses even where no page in that language names them yet
+    os.makedirs(os.path.join(site, 'og'), exist_ok=True)
+    for name in sorted(os.listdir(os.path.join(src, 'og'))):
+        if name.endswith('.png'):
+            shutil.copyfile(os.path.join(src, 'og', name), os.path.join(site, 'og', name))
     # LinkedIn's own [in] logo files for the Find us buttons (LINKEDIN_MARK), unaltered
     os.makedirs(os.path.join(site, 'brand', 'linkedin'), exist_ok=True)
     for name in ('InBug-Black.png', 'InBug-White.png', 'LI-In-Bug.png'):
@@ -552,6 +558,35 @@ def titles(folder, page_title):
 
 PUBLISHER = {'@type': 'Organization', 'name': 'Open Scripture Systems', 'url': SITE_URL, 'logo': SITE_URL + 'icon-512.png'}
 
+# Which product a page belongs to, for its link preview (Kentaro, 2026-12-10: a shared Gospelingo or Open Word link shows
+# that product's own mark and tagline; the group's pages keep the group's card). The cards: scripts/build_og.py.
+GOSPELINGO_PAGES = ('learn', 'learn/check', 'gospel-japanese')
+OPEN_WORD_PAGES = ('workshop', 'workspace') + tuple(f for f, _, _ in TOOLS)
+OG_ALT = {
+    'gospelingo': {'en': 'Gospelingo: Kingdom work in any language', 'ja': 'ゴスペリンゴ：どの言語でも、神の国の働きを'},
+    'openword': {'en': 'Open Word: Seminary-level Bible study, open to every language', 'ja': 'みんなのみことば：神学校レベルの聖書研究を、すべての言語に'},
+    'oss': {'en': 'Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese',
+            'ja': 'みことば工房：聖書を、すべての言語にひらく'},
+}
+
+
+def product(folder):
+    return 'gospelingo' if folder in GOSPELINGO_PAGES else 'openword' if folder in OPEN_WORD_PAGES else 'oss'
+
+
+def og_image(folder, lang='en'):
+    """(absolute address, alt text) of the link-preview card of the page in `folder`, in `lang`. The group's English card
+    stays og-image.png at the site root."""
+    p = product(folder)
+    url = SITE_URL + ('og-image.png' if (p, lang) == ('oss', 'en') else 'og/%s-%s.png' % (p, lang))
+    return url, OG_ALT[p][lang]
+
+
+def og_image_tags(folder, lang='en'):
+    url, alt = og_image(folder, lang)
+    return ('<meta property="og:image" content="%s">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="%s">\n' % (url, alt))
+
 
 def seo(folder, page_title, describe_en):
     """Canonical address, the two language versions, structured data, and the Japanese title and description for ?lang=ja.
@@ -572,7 +607,7 @@ def seo(folder, page_title, describe_en):
                    'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student, teacher, pastor'},
                    'isPartOf': {'@type': 'WebSite', 'name': 'Open Scripture Systems', 'alternateName': ['みことば工房'], 'url': SITE_URL}})
     ld['disambiguatingDescription'] = DESCRIBE_JA[folder]  # the Japanese description, for readers and engines that do not run scripts
-    swap = {'t': ja, 'd': DESCRIBE_JA[folder], 'u': url + '?lang=ja', 's': 'みことば工房'}
+    swap = {'t': ja, 'd': DESCRIBE_JA[folder], 'u': url + '?lang=ja', 's': 'みことば工房', 'i': og_image(folder, 'ja')[0]}
     videos = ''
     if folder == 'workshop' and SHOW_DEMO:  # the two demo videos on the Open Word page (2026-11-20), for engines that read structured data
         vids = [{'@context': 'https://schema.org', '@type': 'VideoObject', 'name': n, 'description': d, 'inLanguage': l, 'duration': dur,
@@ -586,14 +621,13 @@ def seo(folder, page_title, describe_en):
             '<link rel="alternate" hreflang="x-default" href="%s">\n' % url +
             '<meta property="og:site_name" content="Open Scripture Systems">\n<meta property="og:locale" content="en_US">\n'
             '<meta property="og:locale:alternate" content="ja_JP">\n'
-            '<meta property="og:image" content="%sog-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-            '<meta property="og:image:alt" content="Open Scripture Systems ring logo: the word &quot;word&quot; in Greek, Hebrew, Aramaic and Japanese">\n' % SITE_URL +
+            og_image_tags(folder) +
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' + videos +
             '<script>(function(){if(!document.documentElement.classList.contains("owsja"))return;var J=' +
             json.dumps(swap, ensure_ascii=False).replace('</', '<\\/') +
             ';function A(){document.title=J.t;var q=function(s){return document.querySelector(s)},c=q(\'link[rel="canonical"]\');if(c)c.href=J.u;'
             '["meta[name=\\"description\\"]","meta[property=\\"og:description\\"]"].forEach(function(s){var m=q(s);if(m)m.content=J.d});'
-            'var o=q(\'meta[property="og:title"]\');if(o)o.content=J.t;o=q(\'meta[property="og:url"]\');if(o)o.content=J.u;o=q(\'meta[property="og:site_name"]\');if(o)o.content=J.s;'
+            'var o=q(\'meta[property="og:title"]\');if(o)o.content=J.t;o=q(\'meta[property="og:url"]\');if(o)o.content=J.u;o=q(\'meta[property="og:site_name"]\');if(o)o.content=J.s;o=q(\'meta[property="og:image"]\');if(o)o.content=J.i;'
             '}A();addEventListener("DOMContentLoaded",A)})();</script>\n<!-- /ows-seo -->\n')
 
 

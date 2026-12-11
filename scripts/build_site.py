@@ -287,9 +287,7 @@ JA_REDIRECT = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8"
                '<meta name="robots" content="noindex">\n<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}?lang=ja">\n'
                '<meta property="og:site_name" content="みことば工房">\n<meta property="og:locale" content="ja_JP">\n<meta property="og:type" content="website">\n'
                '<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{self_url}">\n'
-               '<meta property="og:image" content="{site}og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-               '<meta property="og:image:alt" content="みことば工房のロゴ：ギリシア語、ヘブライ語、アラム語、日本語の「ことば」">\n'
-               '<meta name="twitter:card" content="summary_large_image">\n'
+               '{image}<meta name="twitter:card" content="summary_large_image">\n'
                '<script>location.replace("{to}?lang=ja" + location.hash)</script>\n</head>\n'
                '<body><p><a href="{to}?lang=ja">日本語で開く</a></p></body>\n</html>\n')
 
@@ -676,7 +674,8 @@ def main():
         to = '../' * (folder.count('/') + 2) + folder + '/' if folder else '../'
         ja_title = site_parts.titles(folder, site_parts.NAME_JA.get(folder, 'みんなのみことば'))[1]  # the same Japanese title the page itself shows
         open(out, 'w', encoding='utf8').write(JA_REDIRECT.format(
-            to=to, url=SITE_URL + (folder + '/' if folder else ''), self_url=SITE_URL + 'ja/' + (folder + '/' if folder else ''), site=SITE_URL,
+            to=to, url=SITE_URL + (folder + '/' if folder else ''), self_url=SITE_URL + 'ja/' + (folder + '/' if folder else ''),
+            image=site_parts.og_image_tags(folder, 'ja'),  # the product's own Japanese card (Gospelingo, Open Word or the group)
             title=html.escape(ja_title), desc=html.escape(site_parts.DESCRIBE_JA.get(folder, 'みんなのみことば：無料の聖書原語スタディ（日本語と英語）。'))))
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
     # The Study Workspace: the same site, one navigation. --draft puts the machine alignment in, labelled as a draft.
