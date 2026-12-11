@@ -349,7 +349,9 @@ TEXT_JS = """<script>
 })();
 </script>
 """
-FOOT = ('<footer><p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
+CREDIT = ('<p class="a2foot a2credit">Built with open data from <a href="https://www.stepbible.org/">STEP Bible</a>, <a href="https://www.unfoldingword.org/">unfoldingWord</a>, <a href="https://www.biblica.com/">Biblica</a>, <a href="https://www.openbible.info/">OpenBible.info</a>, <a href="https://ebible.org/">eBible.org</a>, the <a href="https://github.com/openscriptures/HebrewLexicon">Open Scriptures Hebrew Bible Project</a>, <a href="https://github.com/ubsicap/ubs-open-license">United Bible Societies</a> and the <a href="https://berean.bible/">Berean Bible</a>. None of them made or endorse this site. <a href="{home}sources/">Every source and its licence</a>.</p>')
+# Who the site is built on, text links only, no logos and no partner wording (private outreach note, 2026-12-10)
+FOOT = ('<footer>' + CREDIT + '<p class="a2foot">Every source and its licence: see <a href="{home}sources/">sources and licences</a>.</p>'
         + '<p class="a2foot">We are always open to correction and feedback on everything here.</p>'
         + site_parts.NO_DATA_P.strip() + '<p class="a2foot"><a href="{home}updates/">Updates</a></p>'
         + '<div class="a2foot">' + site_parts.SOCIAL + '</div>'  # where else to find the group: the two marks, on every page
@@ -555,7 +557,7 @@ def main():
             with open(os.path.join(SITE, folder, 'ubs', 'LICENSE.txt'), 'w', encoding='utf8') as f:
                 f.write('The files in this folder are adapted from the UBS open dictionaries (https://github.com/ubsicap/ubs-open-license)\n'
                         'and are licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ .\n'
-                        + ('UBS Dictionary of New Testament Greek, (c) United Bible Societies, 2023.\n' if lang == 'g' else 'UBS Dictionary of Biblical Hebrew (c) United Bible Societies, 2023.\n')
+                        + ('UBS Dictionary of New Testament Greek, (c) United Bible Societies, 2023.\n' if lang == 'g' else 'UBS Dictionary of Biblical Hebrew (c) United Bible Societies, 2026.\n')
                         + 'Changes: only domain, definition, glosses, reference counts and Louw-Nida codes are kept; link markup reduced to text.\n')
     # YouVersion Platform (frontends/yv/yv.js): the module, the approved versions, and a config whose key is a
     # placeholder; the Pages workflow (scripts/ship_site.py PAGES_WORKFLOW) fills it from the repo secret at deploy time.
