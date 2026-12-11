@@ -290,11 +290,30 @@ class SiteTests(unittest.TestCase):
         self.assertIn('<title>逐語対訳リーダー | みんなのみことば</title>', s)
         self.assertIn('<meta property="og:locale" content="ja_JP">', s)
         self.assertIn('<meta property="og:url" content="https://open-scripture-systems.github.io/ja/reader/">', s)
-        self.assertIn('og-image.png', s)
+        self.assertIn('<meta property="og:image" content="https://open-scripture-systems.github.io/og/openword-ja.png">', s)
         self.assertIn('<meta name="twitter:card" content="summary_large_image">', s)
         home = open(os.path.join(SITE, 'ja', 'index.html'), encoding='utf8').read()
         self.assertIn('<title>みことば工房 | どの言語の人にも、聖書を開く</title>', home)
         self.assertIn('<meta property="og:url" content="https://open-scripture-systems.github.io/ja/">', home)
+        self.assertIn('<meta property="og:image" content="https://open-scripture-systems.github.io/og/oss-ja.png">', home)
+
+    def test_each_product_has_its_own_link_preview(self):
+        # Kentaro, 2026-12-10: a shared Gospelingo or Open Word link shows that product's card; the group's home keeps its own
+        from PIL import Image
+        img = lambda f, ja=False: re.search(r'<meta property="og:image" content="([^"]+)">',
+                                            open(os.path.join(SITE, *(['ja'] if ja else []), *([f] if f else []), 'index.html'), encoding='utf8').read()).group(1)
+        base = 'https://open-scripture-systems.github.io/'
+        self.assertEqual(img(''), base + 'og-image.png')
+        self.assertEqual(img('join'), base + 'og-image.png')
+        for f in ('learn', 'gospel-japanese'):
+            self.assertEqual(img(f), base + 'og/gospelingo-en.png', f)
+            self.assertEqual(img(f, True), base + 'og/gospelingo-ja.png', f)
+        for f in ('workshop', 'reader', 'word-study', 'sources'):
+            self.assertEqual(img(f), base + 'og/openword-en.png', f)
+            self.assertEqual(img(f, True), base + 'og/openword-ja.png', f)
+        for name in ('gospelingo-en', 'gospelingo-ja', 'gospelingo-es', 'openword-en', 'openword-ja', 'openword-es', 'oss-ja', 'oss-es'):
+            with Image.open(os.path.join(SITE, 'og', name + '.png')) as im:
+                self.assertEqual(im.size, (1200, 630), name)
 
     def test_demo_videos_are_off_the_site_while_held(self):
         import sys

@@ -71,9 +71,26 @@
   "learn/",
   "learn/check/",
   "ja/learn/",
-  "ja/learn/check/"
+  "ja/learn/check/",
+  "og/gospelingo-en.png",
+  "og/gospelingo-ja.png",
+  "og/gospelingo-es.png",
+  "og/openword-en.png",
+  "og/openword-ja.png",
+  "og/openword-es.png",
+  "og/oss-ja.png",
+  "og/oss-es.png"
  ],
- "not_live_yet": [],
+ "not_live_yet": [
+  "og/gospelingo-en.png",
+  "og/gospelingo-ja.png",
+  "og/gospelingo-es.png",
+  "og/openword-en.png",
+  "og/openword-ja.png",
+  "og/openword-es.png",
+  "og/oss-ja.png",
+  "og/oss-es.png"
+ ],
  "artifacts": [
   {
    "url": "https://claude.ai/artifact/VXGHt4hkf5s7SsPuBJpAfP",

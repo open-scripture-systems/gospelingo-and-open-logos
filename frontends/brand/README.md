@@ -13,6 +13,14 @@ The pages show `oss-mark-sm.svg` and `oss-mark-sm-dark.svg`: the same drawing ex
 sizes (whole-unit coordinates, merged paths), 36 KB instead of 99 KB. `oss-mark.svg` and `oss-mark-dark.svg` stay for
 anyone who links to them and for large use.
 
+## Link-preview cards (`og/`)
+
+One 1200 by 630 card per product and language (Kentaro, 2026-12-10): `gospelingo-<lang>`, `openword-<lang>` and
+`oss-<lang>` for English, Japanese and Spanish (the group's English card stays `og-image.png`). Each is the product's
+mark (`mark-g.svg`, `mark-o.svg`, `oss-mark-sm.svg`), its name, tagline and one line, built by `scripts/build_og.py`.
+The site serves them at `/og/`; `site_parts.og_image` picks the card for each page and for its `/ja/` link. Chinese
+(Simplified) cards are written in the script and made once an open Chinese font is in the font folder.
+
 ## LinkedIn [in] logo (`linkedin/`)
 
 LinkedIn's own [in] logo files, unaltered, from https://brand.linkedin.com/downloads (the in-logo zip), used on
